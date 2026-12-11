@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de Stanford sobre modelos de lenguaje. Primero se explica ELECTRA, con su generador y discriminador, sus ablaciones y su eficiencia, y después las arquitecturas seq2seq (T5, BART) y distillation. Sid cierra con un repaso desde cero de cómo surgieron los transformers, desde RNN y CNN hasta self-attention y el MLP del bloque.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "ELECTRA",
+  "generador y discriminador",
+  "detección de tokens reemplazados",
+  "GLUE",
+  "ablaciones de preentrenamiento",
+  "seq2seq",
+  "encoder-decoder",
+  "T5 y BART",
+  "distillation (teacher-student)",
+  "self-attention",
+  "multi-head attention",
+  "MLP en el bloque transformer"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "ELECTRA: generador y discriminador para preentrenar",
+   "detalle": "Presenta ELECTRA como alternativa a BERT: un generador MLM corrompe la secuencia y un discriminador aprende a detectar qué tokens fueron reemplazados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Discriminador como modelo preentrenado y tamaño del generador",
+   "detalle": "Aclara que para fine-tuning se usa solo el discriminador, y muestra que conviene un generador chico y compartir pesos entre ambos, con curvas de GLUE.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 287,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Eficiencia de cómputo y variantes de ELECTRA",
+   "detalle": "Compara ELECTRA con BERT según FLOPs de preentrenamiento y revisa la variante adversarial y la variante con BERT que pasa a discriminar.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 446,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Ablaciones: MASK token y objetivo sobre todos los tokens",
+   "detalle": "Analiza qué aporta cada pieza de ELECTRA: el objetivo solo sobre el 15%, el reemplazo sin token MASK y el MLM usando todos los tokens.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 542,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "GLUE, eficiencia de datos y preguntas sobre representaciones",
+   "detalle": "Explica qué mide GLUE y qué modelos se liberaron, y propone como proyecto final estudiar si las representaciones de ELECTRA son distintas a las de BERT y RoBERTa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 667,
+   "fin_s": 824
+  },
+  {
+   "inicio": "13:44",
+   "tema": "Tareas seq2seq y de RNN con atención a transformers",
+   "detalle": "Enumera tareas seq2seq (traducción, resumen, QA, diálogo, semantic parsing, code generation) y recorre la historia desde RNN con atención hasta la atención pura.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 824,
+   "fin_s": 949
+  },
+  {
+   "inicio": "15:49",
+   "tema": "Arquitecturas encoder-decoder, decoder-only y variantes intermedias",
+   "detalle": "Compara encoder-decoder, language model y la variante intermedia, y explica por qué el decoder necesita la máscara auto-regresiva.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 949,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "T5, FLAN y BART: preentrenamiento con corrupción",
+   "detalle": "Describe T5 con prefijos de tarea y entrenamiento multitarea, FLAN como variante más especializada, y BART que reconstruye inputs corruptos, con una pregunta sobre corrección ortográfica.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1042,
+   "fin_s": 1259
+  },
+  {
+   "inicio": "20:59",
+   "tema": "Distillation: del teacher al student",
+   "detalle": "Presenta distillation como forma de hacer más con menos y repasa objetivos de menor a mayor complejidad: labels del teacher, logits y estados internos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1259,
+   "fin_s": 1444
+  },
+  {
+   "inicio": "24:04",
+   "tema": "Variantes de distillation y por qué funciona",
+   "detalle": "Cubre multi-teacher, distillation online y self-distillation, y discute por qué el student puede igualar o superar al teacher.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1444,
+   "fin_s": 1597
+  },
+  {
+   "inicio": "26:37",
+   "tema": "Arquitecturas alternativas, limitaciones y tendencias actuales",
+   "detalle": "Repasa Transformer-XL, XLNet y DeBERTa, la limitación de independencia de BERT, recursos de datos de preentrenamiento y la tendencia hacia modelos auto-regresivos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1597,
+   "fin_s": 1755
+  },
+  {
+   "inicio": "29:15",
+   "tema": "Presentación de Sid y plan de la parte 1",
+   "detalle": "Sid se presenta, cita a Feynman y plantea que la parte 1 vuelve a lo básico: cómo funcionan los transformers y cómo se construyen los modelos de lenguaje.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1755,
+   "fin_s": 1949
+  },
+  {
+   "inicio": "32:29",
+   "tema": "Receta de un buen modelo de lenguaje",
+   "detalle": "Propone dos ingredientes: datos masivos y baratos, y una forma simple, paralelizable y poco restrictiva de consumirlos aprovechando bien el hardware.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1949,
+   "fin_s": 2074
+  },
+  {
+   "inicio": "34:34",
+   "tema": "RNN y CNN como antecedentes del transformer",
+   "detalle": "Repasa las limitaciones de las RNN para escalar y cómo las CNN con ventanas y residual connections permiten paralelismo, preparando la idea de self-attention.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2074,
+   "fin_s": 2262
+  },
+  {
+   "inicio": "37:42",
+   "tema": "Self-attention y multi-head como chunking de la proyección",
+   "detalle": "Explica queries, keys y values por token, el producto QK y cómo multi-head se implementa con una sola matriz dividida en heads, con preguntas sobre chunking.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2262,
+   "fin_s": 2549
+  },
+  {
+   "inicio": "42:29",
+   "tema": "MLP y no-linealidad en el bloque transformer",
+   "detalle": "Muestra que self-attention es casi lineal, agrega el MLP con factor 4 y ReLU, y lo compara con el kernel de una SVM para separar clases.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2549,
+   "fin_s": 2737
+  },
+  {
+   "inicio": "45:37",
+   "tema": "Cierre de la clase",
+   "detalle": "Avisa que se sigue con RLHF y el resto de la evolución de los transformers, y que las diapositivas ya están publicadas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2737,
+   "fin_s": 2757
+  }
+ ],
+ "modelo": "haiku"
+}

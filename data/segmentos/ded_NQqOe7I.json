@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase introduce el clustering como técnica para partir las observaciones en subgrupos homogéneos, y lo compara con PCA, que busca varianza en lugar de similitud. Presenta K-means en detalle: el objetivo de minimizar la variación intra-cluster, el algoritmo iterativo de centroides y sus límites por los mínimos locales. Cierra anticipando el clustering jerárquico y la dificultad de elegir K.",
+ "temas": [
+  "Fundamentos de ML",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "clustering",
+  "K-means",
+  "clustering jerárquico",
+  "número de clusters K",
+  "PCA vs. clustering",
+  "segmentación de mercado",
+  "variación intra-cluster (WCV)",
+  "distancia euclídea al cuadrado",
+  "centroides",
+  "algoritmo alternado de asignación",
+  "mínimo local vs. global",
+  "múltiples inicializaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Clustering frente a PCA: similitud, no varianza",
+   "detalle": "Se define el clustering como búsqueda de subgrupos similares y se contrasta con PCA, que busca representaciones de baja dimensión que expliquen varianza.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Segmentación de mercado como aplicación del clustering",
+   "detalle": "Se ilustra con clientes agrupados por ingreso, ocupación y distancia a zonas urbanas, para decidir qué publicidad usar en cada grupo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 62,
+   "fin_s": 125
+  },
+  {
+   "inicio": "02:05",
+   "tema": "Panorama de K-means y clustering jerárquico",
+   "detalle": "Se presentan los dos métodos principales: K-means, que fija K de antemano, y el jerárquico aglomerativo, que muestra todos los valores de K.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 125,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Ejemplos visuales de K-means con K=2, 3 y 4",
+   "detalle": "Con datos simulados se muestra cómo K=2 recupera los grupos correctos, mientras que K mayor fuerza a partir grupos homogéneos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 190,
+   "fin_s": 281
+  },
+  {
+   "inicio": "04:41",
+   "tema": "Relación conceptual entre componentes principales y clusters",
+   "detalle": "Se señala que las variables que separan los clusters tienden a tener alta varianza, lo que conecta PCA con el clustering.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 281,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Notación: particiones no solapadas de observaciones",
+   "detalle": "Se formaliza el clustering como una partición de los índices 1 a n en K conjuntos disjuntos que cubren todo el conjunto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 314,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Definición de buen clustering: variación intra-cluster",
+   "detalle": "Un buen clustering minimiza la variación dentro de cada grupo, de modo que los puntos de un mismo cluster queden cerca entre sí.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 377,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Formulación del problema de optimización",
+   "detalle": "Se escribe la variación intra-cluster como suma de distancias euclídeas al cuadrado entre pares y se plantea minimizar el total sobre todas las particiones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 442,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Algoritmo de K-means: asignación y actualización de centroides",
+   "detalle": "Se describe el procedimiento alternado: asignar aleatoriamente los puntos a K clusters, calcular centroides y reasignar cada punto al centroide más cercano hasta estabilizar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 504,
+   "fin_s": 599
+  },
+  {
+   "inicio": "09:59",
+   "tema": "Ejemplo paso a paso del algoritmo K-means",
+   "detalle": "Con K=3 se sigue la evolución de la asignación inicial aleatoria, los centroides iniciales casi superpuestos y la convergencia a una solución final.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 599,
+   "fin_s": 727
+  },
+  {
+   "inicio": "12:07",
+   "tema": "Por qué K-means siempre reduce el objetivo",
+   "detalle": "Se reescribe la variación pareada en términos de los centroides, lo que permite optimizar alternadamente sobre asignaciones y centroides, y cada paso baja el criterio.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 727,
+   "fin_s": 856
+  },
+  {
+   "inicio": "14:16",
+   "tema": "Mínimo local frente a mínimo global",
+   "detalle": "Se explica que K-means converge a un mínimo local porque la función objetivo no es convexa, por lo que no garantiza el óptimo global.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 856,
+   "fin_s": 951
+  },
+  {
+   "inicio": "15:51",
+   "tema": "Múltiples inicializaciones para elegir la mejor solución",
+   "detalle": "Como el resultado depende del punto de partida, se corre el algoritmo varias veces desde configuraciones aleatorias y se elige la de menor valor del criterio.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 951,
+   "fin_s": 1012
+  },
+  {
+   "inicio": "16:52",
+   "tema": "Cierre: elegir K y paso al clustering jerárquico",
+   "detalle": "Se anticipa que la elección de K es un problema clave que también afecta al clustering jerárquico, tema de la siguiente sección.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1012,
+   "fin_s": 1038
+  }
+ ],
+ "modelo": "haiku"
+}

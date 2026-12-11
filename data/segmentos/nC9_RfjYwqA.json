@@ -1,0 +1,175 @@
+{
+ "resumen": "La clase introduce la estructura sintáctica de las oraciones en lenguaje natural, comparando las gramáticas de frases con las gramáticas de dependencias y mostrando por qué la ambigüedad sintáctica es un problema central. Luego explica el parsing de dependencias basado en transiciones (shift-reduce), cómo se evalúa, y cómo reemplazar los features diseñados a mano por una red neuronal con embeddings.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Gramática de dependencias",
+  "Gramática de frases (context-free grammar)",
+  "Ambigüedad de PP attachment",
+  "Treebanks y Universal Dependencies",
+  "Parsing basado en transiciones (shift-reduce)",
+  "Proyectividad de dependencias",
+  "Unlabeled attachment score (UAS) y labeled attachment score (LAS)",
+  "Parser neuronal con embeddings de palabras, POS y etiquetas",
+  "Beam search",
+  "Clasificador softmax con cross-entropy para acciones de parsing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios: assignments, PyTorch y proyectos finales",
+   "detalle": "Se presenta el cambio de ritmo de la semana, se anuncian el assignment 3 (parser neuronal con PyTorch) y horarios de office hours para proyectos finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Gramáticas de frases y reglas libres de contexto",
+   "detalle": "Se explica cómo las gramáticas de frases anidan palabras en sintagmas nominales y preposicionales usando reglas de contexto libre, con ejemplos de recursividad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 262,
+   "fin_s": 744
+  },
+  {
+   "inicio": "12:24",
+   "tema": "Gramáticas de dependencias: idea intuitiva",
+   "detalle": "En lugar de categorías de frases, se representa la estructura diciendo qué palabras son argumentos o modificadores de otras, con la raíz de la oración como punto de partida.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 744,
+   "fin_s": 932
+  },
+  {
+   "inicio": "15:32",
+   "tema": "Por qué la estructura sintáctica importa",
+   "detalle": "Sin saber qué palabra modifica a cuál no se puede interpretar el significado de una oración, y el lenguaje humano compone significados de forma recursiva.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 932,
+   "fin_s": 1058
+  },
+  {
+   "inicio": "17:38",
+   "tema": "Ambigüedades: cop kills man with knife y whales",
+   "detalle": "Dos titulares ambiguos muestran cómo cambia el significado según qué elemento modifica a qué, con dos árboles de dependencias posibles para cada caso.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1058,
+   "fin_s": 1414
+  },
+  {
+   "inicio": "23:34",
+   "tema": "PP attachment y explosión combinatoria de análisis",
+   "detalle": "Se analiza una oración del Wall Street Journal con varias frases preposicionales y se muestra que el número de análisis posibles crece como los números de Catalan.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1414,
+   "fin_s": 1672
+  },
+  {
+   "inicio": "27:52",
+   "tema": "Más ambigüedades: coordinación, adjetivos y verbos",
+   "detalle": "Se revisan ejemplos como 'Fred Gregory appointed to board', 'No heart, cognitive issues', 'first hand experience' y 'mutilated body washes up', donde cambia la relación de modificación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1672,
+   "fin_s": 2098
+  },
+  {
+   "inicio": "34:58",
+   "tema": "Aplicación: extracción de interacciones proteína-proteína",
+   "detalle": "Se muestra cómo buscar patrones en el árbol de dependencias para extraer relaciones entre proteínas en textos biomédicos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2098,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Formalismo de dependencias e historia de la disciplina",
+   "detalle": "Se define la dependencia como relación binaria asimétrica (head y dependent) que forma un árbol con raíz, y se repasa la historia desde Panini hasta Tesnière y Chomsky.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2200,
+   "fin_s": 2622
+  },
+  {
+   "inicio": "43:42",
+   "tema": "Treebanks y Universal Dependencies",
+   "detalle": "Se explica por qué los treebanks, anotados por humanos, reemplazaron a las gramáticas escritas a mano: son reutilizables, permiten ML y resuelven ambigüedades en contexto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2622,
+   "fin_s": 2977
+  },
+  {
+   "inicio": "49:37",
+   "tema": "Restricciones de árboles: ciclos y proyectividad",
+   "detalle": "Se describe qué palabras conviene conectar (distancia, argumentos esperados), por qué el resultado debe ser un árbol sin ciclos y qué son las dependencias no proyectivas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2977,
+   "fin_s": 3234
+  },
+  {
+   "inicio": "53:54",
+   "tema": "Parsing shift-reduce con transiciones: ejemplo 'I ate fish'",
+   "detalle": "Se recorre paso a paso el parser de transiciones con stack y buffer, usando las acciones shift, left-arc y right-arc para construir el árbol de la oración.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3234,
+   "fin_s": 3610
+  },
+  {
+   "inicio": "1:00:10",
+   "tema": "Clasificador de ML para elegir acciones y parser lineal",
+   "detalle": "Nivre propuso predecir cada acción con un clasificador en lugar de buscar exhaustivamente, lo que da un parser de tiempo lineal con alta precisión.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3610,
+   "fin_s": 3768
+  },
+  {
+   "inicio": "1:02:48",
+   "tema": "Features diseñados a mano y evaluación UAS/LAS",
+   "detalle": "Se explican los millones de features binarios dispersos de los parsers clásicos y cómo se mide la calidad contando arcos correctos, con y sin etiquetas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3768,
+   "fin_s": 3988
+  },
+  {
+   "inicio": "1:06:28",
+   "tema": "Motivación del parser neuronal (Chen y Manning 2014)",
+   "detalle": "Se plantea reemplazar los features dispersos por una red neuronal sobre el estado del stack y el buffer, logrando más velocidad y precisión que los parsers previos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3988,
+   "fin_s": 4249
+  },
+  {
+   "inicio": "1:10:49",
+   "tema": "Embeddings de palabras, POS y etiquetas de dependencia",
+   "detalle": "Se representan palabras, partes del discurso y etiquetas como vectores distribuidos aprendidos, y luego se concatenan para formar la capa de entrada.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4249,
+   "fin_s": 4411
+  },
+  {
+   "inicio": "1:13:31",
+   "tema": "Arquitectura: capa oculta, softmax y cross-entropy",
+   "detalle": "La red tiene una capa oculta con ReLU y una salida softmax sobre las acciones, entrenada con cross-entropy contra las acciones del treebank.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4411,
+   "fin_s": 4543
+  },
+  {
+   "inicio": "1:15:43",
+   "tema": "Resultados, beam search y acuerdo entre anotadores",
+   "detalle": "Se comparan resultados con trabajos previos, se mencionan mejoras de Google con redes más grandes y beam search, y se discute que los humanos no siempre coinciden en el árbol.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4543,
+   "fin_s": 4736
+  },
+  {
+   "inicio": "1:18:56",
+   "tema": "Trabajos posteriores y cierre de la clase",
+   "detalle": "Se mencionan parsers de Google como Parsey McParseface, que llevaron la precisión cerca del 95%, y se cierra la clase por falta de tiempo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4736,
+   "fin_s": 4822
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

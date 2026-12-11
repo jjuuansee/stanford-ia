@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase cierra el bloque de fast reinforcement learning: explica qué significa que un algoritmo sea PAC en MDPs, por qué MBIE-EB lo cumple (optimismo, precisión y complejidad acotada) y cómo Thompson sampling y los bonos de exploración se extienden a MDPs y a deep RL. Antes, el profesor da detalles logísticos sobre el midterm y el quiz del curso.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Teoría del aprendizaje",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "PAC-MDP",
+  "Regret",
+  "MBIE-EB",
+  "Bonus de exploración",
+  "Optimismo bajo incertidumbre",
+  "Simulation lemma",
+  "Known state-action pairs",
+  "Pigeonhole principle",
+  "Thompson sampling para MDPs",
+  "Dirichlet prior",
+  "Bootstrap DQN",
+  "Exploración con deep RL"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Distribución de notas del midterm y regrade",
+   "detalle": "Se comparan las notas del midterm 2018 y 2019, se explica que no hay curva oficial y se informa sobre plazos de reclamos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Formato del quiz individual y grupal",
+   "detalle": "Se describe el quiz de dos partes (individual y grupal con scratch-off), su peso en la nota y el problema de teoría de juegos que se discutió.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 164,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Fast learning: datos y marcos de evaluación",
+   "detalle": "Se retoma el objetivo de aprender rápido cuando los datos importan, con bandits y MDPs, y se mencionan las métricas de complejidad de muestra.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 511,
+   "fin_s": 606
+  },
+  {
+   "inicio": "10:06",
+   "tema": "Definición de PAC y comparación con regret",
+   "detalle": "Se define formalmente un algoritmo PAC-RL con epsilon y delta, se contrasta con regret y se discuten los casos episódicos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 606,
+   "fin_s": 1127
+  },
+  {
+   "inicio": "18:47",
+   "tema": "MBIE-EB: bonus de exploración y MDP optimista",
+   "detalle": "Se explica cómo MBIE-EB construye modelos empíricos, suma un bonus a la recompensa y resuelve un MDP optimista.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1127,
+   "fin_s": 1352
+  },
+  {
+   "inicio": "22:32",
+   "tema": "Condiciones suficientes para ser PAC",
+   "detalle": "Se presentan las tres condiciones de la plantilla de prueba: optimismo, precisión y complejidad de aprendizaje acotada.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1352,
+   "fin_s": 1808
+  },
+  {
+   "inicio": "30:08",
+   "tema": "Prueba de optimismo de MBIE-EB por inducción",
+   "detalle": "Se demuestra con Hoeffding y una inducción sobre iteraciones de value iteration que el Q estimado es optimista respecto de Q*.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1808,
+   "fin_s": 2965
+  },
+  {
+   "inicio": "49:25",
+   "tema": "Precisión: known pairs y simulation lemma",
+   "detalle": "Se define qué pares state-action son conocidos, se usa el simulation lemma para propagar el error de modelo al error de control y se introducen MDPs auxiliares.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2965,
+   "fin_s": 3448
+  },
+  {
+   "inicio": "57:28",
+   "tema": "Complejidad de aprendizaje acotada y pigeonhole",
+   "detalle": "Se argumenta con el principio del palomar que cada par state-action solo puede ser desconocido un número limitado de veces, lo que acota los errores.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3448,
+   "fin_s": 3733
+  },
+  {
+   "inicio": "1:02:13",
+   "tema": "Bandits bayesianos y Thompson sampling",
+   "detalle": "Se repasa Thompson sampling en bandits con priors conjugados (Beta y Bernoulli) y el concepto de probability matching.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3733,
+   "fin_s": 3863
+  },
+  {
+   "inicio": "1:04:23",
+   "tema": "Thompson sampling para MDPs",
+   "detalle": "Se extiende el método a modelos MDP con priors Dirichlet sobre transiciones, muestreando un MDP y resolviéndolo en cada paso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3863,
+   "fin_s": 4088
+  },
+  {
+   "inicio": "1:08:08",
+   "tema": "Límites teóricos de la generalización en RL",
+   "detalle": "Se aclara que las garantías vistas dependen de espacios finitos y que la teoría para función de aproximación con garantías en muestras finitas sigue siendo limitada.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4088,
+   "fin_s": 4218
+  },
+  {
+   "inicio": "1:10:18",
+   "tema": "Exploración con espacios grandes y bonos en deep Q-learning",
+   "detalle": "Se discute reemplazar los conteos por embeddings o densidades y añadir bonos de exploración a las actualizaciones de Q-learning en el caso model-free.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4218,
+   "fin_s": 4563
+  },
+  {
+   "inicio": "1:16:03",
+   "tema": "Resultados empíricos en Montezuma's Revenge",
+   "detalle": "Se muestran resultados de un agente DQN con bonus de exploración frente a e-greedy en Montezuma's Revenge, donde el bonus avanza mucho más.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4563,
+   "fin_s": 4596
+  },
+  {
+   "inicio": "1:16:36",
+   "tema": "Thompson sampling profundo: bootstrap DQN y regresión bayesiana",
+   "detalle": "Se presentan bootstrap DQN y una capa de regresión lineal bayesiana sobre embeddings como formas de incertidumbre en redes profundas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4596,
+   "fin_s": 4723
+  },
+  {
+   "inicio": "1:18:43",
+   "tema": "Resumen de la sección y adelanto de meta-learning",
+   "detalle": "Se listan los conceptos a dominar (exploración vs explotación, criterios PAC y regret) y se anuncia que la próxima clase trata meta-learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4723,
+   "fin_s": 4757
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

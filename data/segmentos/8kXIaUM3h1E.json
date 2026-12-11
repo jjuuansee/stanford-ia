@@ -1,0 +1,218 @@
+{
+ "resumen": "Eshed Margalit, ML scientist de Noetik, presenta cómo usar aprendizaje multimodal y transformers para construir world models de biología tumoral. Muestra modelos que combinan expresión génica espacial, imágenes H&E y proteínas para simular el efecto de fármacos y priorizar tratamientos. Cierra con las limitaciones de los datos de pacientes y las preguntas abiertas sobre privacidad, validación y agentes científicos.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Transformers y atención",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "world models",
+  "aprendizaje multimodal",
+  "contrastive learning (CLIP, ImageBind)",
+  "cross-attention",
+  "adaptive LayerNorm",
+  "masked autoencoders",
+  "spatial transcriptomics",
+  "H&E y immunofluorescence",
+  "simulación contrafactual y knockouts sintéticos",
+  "sparse autoencoders",
+  "inmunoterapia contra el cáncer",
+  "privacidad de datos hospitalarios (HIPAA)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Presentación del speaker y agenda de la charla",
+   "detalle": "Se presenta el speaker, su formación en neurociencia computacional y el plan de la charla en tres partes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Marco conceptual: world models multimodales",
+   "detalle": "Se define el world model como simulador del estado futuro del mundo y se explica por qué la percepción combina varias modalidades.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 284,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Traducción vs desambiguación entre modalidades",
+   "detalle": "Se distinguen dos razones para combinar modalidades: traducir información entre ellas o resolver ambigüedades que una sola no puede aclarar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 446,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Espacios de embedding conjuntos (CLIP, ImageBind)",
+   "detalle": "Se explica el aprendizaje contrastivo que alinea imagen y texto, y su extensión a varias modalidades en ImageBind.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 601,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Fusión temprana, cross-attention y tokens",
+   "detalle": "Se repasan las opciones de fusión: concatenación directa, cross-attention entre streams y agregar tokens de otra modalidad a la secuencia, como en DALL-E 1.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 822,
+   "fin_s": 1171
+  },
+  {
+   "inicio": "19:31",
+   "tema": "Adaptive LayerNorm y preguntas sobre fusión",
+   "detalle": "Se muestra cómo un condicionamiento se proyecta a parámetros de escala y shift de la LayerNorm, seguido de preguntas sobre esa técnica.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1171,
+   "fin_s": 1266
+  },
+  {
+   "inicio": "21:06",
+   "tema": "Por qué los transformers sirven para investigación del cáncer",
+   "detalle": "Se argumenta que los transformers escalan bien, se adaptan a distintos tipos de datos y facilitan combinar mediciones heterogéneas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1266,
+   "fin_s": 1357
+  },
+  {
+   "inicio": "22:37",
+   "tema": "Inmunoterapia y el cáncer como world model",
+   "detalle": "Se resume la base de la inmunoterapia y se plantea simular qué pasaría si un paciente recibe un fármaco determinado.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1357,
+   "fin_s": 1512
+  },
+  {
+   "inicio": "25:12",
+   "tema": "Datos de tejido: H&E, proteínas y spatial transcriptomics",
+   "detalle": "Se describe cómo se obtienen y alinean las muestras de tumor, con H&E, inmunofluorescencia de 16 proteínas, transcriptómica espacial y secuenciación genética.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1512,
+   "fin_s": 1877
+  },
+  {
+   "inicio": "31:17",
+   "tema": "Masked autoencoders sobre expresión génica celular",
+   "detalle": "Se explica el modelo de masked autoencoder que predice genes enmascarados en cada célula, con un enmascaramiento de más del 90% de los tokens.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1877,
+   "fin_s": 2292
+  },
+  {
+   "inicio": "38:12",
+   "tema": "Masking, contexto espacial y simulaciones contrafactuales",
+   "detalle": "Se explica por qué se usa masking alto, cómo se incorpora el contexto espacial de vecinos y cómo se simulan knockouts sintéticos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2292,
+   "fin_s": 2480
+  },
+  {
+   "inicio": "41:20",
+   "tema": "Escala de datos y uso de datos sintéticos",
+   "detalle": "Se discute si los 8.000 pacientes alcanzan para cubrir la diversidad biológica y si los datos sintéticos ayudan.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2480,
+   "fin_s": 2608
+  },
+  {
+   "inicio": "43:28",
+   "tema": "Traducción de H&E a expresión génica (OCTO)",
+   "detalle": "Se presenta el modelo OCTO que predice la expresión de 1.000 genes a partir solo de la morfología H&E, con evaluación frente a marcadores tumorales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2608,
+   "fin_s": 2924
+  },
+  {
+   "inicio": "48:44",
+   "tema": "Agrupamiento de pacientes y modelo de proteínas",
+   "detalle": "Se muestra cómo las predicciones de pacientes agrupadas recuperan mutaciones genéticas, y cómo un modelo similar predice imágenes de proteínas con tokens extra.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2924,
+   "fin_s": 3079
+  },
+  {
+   "inicio": "51:19",
+   "tema": "Simulación contrafactual del efecto de un fármaco",
+   "detalle": "Se comparan dos escenarios hipotéticos, subir o bajar un gen, y se mide el efecto en un marcador de inmunogenicidad tumoral.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3079,
+   "fin_s": 3204
+  },
+  {
+   "inicio": "53:24",
+   "tema": "Blogs de Noetik y modelado sobre puntos de RNA crudo",
+   "detalle": "Se comparten los blogs de investigación y se describe un modelo que trabaja directamente sobre la nube de puntos de transcritos sin asignarlos a células.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3204,
+   "fin_s": 3335
+  },
+  {
+   "inicio": "55:35",
+   "tema": "Interpretabilidad con sparse autoencoders",
+   "detalle": "Se muestra cómo los sparse autoencoders extraen conceptos recurrentes del modelo y permiten segmentación semántica para biólogos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3335,
+   "fin_s": 3400
+  },
+  {
+   "inicio": "56:40",
+   "tema": "Desafíos abiertos del world model tumoral",
+   "detalle": "Se plantea que falta integrar escalas y modalidades y definir tareas de entrenamiento que aprendan biología específica de cada paciente.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3400,
+   "fin_s": 3493
+  },
+  {
+   "inicio": "58:13",
+   "tema": "Privacidad y datos aislados en hospitales",
+   "detalle": "Se discuten caminos para usar datos protegidos por HIPAA: métodos abiertos, servicios seguros y asociaciones formales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3493,
+   "fin_s": 3619
+  },
+  {
+   "inicio": "1:00:19",
+   "tema": "Otras capas de datos y limitación de los snapshots",
+   "detalle": "Se responde sobre AlphaFold y otras capas de datos, y se explica que los datos vienen de tejido enfermo y faltan muestras de sistemas sanos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3619,
+   "fin_s": 3808
+  },
+  {
+   "inicio": "1:03:28",
+   "tema": "Modelo de negocio de Noetik y validación in vivo",
+   "detalle": "Se explica que Noetik es full stack, con datos, ML y biólogos propios, y que el modelo sugiere experimentos en ratones y reanálisis de ensayos fallidos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3808,
+   "fin_s": 3934
+  },
+  {
+   "inicio": "1:05:34",
+   "tema": "Ensayos clínicos y el rol futuro de los modelos",
+   "detalle": "Se responde si la IA reemplazará los ensayos clínicos y se plantea que la seguridad en humanos seguirá siendo necesaria.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3934,
+   "fin_s": 3966
+  },
+  {
+   "inicio": "1:06:06",
+   "tema": "Priorización de experimentos y agentes científicos",
+   "detalle": "Se discute cómo elegir qué simular primero, con expertos del dominio y LLMs con herramientas como posibles agentes científicos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3966,
+   "fin_s": 4062
+  },
+  {
+   "inicio": "1:07:42",
+   "tema": "Prevención del cáncer, agentes y cierre",
+   "detalle": "Se responde sobre prevención y vacunas, la velocidad de los agentes para experimentos y se cierra con agradecimientos a la charla.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4062,
+   "fin_s": 4262
+  }
+ ],
+ "modelo": "haiku"
+}

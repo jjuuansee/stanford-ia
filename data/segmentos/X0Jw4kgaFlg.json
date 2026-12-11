@@ -1,0 +1,122 @@
+{
+ "resumen": "Clase de CS224N sobre la matemática detrás del entrenamiento de redes neuronales. Se trabaja con un ejemplo de named entity recognition, se derivan gradientes a mano con cálculo matricial y se explica el algoritmo de backpropagation sobre grafos computacionales, con un chequeo numérico de gradientes al final.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Probabilidad, estadística y matemática",
+  "NLP y embeddings",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "regla de la cadena",
+  "Jacobiano",
+  "convención de forma (shape convention)",
+  "gradiente local y upstream gradient",
+  "grafo computacional",
+  "forward propagation",
+  "named entity recognition",
+  "ventana de word vectors",
+  "stochastic gradient descent",
+  "diferenciación automática",
+  "diferencias finitas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: entregas, assignment 2 y próximas clases",
+   "detalle": "Se recuerda la entrega del assignment 1, se anuncia el assignment 2 y se mencionan los materiales de apoyo, la clase de dependency parsing y el tutorial de PyTorch.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Named entity recognition con una ventana de word vectors",
+   "detalle": "Se presenta NER como tarea de ejemplo y se describe un clasificador simple que concatena word vectors de una ventana, aplica una capa oculta y una logística.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 315,
+   "fin_s": 630
+  },
+  {
+   "inicio": "10:30",
+   "tema": "Objetivo del entrenamiento: SGD sobre parámetros y embeddings",
+   "detalle": "Se define la pérdida del clasificador y la actualización por gradiente descendente estocástico, que modifica tanto los pesos como los word vectors.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 630,
+   "fin_s": 795
+  },
+  {
+   "inicio": "13:15",
+   "tema": "Cálculo matricial: derivadas, gradientes y Jacobianos",
+   "detalle": "Se repasan derivadas de una variable, gradientes y Jacobianos para funciones de vectores y matrices, y cómo se combinan con la regla de la cadena.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 795,
+   "fin_s": 1602
+  },
+  {
+   "inicio": "26:42",
+   "tema": "Gradiente de la score respecto de b",
+   "detalle": "Se descompone la red en funciones simples, se aplica la regla de la cadena con Jacobianos y se introduce el error local delta para calcular ds/db.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1602,
+   "fin_s": 2139
+  },
+  {
+   "inicio": "35:39",
+   "tema": "Gradiente respecto de W y convención de forma",
+   "detalle": "Se reutiliza delta para calcular ds/dW y se explica por qué los gradientes se expresan con la misma forma que los parámetros para poder aplicar SGD.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2139,
+   "fin_s": 2805
+  },
+  {
+   "inicio": "46:45",
+   "tema": "Backpropagation y grafos computacionales",
+   "detalle": "Se introduce backpropagation como aplicación eficiente de la regla de la cadena sobre grafos, con forward propagation para calcular valores y backward para enviar gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2805,
+   "fin_s": 3257
+  },
+  {
+   "inicio": "54:17",
+   "tema": "Ejemplo numérico de backprop con suma, max y producto",
+   "detalle": "Se evalúa f(x,y,z) = (x+y)·max(y,z) paso a paso y se interpreta cómo la suma distribuye, el max enruta y el producto intercambia gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3257,
+   "fin_s": 3881
+  },
+  {
+   "inicio": "64:41",
+   "tema": "Reutilizar derivadas y orden topológico del grafo",
+   "detalle": "Se explica por qué hay que evitar cálculos repetidos al obtener varios gradientes y cómo el algoritmo recorre el grafo en orden topológico y en orden inverso.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3881,
+   "fin_s": 4342
+  },
+  {
+   "inicio": "72:22",
+   "tema": "Diferenciación automática y frameworks como PyTorch",
+   "detalle": "Se compara la diferenciación simbólica con la automática, se menciona la historia de Theano y se describe cómo los frameworks automatizan el backward con derivadas locales escritas a mano.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4342,
+   "fin_s": 4630
+  },
+  {
+   "inicio": "77:10",
+   "tema": "Chequeo de gradientes con diferencias finitas",
+   "detalle": "Se muestra cómo verificar gradientes con una aproximación numérica de dos lados, con sus ventajas para depurar y sus límites por el costo computacional.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4630,
+   "fin_s": 4790
+  },
+  {
+   "inicio": "79:50",
+   "tema": "Cierre: backprop, frameworks y redes recurrentes",
+   "detalle": "Se resume que backpropagation aplica la regla de la cadena en el grafo, se sugiere aprender los detalles aunque los frameworks lo hagan solos y se anticipan los problemas de gradiente en modelos recurrentes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4790,
+   "fin_s": 4949
+  }
+ ],
+ "modelo": "haiku"
+}

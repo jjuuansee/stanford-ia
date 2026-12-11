@@ -1,0 +1,144 @@
+{
+ "resumen": "Clase de CS221 sobre juegos de dos jugadores. Primero se usa TD learning y self-play para aprender la función de evaluación (con ejemplos históricos como Samuel, TD-Gammon y AlphaGo Zero), y después se pasa a juegos simultáneos: estrategias mixtas, el minimax theorem de von Neumann y los Nash equilibria en juegos de suma no cero como el dilema del prisionero.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "minimax",
+  "alpha-beta pruning",
+  "evaluation function",
+  "TD learning",
+  "SARSA",
+  "self-play",
+  "value network",
+  "simultaneous games",
+  "mixed strategy",
+  "minimax theorem",
+  "Nash equilibrium",
+  "dilema del prisionero"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de minimax y evaluation functions",
+   "detalle": "Se repasan minimax, alpha-beta pruning y las evaluation functions manuales, y se plantea la pregunta de si se puede aprender la evaluation function con reinforcement learning.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Repaso de valores V y Q, y SARSA",
+   "detalle": "Se recuerdan V pi y Q pi, el update de SARSA con bootstrapping y cómo se lee una policy a partir de Q-values.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 193,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "Por qué V alcanza en juegos y por qué usar RL",
+   "detalle": "En juegos las transiciones son conocidas, así que desde V se puede leer la policy; se usa RL por el tamaño exponencial del espacio de estados y la function approximation.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 551,
+   "fin_s": 874
+  },
+  {
+   "inicio": "14:34",
+   "tema": "TD learning con function approximation",
+   "detalle": "Se define TD learning como el análogo de SARSA para V pi, con target bootstrapped, squared loss y gradiente sin diferenciar a través del target.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 874,
+   "fin_s": 1190
+  },
+  {
+   "inicio": "19:50",
+   "tema": "Implementación de TD learning y resumen",
+   "detalle": "Se muestra el código en el problema del tram, cómo se obtiene la policy desde V y por qué el algoritmo es on-policy y usa bootstrapping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1190,
+   "fin_s": 1444
+  },
+  {
+   "inicio": "24:04",
+   "tema": "TD learning para juegos y self-play",
+   "detalle": "Agente y oponente comparten la misma value function: el agente hace argmax y el oponente argmin sobre los estados sucesores.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1444,
+   "fin_s": 1603
+  },
+  {
+   "inicio": "26:43",
+   "tema": "Ejemplo: Backgammon y features del estado",
+   "detalle": "Se explican las reglas de Backgammon, el rol de los dados como policy fija y cómo se convierte el tablero en un feature vector para una value function lineal o un MLP.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1603,
+   "fin_s": 1982
+  },
+  {
+   "inicio": "33:02",
+   "tema": "Historia: Samuel, TD-Gammon y AlphaGo Zero",
+   "detalle": "Recorrido por ejemplos históricos de aprendizaje por self-play, con cada vez menos ingeniería de features y más datos y cómputo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1982,
+   "fin_s": 2271
+  },
+  {
+   "inicio": "37:51",
+   "tema": "Juegos simultáneos y two-finger Morra",
+   "detalle": "Se introducen los juegos simultáneos de suma cero, donde el game tree ya no sirve, junto con el payoff matrix y las estrategias puras y mixtas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2271,
+   "fin_s": 2672
+  },
+  {
+   "inicio": "44:32",
+   "tema": "Valor del juego y práctica en parejas",
+   "detalle": "Se define el valor del juego para dos mixed strategies, se calculan ejemplos numéricos y los estudiantes juegan a Morra.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2672,
+   "fin_s": 2961
+  },
+  {
+   "inicio": "49:21",
+   "tema": "Quién juega primero: estrategias puras y mixtas",
+   "detalle": "Se analiza el efecto de ir primero o segundo, y se ve que quien va segundo nunca necesita randomizar.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2961,
+   "fin_s": 3382
+  },
+  {
+   "inicio": "56:22",
+   "tema": "Resolver el minimax con mixed strategies",
+   "detalle": "Se calcula la estrategia óptima de A (p = 7/12) igualando los payoffs de las dos respuestas puras de B, con valor del juego de -1/12.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3382,
+   "fin_s": 3733
+  },
+  {
+   "inicio": "1:02:13",
+   "tema": "Minimax theorem de von Neumann",
+   "detalle": "Con mixed strategies ir primero o segundo da el mismo valor, se calcula con linear programming y revelar la estrategia óptima no perjudica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3733,
+   "fin_s": 3966
+  },
+  {
+   "inicio": "1:06:06",
+   "tema": "Juegos de suma no cero y dilema del prisionero",
+   "detalle": "Se presentan los juegos no zero-sum, el dilema del prisionero y el concepto de Nash equilibrium con el teorema de existencia de Nash.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3966,
+   "fin_s": 4338
+  },
+  {
+   "inicio": "1:12:18",
+   "tema": "Resumen y cierre del bloque de juegos",
+   "detalle": "Se contrastan el minimax theorem y los Nash equilibria, se recomienda un curso de teoría de juegos y se anuncia la próxima unidad de Bayesian networks.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4338,
+   "fin_s": 4428
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,129 @@
+{
+ "resumen": "Chris Potts presenta DynaSent, un dataset de análisis de sentimiento de unas 122.000 oraciones en dos rondas, construido con un proceso de adversarial data creation con el modelo en el circuito (model in the loop). Explica cómo se cosecharon las oraciones de Yelp, cómo se validaron con crowd workers, cómo se usan las etiquetas distribucionales y mayoritarias, y por qué la categoría neutral de este dataset difiere de la de otros benchmarks. Cierra señalando que es un benchmark evolutivo y que el equipo planea lanzar nuevas rondas.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Análisis de sentimiento supervisado",
+  "DynaSent",
+  "Adversarial data creation con model in the loop",
+  "Dynabench",
+  "Model 0 y Model 1 (RoBERTa fine-tuned)",
+  "Etiquetas distribucionales vs. etiqueta mayoritaria",
+  "Acuerdo entre anotadores y baseline humano (F1 pareado)",
+  "Categoría neutral vs. mixed sentiment",
+  "Stanford Sentiment Treebank",
+  "Condición de prompt para crowd workers",
+  "Ejemplos adversariales",
+  "Benchmark evolutivo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la serie y motivación del dataset",
+   "detalle": "Potts presenta DynaSent como video opcional de la serie y explica por qué puede servir para el assignment y el bake-off.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Visión general: tamaño, rondas y etiquetas",
+   "detalle": "Describe el dataset de unas 122.000 oraciones, sus dos rondas, las cinco etiquetas gold por oración y el paper asociado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 35,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Pipeline general: Model 0, Model 1 y validación",
+   "detalle": "Recorre el flujo completo: Model 0 cosecha oraciones difíciles, los humanos las validan y Model 1 se entrena con la ronda 1 para generar la ronda 2 adversarial.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 100,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Ronda 1: Model 0 y cosecha de reseñas de Yelp",
+   "detalle": "Explica los datos de entrenamiento y el rendimiento de Model 0 en benchmarks externos, y la heurística para muestrear oraciones de Yelp con estrellas que contradicen al modelo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 194,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Interfaz de validación y categorías de etiqueta",
+   "detalle": "Muestra la interfaz de validación y las cuatro opciones que tenían los anotadores: positive, negative, no sentiment y mixed sentiment.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 288,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Entrenamiento distribucional vs. etiqueta mayoritaria",
+   "detalle": "Explica cómo repetir cada oración según sus cinco etiquetas para simular una distribución sobre labels, y cómo se define la etiqueta mayoritaria con al menos tres de cinco votos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 318,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Estadísticas de ronda 1 y baseline humano",
+   "detalle": "Presenta los tamaños de train, dev y test, el 47% de ejemplos adversariales para Model 0 y el baseline humano de 88% calculado con F1 pareado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 382,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Ejemplos y discrepancia en la categoría neutral",
+   "detalle": "Muestra ejemplos de confusión de Model 0 y argumenta que su neutral mezcla casos mixed y de alta incertidumbre, por lo que DynaSent captura mejor la neutralidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 475,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Ronda 2: Model 1 y reponderación del entrenamiento",
+   "detalle": "Describe cómo se entrenó Model 1 con upsampling de SST y de los datos distribucionales de ronda 1 para priorizar el dataset propio.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 574,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Trade-off de rendimiento en benchmarks externos",
+   "detalle": "Muestra que Model 1 mejora en DynaSent pero baja en Yelp, Amazon y otros benchmarks fijos, lo que atribuye a cambios en la semántica de las etiquetas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 638,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Condición de prompt en la interfaz de Dynabench",
+   "detalle": "Explica que los workers partían de una oración real de Yelp para modificarla, lo que produjo oraciones más diversas y realistas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 702,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Resultados de ronda 2 y baseline humano",
+   "detalle": "Reporta que los workers engañaron a Model 1 solo el 19% de las veces, los tamaños de los splits y un baseline humano de unos 90 con casi la mitad de los anotadores sin desacuerdos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 732,
+   "fin_s": 826
+  },
+  {
+   "inicio": "13:46",
+   "tema": "Cierre: neutralidad y benchmark evolutivo",
+   "detalle": "Resume el corrimiento de la categoría neutral hacia una noción más alineada con el sentido real y anuncia que se lanzarán nuevas rondas si hay progreso en las actuales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 826,
+   "fin_s": 864
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

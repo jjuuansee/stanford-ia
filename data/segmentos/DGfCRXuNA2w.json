@@ -1,0 +1,162 @@
+{
+ "resumen": "La clase explica por qué el pretraining cambió el NLP. Primero muestra cómo tokenizar con subwords para evitar el problema del UNK, y después presenta el paradigma de preentrenar con language modeling o reconstrucción de texto y luego hacer fine-tuning. Recorre las tres familias de modelos (encoders como BERT, encoder-decoders como T5 y decoders como GPT) y cierra con in-context learning, chain-of-thought y los límites y sesgos de los modelos grandes.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "NLP y embeddings",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Subword tokenization (BPE)",
+  "Problema del token UNK",
+  "Contextual embeddings vs word2vec",
+  "Pretraining + fine-tuning",
+  "Language modeling",
+  "Masked language modeling (BERT)",
+  "Span corruption (T5)",
+  "Decoders y GPT",
+  "In-context learning",
+  "Chain-of-thought prompting",
+  "Parameter-efficient fine-tuning (prompt/prefix tuning, LoRA)",
+  "Scaling laws (Chinchilla)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y logística del curso",
+   "detalle": "Se repasan la fecha de entrega de las project proposals y la relación entre esta clase, la de self-attention y el assignment 5.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Subword tokenization y el problema del vocabulario",
+   "detalle": "Se explica por qué un vocabulario finito genera UNKs y cómo el algoritmo de subwords (BPE) construye el vocabulario combinando caracteres frecuentes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 136,
+   "fin_s": 891
+  },
+  {
+   "inicio": "14:51",
+   "tema": "De word2vec al pretraining con contexto",
+   "detalle": "Se contrastan los embeddings estáticos de word2vec con representaciones contextuales, y se muestra cómo predecir texto enmascarado enseña sintaxis, semántica y sentimiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 891,
+   "fin_s": 1806
+  },
+  {
+   "inicio": "30:06",
+   "tema": "Por qué funciona pretraining más fine-tuning",
+   "detalle": "Se discute la intuición de que el fine-tuning parte de theta hat y se mantiene cerca de buenos parámetros, y por qué el texto sin etiquetar supera en escala a los datos etiquetados.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1806,
+   "fin_s": 2153
+  },
+  {
+   "inicio": "35:53",
+   "tema": "Encoders y masked language modeling con BERT",
+   "detalle": "Se presentan las tres familias de modelos y, dentro de los encoders, cómo BERT enmascara el 15% de los tokens y reconstruye las palabras con contexto bidireccional.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2153,
+   "fin_s": 2664
+  },
+  {
+   "inicio": "44:24",
+   "tema": "Next sentence prediction, benchmarks e impacto de BERT",
+   "detalle": "Se explica la tarea de next sentence prediction, por qué después resultó innecesaria, y cómo BERT superó a los modelos especializados por tarea en los benchmarks de NLP.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2664,
+   "fin_s": 3009
+  },
+  {
+   "inicio": "50:09",
+   "tema": "Uso del encoder en tareas downstream y límites de BERT",
+   "detalle": "Se muestra cómo reemplazar la cabeza de predicción por un clasificador lineal, cuánto cuesta BERT, por qué no sirve para generar texto y las mejoras de span masking y RoBERTa.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3009,
+   "fin_s": 3321
+  },
+  {
+   "inicio": "55:21",
+   "tema": "Parameter-efficient fine-tuning: prompt tuning y LoRA",
+   "detalle": "Se presentan técnicas que congelan los pesos preentrenados y entrenan pocos parámetros, como prefix/prompt tuning y las matrices de bajo rango de LoRA.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3321,
+   "fin_s": 3509
+  },
+  {
+   "inicio": "58:29",
+   "tema": "Encoder-decoders y span corruption con T5",
+   "detalle": "Se explica span corruption como objetivo generativo para encoder-decoders, y cómo T5 llega a responder preguntas de trivia usando conocimiento latente de su preentrenamiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3509,
+   "fin_s": 3761
+  },
+  {
+   "inicio": "1:02:41",
+   "tema": "Decoders y el modelo GPT-2",
+   "detalle": "Se describen los decoders como language models con atención causal, cómo se usan para NLI concatenando las frases y cómo GPT-2 mejora la generación de texto coherente.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3761,
+   "fin_s": 3988
+  },
+  {
+   "inicio": "1:06:28",
+   "tema": "GPT-3 y el aprendizaje in-context",
+   "detalle": "Se muestra cómo GPT-3 resuelve tareas como traducción o suma solo con ejemplos en el prompt, sin fine-tuning, y se discuten las capacidades emergentes y sus límites.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3988,
+   "fin_s": 4243
+  },
+  {
+   "inicio": "1:10:43",
+   "tema": "Escalado de modelos y costo de entrenamiento",
+   "detalle": "Se analiza la relación entre parámetros y tokens de entrenamiento, y por qué Chinchilla, con menos parámetros pero más datos, superó a GPT-3.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4243,
+   "fin_s": 4308
+  },
+  {
+   "inicio": "1:11:48",
+   "tema": "Chain-of-thought prompting",
+   "detalle": "Se explica cómo mostrar pasos intermedios en los ejemplos del prompt mejora la respuesta final, usando la salida del modelo como scratchpad.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4308,
+   "fin_s": 4431
+  },
+  {
+   "inicio": "1:13:51",
+   "tema": "Qué aprende el pretraining y sus sesgos",
+   "detalle": "Se resumen las capacidades que surgen del pretraining, como trivia, sintaxis y razonamiento, junto con los sesgos de racismo y sexismo que también aprende.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4431,
+   "fin_s": 4493
+  },
+  {
+   "inicio": "1:14:53",
+   "tema": "Preguntas sobre programación y GitHub Copilot",
+   "detalle": "Se responde si GPT-3 sirve para tareas de programación y se conecta con los sistemas de código basados en language modeling, como GitHub Copilot.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4493,
+   "fin_s": 4556
+  },
+  {
+   "inicio": "1:15:56",
+   "tema": "Continued pretraining antes del fine-tuning",
+   "detalle": "Se propone una tercera etapa de language modeling sobre el texto de la tarea sin etiquetas, antes del fine-tuning final, y se cita el paper Don't Stop Pretraining.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4556,
+   "fin_s": 4650
+  },
+  {
+   "inicio": "1:17:30",
+   "tema": "Tareas no vistas y cierre de la clase",
+   "detalle": "Se discute si un modelo preentrenado puede resolver tareas que no vio, combinando piezas aprendidas, y se cierra la clase con preguntas finales.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4650,
+   "fin_s": 4726
+  }
+ ],
+ "modelo": "haiku"
+}

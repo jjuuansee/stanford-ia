@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de Stanford CS336 sobre paralelismo multi-máquina para entrenar modelos grandes: jerarquía de hardware y operaciones colectivas, data parallelism (ZeRO/FSDP), model parallelism (pipeline y tensor), sequence parallelism para activaciones, y cómo combinarlos en 3D/4D parallelism con ejemplos reales (Megatron, DeepSeek, Llama 3, Gemma 2).",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "all-reduce",
+  "reduce-scatter y all-gather",
+  "data parallelism",
+  "ZeRO stages 1-3",
+  "FSDP",
+  "pipeline parallelism",
+  "pipeline bubble",
+  "tensor parallelism",
+  "sequence parallelism",
+  "activation recomputation",
+  "3D parallelism",
+  "batch size como recurso"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación del multi-machine parallelism",
+   "detalle": "Por qué un solo GPU no alcanza en compute ni memoria, y la jerarquía de hardware (NVLink dentro del nodo, InfiniBand entre nodos).",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Operaciones colectivas de comunicación",
+   "detalle": "All-reduce, broadcast, reduce, all-gather y reduce-scatter, y la equivalencia all-reduce = reduce-scatter + all-gather.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 284,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Topologías: GPU vs TPU",
+   "detalle": "Comparación entre la red all-to-all de GPUs (hasta 256) y la malla toroidal de TPUs, y los objetivos de escalado lineal de memoria y compute.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 503,
+   "fin_s": 753
+  },
+  {
+   "inicio": "12:33",
+   "tema": "Tres ejes de paralelismo y data parallelism naive",
+   "detalle": "Panorama de data, model y activation parallelism, y el costo de SGD distribuido con all-reduce de gradientes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 753,
+   "fin_s": 971
+  },
+  {
+   "inicio": "16:11",
+   "tema": "Memoria del optimizer y ZeRO stage 1",
+   "detalle": "Se desglosan los 16 bytes por parámetro y se muestra cómo shardear el estado de Adam sin costo extra de comunicación.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 971,
+   "fin_s": 1637
+  },
+  {
+   "inicio": "27:17",
+   "tema": "ZeRO stage 2: sharding de gradientes",
+   "detalle": "Reducir los gradientes capa por capa durante el backward para nunca instanciar el gradiente completo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1637,
+   "fin_s": 1800
+  },
+  {
+   "inicio": "30:00",
+   "tema": "ZeRO stage 3 / FSDP y overlap",
+   "detalle": "Sharding de parámetros con all-gather bajo demanda, costo de 3x y cómo se oculta la comunicación solapándola con el cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1800,
+   "fin_s": 2295
+  },
+  {
+   "inicio": "38:15",
+   "tema": "Resumen de ZeRO y límite del batch size",
+   "detalle": "Modelos que entran con cada stage, y por qué el batch size es un recurso finito (critical batch size) que limita data parallel.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2295,
+   "fin_s": 2707
+  },
+  {
+   "inicio": "45:07",
+   "tema": "Pipeline parallelism y el bubble",
+   "detalle": "Cortar el modelo por capas, el bubble de utilización, micro-batches y cuándo conviene usarlo en enlaces lentos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2707,
+   "fin_s": 3085
+  },
+  {
+   "inicio": "51:25",
+   "tema": "Zero bubble pipelining",
+   "detalle": "Separar el backward de activaciones (B) del de pesos (W) para rellenar los bubbles, con su enorme complejidad de implementación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3085,
+   "fin_s": 3336
+  },
+  {
+   "inicio": "55:36",
+   "tema": "Tensor parallelism",
+   "detalle": "Partir las matrices en submatrices con all-reduce en forward y backward, y por qué se limita a 8 GPUs dentro de un nodo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3336,
+   "fin_s": 3805
+  },
+  {
+   "inicio": "1:03:25",
+   "tema": "Memoria de activaciones y sequence parallelism",
+   "detalle": "Fórmula de activación por capa, y cómo shardear LayerNorm y dropout por secuencia junto con recomputation para reducirla.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3805,
+   "fin_s": 4277
+  },
+  {
+   "inicio": "1:11:17",
+   "tema": "Context parallel y expert parallelism",
+   "detalle": "Ring attention para secuencias largas y expert parallelism para MoE como variante de tensor parallel.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4277,
+   "fin_s": 4401
+  },
+  {
+   "inicio": "1:13:21",
+   "tema": "Tabla comparativa y trade-offs de recursos",
+   "detalle": "Comparación de DDP, FSDP, pipeline y tensor parallel según memoria, ancho de banda y batch size, con el diagrama del TPU book.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4401,
+   "fin_s": 4621
+  },
+  {
+   "inicio": "1:17:01",
+   "tema": "Regla práctica de 3D/4D parallelism",
+   "detalle": "Receta: tensor parallel hasta el nodo, luego pipeline o ZeRO 3 para que entre el modelo, data parallel para el resto y gradient accumulation.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4621,
+   "fin_s": 4744
+  },
+  {
+   "inicio": "1:19:04",
+   "tema": "Megatron: ablations de paralelismo",
+   "detalle": "Tabla de configuraciones de 1.7B a 1T parámetros, escalado lineal de flops y activation recomputation.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4744,
+   "fin_s": 4873
+  },
+  {
+   "inicio": "1:21:13",
+   "tema": "Casos reales y fallas de hardware",
+   "detalle": "Estrategias de OLMo, DeepSeek, Yi, Llama 3 y Gemma 2, más fallas de GPU y corrupción silenciosa de datos al escalar.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4873,
+   "fin_s": 5082
+  }
+ ],
+ "modelo": "sonnet"
+}

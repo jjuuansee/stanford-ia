@@ -1,0 +1,177 @@
+{
+ "resumen": "Clase 3 de CS193T sobre cómo gestionar la memoria y el contexto de la IA: preferencias guardadas, memorias automáticas entre chats, RAG, Skills y Gems. También se ven la retención estratégica de información y la vulnerabilidad de prompt injection cuando el modelo incorpora documentos de la web a la context window.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Seguridad, interpretabilidad y robustez",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "context window",
+  "system prompt",
+  "memoria entre chats",
+  "preferencias personalizadas",
+  "RAG",
+  "context rot",
+  "knowledge conflicts",
+  "Skills y Gems",
+  "strategic withholding",
+  "prompt injection",
+  "red teaming",
+  "conectores y agentes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y herramientas de la clase",
+   "detalle": "Se presentan las herramientas que se usarán (ChatGPT, Claude Cowork, Gemini, Gemini notebook) y el tema de la clase: memoria y contexto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Guardar preferencias en ChatGPT",
+   "detalle": "Cómo configurar la personalización en ChatGPT (tono, emoji, headers) y un campo libre que funciona como parte del system prompt.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 66,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "System prompt de Claude e instrucciones propias",
+   "detalle": "Se analiza el pasaje del system prompt de Claude sobre formato y se muestra cómo sobrescribirlo con las instrucciones personalizadas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 199,
+   "fin_s": 396
+  },
+  {
+   "inicio": "06:36",
+   "tema": "Memoria automática entre chats",
+   "detalle": "ChatGPT, Claude y Gemini extraen información de tus chats y la inyectan en nuevos contextos; se puede inspeccionar y desactivar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 396,
+   "fin_s": 557
+  },
+  {
+   "inicio": "09:17",
+   "tema": "Importar memorias a Gemini",
+   "detalle": "El prompt de Gemini para migrar memorias desde ChatGPT es un buen ejemplo de scope of work detallado.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 557,
+   "fin_s": 687
+  },
+  {
+   "inicio": "11:27",
+   "tema": "Qué hay dentro de la context window",
+   "detalle": "Se repasa el diagrama: system prompt, settings, memorias, documentos subidos y búsquedas web, todo como una única secuencia contigua de tokens.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 687,
+   "fin_s": 910
+  },
+  {
+   "inicio": "15:10",
+   "tema": "Privacidad del historial de chat",
+   "detalle": "Las memorias viven en el contexto y no en los weights, pero el historial podría usarse para entrenar modelos futuros; las licencias de Stanford lo impiden.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 910,
+   "fin_s": 1136
+  },
+  {
+   "inicio": "18:56",
+   "tema": "RAG como memoria externa",
+   "detalle": "Retrieval augmented generation permite usar un data store enorme y traer a la context window solo los documentos relevantes, evitando context rot.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1136,
+   "fin_s": 1262
+  },
+  {
+   "inicio": "21:02",
+   "tema": "Calidad de fuentes y conflictos de conocimiento",
+   "detalle": "El paper sobre Adaptive Chameleon y Stubborn Sloth muestra que los modelos pueden confiar de más o de menos en el RAG frente a su entrenamiento.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1262,
+   "fin_s": 1452
+  },
+  {
+   "inicio": "24:12",
+   "tema": "Discusión: ¿chameleon o sloth?",
+   "detalle": "Se debate cuándo cada comportamiento es deseable y quién decide qué es correcto, con el ejemplo de material antivacunas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1452,
+   "fin_s": 1705
+  },
+  {
+   "inicio": "28:25",
+   "tema": "Skills y Gems para tareas repetibles",
+   "detalle": "Claude Skills y Gemini Gems guardan prompts y contexto reutilizables; hay repositorios compartidos y ejemplos como el de identidad visual de Stanford.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1705,
+   "fin_s": 2124
+  },
+  {
+   "inicio": "35:24",
+   "tema": "Cómo funcionan técnicamente los Skills",
+   "detalle": "Los Skills y Gems son solo más texto en la context window, entre el system prompt y tu prompt, sin modificar weights.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2124,
+   "fin_s": 2192
+  },
+  {
+   "inicio": "36:32",
+   "tema": "Strategic withholding",
+   "detalle": "Omitir información a propósito reduce el sesgo sycophantic, permite probar si un documento se sostiene solo y preserva diversidad en brainstorming.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2192,
+   "fin_s": 2580
+  },
+  {
+   "inicio": "43:00",
+   "tema": "Costo en tokens del contexto",
+   "detalle": "Se aclara que se cobran sobre todo los output tokens, pero el chain of thought que razona sobre todo el contexto infla el consumo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2580,
+   "fin_s": 2679
+  },
+  {
+   "inicio": "44:39",
+   "tema": "Sin frontera entre system prompt y prompt",
+   "detalle": "El system prompt no vive en un espacio privilegiado, así que el usuario puede sobrescribirlo y se habla de red teaming.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2679,
+   "fin_s": 3031
+  },
+  {
+   "inicio": "50:31",
+   "tema": "Prompt injection desde documentos web",
+   "detalle": "Los documentos web traídos al contexto pueden contener instrucciones maliciosas que el modelo obedece como si fueran del usuario.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3031,
+   "fin_s": 3224
+  },
+  {
+   "inicio": "53:44",
+   "tema": "Preguntas sobre mitigaciones y conectores",
+   "detalle": "El daño real depende de los conectores (email, archivos); se discuten texto oculto, web search desactivado por defecto y diferencias entre RAG y búsqueda web.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3224,
+   "fin_s": 3546
+  },
+  {
+   "inicio": "59:06",
+   "tema": "Agentes y defensas contra prompt injection",
+   "detalle": "El riesgo crece con la IA agentic, y las empresas combaten el problema con fine-tuning y guardrails, aunque el riesgo nunca desaparece.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3546,
+   "fin_s": 3739
+  },
+  {
+   "inicio": "1:02:19",
+   "tema": "Cómo armar un RAG en la práctica",
+   "detalle": "Subir un documento al chat es un RAG rudimentario; Gemini notebook está diseñado como RAG y se usará en el tutorial.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3739,
+   "fin_s": 3800
+  }
+ ],
+ "modelo": "sonnet"
+}

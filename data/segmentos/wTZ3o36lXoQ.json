@@ -1,0 +1,169 @@
+{
+ "resumen": "Charla de DeepMind sobre Perceiver y Perceiver IO, arquitecturas que usan cross-attention sobre un conjunto pequeño de latentes para que el costo escale linealmente con el tamaño de la entrada. Se muestran resultados en ImageNet, modelado de lenguaje sin tokenizador y optical flow, con la idea de lograr modelos de propósito general para múltiples modalidades.",
+ "temas": [
+  "Transformers y atención",
+  "Visión por computadora y CNNs",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "arquitecturas de propósito general",
+  "inductive bias",
+  "complejidad cuadrática de self-attention",
+  "cross-attention con latentes",
+  "receptive field de ConvNets vs atención global",
+  "positional encodings de Fourier",
+  "weight sharing en profundidad",
+  "Perceiver IO y queries de salida",
+  "tokenización vs byte-level",
+  "masked language modeling",
+  "optical flow",
+  "modalidades múltiples"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: arquitecturas de propósito general",
+   "detalle": "Se argumenta que diseñar inductive biases a mano para cada modalidad sensorial no escala, y que conviene una arquitectura unificada tipo caja negra.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Transformers: ventajas y costo cuadrático",
+   "detalle": "Se describen los sesgos generales de los transformers (no localidad, posición como feature) y el problema de escalado cuadrático en input y profundidad.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 163,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Localidad de ConvNets vs atención global",
+   "detalle": "Se analiza qué inputs pueden verse entre sí según la profundidad, mostrando que en ResNet-50 los píxeles de los bordes nunca interactúan.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 288,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Idea central de Perceiver: latentes y cross-attention",
+   "detalle": "Se reemplaza la self-attention sobre la entrada por cross-attention contra un array latente aprendido, logrando complejidad lineal en el input.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 475,
+   "fin_s": 730
+  },
+  {
+   "inicio": "12:10",
+   "tema": "Preguntas sobre latentes y cross-attention",
+   "detalle": "Se aclara que solo la query se reemplaza por latentes aprendidos, por qué la matriz se vuelve rectangular y cómo se asignan los puntos a los clusters.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 730,
+   "fin_s": 976
+  },
+  {
+   "inicio": "16:16",
+   "tema": "Arquitectura: latent transformer, cross-attends y weight sharing",
+   "detalle": "Se explica el procesamiento en el espacio latente, los cross-attends repetidos, el weight sharing en profundidad y los encodings posicionales de Fourier 2D.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 976,
+   "fin_s": 1226
+  },
+  {
+   "inicio": "20:26",
+   "tema": "Comparación con ViT, DETR y slot attention",
+   "detalle": "Se contrasta el enfoque con Vision Transformers basados en patches y con otros trabajos que usan cross-attention en visión, como DETR y slot attention.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1226,
+   "fin_s": 1383
+  },
+  {
+   "inicio": "23:03",
+   "tema": "Preguntas sobre residuales y cross-attention",
+   "detalle": "Se discute el rol de las conexiones residuales en las cross-attention repetidas y su importancia para la estabilidad de la arquitectura.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1383,
+   "fin_s": 1604
+  },
+  {
+   "inicio": "26:44",
+   "tema": "Resultados en ImageNet y sensibilidad al orden",
+   "detalle": "Se presentan resultados comparables a ResNet-50 y ViT en ImageNet, y el experimento de ImageNet permutado para medir la dependencia de la estructura espacial.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1604,
+   "fin_s": 1762
+  },
+  {
+   "inicio": "29:22",
+   "tema": "Frecuencias de Fourier y criterio de Nyquist",
+   "detalle": "Se responde por qué las frecuencias de los encodings llegan hasta Nyquist y cómo esto evita el aliasing en la representación posicional.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1762,
+   "fin_s": 1855
+  },
+  {
+   "inicio": "30:55",
+   "tema": "Multimodalidad y encodings posicionales aprendidos",
+   "detalle": "Se explica cómo combinar video y audio con position encodings específicos por modalidad, y qué implica usar dimensionalidades distintas de posición.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1855,
+   "fin_s": 2176
+  },
+  {
+   "inicio": "36:16",
+   "tema": "Attention vs convoluciones y dominios generales",
+   "detalle": "Se debate si conviene reemplazar capas de atención por convoluciones en visión y se argumenta que el objetivo es la generalidad entre dominios.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2176,
+   "fin_s": 2394
+  },
+  {
+   "inicio": "39:54",
+   "tema": "Perceiver IO: decodificación con queries de salida",
+   "detalle": "Se describe el decoder con queries que codifican la semántica de cada punto de salida, lo que permite tareas densas, autoencoding multimodal y clasificación multitarea.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2394,
+   "fin_s": 2583
+  },
+  {
+   "inicio": "43:03",
+   "tema": "Lenguaje sin tokenizador: masked language modeling",
+   "detalle": "Se presenta el modelado de lenguaje a nivel byte, sus ventajas frente a la tokenización y la comparación con BERT en igualdad de FLOPs.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2583,
+   "fin_s": 2842
+  },
+  {
+   "inicio": "47:22",
+   "tema": "Mapas de atención y optical flow",
+   "detalle": "Se muestran patrones de atención aprendidos en texto y luego la aplicación a optical flow con un método simple que logra resultados de estado del arte.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2842,
+   "fin_s": 3191
+  },
+  {
+   "inicio": "53:11",
+   "tema": "Métricas y datasets de optical flow",
+   "detalle": "Se aclara qué son Sintel clean/final y KITTI, cómo se obtiene el ground truth en cada uno y por qué se entrena en datos sintéticos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3191,
+   "fin_s": 3317
+  },
+  {
+   "inicio": "55:17",
+   "tema": "Conclusiones: generalidad vs velocidad",
+   "detalle": "Se resume que los Perceivers funcionan como reemplazo de transformers en varios dominios, con el trade-off entre generalidad y eficiencia en dominios específicos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3317,
+   "fin_s": 3442
+  },
+  {
+   "inicio": "57:22",
+   "tema": "Preguntas finales: aplicaciones, límites y datos chicos",
+   "detalle": "Se discuten los próximos pasos, los límites con datasets pequeños, el entrenamiento multimodal conjunto y el uso con datos tabulares.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3442,
+   "fin_s": 3539
+  }
+ ],
+ "modelo": "haiku"
+}

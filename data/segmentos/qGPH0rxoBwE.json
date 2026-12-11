@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase final de CS329Z sobre agentes proactivos: IA que anticipa lo que el usuario necesita y actúa antes de que se lo pida. Recorre el ciclo perceive-model-predict-act, sistemas concretos (OpenClaw, Always-On Agent, GUM/GUMBO, LongNAP, Coco), cómo evaluarlos y los dilemas de privacidad y diseño.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Interacción humano-IA",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "agente proactivo vs reactivo",
+  "mixed-initiative systems",
+  "perceive-model-predict-act",
+  "interrupt gate",
+  "Always-On Agent",
+  "general user model (GUM)",
+  "next action prediction (LongNAP)",
+  "dual agent: observer y execution agent",
+  "contextual integrity",
+  "on-device agents",
+  "false alarm rate",
+  "user simulator / synthetic environment"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a los agentes proactivos",
+   "detalle": "Se presenta la idea de agentes que ayudan antes de que se les pida y ejemplos de sistemas de 2026 como OpenClaw.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Por qué ahora y reactivo vs proactivo",
+   "detalle": "Mejores modelos, menor costo, tool use, MCPs y memoria habilitan agentes proactivos, que se contrastan con los reactivos usando el ejemplo del email de una reunión.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 98,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Historia: modelos de usuario y mixed-initiative",
+   "detalle": "Recorrido desde la cibernética, GOMS e interface agents hasta los sistemas de iniciativa mixta de Horvitz con su tabla de utilidades y principios de diseño.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 319,
+   "fin_s": 567
+  },
+  {
+   "inicio": "09:27",
+   "tema": "Marco perceive-model-predict-act",
+   "detalle": "Se propone un marco de cuatro pasos y se agregan a la arquitectura clásica de agentes el trigger, el interrupt gate y el feedback.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 567,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "OpenClaw y arquitectura Always-On",
+   "detalle": "Se explica el setup de OpenClaw (gateway, skills, schedules, wake proxy) y el ciclo evento-sesión-memoria-permisos de un Always-On Agent.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 762,
+   "fin_s": 1077
+  },
+  {
+   "inicio": "17:57",
+   "tema": "General User Model y GUMBO",
+   "detalle": "El modelo genera propositions con confianza a partir de lo que ocurre en pantalla y habilita sugerencias proactivas, con ejemplos y estudio de usuarios.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1077,
+   "fin_s": 1365
+  },
+  {
+   "inicio": "22:45",
+   "tema": "Cuándo interrumpir: utilidad esperada",
+   "detalle": "Se formaliza la decisión de interrumpir como un trade-off de utilidad con probabilidad, beneficio y costo, estimado hoy con el user model.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1365,
+   "fin_s": 1522
+  },
+  {
+   "inicio": "25:22",
+   "tema": "Resultados del GUM y preguntas de memoria",
+   "detalle": "Evaluación con emails y usuarios reales, el caso de la mudanza a Seattle y discusión sobre propositions desactualizadas o conflictivas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1522,
+   "fin_s": 1806
+  },
+  {
+   "inicio": "30:06",
+   "tema": "Predicción de la próxima acción (LongNAP)",
+   "detalle": "Se plantea la next action prediction con retrieval, reasoning en contexto y recompensas autosupervisadas, entrenada con datos de Screenomics, y sus resultados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1806,
+   "fin_s": 2369
+  },
+  {
+   "inicio": "39:29",
+   "tema": "Preguntas: datos, privacidad y recomendadores",
+   "detalle": "Se discute el dataset, el trade-off entre utilidad y privacidad, la relación con sistemas de recomendación y el uso para simuladores de usuario.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2369,
+   "fin_s": 2657
+  },
+  {
+   "inicio": "44:17",
+   "tema": "Timing y relevancia de las sugerencias",
+   "detalle": "Se plantea cuándo conviene intervenir, el costo de interrumpir mal y la ausencia de un umbral mágico.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2657,
+   "fin_s": 2749
+  },
+  {
+   "inicio": "45:49",
+   "tema": "Evaluación de agentes proactivos",
+   "detalle": "Entornos sintéticos con simuladores de usuario, reward models, tasas de falsa alarma y métricas separadas de cuándo y cómo asistir.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2749,
+   "fin_s": 3063
+  },
+  {
+   "inicio": "51:03",
+   "tema": "Caso Coco: observer y execution agent",
+   "detalle": "Arquitectura dual con un observer local siempre activo y un execution agent bajo demanda, que aprende de reacciones, ediciones y flujo de trabajo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3063,
+   "fin_s": 3251
+  },
+  {
+   "inicio": "54:11",
+   "tema": "Privacidad y contextual integrity",
+   "detalle": "Se analizan riesgos de exposición, datos de terceros, inferencias sensibles y desvelos de información, junto con mitigaciones posibles.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3251,
+   "fin_s": 3509
+  },
+  {
+   "inicio": "58:29",
+   "tema": "Agentes on-device y cierre",
+   "detalle": "Separación entre observer local y execution agent externo en hardware, recap de la clase y preguntas abiertas sobre costo, incentivos y bystanders.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3509,
+   "fin_s": 3730
+  }
+ ],
+ "modelo": "sonnet"
+}

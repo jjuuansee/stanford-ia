@@ -1,0 +1,193 @@
+{
+ "resumen": "Irwan Bajaj y Barret Zoph, del equipo de Google Brain, presentan la idea de escalar transformers mediante sparsity: en lugar de aumentar siempre el tamaño denso del modelo, cada token se procesa con un subconjunto de experts. Explican el Switch Transformer, una versión simplificada de Mixture of Experts con routing top-1, junto con las mejoras de entrenamiento necesarias para que sea estable, y muestran resultados de escalado, paralelismo y destilación. Cierran con preguntas del público y de la moderadora sobre por qué atacar primero la sparsity y hasta dónde puede escalar.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "Mixture of Experts (MoE)",
+  "Switch Transformer",
+  "Router y routing top-1",
+  "Capacity factor y token dropping",
+  "Load balancing loss",
+  "Precisión selectiva (bfloat16 y float32 en el router)",
+  "Scaling laws",
+  "Sparse parameters vs FLOPS",
+  "Expert parallelism y model parallelism",
+  "Data parallelism y Mesh TensorFlow",
+  "Knowledge distillation a modelo denso",
+  "Adaptive computation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: escalado de modelos y scaling laws",
+   "detalle": "Se presenta la idea de sparsity como nueva dimensión de escalado, a partir de las scaling laws de OpenAI que predicen el rendimiento según tamaño y cómputo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 139
+  },
+  {
+   "inicio": "02:19",
+   "tema": "Origen y funcionamiento de Mixture of Experts",
+   "detalle": "Se explica la historia de MoE desde 1991 hasta su revisión en LSTMs, con una red gating que produce una distribución softmax sobre los experts para cada token.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 139,
+   "fin_s": 273
+  },
+  {
+   "inicio": "04:33",
+   "tema": "Switch Transformer: router con un solo expert",
+   "detalle": "Se describe cómo reemplazar las capas feedforward por capas switch, donde el router envía cada token solo al expert de mayor probabilidad.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 273,
+   "fin_s": 397
+  },
+  {
+   "inicio": "06:37",
+   "tema": "Mejoras de entrenamiento: precisión, inicialización y dropout",
+   "detalle": "Se enumeran los cambios para estabilizar el entrenamiento: precisión selectiva, una inicialización más chica, dropout alto solo en los experts y un load balancing loss.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 397,
+   "fin_s": 680
+  },
+  {
+   "inicio": "11:20",
+   "tema": "Preguntas sobre el costo de la precisión float32",
+   "detalle": "Se responde por qué mantener el router en float32 casi no afecta la velocidad, ya que es una fracción mínima del cómputo y no implica comunicación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 680,
+   "fin_s": 773
+  },
+  {
+   "inicio": "12:53",
+   "tema": "Balanceo de carga y capacity factor",
+   "detalle": "Se explica por qué conviene que cada expert reciba una cantidad similar de tokens para aprovechar el hardware, y cómo el capacity factor fija el buffer por expert y su costo de comunicación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 773,
+   "fin_s": 967
+  },
+  {
+   "inicio": "16:07",
+   "tema": "No Token Left Behind: reruteo sin mejora",
+   "detalle": "Se presenta un routing de varias etapas para no descartar tokens, y se muestra que empíricamente no mejora y hasta empeora el rendimiento.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 967,
+   "fin_s": 1062
+  },
+  {
+   "inicio": "17:42",
+   "tema": "Robustez al token dropping y especialización de experts",
+   "detalle": "Se muestra que el modelo tolera bien descartar tokens en fine-tuning y que desactivar el load balancing en esa etapa mejora el resultado, aunque la discusión sobre si los experts terminan aprendiendo lo mismo queda abierta.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1062,
+   "fin_s": 1220
+  },
+  {
+   "inicio": "20:20",
+   "tema": "Motivación de fondo: adaptive computation frente a sparsity",
+   "detalle": "Se discute la pregunta de investigación central, cómo lograr cómputo adaptativo, y por qué el equipo eligió empezar por la sparsity de experts, que ya funcionó en LSTMs y mapea bien al hardware.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1220,
+   "fin_s": 1528
+  },
+  {
+   "inicio": "25:28",
+   "tema": "Top-1 frente a top-2 routing y eficiencia de Pareto",
+   "detalle": "Se comparan ambas estrategias con distintos capacity factors y se concluye que top-1 con capacity factor bajo es más eficiente en la frontera de Pareto.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1528,
+   "fin_s": 1717
+  },
+  {
+   "inicio": "28:37",
+   "tema": "Escalado con el número de experts y sparse scaling laws",
+   "detalle": "Se muestra que aumentar experts mejora perplejidad y velocidad (hasta 7x sobre T5-Base) con rendimientos decrecientes, y que las pérdidas siguen una ley de escalado similar a la de los modelos densos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1717,
+   "fin_s": 1891
+  },
+  {
+   "inicio": "31:31",
+   "tema": "Expert parallelism frente a model y data parallelism",
+   "detalle": "Se explican las estrategias de partición de pesos y datos entre cores, cómo se combinan en Mesh TensorFlow y por qué sparsity escala mejor que paralelismo de modelo en denso.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1891,
+   "fin_s": 2476
+  },
+  {
+   "inicio": "41:16",
+   "tema": "Modelos de 400 mil millones y 1.6 billones de parámetros",
+   "detalle": "Se presentan Switch-XXL y Switch-C, este último con 1.6 billones de parámetros y muchos menos FLOPS por token, que supera a los T5 en tiempo de TPU.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2476,
+   "fin_s": 2603
+  },
+  {
+   "inicio": "43:23",
+   "tema": "Parámetros frente a FLOPS en fine-tuning",
+   "detalle": "Se plantea la hipótesis de que los parámetros aportan conocimiento y los FLOPS razonamiento, y se muestra que los modelos sparse rinden mejor en tareas de conocimiento como TriviaQA y peor en SuperGLUE.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2603,
+   "fin_s": 2823
+  },
+  {
+   "inicio": "47:03",
+   "tema": "Multilingüismo y destilación a un modelo denso",
+   "detalle": "Se reporta una mejora de al menos 4x sobre mT5 en la mayoría de los idiomas, y luego se explica cómo destilar un modelo sparse a uno denso conservando cerca de un 30% de la mejora.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2823,
+   "fin_s": 3076
+  },
+  {
+   "inicio": "51:16",
+   "tema": "Preguntas sobre regularización y sparsity estructural",
+   "detalle": "Se debate si el beneficio viene de la sparsity o de la estructura por bloques que permite la comunicación entre cores, y se aclara que no se usó weight decay.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3076,
+   "fin_s": 3259
+  },
+  {
+   "inicio": "54:19",
+   "tema": "Preguntas sobre destilación y su aplicación",
+   "detalle": "Se aclara qué significa retener un 30% de la mejora del teacher y que la destilación iguala los logits del modelo sparse sin elegir un solo expert.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3259,
+   "fin_s": 3418
+  },
+  {
+   "inicio": "56:58",
+   "tema": "Diseño de modelos pensados para entrenamiento paralelo",
+   "detalle": "Se discute cómo co-diseñar hardware, algoritmos de partición y arquitectura, y por qué el hidden dimension es la dimensión que más conviene escalar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3418,
+   "fin_s": 3607
+  },
+  {
+   "inicio": "1:00:07",
+   "tema": "Resumen de la charla y sparsity en visión",
+   "detalle": "Se resumen los resultados de speedup, destilación y multilingüismo, y se presenta el trabajo de Google Zurich que aplica MoE a clasificación de imágenes con capacity factor menor a 1.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3607,
+   "fin_s": 3734
+  },
+  {
+   "inicio": "1:02:14",
+   "tema": "Atención lineal frente a sparsity y costo de los parámetros",
+   "detalle": "Se explica que en modelos grandes la memoria la dominan los pesos y no los mapas de atención, por lo que la atención lineal no es prioritaria.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3734,
+   "fin_s": 3827
+  },
+  {
+   "inicio": "1:03:47",
+   "tema": "Escalabilidad futura y lugar de las capas sparse",
+   "detalle": "Se opina que el límite práctico es almacenar parámetros en suficientes dispositivos, y que las capas sparse serán útiles en pretraining y en servicios de alto throughput, aunque son menos eficientes por parámetro que los modelos densos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3827,
+   "fin_s": 3944
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,130 @@
+{
+ "resumen": "La clase presenta BERT como un uso del transformer que se entrena con masked language modeling y next sentence prediction, y explica cómo se arma su secuencia de entrada con tokens especiales. También revisa cómo se adapta a tareas con el token CLS o con pooling, las variantes de tamaño disponibles y sus limitaciones (el token MASK ausente en fine-tuning, la poca eficiencia del MLM y el supuesto de independencia entre tokens predichos), que motivan modelos posteriores como RoBERTa, ELECTRA y XLNet.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "BERT",
+  "Masked language modeling (MLM)",
+  "Token CLS",
+  "Codificación posicional y de segmento",
+  "Contexto bidireccional",
+  "Next sentence prediction (IsNext/NotNext)",
+  "WordPiece tokenization",
+  "Pooling sobre estados de salida",
+  "Fine-tuning",
+  "Límite de 512 tokens",
+  "Mismatch entre preentrenamiento y fine-tuning",
+  "Independencia de tokens predichos (XLNet)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: BERT como uso del transformer",
+   "detalle": "Se presenta BERT como hermano de GPT y como una aplicación particular de la arquitectura transformer ya conocida.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Entrada de BERT: tokens CLS, segmentos y posiciones",
+   "detalle": "Se describe cómo se arma la secuencia con el token CLS, codificaciones de segmento (sent A/B) y posicionales, que se suman a los embeddings.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 36,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Bloques transformer y estados de salida",
+   "detalle": "Se explica que la entrada pasa por muchos bloques transformer hasta producir los estados de salida que sirven de base para las tareas posteriores.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 97,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Objetivo MLM: enmascarar y reconstruir tokens",
+   "detalle": "Se introduce masked language modeling, con reemplazo por token de máscara o palabra aleatoria, y la reconstrucción usando contexto bidireccional, con sólo un pequeño porcentaje de tokens enmascarados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 132,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Función de pérdida MLM y el indicador de máscara",
+   "detalle": "Se analiza la pérdida MLM: el producto punto entre el embedding del token y la representación contextual, y el indicador que sólo activa el aprendizaje en los tokens enmascarados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 228,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Next sentence prediction como objetivo auxiliar",
+   "detalle": "Se describe la tarea binaria IsNext/NotNext, pensada para capturar información a nivel discurso entre oraciones.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 289,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Fine-tuning: usar el token CLS o hacer pooling",
+   "detalle": "Se comparan dos formas de construir los parámetros de la tarea: capas densas sobre el token CLS o pooling (mean o max) sobre todos los estados de salida.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 350,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Tokenización WordPiece y vocabulario pequeño",
+   "detalle": "Se repasa cómo WordPiece descompone palabras en subpalabras, evitando tokens desconocidos con un vocabulario reducido.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 416,
+   "fin_s": 449
+  },
+  {
+   "inicio": "07:29",
+   "tema": "Releases de BERT: de tiny a large",
+   "detalle": "Se enumeran las variantes de BERT (tiny, mini, small, medium, base y large), con sus capas, dimensiones y cantidad de parámetros, y la recomendación de usar versiones cased.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 449,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Límite de 512 tokens y recursos disponibles",
+   "detalle": "Se señala que los embeddings posicionales absolutos fijan la longitud máxima en 512 tokens, y se mencionan recursos como Hugging Face para encontrar variantes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 542,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Limitación: mismatch entre preentrenamiento y fine-tuning",
+   "detalle": "Se discute la limitación señalada por Devlin et al.: el token MASK aparece en preentrenamiento pero nunca en fine-tuning.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 574,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Ineficiencia: sólo ~15% de tokens aportan señal",
+   "detalle": "Se explica que el MLM procesa toda la secuencia pero sólo recibe señal de error de los tokens enmascarados, lo que motiva ELECTRA.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 638,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Supuesto de independencia entre tokens predichos",
+   "detalle": "Se advierte que BERT predice los tokens enmascarados de forma independiente, ignorando dependencias como en 'New York', y se anticipa cómo lo aborda XLNet.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 668,
+   "fin_s": 703
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,177 @@
+{
+ "resumen": "La charla presenta Decision Transformer, un método que plantea el aprendizaje por refuerzo offline como un problema de modelado de secuencias con un transformer causal. El modelo se entrena con pérdidas supervisadas sobre trayectorias condicionadas por el return-to-go y se evalúa en benchmarks como Atari, MuJoCo y Key-To-Door. La idea es evitar los objetivos de programación dinámica para lograr un entrenamiento más estable y aprovechar secuencias largas para el credit assignment.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Transformers y atención",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Decision Transformer",
+  "Offline RL",
+  "Returns-to-go",
+  "Transformer causal (estilo GPT)",
+  "Context length K",
+  "Return conditioning",
+  "Behavioral cloning",
+  "Percent BC",
+  "CQL (Conservative Q-Learning)",
+  "Credit assignment",
+  "Recompensas sparse",
+  "No-Markovianidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: de la percepción a la toma de decisiones",
+   "detalle": "Se explica por qué los transformers escalan bien en percepción y la pregunta de llevar esa estabilidad al aprendizaje por refuerzo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 201
+  },
+  {
+   "inicio": "03:21",
+   "tema": "Fundamentos de RL y offline RL",
+   "detalle": "Se define el aprendizaje por refuerzo como búsqueda de una política que maximiza el retorno acumulado y se explica el setting offline, con logs de interacciones en lugar de exploración activa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 201,
+   "fin_s": 326
+  },
+  {
+   "inicio": "05:26",
+   "tema": "Escala, estabilidad y elección de offline RL",
+   "detalle": "Se comparan los LLMs con las redes de RL profundo en tamaño y estabilidad, y se discute por qué se eligió offline RL frente a online RL como primer paso.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 326,
+   "fin_s": 681
+  },
+  {
+   "inicio": "11:21",
+   "tema": "Trayectorias, returns-to-go y context K",
+   "detalle": "Se presenta la representación de los datos como secuencias de estados, acciones y returns-to-go, y se define el hiperparámetro K de longitud de contexto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 681,
+   "fin_s": 935
+  },
+  {
+   "inicio": "15:35",
+   "tema": "Tokenización por timestep y suma de embeddings",
+   "detalle": "Cada timestep agrupa tres tokens (retorno, estado y acción), se suman los embeddings junto con la posición y se predice la acción desde la salida correspondiente.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 935,
+   "fin_s": 1119
+  },
+  {
+   "inicio": "18:39",
+   "tema": "No-Markovianidad y observabilidad parcial",
+   "detalle": "Se discute por qué mirar historia ayuda cuando hay observaciones incompletas y cómo influye el discount factor en problemas de horizonte infinito.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1119,
+   "fin_s": 1312
+  },
+  {
+   "inicio": "21:52",
+   "tema": "Datos offline y entrenamiento supervisado",
+   "detalle": "Se explica de qué políticas salen los datos de los benchmarks offline y que el entrenamiento se reduce a predecir acciones con MSE o cross-entropy, más estable que Bellman.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1312,
+   "fin_s": 1470
+  },
+  {
+   "inicio": "24:30",
+   "tema": "Inferencia: rollout con target return",
+   "detalle": "Se describe la generación autoregresiva en evaluación, fijando el return objetivo cerca del experto y discutiendo cómo elegirlo y si puede hacerse un curriculum.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1470,
+   "fin_s": 1724
+  },
+  {
+   "inicio": "28:44",
+   "tema": "RL como inferencia probabilística",
+   "detalle": "Se conecta el método con RL visto como inferencia probabilística, donde el return condicionado funciona como variable de optimalidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1724,
+   "fin_s": 1951
+  },
+  {
+   "inicio": "32:31",
+   "tema": "Resultados de offline RL en Atari, Gym y Key-To-Door",
+   "detalle": "Se presentan los benchmarks donde Decision Transformer compite con Q-learning offline, con ventaja en tareas que requieren credit assignment de largo plazo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1951,
+   "fin_s": 2079
+  },
+  {
+   "inicio": "34:39",
+   "tema": "Retorno objetivo frente a retorno obtenido",
+   "detalle": "Se muestra qué tan bien el modelo alcanza el retorno pedido, incluido el caso de extrapolación en Seaquest y la saturación con objetivos muy altos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2079,
+   "fin_s": 2503
+  },
+  {
+   "inicio": "41:43",
+   "tema": "Return conditioning como multitask y memorización",
+   "detalle": "Se debate si cambiar el return-to-go equivale a multitarea y si el modelo sólo memoriza, con el argumento de que el estado inicial y la dinámica cambian en test.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2503,
+   "fin_s": 2660
+  },
+  {
+   "inicio": "44:20",
+   "tema": "Tiempo de entrenamiento y baseline Percent BC",
+   "detalle": "Se estima el costo de entrenamiento y se introduce Percent BC, que imita sólo el porcentaje superior de trayectorias y resulta una baseline fuerte.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2660,
+   "fin_s": 2886
+  },
+  {
+   "inicio": "48:06",
+   "tema": "CQL, stitching de trayectorias y datos escasos",
+   "detalle": "Se compara con CQL, se propone que el modelo puede combinar segmentos buenos de trayectorias distintas y se muestra que gana con pocos datos en Atari.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2886,
+   "fin_s": 3141
+  },
+  {
+   "inicio": "52:21",
+   "tema": "Recompensas sparse y credit assignment",
+   "detalle": "Se muestra que el método degrada poco con recompensas esparsas, a diferencia de CQL, y se discute por qué la diferencia es menor al entrenar offline.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3141,
+   "fin_s": 3523
+  },
+  {
+   "inicio": "58:43",
+   "tema": "Key-To-Door y Decision Transformer como crítico",
+   "detalle": "Se describe el entorno de tres fases que exige recordar la llave y se muestra que el modelo, al predecir recompensas, actúa como crítico y refleja la probabilidad de éxito.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3523,
+   "fin_s": 4000
+  },
+  {
+   "inicio": "1:06:40",
+   "tema": "Predicción conjunta de acciones y recompensas",
+   "detalle": "Se comenta si predecir acciones y recompensas juntas mejora el desempeño, con experimentos preliminares sin ganancias y una referencia a Trajectory Transformer.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4000,
+   "fin_s": 4290
+  },
+  {
+   "inicio": "1:11:30",
+   "tema": "Trabajo futuro: multimodalidad, multitarea y multiagente",
+   "detalle": "Se resumen las contribuciones y se proponen extensiones hacia inputs multimodales, metas visuales o en lenguaje natural y escenarios multiagente parcialmente observables.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4290,
+   "fin_s": 4326
+  },
+  {
+   "inicio": "1:12:06",
+   "tema": "Preguntas finales: exploración, discount factor y Q-learning",
+   "detalle": "En la ronda final se discute por qué la exploración es el principal cuello de botella, si el gamma puede aprenderse y si se pueden combinar objetivos tipo Q-learning con el transformer.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4326,
+   "fin_s": 4843
+  }
+ ],
+ "modelo": "haiku"
+}

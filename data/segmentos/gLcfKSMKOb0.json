@@ -1,0 +1,89 @@
+{
+ "resumen": "El video explica los árboles de clasificación, que se usan cuando la respuesta es categórica: cada nodo terminal predice la clase más frecuente. Muestra los criterios para decidir las divisiones (tasa de error, Gini y deviance), un ejemplo con datos de enfermedad cardíaca con poda por validación cruzada, y cierra con las ventajas y limitaciones de los árboles y la introducción a los métodos de ensamble.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "árbol de clasificación",
+  "clase mayoritaria en nodo terminal",
+  "tasa de error de clasificación",
+  "índice de Gini",
+  "deviance / entropía cruzada",
+  "pureza de nodo",
+  "poda por costo-complejidad (alpha)",
+  "validación cruzada",
+  "fronteras de decisión lineales vs. particiones en cajas",
+  "interpretabilidad de árboles",
+  "variables cualitativas sin dummies",
+  "métodos de ensamble de árboles"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "De árboles de regresión a clasificación",
+   "detalle": "Se explica que en un árbol de clasificación la predicción en cada nodo terminal es la clase más frecuente, y que cambia la función de pérdida pero no la lógica de crecimiento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Criterios de división: error, Gini y deviance",
+   "detalle": "Se define la tasa de error de clasificación, por qué resulta poco estable, y se presentan el índice de Gini como medida de pureza y la deviance basada en log-verosimilitud como alternativas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 32,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Datos de enfermedad cardíaca (Heart)",
+   "detalle": "Se presenta el dataset de 303 pacientes con dolor torácico, con la variable binaria HD y 13 predictores como edad, sexo y colesterol.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 193,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Árbol completo y nodos terminales del ejemplo",
+   "detalle": "Se interpreta el árbol grande con primera división en thal y luego en calcio, y se explica por qué puede dividirse un nodo aunque ambos hijos predigan la misma clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 256,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Poda del árbol con validación cruzada",
+   "detalle": "Se comparan error de entrenamiento, validación cruzada y test para elegir un tamaño cercano a seis nodos terminales, podado con el parámetro alpha, con error estimado de alrededor de 25%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Árboles frente a modelos lineales",
+   "detalle": "Con dos escenarios simulados se muestra que un árbol funciona mal si la frontera es lineal, pero resuelve bien las regiones rectangulares con pocas divisiones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 443,
+   "fin_s": 537
+  },
+  {
+   "inicio": "08:57",
+   "tema": "Ventajas y desventajas de los árboles",
+   "detalle": "Se destacan la simplicidad y la interpretabilidad (como el razonamiento de un médico), el manejo de predictores cualitativos, y la peor precisión frente a otros métodos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 537,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Introducción a los métodos de ensamble",
+   "detalle": "Se anticipa que los métodos de ensamble construyen muchos árboles sobre los mismos datos y los combinan para mejorar sustancialmente el error de predicción.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 631,
+   "fin_s": 661
+  }
+ ],
+ "modelo": "haiku"
+}

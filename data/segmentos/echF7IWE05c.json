@@ -1,0 +1,200 @@
+{
+ "resumen": "Clase de Stanford CS229M sobre cómo acotar la complejidad de Rademacher para modelos lineales. Se introduce el margen y el ramp loss como sustitutos continuos del error 0-1, se demuestra el lema de Talagrand y se derivan cotas de generalización con norma L2 y L1.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Complejidad de Rademacher",
+  "Clasificación binaria con signo de h(x)",
+  "Margen y margen mínimo",
+  "Ramp loss",
+  "Pérdida 0-1",
+  "Lema de Talagrand (contracción Lipschitz)",
+  "Clase finita de hipótesis",
+  "Cota con norma L2 y Cauchy-Schwarz",
+  "Cota con norma L1 y norma infinito",
+  "Convergencia uniforme sobre el margen",
+  "Dependencia de escala en las cotas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivo: Rademacher para modelos lineales",
+   "detalle": "Se presenta el plan de la clase, que es acotar la complejidad de Rademacher para modelos lineales y repasar que el error de generalización se acota por ella.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Setup de clasificación binaria",
+   "detalle": "Se define el problema con etiquetas en {-1, 1}, un clasificador h que devuelve un real (logit) y la pérdida 0-1 como indicador de error de signo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 99,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "Clase finita de hipótesis y sus limitaciones",
+   "detalle": "Se enuncia brevemente que Rademacher recupera la cota para clases finitas, y se explica que la discretización de modelos continuos deja una dependencia p/n poco atractiva.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 199,
+   "fin_s": 422
+  },
+  {
+   "inicio": "07:02",
+   "tema": "El problema del signo y la idea de margen",
+   "detalle": "Se explica que la pérdida 0-1 depende del signo y no de la escala de h, así que hace falta una herramienta para tratar la confianza de la predicción.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 422,
+   "fin_s": 673
+  },
+  {
+   "inicio": "11:13",
+   "tema": "Margen y supuesto de error de entrenamiento cero",
+   "detalle": "Se asume error de entrenamiento cero, se define el margen de un ejemplo como y·h(x) y el margen mínimo del conjunto, y se aclara que no es la distancia normalizada.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 673,
+   "fin_s": 968
+  },
+  {
+   "inicio": "16:08",
+   "tema": "Ramp loss como extensión continua del 0-1",
+   "detalle": "Se define el ramp loss con parámetro gamma, que es lineal entre 0 y gamma, y se muestra que domina puntualmente a la pérdida 0-1, así que acota el error de test.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 968,
+   "fin_s": 1382
+  },
+  {
+   "inicio": "23:02",
+   "tema": "Cota de generalización para el ramp loss",
+   "detalle": "Se plantea que la diferencia entre riesgo poblacional y empírico del ramp loss se acota con 2 veces la Rademacher empírica más un término de confianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1382,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Lema de Talagrand (contracción Lipschitz)",
+   "detalle": "Se enuncia el lema que dice que componer una clase con una función kappa-Lipschitz multiplica la Rademacher por kappa, y se comenta que su prueba no es simple.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1574,
+   "fin_s": 1867
+  },
+  {
+   "inicio": "31:07",
+   "tema": "Aplicación del lema: Rs(F) ≤ Rs(H)/γ",
+   "detalle": "Se aplica Talagrand al ramp loss, cuya constante de Lipschitz es 1/gamma, y se elimina el y usando que la Rademacher es simétrica, quedando solo Rs(H).",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1867,
+   "fin_s": 2135
+  },
+  {
+   "inicio": "35:35",
+   "tema": "Cota sobre error binario con margen empírico",
+   "detalle": "Con error de entrenamiento cero el ramp loss empírico es 0, y se obtiene que el error 0-1 se acota por O(Rs(H)/gamma) más el término de confianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2135,
+   "fin_s": 2336
+  },
+  {
+   "inicio": "38:56",
+   "tema": "Caveat: el margen depende de los datos",
+   "detalle": "Se discute que gamma se elige según los datos, lo que rompe la teoría de Rademacher porque la clase de funciones no puede depender de los datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2336,
+   "fin_s": 2495
+  },
+  {
+   "inicio": "41:35",
+   "tema": "Convergencia uniforme sobre gamma por buckets",
+   "detalle": "Se propone arreglar el caveat con una unión sobre una discretización de gamma en buckets dyadicos, perdiendo como mucho un factor 2 y un término logarítmico.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2495,
+   "fin_s": 2622
+  },
+  {
+   "inicio": "43:42",
+   "tema": "Teorema completo y preguntas sobre gamma máximo",
+   "detalle": "Se presenta el enunciado formal con probabilidad 1-delta para todo gamma y se responden preguntas sobre gamma máximo y gammas muy chicos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2622,
+   "fin_s": 2921
+  },
+  {
+   "inicio": "48:41",
+   "tema": "Interpretación del bound: margen, norma y escala",
+   "detalle": "Se interpreta que la cota mejora con márgenes grandes y normas chicas, y que es invariante a reescalar h, ya que Rs(H) y gamma escalan igual.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2921,
+   "fin_s": 3173
+  },
+  {
+   "inicio": "52:53",
+   "tema": "Teorema para lineales con norma L2",
+   "detalle": "Se enuncia la cota para h(x) = w^T x con ||w||_2 ≤ B y ||x||_2 ≤ C, que da Rs ≤ B·C/sqrt(n), con dependencia 1/sqrt(n).",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3173,
+   "fin_s": 3300
+  },
+  {
+   "inicio": "55:00",
+   "tema": "Demostración de la cota L2 con Cauchy-Schwarz",
+   "detalle": "Se resuelve el sup sobre w usando Cauchy-Schwarz, se eleva al cuadrado la norma de la suma de sigma_i x_i y se usa que los términos cruzados se anulan en esperanza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3300,
+   "fin_s": 3848
+  },
+  {
+   "inicio": "1:04:08",
+   "tema": "Cauchy-Schwarz frente a desigualdad triangular",
+   "detalle": "Una pregunta del público motiva comparar ambas: con triangular se pierde la cancelación de los signos y la cota deja de decaer con n.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3848,
+   "fin_s": 4040
+  },
+  {
+   "inicio": "1:07:20",
+   "tema": "Teorema para lineales con norma L1",
+   "detalle": "Se enuncia la cota para ||w||_1 ≤ B y ||x||_inf ≤ C en dimensión d, con Rs ≤ B·C·sqrt(2 log d / n), donde la dimensión aparece por primera vez.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4040,
+   "fin_s": 4202
+  },
+  {
+   "inicio": "1:10:02",
+   "tema": "Demostración L1: dualidad con norma infinito",
+   "detalle": "Se usa que el sup de w^T v sobre la bola L1 es la norma infinito de v, y que el sup se alcanza en los vértices de la bola, es decir ±e_i.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4202,
+   "fin_s": 4674
+  },
+  {
+   "inicio": "1:17:54",
+   "tema": "Vértices del simplex y clase finita reducida",
+   "detalle": "Se reduce la clase lineal a la clase finita H-bar formada por ±e_i, y se verifica que la norma del vector de salidas está acotada por C·sqrt(n).",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4674,
+   "fin_s": 4770
+  },
+  {
+   "inicio": "1:19:30",
+   "tema": "Cota final L1 por log de la dimensión",
+   "detalle": "Se aplica la cota de clase finita con log(2d) para obtener Rs(H) ≤ B·C·sqrt(2 log d / n), y se cierra la demostración.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4770,
+   "fin_s": 4936
+  },
+  {
+   "inicio": "1:22:16",
+   "tema": "Cierre y próxima clase",
+   "detalle": "Se anticipa que la próxima clase comparará las dos cotas según el tipo de pesos y datos, y se despide el profesor hasta el lunes siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4936,
+   "fin_s": 4961
+  }
+ ],
+ "modelo": "haiku"
+}

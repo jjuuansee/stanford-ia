@@ -1,0 +1,121 @@
+{
+ "resumen": "Clase 12 de CS234 sobre exploración eficiente en aprendizaje por refuerzo. Repasa el quiz de multi-armed bandits (UCB, regret, PAC) y después presenta los bandits bayesianos, con Beta-Bernoulli, Thompson sampling y el regret bayesiano. Cierra con una comparación de Thompson sampling frente a UCB en contextos con feedback retrasado y con una mención al índice de Gittins.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "multi-armed bandits",
+  "UCB (upper confidence bound)",
+  "regret",
+  "PAC (epsilon-optimal)",
+  "optimistic initialization",
+  "bandits bayesianos",
+  "priors conjugados (Beta-Bernoulli)",
+  "Thompson sampling",
+  "probability matching",
+  "feedback retrasado / batch",
+  "regret bayesiano",
+  "índice de Gittins"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del quiz sobre bandits y UCB",
+   "detalle": "Se revisan las respuestas del Check Your Understanding sobre regret, intervalos de confianza de UCB, optimismo y el término log f(delta).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 896
+  },
+  {
+   "inicio": "14:56",
+   "tema": "Caso real: testing de COVID en Grecia",
+   "detalle": "Se presenta el paper de Bastani sobre asignación de tests en fronteras como bandit no estacionario, contextual, batch, con feedback retrasado y restricciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 896,
+   "fin_s": 1430
+  },
+  {
+   "inicio": "23:50",
+   "tema": "Optimistic initialization y sus límites",
+   "detalle": "Se analiza inicializar Q con valores altos como alternativa a UCB, y por qué es difícil elegir el valor y de aplicarlo con function approximation.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1430,
+   "fin_s": 1678
+  },
+  {
+   "inicio": "27:58",
+   "tema": "Regret frente a PAC y epsilon-optimalidad",
+   "detalle": "Se define PAC como contar decisiones peores que epsilon-óptimas con alta probabilidad, se compara con regret y se muestra un ejemplo con el caso de los dedos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1678,
+   "fin_s": 2182
+  },
+  {
+   "inicio": "36:22",
+   "tema": "Motivación de los bandits bayesianos",
+   "detalle": "Se resume qué algoritmos de exploración son PAC y se introduce la idea de usar un modelo estadístico y priors sobre los parámetros de recompensa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2182,
+   "fin_s": 2591
+  },
+  {
+   "inicio": "43:11",
+   "tema": "Inferencia bayesiana y priors conjugados",
+   "detalle": "Se repasa la regla de Bayes, la distribución Beta como prior conjugado de Bernoulli y cómo se actualiza con conteos de éxitos y fracasos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2591,
+   "fin_s": 2841
+  },
+  {
+   "inicio": "47:21",
+   "tema": "Thompson sampling: algoritmo y ejemplo de los dedos",
+   "detalle": "Se explica el algoritmo de muestrear de la posterior, elegir la acción argmax y actualizar, con un ejemplo numérico de cirugía, vendado y no hacer nada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2841,
+   "fin_s": 3707
+  },
+  {
+   "inicio": "1:01:47",
+   "tema": "Probability matching y regret bayesiano",
+   "detalle": "Se muestra que Thompson sampling equivale a probability matching y se define el regret bayesiano como esperanza sobre el prior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3707,
+   "fin_s": 3930
+  },
+  {
+   "inicio": "1:05:30",
+   "tema": "Thompson sampling con feedback retrasado en noticias",
+   "detalle": "Se presenta el trabajo de Chapelle y Li sobre recomendación de artículos con feedback retrasado, donde Thompson sampling es más robusto que UCB.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3930,
+   "fin_s": 4086
+  },
+  {
+   "inicio": "1:08:06",
+   "tema": "Quiz: Thompson sampling frente a UCB",
+   "detalle": "Se discuten las afirmaciones sobre prior engañoso, exploración natural con datos retrasados y la falta de garantías de regret de optimismo en batch.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4086,
+   "fin_s": 4408
+  },
+  {
+   "inicio": "1:13:28",
+   "tema": "Optimalidad, POMDP e índice de Gittins",
+   "detalle": "Se discute que el óptimo bayesiano se puede plantear como un POMDP, que es intratable, y se introducen las index policies y el índice de Gittins.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4408,
+   "fin_s": 4593
+  },
+  {
+   "inicio": "1:16:33",
+   "tema": "Objetivos de la clase y próxima sesión",
+   "detalle": "Se listan los objetivos para el examen (regret, PAC, UCB, Thompson sampling en pseudocódigo) y se anuncia que el próximo tema son los procesos de decisión secuenciales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4593,
+   "fin_s": 4677
+  }
+ ],
+ "modelo": "haiku"
+}

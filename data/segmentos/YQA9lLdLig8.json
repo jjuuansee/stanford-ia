@@ -1,0 +1,225 @@
+{
+ "resumen": "La clase cierra el tema de Independent Component Analysis (ICA): explica por qué la separación de fuentes requiere distribuciones no gaussianas, cómo usar CDFs y el determinante para escribir la densidad de los datos, y cómo estimar W con máxima verosimilitud. Después presenta el aprendizaje por refuerzo, con su motivación, el formalismo de los MDP y un ejemplo de robot en una grilla con factor de descuento.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Independent Component Analysis (ICA)",
+  "Problema del cocktail party",
+  "Ambigüedad de ICA y no gaussianidad",
+  "CDF y PDF de variables continuas",
+  "Cambio de variable con determinante de W",
+  "Prior sigmoide y distribución de Laplace",
+  "Máxima verosimilitud con gradient ascent",
+  "Sparse coding",
+  "Limpieza de EEG con ICA",
+  "MDP (Markov decision process)",
+  "Función de recompensa y credit assignment",
+  "Factor de descuento gamma y política óptima"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y repaso del cocktail party",
+   "detalle": "Se presenta el plan del día y se recuerda el modelo X = AS con fuentes S y mezclas observadas X, donde el objetivo es encontrar W ≈ A^-1.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Por qué ICA funciona con fuentes uniformes",
+   "detalle": "Se muestra con ejemplos de distribución uniforme que la mezcla se puede deshacer, mientras que una mezcla de fuentes gaussianas no permite recuperar los ejes originales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 197,
+   "fin_s": 392
+  },
+  {
+   "inicio": "06:32",
+   "tema": "Ambigüedades de ICA y condición de no gaussianidad",
+   "detalle": "Se explican las ambigüedades de permutación y de signo, la ambigüedad rotacional de las gaussianas y el resultado de que ICA es posible solo si los datos no son gaussianos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 392,
+   "fin_s": 459
+  },
+  {
+   "inicio": "07:39",
+   "tema": "CDF, PDF y su relación mediante derivada",
+   "detalle": "Se define la función de distribución acumulada como la probabilidad de que la variable sea menor o igual a un valor y se muestra que la derivada de la CDF da la PDF.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 459,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Densidad de x mediante cambio de variable",
+   "detalle": "Se muestra con un ejemplo uniforme que la densidad de x no es simplemente la de s, sino que hay que multiplicar por el valor absoluto del determinante de W.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 760,
+   "fin_s": 1117
+  },
+  {
+   "inicio": "18:37",
+   "tema": "Elección de la densidad no gaussiana para las fuentes",
+   "detalle": "Se propone usar la sigmoide como CDF de las fuentes, que induce colas más pesadas que la gaussiana, y se menciona la alternativa de la distribución de Laplace.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1117,
+   "fin_s": 1277
+  },
+  {
+   "inicio": "21:17",
+   "tema": "Densidad conjunta por independencia de las fuentes",
+   "detalle": "Se escribe la densidad de S como producto de las densidades individuales, bajo el supuesto de que cada hablante emite de forma independiente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1277,
+   "fin_s": 1520
+  },
+  {
+   "inicio": "25:20",
+   "tema": "Log-verosimilitud y gradient ascent estocástico",
+   "detalle": "Se plantea la log-verosimilitud de W sobre el conjunto de entrenamiento y se indica usar stochastic gradient ascent para maximizarla, con las derivadas desarrolladas en las notas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1520,
+   "fin_s": 1646
+  },
+  {
+   "inicio": "27:26",
+   "tema": "Resumen del algoritmo completo de ICA",
+   "detalle": "Se describe el procedimiento: inicializar W al azar, optimizar la verosimilitud y recuperar las fuentes con S = Wx para escucharlas por separado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1646,
+   "fin_s": 1711
+  },
+  {
+   "inicio": "28:31",
+   "tema": "Preguntas sobre contornos y la derivada del log",
+   "detalle": "Se responde qué forma tienen los contornos de las distribuciones Laplace y sigmoide para evitar simetría rotacional y se corrige la expresión de la derivada del log-verosimilitud.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1711,
+   "fin_s": 1816
+  },
+  {
+   "inicio": "30:16",
+   "tema": "Extensiones no lineales de ICA y sparse coding",
+   "detalle": "Se comenta que no hay un algoritmo no lineal consolidado y se describe el trabajo con sparse coding jerárquico, incluido el experimento del detector de gatos de Google.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1816,
+   "fin_s": 2043
+  },
+  {
+   "inicio": "34:03",
+   "tema": "Limpieza de señales EEG con ICA",
+   "detalle": "Se explica que los electrodos del cuero cabelludo registran mezclas de actividad cerebral y que ICA separa componentes como el latido o el parpadeo para limpiar la señal.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2043,
+   "fin_s": 2366
+  },
+  {
+   "inicio": "39:26",
+   "tema": "ICA sobre imágenes naturales y bordes",
+   "detalle": "Se muestra que aplicar ICA a parches de imágenes naturales produce detectores de bordes, con hipótesis sobre cómo aprende a ver el cerebro.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2366,
+   "fin_s": 2429
+  },
+  {
+   "inicio": "40:29",
+   "tema": "Número de micrófonos frente a número de fuentes",
+   "detalle": "Se discute que con más micrófonos que fuentes el método funciona, mientras que con menos micrófonos que hablantes el problema sigue siendo un tema de investigación abierto.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2429,
+   "fin_s": 2591
+  },
+  {
+   "inicio": "43:11",
+   "tema": "Preguntas sobre separar voces con un micrófono",
+   "detalle": "Se explica que cuando A no es cuadrada no existe la inversa, por lo que separar dos voces con un solo micrófono requiere conocimiento de alto nivel y se pregunta cómo estimar el número de fuentes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2591,
+   "fin_s": 2884
+  },
+  {
+   "inicio": "48:04",
+   "tema": "Cierre del bloque de aprendizaje no supervisado",
+   "detalle": "Se resumen k-means, EM con mezclas de gaussianas, factor analysis, PCA e ICA como métodos que trabajan con datos sin etiquetas y se anuncia que el próximo tema es el aprendizaje por refuerzo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2884,
+   "fin_s": 2985
+  },
+  {
+   "inicio": "49:45",
+   "tema": "Motivación del RL y diseño de funciones de recompensa",
+   "detalle": "Se explica por qué es difícil dar la respuesta correcta en cada paso, como al volar un helicóptero, y que el diseñador define una recompensa que indica cuándo el agente lo hace bien o mal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2985,
+   "fin_s": 3332
+  },
+  {
+   "inicio": "55:32",
+   "tema": "Credit assignment y la tupla del MDP",
+   "detalle": "Se describe el problema de asignar crédito a acciones tempranas cuando la recompensa llega tarde y se presenta el MDP como tupla de estados, acciones, transiciones, descuento y recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3332,
+   "fin_s": 3530
+  },
+  {
+   "inicio": "58:50",
+   "tema": "Ejemplo del robot en grilla con transiciones ruidosas",
+   "detalle": "Se modela un robot en una grilla de 11 estados donde cada acción sale como se pide con probabilidad 0.8 y se desvía a los costados con 0.1, con recompensas de +1, -1 y una penalización pequeña por paso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3530,
+   "fin_s": 3886
+  },
+  {
+   "inicio": "1:04:46",
+   "tema": "Dinámica del MDP y retorno descontado",
+   "detalle": "Se describe cómo el agente recorre una secuencia de estados y acciones y se define el retorno total como suma de recompensas descontadas por gamma.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3886,
+   "fin_s": 4024
+  },
+  {
+   "inicio": "1:07:04",
+   "tema": "Factor de descuento gamma y su interpretación",
+   "detalle": "Se explica que gamma cercano a 1 da peso a recompensas futuras, que se interpreta como valor temporal del dinero y que gamma menor a 1 acota el retorno y ayuda a la convergencia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4024,
+   "fin_s": 4288
+  },
+  {
+   "inicio": "1:11:28",
+   "tema": "Objetivo del RL: política óptima sobre estados",
+   "detalle": "Se define que el objetivo es maximizar el retorno esperado y que el resultado de los algoritmos es una política que mapea estados a acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4288,
+   "fin_s": 4448
+  },
+  {
+   "inicio": "1:14:08",
+   "tema": "Trade-off entre ruta larga y ruta riesgosa",
+   "detalle": "Se muestra que la política óptima del robot prefiere una ruta más larga y segura, porque el riesgo de caer en el estado -1 pesa más que el ahorro de tiempo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4448,
+   "fin_s": 4540
+  },
+  {
+   "inicio": "1:15:40",
+   "tema": "Preguntas sobre políticas cíclicas y juegos por turnos",
+   "detalle": "Se aclara que una política puede ciclar si maximiza el retorno y que en juegos como el ajedrez el estado depende de la respuesta probabilística del oponente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4540,
+   "fin_s": 4634
+  },
+  {
+   "inicio": "1:17:14",
+   "tema": "Origen de las probabilidades de transición",
+   "detalle": "Se plantea que las probabilidades de transición no siempre se conocen y que se pueden aprender a partir de datos, y se cierra la clase hasta después de Thanksgiving.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4634,
+   "fin_s": 4690
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

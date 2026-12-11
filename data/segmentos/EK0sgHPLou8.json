@@ -1,0 +1,185 @@
+{
+ "resumen": "Clase de Huaxiu sobre domain generalization: entrenar un modelo con varios dominios fuente (por ejemplo, distintas condiciones de imagen o distintos hospitales) para que funcione en dominios no vistos, sin acceder a datos del dominio objetivo. Compara el enfoque con meta-learning y domain adaptation, y presenta dos familias de métodos: regularizadores que alinean representaciones (DANN, CORAL) y data augmentation (Mixup, LISA).",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "domain generalization",
+  "domain adaptation",
+  "invariancia de dominio",
+  "spurious correlation",
+  "ERM",
+  "DANN (domain adversarial training)",
+  "CORAL",
+  "Mixup",
+  "Manifold Mixup",
+  "LISA",
+  "regularizadores de alineación",
+  "data augmentation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Logística y plan de la clase",
+   "detalle": "Se anuncian el milestone del proyecto, la homework 4 opcional y el esquema de la clase: DG, regularizadores y data augmentation.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Repaso de domain adaptation y tasks",
+   "detalle": "Se recuerdan los supuestos de domain adaptation (condicional p(y|x) igual entre dominios) y que un dominio es un caso especial de task donde solo cambia p(x).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 67,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Motivación: despliegue en tiempo real y privacidad",
+   "detalle": "Se explica por qué no siempre se puede acceder a datos del dominio objetivo, con ejemplos de conducción autónoma de noche y de hospitales con restricciones de privacidad.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 161,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Formulación formal de domain generalization",
+   "detalle": "Se define el problema con varios dominios fuente p_i(x,y) y un dominio objetivo no visto, con los supuestos de p(y|x) común y de un único hipótesis de bajo error en todos los dominios.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 284,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "DG frente a meta-learning y domain adaptation",
+   "detalle": "Se comparan las diferencias: DG no adapta al dominio nuevo, a diferencia de domain adaptation es un setting inductivo y usa varios dominios fuente en lugar de uno.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 412,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Aplicaciones reales de domain generalization",
+   "detalle": "Se presentan ejemplos de reconocimiento de fauna en 245 ubicaciones, clasificación de tejido tumoral entre hospitales, predicción de toxicidad de moléculas y modelado de código con distintos repositorios.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 631,
+   "fin_s": 784
+  },
+  {
+   "inicio": "13:04",
+   "tema": "Por qué fallan los modelos: correlaciones espurias",
+   "detalle": "Con el ejemplo perro/gato en agua y pasto se muestra cómo el modelo asocia el fondo con la clase, y se introduce la idea de features invariantes al dominio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 784,
+   "fin_s": 977
+  },
+  {
+   "inicio": "16:17",
+   "tema": "Regularización con DANN adaptado a DG",
+   "detalle": "Se repasa domain adversarial training y se adapta a DG usando todos los dominios fuente en el discriminador de dominio, con discusión sobre minimizar o maximizar su pérdida y cómo tratar datos sin etiqueta de dominio.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 977,
+   "fin_s": 1942
+  },
+  {
+   "inicio": "32:22",
+   "tema": "CORAL y discusión sobre arquitecturas",
+   "detalle": "Se explica CORAL, que alinea las matrices de covarianza de las features entre dominios, se discute su extensión a más dominios y cómo influye la arquitectura frente al regularizador.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1942,
+   "fin_s": 2360
+  },
+  {
+   "inicio": "39:20",
+   "tema": "Resultados y límites de los regularizadores",
+   "detalle": "Se comparan CORAL y ERM en OfficeHome, DomainNet e iWildCAM, y se muestra que los regularizadores pueden ser demasiado restrictivos y empeorar resultados en algunos datasets.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2360,
+   "fin_s": 2549
+  },
+  {
+   "inicio": "42:29",
+   "tema": "Motivación del data augmentation para DG",
+   "detalle": "Se revisa la correlación espuria con más dominios y se plantea generar más datos cuando no es posible recolectarlos, con operadores clásicos como flips, rotaciones o back-translation.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2549,
+   "fin_s": 2691
+  },
+  {
+   "inicio": "44:51",
+   "tema": "Mixup: interpolación de ejemplos y resultados",
+   "detalle": "Se explica Mixup como combinación convexa de pares de entradas y etiquetas, y se muestran resultados en Camelyon, FMoW y iWildCAM frente a ERM.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2691,
+   "fin_s": 2970
+  },
+  {
+   "inicio": "49:30",
+   "tema": "Limitaciones de Mixup y ejemplo toy de LISA",
+   "detalle": "Se señala que Mixup no aprende invariancia de dominio y se introduce el toy de MNIST coloreado, donde el color está espuriamente asociado a la etiqueta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2970,
+   "fin_s": 3034
+  },
+  {
+   "inicio": "50:34",
+   "tema": "LISA: variantes intra-label e intra-domain",
+   "detalle": "Se describe LISA, que interpola ejemplos de la misma etiqueta en dominios distintos (intra-label) o de la misma domain con etiquetas distintas (intra-domain) para forzar invariancia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3034,
+   "fin_s": 3418
+  },
+  {
+   "inicio": "56:58",
+   "tema": "LISA: combinación de variantes y algoritmo",
+   "detalle": "Se explica cuándo usar cada variante según la correlación espuria, el algoritmo con muestreo Bernoulli y la respuesta a la pregunta sobre subespecificación con dos cabezas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3418,
+   "fin_s": 3817
+  },
+  {
+   "inicio": "1:03:37",
+   "tema": "Resultados comparativos: ERM, CORAL y LISA",
+   "detalle": "Se muestran resultados en Camelyon, FMoW, iWildCAM, Amazon y OGB, donde LISA gana en la mayoría de los datasets y ERM en algunos casos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3817,
+   "fin_s": 3916
+  },
+  {
+   "inicio": "1:05:16",
+   "tema": "Manifold Mixup para datos de texto",
+   "detalle": "Se explica que, en texto, Mixup se aplica sobre las representaciones intermedias del extractor de features en lugar de sobre el input.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3916,
+   "fin_s": 3983
+  },
+  {
+   "inicio": "1:06:23",
+   "tema": "Medición de invariancia de dominio",
+   "detalle": "Se proponen dos métricas: la accuracy de predecir el dominio desde la representación y la divergencia de las predicciones entre dominios, donde LISA logra mayor invariancia.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3983,
+   "fin_s": 4116
+  },
+  {
+   "inicio": "1:08:36",
+   "tema": "Regularizadores vs augmentation: resumen",
+   "detalle": "Se comparan pros y contras de ambos enfoques: los regularizadores generalizan a cualquier tipo de dato pero pueden ser muy restrictivos, y el augmentation es simple pero limitado sobre todo a clasificación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4116,
+   "fin_s": 4213
+  },
+  {
+   "inicio": "1:10:13",
+   "tema": "Preguntas finales y cierre de la clase",
+   "detalle": "Se responde sobre DG en modelos generativos (cambiar el fondo) e interpolación en texto, y se recuerdan los milestones del proyecto y la próxima clase sobre lifelong learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4213,
+   "fin_s": 4336
+  }
+ ],
+ "modelo": "haiku"
+}

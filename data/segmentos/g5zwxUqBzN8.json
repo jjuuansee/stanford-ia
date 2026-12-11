@@ -1,0 +1,105 @@
+{
+ "resumen": "Charla de Percy Liang... no: el profesor (Stanford XCS224U, parte 3) introduce el principio de composicionalidad: el significado de una frase depende del significado de sus constituyentes y de cómo se combinan. Después conecta ese principio con la sistematicidad de Fodor y Pylyshyn, muestra ejemplos de cómo los modelos actuales pueden fallar en sistematicidad, repasa modelos composicionales históricos y cierra con la pregunta abierta de si los transformers logran soluciones sistemáticas.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "composicionalidad",
+  "sistematicidad",
+  "constituyentes sintácticos",
+  "árbol sintáctico recursivo",
+  "cuantificación universal",
+  "funciones semánticas",
+  "challenge tests",
+  "gramáticas simbólicas",
+  "recursive tree-structured neural network",
+  "Stanford Sentiment Treebank",
+  "transformers",
+  "generalización composicional"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y objetivo de la parte 3",
+   "detalle": "El profesor introduce la serie de behavioral testing y anticipa que la composicionalidad es prerequisito para entender COGS y ReCOGS.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Principio de composicionalidad y su recursión",
+   "detalle": "Se enuncia el principio y se ilustra con el árbol sintáctico de 'Every student admired the idea', mostrando el proceso recursivo que va de los léxicos hacia la oración.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 35,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Motivaciones lingüísticas y semántica de 'every'",
+   "detalle": "Se explican por qué los lingüistas adhieren al principio y cómo palabras como 'every' se modelan como funciones que dan lugar a una cuantificación universal.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 131,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Creatividad lingüística y capacidad finita",
+   "detalle": "Se matiza la idea de 'infinita capacidad' de los humanos y se propone la creatividad con recursos finitos como explicación de la composicionalidad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 224,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Sistematicidad según Fodor y Pylyshyn",
+   "detalle": "Se presenta la noción de sistematicidad como idea cognitiva más general que la composicionalidad, con el ejemplo de 'Sandy loves the puppy'.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 289,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Sistematicidad como guía de los challenge tests",
+   "detalle": "Se conecta la sistematicidad con los tests basados en hipótesis, mostrando que muchas preocupaciones sobre modelos son falta de sistematicidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 382,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Caso de fallo: 'a mean apple pie' en sentiment",
+   "detalle": "Un modelo de clasificación de sentimiento acierta con 'They' pero falla con 'She' y 'He', lo que revela una falta de sistematicidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 414,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Composicionalidad en la historia de la IA",
+   "detalle": "Se repasan sistemas simbólicos como SHRDLU y Chat-80, y los parsers semánticos probabilísticos que mantenían gramáticas composicionales.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 508,
+   "fin_s": 569
+  },
+  {
+   "inicio": "09:29",
+   "tema": "Redes recursivas en el Stanford Sentiment Treebank",
+   "detalle": "Se describe la recursive tree-structured neural network, que compone vectores por árbol y es composicional aunque no sea simbólica.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 569,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Transformers y la pregunta abierta de composicionalidad",
+   "detalle": "Se plantea que los transformers no tienen garantías de composicionalidad y que hay que diseñar behavioral tests para verificar si aprenden soluciones sistemáticas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 600,
+   "fin_s": 687
+  }
+ ],
+ "modelo": "haiku"
+}

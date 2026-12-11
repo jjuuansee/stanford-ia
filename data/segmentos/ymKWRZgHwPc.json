@@ -1,0 +1,76 @@
+{
+ "resumen": "El video introduce las arquitecturas seq2seq: primero repasa tareas como traducción, resumen, QA y parsing semántico, y su relación con el paso de RNNs con atención a los transformers. Después compara variantes encoder-decoder, de language model y mixtas, y presenta T5 y BART como dos modelos preentrenados encoder-decoder muy usados.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "seq2seq",
+  "encoder-decoder",
+  "traducción automática",
+  "RNN con atención",
+  "transformers",
+  "máscara causal",
+  "language model",
+  "T5",
+  "task prefixes",
+  "FLAN-T5",
+  "BART",
+  "denoising (corrupción y reconstrucción)",
+  "text infilling",
+  "sentence shuffling",
+  "fine-tuning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Tareas seq2seq y el marco encoder-decoder",
+   "detalle": "Se enumeran tareas con estructura secuencia-a-secuencia como traducción, resumen, QA, diálogo, semantic parsing y code generation, y se generaliza al marco encoder-decoder para otras modalidades.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "De RNNs con atención a transformers",
+   "detalle": "Se repasa cómo los modelos seq2seq basados en RNN incorporaron mecanismos de atención y cómo el paper del transformer dejó de lado la recurrencia para usar atención como mecanismo principal.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 97,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Variantes arquitectónicas seq2seq con transformers",
+   "detalle": "Se comparan encoder-decoder, un language model con máscara causal y una variante con atención completa en el encoder y máscara en el decoder, según el esquema del paper de T5.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 163,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "T5: task prefixes y modelos disponibles",
+   "detalle": "Se presenta T5 como encoder-decoder multitarea, cuyos task prefixes expresan cada tarea en lenguaje natural, y se mencionan los tamaños de los modelos publicados y FLAN-T5 como variante instruction-tuned.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 259,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "BART: arquitectura y preentrenamiento por corrupción",
+   "detalle": "Se describe BART como un encoder tipo BERT con un decoder tipo GPT, preentrenado para reconstruir secuencias corrompidas mediante text infilling, sentence shuffling, token masking, token deletion y document rotation.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 387,
+   "fin_s": 452
+  },
+  {
+   "inicio": "07:32",
+   "tema": "Fine-tuning de BART y cierre de T5 y BART",
+   "detalle": "Se explica que la corrupción queda confinada al preentrenamiento, mientras que en fine-tuning se usan entradas sin corromper para clasificación o seq2seq, y se cierra destacando ambos modelos como artefactos preentrenados útiles.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 452,
+   "fin_s": 529
+  }
+ ],
+ "modelo": "haiku"
+}

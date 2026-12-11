@@ -1,0 +1,100 @@
+{
+ "resumen": "Omar Khattab introduce la primera de las clases sobre neural IR: presenta el esquema offline/online de recuperación, compara BM25 con modelos neuronales en términos de efectividad (MRR@10) y latencia, y explica cómo entrenar un ranker neural con triples y clasificación pairwise. Cierra mostrando por qué el re-ranking sobre el top-1000 de BM25 limita el recall y anticipando la recuperación end-to-end.",
+ "temas": [
+  "RAG y recuperación de información",
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "neural IR",
+  "BM25",
+  "re-ranking",
+  "MRR@10",
+  "latencia",
+  "trade-off eficiencia-efectividad",
+  "MS MARCO",
+  "Top-K",
+  "clasificación pairwise",
+  "triples query-positivo-negativo",
+  "cross-entropy loss con softmax",
+  "gradient descent",
+  "recall",
+  "recuperación end-to-end"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recordatorio del setup offline y online de recuperación",
+   "detalle": "Se repasa cómo se indexa offline un corpus grande de documentos y cómo online se devuelve el Top-K de documentos más relevantes para una query.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 0,
+   "fin_s": 39
+  },
+  {
+   "inicio": "00:39",
+   "tema": "BM25 frente a neural IR según presupuesto",
+   "detalle": "Se discute si conviene usar BM25 o neural IR, y se plantea que cada modelo implica un trade-off distinto entre eficiencia y efectividad.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 39,
+   "fin_s": 105
+  },
+  {
+   "inicio": "01:45",
+   "tema": "Medición de efectividad y latencia en MS MARCO",
+   "detalle": "Se evalúan modelos con MRR@10 y latencia en milisegundos (escala logarítmica), ubicando BM25 en un gráfico y planteando la pregunta de cómo mejorar MRR a costa de algo de latencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 105,
+   "fin_s": 201
+  },
+  {
+   "inicio": "03:21",
+   "tema": "Neural ranker como caja negra query-documento",
+   "detalle": "El modelo recibe una query y un documento, devuelve un score de relevancia, y se ordenan todos los documentos por ese score para obtener el Top-K.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 201,
+   "fin_s": 266
+  },
+  {
+   "inicio": "04:26",
+   "tema": "Entrenamiento con triples y clasificación pairwise",
+   "detalle": "Cada ejemplo es un triple (query, positivo, negativo) y el modelo se optimiza end to end con gradient descent usando cross-entropy loss con softmax, usando documentos no marcados como positivos como negativos implícitos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 266,
+   "fin_s": 333
+  },
+  {
+   "inicio": "05:33",
+   "tema": "Inferencia y limitación de escala del ranking",
+   "detalle": "Se describe el proceso de inferencia de puntuar cada documento y ordenar, y se muestra que, con millones de documentos, hacerlo sobre toda la colección es demasiado lento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 333,
+   "fin_s": 365
+  },
+  {
+   "inicio": "06:05",
+   "tema": "Re-rankers sobre el top-1000 de BM25",
+   "detalle": "Los modelos neurales se usan como re-rankers que reordenan solo los 1000 mejores documentos de BM25, reduciendo drásticamente el trabajo computacional.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 365,
+   "fin_s": 397
+  },
+  {
+   "inicio": "06:37",
+   "tema": "Techo artificial de recall en pipelines de re-ranking",
+   "detalle": "Si BM25 no recupera un documento relevante, el re-ranker neural no puede rescatarlo, lo que impone un límite artificial al recall.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 397,
+   "fin_s": 427
+  },
+  {
+   "inicio": "07:07",
+   "tema": "Anticipo de la recuperación end-to-end",
+   "detalle": "Se adelanta que en clases siguientes se verá un modelo neural que busca por sí mismo sobre toda la colección sin pipeline de re-ranking, y que antes se verán varios re-rankers en detalle.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 427,
+   "fin_s": 461
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

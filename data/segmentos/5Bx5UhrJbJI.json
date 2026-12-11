@@ -1,0 +1,144 @@
+{
+ "resumen": "La clase de Christopher Potts, parte 5 de la serie sobre representaciones distribuidas de palabras, presenta tres métodos de reducción de dimensionalidad: Latent Semantic Analysis (LSA), autoencoders y GloVe. Muestra cómo se conectan con PMI y cierra con visualización de espacios semánticos usando t-SNE.",
+ "temas": [
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática",
+  "Redes neuronales y backpropagation",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "reducción de dimensionalidad",
+  "Latent Semantic Analysis (LSA)",
+  "Singular Value Decomposition (SVD)",
+  "PMI (pointwise mutual information)",
+  "autoencoders",
+  "GloVe",
+  "función de peso f (x_max y alpha)",
+  "coocurrencia de orden superior",
+  "elección del hiperparámetro k",
+  "t-SNE"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la reducción de dimensionalidad",
+   "detalle": "Se presentan los tres métodos a estudiar (LSA, autoencoders y GloVe) y la visualización como otro uso de la reducción de dimensionalidad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "LSA: intuición geométrica con proyecciones",
+   "detalle": "Se explica con puntos en dos dimensiones cómo proyectar sobre ejes de máxima variación revela similitudes abstractas entre elementos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 66,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Descomposición en valores singulares y truncado",
+   "detalle": "Se describe la SVD como descomposición en tres matrices y cómo truncarla para obtener representaciones de menor dimensión.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 224,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Ejemplo gnarly y wicked: coocurrencia de orden superior",
+   "detalle": "Dos palabras positivas que nunca aparecen juntas terminan cerca en el espacio LSA gracias a sus vecinos compartidos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 286,
+   "fin_s": 409
+  },
+  {
+   "inicio": "06:49",
+   "tema": "Combinar PMI y LSA en un pipeline",
+   "detalle": "Aplicar PMI antes de LSA da una distribución de valores más sana y muestra el valor de encadenar reponderación con reducción.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 409,
+   "fin_s": 471
+  },
+  {
+   "inicio": "07:51",
+   "tema": "Cómo elegir k: el escenario ideal y la realidad",
+   "detalle": "El caso con caída abrupta de valores singulares casi nunca se da, así que k suele elegirse empíricamente como hiperparámetro.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 471,
+   "fin_s": 535
+  },
+  {
+   "inicio": "08:55",
+   "tema": "Otros métodos de descomposición y uso de LSA",
+   "detalle": "Se mencionan otras técnicas de descomposición disponibles en scikit-learn y se muestra cómo llamar a vsm.lsa con k igual a 100.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 535,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "Autoencoders: arquitectura y objetivo de reconstrucción",
+   "detalle": "El modelo comprime la entrada por una capa oculta angosta, intenta reconstruirla y usa esa representación oculta como embedding.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 566,
+   "fin_s": 723
+  },
+  {
+   "inicio": "12:03",
+   "tema": "Implementación y evaluación de autoencoders",
+   "detalle": "Se muestran implementaciones en NumPy y Torch, el método fit que devuelve la representación oculta y su desempeño dentro de un pipeline.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 723,
+   "fin_s": 785
+  },
+  {
+   "inicio": "13:05",
+   "tema": "GloVe: presentación y recursos disponibles",
+   "detalle": "Se introduce GloVe (2014), la idea de que el producto punto aproxime el logaritmo de la probabilidad de coocurrencia, y los recursos de código y modelos preentrenados.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 785,
+   "fin_s": 878
+  },
+  {
+   "inicio": "14:38",
+   "tema": "Objetivo de GloVe y su conexión con PMI",
+   "detalle": "Se muestra que el objetivo ideal de GloVe, escrito en espacio logarítmico, es equivalente al cálculo de PMI.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 878,
+   "fin_s": 1003
+  },
+  {
+   "inicio": "16:43",
+   "tema": "Objetivo ponderado y función de peso de GloVe",
+   "detalle": "Se presenta la versión ponderada con sesgos y la función f con hiperparámetros x_max y alpha, y cómo afectan la escala de los conteos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1003,
+   "fin_s": 1125
+  },
+  {
+   "inicio": "18:45",
+   "tema": "Dinámica de aprendizaje: gnarly y wicked con awesome",
+   "detalle": "Se simula cómo, en pocas iteraciones, los vectores de gnarly y wicked se acercan a awesome y se alejan de terrible.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1125,
+   "fin_s": 1280
+  },
+  {
+   "inicio": "21:20",
+   "tema": "Resultados de GloVe y efecto de x_max",
+   "detalle": "Se muestran los valores bien escalados de GloVe a dimensión 50, el porcentaje de valores aplanados según x_max y el método score.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1280,
+   "fin_s": 1405
+  },
+  {
+   "inicio": "23:25",
+   "tema": "Visualización con t-SNE: lectura de clusters",
+   "detalle": "Se explica que t-SNE comprime espacios de alta dimensión a 2D, que los clusters locales son confiables pero la orientación global no, y se muestran ejemplos con Giga y Yelp, incluido el coloreado por léxico de sentimiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1405,
+   "fin_s": 1581
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

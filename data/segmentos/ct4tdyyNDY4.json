@@ -1,0 +1,154 @@
+{
+ "resumen": "Ted Xiao, investigador de Google Brain, explica por qué cree que la robótica está entrando en una etapa de foundation models y cómo se llegó a su enfoque actual, basado en imitation learning multitarea sobre datos offline. Repasa la evolución del equipo y presenta los trabajos RT-1, SayCan, Inner Monologue y DIAL, que usan transformers y modelos de lenguaje para robots.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "Foundation models",
+  "Emergencia de capacidades",
+  "Leyes de escalado",
+  "Bitter lesson 2.0",
+  "Datos offline en robótica",
+  "Imitation learning multitarea",
+  "RT-1",
+  "TokenLearner",
+  "Acciones discretizadas",
+  "SayCan y funciones de affordance",
+  "Inner Monologue",
+  "DIAL: relabeling con VLM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del speaker y del equipo",
+   "detalle": "Ted Xiao presenta su trayectoria en Google Brain, aclara que sus opiniones son propias y anticipa la estructura de la charla.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Por qué un foundation model para robótica",
+   "detalle": "Explica el concepto de modelos a escala de internet, la emergencia de capacidades al escalar y por qué la robótica del mundo real podría depender de ese fenómeno.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 66,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Ingredientes: arquitecturas, escalado y datos offline",
+   "detalle": "Presenta tres ingredientes tomados de otros dominios: arquitecturas de alta capacidad como attention, las leyes de escalado tipo Chinchilla y el paso de RL online a aprendizaje offline.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 440,
+   "fin_s": 656
+  },
+  {
+   "inicio": "10:56",
+   "tema": "Historia del equipo: arm farm y micro-kitchen",
+   "detalle": "Recorre los proyectos del equipo desde la arm farm de 2016 con RL on-policy hasta los experimentos multitarea en la micro-kitchen con bins que se reseteaban solos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 656,
+   "fin_s": 905
+  },
+  {
+   "inicio": "15:05",
+   "tema": "Decisión por imitation learning multitarea",
+   "detalle": "Describe los dos límites de los métodos anteriores, con planteos cerca del 50-70 % y requisitos de datos muy específicos, y por qué el equipo eligió imitation learning multitarea con más de 90 % de éxito.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 905,
+   "fin_s": 1097
+  },
+  {
+   "inicio": "18:17",
+   "tema": "Bitter lesson 2.0 y el lenguaje como pegamento",
+   "detalle": "Introduce la bitter lesson 2.0 de Karol Hausman, propone el lenguaje como representación universal entre modelos y discute con el público cómo elegir métodos que escalen.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1097,
+   "fin_s": 1411
+  },
+  {
+   "inicio": "23:31",
+   "tema": "RT-1: requisitos de diseño del modelo",
+   "detalle": "Enumera los requisitos que debe cumplir un modelo para robots reales: robustez, generalización, inferencia rápida, reactividad y comprensión de lenguaje multimodal.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1411,
+   "fin_s": 1595
+  },
+  {
+   "inicio": "26:35",
+   "tema": "Arquitectura de RT-1 y tokenización de acciones",
+   "detalle": "Detalla el pipeline con EfficientNet, TokenLearner que reduce 81 parches a 8, un transformer decoder de 35M de parámetros y acciones discretizadas en 256 bins.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1595,
+   "fin_s": 1881
+  },
+  {
+   "inicio": "31:21",
+   "tema": "Generalización y co-entrenamiento con datos heterogéneos",
+   "detalle": "Muestra evaluaciones de robustez frente a GATO y BC-zero y cómo RT-1 aprende a la vez de datos de teleoperación, simulación y un robot KUKA con acciones distintas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1881,
+   "fin_s": 2324
+  },
+  {
+   "inicio": "38:44",
+   "tema": "Ablaciones: diversidad de tareas frente a cantidad de datos",
+   "detalle": "Muestra que reducir el número de tareas degrada más el rendimiento que reducir demostraciones por tarea, y revisa las ablaciones de arquitectura y de historia de acciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2324,
+   "fin_s": 2644
+  },
+  {
+   "inicio": "44:04",
+   "tema": "SayCan: LLM con funciones de affordance",
+   "detalle": "Explica cómo combinar la probabilidad de un LLM con la función de valor del robot para elegir pasos factibles, y cómo al cambiar FLAN por PaLM el planificador mejoró sin tocar el sistema.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2644,
+   "fin_s": 2962
+  },
+  {
+   "inicio": "49:22",
+   "tema": "Inner Monologue: feedback del entorno para replanificar",
+   "detalle": "Describe cómo incorporar descripciones de escena pasivas y activas, y un detector de éxito que permite al LLM recuperarse de fallas y reaccionar a cambios humanos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2962,
+   "fin_s": 3272
+  },
+  {
+   "inicio": "54:32",
+   "tema": "DIAL: relabeling con VLM y ruido en etiquetas",
+   "detalle": "Presenta DIAL, que usa un VLM entrenado con 3 % de datos etiquetados para reetiquetar 130.000 demos con descripciones semánticas más ricas, y concluye que cierto ruido en las etiquetas es tolerable.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3272,
+   "fin_s": 3864
+  },
+  {
+   "inicio": "64:24",
+   "tema": "Cierre: recap de trabajos y dirección futura",
+   "detalle": "Resume el recorrido de RT-1, SayCan, Inner Monologue y DIAL, menciona trabajos sobre generación de código y NLMap, y plantea preguntas abiertas sobre escalado y datos embodied.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3864,
+   "fin_s": 4081
+  },
+  {
+   "inicio": "68:01",
+   "tema": "Preguntas sobre escala y generalización combinatoria",
+   "detalle": "Se discuten cuántos datos hacen falta para generalizar combinando conceptos, por qué el número de tareas limita a SayCan y cómo tratar instrucciones con velocidad o razonamiento numérico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4081,
+   "fin_s": 4339
+  },
+  {
+   "inicio": "72:19",
+   "tema": "Preguntas finales: RL, texto y contexto limitado",
+   "detalle": "Se analiza combinar RL o RLHF con RT-1, si el texto puede transferir razonamiento a la acción y por qué seis imágenes de historia no alcanzan para tareas de largo horizonte.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4339,
+   "fin_s": 4568
+  }
+ ],
+ "modelo": "haiku"
+}

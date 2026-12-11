@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase presenta el algoritmo EM (Expectation-Maximization) para estimar los parámetros de una red bayesiana cuando hay variables no observadas, comparándolo con K-means y mostrando un ejemplo numérico con calificaciones de películas. Luego aplica EM con un HMM al decifrado de un cifrado por sustitución, implementado en Python, y cierra con aplicaciones y la relación con variational inference.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Variables ocultas (hidden variables)",
+  "Máxima verosimilitud marginal",
+  "Algoritmo EM",
+  "Paso E (inferencia probabilística)",
+  "Paso M (conteos fraccionarios y normalización)",
+  "Relación con K-means",
+  "Modelo oculto de Markov (HMM)",
+  "Forward-backward (smoothing)",
+  "Cifrado por sustitución",
+  "Decifrado con EM",
+  "Variational inference"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Aprender redes bayesianas con variables no observadas",
+   "detalle": "Se plantea el problema de aprender una red bayesiana cuando no se observa el género de las películas, usando el ejemplo de las calificaciones de Jim y Martha.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Principio de máxima verosimilitud marginal",
+   "detalle": "Se formula el objetivo de maximizar la probabilidad de los datos observados marginalizando las variables ocultas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 102,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "EM como generalización de K-means",
+   "detalle": "Se describe el algoritmo EM como un proceso iterativo entre pasos E y M, análogo a la asignación de clusters y los centroides de K-means.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 199,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Ejemplo numérico de una iteración de EM",
+   "detalle": "Se recorre a mano un paso E y un paso M sobre dos ejemplos de calificaciones, calculando pesos fraccionarios y nuevos parámetros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 389,
+   "fin_s": 835
+  },
+  {
+   "inicio": "13:55",
+   "tema": "Decifrado de cifrados por sustitución",
+   "detalle": "Se presenta el cifrado Copiale y el funcionamiento de un cifrado por sustitución, con la tabla de sustitución como incógnita.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 835,
+   "fin_s": 964
+  },
+  {
+   "inicio": "16:04",
+   "tema": "Modelo HMM generativo para el decifrado",
+   "detalle": "Se define el modelo generativo con texto plano oculto, transiciones tipo bigram estimadas con inglés y emisiones que representan la sustitución.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 964,
+   "fin_s": 1187
+  },
+  {
+   "inicio": "19:47",
+   "tema": "Pasos E y M aplicados al HMM",
+   "detalle": "Se explica que el paso E usa forward-backward para calcular los smoothing queries y el paso M reestima la tabla de emisiones con conteos fraccionarios.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1187,
+   "fin_s": 1346
+  },
+  {
+   "inicio": "22:26",
+   "tema": "Código: inicialización y transiciones del HMM",
+   "detalle": "Se cargan los datos, se inicializan las probabilidades iniciales y de transición a partir de texto en inglés, y se preparan las emisiones uniformes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1346,
+   "fin_s": 1644
+  },
+  {
+   "inicio": "27:24",
+   "tema": "Código: bucle EM con forward-backward",
+   "detalle": "Se implementa el bucle de EM que en cada iteración ejecuta forward-backward, imprime la mejor estimación y actualiza las emisiones por conteo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1644,
+   "fin_s": 2021
+  },
+  {
+   "inicio": "33:41",
+   "tema": "Resultados del decifrado y comparación con el texto real",
+   "detalle": "Se observa cómo la salida evoluciona hacia palabras reconocibles y se la compara con un fragmento de El Principito.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2021,
+   "fin_s": 2083
+  },
+  {
+   "inicio": "34:43",
+   "tema": "Resumen de EM y del objetivo de máxima verosimilitud",
+   "detalle": "Se resume que EM optimiza la verosimilitud marginal iterando entre inferencia de variables ocultas y estimación de parámetros, como un problema de huevo y gallina.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2083,
+   "fin_s": 2147
+  },
+  {
+   "inicio": "35:47",
+   "tema": "Inferencia posterior y aplicaciones de EM",
+   "detalle": "Se muestra la flexibilidad de las redes bayesianas para responder consultas en test y se mencionan aplicaciones como filogenia y etiquetado con crowdsourcing.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2147,
+   "fin_s": 2208
+  },
+  {
+   "inicio": "36:48",
+   "tema": "EM, variational inference y autoencoders variacionales",
+   "detalle": "Se explica que EM es el caso canónico de variational inference y que el VAE usa un encoder neuronal como distribución q.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2208,
+   "fin_s": 2249
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

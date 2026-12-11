@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase explica el lifelong learning como aprendizaje secuencial, donde las tareas o los datos llegan uno a uno, y muestra por qué el término es ambiguo en la literatura. Repasa métricas como el regret y la transferencia positiva o negativa, compara los enfoques básicos (follow the leader y SGD) y presenta GEM, un método con memoria episódica pequeña para evitar el olvido catastrófico. Cierra conectando el problema con el meta-learning, evaluando qué tan rápido aprende el modelo cada tarea nueva.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "lifelong learning",
+  "aprendizaje secuencial",
+  "streaming setting",
+  "regret",
+  "transferencia forward y backward",
+  "catastrophic forgetting",
+  "follow the leader",
+  "SGD en línea",
+  "GEM (gradient episodic memory)",
+  "restricciones sobre gradientes",
+  "online meta-learning",
+  "warm start"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación y ejemplos de aprendizaje secuencial",
+   "detalle": "Se introduce el problema de aprender tareas que llegan en secuencia, con ejemplos como estudiantes, robots, asistentes virtuales y sistemas de imágenes con usuarios que se suman.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Terminología confusa y diferencias con datos secuenciales",
+   "detalle": "Se explica que términos como online, lifelong, continual o incremental learning se usan de forma intercambiable y se distingue el aprendizaje secuencial de los datos secuenciales y la toma de decisiones secuencial.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 230,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Ejercicio en grupos sobre diseño del problema",
+   "detalle": "Los grupos discuten un caso concreto y responden cómo armarían el experimento, qué propiedades debería tener el algoritmo y cómo evaluarlo, y se comparan las respuestas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 323,
+   "fin_s": 1213
+  },
+  {
+   "inicio": "20:13",
+   "tema": "Consensos y variantes: adaptabilidad, distribución y restricciones",
+   "detalle": "Se resumen las coincidencias del ejercicio y se analizan variaciones como tareas IID, secuencias adversariales, cambios continuos, costo de memoria y privacidad de los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1213,
+   "fin_s": 1590
+  },
+  {
+   "inicio": "26:30",
+   "tema": "Formalización del problema online y streaming",
+   "detalle": "Se define el protocolo de predecir, observar la etiqueta y actualizar en cada paso, y se diferencian los escenarios IID, no estacionarios y de streaming sin almacenamiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1590,
+   "fin_s": 1949
+  },
+  {
+   "inicio": "32:29",
+   "tema": "Regret y por qué conviene que crezca sublinealmente",
+   "detalle": "Se define el regret como la pérdida acumulada del algoritmo menos la del mejor parámetro en retrospectiva, y se muestra con un ejemplo de basketball que una predicción constante da regret lineal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1949,
+   "fin_s": 2491
+  },
+  {
+   "inicio": "41:31",
+   "tema": "Transferencia positiva y negativa, forward y backward",
+   "detalle": "Se definen las cuatro direcciones de transferencia y se muestra cuándo aparecen, como el olvido por poca memoria o la falta de capacidad del modelo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2491,
+   "fin_s": 2808
+  },
+  {
+   "inicio": "46:48",
+   "tema": "Enfoques básicos: follow the leader y SGD en línea",
+   "detalle": "Se comparan reentrenar con todos los datos acumulados, con warm start, contra dar un paso de gradiente por cada dato, analizando costos de memoria, cómputo y olvido catastrófico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2808,
+   "fin_s": 3096
+  },
+  {
+   "inicio": "51:36",
+   "tema": "Experimento de robots con fine-tuning continuo",
+   "detalle": "Un modelo de grasping preentrenado con 580 mil intentos se adapta a nuevas condiciones de luz y objetos mezclando datos originales y nuevos, con mejoras claras de tasa de éxito.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3096,
+   "fin_s": 3289
+  },
+  {
+   "inicio": "54:49",
+   "tema": "GEM: memoria episódica y restricciones sobre gradientes",
+   "detalle": "Se propone guardar pocos ejemplos por tarea y exigir que cada actualización no empeore las tareas pasadas, formalizado como restricciones sobre gradientes resueltas con un programa cuadrático.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3289,
+   "fin_s": 3772
+  },
+  {
+   "inicio": "62:52",
+   "tema": "Resultados de GEM en benchmarks sintéticos",
+   "detalle": "Se muestran resultados en permutaciones y rotaciones de MNIST y en CIFAR-100, donde GEM retiene mejor el desempeño en tareas viejas, y se advierte que estos benchmarks son artificiales.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3772,
+   "fin_s": 4000
+  },
+  {
+   "inicio": "66:40",
+   "tema": "Online meta-learning y follow the meta-leader",
+   "detalle": "Se cambia la evaluación para medir el desempeño después de un pequeño conjunto de datos por tarea y se propone meta-entrenar sobre todos los datos vistos, con resultados que mejoran eficiencia y error.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4000,
+   "fin_s": 4290
+  },
+  {
+   "inicio": "71:30",
+   "tema": "Conclusiones: variedad de settings y meta-learning",
+   "detalle": "Se resume que existen muchos tipos de lifelong learning bajo el mismo nombre, que definir bien el problema es clave, y que el meta-learning puede verse como una porción de este problema.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4290,
+   "fin_s": 4356
+  }
+ ],
+ "modelo": "haiku"
+}

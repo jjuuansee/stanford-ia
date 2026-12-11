@@ -1,0 +1,140 @@
+{
+ "resumen": "Clase invitada de James Zou (Stanford) sobre el impacto social del ML, con foco en salud. Recorre casos reales como EchoNet para ecocardiogramas, TrueImage para mejorar fotos de telemedicina y Trial Pathfinder para ensayos clínicos. Después analiza por qué un modelo de detección de cáncer de piel cayó de performance en pacientes de Stanford, y propone auditorías, data Shapley, explicaciones de errores y evaluación con humanos en el loop.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "EchoNet y fracción de eyección",
+  "CNN espacio-temporal",
+  "Segmentación en tiempo real",
+  "TrueImage y calidad de imagen",
+  "Trial Pathfinder",
+  "AUC y sensibilidad",
+  "Distribution shift",
+  "Etiquetas ruidosas en el test set",
+  "Sesgo por tono de piel",
+  "Auditoría de dispositivos aprobados por la FDA",
+  "Data Shapley",
+  "Explicaciones de errores con conceptos",
+  "Human-in-the-loop",
+  "Gradio"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al ML aplicado en salud",
+   "detalle": "El profesor presenta su grupo en Stanford y el plan de la charla: casos de estudio y desafíos al desplegar AI en salud.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "EchoNet: ecocardiogramas y fracción de eyección",
+   "detalle": "Se explica el flujo clínico manual sobre ultrasonidos cardíacos y cómo EchoNet automatiza segmentación y cálculo de la fracción de eyección.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 36,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Arquitectura espacio-temporal y validación en Cedars-Sinai",
+   "detalle": "Se describe la red convolucional espacio-temporal con dos ramas, la agregación por latido y la validación sin cambios en otro hospital con AUC cercano a 0.96.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 194,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "TrueImage: guía en tiempo real para fotos clínicas",
+   "detalle": "Se presenta un sistema que corre en el celular del paciente, evalúa la calidad de la foto de piel y da feedback para mejorarla antes de la telemedicina, con estudio prospectivo en Stanford.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 506,
+   "fin_s": 1145
+  },
+  {
+   "inicio": "19:05",
+   "tema": "Trial Pathfinder: diseño de cohortes para ensayos clínicos",
+   "detalle": "Se muestra cómo ML ayuda a elegir pacientes elegibles y diversos para ensayos clínicos costosos, con un piloto en Roche Genentech.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1145,
+   "fin_s": 1236
+  },
+  {
+   "inicio": "20:36",
+   "tema": "Desafíos del despliegue y caso de melanoma",
+   "detalle": "Se plantea el problema de desplegar ML tras entrenarlo y se introduce el caso de clasificadores de cáncer de piel orientados al consumidor.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1236,
+   "fin_s": 1518
+  },
+  {
+   "inicio": "25:18",
+   "tema": "Caída de performance de modelos dermatológicos en Stanford",
+   "detalle": "Tres modelos con AUC alto en sus papers bajan a alrededor de 0.6 al probarse en pacientes reales de Stanford, y la clase discute posibles causas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1518,
+   "fin_s": 1805
+  },
+  {
+   "inicio": "30:05",
+   "tema": "Auditoría: etiquetas erróneas, distribution shift y sesgo",
+   "detalle": "Se identifican como causas principales las etiquetas visuales ruidosas, el cambio en la distribución de enfermedades y el bajo rendimiento en pieles oscuras por falta de datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1805,
+   "fin_s": 2026
+  },
+  {
+   "inicio": "33:46",
+   "tema": "Auditoría de dispositivos médicos aprobados por la FDA",
+   "detalle": "Se muestra que la mayoría de los más de 100 dispositivos se evaluaron en un solo sitio y con estudios retrospectivos, y se discute la diferencia de exigencia regulatoria respecto de los fármacos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2026,
+   "fin_s": 2279
+  },
+  {
+   "inicio": "37:59",
+   "tema": "Recomendaciones: transparencia sobre los datos de evaluación",
+   "detalle": "Se relevó qué datasets privados y públicos se usan para benchmarkear modelos de dermatología y se muestra el dataset público de videos cardíacos que liberó el grupo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2279,
+   "fin_s": 2470
+  },
+  {
+   "inicio": "41:10",
+   "tema": "Data Shapley: atribuir desempeño a cada dato de entrenamiento",
+   "detalle": "Se explica cómo calcular un score por ejemplo de entrenamiento, usarlo para reponderar el entrenamiento y mejorar el modelo sin recolectar datos nuevos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2470,
+   "fin_s": 2754
+  },
+  {
+   "inicio": "45:54",
+   "tema": "Explicaciones en lenguaje natural de los errores del modelo",
+   "detalle": "Un explicador basado en un banco de conceptos identifica causas de error como piel oscura, desenfoque, zoom o pelo, lo que ayuda a encontrar puntos ciegos y a decidir qué datos recolectar.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2754,
+   "fin_s": 3041
+  },
+  {
+   "inicio": "50:41",
+   "tema": "Evaluación con humanos en el loop y Gradio",
+   "detalle": "Se argumenta que hay que optimizar el uso final con personas y no solo accuracy en datasets estáticos, y se presenta Gradio para crear interfaces de feedback con una línea de Python.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3041,
+   "fin_s": 3267
+  },
+  {
+   "inicio": "54:27",
+   "tema": "Resumen de lecciones y preguntas sobre Shapley y conceptos",
+   "detalle": "Se recapitulan las cuatro lecciones sobre transparencia, Shapley, explicaciones y humanos en el loop, y se responden preguntas sobre el origen de Shapley en teoría de juegos y el banco de conceptos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3267,
+   "fin_s": 3591
+  }
+ ],
+ "modelo": "haiku"
+}

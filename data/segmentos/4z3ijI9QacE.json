@@ -1,0 +1,154 @@
+{
+ "resumen": "Clase de Stanford CS330 sobre cómo construir tareas para meta-learning. Explica el problema de memorization cuando las tareas no son mutuamente exclusivas, cómo mitigarlo con regularización por ruido en los pesos, y cómo generar tareas automáticamente desde datos no etiquetados mediante clustering, augmentations y masked language modeling.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Teoría del aprendizaje",
+  "Visión por computadora y CNNs",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "memorization en meta-learning",
+  "construcción de tareas (task construction)",
+  "tareas mutuamente exclusivas",
+  "label shuffling",
+  "información mutua",
+  "information bottleneck",
+  "meta-regularización con ruido en los pesos",
+  "Bayes by backprop",
+  "cota de generalización",
+  "unsupervised meta-learning",
+  "CACTUs (clustering de embeddings)",
+  "masked language modeling"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Roadmap de la semana y objetivos de la clase",
+   "detalle": "Se ubica la clase dentro del curso y se fijan los objetivos: entender cuándo ocurre memorization y cómo construir tareas automáticamente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Recap de meta-learning y terminología support/query",
+   "detalle": "Se repasan los conjuntos de meta-train y meta-test, la terminología support y query, y los enfoques black-box, optimization-based y non-parametric.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 131,
+   "fin_s": 348
+  },
+  {
+   "inicio": "05:48",
+   "tema": "Memorization: ejercicios con task identifier y descripciones",
+   "detalle": "Se analiza qué pasa si el meta-learner recibe un identificador one-hot de la tarea o una descripción en texto, y si puede ignorar el training set.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 348,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Tareas mutuamente exclusivas y label shuffling",
+   "detalle": "Se muestra que asignar etiquetas aleatorias por tarea obliga a usar el training set, mientras que etiquetas consistentes permiten memorizar y el rendimiento de MAML cae.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 667,
+   "fin_s": 1094
+  },
+  {
+   "inicio": "18:14",
+   "tema": "Casos reales: robótica y orientación de objetos",
+   "detalle": "Se dan ejemplos donde el modelo puede deducir la tarea desde la imagen inicial, como cerrar un cajón o estimar la orientación canónica de un objeto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1094,
+   "fin_s": 1343
+  },
+  {
+   "inicio": "22:23",
+   "tema": "Formalización: memorizar en theta vs usar D-train",
+   "detalle": "Se formula el problema como dos soluciones posibles para minimizar la loss: guardar la información en los parámetros theta o adquirirla desde el support set.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1343,
+   "fin_s": 1598
+  },
+  {
+   "inicio": "26:38",
+   "tema": "Flujo de información y mutual information",
+   "detalle": "Se plantea maximizar la información mutua entre el support set y la predicción, y se explica por qué es difícil y se opta por minimizar la información en theta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1598,
+   "fin_s": 1879
+  },
+  {
+   "inicio": "31:19",
+   "tema": "Regularización con ruido en los pesos",
+   "detalle": "Se introduce un regularizador tipo information bottleneck que agrega ruido gaussiano a theta, relacionado con Bayes by backprop, y se discuten ideas alternativas en las preguntas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1879,
+   "fin_s": 2249
+  },
+  {
+   "inicio": "37:29",
+   "tema": "Resultados de meta-regularización vs dropout",
+   "detalle": "Se comparan resultados en Omniglot sin label shuffling y en predicción de pose, donde el ruido en pesos supera a dropout y al ruido en activaciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2249,
+   "fin_s": 2660
+  },
+  {
+   "inicio": "44:20",
+   "tema": "Cota de generalización, MDL y cierre de memorization",
+   "detalle": "Se presenta una cota de generalización que justifica el regularizador, se lo relaciona con la regularización clásica y el principio MDL, y se propone revisar proyectos propios.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2660,
+   "fin_s": 3006
+  },
+  {
+   "inicio": "50:06",
+   "tema": "Construcción de tareas no supervisadas: criterios",
+   "detalle": "Se introduce la receta de meta-learning no supervisado y se discuten los criterios de diversidad y estructura que deben cumplir las tareas generadas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3006,
+   "fin_s": 3262
+  },
+  {
+   "inicio": "54:22",
+   "tema": "Tareas por clustering en embeddings (CACTUs)",
+   "detalle": "Se generan tareas N-way muestreando clusters de un espacio de embeddings aprendido sin etiquetas, y luego se corre meta-learning sobre esas tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3262,
+   "fin_s": 3585
+  },
+  {
+   "inicio": "59:45",
+   "tema": "Resultados de CACTUs con MAML y prototypical networks",
+   "detalle": "Se muestran los resultados en miniImageNet frente a baselines no supervisados y se discute cuánto depende el método del clustering inicial.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3585,
+   "fin_s": 3902
+  },
+  {
+   "inicio": "1:05:02",
+   "tema": "Tareas por augmentations en imágenes",
+   "detalle": "Se construyen tareas aplicando transformaciones que preservan la etiqueta, como traslación o pixel dropout en Omniglot, y se comparan con CACTUs.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3902,
+   "fin_s": 4090
+  },
+  {
+   "inicio": "1:08:10",
+   "tema": "Tareas de texto con masked language modeling",
+   "detalle": "Se generan tareas de clasificación desde texto sin etiquetar, usando language modeling o enmascarar palabras, y se muestran resultados frente a BERT y multitask.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4090,
+   "fin_s": 4410
+  },
+  {
+   "inicio": "1:13:30",
+   "tema": "Cierre: few-shot vs fine-tuning y preguntas",
+   "detalle": "Se resume la diferencia entre estos métodos y el pre-training con fine-tuning de la clase anterior, y se responde si con más datos de test conviene fine-tuning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4410,
+   "fin_s": 4612
+  }
+ ],
+ "modelo": "haiku"
+}

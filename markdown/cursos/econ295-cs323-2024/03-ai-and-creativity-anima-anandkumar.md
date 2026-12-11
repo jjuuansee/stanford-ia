@@ -1,0 +1,34 @@
+# AI and Creativity, Anima Anandkumar
+
+**ECON295-CS323 — The AI Awakening: Economy and Society (2024)** · Clase 3 de 5 · 1 h 16 min · [Ver en YouTube](https://www.youtube.com/watch?v=6houmprGB-I)
+
+## Resumen
+
+Anima Anandkumar presenta cómo los modelos generativos y de lenguaje se extienden desde el texto hacia agentes, matemáticas verificables, genómica y ciencias físicas. Sostiene que los neural operators y los modelos entrenados con datos pueden reemplazar solvers numéricos costosos, con el pronóstico del clima como caso principal. Cierra con la idea de un modelo fundacional que aprenda física multifísica.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Redes neuronales y backpropagation](../../temas/redes-neuronales-y-backpropagation.md) · [LLMs: preentrenamiento y escalado](../../temas/llms-preentrenamiento-y-escalado.md) · [Prompting, razonamiento y agentes](../../temas/prompting-razonamiento-y-agentes.md)
+
+**Conceptos:** IA generativa vs discriminativa, Predicción del siguiente token, RLHF, Embodiment, Lean (verificador formal), Alucinaciones, Modelos de lenguaje genómicos, Neural operators, Fourier neural operator, Solvers numéricos y ecuaciones en derivadas parciales, Ensembles y eventos extremos, Datos curados y DPO
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=6houmprGB-I) | **Presentación y de la IA discriminativa a la generativa** | Se presenta a la oradora y se explica la diferencia entre clasificar entradas y generar muestras de distribuciones de alta dimensión. |
+| [03:12](https://www.youtube.com/watch?v=6houmprGB-I&t=192s) | **Preentrenamiento por siguiente token, RLHF y límites del lenguaje** | Se explica cómo se entrenan los LLM prediciendo el siguiente token a escala de internet y alineándolos con RLHF, y por qué el lenguaje necesita embodiment para convertirse en acciones de robots. |
+| [05:53](https://www.youtube.com/watch?v=6houmprGB-I&t=353s) | **Agentes en Minecraft (Voyager) y comparación con AlphaGo** | Se muestra cómo un agente con LLM aprende habilidades de forma continua con un currículo, a diferencia de AlphaGo, que estaba acotado a un único juego y objetivo. |
+| [08:32](https://www.youtube.com/watch?v=6houmprGB-I&t=512s) | **Alucinaciones y verificación formal con Lean** | Se propone combinar LLM con verificadores formales como Lean para certificar cada paso de una prueba matemática y eliminar alucinaciones en dominios verificables. |
+| [12:11](https://www.youtube.com/watch?v=6houmprGB-I&t=731s) | **Modelos de lenguaje genómicos y predicción de variantes** | Se presenta un modelo entrenado con más de 110 millones de secuencias de virus y bacterias, que predijo variantes del coronavirus como Delta y Omicron usando solo datos del primer año de la pandemia, con preguntas sobre vacunas y patogenicidad. |
+| [17:37](https://www.youtube.com/watch?v=6houmprGB-I&t=1057s) | **Fenómenos físicos multiescala y límites de los datos** | Se explica que los fenómenos físicos van de lo molecular a lo planetario, que las ecuaciones son conocidas pero simularlas es inviable, y que los datos disponibles son escasos. |
+| [21:27](https://www.youtube.com/watch?v=6houmprGB-I&t=1287s) | **Solvers numéricos vs aprendizaje y neural operators** | Se compara el costo de los solvers con grillas finas frente a los neural operators, que aprenden transformaciones a espacios latentes y funcionan en resoluciones continuas, con la analogía de vector vs raster graphics. |
+| [26:42](https://www.youtube.com/watch?v=6houmprGB-I&t=1602s) | **Velocidad de los neural operators y verificación neurosimbólica** | Se responde sobre las ganancias de cómputo (hasta un millón de veces en fusión) y se plantea a futuro combinar verificadores simbólicos con solvers numéricos en un enfoque neurosimbólico. |
+| [32:26](https://www.youtube.com/watch?v=6houmprGB-I&t=1946s) | **Arquitectura del Fourier neural operator y modelado autoregresivo** | Se describe la arquitectura basada en capas de Fourier combinadas con capas no lineales y de atención, y las opciones de rollout autoregresivo o en espacio latente. |
+| [37:41](https://www.youtube.com/watch?v=6houmprGB-I&t=2261s) | **Pronóstico del clima con IA: 45.000 veces más rápido** | Se presenta el modelo de clima, entrenado con unos 50.000 muestras y más de 100 variables, que corre en una GPU de consumo, es open source y predice huracanes tan bien o mejor que los modelos numéricos. |
+| [45:05](https://www.youtube.com/watch?v=6houmprGB-I&t=2705s) | **Adopción institucional en ECMWF y NOAA** | Se cuenta cómo la comunidad meteorológica fue escéptica al principio y cómo agencias como ECMWF y NOAA adoptaron los modelos tras validarlos con las mismas métricas. |
+| [49:17](https://www.youtube.com/watch?v=6houmprGB-I&t=2957s) | **Neural operators frente a GraphCast y objetivos múltiples** | Se compara el enfoque con GraphCast, se explica la ventaja de tratar la Tierra como esfera para rollouts largos y se remarca que en ciencia hay muchos objetivos difíciles de expresar como función de pérdida. |
+| [52:52](https://www.youtube.com/watch?v=6houmprGB-I&t=3172s) | **Incertidumbre, ensembles y eventos extremos** | Se explica que los modelos baratos permiten miles de ensembles en lugar de los pocos que usan los métodos tradicionales, lo que mejora la cuantificación de eventos extremos como huracanes y olas de calor. |
+| [58:04](https://www.youtube.com/watch?v=6houmprGB-I&t=3484s) | **Adopción académica y calidad de datos curados** | Se comenta que la biología adoptó estos métodos antes que la física, y que aunque los datos son pocos, están muy curados y validados por científicos. |
+| [1:01:48](https://www.youtube.com/watch?v=6houmprGB-I&t=3708s) | **Escalado de modelos, agentes y dilema datos vs teoría** | Se debate el futuro de los LLM con razonamiento y agentes, la bitter lesson de Sutton y cuándo conviene imponer estructura física o teórica sin frenar la expresividad del modelo. |
+| [1:07:38](https://www.youtube.com/watch?v=6houmprGB-I&t=4058s) | **Proteínas y RL con funciones de recompensa** | Se explica que, en lugar de feedback humano, se pueden usar funciones de recompensa basadas en simulación de binding o plegado, entrenadas con RL o DPO, para diseñar proteínas funcionales. |
+| [1:09:41](https://www.youtube.com/watch?v=6houmprGB-I&t=4181s) | **Aplicaciones: CO2, fusión, imagen y diseño inverso** | Se repasan casos de almacenamiento de CO2, control de plasma en fusión, imágenes médicas y diseño inverso de un catéter 3D impreso que redujo 100 veces la contaminación bacteriana. |
+| [1:13:53](https://www.youtube.com/watch?v=6houmprGB-I&t=4433s) | **Hacia un modelo fundacional multifísico** | Se propone entrenar un modelo tipo GPT-2 sobre múltiples fenómenos físicos acoplados, como fluidos, ondas y materiales, para simular y diseñar sistemas complejos. |

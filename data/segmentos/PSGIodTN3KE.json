@@ -1,0 +1,154 @@
+{
+ "resumen": "Clase de Christopher Manning sobre estructura sintáctica del lenguaje. Explica por qué las oraciones son ambiguas, compara gramáticas de constituyentes y de dependencias (con Universal Dependencies) y muestra cómo construir un parser basado en transiciones, con clasificadores greedy y evaluación con UAS y LAS. Anticipa la versión neuronal del parser para el assignment 3.",
+ "temas": [
+  "NLP y embeddings",
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "dependency grammar",
+  "constituency grammar",
+  "context-free grammar",
+  "Universal Dependencies",
+  "treebank",
+  "ambigüedad de attachment preposicional",
+  "projectivity",
+  "transition-based parsing",
+  "arc-standard (shift/reduce)",
+  "parser greedy y beam search",
+  "unlabeled attachment score (UAS)",
+  "labeled attachment score (LAS)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y anuncios del curso",
+   "detalle": "Se presenta el programa del día y se dan avisos sobre assignments 2 y 3, el tutorial de PyTorch y los proyectos finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 168
+  },
+  {
+   "inicio": "02:48",
+   "tema": "Partes del discurso y gramáticas de constituyentes",
+   "detalle": "Se introducen part of speech, determiners y frases anidadas, y se escribe a mano una gramática context-free con su lexicón.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 168,
+   "fin_s": 941
+  },
+  {
+   "inicio": "15:41",
+   "tema": "Dependency grammar y Universal Dependencies",
+   "detalle": "Se explica que cada palabra modifica a un head mediante arcos, y cómo Universal Dependencies trata las preposiciones como case markers.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 941,
+   "fin_s": 1237
+  },
+  {
+   "inicio": "20:37",
+   "tema": "Por qué importa la estructura sintáctica",
+   "detalle": "Se argumenta que el oyente debe reconstruir qué palabras modifican a cuáles para interpretar el significado, y que lo mismo vale para los modelos neuronales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1237,
+   "fin_s": 1396
+  },
+  {
+   "inicio": "23:16",
+   "tema": "Attachment preposicional y explosión combinatoria",
+   "detalle": "Se muestran ejemplos reales de ambigüedad como 'San Jose cops kill man with knife' y se explica que el número de parses crece como los números de Catalan.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1396,
+   "fin_s": 2069
+  },
+  {
+   "inicio": "34:29",
+   "tema": "Coordinación, alcance y modificadores ambiguos",
+   "detalle": "Se analizan ambigüedades de coordinación, de alcance de adjetivos y adverbios, y de frases verbales en titulares de prensa.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2069,
+   "fin_s": 2517
+  },
+  {
+   "inicio": "41:57",
+   "tema": "Aplicaciones y definición formal de dependencias",
+   "detalle": "Se muestra la extracción de relaciones biomédicas a partir de patrones de dependencia y se define formalmente el árbol de dependencias (conexo, acíclico, con raíz única).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2517,
+   "fin_s": 2713
+  },
+  {
+   "inicio": "45:13",
+   "tema": "Historia de la gramática de dependencias",
+   "detalle": "Se repasa la tradición que va desde Panini y los gramáticos árabes hasta Tesnière, Hays y el primer parser, y se aclaran las convenciones de dirección de las flechas y el nodo root.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2713,
+   "fin_s": 3031
+  },
+  {
+   "inicio": "50:31",
+   "tema": "Treebanks: datos anotados y evaluación empírica",
+   "detalle": "Se explica por qué los treebanks reemplazaron a las gramáticas escritas a mano: son reutilizables, dan estadísticas y permiten evaluar parsers de forma rigurosa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3031,
+   "fin_s": 3408
+  },
+  {
+   "inicio": "56:48",
+   "tema": "Señales para predecir dependencias",
+   "detalle": "Se listan las fuentes de información para parsear: pares de palabras, distancia, material intermedio, puntuación y valencia de los heads.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3408,
+   "fin_s": 3596
+  },
+  {
+   "inicio": "59:56",
+   "tema": "Restricciones del árbol y no proyectividad",
+   "detalle": "Se describen las restricciones de un parse válido (un solo root, sin ciclos) y por qué los arcos cruzados aparecen en inglés, por ejemplo con preposition stranding.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3596,
+   "fin_s": 3857
+  },
+  {
+   "inicio": "1:04:17",
+   "tema": "Métodos de parsing y sistema de transiciones arc-standard",
+   "detalle": "Se mencionan métodos de programación dinámica, de grafos y de restricciones, y luego se presenta el sistema de transiciones shift/left-arc/right-arc con un ejemplo paso a paso con 'I ate the fish'.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3857,
+   "fin_s": 4330
+  },
+  {
+   "inicio": "1:12:10",
+   "tema": "Elegir la acción: clasificador greedy y beam search",
+   "detalle": "Se propone reemplazar la exploración exhaustiva por un clasificador discriminativo que predice la siguiente acción, con parsing lineal y una variante de beam search.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4330,
+   "fin_s": 4619
+  },
+  {
+   "inicio": "1:16:59",
+   "tema": "Features simbólicas de los parsers clásicos",
+   "detalle": "Se describen los features indicadores de la configuración de stack y buffer usados con SVM, que llegaban a millones de features dispersas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4619,
+   "fin_s": 4716
+  },
+  {
+   "inicio": "1:18:36",
+   "tema": "Evaluación con UAS y LAS",
+   "detalle": "Se explica cómo se comparan las dependencias predichas con las del treebank, midiendo accuracy sin etiqueta (UAS) y con etiqueta (LAS).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4716,
+   "fin_s": 4839
+  },
+  {
+   "inicio": "1:20:39",
+   "tema": "Cierre y anticipo de la versión neuronal",
+   "detalle": "Se cierra la parte introductoria y se anuncia que la próxima clase mostrará cómo usar redes neuronales para mejorar el parser.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4839,
+   "fin_s": 4882
+  }
+ ],
+ "modelo": "haiku"
+}

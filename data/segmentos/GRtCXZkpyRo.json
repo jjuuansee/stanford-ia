@@ -1,0 +1,242 @@
+{
+ "resumen": "Presentaciones de estudiantes del curso CS330 de Stanford (2019) sobre cuatro papers de meta-learning y multitarea: traducción automática de bajos recursos, estimación de distribuciones autorregresiva con pocos ejemplos, one-shot imitation learning en robótica y redes multitarea para drug discovery. Al principio hay anuncios logísticos sobre la homework y los proyectos finales.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA aplicada (salud, ciencia, robótica)",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Meta-learning (MAML)",
+  "Aproximación de primer orden",
+  "Universal lexical representation",
+  "Sub-muestreo para simular bajos recursos",
+  "PixelCNN autorregresivo",
+  "Attention sobre el support set",
+  "One-shot imitation learning",
+  "Behavioral cloning vs DAGGER",
+  "Neighborhood attention",
+  "Multitask learning con capas softmax por tarea",
+  "Desbalance de clases en drug discovery",
+  "Transferencia entre tareas según datos relevantes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios logísticos del curso",
+   "detalle": "Se avisa sobre las guidelines de los proyectos, la entrega de la Homework 1 y la publicación de la Homework 2, y cómo se va a manejar el tiempo de cada presentación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Meta-NMT: historia de NMT y formulación meta",
+   "detalle": "Se repasa la evolución de la traducción neuronal frente a la estadística, el problema de los bajos recursos y cómo se definen las tareas de meta-train (alto recurso) y meta-test (bajo recurso).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 70,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Aproximación de primer orden en MAML",
+   "detalle": "Se explica por qué se evita la segunda derivada con transformers y por qué el gradiente respecto de theta prime aproxima bien la actualización original.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 262,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Embeddings no alineados entre idiomas",
+   "detalle": "Se muestra el problema de que las palabras de meta-train y meta-test viven en espacios de embeddings distintos, lo que impide transferir lo aprendido.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 355,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Universal lexical representation y claves de embeddings",
+   "detalle": "Se describe cómo se combinan los embeddings de cada idioma con claves y valores universales mediante una transformación lineal y pesos de atención.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 419,
+   "fin_s": 613
+  },
+  {
+   "inicio": "10:13",
+   "tema": "Resultados: meta-learning frente a multitarea",
+   "detalle": "Se comparan los resultados del meta-learning con los del entrenamiento multitarea, qué partes del modelo se ajustan en fine-tuning y cómo cambia la brecha con pocos ejemplos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 613,
+   "fin_s": 804
+  },
+  {
+   "inicio": "13:24",
+   "tema": "Crítica al sub-muestreo y a los bajos recursos",
+   "detalle": "Se cuestiona que los idiomas usados no sean realmente de bajos recursos, como Berber o Basque, y que el sub-muestreo sea una simulación limitada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 804,
+   "fin_s": 900
+  },
+  {
+   "inicio": "15:00",
+   "tema": "Preguntas sobre la representación léxica compartida",
+   "detalle": "En la discusión se aclara que la representación universal no resuelve el bajo recurso por sí sola, que el meta-learning es lo que lo aborda, y se debate la suposición de linealidad entre idiomas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 900,
+   "fin_s": 1190
+  },
+  {
+   "inicio": "19:50",
+   "tema": "Motivación: aprender distribuciones con pocos ejemplos",
+   "detalle": "Se presenta el objetivo de generar imágenes similares a un support set de pocas imágenes, con ejemplos de usos como data augmentation e inpainting.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1190,
+   "fin_s": 1286
+  },
+  {
+   "inicio": "21:26",
+   "tema": "Prerrequisitos: modelos autorregresivos y atención",
+   "detalle": "Se explica la factorización secuencial de la distribución conjunta en PixelCNN y el mecanismo de atención con queries, keys y values.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1286,
+   "fin_s": 1384
+  },
+  {
+   "inicio": "23:04",
+   "tema": "Baseline: conditional y gated PixelCNN",
+   "detalle": "Se describe la gated PixelCNN, con unidades multiplicativas, y cómo se condiciona la generación sobre un encoding del support set.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1384,
+   "fin_s": 1513
+  },
+  {
+   "inicio": "25:13",
+   "tema": "Attention PixelCNN y Meta PixelCNN",
+   "detalle": "Se presentan dos propuestas: la atención sobre el support set aumentado con posiciones, y la meta-learning con una inner loss aprendida y una outer loss de log-verosimilitud.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1513,
+   "fin_s": 1638
+  },
+  {
+   "inicio": "27:18",
+   "tema": "Resultados: inversión, caracteres e imágenes",
+   "detalle": "Se muestran las tres tareas en orden de dificultad (inversión de imagen, generación de caracteres y de productos), con métricas cualitativas y en nats por pixel.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1638,
+   "fin_s": 1861
+  },
+  {
+   "inicio": "31:01",
+   "tema": "Fortalezas, debilidades y discusión del paper",
+   "detalle": "Se señala que la atención ayuda en one-shot, que la generación de imágenes con few-shot queda poco clara y que el experimento combinado se hizo sólo en una tarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1861,
+   "fin_s": 1925
+  },
+  {
+   "inicio": "32:05",
+   "tema": "Preguntas: loss interna y copia de ejemplos",
+   "detalle": "Se discute que la inner loss aprendida podría colapsar a cero y que el modelo no copia los ejemplos porque las imágenes del support set difieren entre sí.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1925,
+   "fin_s": 2246
+  },
+  {
+   "inicio": "37:26",
+   "tema": "Motivación y setup de one-shot imitation learning",
+   "detalle": "Se plantea aprender una tarea nueva de apilar bloques con una o dos demostraciones, en un brazo robótico con distintas permutaciones y número de torres.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2246,
+   "fin_s": 2402
+  },
+  {
+   "inicio": "40:02",
+   "tema": "Arquitectura: demonstration, context y manipulation networks",
+   "detalle": "Se describen las tres redes: la que embebe la demostración con temporal dropout y convoluciones dilatadas, la de contexto con atención temporal y la MLP que produce la acción.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2402,
+   "fin_s": 2653
+  },
+  {
+   "inicio": "44:13",
+   "tema": "Discusión: ¿es esto meta-learning? y diseño experimental",
+   "detalle": "Se debate si apilar bloques con distintas permutaciones es meta-learning, y se presentan behavioral cloning frente a DAGGER y las cuatro variantes del modelo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2653,
+   "fin_s": 2940
+  },
+  {
+   "inicio": "49:00",
+   "tema": "Resultados por etapas y visualización de atención",
+   "detalle": "Se analiza la tasa de éxito según el número de etapas, con BC y DAGGER casi iguales, y se muestran mapas de atención sobre bloques y pasos de la demostración.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2940,
+   "fin_s": 3160
+  },
+  {
+   "inicio": "52:40",
+   "tema": "Tipos de fallas, fortalezas y debilidades",
+   "detalle": "Se clasifican las fallas en wrong move, manipulation failure y recoverable failure, y se listan fortalezas como la atención modular y limitaciones como la dependencia de demostraciones exitosas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3160,
+   "fin_s": 3351
+  },
+  {
+   "inicio": "55:51",
+   "tema": "Preguntas sobre bloques de tamaño variable",
+   "detalle": "Se responde cómo la neighborhood attention y la context network reducen entradas de longitud variable a un tamaño fijo para la política.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3351,
+   "fin_s": 3415
+  },
+  {
+   "inicio": "56:55",
+   "tema": "Motivación de drug discovery y desbalance de datos",
+   "detalle": "Se explica el problema de predecir interacciones molécula-target, con datasets muy desbalanceados (1-2% activos) y tareas heterogéneas entre 259 datasets.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3415,
+   "fin_s": 3573
+  },
+  {
+   "inicio": "59:33",
+   "tema": "Featurización de moléculas y arquitectura multitarea",
+   "detalle": "Se describe cómo se convierten las moléculas en vectores de longitud fija con embeddings de fragmentos y una red compartida con una capa softmax por tarea.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3573,
+   "fin_s": 3667
+  },
+  {
+   "inicio": "1:01:07",
+   "tema": "Experimentos 1 y 2: baselines y cantidad de tareas",
+   "detalle": "Se comparan las redes multitarea con regresión logística, random forest y otras redes, y se observa cómo cambia la accuracy al agregar tareas aleatorias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3667,
+   "fin_s": 3885
+  },
+  {
+   "inicio": "1:04:45",
+   "tema": "Experimentos 3 a 5: tareas, ejemplos y pre-entrenamiento",
+   "detalle": "Se evalúa si conviene más tareas o más ejemplos, el efecto del pre-entrenamiento multitarea y qué relación hay entre la cantidad de moléculas activas compartidas y la mejora.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3885,
+   "fin_s": 4168
+  },
+  {
+   "inicio": "1:09:28",
+   "tema": "Fortalezas, debilidades y mejoras propuestas",
+   "detalle": "Se destacan el análisis empírico detallado y la red simple, y se critican la correlación entre tamaño de datos y cantidad de tareas, la falta de teoría y la poca exploración de arquitecturas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4168,
+   "fin_s": 4421
+  },
+  {
+   "inicio": "1:13:41",
+   "tema": "Takeaways y cierre de las presentaciones",
+   "detalle": "Se resumen las conclusiones sobre cuándo multitarea ayuda, la relevancia de los datos disponibles y se cierra la sesión con preguntas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4421,
+   "fin_s": 4516
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

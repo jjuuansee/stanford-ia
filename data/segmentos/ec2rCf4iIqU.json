@@ -1,0 +1,136 @@
+{
+ "resumen": "Clase de Stanford CS221 que introduce las Bayesian networks como forma de representar el estado del mundo bajo incertidumbre. Repasa las reglas de probabilidad (joint, marginalización, condicionamiento) con einops, construye redes en ejemplos (alarma, cold/allergies), muestra el fenómeno de explaining away y cierra con probabilistic programming y rejection sampling.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Bayesian network",
+  "joint distribution",
+  "marginalización",
+  "condicionamiento",
+  "einops",
+  "probabilistic inference",
+  "explaining away",
+  "local conditional distribution",
+  "probabilistic programming",
+  "rejection sampling",
+  "model-based vs model-free",
+  "hidden Markov model"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del curso y motivación del modelado",
+   "detalle": "Se repasan machine learning, search, MDPs y games, y la diferencia entre enfoques model-free y model-based que motiva representar el mundo con incertidumbre.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Variables aleatorias y distribución conjunta",
+   "detalle": "Se definen variables, asignaciones y la joint distribution como tabla de probabilidades, representada como tensor en código.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 254,
+   "fin_s": 577
+  },
+  {
+   "inicio": "09:37",
+   "tema": "Marginalización con einops",
+   "detalle": "Marginalizar colapsa asignaciones que difieren solo en la variable ignorada, y se expresa con una operación einops.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 577,
+   "fin_s": 825
+  },
+  {
+   "inicio": "13:45",
+   "tema": "Condicionamiento: seleccionar, calcular evidencia, normalizar",
+   "detalle": "Se condiciona seleccionando las asignaciones compatibles con la evidencia y renormalizando, también con einops.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 825,
+   "fin_s": 1172
+  },
+  {
+   "inicio": "19:32",
+   "tema": "Resumen e inferencia probabilística como consultas",
+   "detalle": "La joint como fuente de verdad y la inferencia como consultas tipo SQL con evidencia, query y variables marginalizadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1172,
+   "fin_s": 1421
+  },
+  {
+   "inicio": "23:41",
+   "tema": "Ejemplo alarma: planteo de la paradoja",
+   "detalle": "Se presenta el problema de terremoto, robo y alarma, y la pregunta de cómo cambia la probabilidad de robo al saber del terremoto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1421,
+   "fin_s": 1649
+  },
+  {
+   "inicio": "27:29",
+   "tema": "Construcción de la red en cuatro pasos",
+   "detalle": "Se definen variables, aristas dirigidas, distribuciones condicionales locales y su producto para obtener la joint.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1649,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Inferencia en la red de alarma",
+   "detalle": "Se calculan P(B), P(B|A) y P(B|A,E), mostrando que la probabilidad de robo baja al observar el terremoto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2100,
+   "fin_s": 2521
+  },
+  {
+   "inicio": "42:01",
+   "tema": "Explaining away y notación",
+   "detalle": "Se explica por qué causas independientes pasan a ser dependientes al observar el efecto, y se aclara la notación p vs P.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2521,
+   "fin_s": 2836
+  },
+  {
+   "inicio": "47:16",
+   "tema": "Ejemplo médico: cold, allergies, cough, itchy eyes",
+   "detalle": "Se arma otra red de cuatro nodos y se calcula P(cold|cough) y P(cold|cough, itchy eyes), con explaining away indirecto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2836,
+   "fin_s": 3485
+  },
+  {
+   "inicio": "58:05",
+   "tema": "Definición general de Bayesian network",
+   "detalle": "Se formaliza con DAG, una condicional local por nodo (padres juntos) y el problema general de inferencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3485,
+   "fin_s": 3648
+  },
+  {
+   "inicio": "1:00:48",
+   "tema": "Modelos de lenguaje autoregresivos como Bayesian networks",
+   "detalle": "Se ve un LLM autoregresivo como red y se discute inferir el prompt desde la respuesta, con aplicación a jailbreaking.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3648,
+   "fin_s": 3841
+  },
+  {
+   "inicio": "1:04:01",
+   "tema": "Probabilistic programs y rejection sampling",
+   "detalle": "Se define una red como programa que muestrea y se estima inferencia descartando muestras que no cumplen la evidencia, con ejemplos de alarma, cold y HMM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3841,
+   "fin_s": 4473
+  },
+  {
+   "inicio": "1:14:33",
+   "tema": "Mindset de Bayesian networks y cierre",
+   "detalle": "Se contrasta con clasificadores tradicionales, se listan ventajas (datos faltantes, conocimiento previo, interpretabilidad) y se resume la clase.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4473,
+   "fin_s": 4656
+  }
+ ],
+ "modelo": "sonnet"
+}

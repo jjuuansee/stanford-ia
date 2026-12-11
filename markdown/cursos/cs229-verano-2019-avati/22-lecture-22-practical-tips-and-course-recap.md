@@ -1,0 +1,42 @@
+# Lecture 22 - Practical Tips and Course Recap
+
+**CS229 — Machine Learning (Verano 2019 (Avati))** · Clase 22 de 23 · 1 h 55 min · [Ver en YouTube](https://www.youtube.com/watch?v=OftHZYlrK-E)
+
+## Resumen
+
+Es la última clase del curso CS229 de Stanford (verano 2019), dictada por Avati. Cubre consejos prácticos para llevar un modelo de ML a producción, con foco en dev set, diagnóstico de bias y varianza y curvas de aprendizaje. Después presenta el formato del examen final y arranca el repaso de aprendizaje supervisado: regresión lineal, regresión logística y el método de Newton.
+
+**Temas:** [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Teoría del aprendizaje](../../temas/teoria-del-aprendizaje.md) · [Regresión y clasificación](../../temas/regresion-y-clasificacion.md) · [Optimización y entrenamiento](../../temas/optimizacion-y-entrenamiento.md)
+
+**Conceptos:** dev set, train-dev set, deployment performance, human-level performance como proxy del error irreducible, bias y varianza, distribution mismatch, etiquetado automático ruidoso, overfitting sobre el dev set, curvas de aprendizaje, regresión lineal y normal equations, regresión logística con Bernoulli, método de Newton
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=OftHZYlrK-E) | **Agenda: ML en producción, examen y repaso** | Se presentan los temas de la clase: consejos prácticos para aplicar ML, formato del examen final y el inicio del repaso del curso. |
+| [02:12](https://www.youtube.com/watch?v=OftHZYlrK-E&t=132s) | **ML en práctica: empezar por el dev set** | Se explica que, a diferencia de la investigación, en producción lo primero es recolectar y etiquetar un dev set que refleje los datos reales de deployment. |
+| [06:29](https://www.youtube.com/watch?v=OftHZYlrK-E&t=389s) | **Recolección del training set y etiquetado barato** | Se discute que el training set suele venir de otra distribución que el dev set porque etiquetar es caro, y se mencionan ImageNet y el crowdsourcing. |
+| [08:41](https://www.youtube.com/watch?v=OftHZYlrK-E&t=521s) | **Etiquetas parciales, split clásico y legalidad** | Se ven etiquetas solo positivas como en PS1 Q2, por qué no alcanza el split clásico train/val/test y los aspectos legales del scraping de imágenes. |
+| [13:30](https://www.youtube.com/watch?v=OftHZYlrK-E&t=810s) | **Objetivo en producción y human-level performance** | Se define el objetivo como performance en producción y se propone el human-level performance como proxy del error irreducible. |
+| [16:08](https://www.youtube.com/watch?v=OftHZYlrK-E&t=968s) | **Etiquetado automático con reglas heurísticas** | Se explica con el ejemplo de detectar gatos que una regla simple, como buscar la palabra 'cat' en el nombre del archivo, puede dar etiquetas ruidosas útiles si se verifican por muestreo. |
+| [18:50](https://www.youtube.com/watch?v=OftHZYlrK-E&t=1130s) | **Train-dev set y las cinco mediciones de performance** | Se introduce el train-dev set como holdout del training set y se listan las mediciones: human, training, train-dev, dev y deployment. |
+| [21:32](https://www.youtube.com/watch?v=OftHZYlrK-E&t=1292s) | **Gaps como diagnóstico: bias, varianza y mismatch** | Cada brecha se interpreta: human vs training mide bias, training vs train-dev mide varianza, train-dev vs dev mide distribution mismatch. |
+| [24:13](https://www.youtube.com/watch?v=OftHZYlrK-E&t=1453s) | **Overfitting sobre el dev set y refrescarlo** | Se explica que iterar muchas veces sobre el dev set lo sobreajusta, lo que explica el gap con deployment, y que a veces hay que recolectar un dev set nuevo. |
+| [26:20](https://www.youtube.com/watch?v=OftHZYlrK-E&t=1580s) | **Acciones según diagnóstico: human bajo y alto bias** | Si el human-level performance es bajo el problema tiene mucho error irreducible, y si el training error es alto corresponde aumentar flexibilidad del modelo. |
+| [30:38](https://www.youtube.com/watch?v=OftHZYlrK-E&t=1838s) | **Alta varianza: regularización y más datos** | Cuando el gap entre training y train-dev es grande, conviene subir la regularización, simplificar el modelo o recolectar más datos. |
+| [33:24](https://www.youtube.com/watch?v=OftHZYlrK-E&t=2004s) | **Mismatch de distribución: acercar train-dev al dev** | Se proponen formas de reducir la distancia entre distribuciones, como agregar datos realistas, dar más peso a ejemplos cercanos o transformar imágenes del training set. |
+| [36:33](https://www.youtube.com/watch?v=OftHZYlrK-E&t=2193s) | **Gap con deployment y diagnóstico bias-varianza** | Se aclara que si el dev es bueno pero deployment no, hay que refrescar el dev set, y que el diagnóstico bias-varianza define qué acción tomar aunque algunas sean contradictorias. |
+| [40:47](https://www.youtube.com/watch?v=OftHZYlrK-E&t=2447s) | **Cuándo parar y train-dev mejor que training** | Se responde que el objetivo nunca es igualar brechas sino el deployment performance, y que si train-dev supera al training hay probablemente un problema de muestreo o de split. |
+| [43:24](https://www.youtube.com/watch?v=OftHZYlrK-E&t=2604s) | **Cómo medir deployment performance en la práctica** | Se explica que a veces hay feedback implícito del usuario y otras veces hay que etiquetar predicciones reales como si fuera un dev set nuevo. |
+| [45:30](https://www.youtube.com/watch?v=OftHZYlrK-E&t=2730s) | **Curvas de aprendizaje: ¿conviene más datos?** | Se dibujan los errores de train y dev en función del tamaño del dataset para decidir si recolectar más datos ayuda, o si conviene aumentar la capacidad del modelo. |
+| [54:09](https://www.youtube.com/watch?v=OftHZYlrK-E&t=3249s) | **Consejos finales y por qué fallan los equipos de ML** | Se insiste en mantener como objetivo el deployment performance, no reimplementar algoritmos en producción y se señala que los proyectos fracasan también por resolver un problema sin valor. |
+| [59:27](https://www.youtube.com/watch?v=OftHZYlrK-E&t=3567s) | **Formato del examen final y reglas durante el examen** | Se describen las cuatro partes del examen take-home (true/false, short answers, teoría y teoría con programación), la duración esperada y las reglas de honor code y uso de Piazza. |
+| [1:09:52](https://www.youtube.com/watch?v=OftHZYlrK-E&t=4192s) | **Inicio del repaso del curso y de los homeworks** | Se plantea que el repaso va a conectar cada tema con los homeworks, que son clave para entender los conceptos, y se empieza con aprendizaje supervisado. |
+| [1:11:46](https://www.youtube.com/watch?v=OftHZYlrK-E&t=4306s) | **Aprendizaje supervisado y regresión lineal: hipótesis y costo** | Se define el aprendizaje supervisado como aprender un mapeo de x a y, se presenta la hipótesis lineal y la función de costo de mínimos cuadrados. |
+| [1:20:33](https://www.youtube.com/watch?v=OftHZYlrK-E&t=4833s) | **Regresión lineal: gradient descent y normal equations** | Se repasan gradient descent y SGD para minimizar el costo, y la solución cerrada con normal equations, con su patrón reutilizable en factor analysis. |
+| [1:23:48](https://www.youtube.com/watch?v=OftHZYlrK-E&t=5028s) | **Interpretación geométrica: proyección sobre el espacio columna** | Se muestra que la solución de mínimos cuadrados es proyectar y sobre el espacio columna de X, con la matriz de proyección X(XᵀX)⁻¹Xᵀ. |
+| [1:27:45](https://www.youtube.com/watch?v=OftHZYlrK-E&t=5265s) | **Interpretación probabilística: Gaussiana y máxima verosimilitud** | Se asume ruido gaussiano, se aplica máxima verosimilitud y se muestra que maximizar la likelihood equivale a minimizar el error cuadrático. |
+| [1:33:42](https://www.youtube.com/watch?v=OftHZYlrK-E&t=5622s) | **Regresión logística: Bernoulli y gradient ascent** | Se modela y^i como Bernoulli con sigmoide, se escribe la log-likelihood y se maximiza con gradient ascent, ya que no hay solución cerrada. |
+| [1:37:59](https://www.youtube.com/watch?v=OftHZYlrK-E&t=5879s) | **Datos separables, no convergencia y regularización** | Se analiza el HW2 Q1, donde con datos perfectamente separables Theta crece sin límite, y se explica la diferencia entre convergencia computacional y matemática, resuelta con regularización. |
+| [1:49:35](https://www.youtube.com/watch?v=OftHZYlrK-E&t=6575s) | **Método de Newton y búsqueda de puntos estacionarios** | Se presenta Newton-Raphson como método de búsqueda de raíces aplicado a la gradiente, que converge al punto estacionario más cercano, sea máximo o mínimo. |

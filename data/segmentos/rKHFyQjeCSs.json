@@ -1,0 +1,154 @@
+{
+ "resumen": "Clase sobre Bayesian meta-learning del curso CS330 de Stanford. Explica por qué conviene modelar la incertidumbre sobre los parámetros de cada tarea, y recorre enfoques black-box y basados en optimización (inferencia variacional amortizada, ensembles de MAML, hybrid inference) junto con cómo evaluar estos meta-learners.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Meta-learning bayesiano",
+  "Variable latente theta (estructura compartida)",
+  "Posterior sobre phi",
+  "ELBO",
+  "Reparameterization trick",
+  "Inferencia variacional amortizada",
+  "MAML",
+  "Empirical Bayes y MAP estimate",
+  "Ensembles de MAML",
+  "Hybrid inference (estilo HMC)",
+  "Calibración de incertidumbre",
+  "Active learning con incertidumbre"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y objetivos de la clase",
+   "detalle": "Repasa tutorial de RL, entrega del proyecto y homeworks, y presenta los objetivos: entender el meta-learning como inferencia bayesiana.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Repaso de la clase anterior y propiedades algorítmicas",
+   "detalle": "Resume los enfoques black-box, de optimización y nonparamétricos, y propiedades como expresividad, consistencia y uncertainty awareness.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 160,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Estructura compartida como variable latente theta",
+   "detalle": "Define la estructura entre tareas como dependencia estadística sobre una variable latente theta, con ejercicios sobre información mutua y entropía.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 222,
+   "fin_s": 537
+  },
+  {
+   "inicio": "08:57",
+   "tema": "Ejemplos de theta: sinusoides, traducción y pocas tareas",
+   "detalle": "Muestra qué captura theta en regresión sinusoidal y traducción multilingüe, y por qué con pocas tareas de meta-entrenamiento aparece overfitting.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 537,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Por qué no alcanza con un único point estimate",
+   "detalle": "Discute la ambigüedad y la multimodalidad con un ejemplo de clasificación few-shot sobre atributos como sonrisa, sombrero o edad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 734,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Enfoque black-box: distribución sobre las labels",
+   "detalle": "Muestra que cross-entropy ya es una versión básica bayesiana sobre labels, pero no modela incertidumbre sobre la función y suele estar mal calibrada.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1049,
+   "fin_s": 1472
+  },
+  {
+   "inicio": "24:32",
+   "tema": "Herramientas para modelar distribuciones con redes",
+   "detalle": "Repasa latent variable models, ensembles bayesianos, Bayesian neural networks, normalizing flows y energy-based models/GANs.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1472,
+   "fin_s": 1689
+  },
+  {
+   "inicio": "28:09",
+   "tema": "Variational inference, ELBO y reparameterization trick",
+   "detalle": "Deriva el ELBO del VAE y explica cómo el reparameterization trick permite backpropagar a través del muestreo gaussiano.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1689,
+   "fin_s": 1951
+  },
+  {
+   "inicio": "32:31",
+   "tema": "Inferencia variacional amortizada para meta-learning",
+   "detalle": "Reemplaza z por phi y x por los datos, condiciona q sobre el training set y deriva el objetivo con un término KL hacia el prior gaussiano.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1951,
+   "fin_s": 2560
+  },
+  {
+   "inicio": "42:40",
+   "tema": "MAML interpretado como MAP con empirical Bayes",
+   "detalle": "Relaciona MAML con un MAP estimate bajo prior gaussiano y con gradient descent con early stopping, señalando que sigue siendo un point estimate.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2560,
+   "fin_s": 2749
+  },
+  {
+   "inicio": "45:49",
+   "tema": "Optimización amortizada: SGD sobre media y varianza",
+   "detalle": "Propone correr gradient descent sobre mu y sigma de los pesos con reparametrización para obtener una distribución sobre phi en test, con preguntas sobre inner y outer loop.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2749,
+   "fin_s": 3602
+  },
+  {
+   "inicio": "1:00:02",
+   "tema": "Ensembles de MAML y su diversidad",
+   "detalle": "Explica EMAML con distintas inicializaciones y seeds, el término de repulsión entre particulas y la variante con backbone compartido para ahorrar memoria.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3602,
+   "fin_s": 3895
+  },
+  {
+   "inicio": "1:04:55",
+   "tema": "Posteriors no gaussianas y combinación de ensembles",
+   "detalle": "Discute cuándo importan las distribuciones no gaussianas, por qué la reparametrización exige Gaussianas y cómo combinar predicciones de ensembles con su costo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3895,
+   "fin_s": 4253
+  },
+  {
+   "inicio": "1:10:53",
+   "tema": "Hybrid inference: ruido más gradient descent",
+   "detalle": "Presenta un método estilo HMC que suma ruido a theta y corre pocos pasos de gradient descent, logrando posteriors no gaussianas con una sola instancia a costa de un entrenamiento más complejo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4253,
+   "fin_s": 4570
+  },
+  {
+   "inicio": "1:16:10",
+   "tema": "Resumen de métodos y evaluación de meta-learners",
+   "detalle": "Compara los enfoques vistos y propone evaluarlos con sinusoides, clasificación ambigua, generación de vistas y reliability diagrams, porque accuracy sola no mide la distribución.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4570,
+   "fin_s": 4792
+  },
+  {
+   "inicio": "1:19:52",
+   "tema": "Active learning y cierre de la clase",
+   "detalle": "Muestra que elegir qué etiquetar según la incertidumbre mejora la accuracy con menos datos, y cierra anunciando que Karol da RL el miércoles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4792,
+   "fin_s": 4861
+  }
+ ],
+ "modelo": "haiku"
+}

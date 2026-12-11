@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase presenta self-supervised learning y los foundation models: primero se preentrena una red con datos sin etiquetar y después se adapta a tareas downstream. Recorre linear probe, fine-tuning y SimCLR en visión, y luego los modelos de lenguaje autorregresivos con transformers, cerrando con zero-shot e in-context learning.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Visión por computadora y CNNs",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "self-supervised learning",
+  "foundation models",
+  "pre-entrenamiento y adaptación",
+  "linear probe",
+  "fine-tuning",
+  "data augmentation",
+  "pares positivos y negativos",
+  "pérdida contrastiva (SimCLR)",
+  "modelado autorregresivo",
+  "tokenización y embeddings",
+  "softmax y cross-entropy",
+  "zero-shot e in-context learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: self-supervised learning y foundation models",
+   "detalle": "Se plantea el cambio de paradigma hacia el aprendizaje no supervisado a gran escala sobre redes neuronales profundas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Datos sin etiquetar como motor del cambio",
+   "detalle": "Se explica por qué los datos etiquetados escasean y cómo los datos sin etiquetar, como el texto de internet, permiten escalar el entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 131,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Pipeline de pre-entrenamiento y adaptación",
+   "detalle": "Se describe el flujo en dos etapas: preentrenar un modelo general con mucho dato y luego adaptarlo a pocas tareas downstream, con la idea de transferir representaciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 260,
+   "fin_s": 645
+  },
+  {
+   "inicio": "10:45",
+   "tema": "Notación del pre-entrenamiento no supervisado",
+   "detalle": "Se formaliza el modelo phi de theta como extractor de features aprendido con una pérdida que depende solo de datos sin etiquetar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 645,
+   "fin_s": 870
+  },
+  {
+   "inicio": "14:30",
+   "tema": "Adaptación con linear probe y escenarios few-shot",
+   "detalle": "Se entrena solo una capa lineal W sobre features congeladas y se distinguen los escenarios zero-shot y few-shot según la cantidad de ejemplos downstream.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 870,
+   "fin_s": 1463
+  },
+  {
+   "inicio": "24:23",
+   "tema": "Fine-tuning frente a linear probe",
+   "detalle": "Se muestra cómo fine-tuning optimiza también theta, inicializada en el modelo preentrenado, junto con W sobre los datos de la tarea.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1463,
+   "fin_s": 1713
+  },
+  {
+   "inicio": "28:33",
+   "tema": "Pre-entrenamiento supervisado en visión con ImageNet",
+   "detalle": "Se explica entrenar una red con etiquetas de ImageNet, descartar la última capa y reutilizar las features para una tarea nueva como detección de cáncer.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1713,
+   "fin_s": 2065
+  },
+  {
+   "inicio": "34:25",
+   "tema": "Data augmentation y pares positivos",
+   "detalle": "Se presentan transformaciones como crop, flip y cambios de color que generan vistas de una misma imagen, usadas como pares positivos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2065,
+   "fin_s": 2613
+  },
+  {
+   "inicio": "43:33",
+   "tema": "SimCLR y la pérdida contrastiva",
+   "detalle": "Se describe la pérdida de SimCLR que acerca las representaciones de vistas de una misma imagen y aleja las de imágenes distintas dentro del batch, con una interpretación como clasificación multiclase.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2613,
+   "fin_s": 3346
+  },
+  {
+   "inicio": "55:46",
+   "tema": "Modelos de lenguaje: tokens y modelado autorregresivo",
+   "detalle": "Se define el texto como secuencias de tokens y la probabilidad conjunta por regla de la cadena, modelando cada token dado el anterior.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3346,
+   "fin_s": 3746
+  },
+  {
+   "inicio": "62:26",
+   "tema": "Embeddings de palabras y transformer como caja negra",
+   "detalle": "Se explica que cada token tiene un vector aprendido y que un transformer autorregresivo produce representaciones usando solo tokens previos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3746,
+   "fin_s": 4106
+  },
+  {
+   "inicio": "68:26",
+   "tema": "Softmax y cross-entropy para predecir el siguiente token",
+   "detalle": "Se muestra cómo una capa lineal seguida de softmax da la distribución sobre el vocabulario y cómo la pérdida es la cross-entropy de todas las posiciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4106,
+   "fin_s": 4517
+  },
+  {
+   "inicio": "75:17",
+   "tema": "Adaptación de LLMs: fine-tuning y zero-shot",
+   "detalle": "Se plantea adaptar el modelo de lenguaje con fine-tuning o convirtiendo la tarea en una pregunta que el modelo responde generando texto.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4517,
+   "fin_s": 4797
+  },
+  {
+   "inicio": "79:57",
+   "tema": "In-context learning y few-shot en el prompt",
+   "detalle": "Se muestra cómo concatenar ejemplos en el prompt permite que el modelo aprenda una tarea, como una suma con un símbolo nuevo, sin actualizar sus parámetros.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4797,
+   "fin_s": 4983
+  }
+ ],
+ "modelo": "haiku"
+}

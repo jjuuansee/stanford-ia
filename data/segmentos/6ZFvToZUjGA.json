@@ -1,0 +1,103 @@
+{
+ "resumen": "La clase presenta las Position-Aware Graph Neural Networks, que buscan resolver las limitaciones de las GNN estándar en tareas donde la posición de un nodo dentro del grafo importa más que su estructura local. Para eso introduce un encoding posicional basado en distancias a anchor nodes y anchor sets elegidos al azar, y explica cómo usarlo como feature aumentada manteniendo la invarianza a permutaciones.",
+ "temas": [
+  "Grafos y GNNs",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "tareas structure-aware vs. position-aware",
+  "limitación de GNNs para distinguir nodos simétricos",
+  "computation graph",
+  "anchor nodes",
+  "anchor sets",
+  "distancia mínima a un conjunto",
+  "encoding posicional",
+  "anchor sets de tamaño exponencial",
+  "invarianza a permutaciones",
+  "PGNN (Position-Aware GNN)",
+  "expresividad de las GNN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Tareas structure-aware y position-aware en grafos",
+   "detalle": "Se distinguen las tareas donde la etiqueta depende de la estructura local del nodo de las que dependen de su posición global, con el ejemplo de detección de comunidades.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Por qué las GNN estándar fallan en posición",
+   "detalle": "Los nodos simétricos tienen el mismo computation graph y, sin features discriminativas, reciben el mismo embedding y la misma etiqueta.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 102,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Idea de anchors para triangular la posición",
+   "detalle": "Se propone usar nodos de referencia, como un sistema de coordenadas, para caracterizar la ubicación de cada nodo por sus distancias a ellos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 197,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Anchor nodes y distancias como coordenadas",
+   "detalle": "Se ejemplifica con dos anchor nodes y dos nodos de interés, mostrando que sus distancias distintas permiten diferenciarlos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 260,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Anchor sets y distancia mínima al conjunto",
+   "detalle": "Se generaliza el anchor a un conjunto de nodos, definiendo la distancia como la mínima a cualquier nodo del conjunto, lo que permite mayor precisión con pocas coordenadas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 386,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Resumen del encoding posicional con anchor sets",
+   "detalle": "Cada dimensión del encoding corresponde a un anchor set aleatorio y guarda la distancia mínima del nodo a ese conjunto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 511,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Tamaños de anchor sets y selección aleatoria",
+   "detalle": "Se propone usar anchor sets de tamaño que se duplica (1, 2, 4, 8...) con la mitad de cantidad en cada nivel, seleccionados uniformemente al azar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 574,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Posición como feature aumentada de nodo",
+   "detalle": "El encoding posicional se concatena a los features del nodo, lo que funciona bien en la práctica.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 639,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Invarianza a permutaciones y PGNN",
+   "detalle": "Como las dimensiones dependen de anchors aleatorios, hay que usar operadores invariantes al orden, y se menciona el paper de Position-Aware GNN como solución más rigurosa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 702,
+   "fin_s": 735
+  },
+  {
+   "inicio": "12:15",
+   "tema": "Mejora de la expresividad de las GNN",
+   "detalle": "La conclusión es que los nodos, además de su vecindario local, conocen su posición en el grafo, lo que aumenta la expresividad del modelo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 735,
+   "fin_s": 761
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

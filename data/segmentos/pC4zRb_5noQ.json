@@ -1,0 +1,145 @@
+{
+ "resumen": "Chris Olah presenta trabajo (en colaboración con colegas de Anthropic, todavía sin publicar) sobre interpretabilidad mecanicista: intenta traducir los pesos de un transformer a algoritmos legibles. Parte de un misterio concreto, el salto repentino de la capacidad de in-context learning durante el entrenamiento, y lo explica con transformers de una y dos capas, circuitos QK y OV y, finalmente, induction heads. Cierra con preguntas del público sobre próximas líneas de investigación y meta-learning.",
+ "temas": [
+  "Transformers y atención",
+  "Seguridad, interpretabilidad y robustez",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "interpretabilidad mecanicista",
+  "in-context learning",
+  "induction heads",
+  "circuitos QK y OV",
+  "skip trigrams",
+  "fase de cambio (phase change) en el entrenamiento",
+  "transformer de solo atención",
+  "autovalores de matrices OV y QK",
+  "heads virtuales",
+  "copiado (copying)",
+  "nearest neighbors en contexto",
+  "scaling laws"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: interpretabilidad mecanicista y seguridad",
+   "detalle": "Se define la interpretabilidad mecanicista como ingeniería inversa de los pesos de una red, con el ejemplo de la neurona de autos, y se explica por qué importa para detectar fallas no anticipadas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Misterio: el salto del in-context learning",
+   "detalle": "Se presenta el in-context learning como capacidad central de los transformers y se muestra cómo medir la mejora de predicción sobre tokens tardíos del contexto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 225,
+   "fin_s": 420
+  },
+  {
+   "inicio": "07:00",
+   "tema": "Qué significa 'aprender' sin actualizar parámetros",
+   "detalle": "Chris Olah responde preguntas de la audiencia sobre si hay aprendizaje real cuando no cambian los parámetros y cómo distinguirlo de simple condicionamiento sobre el prompt.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 420,
+   "fin_s": 641
+  },
+  {
+   "inicio": "10:41",
+   "tema": "Curvas de loss y discontinuidad en in-context learning",
+   "detalle": "Se analiza la curva de in-context learning como un cambio de fase abrupto de unos cientos de pasos de entrenamiento, visible también en la derivada de la loss, y se lo asocia a una hipótesis sobre cambios en los circuitos internos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 641,
+   "fin_s": 889
+  },
+  {
+   "inicio": "14:49",
+   "tema": "Transformers de una capa solo atención",
+   "detalle": "Se plantea reescribir el modelo de una capa solo atención (sin LayerNorm ni biases) como términos de embedding, atención y unembedding, para entender su estructura.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 889,
+   "fin_s": 1169
+  },
+  {
+   "inicio": "19:29",
+   "tema": "Circuitos QK y OV por separado",
+   "detalle": "Se muestra que las matrices OV (qué información se lee y escribe) y QK (dónde atiende cada token) son independientes, y se traza cómo un token atendido afecta a los logits.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1169,
+   "fin_s": 1481
+  },
+  {
+   "inicio": "24:41",
+   "tema": "Skip trigrams en modelos de una capa",
+   "detalle": "Se ejemplifica que el modelo de una capa aumenta la probabilidad de skip trigrams (tokens separados por otros), con casos como 'perfect', LaTeX o HTML, y se explican sus errores sistemáticos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1481,
+   "fin_s": 1768
+  },
+  {
+   "inicio": "29:28",
+   "tema": "Patrones de copia b-a-b y aprendizaje crudo",
+   "detalle": "Se describen patrones de tipo 'a, b, a' y tokens partidos por el tokenizador, y se argumenta que son un in-context learning muy básico que casi toda la capacidad de atención dedica a copiar.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1768,
+   "fin_s": 1990
+  },
+  {
+   "inicio": "33:10",
+   "tema": "Autovalores de OV para medir copiado",
+   "detalle": "Se usan autovalores positivos, imaginarios y negativos de la matriz OV para clasificar cabezas que copian, y se concluye que casi todas lo hacen; también se advierte que el análisis se rompe al introducir capas MLP.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1990,
+   "fin_s": 2271
+  },
+  {
+   "inicio": "37:51",
+   "tema": "Transformers de dos capas y heads virtuales",
+   "detalle": "Se descompone el modelo de dos capas en término de bigramas, cabezas de atención individuales y heads virtuales, y se muestra por ablación que las cabezas individuales son las que más importan.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2271,
+   "fin_s": 2581
+  },
+  {
+   "inicio": "43:01",
+   "tema": "Induction heads: buscar, desplazar y predecir",
+   "detalle": "Se explica el mecanismo de induction head: busca una copia previa del token actual, mira el token siguiente y predice que se repetirá lo que pasó entonces, con ejemplos de texto de Harry Potter.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2581,
+   "fin_s": 2895
+  },
+  {
+   "inicio": "48:15",
+   "tema": "Hipótesis: induction heads explican el cambio de fase",
+   "detalle": "Se propone que el salto de in-context learning coincide con la formación de induction heads, con evidencia de ablación en modelos chicos y correlación temporal en modelos grandes.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2895,
+   "fin_s": 3056
+  },
+  {
+   "inicio": "50:56",
+   "tema": "Traducción y aprendizaje de funciones arbitrarias",
+   "detalle": "Se muestran induction heads interlingües que sirven para traducción y un ejemplo de XOR inventado, en el que el modelo aprende la función a partir de pares de ejemplos en el contexto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3056,
+   "fin_s": 3324
+  },
+  {
+   "inicio": "55:24",
+   "tema": "Alcance teórico y límites de la hipótesis",
+   "detalle": "Se discute por qué los transformers escalan mejor que los LSTMs en contextos largos, se relaciona con el trabajo de Hutter sobre scaling laws y se aclara que otros mecanismos también pueden contribuir.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3324,
+   "fin_s": 3418
+  },
+  {
+   "inicio": "56:58",
+   "tema": "Próximas líneas de investigación y preguntas del público",
+   "detalle": "Se mencionan los próximos temas (aritmética, MLPs, dinámicas entre múltiples hablantes) y se responde una pregunta sobre formalizar el algoritmo de meta-learning como búsqueda de vecinos cercanos en el contexto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3418,
+   "fin_s": 3574
+  }
+ ],
+ "modelo": "haiku"
+}

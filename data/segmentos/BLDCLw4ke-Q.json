@@ -1,0 +1,128 @@
+{
+ "resumen": "Los profesores explican el false discovery rate (FDR) como alternativa a Bonferroni cuando se hacen miles de tests a la vez, y muestran cómo calcular q-valores con Benjamini-Hochberg tanto con p.adjust como implementándolo a mano en R. Después aplican resampling por permutaciones a un t-test sobre datos de expresión génica para comparar el p-valor empírico con el teórico.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "False discovery rate (FDR)",
+  "Benjamini-Hochberg",
+  "q-valor",
+  "p-valor",
+  "Family-wise error rate (FWER)",
+  "Corrección de Bonferroni",
+  "p.adjust",
+  "Hipótesis múltiples",
+  "t-test de dos muestras",
+  "Resampling por permutaciones",
+  "Distribución nula empírica",
+  "Distribución t con 52 grados de libertad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Carga de 2000 gerentes de fondos y p-valores",
+   "detalle": "Se cargan los datos de los 2000 fund managers del paquete ISLR2 y se calcula un p-valor para cada uno.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "q-valores de Benjamini-Hochberg con p.adjust",
+   "detalle": "Se ajustan los p-valores con p.adjust por Benjamini-Hochberg para obtener q-valores, que sirven como umbral de FDR.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 30,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Rechazos con umbral FDR de 0.1",
+   "detalle": "Se muestra cómo elegir rechazar las hipótesis con q-valor menor a 0.1, y el resultado de 146 gerentes con ese criterio.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 63,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Qué significa controlar el FDR al 10%",
+   "detalle": "Se interpreta que no más del 10% de los rechazos deberían ser falsos positivos, lo que implica unos 14 o 15 de los 146.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 94,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Bonferroni frente a FDR: FWER demasiado estricto",
+   "detalle": "Con Bonferroni no se rechaza ninguna de las 2000 hipótesis porque el control de FWER es mucho más exigente que el de FDR.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 190,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Implementación manual de Benjamini-Hochberg en R",
+   "detalle": "Se ordenan los p-valores y se usa which para encontrar el mayor índice que cumple la condición de estar bajo q por j sobre m.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 221,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Gráfico del corte BH y comparación con Bonferroni",
+   "detalle": "Se grafican los p-valores ordenados en escala log, se marcan en azul los que se rechazan y se compara con la línea de Bonferroni.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 314,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Enfoque de resampling y dataset de expresión génica",
+   "detalle": "Se introduce el enfoque de resampling y se unen los conjuntos de entrenamiento y prueba de un dataset de expresión génica con 83 observaciones y 2308 genes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 416,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Selección de las clases 2 y 4 para comparar",
+   "detalle": "Se eligen las observaciones de las clases 2 y 4, con 29 y 25 muestras respectivamente, para hacer la comparación de un gen.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 482,
+   "fin_s": 544
+  },
+  {
+   "inicio": "09:04",
+   "tema": "t-test de dos muestras para el gen 11",
+   "detalle": "Se aplica un t-test de dos muestras con varianzas iguales al gen 11, que da t = -2.09 y un p-valor teórico de 0.04119 bajo la distribución t.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 544,
+   "fin_s": 609
+  },
+  {
+   "inicio": "10:09",
+   "tema": "Permutaciones para construir la distribución nula empírica",
+   "detalle": "Se reordenan los datos 10000 veces con sample, se calcula el estadístico de cada reordenamiento y se guardan en el vector Tbs.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 609,
+   "fin_s": 708
+  },
+  {
+   "inicio": "11:48",
+   "tema": "p-valor por resampling frente al teórico",
+   "detalle": "El p-valor por resampling (0.0416) casi coincide con el teórico (0.04119), y se compara visualmente la distribución nula teórica con la empírica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 708,
+   "fin_s": 771
+  },
+  {
+   "inicio": "12:51",
+   "tema": "Temas no vistos y despedida del laboratorio",
+   "detalle": "Se mencionan el test de Tukey y el resampling para FDR como temas del libro que quedaron afuera, y se cierra la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 771,
+   "fin_s": 830
+  }
+ ],
+ "modelo": "haiku"
+}

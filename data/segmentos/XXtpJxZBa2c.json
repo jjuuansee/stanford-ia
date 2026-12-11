@@ -1,0 +1,216 @@
+{
+ "resumen": "La clase de Stanford CS224N recorre la traducción automática, desde los sistemas basados en reglas y la SMT estadística hasta la NMT con arquitecturas seq2seq de dos RNNs. Cierra presentando attention como solución al cuello de botella del encoder, con su mecánica, sus ventajas y sus variantes.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Traducción automática (MT)",
+  "Statistical MT (SMT)",
+  "Modelo de traducción y modelo de lenguaje (regla de Bayes)",
+  "Alineación (alignment) y corpus paralelos",
+  "Neural MT (NMT)",
+  "Arquitectura seq2seq (encoder-decoder)",
+  "Greedy decoding vs. beam search",
+  "Entrenamiento end-to-end con cross-entropy",
+  "BLEU como métrica de evaluación",
+  "Cuello de botella de información",
+  "Attention: query, values y distribución de atención"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios de logística y agenda de la clase",
+   "detalle": "Se informa sobre la toma de asistencia, la encuesta de mitad de cuatrimestre y el Assignment 4, y se presenta el plan: MT, seq2seq y attention.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Definición de MT y ambigüedad al traducir",
+   "detalle": "Se define la traducción automática como mapear una oración fuente x a una oración destino y, usando la cita de Rousseau como ejemplo de las decisiones de traducción.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 100,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Historia temprana de MT basada en reglas",
+   "detalle": "Se muestra un video de 1954 sobre traducción ruso-inglés con diccionarios bilingües, y se discute el hype excesivo de la época.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 162,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "SMT: modelo de traducción y modelo de lenguaje",
+   "detalle": "Se descompone argmax P(y|x) con Bayes en un modelo de traducción P(x|y) y un modelo de lenguaje P(y), con la división de tareas entre ambos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 286,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Corpus paralelos, alineaciones y palabras fértiles",
+   "detalle": "Se explica el corpus paralelo (con la Piedra de Rosetta como antecedente) y los tipos de alineación: uno a uno, muchos a uno, uno a muchos y muchos a muchos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 377,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Decoding en SMT con búsqueda heurística",
+   "detalle": "Se explica que enumerar todas las traducciones es inviable, por lo que se usa búsqueda heurística con poda de hipótesis de baja probabilidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 760,
+   "fin_s": 920
+  },
+  {
+   "inicio": "15:20",
+   "tema": "Limitaciones y complejidad de los sistemas SMT",
+   "detalle": "Se describen los muchos subcomponentes separados, el feature engineering y los recursos que había que mantener para cada idioma.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 920,
+   "fin_s": 1019
+  },
+  {
+   "inicio": "16:59",
+   "tema": "NMT 2014 y arquitectura seq2seq con dos RNNs",
+   "detalle": "Se introduce NMT como una única red neuronal, con un encoder RNN que produce un vector de la oración fuente y un decoder RNN que genera la traducción.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1019,
+   "fin_s": 1113
+  },
+  {
+   "inicio": "18:33",
+   "tema": "Generación en test time y otras tareas seq2seq",
+   "detalle": "Se muestra cómo el decoder genera palabra por palabra realimentando la salida, y se propone seq2seq para resumen, diálogo, parsing y generación de código.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1113,
+   "fin_s": 1332
+  },
+  {
+   "inicio": "22:12",
+   "tema": "Seq2seq como modelo de lenguaje condicional",
+   "detalle": "Se muestra que NMT modela directamente P(y|x) descomponiéndolo en productos de probabilidades de la siguiente palabra condicionadas a la fuente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1332,
+   "fin_s": 1426
+  },
+  {
+   "inicio": "23:46",
+   "tema": "Entrenamiento NMT end-to-end y preguntas del público",
+   "detalle": "Se explica el entrenamiento con cross-entropy sobre la oración objetivo del corpus, el backpropagation de extremo a extremo, el padding y la posibilidad de preentrenar el decoder.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1426,
+   "fin_s": 1844
+  },
+  {
+   "inicio": "30:44",
+   "tema": "Greedy decoding y su problema de no retroceder",
+   "detalle": "Se muestra con un ejemplo cómo elegir siempre el argmax en cada paso puede llevar a una traducción peor, porque no hay forma de volver atrás.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1844,
+   "fin_s": 1943
+  },
+  {
+   "inicio": "32:23",
+   "tema": "Beam search: hipótesis y puntajes",
+   "detalle": "Se explica beam search manteniendo las K hipótesis más probables, con un ejemplo paso a paso usando log-probabilidades como puntaje.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1943,
+   "fin_s": 2294
+  },
+  {
+   "inicio": "38:14",
+   "tema": "Criterio de parada y normalización por longitud",
+   "detalle": "Se explica cuándo detener beam search al llegar a END o a un umbral, y por qué hay que normalizar por longitud para evitar sesgo hacia oraciones cortas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2294,
+   "fin_s": 2547
+  },
+  {
+   "inicio": "42:27",
+   "tema": "Ventajas de NMT frente a SMT y su rápida adopción",
+   "detalle": "Se listan mejores fluidez, generalización y simplicidad end-to-end, y se muestra cómo NMT superó a SMT y Google Translate la adoptó en 2016.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2547,
+   "fin_s": 2706
+  },
+  {
+   "inicio": "45:06",
+   "tema": "Desventajas de NMT: interpretabilidad y control",
+   "detalle": "Se discute que NMT es difícil de depurar, de controlar con reglas y de volver seguro, frente a los sistemas SMT con subcomponentes más interpretables.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2706,
+   "fin_s": 2833
+  },
+  {
+   "inicio": "47:13",
+   "tema": "Evaluación de MT con BLEU",
+   "detalle": "Se explica BLEU como similitud basada en precisión de n-gramas frente a traducciones humanas, con penalización por brevedad y sus limitaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2833,
+   "fin_s": 3211
+  },
+  {
+   "inicio": "53:31",
+   "tema": "Problemas abiertos de NMT",
+   "detalle": "Se mencionan palabras fuera de vocabulario, cambio de dominio, contexto de textos largos y pares de idiomas con pocos datos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3211,
+   "fin_s": 3337
+  },
+  {
+   "inicio": "55:37",
+   "tema": "Errores de NMT: sentido común, sesgos y entradas sin sentido",
+   "detalle": "Se muestran ejemplos como paper jam traducido literalmente, sesgo de género en ocupaciones y la alucinación de texto bíblico con entradas sin sentido en somalí.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3337,
+   "fin_s": 3658
+  },
+  {
+   "inicio": "1:00:58",
+   "tema": "Motivación de attention: el cuello de botella",
+   "detalle": "Se argumenta que un único vector de encoder obliga a comprimir toda la oración fuente, y que attention da al decoder conexiones directas a todos los estados del encoder.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3658,
+   "fin_s": 3762
+  },
+  {
+   "inicio": "1:02:42",
+   "tema": "Mecánica de attention: scores, softmax y suma ponderada",
+   "detalle": "Se describe paso a paso cómo el decoder calcula el producto punto con los estados del encoder, aplica softmax y combina la salida con el estado oculto, con sus ecuaciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3762,
+   "fin_s": 4081
+  },
+  {
+   "inicio": "1:08:01",
+   "tema": "Ventajas de attention: alineación aprendida y gradientes",
+   "detalle": "Se resalta que attention mejora el rendimiento, mitiga el vanishing gradient con conexiones de atajo y da interpretabilidad, con alineación aprendida sin supervisión explícita.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4081,
+   "fin_s": 4297
+  },
+  {
+   "inicio": "1:11:37",
+   "tema": "Attention generalizada: query y values",
+   "detalle": "Se define attention como una suma ponderada de values donde los pesos dependen de una query, y se compara con los gates de las LSTM.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4297,
+   "fin_s": 4459
+  },
+  {
+   "inicio": "1:14:19",
+   "tema": "Variantes de scoring y cierre de la clase",
+   "detalle": "Se comparan dot-product, multiplicative y additive attention, y se cierra con un resumen de la historia de MT, seq2seq y attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4459,
+   "fin_s": 4617
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

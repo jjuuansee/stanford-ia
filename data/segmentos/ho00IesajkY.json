@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de CS193T sobre cómo funcionan los agentes de IA: qué son los connectors y el Model Context Protocol (MCP), cómo se especifica un agente y los patrones de workflow agentic como el loop analyze-act-observe y el modelo Elephant and Goldfish. Cierra con escenarios de seguridad donde se ejercita el mindset de 'what's the worst that could happen', con ejemplos de permisos excesivos, prompt injection y mitigaciones como human in the loop y least-privilege access.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Seguridad, interpretabilidad y robustez",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "connectors",
+  "Model Context Protocol (MCP)",
+  "tool calls en JSON",
+  "Connector Manager",
+  "analyze-act-observe loop",
+  "stopping condition",
+  "human in the loop",
+  "Elephant and Goldfish",
+  "detailed scope of work",
+  "least-privilege access",
+  "prompt injection",
+  "permisos overbroad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y agenda de la clase",
+   "detalle": "Se presenta la agenda: connectors, patrones de workflow agentic y escenarios de seguridad con agentes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Connectors disponibles para tutorial y homework",
+   "detalle": "Se describe la variedad de connectors aprobados por Stanford para Claude, ChatGPT y Gemini, desde email y calendario hasta herramientas especializadas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 68,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Qué es un connector y para qué sirve",
+   "detalle": "Los connectors son permisos de acceso que permiten a la IA leer datos de otras apps y actuar en tu nombre, ilustrado con el ejemplo de revisar el tono de un email.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 132,
+   "fin_s": 324
+  },
+  {
+   "inicio": "05:24",
+   "tema": "IA generativa vs. IA agentic",
+   "detalle": "Con connectors se ahorran pasos de copy-paste y se puede delegar hasta el envío, lo que marca la distinción entre generar contenido y tomar acciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 324,
+   "fin_s": 422
+  },
+  {
+   "inicio": "07:02",
+   "tema": "Cómo funciona un connector bajo el capó",
+   "detalle": "El LLM sigue haciendo next-token prediction, pero a veces emite texto JSON estructurado que funciona como llamada a una herramienta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 422,
+   "fin_s": 645
+  },
+  {
+   "inicio": "10:45",
+   "tema": "Flujo completo: context window y Connector Manager",
+   "detalle": "Se recorre el ejemplo del clima: las instrucciones del connector se inyectan en el contexto, el Connector Manager despacha la llamada y la respuesta vuelve al contexto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 645,
+   "fin_s": 1033
+  },
+  {
+   "inicio": "17:13",
+   "tema": "MCP y MCP servers",
+   "detalle": "Se nombra el Model Context Protocol y los MCP servers con los que interactúa el Connector Manager.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1033,
+   "fin_s": 1099
+  },
+  {
+   "inicio": "18:19",
+   "tema": "Anatomía de un agente bien especificado",
+   "detalle": "Un agente se define como un detailed scope of work con goal, contexto, tools, permisos, memoria, acciones y stopping conditions, ejemplificado con agendar una cena de equipo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1099,
+   "fin_s": 1421
+  },
+  {
+   "inicio": "23:41",
+   "tema": "El loop analyze-act-observe",
+   "detalle": "El núcleo de los workflows agentic es un loop donde el LLM analiza, actúa y observa si la acción funcionó, y por eso importa la stopping condition.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1421,
+   "fin_s": 1677
+  },
+  {
+   "inicio": "27:57",
+   "tema": "Human in the loop",
+   "detalle": "Se discute dónde conviene informar y dar control al humano en el loop, contrastando los escenarios sin connectors, con connectors y totalmente autónomo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1677,
+   "fin_s": 1776
+  },
+  {
+   "inicio": "29:36",
+   "tema": "Elephant and Goldfish: contexto y motivación",
+   "detalle": "Se presenta la técnica profesional de Dave Resnick de Google para tareas con enorme contexto de negocio donde el scope of work debe ser impecable.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1776,
+   "fin_s": 1998
+  },
+  {
+   "inicio": "33:18",
+   "tema": "El Elephant: interview me y scope of work",
+   "detalle": "El agente elefante entrevista al usuario durante 30-40 minutos para producir un documento de 4 a 6 páginas con la tarea y los criterios de aceptación.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1998,
+   "fin_s": 2123
+  },
+  {
+   "inicio": "35:23",
+   "tema": "El Goldfish y el ciclo de refinamiento",
+   "detalle": "Un agente sin memoria ni contexto evalúa si el documento alcanza para ejecutar la tarea de forma autónoma, y el proceso se repite con goldfish nuevos hasta que no haya preguntas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2123,
+   "fin_s": 2504
+  },
+  {
+   "inicio": "41:44",
+   "tema": "Pregunta sobre seguridad de connectors",
+   "detalle": "Una pregunta de un estudiante sobre dar acceso a email y archivos da pie a la sección de agent safety.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2504,
+   "fin_s": 2569
+  },
+  {
+   "inicio": "42:49",
+   "tema": "Tres escenarios: ¿qué es lo peor que puede pasar?",
+   "detalle": "Se presentan tres agentes (reporte de filtración en el dorm, asistente de búsqueda laboral y limpieza de disco) para analizar riesgos con mentalidad pesimista de CISO.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2569,
+   "fin_s": 2893
+  },
+  {
+   "inicio": "48:13",
+   "tema": "Discusión de riesgos y mitigaciones",
+   "detalle": "Los estudiantes señalan borrado permanente, emails repetidos o abusivos y fotos sensibles, y se introduce el principio de least-privilege access.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2893,
+   "fin_s": 3278
+  },
+  {
+   "inicio": "54:38",
+   "tema": "Prompt injection y cierre",
+   "detalle": "Se retoma el riesgo de prompt injection en LinkedIn y búsqueda web, y se cierra promoviendo el mindset curioso de pensar cómo puede salir mal un agente.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3278,
+   "fin_s": 3533
+  }
+ ],
+ "modelo": "sonnet"
+}

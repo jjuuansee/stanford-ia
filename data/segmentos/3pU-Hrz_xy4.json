@@ -1,0 +1,151 @@
+{
+ "resumen": "Clase de CS221 sobre juegos de dos jugadores con turnos y suma cero. Se formaliza el juego como árbol, se comparan las políticas expectimax y minimax, y se extiende el modelo a nodos de azar (expectiminimax). Cierra con dos formas de hacer la búsqueda más rápida: funciones de evaluación y alpha-beta pruning.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Juegos de suma cero de dos jugadores",
+  "Game tree",
+  "Utilidad solo en estados terminales",
+  "Política determinística y estocástica",
+  "Expectimax",
+  "Minimax",
+  "Expectiminimax (nodos de azar)",
+  "Complejidad O(b^2d) y límite de profundidad",
+  "Función de evaluación",
+  "Alpha-beta pruning",
+  "Orden de los nodos en la poda"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios del curso: accommodations y proyectos",
+   "detalle": "Se recuerda la fecha límite del 31 de octubre para accommodations de OAE y la entrega de las project proposals del jueves.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Juegos frente a agentes estocásticos y plan de la clase",
+   "detalle": "Se contrasta jugar contra la naturaleza (MDPs) con jugar contra otro agente inteligente, y se presenta el plan: expectimax, minimax, evaluación y alpha-beta.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 34,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Ejemplo de los tres baldes y supuestos sobre el oponente",
+   "detalle": "Con tres baldes de números, se muestra que la elección cambia según si se asume un oponente adversarial, aleatorio o si se promedian los valores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 98,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Game tree y juegos de suma cero de dos jugadores",
+   "detalle": "Se define el game tree como un search tree con nodos de decisión por jugador, y se fija el marco de juegos de turnos, observación completa y suma cero.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 253,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "Componentes formales del juego y utilidad al final",
+   "detalle": "Se definen start state, actions, successor, isEnd, player y utility, con el ejemplo de ajedrez y la aclaración de que la utilidad solo aparece en el estado final.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 379,
+   "fin_s": 723
+  },
+  {
+   "inicio": "12:03",
+   "tema": "Juego de halving: formalización en código y partida",
+   "detalle": "Se modela en código el juego de restar 1 o dividir por 2 hasta llegar a cero, y se juega una partida entre humanos con políticas humanas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 723,
+   "fin_s": 1331
+  },
+  {
+   "inicio": "22:11",
+   "tema": "Políticas y evaluación de políticas mediante recurrencia",
+   "detalle": "Se distinguen políticas deterministas y estocásticas, y se escribe la recurrencia que propaga la utilidad desde las hojas según las políticas de ambos jugadores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1331,
+   "fin_s": 1618
+  },
+  {
+   "inicio": "26:58",
+   "tema": "Expectimax: maximizar frente a un oponente conocido",
+   "detalle": "Si la política del oponente es conocida, el agente elige la acción que maximiza el valor esperado, lo que lleva a la recurrencia de expectimax, análoga a value iteration.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1618,
+   "fin_s": 1814
+  },
+  {
+   "inicio": "30:14",
+   "tema": "Minimax: oponente adversarial e implementación en halving",
+   "detalle": "Se asume que el oponente minimiza, se escribe la recurrencia de minimax con max y min, se implementa en código y se juega contra un agente minimax.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1814,
+   "fin_s": 2325
+  },
+  {
+   "inicio": "38:45",
+   "tema": "Propiedades: cotas de minimax frente a otras políticas",
+   "detalle": "Se demuestra que el valor minimax es cota superior si el oponente es adversarial y cota inferior si el oponente juega otra política, con preguntas sobre oponentes estocásticos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2325,
+   "fin_s": 3182
+  },
+  {
+   "inicio": "53:02",
+   "tema": "Nodos de azar y expectiminimax",
+   "detalle": "Se agrega una moneda como jugador de azar en el juego de los baldes, dando lugar a expectiminimax, con la misma recurrencia pero con un término de chance.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3182,
+   "fin_s": 3443
+  },
+  {
+   "inicio": "57:23",
+   "tema": "Complejidad exponencial y motivación de las funciones de evaluación",
+   "detalle": "El costo de minimax es O(b^2d) en tiempo y O(d) en espacio, lo que no escala a ajedrez; por eso se limita la profundidad y se usa una función de evaluación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3443,
+   "fin_s": 3667
+  },
+  {
+   "inicio": "1:01:07",
+   "tema": "Funciones de evaluación con features de dominio",
+   "detalle": "La evaluación estima el valor minimax con features específicos del juego, como diferencia de piezas, movilidad o seguridad del rey, con el ejemplo de ajedrez.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3667,
+   "fin_s": 3791
+  },
+  {
+   "inicio": "1:03:11",
+   "tema": "Alpha-beta pruning: intervalos y poda de subárboles",
+   "detalle": "Se mantienen cotas inferiores en nodos max y superiores en nodos min, y se descarta un subárbol cuando los intervalos dejan de solaparse.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3791,
+   "fin_s": 4107
+  },
+  {
+   "inicio": "1:08:27",
+   "tema": "Ejemplo de poda con cotas a_s, b_s y versión alpha-beta",
+   "detalle": "Se recorren dos ejemplos paso a paso con las cotas a_s y b_s, y luego se resume la idea con un único alpha y un único beta.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4107,
+   "fin_s": 4771
+  },
+  {
+   "inicio": "1:19:31",
+   "tema": "Orden de los nodos: peor y mejor caso de la poda",
+   "detalle": "El orden de los sucesores determina cuánto se poda: el peor caso es O(b^2d), el mejor O(b^d), y ordenar con la función de evaluación ayuda a acercarse al mejor caso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4771,
+   "fin_s": 4893
+  }
+ ],
+ "modelo": "haiku"
+}

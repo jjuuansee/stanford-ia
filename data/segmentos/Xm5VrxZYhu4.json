@@ -1,0 +1,166 @@
+{
+ "resumen": "La clase presenta la tarea de knowledge graph completion, que consiste en predecir la entidad faltante de una tripleta (head, relation, tail) usando embeddings superficiales. Luego compara cuatro métodos: TransE, TransR, DistMult y ComplEx, analizando qué patrones relacionales puede modelar cada uno (simetría, antisimetría, inversas, composición y relaciones 1-to-N).",
+ "temas": [
+  "Grafos y GNNs",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Knowledge graph completion",
+  "Tripletas (head, relation, tail)",
+  "Shallow embeddings",
+  "TransE y traslación en el espacio",
+  "Tripletas corruptas para entrenamiento",
+  "TransR y matrices de proyección por relación",
+  "DistMult y scoring bilineal",
+  "ComplEx y conjugado complejo",
+  "Patrones relacionales: simetría, antisimetría, inversas, composición",
+  "Relaciones 1-to-N"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la completación de grafos de conocimiento",
+   "detalle": "Se anuncia que la clase cubre métodos de knowledge graph completion, con TransE, TransR, DistMult y ComplEx como ejemplos a estudiar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Tarea de completación frente a link prediction",
+   "detalle": "Se explica que, dado un head y una relación, el objetivo es predecir el tail faltante, a diferencia de la predicción de enlaces sobre todo el grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 34,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Embeddings superficiales y representación en tripletas",
+   "detalle": "Se describe que cada entidad y relación recibe un embedding aprendido, sin usar GNNs, y que el grafo se representa como un conjunto de tripletas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 98,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Idea general de cercanía entre head, relación y tail",
+   "detalle": "Se plantea que, en una tripleta verdadera, el embedding de head combinado con la relación debe quedar cerca del embedding del tail, y que los métodos difieren en cómo definen esa cercanía.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 194,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "TransE: traslación y función de score",
+   "detalle": "Se presenta TransE como un modelo donde la relación es un vector de traslación y el score mide la distancia entre h + r y t.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 227,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Entrenamiento de TransE con tripletas corruptas",
+   "detalle": "Se explica que el modelo se entrena comparando tripletas verdaderas con tripletas corruptas, cambiando el tail por uno falso para que la distancia verdadera sea menor.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 385,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Patrones relacionales: simetría, inversas y transitividad",
+   "detalle": "Se definen los cuatro tipos de patrones que se van a evaluar: simétricos y antisimétricos, inversos, composicionales y 1-to-N, con ejemplos como roommate, advisor/advisee o student of.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 508,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Patrones que TransE sí puede capturar",
+   "detalle": "Se muestra que TransE modela antisimetría, relaciones inversas (r2 = -r1) y composición (r3 = r1 + r2).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 637,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Limitaciones de TransE en simetría y 1-to-N",
+   "detalle": "Se argumenta que TransE no puede modelar relaciones simétricas, porque obligaría a r = 0 y colapsar entidades distintas, ni relaciones 1-to-N, porque los tails quedarían en el mismo punto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 800,
+   "fin_s": 926
+  },
+  {
+   "inicio": "15:26",
+   "tema": "TransR: espacios y matrices de proyección por relación",
+   "detalle": "Se presenta TransR, que proyecta las entidades a un espacio específico de cada relación mediante una matriz M antes de aplicar la traslación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 926,
+   "fin_s": 1218
+  },
+  {
+   "inicio": "20:18",
+   "tema": "Limitaciones de TransR en composición",
+   "detalle": "Se explica que TransR no puede modelar relaciones composicionales porque cada relación tiene un espacio distinto y no hay una forma natural de conectarlos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1218,
+   "fin_s": 1284
+  },
+  {
+   "inicio": "21:24",
+   "tema": "DistMult: scoring bilineal y producto coordenada a coordenada",
+   "detalle": "Se introduce DistMult, que calcula el score como el producto elemento a elemento de h, r y t sumado, interpretándolo como un hiperplano en el espacio de embeddings.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1284,
+   "fin_s": 1542
+  },
+  {
+   "inicio": "25:42",
+   "tema": "Limitaciones de DistMult: antisimetría, inversas y composición",
+   "detalle": "Se señala que DistMult es simétrico por la conmutatividad del producto, por lo que no modela antisimetría ni inversas distintas, y tampoco composición.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1542,
+   "fin_s": 1671
+  },
+  {
+   "inicio": "27:51",
+   "tema": "ComplEx: embeddings complejos y conjugado",
+   "detalle": "Se presenta ComplEx, que usa embeddings en un espacio complejo, toma la parte real del score y aprovecha el conjugado complejo para modelar asimetría.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1671,
+   "fin_s": 1861
+  },
+  {
+   "inicio": "31:01",
+   "tema": "Expresividad de ComplEx y sus límites",
+   "detalle": "Se analiza que ComplEx sí modela antisimetría, simetría (parte imaginaria cero) e inversas (r2 como conjugado de r1), pero no composición ni 1-to-N por compartir el score de DistMult.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1861,
+   "fin_s": 1893
+  },
+  {
+   "inicio": "31:33",
+   "tema": "Comparación de los cuatro métodos",
+   "detalle": "Se resume que TransE y TransR operan en espacios reales, mientras DistMult cambia la función de score y ComplEx usa espacio complejo, y que cada uno tiene distinta expresividad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1893,
+   "fin_s": 1956
+  },
+  {
+   "inicio": "32:36",
+   "tema": "Cómo elegir un método según el grafo",
+   "detalle": "Se explica que no hay un método universal, que la elección depende de qué patrones relacionales interesan, y que TransR y ComplEx son los más expresivos, mientras TransE es un buen punto de partida.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1956,
+   "fin_s": 2050
+  },
+  {
+   "inicio": "34:10",
+   "tema": "Cierre y resumen de la completación de grafos",
+   "detalle": "Se resume que la completación de grafos de conocimiento es una tarea central y se mencionan RotatE como variante de TransE con embeddings complejos y un paper de referencia para profundizar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2050,
+   "fin_s": 2071
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

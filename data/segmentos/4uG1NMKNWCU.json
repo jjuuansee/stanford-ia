@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase de CS224N (Stanford, invierno 2019) hace un recorrido por la Natural Language Generation (NLG): repasa language modeling, los algoritmos de decoding (greedy, beam search, sampling y softmax temperature) y varias tareas como summarization, diálogo y storytelling. Cierra con la discusión sobre la evaluación, que el docente considera el mayor problema abierto del área, y con ocho lecciones prácticas para trabajar en NLG.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "Natural Language Generation (NLG)",
+  "Language modeling y conditional language modeling",
+  "Teacher forcing",
+  "Greedy decoding",
+  "Beam search y beam size",
+  "Top-n sampling",
+  "Softmax temperature",
+  "Summarization extractiva vs. abstractiva",
+  "Copy mechanism",
+  "ROUGE",
+  "Maximum mutual information en diálogo",
+  "Evaluación humana de NLG"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios y agenda de la clase",
+   "detalle": "Se agradece el esfuerzo con el assignment 5 y el project proposal, y se presenta el plan de la clase: repaso, decoding, tareas de NLG, evaluación y tendencias.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Repaso de language modeling y conditional LM",
+   "detalle": "Se define language modeling como predecir la siguiente palabra, se explica el conditional language modeling con ejemplos como traducción y resúmenes, y se recuerda que el entrenamiento usa teacher forcing.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 167,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Greedy decoding y beam search",
+   "detalle": "Se repasan greedy decoding y beam search con hipótesis y beam size, y se muestra que beam size grande puede bajar el BLEU al producir traducciones demasiado cortas o respuestas genéricas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 389,
+   "fin_s": 963
+  },
+  {
+   "inicio": "16:03",
+   "tema": "Sampling, top-n y softmax temperature",
+   "detalle": "Se explican el pure sampling y el top-n sampling como alternativas con más diversidad, y la softmax temperature como control de qué tan planas o picadas quedan las distribuciones, aplicable junto a cualquier decoding.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 963,
+   "fin_s": 1373
+  },
+  {
+   "inicio": "22:53",
+   "tema": "Summarization: definición, datasets y enfoques",
+   "detalle": "Se define summarization single y multi-document, se presentan datasets como Gigaword, CNN/Daily Mail, NYT y wikiHow, y se distingue entre extractive y abstractive summarization, con el pipeline clásico pre-neural de selección, ordenamiento y realización.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1373,
+   "fin_s": 1852
+  },
+  {
+   "inicio": "30:52",
+   "tema": "Métrica ROUGE para summarization",
+   "detalle": "Se explica ROUGE como métrica basada en recall y n-gram overlap, con ROUGE-1, ROUGE-2 y ROUGE-L, sus diferencias con BLEU y la implementación Python que reemplaza al script Perl.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1852,
+   "fin_s": 2139
+  },
+  {
+   "inicio": "35:39",
+   "tema": "Seq2seq para summarization y copy mechanism",
+   "detalle": "Se presenta el primer trabajo seq2seq de summarization (Rush et al., 2015) y las líneas de mejora como copy mechanism, con su ventaja para copiar palabras raras y su riesgo de copiar demasiado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2139,
+   "fin_s": 2647
+  },
+  {
+   "inicio": "44:07",
+   "tema": "Bottom-up summarization y selección de contenido",
+   "detalle": "Se describe un método en dos etapas donde un tagger secuencial marca qué palabras incluir y luego un attention con máscara genera el resumen, lo que mejora la selección global y reduce la copia larga.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2647,
+   "fin_s": 2773
+  },
+  {
+   "inicio": "46:13",
+   "tema": "Reinforcement learning para maximizar ROUGE",
+   "detalle": "Se muestra que optimizar ROUGE directamente con RL sube la métrica pero empeora la legibilidad según juicios humanos, y que combinar RL con maximum likelihood da mejores resultados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2773,
+   "fin_s": 2899
+  },
+  {
+   "inicio": "48:19",
+   "tema": "Tipos de diálogo y deficiencias de seq2seq",
+   "detalle": "Se distingue diálogo orientado a tareas y social, se contrasta con los sistemas basados en templates y se listan las fallas del seq2seq aplicado a chit-chat: genericidad, irrelevancia, repetición, falta de contexto e inconsistencia de persona.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2899,
+   "fin_s": 3187
+  },
+  {
+   "inicio": "53:07",
+   "tema": "Soluciones a respuestas genéricas, irrelevantes y repetidas",
+   "detalle": "Se revisan soluciones como maximum mutual information para evitar respuestas irrelevantes, upweighting de palabras raras, retrieve-and-refine, bloqueo de n-gramas repetidos y coverage mechanism.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3187,
+   "fin_s": 3568
+  },
+  {
+   "inicio": "59:28",
+   "tema": "Storytelling y generación de historias",
+   "detalle": "Se muestran generación de texto desde imágenes mediante un espacio de encoding compartido (skip-thought vectors) y sistemas de historias con prompts, notando que los modelos actuales tienden a describir atmósfera y no a avanzar la trama.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3568,
+   "fin_s": 3754
+  },
+  {
+   "inicio": "1:02:34",
+   "tema": "Métricas automáticas y sus límites en NLG",
+   "detalle": "Se argumenta que BLEU, perplexity y métricas basadas en word embeddings correlacionan mal con el juicio humano en diálogo, y se propone medir aspectos específicos como fluidez, estilo, diversidad, relevancia, longitud y repetición.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3754,
+   "fin_s": 4002
+  },
+  {
+   "inicio": "1:06:42",
+   "tema": "Evaluación humana y caso de chatbots controlables",
+   "detalle": "Se cuenta cómo diseñar preguntas de evaluación humana fue el punto más difícil del proyecto de chatbots controlables, y cómo desglosar la calidad en factores como engagingness, humanness, interestingness y listening.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4002,
+   "fin_s": 4314
+  },
+  {
+   "inicio": "1:11:54",
+   "tema": "Tendencias actuales: latentes discretos y generación no left-to-right",
+   "detalle": "Se mencionan tendencias como incorporar variables latentes discretas (entidades, eventos), generación no secuencial de izquierda a derecha y alternativas al maximum likelihood con teacher forcing, sin tiempo para desarrollar cada una.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4314,
+   "fin_s": 4469
+  },
+  {
+   "inicio": "1:14:29",
+   "tema": "Estado del campo, lecciones prácticas y cierre",
+   "detalle": "Se compara NLG con un Lejano Oeste todavía abierto por la falta de métricas, se valora la comunidad creciente de workshops, y se listan ocho lecciones: constraints, mejoras específicas, mirar mucho el output, usar varias métricas, preguntas focalizadas, reproducibilidad y publicar generaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4469,
+   "fin_s": 4777
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

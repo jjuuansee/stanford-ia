@@ -1,0 +1,72 @@
+{
+ "resumen": "El video retoma el bootstrap en términos generales: reemplazar la población por la distribución empírica de la muestra y remuestrear con reemplazo. Explica cómo adaptarlo a series de tiempo con block bootstrap, cómo construir intervalos de confianza por percentiles y por qué no conviene usarlo tal cual para estimar el error de predicción, donde cross-validation sigue siendo la opción más simple y recomendable.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "bootstrap",
+  "distribución empírica (P hat)",
+  "muestreo con reemplazo",
+  "error estándar bootstrap",
+  "block bootstrap",
+  "series de tiempo y dependencia",
+  "intervalo de confianza percentil",
+  "cross-validation (K-fold)",
+  "error de predicción",
+  "sesgo optimista del bootstrap",
+  "solapamiento de muestras (~2/3)",
+  "navaja de Ockham: preferir métodos simples"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bootstrap en el mundo real: población y muestra",
+   "detalle": "Se presenta el esquema de Friedman, se reemplaza la población por P hat (la distribución empírica de la muestra) y se explica que el bootstrap remuestrea con reemplazo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 251
+  },
+  {
+   "inicio": "04:11",
+   "tema": "Bootstrap en series de tiempo y block bootstrap",
+   "detalle": "Se muestra por qué el muestreo iid falla con datos correlacionados como precios de acciones y se propone remuestrear bloques de observaciones para conservar la dependencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 251,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Intervalos de confianza con percentiles bootstrap",
+   "detalle": "Se construye un intervalo de confianza de 90% tomando los percentiles 5 y 95 de los valores bootstrap de alpha hat, y se interpreta su significado frecuentista.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 442,
+   "fin_s": 568
+  },
+  {
+   "inicio": "09:28",
+   "tema": "Cross-validation como base para el error de predicción",
+   "detalle": "Se recuerda cómo funciona K-fold cross-validation y por qué la separación limpia entre entrenamiento y validación es clave para estimar el error en datos nuevos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 568,
+   "fin_s": 661
+  },
+  {
+   "inicio": "11:01",
+   "tema": "Por qué el bootstrap sesga el error de predicción",
+   "detalle": "Se explica que cerca de 2/3 de los puntos originales aparecen en cada muestra bootstrap, lo que hace que predecir el conjunto de entrenamiento subestime el error real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 661,
+   "fin_s": 788
+  },
+  {
+   "inicio": "13:08",
+   "tema": "Correcciones posibles y preferencia por métodos simples",
+   "detalle": "Se describe cómo corregir el sesgo usando solo predicciones de puntos fuera de cada muestra, se concluye que es complicado y que cross-validation es preferible, con la filosofía de elegir el método más simple que resuelva el problema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 788,
+   "fin_s": 876
+  }
+ ],
+ "modelo": "haiku"
+}

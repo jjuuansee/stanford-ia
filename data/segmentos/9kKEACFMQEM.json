@@ -1,0 +1,161 @@
+{
+ "resumen": "La clase de Stanford AA274A (otoño 2019) es una charla de Boris sobre visión por computadora moderna aplicada a robótica. Repasa la visión clásica basada en feature engineering (HOG+SVM, K-means, modelos gráficos, SLAM geométrico) y muestra el cambio que trajo AlexNet y las CNNs en 2012. También incluye la logística del curso, con la extensión de la tarea 3 y las dudas sobre secciones y notas.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Feature engineering",
+  "HOG + SVM",
+  "Sliding window",
+  "K-means clustering",
+  "Segmentación semántica",
+  "Modelos gráficos probabilísticos",
+  "SLAM (ORB-SLAM, DSO)",
+  "Loop closure",
+  "Gradient descent",
+  "ImageNet / ILSVRC 2012",
+  "Convolutional neural networks (CNN)",
+  "Detección y regresión de bounding boxes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso: feedback, tareas y examen parcial",
+   "detalle": "Se responde al feedback de los alumnos sobre las secciones prácticas, la corrección automática de la tarea 3, la extensión de su entrega al 5 de noviembre y la publicación de notas del parcial.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 407
+  },
+  {
+   "inicio": "06:47",
+   "tema": "Presentación de la clase sobre percepción moderna",
+   "detalle": "Boris introduce el tema: el cambio de la percepción clásica a los métodos de machine learning y el objetivo de entender qué cambió alrededor de 2012.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 407,
+   "fin_s": 565
+  },
+  {
+   "inicio": "09:25",
+   "tema": "Visión clásica basada en ingeniería de features",
+   "detalle": "Se describe la etapa de principios de los 2000, dominada por detectores y descriptores como SIFT, SURF y ORB, que aplicaban conocimiento humano para extraer información de los píxeles.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 565,
+   "fin_s": 690
+  },
+  {
+   "inicio": "11:30",
+   "tema": "Detección de objetos con ventana deslizante y HOG-SVM",
+   "detalle": "Se explica el pipeline clásico de describir regiones con HOG, clasificarlas con un SVM lineal y deslizar la ventana para detectar objetos a distintas escalas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 690,
+   "fin_s": 968
+  },
+  {
+   "inicio": "16:08",
+   "tema": "Segmentación semántica con clustering K-means",
+   "detalle": "Se muestra cómo mapear cada píxel a un espacio de 5 dimensiones (x, y, RGB) para agruparlos con K-means, y cómo el parámetro K actúa también como una forma de compresión.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 968,
+   "fin_s": 1500
+  },
+  {
+   "inicio": "25:00",
+   "tema": "Segmentación con modelos gráficos probabilísticos",
+   "detalle": "Se presentan los campos aleatorios sobre la estructura de grilla de la imagen, que suavizan la predicción inicial ruidosa de un clasificador usando relaciones entre píxeles vecinos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1500,
+   "fin_s": 1810
+  },
+  {
+   "inicio": "30:10",
+   "tema": "SLAM: ORB-SLAM, métodos densos y loop closure",
+   "detalle": "Se comparan ORB-SLAM, que localiza bien pero mapea poco denso, con DSO, más denso y estable, y se explica cómo el loop closure corrige la deriva acumulada al volver a un lugar conocido.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1810,
+   "fin_s": 2434
+  },
+  {
+   "inicio": "40:34",
+   "tema": "Ingeniería necesaria para SLAM en tiempo real",
+   "detalle": "Se destaca que estos sistemas corren a más de 30 Hz en CPUs modestas gracias a un enorme esfuerzo de software engineering, sobre todo en el mantenimiento del mapa global.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2434,
+   "fin_s": 2527
+  },
+  {
+   "inicio": "42:07",
+   "tema": "Machine learning, funciones de pérdida y gradient descent",
+   "detalle": "Se introduce el marco de machine learning como minimizar una función de pérdida respecto a parámetros ajustables, con gradient descent como método de optimización, y se señala que las imágenes no aprovechaban bien su estructura.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2527,
+   "fin_s": 2807
+  },
+  {
+   "inicio": "46:47",
+   "tema": "ImageNet (ILSVRC) y el salto de error en 2012",
+   "detalle": "Se muestra el desafío ILSVRC, donde los métodos tradicionales llegaban a cerca de 26% de error y AlexNet, con CNNs, bajó a 16%, un salto inédito.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2807,
+   "fin_s": 3026
+  },
+  {
+   "inicio": "50:26",
+   "tema": "Qué es una CNN y los filtros que aprende",
+   "detalle": "Se explica que una CNN aplica en cascada convoluciones con filtros entrenables en lugar de diseñados a mano, y se muestra cómo las primeras capas aprenden detectores de bordes y las capas superiores patrones más abstractos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3026,
+   "fin_s": 3368
+  },
+  {
+   "inicio": "56:08",
+   "tema": "Demo de visualización de una CNN reconociendo dígitos",
+   "detalle": "Boris dibuja números a mano en una visualización 3D de una red y muestra qué regiones de la imagen activan cada capa, y cómo la red puede equivocarse con entradas ambiguas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3368,
+   "fin_s": 3739
+  },
+  {
+   "inicio": "1:02:19",
+   "tema": "Evolución de arquitecturas CNN hasta rendimiento superhumano",
+   "detalle": "Se repasa la carrera de AlexNet, VGG y ResNet de 8 a 152 capas, el error humano de alrededor de 5% en ImageNet, y el costo de entrenamiento y de inferencia de las redes profundas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3739,
+   "fin_s": 3924
+  },
+  {
+   "inicio": "1:05:24",
+   "tema": "Detección y segmentación de objetos con CNNs",
+   "detalle": "Se explica cómo una sola red predice regiones y clases con un término de clasificación y otro de regresión para las bounding boxes, y cómo se usa para tracking y predicción de movimiento, como en Uber.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3924,
+   "fin_s": 4109
+  },
+  {
+   "inicio": "1:08:29",
+   "tema": "CNNs para estimar profundidad y mejorar SLAM",
+   "detalle": "Se muestra que las CNNs mejoran la predicción de estructura 3D frente a métodos basados en features, con una precisión de profundidad de 66% frente a 12%, manteniendo rendimiento en tiempo real.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4109,
+   "fin_s": 4234
+  },
+  {
+   "inicio": "1:10:34",
+   "tema": "Heterogeneidad de sensores en vehículos autónomos",
+   "detalle": "Se describe la variedad de sensores de un Waymo (lidars, cámaras, GPS, IMU, encoders) y cómo el deep learning permite integrar estas modalidades como canales adicionales de la red.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4234,
+   "fin_s": 4326
+  },
+  {
+   "inicio": "1:12:06",
+   "tema": "Cierre: de la ingeniería manual al aprendizaje de features",
+   "detalle": "Se resume el cambio de métodos con mucha ingeniería manual a redes que aprenden features y descriptores, se menciona el impacto en NLP y robótica, y se plantea que la interpretabilidad sigue siendo un problema abierto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4326,
+   "fin_s": 4446
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

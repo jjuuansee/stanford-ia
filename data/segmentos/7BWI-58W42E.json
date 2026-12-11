@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase explica la regularización como forma de reducir la sensibilidad del predictor y mejorar la generalización, comparando la penalización cuadrática (ridge) con la penalización L1 (lasso). Muestra por qué L1 produce coeficientes exactamente cero y sirve para seleccionar features, y cierra con regularizadores no cuadráticos como L1/2 y la restricción de no negatividad, con la recomendación de elegir el regularizador por validación.",
+ "temas": [
+  "Fundamentos de ML",
+  "Regresión y clasificación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Regularización",
+  "Regularized empirical risk minimization",
+  "Ridge regression (regularizador L2)",
+  "Lasso regression (regularizador L1)",
+  "Sensibilidad worst-case a perturbaciones",
+  "Sparsidad y selección de features",
+  "Regularization path",
+  "Regularizador no negativo",
+  "Penalidad L1/2 (no convexa)",
+  "Non-negative least squares",
+  "Hiperparámetro lambda y validación",
+  "Término de offset sin regularizar"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Regularización como control de sensibilidad",
+   "detalle": "Se presenta la idea de regularizar para que el predictor no sea muy sensible a cambios en x y generalice mejor, y su interpretación bayesiana como prior sobre theta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 169
+  },
+  {
+   "inicio": "02:49",
+   "tema": "Penalidades separables: cuadrática, L1 y no negativa",
+   "detalle": "Se define la regularized ERM con lambda y penalidades q aplicadas componente a componente, con ejemplos de suma de cuadrados, valor absoluto y restricción no negativa.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 169,
+   "fin_s": 401
+  },
+  {
+   "inicio": "06:41",
+   "tema": "Sensibilidad worst-case y justificación de la norma L2",
+   "detalle": "Usando Cauchy-Schwarz sobre una bola L2 de perturbaciones, se muestra que la sensibilidad máxima del predictor lineal es epsilon por la norma 2 de theta.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 401,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Perturbaciones en caja L-infinity y justificación de L1",
+   "detalle": "Con perturbaciones acotadas componente a componente, la máxima variación de la predicción es epsilon por la norma 1 de theta, lo que justifica el regularizador L1.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 729,
+   "fin_s": 991
+  },
+  {
+   "inicio": "16:31",
+   "tema": "Elegir regularizador por validación",
+   "detalle": "Se aclara que el análisis de perturbaciones no dice qué regularizador usar en cada problema, y que la forma práctica es probar ambos y comparar el error en test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 991,
+   "fin_s": 1089
+  },
+  {
+   "inicio": "18:09",
+   "tema": "Ridge vs. lasso: solución cerrada frente a optimización convexa",
+   "detalle": "Ridge con pérdida cuadrática tiene solución analítica tipo mínimos cuadrados, mientras que lasso requiere optimización numérica convexa que converge al óptimo global.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1089,
+   "fin_s": 1216
+  },
+  {
+   "inicio": "20:16",
+   "tema": "Offset sin regularizar",
+   "detalle": "Cuando hay una feature constante, el coeficiente del offset no se regulariza porque no contribuye a la sensibilidad, y las penalidades se aplican solo desde theta_2 en adelante.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1216,
+   "fin_s": 1319
+  },
+  {
+   "inicio": "21:59",
+   "tema": "Sparsidad, interpretabilidad y selección de features",
+   "detalle": "Un predictor sparse usa pocas features, lo que lo hace más simple de interpretar y más barato de ejecutar, y ayuda cuando hay features irrelevantes que el entrenamiento usaría por ruido.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1319,
+   "fin_s": 1582
+  },
+  {
+   "inicio": "26:22",
+   "tema": "Por qué L1 produce coeficientes exactamente cero",
+   "detalle": "La penalidad cuadrática pierde incentivo a reducir theta cuando ya es chico, mientras que el valor absoluto mantiene el empuje hasta llegar exactamente a cero.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1582,
+   "fin_s": 1713
+  },
+  {
+   "inicio": "28:33",
+   "tema": "Regularization paths de ridge y lasso",
+   "detalle": "Se comparan las curvas de pérdida de entrenamiento y test y las trayectorias de los coeficientes en ridge y lasso, mostrando que lasso anula features una por una y tiene un mínimo de test más marcado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1713,
+   "fin_s": 1983
+  },
+  {
+   "inicio": "33:03",
+   "tema": "Experimento: 200 features, selección y reentrenamiento",
+   "detalle": "Lasso deja 35 coeficientes no nulos de 200 y, al reentrenar con 7 features seleccionadas, ridge y lasso dan un test loss similar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1983,
+   "fin_s": 2220
+  },
+  {
+   "inicio": "37:00",
+   "tema": "Penalidad L1/2: sparsidad más fuerte y no convexidad",
+   "detalle": "Se introduce una penalidad con raíz cuadrada que induce sparsidad aún más fuerte, pero no es una norma ni es convexa, por lo que los algoritmos pueden funcionar peor.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2220,
+   "fin_s": 2443
+  },
+  {
+   "inicio": "40:43",
+   "tema": "Regularizador no negativo y non-negative least squares",
+   "detalle": "Se impone theta_i mayor o igual a cero con una penalidad infinita para valores negativos, y se muestra que el predictor resultante es por tramos, no decreciente y convexo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2443,
+   "fin_s": 2760
+  },
+  {
+   "inicio": "46:00",
+   "tema": "Truncar la solución de mínimos cuadrados falla",
+   "detalle": "Poner en cero los coeficientes negativos de la solución de mínimos cuadrados sin restricción da un ajuste muy malo, con pérdida 15 frente a 0.59 del ajuste regularizado.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2760,
+   "fin_s": 2892
+  },
+  {
+   "inicio": "48:12",
+   "tema": "Cierre: validar lambda y cuándo conviene lasso",
+   "detalle": "Se resume que hay que elegir lambda y regularizador por validación, que lasso ayuda cuando hay features irrelevantes y que no se puede determinar a priori cuál usar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2892,
+   "fin_s": 3012
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,169 @@
+{
+ "resumen": "Dos charlas de Stanford CS25. Primero, Ramsauer... en realidad Trenton Bricken presenta cómo Sparse Distributed Memory (SDM), un modelo de memoria de 1988, aproxima la operación de attention de los transformers, con una mirada desde la biología y el cerebelo. Después, Will (UCL, Gatsby) explica el modelo TEM, que relaciona el sistema hipocampo-entorrinal con los transformers y la memoria asociativa tipo Hopfield.",
+ "temas": [
+  "Transformers y atención",
+  "Teoría del aprendizaje",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Sparse Distributed Memory (SDM)",
+  "Attention y softmax",
+  "Distancia de Hamming",
+  "Intersección de hiperesferas",
+  "Coeficiente beta",
+  "Circuito del cerebelo (granule cells y Purkinje)",
+  "Fibras trepadoras",
+  "Redes de Hopfield modernas",
+  "Place cells y grid cells",
+  "Modelo TEM (Tolman-Eichenbaum Machine)",
+  "Separación de estructura y memoria",
+  "Memoria asociativa"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación: attention aproxima Sparse Distributed Memory",
+   "detalle": "Se introduce la tesis de que la operación de attention se puede ver como una aproximación de SDM, una memoria asociativa biológicamente plausible.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "SDM: motivación, escritura y lectura",
+   "detalle": "Se explican las operaciones de escritura y lectura en un espacio vectorial binario de alta dimensión usando neuronas hipotéticas y radios de activación.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 103,
+   "fin_s": 394
+  },
+  {
+   "inicio": "06:34",
+   "tema": "Regla de lectura de SDM y ecuación de attention",
+   "detalle": "Se desglosa la regla de actualización de SDM como suma ponderada por intersecciones y se repasa la ecuación de attention con keys, queries y values.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 394,
+   "fin_s": 749
+  },
+  {
+   "inicio": "12:29",
+   "tema": "Preguntas sobre el origen y el softmax",
+   "detalle": "Se discute quién inventó la ecuación de attention y por qué el softmax es tan importante frente a alternativas como Linformer.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 749,
+   "fin_s": 905
+  },
+  {
+   "inicio": "15:05",
+   "tema": "Decaimiento exponencial y ajuste del coeficiente beta",
+   "detalle": "Se muestra que la intersección de círculos decae aproximadamente de forma exponencial en espacios de alta dimensión y que puede ajustarse con un beta equivalente al del softmax.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 905,
+   "fin_s": 1189
+  },
+  {
+   "inicio": "19:49",
+   "tema": "Equivalencia formal entre attention y SDM",
+   "detalle": "Se muestra que, con keys y queries normalizadas, attention se aproxima cerrando la expresión con la intersección de hiperesferas, y se presenta la versión continua de SDM.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1189,
+   "fin_s": 1347
+  },
+  {
+   "inicio": "22:27",
+   "tema": "Beta aprendido, LayerNorm y preguntas abiertas",
+   "detalle": "Se comparan los betas aprendidos en tareas de traducción con los óptimos de SDM, se relaciona LayerNorm con la normalización L2 y se plantean preguntas abiertas sobre el cerebelo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1347,
+   "fin_s": 1599
+  },
+  {
+   "inicio": "26:39",
+   "tema": "Circuito del cerebelo: granule cells y Purkinje",
+   "detalle": "Se mapea cada operación de SDM a las células del cerebelo: fibras musgosas, granule cells, fibras paralelas, fibras trepadoras y células de Purkinje.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1599,
+   "fin_s": 2038
+  },
+  {
+   "inicio": "33:58",
+   "tema": "Preguntas sobre memoria a corto plazo y validación",
+   "detalle": "Se debate si SDM sirve para memoria de corto plazo, la diferencia entre la perspectiva de neuronas y la de patrones, y cómo probar experimentalmente la hipótesis.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2038,
+   "fin_s": 2543
+  },
+  {
+   "inicio": "42:23",
+   "tema": "Introducción de Will y el problema del mapa cognitivo",
+   "detalle": "Se presenta al segundo expositor y se plantea cómo el cerebro separa la estructura del mundo de las experiencias para generalizar entre tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2543,
+   "fin_s": 2827
+  },
+  {
+   "inicio": "47:07",
+   "tema": "Evidencia neurocientífica: place cells, grid cells y memoria",
+   "detalle": "Se repasan experimentos con ratas, place cells, grid cells, taxistas de Londres y el caso de HM que muestran el rol del hipocampo y la corteza entorrinal.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2827,
+   "fin_s": 3322
+  },
+  {
+   "inicio": "55:22",
+   "tema": "Grid cells en espacios cognitivos abstractos",
+   "detalle": "Se muestra con el experimento de stretchy birds que la corteza entorrinal representa estructuras abstractas y no solo el espacio físico.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3322,
+   "fin_s": 3570
+  },
+  {
+   "inicio": "59:30",
+   "tema": "Modelo TEM: separar estructura y memoria",
+   "detalle": "Se describe la arquitectura del modelo, donde la corteza entorrinal medial codifica la estructura con path integration, la lateral codifica los estímulos y el hipocampo los une.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3570,
+   "fin_s": 3756
+  },
+  {
+   "inicio": "1:02:36",
+   "tema": "Hopfield networks como memoria asociativa",
+   "detalle": "Se explica cómo una red recurrente de tipo Hopfield guarda patrones como suma de productos externos y recupera memorias por dinámica de atractores.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3756,
+   "fin_s": 3916
+  },
+  {
+   "inicio": "1:05:16",
+   "tema": "Resultados de TEM y preguntas del público",
+   "detalle": "Se muestran curvas de aprendizaje que escalan con los nodos visitados y patrones de respuesta parecidos a place cells y grid cells, junto con preguntas sobre el alcance del modelo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3916,
+   "fin_s": 4268
+  },
+  {
+   "inicio": "1:11:08",
+   "tema": "TEM como transformer y Hopfield moderno como atención",
+   "detalle": "Se mapea TEM a un transformer con keys y queries iguales, atención causal y codificación posicional, y se muestra que el Hopfield moderno con softmax implementa attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4268,
+   "fin_s": 4576
+  },
+  {
+   "inicio": "1:16:16",
+   "tema": "Contexto, extensiones y conclusiones del modelo",
+   "detalle": "Se discute cómo seleccionar la memoria de un entorno usando contexto, la escalabilidad del modelo con inputs adicionales y las conclusiones sobre la relación entre IA y neurociencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4576,
+   "fin_s": 4799
+  },
+  {
+   "inicio": "1:19:59",
+   "tema": "Q&A final: módulos y origen de los grid cells",
+   "detalle": "Se responden preguntas sobre cómo se identifican neuronas individuales con tetrodos, la organización modular de los grid cells y si su estructura es innata o aprendida.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4799,
+   "fin_s": 4934
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,200 @@
+{
+ "resumen": "La clase presenta los knowledge graphs como grafos de entidades y relaciones tipadas, y la tarea de knowledge graph completion, que consiste en predecir enlaces faltantes. Después compara cuatro métodos de embeddings shallow (TransE, TransR, DistMult y ComplEx) según qué patrones de relación puede modelar cada uno.",
+ "temas": [
+  "Grafos y GNNs",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Knowledge graph",
+  "Knowledge graph completion",
+  "Link prediction",
+  "Shallow embeddings",
+  "TransE",
+  "TransR",
+  "DistMult",
+  "ComplEx",
+  "Pérdida contrastiva (triplet loss)",
+  "Muestreo de negativos",
+  "Relaciones simétricas y antisimétricas",
+  "Relaciones inversas, composición y 1-a-N"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap: GNNs para grafos heterogéneos",
+   "detalle": "Repaso de la clase anterior sobre relational GCN y grafos con múltiples tipos de nodos y relaciones, mientras el profesor corrige unas slides equivocadas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Qué es un knowledge graph y sus aplicaciones",
+   "detalle": "Definición de knowledge graph como grafo heterogéneo de entidades y relaciones, con ejemplos bibliográficos, biomédicos y de buscadores y asistentes como Google, Amazon, Facebook, Bing y Siri.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 197,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Knowledge graphs generales y su incompletitud",
+   "detalle": "Ejemplos de KGs generales como FreeBase, Wikidata y DBpedia, por qué son masivos e incompletos, y estadísticas de FreeBase.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 479,
+   "fin_s": 641
+  },
+  {
+   "inicio": "10:41",
+   "tema": "Jerarquía de relaciones y datasets de benchmark",
+   "detalle": "Discusión sobre cómo manejar decenas de miles de tipos de relación y qué datasets académicos como FB15k se usan para evaluar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 641,
+   "fin_s": 767
+  },
+  {
+   "inicio": "12:47",
+   "tema": "Tarea de knowledge graph completion",
+   "detalle": "Definición de la tarea: dado un head y una relación, predecir los tails faltantes, con el ejemplo de J.K. Rowling y el género.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 767,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Shallow embeddings para triples head-relación-tail",
+   "detalle": "Se plantea aprender embeddings de entidades y relaciones sin GNNs, usando triples y geometría Euclídea, y se anuncian los cuatro métodos de la clase.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 860,
+   "fin_s": 1050
+  },
+  {
+   "inicio": "17:30",
+   "tema": "TransE: intuición de traslación h + r ≈ t",
+   "detalle": "Explicación de TransE como una traslación en el espacio, con la analogía de los word embeddings (rey, reina, capitales) y preguntas sobre grafos dirigidos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1050,
+   "fin_s": 1306
+  },
+  {
+   "inicio": "21:46",
+   "tema": "Entrenamiento de TransE con pérdida contrastiva",
+   "detalle": "Pseudocódigo del entrenamiento con triples positivos y negativos corruptos, y la recomendación de que el tail negativo sea del mismo tipo que el real.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1306,
+   "fin_s": 1432
+  },
+  {
+   "inicio": "23:52",
+   "tema": "Patrones de relaciones: simétricas, inversas, composición y 1-a-N",
+   "detalle": "Definición de las propiedades de relaciones (simétricas, antisimétricas, inversas, composición y 1-a-N) que se usan para comparar los métodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1432,
+   "fin_s": 1593
+  },
+  {
+   "inicio": "26:33",
+   "tema": "Qué modela TransE y dónde falla",
+   "detalle": "TransE captura antisimetría, inversas y composición, pero no puede modelar relaciones simétricas ni 1-a-N porque obliga a colapsar entidades en el mismo punto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1593,
+   "fin_s": 1787
+  },
+  {
+   "inicio": "29:47",
+   "tema": "TransR: proyección a un espacio por relación",
+   "detalle": "TransR aprende embeddings de entidades, vectores de relación y una matriz de proyección específica por relación, con una función de distancia similar a TransE.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1787,
+   "fin_s": 2010
+  },
+  {
+   "inicio": "33:30",
+   "tema": "TransR: simétricas, 1-a-N, MLP y composición",
+   "detalle": "La matriz de proyección le permite a TransR modelar simetría y 1-a-N, y se discute por qué usar una transformación lineal en vez de un MLP, con el argumento de la composición de mapas lineales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2010,
+   "fin_s": 2488
+  },
+  {
+   "inicio": "41:28",
+   "tema": "DistMult: scoring bilineal y relaciones 1-a-N",
+   "detalle": "DistMult usa un producto coordenada a coordenada entre head, relación y tail, similar a una similitud coseno, y se analiza si puede modelar relaciones 1-a-N.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2488,
+   "fin_s": 2723
+  },
+  {
+   "inicio": "45:23",
+   "tema": "DistMult: simétricas sí, antisimétricas e inversas no",
+   "detalle": "Como el score no depende del orden de head y tail, DistMult modela relaciones simétricas pero no puede capturar antisimetría ni relaciones inversas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2723,
+   "fin_s": 2851
+  },
+  {
+   "inicio": "47:31",
+   "tema": "DistMult: límites en composición e hiperplanos",
+   "detalle": "Argumento geométrico con hiperplanos que muestra por qué DistMult no puede expresar la transitividad entre relaciones, aunque en algunos grafos funcione muy bien.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2851,
+   "fin_s": 3107
+  },
+  {
+   "inicio": "51:47",
+   "tema": "Pregunta: función de scoring y composición",
+   "detalle": "Discusión sobre cómo la elección de la función de scoring habilita o limita propiedades como la composición, y sobre el compromiso entre métodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3107,
+   "fin_s": 3200
+  },
+  {
+   "inicio": "53:20",
+   "tema": "Escalabilidad del enfoque transductivo",
+   "detalle": "Se discuten las limitaciones de aprender un embedding por entidad en grafos masivos y se recomienda PyTorch-BigGraph de Facebook para escalar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3200,
+   "fin_s": 3358
+  },
+  {
+   "inicio": "55:58",
+   "tema": "ComplEx: embeddings complejos y conjugado",
+   "detalle": "Introduce ComplEx con embeddings en el espacio complejo y un score que toma la parte real de h · r · conjugado(t).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3358,
+   "fin_s": 3487
+  },
+  {
+   "inicio": "58:07",
+   "tema": "ComplEx: qué relaciones modela y cuáles no",
+   "detalle": "Se muestra que ComplEx captura antisimetría, simetría e inversas gracias al conjugado, pero no puede modelar composición ni relaciones 1-a-N.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3487,
+   "fin_s": 3739
+  },
+  {
+   "inicio": "62:19",
+   "tema": "Resumen comparativo de los cuatro métodos",
+   "detalle": "Tabla comparativa de cómo cada método define embeddings, distancia o score y qué patrones modela, con una pregunta sobre la antisimetría en ComplEx.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3739,
+   "fin_s": 3897
+  },
+  {
+   "inicio": "64:57",
+   "tema": "Consejos prácticos: elegir método según el grafo",
+   "detalle": "Cada knowledge graph tiene patrones de relación distintos, así que conviene analizarlos y empezar con TransE por su simplicidad antes de probar modelos más complejos como RotatE.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3897,
+   "fin_s": 3996
+  },
+  {
+   "inicio": "66:36",
+   "tema": "Cierre: KGs como scaffold para GNNs",
+   "detalle": "Repaso de la clase y uso de un knowledge graph como base para conectar datos externos, como pacientes en biomedicina, mediante GNNs, con adelanto de la próxima clase sobre consultas lógicas multi-salto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3996,
+   "fin_s": 4205
+  }
+ ],
+ "modelo": "haiku"
+}

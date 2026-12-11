@@ -1,0 +1,144 @@
+{
+ "resumen": "La clase explica qué son los nodos, las aristas y los grafos, y por qué la forma de modelar un dominio como grafo condiciona los problemas que se pueden estudiar. Recorre los tipos de grafos (dirigidos, bipartitos, con pesos o multigrafos), sus formas de representación (matriz de adyacencia, lista de aristas, lista de adyacencia) y las nociones de conectividad. Todo esto sirve de base para aplicar machine learning sobre grafos.",
+ "temas": [
+  "Grafos y GNNs",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "nodos (vértices) y aristas (enlaces)",
+  "grafo G=(N,E)",
+  "grafo dirigido y no dirigido",
+  "grado de nodo y grado promedio",
+  "grafo bipartito",
+  "red proyectada (folded network)",
+  "matriz de adyacencia",
+  "grafo disperso (sparse)",
+  "lista de aristas y lista de adyacencia",
+  "self-loops y multigrafos",
+  "componentes conexas",
+  "conectividad débil y fuerte"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Nodos, aristas y notación del grafo",
+   "detalle": "Se definen los dos componentes de una red (nodos y aristas) y la notación G=(N,E).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Grafos como lenguaje común y elección de representación",
+   "detalle": "Se muestra que distintos dominios (actores, personas, proteínas) comparten la misma estructura matemática, y que la forma de definir nodos y enlaces cambia la calidad de la red.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 67,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Grafos dirigidos y no dirigidos",
+   "detalle": "Se distinguen relaciones simétricas (amistad, colaboración) de relaciones con dirección (llamadas, transacciones, seguir en Twitter).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 226,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Grado de nodo y grado promedio",
+   "detalle": "Se define el grado como cantidad de aristas adyacentes, se deriva que el grado promedio es 2E/N, y se explican los casos de self-loops y de in-degree/out-degree en grafos dirigidos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 256,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Grafos bipartitos",
+   "detalle": "Se presentan grafos cuyos nodos son de dos tipos y solo se conectan entre tipos distintos, con ejemplos como autores-papers, actores-películas y clientes-productos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 349,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Proyección de grafos bipartitos",
+   "detalle": "Se explica cómo proyectar un bipartito a uno de sus lados, conectando dos nodos si comparten al menos un vecino, como en las redes de coautoría.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 413,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Representación con matriz de adyacencia",
+   "detalle": "Se describe la matriz binaria de adyacencia, su simetría en grafos no dirigidos, y cómo calcular grados como sumas de filas o columnas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 508,
+   "fin_s": 634
+  },
+  {
+   "inicio": "10:34",
+   "tema": "Dispersión de las redes reales",
+   "detalle": "Se muestra que las redes reales tienen grado promedio muy chico frente a N, por lo que sus matrices de adyacencia son muy dispersas y conviene guardarlas como sparse matrix.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 634,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "Lista de aristas versus lista de adyacencia",
+   "detalle": "Se comparan la lista de aristas (práctica para deep learning frameworks, pero mala para analizar el grafo) y la lista de adyacencia (eficiente para vecinos y grados en grafos grandes y dispersos).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 762,
+   "fin_s": 825
+  },
+  {
+   "inicio": "13:45",
+   "tema": "Atributos de nodos, aristas y grafos",
+   "detalle": "Se explica que nodos, aristas y grafos completos pueden tener atributos (peso, tipo, edad, masa química) y que el modelo debe considerar tanto topología como features.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 825,
+   "fin_s": 921
+  },
+  {
+   "inicio": "15:21",
+   "tema": "Pesos, self-loops y multigrafos",
+   "detalle": "Se muestra cómo los pesos pasan a la matriz de adyacencia como valores reales, cómo un self-loop aparece en la diagonal y cómo un multigrafo admite varias aristas entre el mismo par de nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 921,
+   "fin_s": 1016
+  },
+  {
+   "inicio": "16:56",
+   "tema": "Conectividad en grafos no dirigidos",
+   "detalle": "Se define cuándo un grafo no dirigido es conexo, se da el ejemplo de tres componentes conexas y se muestra su forma en bloques diagonales en la matriz.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1016,
+   "fin_s": 1079
+  },
+  {
+   "inicio": "17:59",
+   "tema": "Conectividad débil y fuerte en grafos dirigidos",
+   "detalle": "Se distingue el grafo débilmente conexo (conexo ignorando direcciones) del fuertemente conexo (con camino dirigido entre todo par de nodos).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1079,
+   "fin_s": 1141
+  },
+  {
+   "inicio": "19:01",
+   "tema": "Componentes fuertemente conexas",
+   "detalle": "Se define un componente fuertemente conexo como un conjunto de nodos que se alcanzan entre sí por caminos dirigidos, con ejemplos de ciclos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1141,
+   "fin_s": 1173
+  },
+  {
+   "inicio": "19:33",
+   "tema": "Cierre y resumen de la clase",
+   "detalle": "Se repasan los temas vistos: tareas de ML en nodos, aristas y grafos, y las decisiones de representación (dirigido, bipartito, pesado, matriz y conectividad).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1173,
+   "fin_s": 1227
+  }
+ ],
+ "modelo": "haiku"
+}

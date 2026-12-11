@@ -1,0 +1,162 @@
+{
+ "resumen": "La clase repasa brevemente los modelos generativos vistos antes (GDA y naive Bayes) y luego introduce los kernel methods: cómo extender modelos lineales a hipótesis no lineales mediante feature maps y cómo evitar el costo de trabajar en espacios de muy alta dimensión. Cierra con una introducción a las Support Vector Machines, el concepto de margen, la formulación con hinge loss y su versión dual con vectores de soporte.",
+ "temas": [
+  "Fundamentos de ML",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Modelos generativos (GDA y naive Bayes)",
+  "Laplace smoothing",
+  "Feature maps",
+  "Kernel trick",
+  "Matriz de kernel",
+  "Representación de theta como combinación lineal de features",
+  "Kernel gaussiano",
+  "Teorema de Mercer",
+  "Margen funcional vs. geométrico",
+  "Hinge loss",
+  "Formulación dual del SVM",
+  "Vectores de soporte"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de modelos generativos: GDA y naive Bayes",
+   "detalle": "Se recuerdan la likelihood conjunta, la regla de Bayes, las suposiciones de GDA y naive Bayes (Bernoulli y multinomial) y el suavizado de Laplace.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 388
+  },
+  {
+   "inicio": "06:28",
+   "tema": "Generativos vs. regresión logística y sample efficiency",
+   "detalle": "Se discute cuándo conviene GDA frente a regresión logística según si se cumplen las suposiciones de distribución y la forma logística del posterior.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 388,
+   "fin_s": 486
+  },
+  {
+   "inicio": "08:06",
+   "tema": "Límites de los modelos lineales y motivación de feature maps",
+   "detalle": "Se muestra cómo agregar términos polinomiales permite obtener fronteras no lineales en regresión y clasificación, y surge la pregunta de cuántas dimensiones usar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 486,
+   "fin_s": 678
+  },
+  {
+   "inicio": "11:18",
+   "tema": "Descenso por gradiente con feature maps en regresión lineal",
+   "detalle": "Se define la terminología (atributos y features) y se escribe la regla de actualización de gradient descent reemplazando x por phi(x), analizando el costo computacional de espacios de alta dimensión.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 678,
+   "fin_s": 1043
+  },
+  {
+   "inicio": "17:23",
+   "tema": "Prueba por inducción: theta como combinación lineal de features",
+   "detalle": "Partiendo de theta0 = 0 se demuestra por inducción que todos los theta de gradient descent se pueden escribir como combinación lineal de los phi(x_i).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1043,
+   "fin_s": 1788
+  },
+  {
+   "inicio": "29:48",
+   "tema": "Reformulación en coeficientes beta y precálculo de productos",
+   "detalle": "Se reescribe la actualización en términos de los betas, se corrigen detalles de sumatorias y se observa que los productos internos entre ejemplos pueden precalcularse.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1788,
+   "fin_s": 2209
+  },
+  {
+   "inicio": "36:49",
+   "tema": "Definición de kernel como producto interno en feature space",
+   "detalle": "Se define k(x,z) como el producto interno de phi(x) y phi(z), mostrando que el espacio de entrada no es necesariamente R^d (puede ser strings o grafos).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2209,
+   "fin_s": 2310
+  },
+  {
+   "inicio": "38:30",
+   "tema": "Kernel polinomial: equivalencia y ahorro computacional",
+   "detalle": "Se muestra que el kernel 1 + <x,z> + <x,z>^2 + <x,z>^3 equivale a un producto interno de monomios, reduciendo el costo de O(d^3) a O(d).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2310,
+   "fin_s": 2728
+  },
+  {
+   "inicio": "45:28",
+   "tema": "Regresión lineal kernelizada: algoritmo",
+   "detalle": "Se arma el algoritmo que precalcula la matriz de kernel K y actualiza los betas en forma iterativa, en versión por ejemplo y vectorizada.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2728,
+   "fin_s": 3021
+  },
+  {
+   "inicio": "50:21",
+   "tema": "Predicción con kernels y necesidad de guardar ejemplos",
+   "detalle": "En entrenamiento y predicción no aparece phi(x), pero hay que guardar los ejemplos de entrenamiento, lo que limita la escalabilidad frente a betas dispersos como en SVM.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3021,
+   "fin_s": 4014
+  },
+  {
+   "inicio": "66:54",
+   "tema": "Kernel trick aplicado a otros algoritmos",
+   "detalle": "Se explica que el kernelización sirve para modelos lineales generalizados, generativos o discriminativos, supervisados o no supervisados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4014,
+   "fin_s": 4134
+  },
+  {
+   "inicio": "68:54",
+   "tema": "Ejemplos de kernels y kernels como medidas de similitud",
+   "detalle": "Se presentan kernels de ejemplo (polinomiales) y el kernel gaussiano, interpretado como medida de similitud entre ejemplos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4134,
+   "fin_s": 4737
+  },
+  {
+   "inicio": "78:57",
+   "tema": "Condiciones para ser kernel: simetría, PSD y Mercer",
+   "detalle": "Se enuncian las condiciones necesarias (simetría y matriz de kernel semidefinida positiva) y el teorema de Mercer como condición necesaria y suficiente, con intuiciones desde álgebra funcional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4737,
+   "fin_s": 5516
+  },
+  {
+   "inicio": "91:56",
+   "tema": "Motivación de SVM: hiperplano separador y margen",
+   "detalle": "Se presenta el SVM como clasificador discriminativo que busca el hiperplano con mayor margen, usando etiquetas +1 y -1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5516,
+   "fin_s": 6132
+  },
+  {
+   "inicio": "102:12",
+   "tema": "Margen funcional vs. geométrico y hinge loss",
+   "detalle": "Se explica por qué el margen funcional puede manipularse escalando w y b, cómo el margen geométrico lo corrige y cómo la hinge loss penaliza márgenes menores a 1.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6132,
+   "fin_s": 6567
+  },
+  {
+   "inicio": "109:27",
+   "tema": "Formulación primal convexa y dual del SVM",
+   "detalle": "Se presenta la formulación convexa con variables de holgura y su problema dual, donde aparecen productos internos entre pares de ejemplos y el kernel puede reemplazarlos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6567,
+   "fin_s": 6810
+  },
+  {
+   "inicio": "113:30",
+   "tema": "Vectores de soporte y dispersión de los coeficientes",
+   "detalle": "Se cierra mostrando que los alphas del SVM son dispersos, de modo que solo los vectores de soporte, cercanos al hiperplano, deben guardarse.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 6810,
+   "fin_s": 6909
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

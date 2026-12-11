@@ -1,0 +1,87 @@
+{
+ "resumen": "La clase pasa de regresiones con splines a los modelos aditivos generalizados (GAMs), que combinan varias features, cada una con su propia función no lineal. Se muestra cómo ajustarlos con OLS y con la librería pygam, cómo interpretarlos con partial dependence plots, y cómo extenderlos a regresión logística para una variable binaria.",
+ "temas": [
+  "Regresión y clasificación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "GAM (modelo aditivo generalizado)",
+  "Splines naturales",
+  "Grados de libertad",
+  "Penalización de suavizado (lambda)",
+  "Partial dependence plot",
+  "Variables categóricas (dummies)",
+  "OLS (mínimos cuadrados ordinarios)",
+  "LinearGAM de pygam",
+  "LogisticGAM",
+  "Efecto lineal vs. spline",
+  "Categorías sin datos suficientes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "De splines a modelos con varias features",
+   "detalle": "Se repasa la regresión con splines y polinomios y se anuncia el paso a GAMs, donde interesa incluir más de una feature.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Splines naturales para age y year con OLS",
+   "detalle": "Se ajusta un modelo con splines naturales para age y year, más education como variable categórica, usando mínimos cuadrados ordinarios.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 32,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Efectos individuales con partial dependence plots",
+   "detalle": "Se explica que cada feature de un modelo aditivo tiene una función ajustada, que se visualiza con partial dependence plots, a diferencia del coeficiente único de la regresión lineal.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 94,
+   "fin_s": 189
+  },
+  {
+   "inicio": "03:09",
+   "tema": "GAM con penalización en pygam",
+   "detalle": "Se diferencia el ajuste OLS del GAM real, que usa penalización de suavizado, y se muestra cómo especificar splines por índice de columna con LinearGAM de pygam.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 189,
+   "fin_s": 282
+  },
+  {
+   "inicio": "04:42",
+   "tema": "Ajustar lambda para 5 grados de libertad",
+   "detalle": "Se modifica el parámetro lambda para obtener aproximadamente 5 grados de libertad en age y year, lo que produce curvas más suaves.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 282,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Efectos de variables categóricas y logistic GAM",
+   "detalle": "Se muestra cómo se representa una variable categórica como un coeficiente por categoría y se introduce LogisticGAM para clasificación binaria, usando un efecto lineal para year.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 344,
+   "fin_s": 404
+  },
+  {
+   "inicio": "06:44",
+   "tema": "Problema de categorías con pocos casos",
+   "detalle": "Se observan estimaciones muy variables para la categoría sin diploma de secundaria en la clase de altos ingresos, porque casi no hay observaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 404,
+   "fin_s": 438
+  },
+  {
+   "inicio": "07:18",
+   "tema": "Refit sin categorías vacías y cierre",
+   "detalle": "Se reajusta el modelo excluyendo las observaciones de esa categoría, se revisan los partial dependence plots de year y age, y se cierra con un comentario sobre la forma de la curva.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 438,
+   "fin_s": 495
+  }
+ ],
+ "modelo": "haiku"
+}

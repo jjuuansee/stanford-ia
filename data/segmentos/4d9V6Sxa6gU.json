@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de Stanford CS221 sobre cómo aprender los parámetros de una Bayesian network. Tras repasar inferencia y conditional independence, se presenta el caso totalmente observado (count and normalize) como maximum likelihood, con parameter sharing y Laplace smoothing, y luego el caso parcialmente observado con el algoritmo EM.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Bayesian network",
+  "local conditional distributions",
+  "conditional independence",
+  "explaining away",
+  "count and normalize",
+  "parameter sharing",
+  "hidden Markov model",
+  "maximum likelihood",
+  "Laplace smoothing",
+  "pseudocounts",
+  "expectation maximization",
+  "variables ocultas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de Bayesian networks e inferencia",
+   "detalle": "Se recuerda cómo se define la distribución conjunta con variables, DAG y distribuciones condicionales locales, y los tres algoritmos de inferencia vistos (exacta, rejection sampling y Gibbs sampling).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Conditional independence y reglas de bloqueo",
+   "detalle": "Se reformulan las reglas de caminos bloqueados con ejemplos y un juego de agregar nodos, incluyendo explaining away y V-structures.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 291,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Aprendizaje de parámetros con datos totalmente observados",
+   "detalle": "Se plantea el problema de aprender las tablas de probabilidad a partir de datos donde todas las variables son observadas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 789,
+   "fin_s": 884
+  },
+  {
+   "inicio": "14:44",
+   "tema": "Count and normalize en modelos simples",
+   "detalle": "Se estiman los parámetros con una, dos y tres variables (ratings, genre, award), contando asignaciones locales y normalizando por cada combinación de padres.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 884,
+   "fin_s": 1586
+  },
+  {
+   "inicio": "26:26",
+   "tema": "Estructura de V invertida con dos usuarios",
+   "detalle": "Se aplica count and normalize a un genre que causa los ratings de dos usuarios.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1586,
+   "fin_s": 1815
+  },
+  {
+   "inicio": "30:15",
+   "tema": "Parameter sharing",
+   "detalle": "Se explica compartir una misma tabla entre varios nodos, sus efectos en el conteo y el trade-off entre menos parámetros y más flexibilidad.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1815,
+   "fin_s": 2265
+  },
+  {
+   "inicio": "37:45",
+   "tema": "Hidden Markov model con parámetros compartidos",
+   "detalle": "Se estiman las distribuciones start, transition y emission de un HMM contando sobre secuencias observadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2265,
+   "fin_s": 2610
+  },
+  {
+   "inicio": "43:30",
+   "tema": "Algoritmo general de estimación",
+   "detalle": "Se presenta el pseudocódigo general con estructura de red, conteos anidados y normalización para cualquier Bayesian network.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2610,
+   "fin_s": 3147
+  },
+  {
+   "inicio": "52:27",
+   "tema": "Maximum likelihood como fundamento",
+   "detalle": "Se muestra que count and normalize es la solución de forma cerrada de maximum likelihood, descomponiéndola en problemas independientes.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3147,
+   "fin_s": 3561
+  },
+  {
+   "inicio": "59:21",
+   "tema": "Laplace smoothing",
+   "detalle": "Se agregan pseudocounts a los conteos para evitar probabilidades cero y overfitting con pocos datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3561,
+   "fin_s": 3887
+  },
+  {
+   "inicio": "1:04:47",
+   "tema": "EM: datos parcialmente observados",
+   "detalle": "Se plantea maximizar la verosimilitud marginalizando la variable oculta y el problema del huevo y la gallina entre parámetros y variables ocultas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3887,
+   "fin_s": 4179
+  },
+  {
+   "inicio": "1:09:39",
+   "tema": "Ejemplo del E-step y M-step",
+   "detalle": "Se recorre una iteración con asignaciones ponderadas, se muestra la convergencia y se discuten óptimos locales y simetrías.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4179,
+   "fin_s": 4710
+  },
+  {
+   "inicio": "1:18:30",
+   "tema": "Cierre y adelanto de lógica",
+   "detalle": "Se resume lo visto sobre aprendizaje de Bayesian networks y se anticipa la próxima clase sobre lógica y razonamiento de orden superior.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4710,
+   "fin_s": 4831
+  }
+ ],
+ "modelo": "sonnet"
+}

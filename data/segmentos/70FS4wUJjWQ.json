@@ -1,0 +1,138 @@
+{
+ "resumen": "La clase muestra por qué conviene empezar con baselines simples antes de modelos más sofisticados, para extracción de relaciones en un knowledge base. Compara un clasificador aleatorio, un método de phrase matching y un clasificador bag-of-words con logistic regression, usando las métricas por relación del módulo RelExt.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "baselines",
+  "random guesser",
+  "precision, recall y F0.5",
+  "macro-average F-score",
+  "phrase matching",
+  "middles (frases entre entidades)",
+  "bag-of-words",
+  "featurizer",
+  "logistic regression",
+  "RelExt: train_models, predict, evaluate_predictions",
+  "split tiny para depuración",
+  "extracción de relaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: baselines antes de modelos complejos",
+   "detalle": "Se explica que conviene evaluar modelos simples como punto de comparación antes de construir otros más sofisticados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Random guesser como piso de referencia",
+   "detalle": "Se presenta el clasificador que tira una moneda, por ser fácil de implementar y útil para fijar un piso de desempeño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 36,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Función evaluate y métricas por relación",
+   "detalle": "Se describe la función evaluate de RelExt y las métricas que devuelve: precision, recall, F0.5, support y size.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 68,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Interpretación de resultados del random guesser",
+   "detalle": "Se analiza por qué el recall ronda 0.5, la precision se aproxima a la proporción support/size y el macro F-score queda en 9.7%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 131,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Phrase matching: middles frecuentes por relación",
+   "detalle": "Se propone una estrategia de pattern matching que busca las frases más comunes que conectan entidades en cada relación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 195,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Middles intuitivos, puntuación y stop words",
+   "detalle": "Se muestran frases frecuentes como 'starring' o 'son of', y se discute que la puntuación y las stop words aportan información pero son muy ambiguas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 259,
+   "fin_s": 391
+  },
+  {
+   "inicio": "06:31",
+   "tema": "Resultados del clasificador de phrase matching",
+   "detalle": "Se evalúa el clasificador basado en middles: baja el recall, mejoran la precision y el F-score en algunas relaciones, y el macro F-score sube de 9.7% a 11.1%.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 391,
+   "fin_s": 486
+  },
+  {
+   "inicio": "08:06",
+   "tema": "Featurizer bag-of-words sobre el corpus",
+   "detalle": "Se explica cómo se generan los features de un triple KB contando palabras de todos los middles del corpus donde aparecen sus dos entidades.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 486,
+   "fin_s": 580
+  },
+  {
+   "inicio": "09:40",
+   "tema": "Agrupación de ejemplos forward y reverse",
+   "detalle": "Se discute que el featurizer junta en un mismo contador los ejemplos en ambas direcciones, lo que puede ser cuestionable como diseño.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 580,
+   "fin_s": 612
+  },
+  {
+   "inicio": "10:12",
+   "tema": "Ejemplo práctico: Brickfields y Kuala Lumpur Sentral",
+   "detalle": "Se recorre un triple concreto y se verifica por qué aparecen las palabras 'two' y 'the' en el vector de features, al venir de otro ejemplo del corpus.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 612,
+   "fin_s": 707
+  },
+  {
+   "inicio": "11:47",
+   "tema": "Funciones de RelExt: entrenar, predecir y evaluar",
+   "detalle": "Se hace un recorrido por train_models, predict y evaluate_predictions, incluyendo el modelo por defecto de logistic regression y su posible reemplazo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 707,
+   "fin_s": 897
+  },
+  {
+   "inicio": "14:57",
+   "tema": "Función experiment y uso del split tiny",
+   "detalle": "Se muestra cómo experiment encadena entrenamiento, predicción y evaluación, y cómo usar el split tiny para experimentos rápidos de depuración.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 897,
+   "fin_s": 931
+  },
+  {
+   "inicio": "15:31",
+   "tema": "Resultados del bag-of-words con logistic regression",
+   "detalle": "Se presentan los resultados: el macro F-score sube de 11.1 a 56.7 y mejora la precision en casi todas las relaciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 931,
+   "fin_s": 962
+  },
+  {
+   "inicio": "16:02",
+   "tema": "Margen de mejora pendiente",
+   "detalle": "Se remarca que el resultado es mucho mejor que el phrase matching, pero todavía está lejos de la perfección y hay mucho espacio para mejorar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 962,
+   "fin_s": 993
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

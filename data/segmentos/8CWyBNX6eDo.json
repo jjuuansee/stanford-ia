@@ -1,0 +1,156 @@
+{
+ "resumen": "La clase repasa los fundamentos de las redes neuronales: clasificación lineal con softmax, función de pérdida cross entropy y gradiente descendente, hasta llegar a las redes multicapa y sus no linealidades. Después aplica esas ideas a Named Entity Recognition con modelos de ventana y desarrolla el cálculo matricial (Jacobianos y regla de la cadena) como base para el backpropagation.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "softmax classifier",
+  "regresión logística",
+  "cross entropy loss",
+  "gradiente descendente estocástico",
+  "word embeddings como parámetros",
+  "neurona artificial",
+  "funciones de activación no lineales",
+  "Named Entity Recognition",
+  "window classification",
+  "cálculo matricial",
+  "Jacobiano",
+  "regla de la cadena",
+  "backpropagation",
+  "error signal (delta)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Logística del curso y plan de la clase",
+   "detalle": "Se presenta la semana 2, el estado de las tareas (homework 1 y 2) y el plan general de la clase sobre redes neuronales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Clasificadores lineales: softmax y regresión logística",
+   "detalle": "Se define el problema de clasificación con datos etiquetados, los pesos por clase y la decisión softmax, que es casi equivalente a la regresión logística.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 412,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Función de pérdida: negative log-likelihood y cross entropy",
+   "detalle": "Se explica por qué se minimiza la log-probabilidad negativa, la relación con cross entropy y su uso con etiquetas suaves en semi-supervised learning.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 638,
+   "fin_s": 997
+  },
+  {
+   "inicio": "16:37",
+   "tema": "Entrenamiento del clasificador lineal con gradiente descendente",
+   "detalle": "Se pasa a notación matricial para los pesos W y se describe cómo el gradiente desplaza la frontera lineal que separa las clases.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 997,
+   "fin_s": 1126
+  },
+  {
+   "inicio": "18:46",
+   "tema": "Limitaciones lineales y motivación de redes profundas",
+   "detalle": "Se argumenta que los clasificadores lineales (alto sesgo) no alcanzan para señales naturales complejas, y que las redes multicapa pueden aprender fronteras muy no lineales.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1126,
+   "fin_s": 1289
+  },
+  {
+   "inicio": "21:29",
+   "tema": "Word embeddings como parámetros aprendidos",
+   "detalle": "Se propone tratar las representaciones de palabras como parámetros del modelo que se optimizan junto con los pesos, equivalente a una capa one-hot más una matriz de lexicón.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1289,
+   "fin_s": 1547
+  },
+  {
+   "inicio": "25:47",
+   "tema": "Neurona artificial y su relación con regresión logística",
+   "detalle": "Se describe la inspiración biológica de la neurona, su modelo matemático con pesos, bias y activación, y cómo equivale a una unidad de regresión logística binaria.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1547,
+   "fin_s": 1862
+  },
+  {
+   "inicio": "31:02",
+   "tema": "Redes multicapa, representación aprendida e historia",
+   "detalle": "Se muestra cómo una capa oculta puede autoorganizarse para aprender representaciones útiles para la tarea final y se repasan las tres etapas históricas de las redes neuronales.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1862,
+   "fin_s": 2116
+  },
+  {
+   "inicio": "35:16",
+   "tema": "Capas totalmente conectadas y necesidad de no linealidades",
+   "detalle": "Se escribe una capa densa en notación matricial con bias y función de activación elemento a elemento, y se muestra que sin no linealidades varias capas lineales colapsan en una sola.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2116,
+   "fin_s": 2537
+  },
+  {
+   "inicio": "42:17",
+   "tema": "Named Entity Recognition: tarea y casos difíciles",
+   "detalle": "Se presenta NER como clasificación de palabras en contexto, con codificación BIO, y se muestran ejemplos ambiguos de límites, existencia y tipo de entidad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2537,
+   "fin_s": 2815
+  },
+  {
+   "inicio": "46:55",
+   "tema": "Clasificación de palabras en ventana de contexto",
+   "detalle": "Se explica por qué promediar word vectors pierde la posición y se propone concatenar los vectores de una ventana alrededor de la palabra a clasificar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2815,
+   "fin_s": 3013
+  },
+  {
+   "inicio": "50:13",
+   "tema": "Modelo de ventana de Collobert y Weston",
+   "detalle": "Se describe un modelo de dos capas ocultas que devuelve un score para la ventana, mostrando cómo la capa oculta captura interacciones no lineales entre palabras.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3013,
+   "fin_s": 3241
+  },
+  {
+   "inicio": "54:01",
+   "tema": "Cálculo matricial: gradientes, Jacobianos y regla de la cadena",
+   "detalle": "Se define el gradiente como vector de derivadas parciales y el Jacobiano para capas con muchas entradas y salidas, y se usa la regla de la cadena como producto de Jacobianos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3241,
+   "fin_s": 4008
+  },
+  {
+   "inicio": "1:06:48",
+   "tema": "Gradientes del score de la red respecto de b",
+   "detalle": "Se descompone la red en una secuencia de funciones y se aplica la regla de la cadena para obtener el gradiente del score respecto del bias, usando Jacobianos de activación elemento a elemento.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4008,
+   "fin_s": 4331
+  },
+  {
+   "inicio": "1:12:11",
+   "tema": "Error signal (delta) y gradiente respecto de W",
+   "detalle": "Se introduce delta como señal de error compartida que se reutiliza para W y b, y se obtiene el gradiente de W como producto externo entre delta y la entrada, respetando la shape convention.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4331,
+   "fin_s": 4660
+  },
+  {
+   "inicio": "1:17:40",
+   "tema": "Cierre: hacia backpropagation automático en frameworks",
+   "detalle": "Se cierra señalando que el objetivo es automatizar y optimizar estos cálculos de derivadas, como hacen TensorFlow y PyTorch, y que el tema se profundiza en la próxima clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4660,
+   "fin_s": 4731
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

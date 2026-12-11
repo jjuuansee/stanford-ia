@@ -1,0 +1,171 @@
+{
+ "resumen": "Charla final de una serie sobre explicabilidad de ML que repasa problemas abiertos: métodos post-hoc más confiables (con incertidumbre), garantías teóricas, evaluación empírica y similitud entre explicaciones. También cubre la relación de la interpretabilidad con robustez, fairness y privacidad, y cierra con interfaces interactivas y la presión regulatoria por entender modelos.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Teoría del aprendizaje",
+  "Interacción humano-IA",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "LIME",
+  "SHAP",
+  "Perturbaciones y número mínimo necesario",
+  "Inestabilidad e inconsistencia de explicaciones",
+  "LIME y SHAP bayesianos",
+  "Intervalos de incertidumbre en feature importance",
+  "Ejemplos adversarios",
+  "Counterfactual explanations",
+  "Fairness y explicaciones",
+  "Privacidad diferencial",
+  "Prototipos y attention weights",
+  "TalkToModel (interfaz en lenguaje natural)",
+  "Benchmarks para explicaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda de problemas abiertos en explicabilidad",
+   "detalle": "Se presenta el temario de la charla y se anticipa que muchas áreas siguen siendo líneas de investigación activas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Limitaciones de los métodos post-hoc: inestabilidad e inconsistencia",
+   "detalle": "Se repasan los problemas de LIME y otros métodos: son inestables, inconsistentes, frágiles y poco fieles al modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 37,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Cuántas perturbaciones alcanzan para converger",
+   "detalle": "Se discute el costo de consultar modelos complejos muchas veces y la necesidad de encontrar el mínimo de perturbaciones para una explicación estable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 101,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "LIME y SHAP bayesianos con intervalos de incertidumbre",
+   "detalle": "Se propone una versión bayesiana de LIME y SHAP que da intervalos de confianza en vez de un único valor de importancia, calculados en forma cerrada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 163,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Garantías de confianza y muestreo inteligente",
+   "detalle": "Se deriva cuántas perturbaciones hacen falta para una confianza definida por el usuario y se consultan solo los puntos donde el modelo de explicación está más incierto.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 320,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Explicaciones provablemente robustas y garantías combinadas",
+   "detalle": "Se plantea como problema abierto construir explicaciones que sean provablemente robustas a ataques adversarios o que garanticen varias propiedades a la vez.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 415,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Análisis teórico: cuándo las explicaciones capturan el modelo",
+   "detalle": "Se plantea caracterizar bajo qué condiciones un método post-hoc captura el comportamiento del modelo y cuándo los prototipos y attention weights son significativos o espurios.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 476,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Evaluación empírica de correctitud y utilidad",
+   "detalle": "Se señala la falta de benchmarks, estándares y estudios con usuarios para saber qué métodos son correctos o útiles, y que hay aún menos trabajo sobre modelos inherentemente interpretables.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 573,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Similitudes y diferencias entre métodos de explicación",
+   "detalle": "Se propone cuantificar cuándo métodos con definiciones distintas de explicación (reglas, importancias, prototipos) producen salidas parecidas o diferentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 668,
+   "fin_s": 765
+  },
+  {
+   "inicio": "12:45",
+   "tema": "Más allá de la clasificación: LLMs, RL y GNNs",
+   "detalle": "Se plantea que la interpretabilidad en LLMs, modelos fundacionales, reinforcement learning y graph neural networks casi no tiene estudios sobre su corrección o utilidad.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 765,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "Interpretabilidad, robustez y los counterfactuals como adversarios",
+   "detalle": "Se pregunta si los modelos con capas de prototipos son más robustos y se muestra que los counterfactuals generados se parecen a ejemplos adversarios, con una frontera difusa entre ambos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 859,
+   "fin_s": 986
+  },
+  {
+   "inicio": "16:26",
+   "tema": "Fairness: explicaciones para detectar sesgos",
+   "detalle": "Se cuestiona que se suela afirmar que las explicaciones detectan sesgos sin evidencia, y se pregunta cómo se comparan la fairness de modelos interpretables y de modelos comunes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 986,
+   "fin_s": 1112
+  },
+  {
+   "inicio": "18:32",
+   "tema": "Privacidad y riesgos de exponer explicaciones",
+   "detalle": "Se analiza que las explicaciones exponen información del modelo y del dataset, y se propone estudiar ataques de privacidad y si la privacidad diferencial ayuda a mitigarlos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1112,
+   "fin_s": 1207
+  },
+  {
+   "inicio": "20:07",
+   "tema": "Nuevas herramientas e interfaces para entender modelos",
+   "detalle": "Se argumenta que las APIs y visualizaciones no sirven igual para policymakers o médicos, y que hacen falta interfaces nuevas y benchmarks compartidos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1207,
+   "fin_s": 1272
+  },
+  {
+   "inicio": "21:12",
+   "tema": "Demo de TalkToModel: chatear con el modelo",
+   "detalle": "Se muestra una interfaz en lenguaje natural para consultar predicciones, importancia de features y explicaciones, motivada por pedidos de hospitales y practicantes.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1272,
+   "fin_s": 1430
+  },
+  {
+   "inicio": "23:50",
+   "tema": "Presión regulatoria y necesidad de entender modelos",
+   "detalle": "Se explica que el auge de la comprensión de modelos viene del despliegue en salud y otros contextos de alto riesgo, y que regulaciones en Europa y EE.UU. la volverán un requisito.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1430,
+   "fin_s": 1526
+  },
+  {
+   "inicio": "25:26",
+   "tema": "Un campo abierto para teóricos, algoritmistas y HCI",
+   "detalle": "Se destaca que la explicabilidad admite aportes desde la teoría, los métodos, la HCI y los trabajos interdisciplinarios.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1526,
+   "fin_s": 1592
+  },
+  {
+   "inicio": "26:32",
+   "tema": "Cierre, preguntas y recursos",
+   "detalle": "Se cierra la charla, se abre el espacio de preguntas y se comparten tutoriales y recursos de la Trustworthy ML Initiative.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1592,
+   "fin_s": 1606
+  }
+ ],
+ "modelo": "haiku"
+}

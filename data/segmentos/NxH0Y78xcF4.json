@@ -1,0 +1,162 @@
+{
+ "resumen": "Última clase de CS224N, donde Christopher Manning recorre las ideas centrales del curso (word vectors, transformers, pretraining) y discute los límites actuales de los LLMs, como la generalización, la contaminación de benchmarks y las lenguas de bajos recursos. Después contrasta los sistemas simbólicos con las redes neuronales, plantea distintas teorías del significado y cierra con una discusión sobre los riesgos de la IA, desde el empleo y la concentración de poder hasta la desinformación.",
+ "temas": [
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "distributional semantics",
+  "word vectors",
+  "transformers y attention",
+  "language modeling como pretraining",
+  "memorización vs generalización",
+  "contaminación de benchmarks",
+  "lenguas de bajos recursos",
+  "physical symbol system hypothesis",
+  "cibernética vs IA simbólica",
+  "semántica denotacional",
+  "semántica de Montague",
+  "teoría del uso del significado"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la última clase",
+   "detalle": "Se presenta el temario de la clase final, que recorre las ideas del curso, preguntas abiertas sobre los LLMs y reflexiones sobre el futuro de la IA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 38
+  },
+  {
+   "inicio": "00:38",
+   "tema": "Repaso de las ideas clave del curso",
+   "detalle": "Se repasan word vectors, distributional semantics, redes residuales, transformers y el pretraining por language modeling como base de los modelos actuales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 38,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Escala, memorización y generalización",
+   "detalle": "Se discute si el escalado produce generalización real o solo memorización, con la analogía del LLM como enciclopedia parlante y la comparación de transformers contra LSTMs.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 259,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Interpretabilidad de redes neuronales",
+   "detalle": "Se explica que las redes siguen siendo cajas negras y se muestra el ejemplo de Karpathy sobre una neurona de LSTM que rastrea la posición en una línea de texto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 448,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Multilingüismo y lenguas de bajos recursos",
+   "detalle": "Se comparan los resultados de GPT-3.5 y GPT-4 entre idiomas y se plantea la dificultad de extender estas tecnologías a las miles de lenguas con muy poco texto escrito.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 543,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Contaminación de benchmarks y evaluación",
+   "detalle": "Se analiza el caso de Codeforces, donde GPT-4 resuelve problemas anteriores a 2021 pero no los recientes, lo que sugiere memorización de datos de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 734,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "NLP en dominios: legal y sesgos culturales",
+   "detalle": "Se presentan los modelos legales del RegLab, con una tasa de alucinación de una cada seis respuestas, y los sesgos culturales y religiosos de los sistemas actuales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 829,
+   "fin_s": 993
+  },
+  {
+   "inicio": "16:33",
+   "tema": "Capacidades de los LLMs, productividad y hype",
+   "detalle": "Se muestran ejemplos llamativos como el soneto con la letra T y estudios de consultoría y escritura creativa, y se contrasta el entusiasmo con el escepticismo de la prensa financiera.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 993,
+   "fin_s": 1535
+  },
+  {
+   "inicio": "25:35",
+   "tema": "Sistemas simbólicos vs cibernética",
+   "detalle": "Se traza la historia de la IA simbólica de McCarthy y Newell-Simon, la hipótesis del physical symbol system y la tradición cibernética de la que descienden las redes neuronales, con el hype del perceptrón de los 50.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1535,
+   "fin_s": 2023
+  },
+  {
+   "inicio": "33:43",
+   "tema": "El lenguaje como sistema simbólico y el rol de la lingüística",
+   "detalle": "Se argumenta que el lenguaje es un sistema simbólico, pero que el cerebro no necesariamente lo procesa como uno, y que la lingüística aporta preguntas y conceptos como la composicionalidad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2023,
+   "fin_s": 2374
+  },
+  {
+   "inicio": "39:34",
+   "tema": "Lenguaje y pensamiento: Humboldt, Kahneman y Dennett",
+   "detalle": "Se revisan las ideas de Humboldt sobre el lenguaje como andamiaje del pensamiento, la distinción entre System 1 y System 2, y los cuatro niveles de inteligencia de Dennett, con el lenguaje como herramienta gregoriana.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2374,
+   "fin_s": 2885
+  },
+  {
+   "inicio": "48:05",
+   "tema": "Semántica denotacional y pipeline de Montague",
+   "detalle": "Se explica la semántica denotacional de Tarski y Montague, el pipeline de parsing, composición y SQL, y las limitaciones frágiles del parsing semántico.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2885,
+   "fin_s": 3412
+  },
+  {
+   "inicio": "56:52",
+   "tema": "Significado como uso: Wittgenstein y el gradiente semántico",
+   "detalle": "Se presenta la teoría del uso de Wittgenstein frente a la posición de Bender y Koller, y se propone que el significado es gradual y se construye por conexiones, con el ejemplo del shehnai.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3412,
+   "fin_s": 3833
+  },
+  {
+   "inicio": "1:03:53",
+   "tema": "Futuro del trabajo y concentración de poder",
+   "detalle": "Se revisan los temores históricos sobre el desempleo por automatización y se advierte que la concentración del dinero en unas pocas big tech es el riesgo más serio, con un problema político más que tecnológico.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3833,
+   "fin_s": 4048
+  },
+  {
+   "inicio": "1:07:28",
+   "tema": "Riesgo existencial vs daños presentes de la IA",
+   "detalle": "Se contrastan los argumentos sobre una singularidad y el riesgo existencial con las críticas de Chollet, Pineau y Gebru, que priorizan los daños actuales como sesgos, explotación laboral y copyright.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4048,
+   "fin_s": 4272
+  },
+  {
+   "inicio": "1:11:12",
+   "tema": "Desinformación, vigilancia y poder",
+   "detalle": "Se analizan los riesgos de la desinformación generada por IA, sobre todo en contextos políticos con deepfakes visuales, y el patrón de las redes sociales que termina en control por parte de quienes tienen poder.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4272,
+   "fin_s": 4464
+  },
+  {
+   "inicio": "1:14:24",
+   "tema": "Cierre con Carl Sagan y la importancia de la educación",
+   "detalle": "Se cita a Carl Sagan y su advertencia sobre la pérdida del pensamiento crítico, y se termina destacando el valor de la educación y del open source.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4464,
+   "fin_s": 4587
+  }
+ ],
+ "modelo": "haiku"
+}

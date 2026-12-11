@@ -1,0 +1,165 @@
+{
+ "resumen": "Cierre del curso AA203: se terminan los métodos de policy optimization model-free (TRPO y PPO), se repasan los conceptos centrales de RL model-free y se introduce el RL basado en modelos. Se discute por qué aprender un modelo con redes de alta capacidad falla por distribution shift y explotación de errores, y cómo la cuantificación de incertidumbre (Gaussian processes, ensembles, PETS) ayuda. Termina mostrando cómo se combinan todas las técnicas del curso en un stack de autonomía jerárquico.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "surrogate objective",
+  "importance sampling",
+  "TRPO",
+  "trust region (KL divergence)",
+  "PPO clipping",
+  "model-based RL",
+  "distribution shift",
+  "MPC con replanning",
+  "epistemic vs aleatoric uncertainty",
+  "predictive posterior",
+  "Gaussian processes",
+  "bootstrap ensembles",
+  "PETS",
+  "sample efficiency",
+  "stack de autonomía jerárquico"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: policy gradient y limitaciones on-policy",
+   "detalle": "Se retoma la hoja de ruta y se contrasta la optimización numérica en ML con value-based y policy gradient, que da un solo paso de gradiente por vez.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Surrogate objectives e importance sampling",
+   "detalle": "Se definen dos objetivos sustitutos cuyo gradiente es el policy gradient, y se explica por qué la versión con ratio de importance sampling permite varios pasos con datos viejos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 197,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "TRPO: trust region con restricción KL",
+   "detalle": "Se agrega una restricción de KL divergence entre la política vieja y la nueva para mantenerse en una región de confianza, con el costo de métodos de segundo orden como conjugate gradient.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 481,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "PPO: penalización y clipping",
+   "detalle": "PPO simplifica TRPO con una penalidad por Lagrange o con el objetivo clipped del ratio, que satura gradientes solo cuando conviene.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 703,
+   "fin_s": 1050
+  },
+  {
+   "inicio": "17:30",
+   "tema": "Resumen de RL model-free",
+   "detalle": "Repaso de programación dinámica, Monte Carlo, TD learning, aproximación de funciones de valor, generalized policy iteration y policy gradient con baselines y actor-critic.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1050,
+   "fin_s": 1456
+  },
+  {
+   "inicio": "24:16",
+   "tema": "El esqueleto de RL y trade-offs de eficiencia",
+   "detalle": "Se muestra el esqueleto común de los algoritmos de RL y se retoman los trade-offs de sample efficiency y estabilidad entre on-policy, actor-critic y off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1456,
+   "fin_s": 1615
+  },
+  {
+   "inicio": "26:55",
+   "tema": "Receta básica de model-based RL",
+   "detalle": "Se plantea aprender el modelo de dinámica con datos de transiciones y planificar sobre él, lo cual funciona en sistemas simples como los lineales.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1615,
+   "fin_s": 1841
+  },
+  {
+   "inicio": "30:41",
+   "tema": "Distribution shift y mejoras con MPC",
+   "detalle": "Con dinámicas complejas el modelo extrapola mal fuera de la distribución observada; replanning tipo MPC y reagregar datos reducen el problema.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1841,
+   "fin_s": 2097
+  },
+  {
+   "inicio": "34:57",
+   "tema": "Overfitting y explotación de errores del modelo",
+   "detalle": "Un optimizador puede explotar predicciones optimistas de un modelo de alta capacidad que sobreajusta, lo que motiva usar incertidumbre.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2097,
+   "fin_s": 2259
+  },
+  {
+   "inicio": "37:39",
+   "tema": "Por qué importa la incertidumbre al planificar",
+   "detalle": "Con un ejemplo del acantilado se muestra que predecir distribuciones permite evaluar la recompensa esperada y penalizar trayectorias riesgosas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2259,
+   "fin_s": 2492
+  },
+  {
+   "inicio": "41:32",
+   "tema": "Entropía, incertidumbre aleatoria y epistémica",
+   "detalle": "Se distingue la entropía de la salida del modelo (aleatoric) de la incertidumbre sobre el modelo mismo (epistemic).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2492,
+   "fin_s": 2689
+  },
+  {
+   "inicio": "44:49",
+   "tema": "Enfoque bayesiano y predictive posterior",
+   "detalle": "Se modela una distribución sobre parámetros dado los datos y se promedian las predicciones, ilustrado con regresión lineal que se afina al sumar datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2689,
+   "fin_s": 3002
+  },
+  {
+   "inicio": "50:02",
+   "tema": "Gaussian processes",
+   "detalle": "Se explica la idea de distribución sobre funciones vía Gaussianas multivariadas, su posterior exacto y su limitación de escala por inversión de matrices.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3002,
+   "fin_s": 3417
+  },
+  {
+   "inicio": "56:57",
+   "tema": "Bootstrap ensembles",
+   "detalle": "Se entrenan varios modelos independientes que coinciden donde hay datos y discrepan donde no, aproximando el posterior con distribuciones Dirac sobre distintos mínimos locales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3417,
+   "fin_s": 3918
+  },
+  {
+   "inicio": "1:05:18",
+   "tema": "Planificar con incertidumbre y PETS",
+   "detalle": "Se promedia la recompensa de una secuencia de acciones sobre modelos muestreados del posterior; PETS usa ensembles con cross-entropy method y MPC, logrando mucha mejor sample efficiency que PPO o SAC.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3918,
+   "fin_s": 4405
+  },
+  {
+   "inicio": "1:13:25",
+   "tema": "Preguntas y elección de métodos",
+   "detalle": "Se comenta que PPO y soft actor-critic son más maduros para control continuo, mientras model-based RL sigue siendo línea activa de investigación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4405,
+   "fin_s": 4468
+  },
+  {
+   "inicio": "1:14:28",
+   "tema": "Stack de autonomía jerárquico y cierre",
+   "detalle": "Se muestra cómo se combinan dynamic programming, optimización open-loop, MPC, PID y seguridad en un stack de conducción autónoma, y dónde entra hoy el aprendizaje end-to-end.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4468,
+   "fin_s": 4910
+  }
+ ],
+ "modelo": "sonnet"
+}

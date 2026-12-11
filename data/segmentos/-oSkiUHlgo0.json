@@ -1,0 +1,265 @@
+{
+ "resumen": "La charla presenta el trabajo de Stanford sobre medical making, es decir, la fabricación digital de dispositivos médicos y de asistencia en contextos de salud, con foco en 'expertos ortogonales' (clínicos, terapeutas, personas con discapacidad) que tienen conocimiento de dominio pero no experiencia con herramientas complejas. Explica cómo traducir ese conocimiento en mapas heurísticos y optimizadores generativos, y cómo conectar esos enfoques con corpus de diseños ya compartidos. Cierra con una sesión de preguntas sobre interpretabilidad, motivación de los expertos y la brecha entre conocimiento tácito y formalización.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Búsqueda, planificación y lógica",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "Medical making",
+  "Expertos ortogonales",
+  "Diseño generativo",
+  "Mapas heurísticos",
+  "Función objetivo",
+  "Modificadores de diseño",
+  "Metaheurísticas (simulated annealing, ant colony)",
+  "Selectores de diseño y de modificación",
+  "Geometría funcional (aserciones e integradores)",
+  "Corpus de diseños (Thingiverse, NIH 3D Print Exchange)",
+  "Interpretabilidad del proceso de diseño",
+  "Optimización de hill climbing y óptimos locales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y marco del medical making",
+   "detalle": "El expositor presenta su laboratorio y el objetivo de optimizar la fabricación digital de dispositivos médicos en salud.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 42
+  },
+  {
+   "inicio": "00:42",
+   "tema": "Usuarios novatos, expertos y expertos ortogonales",
+   "detalle": "Se propone sumar una tercera dimensión, la experiencia de dominio, para alinear el conocimiento clínico con herramientas de diseño complejas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 42,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Estudios exploratorios de medical making",
+   "detalle": "Se describen comunidades que usan impresión 3D en educación especial, prótesis, clínicas del VA y crisis humanitarias.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 165,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "NIH 3D Print Exchange y revisión de diseños",
+   "detalle": "Se explica el repositorio de diseños biomédicos y cómo el NIH pasó a revisar los modelos según seguridad y eficacia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 225,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Make for COVID y control de calidad de PPE",
+   "detalle": "Se relata la experiencia de fabricar caretas durante la pandemia y los problemas de seguridad de las piezas impresas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 287,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Equipos con clínicos producen mejores diseños",
+   "detalle": "El análisis de los diseños revisados muestra que los equipos que incluían clínicos obtuvieron mejores calificaciones de seguridad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 410,
+   "fin_s": 473
+  },
+  {
+   "inicio": "07:53",
+   "tema": "Dos principios: amplificar expertos y generar por dominio",
+   "detalle": "Se plantean como ideas centrales amplificar el expertise de los equipos exitosos y generar diseños a partir del conocimiento de dominio.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 473,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Convergencia y remixing de diseños de caretas",
+   "detalle": "Los makers convergieron en pocos diseños y luego hicieron modificaciones pequeñas según materiales y tamaños disponibles.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 505,
+   "fin_s": 598
+  },
+  {
+   "inicio": "09:58",
+   "tema": "Programación de usuarios finales y tinkers",
+   "detalle": "Se usa el marco de la programación de usuarios finales para pensar en compartir diseños parametrizables con quienes no pueden modificarlos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 598,
+   "fin_s": 689
+  },
+  {
+   "inicio": "11:29",
+   "tema": "Machine knitting y lenguajes de patrones",
+   "detalle": "Se muestra que las instrucciones de tejido, tanto de máquina como manuales, son en realidad código, y se propone un toolkit para manipularlas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 689,
+   "fin_s": 783
+  },
+  {
+   "inicio": "13:03",
+   "tema": "Técnicas de programación para la fabricación",
+   "detalle": "Se introducen encapsulamiento, separación de responsabilidades y pruebas como formas de hacer modificables los diseños físicos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 783,
+   "fin_s": 813
+  },
+  {
+   "inicio": "13:33",
+   "tema": "Geometría funcional: aserciones e integradores",
+   "detalle": "Se presentan modelos 3D con pruebas automáticas (aserciones) y reglas de modificación (integradores), con ejemplos como un portavasos y una lámpara.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 813,
+   "fin_s": 966
+  },
+  {
+   "inicio": "16:06",
+   "tema": "Aplicación a caretas y ajustes de materiales",
+   "detalle": "Se muestra cómo codificar ventilación, ajuste a la cabeza y compliance de materiales elásticos en diseños reutilizables.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 966,
+   "fin_s": 1000
+  },
+  {
+   "inicio": "16:40",
+   "tema": "Terapeutas ocupacionales y generación de férulas",
+   "detalle": "Se describe cómo los terapeutas ajustan parámetros de férulas por objetivos como movilidad, ventilación y ajuste, y cómo eso se convierte en diseño generativo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1000,
+   "fin_s": 1094
+  },
+  {
+   "inicio": "18:14",
+   "tema": "Ciclo de optimización y toolkit de optimizadores",
+   "detalle": "Se describe el ciclo de evaluar, elegir, modificar y aceptar diseños, separado en una librería genérica y otra específica de dominio.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1094,
+   "fin_s": 1186
+  },
+  {
+   "inicio": "19:46",
+   "tema": "Heurísticas: objetivos, modificadores y pesos",
+   "detalle": "Se define la heurística como un par de objetivos (funciones de 0 a 1) y modificadores, cuyos pesos los define el experto de dominio.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1186,
+   "fin_s": 1248
+  },
+  {
+   "inicio": "20:48",
+   "tema": "Mapas heurísticos en knitting y lentes de catarata",
+   "detalle": "Se muestran ejemplos de control de propiedades del tejido y de selección de lentes intraoculares con objetivos definidos por oftalmólogos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1248,
+   "fin_s": 1370
+  },
+  {
+   "inicio": "22:50",
+   "tema": "Gráficos táctiles y personas con discapacidad visual",
+   "detalle": "Se explica cómo personas ciegas o con baja visión definen objetivos y modificadores según sus necesidades y habilidades táctiles.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1370,
+   "fin_s": 1433
+  },
+  {
+   "inicio": "23:53",
+   "tema": "Pesos automáticos frente a pesos del experto",
+   "detalle": "Se comparan resultados: cuando el experto define los pesos se obtienen diseños de mayor puntaje que con pesos uniformes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1433,
+   "fin_s": 1495
+  },
+  {
+   "inicio": "24:55",
+   "tema": "Metaheurísticas con selectores de diseño y modificación",
+   "detalle": "Se propone separar la estrategia de selección en selectores de diseño y de modificación, controlados con entropía, para reproducir métodos clásicos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1495,
+   "fin_s": 1618
+  },
+  {
+   "inicio": "26:58",
+   "tema": "Optimización guiada por expertos y próximos pasos",
+   "detalle": "Se plantea que las herramientas reutilizables amplían el acceso y que el siguiente paso es generar heurísticas directamente desde corpus de diseños.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1618,
+   "fin_s": 1680
+  },
+  {
+   "inicio": "28:00",
+   "tema": "Corpus de diseños y técnicas de deep learning",
+   "detalle": "Se analizan repositorios más grandes y se advierte que las modificaciones con deep learning pueden romper mecanismos funcionales.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1680,
+   "fin_s": 1741
+  },
+  {
+   "inicio": "29:01",
+   "tema": "Generación consciente de la funcionalidad",
+   "detalle": "Se describe usar corpus de Thingiverse para aprender qué partes de un modelo son funcionales y aplicar IA generativa solo a las estéticas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1741,
+   "fin_s": 1804
+  },
+  {
+   "inicio": "30:04",
+   "tema": "Líneas futuras de investigación",
+   "detalle": "Se proponen filtrar repositorios con conocimiento de dominio, construir generadores sin programadores y aprender generadores directamente de los corpus.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1804,
+   "fin_s": 1834
+  },
+  {
+   "inicio": "30:34",
+   "tema": "Agradecimientos y apertura de preguntas",
+   "detalle": "El expositor agradece a financiadores e instituciones y abre la discusión con el público.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1834,
+   "fin_s": 1865
+  },
+  {
+   "inicio": "31:05",
+   "tema": "Pregunta sobre pesos automáticos y expertos",
+   "detalle": "Se consulta por qué los pesos automáticos y los de expertos dan puntajes similares, y se explica que se usaron muestras del mismo grupo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1865,
+   "fin_s": 1932
+  },
+  {
+   "inicio": "32:12",
+   "tema": "Interpretabilidad de los diseños generados",
+   "detalle": "Se discute cómo comunicar a los expertos por qué un diseño es como es y por qué el proceso de heurísticas facilita esa explicación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1932,
+   "fin_s": 2126
+  },
+  {
+   "inicio": "35:26",
+   "tema": "Motivación de los expertos ortogonales",
+   "detalle": "Se pregunta cómo convencer a expertos de codificar heurísticas para la comunidad, y se responde que funciona para problemas específicos y recurrentes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2126,
+   "fin_s": 2281
+  },
+  {
+   "inicio": "38:01",
+   "tema": "Brecha entre conocimiento tácito y formalización",
+   "detalle": "Se discute lo difícil que fue traducir el conocimiento clínico a objetivos y modificadores, y por qué hubo que simplificar el lenguaje.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2281,
+   "fin_s": 2373
+  },
+  {
+   "inicio": "39:33",
+   "tema": "Conocimiento implícito de expertos y necesidades",
+   "detalle": "Se pregunta si los expertos omiten restricciones obvias para ellos, y se explica el cambio de enfoque hacia necesidades y habilidades.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2373,
+   "fin_s": 2465
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

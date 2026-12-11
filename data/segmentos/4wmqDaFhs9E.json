@@ -1,0 +1,210 @@
+{
+ "resumen": "La clase retoma backpropagation como aplicación de la regla de la cadena multivariada, usando Jacobianos y un grafo de computación para calcular los gradientes de todos los pesos de una red. Después discute mini-batch gradient descent, la expresividad de las redes (teorema de aproximación universal, vínculo con kernels y procesos gaussianos) y por qué el deep learning ganó terreno frente a los SVMs. Cierra con una introducción informal al tradeoff bias-variance.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "regla de la cadena multivariada",
+  "Jacobiano",
+  "grafo de computación",
+  "gradient descent",
+  "mini-batch gradient descent",
+  "broadcasting",
+  "ReLU y vanishing gradient",
+  "teorema de aproximación universal",
+  "kernel implícito de una red",
+  "regresión logística como GLM",
+  "bias-variance tradeoff"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y repaso de redes neuronales",
+   "detalle": "Se anuncia que se cerrará deep learning con backpropagation y se introduce regularización, y se recuerda que una red es una composición de capas de neuronas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Backpropagation como regla de la cadena y Jacobianos",
+   "detalle": "Se explica que backpropagation es solo la regla de la cadena y se define el Jacobiano como la derivada de una función vectorial respecto de su entrada.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 230,
+   "fin_s": 307
+  },
+  {
+   "inicio": "05:07",
+   "tema": "Gradient descent frente a resolver el gradiente igual a cero",
+   "detalle": "Se responde por qué no resolver analíticamente el gradiente igual a cero: solo es posible en algunos modelos y en funciones no convexas el punto estacionario puede ser un mínimo local o un máximo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 307,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Grafo de computación de la red binaria y pérdida",
+   "detalle": "La red se representa como una secuencia de bloques (z = Wa + b, activación no lineal) hasta la salida escalar, con la pérdida de entropía cruzada binaria.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 503,
+   "fin_s": 690
+  },
+  {
+   "inicio": "11:30",
+   "tema": "Gradiente con la regla de la cadena multivariada",
+   "detalle": "Se descompone la derivada de la pérdida respecto de un peso en productos de derivadas locales, identificando las dimensiones de cada Jacobiano (escalar, vector o fila).",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 690,
+   "fin_s": 1050
+  },
+  {
+   "inicio": "17:30",
+   "tema": "Jacobianos intermedios y cálculo por elementos",
+   "detalle": "Se justifica calcular las derivadas elemento a elemento por eficiencia computacional, evitando tensores tridimensionales casi todos en cero.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1050,
+   "fin_s": 1467
+  },
+  {
+   "inicio": "24:27",
+   "tema": "Reutilización de cómputos y el daisy chain de Jacobianos",
+   "detalle": "Se muestra que la cadena de Jacobianos se colapsa en un escalar y que los cálculos previos se reutilizan al derivar respecto de pesos de capas anteriores.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1467,
+   "fin_s": 2311
+  },
+  {
+   "inicio": "38:31",
+   "tema": "La parte final de la red es una regresión logística",
+   "detalle": "Se muestra que todo lo que está a la derecha de la última capa oculta equivale a una GLM (regresión logística en clasificación binaria), con gradiente y - ŷ multiplicado por la entrada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2311,
+   "fin_s": 2740
+  },
+  {
+   "inicio": "45:40",
+   "tema": "Jacobianos de activaciones y de capas lineales",
+   "detalle": "La activación elemento a elemento produce una matriz diagonal con g', mientras que la transformación lineal z = Wa + b produce simplemente la matriz W.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2740,
+   "fin_s": 3139
+  },
+  {
+   "inicio": "52:19",
+   "tema": "Gradiente respecto de w_ij y producto externo",
+   "detalle": "Se demuestra que el gradiente de la pérdida respecto de W es el producto externo entre el vector de gradientes en z y la activación de la capa anterior.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3139,
+   "fin_s": 3861
+  },
+  {
+   "inicio": "1:04:21",
+   "tema": "Actualización de pesos y orden de cálculo en backprop",
+   "detalle": "Se aplica el paso de gradient descent a cada capa y se explica que el cálculo se hace de la última capa hacia atrás para reutilizar resultados intermedios.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3861,
+   "fin_s": 4128
+  },
+  {
+   "inicio": "1:08:48",
+   "tema": "Resumen de backpropagation y dudas sobre matrices",
+   "detalle": "Se recapitulan los bloques repetidos (a a z y z a) y se aclaran dudas sobre la forma de los productos externos y las transpuestas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4128,
+   "fin_s": 4386
+  },
+  {
+   "inicio": "1:13:06",
+   "tema": "Mini-batch gradient descent y broadcasting",
+   "detalle": "Se define la función de costo sobre un mini-batch de tamaño B y se explica cómo sumar un bias m×1 a una matriz m×B mediante broadcasting.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4386,
+   "fin_s": 4836
+  },
+  {
+   "inicio": "1:20:36",
+   "tema": "SGD, condiciones de convergencia y tamaño de batch",
+   "detalle": "Se discuten las condiciones de Robbins-Monro sobre el learning rate para convergir a un óptimo local y por qué en la práctica se usa mini-batch en GPUs con menos ruido.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4836,
+   "fin_s": 5198
+  },
+  {
+   "inicio": "1:26:38",
+   "tema": "Redes como aprendizaje de representaciones",
+   "detalle": "Se interpreta la red como un feature map aprendido (phi(x)) seguido de un modelo lineal, entrenados conjuntamente.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 5198,
+   "fin_s": 5387
+  },
+  {
+   "inicio": "1:29:47",
+   "tema": "Kernel implícito y vínculo con procesos gaussianos",
+   "detalle": "Cada red define un kernel phi(x_i)ᵀphi(x_j), y una capa oculta con infinitas neuronas converge a un proceso gaussiano.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 5387,
+   "fin_s": 5552
+  },
+  {
+   "inicio": "1:32:32",
+   "tema": "Teorema de aproximación universal",
+   "detalle": "Se enuncia que una red con una capa oculta puede aproximar cualquier función continua en una región acotada con precisión arbitraria, aclarando que es un resultado de existencia.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 5552,
+   "fin_s": 6006
+  },
+  {
+   "inicio": "1:40:06",
+   "tema": "Clase de hipótesis y transición a bias-variance",
+   "detalle": "Se señala que la expresividad de las redes es muy grande y se anticipa que el próximo tema será el tradeoff bias-variance.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 6006,
+   "fin_s": 6071
+  },
+  {
+   "inicio": "1:41:11",
+   "tema": "Redes neuronales frente a SVMs y kernels",
+   "detalle": "Se comparan los motivos del auge de las redes: no hay que diseñar kernels a mano, las redes aprenden features y hoy hay más datos y GPUs.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 6071,
+   "fin_s": 6324
+  },
+  {
+   "inicio": "1:45:24",
+   "tema": "Kernels, SVMs y redes como extractores de features",
+   "detalle": "Se menciona que las SVMs siguen usándose con pocos datos y que una red entrenada puede usarse como extractor de features para otros algoritmos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 6324,
+   "fin_s": 6421
+  },
+  {
+   "inicio": "1:47:01",
+   "tema": "ReLU y el problema del vanishing gradient",
+   "detalle": "Se explica que ReLU mitiga el vanishing gradient de las activaciones saturadas, aunque con gradiente nulo para valores negativos, y se mencionan variantes como leaky ReLU.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 6421,
+   "fin_s": 6514
+  },
+  {
+   "inicio": "1:48:34",
+   "tema": "Preguntas sobre expresividad y el teorema de aproximación",
+   "detalle": "Se aclara que el teorema no dice cómo encontrar los pesos ni cuántas muestras se necesitan, y que la idea clave es la gran expresividad de las redes.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 6514,
+   "fin_s": 6639
+  },
+  {
+   "inicio": "1:50:39",
+   "tema": "Cierre: backprop como cadena de Jacobianos",
+   "detalle": "Se resume que backpropagation es una cadena de Jacobianos simples (diagonales y matrices W) con una parte final tipo regresión logística, y se invita a revisar las notas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 6639,
+   "fin_s": 6705
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

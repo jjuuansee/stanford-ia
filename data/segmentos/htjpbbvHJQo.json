@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase explica cómo evaluar las explicaciones de modelos en dos planos: si son correctas o fieles al modelo (faithfulness, estabilidad, fairness) y si las personas pueden interpretarlas y usarlas. Repasa métricas cuantitativas, estudios con usuarios y expertos (incluido uno con médicos), hallazgos empíricos que cuestionan varios métodos post hoc y resultados teóricos recientes.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "correctness vs. interpretabilidad",
+  "faithfulness de explicaciones",
+  "ground truth del modelo",
+  "feature agreement y rank agreement",
+  "modelo sustituto (surrogate) en LIME",
+  "deletion e insertion de features",
+  "estabilidad ante perturbaciones",
+  "fairness entre subgrupos",
+  "forward simulation",
+  "sanity checks de Adebayo et al.",
+  "ataque scaffolding y OOD",
+  "no free lunch para explicaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Marco: correctness, interpretabilidad y tipos de evaluación",
+   "detalle": "Se distinguen los dos ejes de evaluación y tres niveles de evaluación de interpretabilidad: functionally grounded, human grounded y application grounded.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 297
+  },
+  {
+   "inicio": "04:57",
+   "tema": "Modelos inherentemente interpretables: rules, decision sets y attention",
+   "detalle": "Se discute si hace falta verificar la correctitud de modelos interpretables por diseño y se compara rule lists con decision sets en un estudio con usuarios, además de los problemas de attention weights y prototipos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 297,
+   "fin_s": 903
+  },
+  {
+   "inicio": "15:03",
+   "tema": "Faithfulness de explicaciones con ground truth del modelo",
+   "detalle": "Se presentan métricas de acuerdo (feature, rank, sign y correlación de rangos) cuando se conoce la importancia real de features del modelo, aclarando que el ground truth es del modelo y no de los datos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 903,
+   "fin_s": 1288
+  },
+  {
+   "inicio": "21:28",
+   "tema": "Faithfulness sin ground truth: sustitutos y remoción de features",
+   "detalle": "Cuando no hay ground truth, se mide la fidelidad del modelo sustituto o se eliminan o insertan features importantes, con la discusión sobre qué es un background distribution.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1288,
+   "fin_s": 1605
+  },
+  {
+   "inicio": "26:45",
+   "tema": "Estabilidad y fairness de las explicaciones",
+   "detalle": "Se define la estabilidad como el máximo cambio de la explicación frente a pequeñas perturbaciones de la entrada, y la fairness como la comparación de la calidad de las explicaciones entre grupos mayoritarios y minoritarios, con ejemplos de por qué LIME puede fallar en subgrupos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1605,
+   "fin_s": 1897
+  },
+  {
+   "inicio": "31:37",
+   "tema": "Simulación humana y colaboración humano-IA con explicaciones",
+   "detalle": "Se describen estudios de forward simulation y de decisiones en conjunto con personas, como la detección de reseñas falsas, y un estudio con residentes de medicina prediciendo cáncer de mama con y sin explicaciones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1897,
+   "fin_s": 2343
+  },
+  {
+   "inicio": "39:03",
+   "tema": "Desafíos de evaluación, desacuerdos y herramientas open source",
+   "detalle": "Se analiza la sensibilidad de las explicaciones a hiperparámetros y a la diversidad de métodos, y se presentan librerías como InterpretML, Captum, ERASER y OpenXAI para evaluación cuantitativa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2343,
+   "fin_s": 2748
+  },
+  {
+   "inicio": "45:48",
+   "tema": "Sanity checks y estabilidad de LIME según perturbaciones",
+   "detalle": "Se muestran los sanity checks de randomización de pesos y etiquetas, donde algunos métodos no cambian al cambiar el modelo, y cómo el número de perturbaciones de LIME afecta la convergencia de la explicación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2748,
+   "fin_s": 3098
+  },
+  {
+   "inicio": "51:38",
+   "tema": "Ataques adversarios y sensibilidad a hiperparámetros",
+   "detalle": "Se explica cómo manipular imágenes para cambiar explicaciones y el ataque scaffolding que oculta un clasificador sesgado usando perturbaciones fuera de distribución, junto con la sensibilidad a semillas y otros hiperparámetros.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3098,
+   "fin_s": 3545
+  },
+  {
+   "inicio": "59:05",
+   "tema": "Explicaciones engañosas y confianza excesiva de usuarios",
+   "detalle": "Un experimento con estudiantes de derecho sobre un clasificador de fianza muestra que las explicaciones engañosas generan confianza, y se citan estudios sobre sobreconfianza de científicos de datos en herramientas con visualizaciones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3545,
+   "fin_s": 3831
+  },
+  {
+   "inicio": "1:03:51",
+   "tema": "Utilidad para debugging y desacuerdo en la práctica",
+   "detalle": "Se revisan estudios donde las personas no logran usar coeficientes o saliency maps para diagnosticar errores, y entrevistas con científicos de datos que reportan desacuerdos entre métodos y cómo los resuelven según teoría o intuición.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3831,
+   "fin_s": 4280
+  },
+  {
+   "inicio": "1:11:20",
+   "tema": "Resumen de hallazgos empíricos sobre explicaciones",
+   "detalle": "Se resume que varios métodos no reflejan fielmente al modelo, pueden manipularse con cambios pequeños y su utilidad práctica sigue siendo incierta.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4280,
+   "fin_s": 4373
+  },
+  {
+   "inicio": "1:12:53",
+   "tema": "Resultados teóricos: optimalidad, convergencia y no free lunch",
+   "detalle": "Se presentan garantías de optimalidad para modelos interpretables, el análisis de LIME tabular con modelos lineales, la convergencia entre LIME y SmoothGrad, la unificación de métodos de feature attribution y el teorema no free lunch para explicaciones.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4373,
+   "fin_s": 4745
+  }
+ ],
+ "modelo": "haiku"
+}

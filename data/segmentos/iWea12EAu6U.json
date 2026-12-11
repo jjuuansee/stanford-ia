@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase presenta el language modeling como la tarea de predecir la siguiente palabra y recorre los modelos n-gram, sus límites de sparsity y almacenamiento, y las ventajas de los modelos neuronales de ventana fija. Luego introduce las redes neuronales recurrentes (RNN), cómo se entrenan con backpropagation through time, cómo se evalúan con perplexity y cómo se usan para generación de texto, tagging y clasificación.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Language modeling",
+  "n-gram language model",
+  "Sparsity problem",
+  "Smoothing",
+  "Backoff",
+  "Fixed-window neural language model",
+  "Recurrent neural network (RNN)",
+  "Hidden state",
+  "Backpropagation through time",
+  "Cross-entropy loss",
+  "Perplexity",
+  "Conditional language model"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y mapa de la clase",
+   "detalle": "La TA presenta el temario del día: language modeling y RNN, que son ideas clave para el resto del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Language modeling: predecir la siguiente palabra",
+   "detalle": "Se define la tarea de predecir la próxima palabra a partir del contexto, con ejemplos cotidianos como el autocompletado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 37,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "LM como distribución de probabilidad sobre textos",
+   "detalle": "Se explica que un language model asigna probabilidad condicional a la siguiente palabra y, por regla de la cadena, a un texto completo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 132,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "N-gramas y estimación por conteos",
+   "detalle": "Se define qué es un n-gram, el supuesto de Markov de depender solo de las N-1 palabras previas y cómo estimar probabilidades contando en un corpus.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 223,
+   "fin_s": 474
+  },
+  {
+   "inicio": "07:54",
+   "tema": "Sparsity, smoothing y backoff en n-gramas",
+   "detalle": "Se muestran los problemas de conteos cero en el numerador y en el denominador, y las soluciones de smoothing y backoff.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 474,
+   "fin_s": 633
+  },
+  {
+   "inicio": "10:33",
+   "tema": "Límites de los n-gramas y generación de texto",
+   "detalle": "Se explica por qué aumentar N empeora el sparsity y el almacenamiento, y se muestra un ejemplo de generación incoherente con un trigram model.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 633,
+   "fin_s": 885
+  },
+  {
+   "inicio": "14:45",
+   "tema": "Fixed-window neural language model",
+   "detalle": "Se presenta un modelo neuronal de ventana fija con embeddings concatenados, capa oculta y softmax, y sus ventajas frente a los n-gramas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 885,
+   "fin_s": 1262
+  },
+  {
+   "inicio": "21:02",
+   "tema": "RNN: estados ocultos y pesos compartidos",
+   "detalle": "Se introduce la RNN, que procesa secuencias de largo arbitrario con la misma matriz de pesos en cada paso y con un estado oculto que se actualiza.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1262,
+   "fin_s": 1583
+  },
+  {
+   "inicio": "26:23",
+   "tema": "Ventajas y desventajas de la RNN",
+   "detalle": "Se comparan ventajas como tamaño de modelo fijo y eficiencia de pesos con desventajas como cómputo secuencial lento y dificultad para recordar información lejana.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1583,
+   "fin_s": 1995
+  },
+  {
+   "inicio": "33:15",
+   "tema": "Entrenamiento con cross-entropy y SGD",
+   "detalle": "Se define la loss como cross-entropy promediada sobre los pasos de tiempo y se explica por qué se usan secuencias y batches con stochastic gradient descent.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1995,
+   "fin_s": 2151
+  },
+  {
+   "inicio": "35:51",
+   "tema": "Backpropagation through time",
+   "detalle": "Se deriva que el gradiente respecto de la matriz recurrente es la suma de sus contribuciones en cada paso, usando la regla de la cadena multivariable.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2151,
+   "fin_s": 2498
+  },
+  {
+   "inicio": "41:38",
+   "tema": "Generación de texto con RNN y ejemplos",
+   "detalle": "Se muestra el proceso de muestreo repetido y ejemplos de texto generado entrenado con discursos de Obama, Harry Potter, recetas y nombres de colores.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2498,
+   "fin_s": 3100
+  },
+  {
+   "inicio": "51:40",
+   "tema": "Perplejidad como métrica de evaluación",
+   "detalle": "Se define la perplexity como la inversa de la probabilidad del corpus normalizada, equivalente a la exponencial de la cross-entropy, y se muestra su mejora con RNN.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3100,
+   "fin_s": 3259
+  },
+  {
+   "inicio": "54:19",
+   "tema": "Para qué sirve el language modeling",
+   "detalle": "Se argumenta que el language modeling es un benchmark de comprensión del lenguaje y un componente de tareas como predictive typing, speech recognition, corrección y traducción automática.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3259,
+   "fin_s": 3564
+  },
+  {
+   "inicio": "59:24",
+   "tema": "RNN para tagging, clasificación y modelos condicionales",
+   "detalle": "Se muestran RNN usadas para part-of-speech tagging, sentiment classification con encoding de la oración, encoder en question answering y language models condicionales como speech recognition.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3564,
+   "fin_s": 4031
+  },
+  {
+   "inicio": "1:07:11",
+   "tema": "Terminología: vanilla RNN, GRU y LSTM",
+   "detalle": "Se aclara que vanilla RNN es la versión de la clase, que existen variantes como GRU y LSTM, y que se verán multi-layer RNN en la próxima clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4031,
+   "fin_s": 4105
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

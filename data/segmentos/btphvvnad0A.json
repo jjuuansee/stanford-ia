@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase de Stanford CS229M sobre el Neural Tangent Kernel (NTK), un enfoque que linealiza una red neuronal alrededor de su inicialización para estudiar la optimización en una región donde el problema se comporta como convexo. El profesor muestra las condiciones necesarias para que la aproximación valga, analiza el caso de la reparametrización con escalar alpha y de la overparametrization con m neuronas, y cierra con limitaciones y con cómo se analiza la optimización.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Neural Tangent Kernel (NTK)",
+  "Linealización por Taylor alrededor de la inicialización",
+  "Kernel method con feature map como gradiente",
+  "Inicialización con salida cero (f_θ0 = 0)",
+  "Vecindad B(θ0) y aproximación de la función",
+  "Lazy training y reparametrización con escalar alpha",
+  "Overparametrization y escala 1/√m",
+  "Lipschitzness del gradiente y error de segundo orden",
+  "Pseudo-inversa y valor singular mínimo",
+  "Kernel límite K∞ (m tendiendo a infinito)",
+  "Estocasticidad y gradient descent en full batch",
+  "Online gradient descent sobre funciones cambiantes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Logística del curso: feedback, ritmo y tareas",
+   "detalle": "El profesor responde al feedback de la encuesta sobre el ritmo de las clases, la toma de notas, las dificultades de la tarea y la forma de sumar bonus points.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Repaso del landscape no convexo y sus límites",
+   "detalle": "Recuerda que si todos los mínimos locales son globales se puede optimizar, y que el NTK trabaja solo en una región especial del espacio de parámetros, con la limitación de que esa región quizás no sea la que interesa para generalizar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 258,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Linealización por Taylor y salida cero en la inicialización",
+   "detalle": "Se linealiza el modelo en θ0 con su primer orden de Taylor, y se explica cómo construir una inicialización con f_θ0(x) = 0 duplicando neuronas con signos opuestos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 506,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Modelo linealizado como método de kernel (NTK)",
+   "detalle": "El gradiente en θ0 funciona como feature map, de modo que entrenar el modelo linealizado equivale a un método de kernel, y el kernel es el producto interno de gradientes, que da el nombre a NTK.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 866,
+   "fin_s": 1293
+  },
+  {
+   "inicio": "21:33",
+   "tema": "Tres condiciones para que valga la aproximación",
+   "detalle": "Se definen las tres propiedades buscadas en una vecindad de θ0: la aproximación de la función, la existencia de un mínimo global aproximado dentro de la vecindad y que la optimización no salga de ella.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1293,
+   "fin_s": 1592
+  },
+  {
+   "inicio": "26:32",
+   "tema": "Limitaciones: estocasticidad, overparametrization y escala",
+   "detalle": "Se explica que para cumplir las condiciones hacen falta overparametrization, un escalado adecuado de la inicialización y poca estocasticidad, lo que vuelve el enfoque lejano a lo que se hace en la práctica, y se comenta por qué la existencia de la región ya es sorprendente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1592,
+   "fin_s": 1849
+  },
+  {
+   "inicio": "30:49",
+   "tema": "Regresión lineal y lema del radio de la región",
+   "detalle": "El modelo linealizado es regresión lineal sobre la matriz de features, y con la pseudo-inversa se acota la norma de la solución de mínima norma, lo que da el radio de la bola que contiene un mínimo global.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1849,
+   "fin_s": 2311
+  },
+  {
+   "inicio": "38:31",
+   "tema": "Error cuadrático y cota beta sobre sigma cuadrado",
+   "detalle": "Si el gradiente es β-Lipschitz, el error de la aproximación es de orden β por la distancia al cuadrado, y la cantidad clave a controlar es β/σ², que no es invariante de escala.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2311,
+   "fin_s": 2897
+  },
+  {
+   "inicio": "48:17",
+   "tema": "Reparametrización con escalar alpha (lazy training)",
+   "detalle": "Se multiplica una red fija por alpha, y así β/σ² escala como 1/alpha, por lo que con alpha grande la aproximación mejora, aunque la vecindad se achica; las dudas sobre la pérdida y la sensibilidad se responden en la misma parte.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2897,
+   "fin_s": 3520
+  },
+  {
+   "inicio": "58:40",
+   "tema": "Overparametrization: red de dos capas y escala 1/√m",
+   "detalle": "Se presenta una red de dos capas con m neuronas, con escala 1/√m y pesos de inicialización gaussianos, y se muestra que la salida inicial es de orden 1.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3520,
+   "fin_s": 3810
+  },
+  {
+   "inicio": "1:03:30",
+   "tema": "Kernel límite K∞ y Lipschitzness de beta",
+   "detalle": "Cuando m tiende a infinito, la matriz phi phi transpose converge al kernel K∞, cuyo valor singular mínimo está acotado por debajo, y la Lipschitzness de β baja como 1/√m, de modo que β/σ² tiende a cero.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3810,
+   "fin_s": 4622
+  },
+  {
+   "inicio": "1:17:02",
+   "tema": "Dos caminos para analizar la optimización",
+   "detalle": "El análisis de optimización puede hacerse con strong convexity, que da convergencia exponencial, o solo con smoothness, y se elige explicar el primero, que no requiere conocimientos previos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4622,
+   "fin_s": 4893
+  },
+  {
+   "inicio": "1:21:33",
+   "tema": "Gradientes en θ_t y online gradient descent",
+   "detalle": "El gradiente de la red real en θ_t coincide con el de su linealización en θ_t, así que el descenso sobre f equivale a online gradient descent sobre una secuencia de funciones cambiantes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4893,
+   "fin_s": 5263
+  },
+  {
+   "inicio": "1:27:43",
+   "tema": "Cierre: variantes de NTK y próxima clase",
+   "detalle": "El profesor resume que los papers de NTK combinan tres pasos, con muchas flexibilidades en la parametrización, y anuncia que la próxima clase verá el primer enfoque con strong convexity.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 5263,
+   "fin_s": 5370
+  }
+ ],
+ "modelo": "haiku"
+}

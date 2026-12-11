@@ -1,0 +1,119 @@
+{
+ "resumen": "La clase continúa el análisis de componentes principales (PCA): explica cómo la segunda componente principal se obtiene con la restricción de no correlación, que equivale a ortogonalidad de los loadings y se resuelve con SVD. Después muestra un ejemplo con datos de arrestos en EE.UU. usando biplots, interpreta PCA como aproximación por hiperplano, analiza el efecto de estandarizar variables y cómo decidir cuántas componentes usar, y cierra anticipando clustering.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Segunda componente principal",
+  "No correlación y ortogonalidad de los loadings",
+  "Descomposición en valores singulares (SVD)",
+  "Biplot",
+  "Loading vectors y scores",
+  "Interpretación por hiperplano de mínima distancia",
+  "Estandarización de variables",
+  "Proporción de varianza explicada",
+  "Scree plot y criterio del codo",
+  "Validación cruzada con respuesta en regresión"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Segunda componente principal y no correlación",
+   "detalle": "Se plantea la segunda componente como la de máxima varianza sujeta a ser no correlacionada con la primera, lo que lleva a loadings ortogonales resueltos por SVD.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 125
+  },
+  {
+   "inicio": "02:05",
+   "tema": "Ejemplo de arrestos en EE.UU.: datos y dimensiones",
+   "detalle": "Se presenta el dataset US Arrests con 50 estados, tres crímenes y población urbana, y se explica la dimensión de las componentes y los loadings, con variables estandarizadas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 125,
+   "fin_s": 216
+  },
+  {
+   "inicio": "03:36",
+   "tema": "Biplot: scores y loadings de los estados",
+   "detalle": "Se interpreta el biplot de las dos primeras componentes, leyendo los loadings como vectores y la ubicación de cada estado como su score, incluyendo el significado de valores negativos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 216,
+   "fin_s": 376
+  },
+  {
+   "inicio": "06:16",
+   "tema": "Tabla de loadings y lectura de la segunda componente",
+   "detalle": "Se resume en una tabla lo que muestra el gráfico: la primera componente pesa parejo en los tres crímenes y la segunda se asocia con población urbana.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 376,
+   "fin_s": 438
+  },
+  {
+   "inicio": "07:18",
+   "tema": "PCA como aproximación por hiperplano",
+   "detalle": "Se presenta la visión alternativa de PCA como el hiperplano que minimiza la suma de distancias perpendiculares al cuadrado a los puntos, equivalente a maximizar la varianza proyectada.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 438,
+   "fin_s": 534
+  },
+  {
+   "inicio": "08:54",
+   "tema": "Diferencia entre PCA y regresión por mínimos cuadrados",
+   "detalle": "Rob pregunta por la semejanza con least squares, y se aclara que la regresión mide distancia en la dirección de y mientras que PCA mide distancia perpendicular porque no hay variable respuesta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 534,
+   "fin_s": 628
+  },
+  {
+   "inicio": "10:28",
+   "tema": "Efecto de la escala y estandarización",
+   "detalle": "Sin estandarizar, la variable assault domina la primera componente por tener mayor varianza en sus unidades; estandarizar permite comparar la contribución real de cada variable.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 628,
+   "fin_s": 723
+  },
+  {
+   "inicio": "12:03",
+   "tema": "Descomposición de la varianza y proporción explicada",
+   "detalle": "Se define la varianza total como la suma de varianzas de las variables, que coincide con la suma de varianzas de las componentes, y se calcula la proporción explicada por cada una, que va de 0 a 1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 723,
+   "fin_s": 849
+  },
+  {
+   "inicio": "14:09",
+   "tema": "Varianza acumulada y cuántas componentes usar",
+   "detalle": "Se muestra que la proporción explicada decrece componente a componente y se usa la varianza acumulada para decidir cuándo parar, sin una regla fija.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 849,
+   "fin_s": 911
+  },
+  {
+   "inicio": "15:11",
+   "tema": "Por qué no sirve validación cruzada en PCA",
+   "detalle": "Se explica que la validación cruzada requiere una respuesta para medir predicción, por lo que sin y no se puede usar directamente, aunque sí cuando PCA se usa como paso previo en regresión.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 911,
+   "fin_s": 974
+  },
+  {
+   "inicio": "16:14",
+   "tema": "Scree plot y criterio del codo",
+   "detalle": "Se propone buscar un codo en el scree plot de varianza explicada para elegir el número de componentes, usando como ejemplo un caso con dos componentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 974,
+   "fin_s": 1037
+  },
+  {
+   "inicio": "17:17",
+   "tema": "Cierre de PCA y anticipo de clustering",
+   "detalle": "Se resume que PCA es una herramienta muy usada en estadística aplicada y se anuncia que la próxima sesión trata clustering con dos métodos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1037,
+   "fin_s": 1060
+  }
+ ],
+ "modelo": "haiku"
+}

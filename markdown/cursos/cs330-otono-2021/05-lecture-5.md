@@ -1,0 +1,32 @@
+# Lecture 5
+
+**CS330 — Deep Multi-Task & Meta Learning (Otoño 2021)** · Clase 5 de 18 · 1 h 13 min · [Ver en YouTube](https://www.youtube.com/watch?v=TiGFHzYKFCk)
+
+## Resumen
+
+La clase presenta los métodos de few-shot learning no paramétricos (Siamese networks, matching networks y prototypical networks), que usan un meta-aprendiz paramétrico para construir un clasificador por vecinos en un espacio de embeddings, sin optimización de segundo orden en meta-test. Después muestra un caso de estudio real de feedback automático en código Python y compara las familias de meta-learning por expresividad, consistencia y casos de uso, con aplicaciones en robótica, moléculas, imitation learning y GPT-3.
+
+**Temas:** [Meta-learning, multitarea y transfer](../../temas/meta-learning-multitarea-y-transfer.md) · [Teoría del aprendizaje](../../temas/teoria-del-aprendizaje.md) · [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md)
+
+**Conceptos:** Few-shot learning no paramétrico, Nearest neighbors en espacio de embeddings, Distancia L2 en espacio de píxeles, Siamese networks, Matching networks y clasificación n-way, Prototypical networks, Consistencia y expresividad, Second-order optimization, Feedback automático en código Python, D_train y D_test flexibles (noisy labels, domain shift)
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=TiGFHzYKFCk) | **Logística: entregas, proyecto y tutoriales** | Se repasan las fechas de homework 1 y 2, la encuesta del proyecto, la propuesta final y los tutoriales de variational inference y value-based RL. |
+| [02:14](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=134s) | **Plan de la clase y objetivos de aprendizaje** | Se presentan los temas del día: métodos nonparamétricos, un caso de estudio, un resumen comparativo y ejemplos de aplicaciones, con la implementación en homework 2. |
+| [03:16](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=196s) | **Repaso: black-box y optimization-based meta-learning** | Se recuerda que los métodos black-box usan una red que recibe el training set, mientras que los optimization-based meta-aprenden los parámetros de un proceso de gradient descent, que requiere second-order optimization. |
+| [05:29](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=329s) | **Motivación de los métodos nonparamétricos** | Se plantea la idea de incorporar la estructura de un procedimiento de aprendizaje sin second-order optimization, aprovechando que en meta-test hay pocos datos y los métodos por vecinos funcionan bien. |
+| [07:33](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=453s) | **Distancias en embeddings y redes siamesas** | Se muestra que la distancia L2 en píxeles es una mala métrica, se propone aprender una distancia con redes siamesas que clasifican pares como misma clase o no, y se discuten el número de shots, el label space y el costo al crecer el soporte. |
+| [18:04](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=1084s) | **Matching networks y algoritmo de meta-entrenamiento** | Se pasa de clasificación binaria a n-way classification con nearest neighbors diferenciable sobre embeddings, con un encoder convolucional y un bidirectional LSTM, y se explica la relación con attention y el uso de argmax. |
+| [28:11](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=1691s) | **Prototypical networks: prototipos por clase** | Se promedian los embeddings de cada clase para obtener un prototipo y se clasifica según la distancia a cada prototipo, con una discusión sobre clases heterogéneas y el aprendizaje de representaciones invariantes. |
+| [32:26](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=1946s) | **Resumen de nonparamétricos y extensiones** | Se resume la evolución Siamese, matching y prototypical networks, y se mencionan extensiones como aprender la función de distancia, usar mixturas de prototipos o aplicar message passing. |
+| [33:59](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=2039s) | **Caso de estudio: feedback automático en código Python** | Se describe cómo se usó prototypical networks con un transformer sobre código de estudiantes para dar feedback por rúbrica, con pretrenado, side information y resultados cercanos a los de un TA humano. |
+| [48:14](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=2894s) | **Comparación de familias por computation graph** | Se ven las tres familias como grafos computacionales distintos (black-box, optimization-based y nonparamétricos) y se aclara que los métodos híbridos difuminan esas fronteras. |
+| [56:09](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=3369s) | **Pros, contras e incertidumbre en meta-learning** | Se comparan las ventajas y límites de cada enfoque (expresividad, escalabilidad en k, regresión), se introduce la noción de uncertainty awareness y se responde por qué los métodos nonparamétricos rinden peor con k variable. |
+| [1:00:27](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=3627s) | **Consistencia y robustez ante domain shift** | Se explica que la consistencia depende de que la representación no descarte información y se discute si los métodos nonparamétricos son más robustos al domain shift que los black-box. |
+| [1:02:36](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=3756s) | **Aplicaciones: robótica, moléculas, movimiento e imitation learning** | Se presentan casos de MAML en robots que aprenden a colocar objetos, predicción de propiedades de moléculas y predicción de movimiento humano, y se explica un imitation learning con loss function aprendida. |
+| [1:08:00](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=4080s) | **GPT-3 como meta-learner black-box** | Se interpreta a GPT-3 como un few-shot learner black-box donde el prompt funciona como D_train y se muestran ejemplos de corrección de español y uso de palabras nuevas. |
+| [1:11:04](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=4264s) | **Flexibilidad de D_train y D_test** | Se argumenta que D_train y D_test no tienen que muestrearse igual, lo que permite meta-entrenar con noisy labels, supervisión débil o domain shift, siempre que D_test represente el comportamiento deseado. |
+| [1:13:10](https://www.youtube.com/watch?v=TiGFHzYKFCk&t=4390s) | **Recapitulación y recordatorios de entregas** | Se resumen los métodos nonparamétricos, las propiedades comparadas y las aplicaciones, y se recuerda entregar homework 1 y la encuesta del proyecto el miércoles y la propuesta la semana siguiente. |

@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase de Stanford CS229 (lecture 3) interpreta la regresión lineal de forma probabilística, con un modelo generativo gaussiano y estimación por máxima verosimilitud. A partir de ahí introduce la clasificación binaria con regresión logística y compara métodos de optimización: gradient descent estocástico, batch y el método de Newton.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Modelo generativo de regresión lineal",
+  "Ruido gaussiano y supuestos de independencia (iid)",
+  "Verosimilitud y log-verosimilitud",
+  "Mínimos cuadrados como máxima verosimilitud",
+  "Regresión logística",
+  "Función sigmoide y función link",
+  "Calibración de probabilidades",
+  "Gradiente de la log-verosimilitud logística",
+  "Método de Newton",
+  "Hessiana",
+  "SGD vs batch gradient descent",
+  "Mini-batch y paralelismo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y logística",
+   "detalle": "El profesor presenta los temas de la lección (regresión probabilística, clasificación, regresión logística y Newton) y aclara la dinámica de preguntas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Regresión lineal como modelo generativo",
+   "detalle": "Se plantea el problema de regresión con ruido aditivo y se discuten los supuestos del error: media cero, independencia y varianza constante.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 223,
+   "fin_s": 914
+  },
+  {
+   "inicio": "15:14",
+   "tema": "Gaussiana, notación y distribución condicional",
+   "detalle": "Se justifica por qué aparece la distribución normal para el error, se fija la notación de parámetros frente a condicionamiento y se escribe p(y|x;θ).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 914,
+   "fin_s": 1424
+  },
+  {
+   "inicio": "23:44",
+   "tema": "Verosimilitud y mínimos cuadrados como MLE",
+   "detalle": "Se define la verosimilitud de los datos, se pasa a log-verosimilitud y se muestra que maximizarla equivale a minimizar la suma de cuadrados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1424,
+   "fin_s": 2241
+  },
+  {
+   "inicio": "37:21",
+   "tema": "Clasificación frente a regresión lineal",
+   "detalle": "Se presenta la clasificación binaria con etiquetas 0 y 1 y se explica por qué ajustar una recta a clases discretas da resultados inestables.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2241,
+   "fin_s": 2401
+  },
+  {
+   "inicio": "40:01",
+   "tema": "Regresión logística y función sigmoide",
+   "detalle": "Se define la hipótesis logística con la sigmoide como función link, su rol como suavizado y la interpretación de la salida como probabilidad calibrable.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2401,
+   "fin_s": 2811
+  },
+  {
+   "inicio": "46:51",
+   "tema": "Verosimilitud y log-verosimilitud en clasificación binaria",
+   "detalle": "Se escribe la verosimilitud de las etiquetas binarias con una notación compacta y se obtiene la log-verosimilitud como suma sobre los ejemplos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2811,
+   "fin_s": 3007
+  },
+  {
+   "inicio": "50:07",
+   "tema": "Gradiente logístico: error de predicción por x",
+   "detalle": "Se muestra que la derivada de la log-verosimilitud tiene la misma forma que en regresión lineal: error de predicción multiplicado por cada feature.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3007,
+   "fin_s": 3363
+  },
+  {
+   "inicio": "56:03",
+   "tema": "Método de Newton en una dimensión",
+   "detalle": "Se explica el método de búsqueda de raíces siguiendo la tangente, su convergencia cuadrática y la regla de actualización escalar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3363,
+   "fin_s": 3621
+  },
+  {
+   "inicio": "1:00:21",
+   "tema": "Newton multidimensional, Hessiana y costo",
+   "detalle": "Se generaliza la regla a vectores con la inversa de la Hessiana, sin step size, y se señala que su costo cuadrático en d lo vuelve impráctico en modelos grandes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3621,
+   "fin_s": 3817
+  },
+  {
+   "inicio": "1:03:37",
+   "tema": "Comparación de costos: SGD, batch y Newton",
+   "detalle": "Se comparan costo por iteración y cantidad de pasos necesarios para llegar a un error dado entre SGD, batch gradient descent y Newton.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3817,
+   "fin_s": 4102
+  },
+  {
+   "inicio": "1:08:22",
+   "tema": "Mini-batch y paralelismo de hardware",
+   "detalle": "Se explica que el mini-batch mejora poco la estimación del gradiente, pero se usa porque los GPUs procesan varios ejemplos en paralelo al mismo costo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4102,
+   "fin_s": 4166
+  },
+  {
+   "inicio": "1:09:26",
+   "tema": "Machine learning frente a estadística clásica a gran escala",
+   "detalle": "Se contrasta la estadística clásica, con pocas dimensiones y precisión fina, con el ML moderno de modelos enormes que se resuelven de forma aproximada.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4166,
+   "fin_s": 4227
+  },
+  {
+   "inicio": "1:10:27",
+   "tema": "Robustez de SGD y estabilidad numérica",
+   "detalle": "Se discute la hipótesis de que el ruido de SGD ayuda a evitar mínimos locales y se comenta la tendencia a usar menor precisión numérica como FP8.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4227,
+   "fin_s": 4352
+  },
+  {
+   "inicio": "1:12:32",
+   "tema": "Cierre y adelanto de la próxima clase",
+   "detalle": "Se resume la clase y se anuncia que la próxima sesión verá familias exponenciales, con funciones link más complejas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4352,
+   "fin_s": 4379
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,73 @@
+{
+ "resumen": "Lab de regresión con statsmodels y ModelSpec de ISLP: cómo especificar interacciones, efectos polinómicos y variables cualitativas en la matriz de diseño. Se compara un modelo lineal con uno cuadrático usando ANOVA (test F) y se muestra cómo ModelSpec genera automáticamente las dummies de una variable categórica, como ShelveLoc en el dataset Carseats.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "ModelSpec",
+  "matriz de diseño",
+  "interacción entre variables",
+  "efecto polinómico (poly)",
+  "modelos anidados",
+  "test F y ANOVA (anova_lm)",
+  "estadístico F vs t",
+  "variable cualitativa / categórica",
+  "variables dummy",
+  "aliasing con el intercepto",
+  "residuos vs valores ajustados",
+  "statsmodels"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Interacciones entre variables con ModelSpec",
+   "detalle": "Se especifica una interacción pasando una tupla de columnas (lstat, age), y el modelo multiplica entrada por entrada las variables cuantitativas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Efectos polinómicos con la función poly",
+   "detalle": "Se agrega un término cuadrático para lstat con poly(), que genera dos columnas con coeficientes separados, y se menciona la posibilidad de interactuar el polinomio con age.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 64,
+   "fin_s": 156
+  },
+  {
+   "inicio": "02:36",
+   "tema": "Comparación de modelos anidados con ANOVA",
+   "detalle": "Se usa anova_lm de statsmodels para hacer un test F entre modelos anidados y decidir si pasar de lineal a cuadrático mejora significativamente el ajuste, y se relaciona el F con el t al cuadrado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 156,
+   "fin_s": 219
+  },
+  {
+   "inicio": "03:39",
+   "tema": "Variables cualitativas: dataset Carseats",
+   "detalle": "Se presenta el dataset Carseats para predecir ventas de sillas de auto a partir de variables como el precio de la competencia, el ingreso de la zona y la ubicación en la góndola (ShelveLoc).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 219,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Dummies automáticas y referencia del intercepto",
+   "detalle": "ModelSpec detecta ShelveLoc como categórica (reconocida por Pandas), crea una dummy por nivel y hay que dejar uno afuera porque queda aliased con el intercepto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 314,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Cierre del lab de regresión",
+   "detalle": "Se da por terminado el lab de regresión y se anuncia que la próxima clase será sobre clasificación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 377,
+   "fin_s": 393
+  }
+ ],
+ "modelo": "haiku"
+}

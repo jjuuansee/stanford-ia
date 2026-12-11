@@ -1,0 +1,177 @@
+{
+ "resumen": "La clase presenta el perceptrón como antecedente histórico de la regresión logística y después desarrolla las familias exponenciales, que permiten unificar distintos modelos bajo el marco de los modelos lineales generalizados (GLM). Cierra con la regresión softmax para clasificación multiclase, interpretada como minimización de entropía cruzada.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Perceptrón",
+  "Función escalón vs. sigmoide",
+  "Regla de actualización del perceptrón",
+  "Familia exponencial",
+  "Parámetro natural y log-partition function",
+  "Estadístico suficiente",
+  "Modelo lineal generalizado (GLM)",
+  "Función de respuesta canónica",
+  "Regresión logística como caso de GLM",
+  "Regresión softmax",
+  "Vector one-hot",
+  "Entropía cruzada"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso: PS1 y entregas en Gradescope",
+   "detalle": "Se anuncian la fecha de entrega del problem set 1, la política de late days y cómo subir la parte escrita y la de programación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Perceptrón: función escalón y regla de actualización",
+   "detalle": "Se compara la sigmoide con la función escalón del perceptrón y se muestra que ambos comparten la misma regla de actualización de los pesos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 67,
+   "fin_s": 362
+  },
+  {
+   "inicio": "06:02",
+   "tema": "Perceptrón: interpretación geométrica de la actualización",
+   "detalle": "Se explica que sumar o restar x a theta rota el hiperplano separador para clasificar bien los ejemplos mal clasificados, usando el producto punto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 362,
+   "fin_s": 749
+  },
+  {
+   "inicio": "12:29",
+   "tema": "Perceptrón: historia, limitaciones y entrenamiento",
+   "detalle": "Se explica por qué el perceptrón no se usa hoy en la práctica, la crítica de Minsky sobre sus límites y cómo decidir cuándo detener el entrenamiento.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 749,
+   "fin_s": 873
+  },
+  {
+   "inicio": "14:33",
+   "tema": "Familias exponenciales: definición y componentes",
+   "detalle": "Se presenta la forma general de la PDF con sus términos eta, T(y), b(y) y a(eta), y el rol de la log-partition function como constante de normalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 873,
+   "fin_s": 1318
+  },
+  {
+   "inicio": "21:58",
+   "tema": "Bernoulli como miembro de la familia exponencial",
+   "detalle": "Se reescribe la PDF de Bernoulli en la forma exponencial, se identifican b, T y a, y se obtiene la relación entre eta y phi (función logística).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1318,
+   "fin_s": 1721
+  },
+  {
+   "inicio": "28:41",
+   "tema": "Gaussiana de varianza fija como familia exponencial",
+   "detalle": "Se muestra que la Gaussiana con varianza 1 pertenece a la familia exponencial, con eta igual a la media mu y a(eta) igual a eta cuadrado sobre 2.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1721,
+   "fin_s": 1944
+  },
+  {
+   "inicio": "32:24",
+   "tema": "Propiedades: concavidad, media y varianza",
+   "detalle": "Se explica que la log-verosimilitud es cóncava en eta y que la media y la varianza se obtienen derivando la log-partition function.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1944,
+   "fin_s": 2138
+  },
+  {
+   "inicio": "35:38",
+   "tema": "Modelos lineales generalizados: supuestos de diseño",
+   "detalle": "Se define el GLM con dos supuestos: y condicionada a x pertenece a una familia exponencial y el parámetro natural es theta transpose x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2138,
+   "fin_s": 2561
+  },
+  {
+   "inicio": "42:41",
+   "tema": "GLM: hipótesis como esperanza y entrenamiento por máxima verosimilitud",
+   "detalle": "Se aclara que la predicción es la media de la distribución, que theta es lo que se aprende y que el entrenamiento consiste en maximizar la verosimilitud respecto de theta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2561,
+   "fin_s": 2900
+  },
+  {
+   "inicio": "48:20",
+   "tema": "Regla de actualización común para todos los GLM",
+   "detalle": "Se muestra que la regla theta_j += alpha (y_i - h(x_i)) x_ij es la misma para cualquier distribución de la familia exponencial, cambiando solo h, y se mencionan batch y Newton.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2900,
+   "fin_s": 3118
+  },
+  {
+   "inicio": "51:58",
+   "tema": "Terminología: respuesta canónica y tres parametrizaciones",
+   "detalle": "Se definen la función de respuesta canónica y el link canónico, y se distinguen los parámetros del modelo theta, los naturales eta y los canónicos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3118,
+   "fin_s": 3381
+  },
+  {
+   "inicio": "56:21",
+   "tema": "Regresión logística como caso particular de GLM",
+   "detalle": "Se deduce que la función logística aparece de forma natural al elegir Bernoulli como distribución de la salida, en lugar de introducirla de manera ad hoc.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3381,
+   "fin_s": 3514
+  },
+  {
+   "inicio": "58:34",
+   "tema": "Elección de la distribución según el tipo de tarea",
+   "detalle": "Se responde que la distribución depende del problema: Gaussiana para valores reales, Bernoulli para binarios y Poisson para conteos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3514,
+   "fin_s": 3609
+  },
+  {
+   "inicio": "1:00:09",
+   "tema": "Visualización de supuestos en regresión y clasificación",
+   "detalle": "Se ilustra el proceso generativo asumido: un modelo lineal define la media o la probabilidad para cada x, y el entrenamiento busca el theta más probable para los datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3609,
+   "fin_s": 4077
+  },
+  {
+   "inicio": "1:07:57",
+   "tema": "Softmax: one-hot y un vector de parámetros por clase",
+   "detalle": "Se plantea la clasificación multiclase con etiquetas one-hot y un vector theta por clase, generalizando la regresión logística.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4077,
+   "fin_s": 4373
+  },
+  {
+   "inicio": "1:12:53",
+   "tema": "Softmax: hiperplanos por clase y scores lineales",
+   "detalle": "Se muestra cómo cada clase tiene su hiperplano y cómo se calculan los logits theta_k transpose x para un ejemplo nuevo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4373,
+   "fin_s": 4576
+  },
+  {
+   "inicio": "1:16:16",
+   "tema": "Softmax: exponenciación y normalización a probabilidades",
+   "detalle": "Se transforman los logits en una distribución de probabilidad mediante exponenciación y normalización, obteniendo la salida del hipótesis.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4576,
+   "fin_s": 4739
+  },
+  {
+   "inicio": "1:18:59",
+   "tema": "Entropía cruzada como función de pérdida en softmax",
+   "detalle": "Se plantea minimizar la entropía cruzada entre la distribución one-hot y la predicha, lo que lleva a la pérdida menos log de la probabilidad de la clase correcta, y se cierra con preguntas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4739,
+   "fin_s": 4922
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

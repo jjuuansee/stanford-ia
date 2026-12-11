@@ -1,0 +1,130 @@
+{
+ "resumen": "Charla de Stanford sobre el diseño de aceleradores de hardware para inferencia de redes neuronales, desde la perspectiva del usuario, con foco en FPGA y ASIC. El expositor repasa su trayectoria desde Tsinghua y Microsoft Research Asia hasta la adquisición de su empresa por Xilinx. Luego presenta trabajos de investigación sobre interrupciones en robótica, reconfiguración en la nube, tolerancia a fallos y seguridad de pesos en memorias no volátiles.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Seguridad, interpretabilidad y robustez",
+  "IA aplicada (salud, ciencia, robótica)",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Inferencia en hardware dedicado",
+  "FPGA vs. ASIC vs. GPU",
+  "Cuantización a 8 bits",
+  "Pruning y matrices dispersas",
+  "Compilador a DPU (ISA)",
+  "Eficiencia energética (TOPS/W)",
+  "Interrupciones con instrucciones virtuales",
+  "Reconfiguración dinámica de FPGA",
+  "Bit flips y tolerancia a fallos",
+  "NAS para robustez",
+  "Memorias no volátiles (RRAM)",
+  "Cifrado selectivo de pesos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:10",
+   "tema": "Contexto de la era de la IA y mercado de hardware",
+   "detalle": "Se plantea que la IA redefine el hardware hacia diseños guiados por aplicación y se estima el enorme volumen de mercado de chips embebidos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 10,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Trayectoria del expositor y primeros aceleradores FPGA",
+   "detalle": "Cuenta su paso por EDA, Microsoft Research Asia con FPGA para ranking y el inicio de su línea de investigación en Tsinghua.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 319,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Por qué enfocarse en inferencia y no en entrenamiento",
+   "detalle": "Explica que la GPU domina el entrenamiento con multiplicaciones densas, mientras que la inferencia ofrece oportunidades por consumo y latencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 384,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Tres palancas para mejorar la eficiencia energética",
+   "detalle": "Define el rendimiento pico, la utilización de los núcleos y la reducción de carga de trabajo como claves para un motor de inferencia eficiente.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 508,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Flujo completo: compresión, compilador y DPU",
+   "detalle": "Describe el flujo que integra pruning y cuantización, un compilador desde Caffe o TensorFlow y un procesador DPU con ISA propia en FPGA.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 666,
+   "fin_s": 976
+  },
+  {
+   "inicio": "16:16",
+   "tema": "Aplicaciones objetivo y adquisición por Xilinx",
+   "detalle": "Menciona las aplicaciones de ciudades inteligentes, data center y asistencia de conducción, y cómo la empresa fue adquirida por Xilinx.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 976,
+   "fin_s": 1161
+  },
+  {
+   "inicio": "19:21",
+   "tema": "Relevamiento de aceleradores: potencia vs. GOPS",
+   "detalle": "Muestra un gráfico comparativo de ASIC, FPGA y GPU, y analiza cuántos TOPS/W se logran según el rango de potencia del dispositivo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1161,
+   "fin_s": 1383
+  },
+  {
+   "inicio": "23:03",
+   "tema": "Panorama de chips de IA: empresas y edge",
+   "detalle": "Revisa el mercado de chips de IA con gigantes tecnológicos, startups y proveedores de IP, y propone el edge y las estaciones base 5G como oportunidad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1383,
+   "fin_s": 1632
+  },
+  {
+   "inicio": "27:12",
+   "tema": "Robótica móvil: interrupciones en aceleradores CNN",
+   "detalle": "Presenta cómo permitir interrupciones entre tareas CNN en un mismo acelerador usando instrucciones virtuales para odometría y reconocimiento de lugar.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1632,
+   "fin_s": 2019
+  },
+  {
+   "inicio": "33:39",
+   "tema": "Compartición de recursos y reconfiguración en la nube",
+   "detalle": "Propone dividir FPGA en núcleos más chicos y separar el compilador en etapa estática y dinámica para reducir el costo de reconfiguración.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2019,
+   "fin_s": 2395
+  },
+  {
+   "inicio": "39:55",
+   "tema": "Tolerancia a fallos por radiación y NAS",
+   "detalle": "Muestra que pocos bit flips en parámetros clave degradan la precisión y explora arquitecturas más robustas usando búsqueda de arquitectura neuronal.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2395,
+   "fin_s": 2772
+  },
+  {
+   "inicio": "46:12",
+   "tema": "Protección de pesos en memorias no volátiles",
+   "detalle": "Plantea que las RRAM guardan los pesos tras apagar el equipo, por lo que propone cifrar solo los pesos más importantes mediante perturbaciones sutiles.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2772,
+   "fin_s": 3117
+  },
+  {
+   "inicio": "51:57",
+   "tema": "Preguntas sobre claves, bit flips y configuración",
+   "detalle": "En el cierre se discuten dónde guardar la clave, la posible reconstrucción de pesos a partir de gradientes y cómo mitigar bit flips en FPGA y memorias SRAM.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3117,
+   "fin_s": 3495
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

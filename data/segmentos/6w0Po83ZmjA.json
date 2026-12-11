@@ -1,0 +1,162 @@
+{
+ "resumen": "Andrew Ng conversa con Chris Manning (Stanford) sobre la evolución del procesamiento de lenguaje natural, desde los sistemas basados en reglas y la estadística clásica hasta los word embeddings, los transformers y los grandes modelos de lenguaje. También repasan cómo prompting y fine-tuning cambiaron la forma de usar estos modelos y qué formación conviene tener para entrar al campo.",
+ "temas": [
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "NLP (procesamiento de lenguaje natural)",
+  "Sistemas basados en reglas",
+  "Modelos estadísticos sobre corpus",
+  "Word embeddings (GloVe)",
+  "Aprendizaje autosupervisado",
+  "Transformer",
+  "Predicción de la siguiente palabra",
+  "Fine-tuning de modelos de lenguaje",
+  "Prompting e instruction following",
+  "Inductive bias",
+  "Eficiencia de datos frente al aprendizaje humano",
+  "Diferenciación automática"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los invitados y su trayectoria",
+   "detalle": "Andrew Ng presenta a Chris Manning como profesor de Stanford y el investigador más citado en NLP.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 41
+  },
+  {
+   "inicio": "00:41",
+   "tema": "De la lingüística al aprendizaje automático",
+   "detalle": "Manning cuenta cómo pasó de estudiar sintaxis a usar machine learning, incluyendo su tesis de pregrado sobre el aprendizaje de verbos en pasado con árboles de decisión C4.5.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 41,
+   "fin_s": 235
+  },
+  {
+   "inicio": "03:55",
+   "tema": "Primeros años de NLP: reglas y corpus digitales",
+   "detalle": "Explica que el NLP de los noventa era de reglas lógicas y que la aparición de textos digitales abrió el camino a un enfoque empírico basado en datos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 235,
+   "fin_s": 400
+  },
+  {
+   "inicio": "06:40",
+   "tema": "Qué es NLP y sus aplicaciones",
+   "detalle": "Define NLP como hacer cosas inteligentes con lenguaje humano y repasa tareas como traducción, question answering, resumen y búsqueda web y de e-commerce.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 400,
+   "fin_s": 621
+  },
+  {
+   "inicio": "10:21",
+   "tema": "Sistemas basados en reglas y el giro estadístico",
+   "detalle": "Ejemplifica las reglas gramaticales y de desambiguación de la época y cómo el cálculo de estadísticas sobre texto llevó a modelos de machine learning en los 90 y 2000.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 621,
+   "fin_s": 750
+  },
+  {
+   "inicio": "12:30",
+   "tema": "Llegada del deep learning al NLP",
+   "detalle": "Manning relata cómo, alrededor de 2010, su grupo empezó a aplicar redes neuronales a NLP, con resistencia inicial de la comunidad.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 750,
+   "fin_s": 880
+  },
+  {
+   "inicio": "14:40",
+   "tema": "Dos etapas del deep learning en NLP",
+   "detalle": "Describe la primera etapa, hasta 2018, en la que las redes neuronales reemplazaban modelos clásicos en las mismas tareas, y el cambio de paradigma que trajeron los modelos autosupervisados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 880,
+   "fin_s": 974
+  },
+  {
+   "inicio": "16:14",
+   "tema": "Word embeddings y el trabajo GloVe",
+   "detalle": "Ng y Manning destacan cómo los vectores de palabras aprenden significado y analogías simplemente prediciendo palabras en contexto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 974,
+   "fin_s": 1166
+  },
+  {
+   "inicio": "19:26",
+   "tema": "Transformers y predicción de la siguiente palabra",
+   "detalle": "Manning explica que la arquitectura transformer escala bien en GPUs y que predecir la siguiente palabra obliga al modelo a aprender estructura sintáctica y conocimiento del mundo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1166,
+   "fin_s": 1300
+  },
+  {
+   "inicio": "21:40",
+   "tema": "¿Predecir la siguiente palabra es AI-complete?",
+   "detalle": "Debaten si el concepto de tarea AI-complete aplica a la predicción de palabras y Manning sostiene que el lenguaje se acerca bastante a la universalidad, aunque no del todo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1300,
+   "fin_s": 1461
+  },
+  {
+   "inicio": "24:21",
+   "tema": "Preentrenamiento y fine-tuning de modelos grandes",
+   "detalle": "Describe el proceso en dos etapas: preentrenar con predicción de palabras y luego ajustar el modelo con pocos ejemplos etiquetados para una tarea específica.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1461,
+   "fin_s": 1558
+  },
+  {
+   "inicio": "25:58",
+   "tema": "Prompting como alternativa al fine-tuning",
+   "detalle": "Manning comenta que ahora se puede pedir una tarea en lenguaje natural sin reentrenar, y se pregunta si el prompt engineering es un camino duradero o un parche temporal.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1558,
+   "fin_s": 1848
+  },
+  {
+   "inicio": "30:48",
+   "tema": "Reglas explícitas frente a aprendizaje desde datos",
+   "detalle": "Discuten si el futuro del NLP tendrá restricciones explícitas o solo datos y escala, y Manning defiende que hay lugar para modelos con más estructura o inductive bias.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1848,
+   "fin_s": 2115
+  },
+  {
+   "inicio": "35:15",
+   "tema": "Transformers descubren la estructura del lenguaje",
+   "detalle": "Manning muestra que los modelos aprenden por sí solos nociones como sujeto y objeto, aunque nunca se les enseñaron explícitamente, y que pueden inspeccionarse para verlo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2115,
+   "fin_s": 2181
+  },
+  {
+   "inicio": "36:21",
+   "tema": "Consejos para entrar en machine learning",
+   "detalle": "Manning destaca lo buen momento que es para empezar y recomienda bases de machine learning, conocer transformers y entender el lenguaje humano.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2181,
+   "fin_s": 2345
+  },
+  {
+   "inicio": "39:05",
+   "tema": "Entrar al campo desde otras disciplinas",
+   "detalle": "Hablan de cómo personas de otras áreas pueden aprender ML con buenos paquetes de software y qué nivel de cálculo y matemática hace falta para ir más a fondo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2345,
+   "fin_s": 2579
+  },
+  {
+   "inicio": "42:59",
+   "tema": "Diferenciación automática, abstracciones y cierre",
+   "detalle": "Comparan calcular derivadas a mano con frameworks como PyTorch, reflexionan sobre cuándo conviene entender lo que hay debajo de las abstracciones y cierran la charla.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2579,
+   "fin_s": 2848
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

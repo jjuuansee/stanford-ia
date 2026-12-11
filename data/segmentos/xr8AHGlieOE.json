@@ -1,0 +1,178 @@
+{
+ "resumen": "La charla de Tatsu Hashimoto en CS221 (Stanford) explica por qué los modelos de machine learning fallan cuando los datos de test difieren de los de entrenamiento. Repasa tres grandes problemas: discriminación contra minorías, vulnerabilidad a adversarial examples y falta de comprensión por shortcut learning. Cierra con enfoques para generalizar bajo distribution shift, como reweighting, domain adaptation y optimización minimax.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía",
+  "Teoría del aprendizaje",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "distribution shift",
+  "covariate shift",
+  "label shift",
+  "concept drift",
+  "sesgo contra minorías",
+  "adversarial examples",
+  "features no robustas",
+  "adversarial training",
+  "shortcut learning",
+  "reweighting",
+  "domain adaptation",
+  "optimización minimax"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y contexto de la charla",
+   "detalle": "Se presenta a Tatsu Hashimoto y se introduce el tema de robustez en machine learning como un problema central en los despliegues reales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Progreso del ML y el problema del distribution shift",
+   "detalle": "Se muestran los avances en reconocimiento de imágenes y NLP y se plantea que los modelos fallan cuando el test no se parece al entrenamiento, presentando tres clases de problemas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 100,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Sesgos de dependency parsing contra African-American English",
+   "detalle": "Se explica la tarea de dependency parsing y el estudio de Blodgett (2016), que muestra una brecha de unos 14 puntos de LAS entre inglés estándar y AAE.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 258,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Sesgos en video captioning y reconocimiento facial",
+   "detalle": "Se muestran peores tasas de error en voces femeninas y de acentos escoceses en captioning de YouTube, y el estudio Gender Shades con peor desempeño en mujeres de piel oscura.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 507,
+   "fin_s": 787
+  },
+  {
+   "inicio": "13:07",
+   "tema": "Identificación de idioma y daños representacionales",
+   "detalle": "Se analizan errores de language identification que no reconocen el AAE como inglés y se distinguen daños representacionales, de utilidad y el beneficio económico desigual.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 787,
+   "fin_s": 1011
+  },
+  {
+   "inicio": "16:51",
+   "tema": "Preguntas sobre fairness: datos balanceados y auditoría",
+   "detalle": "Se responde que el dataset perfectamente balanceado no existe, que hay que diseñar modelos que funcionen en grupos chicos, y cómo auditar modelos y elegir subpoblaciones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1011,
+   "fin_s": 1301
+  },
+  {
+   "inicio": "21:41",
+   "tema": "Adversarial examples: ejemplos y por qué ocurren",
+   "detalle": "Se muestran perturbaciones imperceptibles que cambian la predicción (panda a gibbon, stickers en señales de tránsito) y la hipótesis de que el modelo usa features no robustas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1301,
+   "fin_s": 1651
+  },
+  {
+   "inicio": "27:31",
+   "tema": "Preguntas sobre adversarial: features no robustas y adversarial training",
+   "detalle": "Se discute por qué un ejemplo se clasifica de cierta forma, la definición ad hoc de feature robusta, el adversarial training y los ataques white-box en sistemas como autos autónomos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1651,
+   "fin_s": 2060
+  },
+  {
+   "inicio": "34:20",
+   "tema": "Shortcut learning y falta de comprensión",
+   "detalle": "Se define el shortcut learning como usar atajos del entrenamiento en vez del razonamiento real, y se cuenta la historia del tanque como advertencia.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2060,
+   "fin_s": 2281
+  },
+  {
+   "inicio": "38:01",
+   "tema": "Ejemplos de shortcuts en imágenes y medicina",
+   "detalle": "Se revisan casos de iris con mascara, el concurso de pesca de Kaggle con el barco como atajo, marcas quirúrgicas, reglas en rayos X y el hospital como atajo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2281,
+   "fin_s": 2600
+  },
+  {
+   "inicio": "43:20",
+   "tema": "Shortcuts en datasets: watermarks y entailment",
+   "detalle": "Se muestran el watermark en las imágenes de caballos de Pascal VOC y los sesgos de negación y hypothesis-only en el dataset de entailment de NLP.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2600,
+   "fin_s": 2887
+  },
+  {
+   "inicio": "48:07",
+   "tema": "Preguntas sobre capacidad, interpretabilidad y active learning",
+   "detalle": "Se debate si modelos más grandes evitan mejor los shortcuts, cómo usar atribución de features (Shapley) y si el active learning ayuda a corregir sesgos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2887,
+   "fin_s": 3422
+  },
+  {
+   "inicio": "57:02",
+   "tema": "Breakout: ¿las fallas son inevitables y los humanos son robustos?",
+   "detalle": "Se propone a los estudiantes discutir en grupos si la fragilidad es inevitable y qué hace robustos a los humanos frente a las máquinas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3422,
+   "fin_s": 3487
+  },
+  {
+   "inicio": "58:07",
+   "tema": "Tipos de distribution shift: covariate, label y concept drift",
+   "detalle": "Se definen tres tipos de cambio de distribución con ejemplos de reconocimiento facial y se explica cuándo el problema es tratable.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3487,
+   "fin_s": 3609
+  },
+  {
+   "inicio": "1:00:09",
+   "tema": "Domain adaptation con datos no etiquetados",
+   "detalle": "Se presentan unsupervised y supervised domain adaptation usando MNIST y SVHN, y la idea de generalizar al test con datos de la distribución objetivo sin etiquetas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3609,
+   "fin_s": 3763
+  },
+  {
+   "inicio": "1:02:43",
+   "tema": "Reweighting y el problema de la falta de overlap",
+   "detalle": "Se explica reponderar los datos por su probabilidad de aparición y por qué los pesos explotan cuando no hay solapamiento entre train y test.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3763,
+   "fin_s": 3921
+  },
+  {
+   "inicio": "1:05:21",
+   "tema": "Distancias entre dominios y redes para adaptación",
+   "detalle": "Se presenta la cota de error con distancia entre dominios, por qué suele ser vacía en la práctica y cómo las redes adversariales aprenden representaciones indistinguibles entre dominios.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3921,
+   "fin_s": 4049
+  },
+  {
+   "inicio": "1:07:29",
+   "tema": "Optimización minimax sobre conjuntos de distribuciones",
+   "detalle": "Se describe entrenar para el peor caso dentro de un conjunto de posibles distribuciones de test, con sus límites por conjuntos muy chicos o muy grandes, y su aplicación a fairness, adversarios y shortcuts.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4049,
+   "fin_s": 4204
+  },
+  {
+   "inicio": "1:10:04",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "Se cierra la charla, se agradece al orador y se invita a estudiar los problemas abiertos de robustez.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4204,
+   "fin_s": 4264
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

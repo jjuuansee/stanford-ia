@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase de CS224N (Stanford, primavera 2024) trata dos usos de los language models: razonar en dominios como matemática y razonamiento espacial, y actuar como agentes en entornos con instrucciones en lenguaje natural. Repasa técnicas de prompting como chain of thought y self-consistency, la distilación de razonamiento (Orca) y el self-training sobre rationales. También presenta evaluaciones contrafactuales que cuestionan si ese razonamiento es real o memorización, y cierra con benchmarks de agentes web y la brecha que todavía los separa de los humanos.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "chain of thought prompting",
+  "self-consistency",
+  "least-to-most prompting",
+  "distilación de razonamiento (Orca)",
+  "REST (reinforced self-training)",
+  "faithfulness de los rationales",
+  "evaluación contrafactual y memorización",
+  "agentes basados en lenguaje (language-conditioned policies)",
+  "modelado de trayectorias como causal LM",
+  "relabeling iterativo de trayectorias",
+  "benchmarks MiniWoB, WebArena y WebLINX",
+  "modelos visión-lenguaje (LLaVA, Pix2Struct)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: razonamiento y agentes con LLMs",
+   "detalle": "Se presentan los dos temas de la clase, razonamiento y agentes, y se aclara que gran parte del contenido es investigación reciente con muchas preguntas abiertas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Tipos de razonamiento: deductivo, inductivo y abductivo",
+   "detalle": "Se define el razonamiento con ejemplos de cada tipo y se distingue entre formal e informal, usando el informal deductivo como foco de la clase.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 35,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Prompting para razonar: chain of thought y self-consistency",
+   "detalle": "Se explica chain of thought con ejemplos in-context y el prompt de 'let's think step by step', y luego self-consistency con votación mayoritaria sobre varios rationales, comparada con ensembling.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 223,
+   "fin_s": 409
+  },
+  {
+   "inicio": "06:49",
+   "tema": "Descomposición en subproblemas: least-to-most prompting",
+   "detalle": "Se muestra cómo dividir un problema en sub-preguntas, resolverlas en orden y generalizar de pocos pasos de razonamiento a muchos más.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 409,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Distilación de razonamiento con Orca",
+   "detalle": "Se entrena un LLaMA de 13B con explicaciones paso a paso que produce GPT-4 sobre instrucciones de FLAN-v2, y se compara con Vicuna y ChatGPT en BigBench-Hard.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 605,
+   "fin_s": 994
+  },
+  {
+   "inicio": "16:34",
+   "tema": "Self-training con rationales: REST",
+   "detalle": "Se alternan generar rationales, filtrarlos por respuesta correcta y hacer fine-tuning iterativo, con mejoras en GSM8K y Math que superan a rationales humanas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 994,
+   "fin_s": 1221
+  },
+  {
+   "inicio": "20:21",
+   "tema": "Fidelidad de los rationales de chain of thought",
+   "detalle": "Se prueba si la respuesta depende realmente del rationale mediante early exit y corrupción de pasos, lo que sugiere que en algunos datasets son explicaciones post-hoc.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1221,
+   "fin_s": 1502
+  },
+  {
+   "inicio": "25:02",
+   "tema": "Contrafactuales: base 9, lógica y analogías",
+   "detalle": "Se evalúa si el rendimiento se mantiene al cambiar la base aritmética, la lógica o el alfabeto de las analogías, y se observa caída en modelos pero no en humanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1502,
+   "fin_s": 1819
+  },
+  {
+   "inicio": "30:19",
+   "tema": "Agentes: definición, terminología y aplicaciones",
+   "detalle": "Se define el agente como una red que recibe observaciones y una instrucción y emite acciones, con ejemplos de navegación web, asistentes, programación y automatización de UI.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1819,
+   "fin_s": 2044
+  },
+  {
+   "inicio": "34:04",
+   "tema": "Antecedentes pre-LLM: parsing, planes y RL",
+   "detalle": "Se repasan tres enfoques previos a los LLMs: semantic parsing de instrucciones a formas lógicas, aprendizaje de planes ejecutables y reinforcement learning directo sobre acciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2044,
+   "fin_s": 2329
+  },
+  {
+   "inicio": "38:49",
+   "tema": "Agentes como modelado generativo de trayectorias",
+   "detalle": "Se factoriza la probabilidad de una trayectoria en dinámica del entorno y política del agente, y se propone usar un LM autorregresivo que prediga la siguiente acción, con prompting en loop.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2329,
+   "fin_s": 2582
+  },
+  {
+   "inicio": "43:02",
+   "tema": "Benchmarks de agentes: MiniWoB, WebArena y WebLINX",
+   "detalle": "Se describen los entornos de evaluación, desde sandboxes simples de navegador hasta sitios con multi-tab y datos de interacciones reales con la posibilidad de consultar al usuario.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2582,
+   "fin_s": 2805
+  },
+  {
+   "inicio": "46:45",
+   "tema": "Generación de datos sintéticos para entrenar agentes",
+   "detalle": "Se explora el entorno con un agente aleatorio, se usa un segundo LM para describir las trayectorias y relabelarlas iterativamente, y se usan esos ejemplos como demostraciones in-context con mejora de 13 puntos en MiniWoB.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2805,
+   "fin_s": 3221
+  },
+  {
+   "inicio": "53:41",
+   "tema": "Modelos visión-lenguaje para agentes: LLaVA y Pix2Struct",
+   "detalle": "Se presentan agentes que leen screenshots en lugar de HTML, con LLaVA entrenado con datos de GPT-4 y Pix2Struct con un objetivo de preentrenamiento que predice HTML de parches enmascarados.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3221,
+   "fin_s": 3445
+  },
+  {
+   "inicio": "57:25",
+   "tema": "Brecha de prompting y errores típicos de agentes",
+   "detalle": "Se muestra que el rendimiento cae al aumentar el horizonte de acciones y que los errores son triviales, como escribir el email en el campo de contraseña o repetir búsquedas, con una gran distancia respecto de los humanos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3445,
+   "fin_s": 3634
+  },
+  {
+   "inicio": "60:34",
+   "tema": "Recap de la clase y preguntas finales",
+   "detalle": "Se resumen las técnicas de razonamiento, sus límites contrafactuales y el estado de los agentes, y se cierra con la invitación a explorar estos temas en los proyectos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3634,
+   "fin_s": 3822
+  }
+ ],
+ "modelo": "haiku"
+}

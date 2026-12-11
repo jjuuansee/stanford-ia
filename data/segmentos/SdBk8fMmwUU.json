@@ -1,0 +1,106 @@
+{
+ "resumen": "El video explica cómo generar moléculas válidas, realistas y optimizadas para una propiedad, como la drug-likeness, usando generación secuencial de grafos. Presenta el método GCPN, que combina una GNN para decidir las acciones, reinforcement learning para dirigir la generación hacia el objetivo y aprendizaje supervisado para imitar moléculas reales. Lo compara con GraphRNN y cierra con resultados y posibles aplicaciones a otros tipos de grafos.",
+ "temas": [
+  "Grafos y GNNs",
+  "Aprendizaje por refuerzo y control",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "Generación de moléculas tipo fármaco",
+  "GCPN (Graph Convolutional Policy Network)",
+  "Reinforcement learning sobre grafos",
+  "Función objetivo como caja negra",
+  "Validez química",
+  "Recompensa instantánea y recompensa final",
+  "GraphRNN vs. GNN para elegir acciones",
+  "Embeddings de nodos y predicción de enlaces",
+  "Entrenamiento supervisado + policy gradient",
+  "Propiedades logP y QED",
+  "Completado de moléculas parciales",
+  "Generación secuencial de grafos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: generar moléculas tipo fármaco con grafos",
+   "detalle": "Se plantea la pregunta de si un modelo puede generar moléculas válidas, realistas y que optimicen una propiedad.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Requisitos: validez, realismo y propiedad objetivo",
+   "detalle": "Se define que las moléculas deben cumplir las reglas de la química, parecerse a fármacos reales y optimizar propiedades como la solubilidad.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 35,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "GCPN: optimizar un objetivo tipo caja negra",
+   "detalle": "Se presenta el método GCPN y el problema de generar grafos que maximicen un criterio que solo se consulta como caja negra.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 65,
+   "fin_s": 251
+  },
+  {
+   "inicio": "04:11",
+   "tema": "GCPN vs. GraphRNN: GNN frente a estado oculto",
+   "detalle": "Se comparan ambos modelos secuenciales: GCPN usa una GNN para decidir acciones y GraphRNN usa el estado oculto de una RNN, con más expresividad pero más costo en GCPN.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 251,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "Embeddings de nodos y pasos del pipeline GCPN",
+   "detalle": "Se explica cómo se embeben los nodos del grafo parcial, se predicen enlaces para el nuevo nodo y se verifica la validez química de cada acción.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 379,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Recompensas por paso y recompensa final",
+   "detalle": "Se define una recompensa pequeña por cada acción válida y una recompensa grande al final según la calidad de la molécula.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 475,
+   "fin_s": 536
+  },
+  {
+   "inicio": "08:56",
+   "tema": "Entrenamiento en dos etapas: supervisado y policy gradient",
+   "detalle": "Primero se entrena la política imitando grafos reales para aprender química y después se optimiza la recompensa con policy gradient.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 536,
+   "fin_s": 633
+  },
+  {
+   "inicio": "10:33",
+   "tema": "Resultados: moléculas optimizadas y completadas",
+   "detalle": "Se muestran moléculas que optimizan logP y QED, y ejemplos de completar estructuras parciales para mejorar la solubilidad.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 633,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "Resumen: generación secuencial con estado implícito y explícito",
+   "detalle": "Se resume que en GraphRNN el estado es implícito en la RNN y en GCPN es explícito, calculado sobre el grafo intermedio.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 699,
+   "fin_s": 792
+  },
+  {
+   "inicio": "13:12",
+   "tema": "Otras aplicaciones: mapas, ciudades y materiales",
+   "detalle": "Se propone extender la generación de grafos optimizados a redes de caminos, ciudades, materiales y otras propiedades.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 792,
+   "fin_s": 815
+  }
+ ],
+ "modelo": "haiku"
+}

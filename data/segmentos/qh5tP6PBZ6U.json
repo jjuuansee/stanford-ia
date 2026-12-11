@@ -1,0 +1,115 @@
+{
+ "resumen": "Clase de Stanford CS329Z sobre arquitecturas de memoria para agentes. Se repasan los tipos de memoria (working, episodic, semantic, procedural), distintas formas de almacenarla (file system, bases de datos, knowledge graphs) y cuatro patrones de arquitectura (Voyager, MemGPT, generative agents, memory maintenance), junto con benchmarks y desafíos abiertos.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "working memory",
+  "episodic memory",
+  "semantic memory",
+  "procedural memory",
+  "parametric vs context memory",
+  "skill library (Voyager)",
+  "Agent Workflow Memory",
+  "MemGPT",
+  "tiered memory hierarchy",
+  "reflection",
+  "sleep-time compute",
+  "knowledge graph (Zep, Mem0)",
+  "MemoryArena"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y ejemplos motivadores",
+   "detalle": "Se presentan casos donde la falta o mal uso de memoria hace fallar a un agente y se plantean los objetivos y el temario de la clase.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Por qué importa la memoria en agentes",
+   "detalle": "Se describen la pérdida de procedimientos, conocimiento y progreso sin memoria, y los beneficios de personalización, aprendizaje de la experiencia y statefulness.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 157,
+   "fin_s": 406
+  },
+  {
+   "inicio": "06:46",
+   "tema": "Tipos de memoria según CoALA",
+   "detalle": "Se explican working, episodic, semantic y procedural memory, con preguntas sobre su relación con el contexto, RAG y los context windows largos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 406,
+   "fin_s": 1020
+  },
+  {
+   "inicio": "17:00",
+   "tema": "Memoria paramétrica vs. en contexto",
+   "detalle": "Se distingue la información guardada en los pesos del modelo de la que se agrega al context window, y cuándo conviene cada una.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1020,
+   "fin_s": 1257
+  },
+  {
+   "inicio": "20:57",
+   "tema": "Qué, cuándo y cómo almacenar memoria",
+   "detalle": "Se plantean las preguntas clave de diseño y se comparan file system, bases de datos y knowledge graphs como sustrato de memoria.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1257,
+   "fin_s": 1883
+  },
+  {
+   "inicio": "31:23",
+   "tema": "Patrón 1: aprender procedimientos (Voyager, AWM)",
+   "detalle": "Se ven Voyager con su skill library, Agent Workflow Memory y los skill files como memoria procedural, y su limitación en entornos dinámicos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1883,
+   "fin_s": 2641
+  },
+  {
+   "inicio": "44:01",
+   "tema": "Patrón 2: jerarquía de memoria con MemGPT",
+   "detalle": "Se explica cómo MemGPT le da al LLM herramientas para gestionar working context, recall y archival storage, más la variante MemoryOS.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2641,
+   "fin_s": 3262
+  },
+  {
+   "inicio": "54:22",
+   "tema": "Patrón 3: consolidación reflexiva (generative agents)",
+   "detalle": "Se retoma la reflection y se muestra cómo los generative agents guardan observaciones y reflexiones en un memory stream.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3262,
+   "fin_s": 3482
+  },
+  {
+   "inicio": "58:02",
+   "tema": "Patrón 4: mantenimiento (sleep-time, A-Mem, Mem0)",
+   "detalle": "Se presentan sleep-time compute y los sistemas A-Mem y Mem0 que mantienen y actualizan la memoria con agentes o workflows dedicados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3482,
+   "fin_s": 4014
+  },
+  {
+   "inicio": "1:06:54",
+   "tema": "Benchmarks de memoria para agentes",
+   "detalle": "Se repasan LoCoMo, PersonaMem, LongMemEval y MemoryArena según criterios de realismo, contexto largo, dificultad y verificabilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4014,
+   "fin_s": 4459
+  },
+  {
+   "inicio": "1:14:19",
+   "tema": "Desafíos: qué recordar, confianza y personalización",
+   "detalle": "Se discuten qué recordar u olvidar, memorias envenenadas, privacidad y el problema de la sobrepersonalización, y se cierra la clase.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4459,
+   "fin_s": 4735
+  }
+ ],
+ "modelo": "sonnet"
+}

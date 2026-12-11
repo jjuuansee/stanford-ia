@@ -1,0 +1,145 @@
+{
+ "resumen": "Andrew Brown, investigador de GenAI en Meta, explica cómo se entrenó Movie Gen, un modelo de 30.000 millones de parámetros para generar video HD con audio sincronizado. La charla recorre la representación latente con un autoencoder temporal, el objetivo de flow matching, una arquitectura tipo Llama 3 sin modificaciones grandes, el pipeline de datos y las scaling laws. Cierra con limitaciones del modelo y preguntas del público.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Transformers y atención",
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Text-to-video",
+  "Autoencoder temporal (TAE) y compresión latente 8x",
+  "Flow matching",
+  "Tokens de video y patchify",
+  "Cross-attention para condicionar texto",
+  "Adaptive layer norm para el timestep",
+  "Atención bidireccional sin máscara causal",
+  "Pipeline de filtrado y resampling de datos",
+  "Captions generados con Llama 3",
+  "Scaling laws y modality independence",
+  "Pérdidas adversariales en el VAE (VQGAN)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y demos de text-to-video",
+   "detalle": "Andrew Brown se presenta como investigador de Meta GenAI y muestra ejemplos de video generado de alta calidad, con física y edición de video.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Contexto histórico: de GAN Dissection a los transformers",
+   "detalle": "Cuenta cómo el paper GAN Dissection le marcó el camino en el PhD y cómo el campo pasó de arquitecturas especializadas a transformers, con difusión en 2022 y unificación en 2024.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 222,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Movie Gen: modelo y objetivos de la charla",
+   "detalle": "Presenta Movie Gen como una familia de modelos fundacionales de 1080p con audio, centrada en el modelo de texto a video de 30.000 millones de parámetros, y plantea el plan en tres partes: representación, objetivo y arquitectura.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 479,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Representación latente con autoencoder temporal",
+   "detalle": "Compara texto con media, explica por qué modelar píxeles es inviable y cómo un TAE VAE comprime el video 8x en espacio y tiempo para que el transformer trabaje sobre latentes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 640,
+   "fin_s": 1175
+  },
+  {
+   "inicio": "19:35",
+   "tema": "Flow matching como objetivo de entrenamiento",
+   "detalle": "Explica flow matching como generalización de difusión: interpolación lineal entre dato y ruido, predicción de velocidad con MSE y muestreo con un solver ODE.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1175,
+   "fin_s": 1492
+  },
+  {
+   "inicio": "24:52",
+   "tema": "Arquitectura: Llama 3 adaptada a video",
+   "detalle": "Describe el uso de la arquitectura Llama 3 sin preentrenar, con tres cambios: cross-attention para texto, adaptive layer norm para el timestep y atención bidireccional.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1492,
+   "fin_s": 1907
+  },
+  {
+   "inicio": "31:47",
+   "tema": "Preguntas sobre condicionamiento y denoising",
+   "detalle": "Se responde cómo entra el prompt si la entrada es solo ruido, cuántos pasos de denoising se usan (unos 250) y de dónde sale la mejora entre 2022 y 2024.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1907,
+   "fin_s": 2097
+  },
+  {
+   "inicio": "34:57",
+   "tema": "Pipeline de datos: filtrado, resampling y captions",
+   "detalle": "Muestra por qué los datos son lo más importante: filtros visuales y de movimiento, deduplicación, resampling de conceptos para equilibrar la distribución y captions automáticos con Llama 3.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2097,
+   "fin_s": 2350
+  },
+  {
+   "inicio": "39:10",
+   "tema": "Receta de entrenamiento multi-etapa",
+   "detalle": "Repasa las etapas de entrenamiento: T2I a 256p, preentrenamiento conjunto de imagen y video con resolución creciente hasta 768p con secuencias de 73K tokens, y un SFT final.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2350,
+   "fin_s": 2474
+  },
+  {
+   "inicio": "41:14",
+   "tema": "Resultados, edición y personalización",
+   "detalle": "Muestra ejemplos cualitativos de generalización (un perezoso en una dona flotante), el modelo de edición entrenado con datos pareados y el de personalización con imagen de referencia, además del modelo de audio.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2474,
+   "fin_s": 2730
+  },
+  {
+   "inicio": "45:30",
+   "tema": "Evaluación humana y scaling laws",
+   "detalle": "Explica la evaluación humana con métricas de movimiento, alineación con el prompt y calidad visual frente a otros modelos de 2024, y muestra que las scaling laws de Llama 3 predicen bien el tamaño óptimo para video.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2730,
+   "fin_s": 2948
+  },
+  {
+   "inicio": "49:08",
+   "tema": "Limitaciones actuales y hacia dónde va el campo",
+   "detalle": "Muestra fallas en movimientos complejos (autos que se duplican) y propone escalar más, usar razonamiento tipo chain of thought, verificar videos y generar de forma nativa multimodal.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2948,
+   "fin_s": 3236
+  },
+  {
+   "inicio": "53:56",
+   "tema": "Preguntas: arquitecturas, video largo y datos sintéticos",
+   "detalle": "Se debate si las CNN pueden competir con transformers, si el enfoque sirve para 3D y videojuegos, por qué los videos largos son difíciles (longitud de secuencia) y qué pasa cuando se agote el video real.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3236,
+   "fin_s": 3614
+  },
+  {
+   "inicio": "1:00:14",
+   "tema": "Preguntas: captions, text encoders y prompts detallados",
+   "detalle": "Se habla de la calidad de los captions automáticos, por qué se usan encoders como T5, UL2 y CLIP en vez de LLMs decoder-only, y qué tan bien sigue el modelo prompts con varias acciones en secuencia.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3614,
+   "fin_s": 3988
+  },
+  {
+   "inicio": "1:06:28",
+   "tema": "Preguntas: física, watermarking, GANs y cierre",
+   "detalle": "Se discuten priors físicos, watermarking contra deepfakes, el uso de pérdidas adversariales en el VAE, la infraestructura y la generación de audio, y se cierra la charla.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3988,
+   "fin_s": 4415
+  }
+ ],
+ "modelo": "haiku"
+}

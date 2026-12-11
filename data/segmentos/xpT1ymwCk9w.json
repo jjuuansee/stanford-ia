@@ -1,0 +1,161 @@
+{
+ "resumen": "La clase retoma el análisis de Neural Tangent Kernel (NTK) y prueba que, bajo ciertas condiciones, optimizar una red con GD se parece a optimizar un modelo lineal sobre features fijas. Después muestra las limitaciones del NTK frente a la regularización de las redes y presenta la regularización implícita: en regresión lineal sobreparametrizada, GD desde inicialización cero converge a la solución de norma mínima.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Neural Tangent Kernel (NTK)",
+  "Descenso por gradiente (GD)",
+  "Cota del error con beta sobre sigma al cuadrado",
+  "Decaimiento exponencial del error",
+  "Sobreparametrización",
+  "Regularización implícita",
+  "Solución de norma mínima",
+  "Pseudoinversa vía SVD",
+  "Inicialización en cero",
+  "Features fijas vs. features aprendidas",
+  "Norma L2 vs. L1 (SVM)",
+  "Complejidad muestral"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de NTK y chequeo de audio",
+   "detalle": "Se recuerdan los pasos previos del análisis NTK, con la cota de la vecindad y el error de aproximación, mientras el docente verifica que el audio se grabe.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 300
+  },
+  {
+   "inicio": "05:00",
+   "tema": "Motivación del paso 3 del análisis",
+   "detalle": "Se explica por qué importa probar que optimizar la red equivale a optimizar g_theta, y qué implica que el resultado sea útil sólo como herramienta técnica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 300,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Recurrencia del residuo en regresión lineal",
+   "detalle": "Se deriva la actualización de GD sobre el residuo del modelo lineal g_theta y se reescribe como una iteración con la matriz I menos eta phi phi transpuesta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 480,
+   "fin_s": 870
+  },
+  {
+   "inicio": "14:30",
+   "tema": "Convergencia exponencial y cota del operador",
+   "detalle": "Se acota la norma de operador de I menos eta phi phi transpuesta usando los valores singulares, para obtener un decaimiento exponencial del error con la tasa eta sigma al cuadrado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 870,
+   "fin_s": 1265
+  },
+  {
+   "inicio": "21:05",
+   "tema": "Del caso lineal al teorema para la red",
+   "detalle": "Se enuncia el teorema para f_theta con la condición beta sobre sigma al cuadrado chica, y se señala que la diferencia clave es que la matriz phi cambia con el tiempo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1265,
+   "fin_s": 1830
+  },
+  {
+   "inicio": "30:30",
+   "tema": "Aproximación de primer orden de la red",
+   "detalle": "Se hace un Taylor de primer orden alrededor de theta_t para escribir la actualización de la predicción, despreciando el término de orden eta cuadrado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1830,
+   "fin_s": 2220
+  },
+  {
+   "inicio": "37:00",
+   "tema": "Control inductivo de la distancia a theta 0",
+   "detalle": "Se demuestra por inducción que theta_t se mantiene cerca de theta_0, usando que existe un mínimo global dentro de esa vecindad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2220,
+   "fin_s": 2680
+  },
+  {
+   "inicio": "44:40",
+   "tema": "Preguntas sobre decaimiento y relación con el kernel",
+   "detalle": "Se responde que el decaimiento exponencial no es indispensable: un decaimiento polinomial también permite mantenerse en la vecindad si existe un mínimo global allí.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2680,
+   "fin_s": 2908
+  },
+  {
+   "inicio": "48:28",
+   "tema": "Limitaciones del NTK frente a las redes",
+   "detalle": "Se plantea que el NTK sólo llega hasta el rendimiento de los métodos kernel, y que el régimen NTK no captura todo el poder de las redes.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2908,
+   "fin_s": 3075
+  },
+  {
+   "inicio": "51:15",
+   "tema": "Ejemplo: producto de dos coordenadas",
+   "detalle": "Se define una tarea y = x1 por x2 sobre datos gaussianos, no linealmente separable, para mostrar que un kernel con features fijas tiene dificultades.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3075,
+   "fin_s": 3370
+  },
+  {
+   "inicio": "56:10",
+   "tema": "Norma L2 vs. L1: features densas y dispersas",
+   "detalle": "Se muestra que la red con regularización elige cuatro neuronas ReLU adecuadas, mientras el NTK con norma L2 usa combinaciones densas, y por eso requiere más muestras.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3370,
+   "fin_s": 3788
+  },
+  {
+   "inicio": "1:03:08",
+   "tema": "Regularización implícita y preferencias del optimizador",
+   "detalle": "Se recuerda que hay múltiples mínimos globales y que cada optimizador, inicialización y learning rate puede preferir uno distinto, lo que motiva estudiar la regularización implícita.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3788,
+   "fin_s": 4046
+  },
+  {
+   "inicio": "1:07:26",
+   "tema": "Regresión lineal sobreparametrizada y mínimos globales",
+   "detalle": "Se plantea regresión lineal con más parámetros que datos, se caracterizan todos los mínimos globales con pérdida cero y se explica por qué la sobreparametrización es necesaria.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4046,
+   "fin_s": 4320
+  },
+  {
+   "inicio": "1:12:00",
+   "tema": "Pseudoinversa vía SVD",
+   "detalle": "Se repasan las propiedades de la pseudoinversa a partir de la SVD y se verifica que X pseudoinversa por X es la proyección sobre el espacio fila de X.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4320,
+   "fin_s": 4590
+  },
+  {
+   "inicio": "1:16:30",
+   "tema": "GD desde cero converge a la norma mínima",
+   "detalle": "Se prueba que GD con inicialización en cero y learning rate chico converge a la solución de norma mínima, porque todas las actualizaciones quedan en el espacio generado por los datos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4590,
+   "fin_s": 5130
+  },
+  {
+   "inicio": "1:25:30",
+   "tema": "Intuición geométrica y rol de la inicialización",
+   "detalle": "Se ilustra con una figura que el optimizador se mueve sólo en el espacio de los datos y choca con el plano de soluciones en el punto de norma mínima, y se aclara que con otra inicialización la preferencia cambia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5130,
+   "fin_s": 5358
+  },
+  {
+   "inicio": "1:29:18",
+   "tema": "No linealidad y ecuaciones diferenciales",
+   "detalle": "Se discute si el resultado se extiende a modelos no lineales, se aclara que las herramientas de álgebra lineal no se trasladan directamente y que el límite de learning rate infinitesimal es el caso difícil.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 5358,
+   "fin_s": 5581
+  }
+ ],
+ "modelo": "haiku"
+}

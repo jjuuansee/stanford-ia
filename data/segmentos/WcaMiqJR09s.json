@@ -1,0 +1,113 @@
+{
+ "resumen": "La clase introduce la clasificación lineal con un ejemplo de juguete en 2D: un clasificador con decision boundary definido por un vector de pesos y la función signo. Después compara el zero-one loss con surrogate losses como el hinge loss y el logistic loss, muestra por qué gradient descent no sirve directamente con el zero-one loss y cierra con una implementación en Python y un resumen comparando regresión y clasificación.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "clasificador lineal",
+  "decision boundary",
+  "producto punto y función signo",
+  "clase de hipótesis",
+  "zero-one loss",
+  "score y margin",
+  "hinge loss",
+  "logistic loss",
+  "surrogate loss",
+  "gradiente nulo del zero-one loss",
+  "gradient descent",
+  "regresión vs clasificación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Datos de entrenamiento y decision boundary",
+   "detalle": "Se presenta el problema con tres ejemplos etiquetados en 2D y se muestra cómo un clasificador divide el espacio con una frontera de decisión.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Las tres decisiones de diseño",
+   "detalle": "Se plantean las preguntas de clase de hipótesis, función de pérdida y algoritmo de optimización para construir un aprendizaje supervisado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 102,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Clasificador lineal, producto punto y clase de hipótesis",
+   "detalle": "Se define f(x) como el signo del producto punto entre pesos y features, se interpreta geométricamente con ángulos agudos y obtusos y se define la clase de hipótesis.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 165,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Cálculo del zero-one loss",
+   "detalle": "Se evalúa un clasificador sobre los datos de entrenamiento contando los errores de clasificación con la función indicadora.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 453,
+   "fin_s": 613
+  },
+  {
+   "inicio": "10:13",
+   "tema": "Score y margin",
+   "detalle": "Se definen el score como el valor real dentro del signo y el margin como score por la etiqueta correcta, y se reescribe el zero-one loss en términos del margin.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 613,
+   "fin_s": 768
+  },
+  {
+   "inicio": "12:48",
+   "tema": "Por qué gradient descent no funciona con zero-one loss",
+   "detalle": "Se muestra que el gradiente del zero-one loss es cero casi en todas partes, así que el descenso por gradiente no avanza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 768,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Hinge loss, logistic loss y surrogate losses",
+   "detalle": "Se introduce el hinge loss como cota superior del zero-one loss, con su margen de seguridad, y se compara con el logistic loss, que es suave y diferenciable.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 860,
+   "fin_s": 1052
+  },
+  {
+   "inicio": "17:32",
+   "tema": "Gradiente del hinge loss",
+   "detalle": "Se deriva el gradiente del hinge loss por casos: cero si el margin es mayor a 1 y -phi(x)y en caso contrario.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1052,
+   "fin_s": 1174
+  },
+  {
+   "inicio": "19:34",
+   "tema": "Ejemplo numérico de hinge loss y gradiente",
+   "detalle": "Se calculan a mano la pérdida y el gradiente para los tres puntos de entrenamiento con un vector de pesos dado.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1174,
+   "fin_s": 1369
+  },
+  {
+   "inicio": "22:49",
+   "tema": "Implementación en Python con gradient descent",
+   "detalle": "Se reutiliza el código de regresión lineal cambiando los datos, el featurizer y la función de pérdida, y se observa la convergencia a pérdida cero.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1369,
+   "fin_s": 1565
+  },
+  {
+   "inicio": "26:05",
+   "tema": "Resumen: regresión frente a clasificación",
+   "detalle": "Se comparan score, residual, margin, funciones de pérdida y el uso común de gradient descent en ambos casos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1565,
+   "fin_s": 1682
+  }
+ ],
+ "modelo": "haiku"
+}

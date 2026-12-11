@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase explica qué es la coreferencia, que consiste en identificar todas las menciones de un texto que refieren a la misma entidad, y por qué importa para question answering, traducción automática y diálogo. Recorre la evolución desde el algoritmo de Hobbs y los modelos de mention ranking hasta los sistemas end-to-end con BiLSTM, SpanBERT y coreference como QA, y cierra con la forma de evaluar la coreferencia y sus límites en benchmarks como OntoNotes.",
+ "temas": [
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Coreference resolution",
+  "Mentions y clusters",
+  "Split antecedents",
+  "Anáfora y catáfora",
+  "Bridging anaphora",
+  "Pronombres pleonásticos (dummy it)",
+  "Algoritmo de Hobbs",
+  "Winograd schemas",
+  "Mention-pair vs mention ranking",
+  "CNN de caracteres",
+  "SpanBERT",
+  "OntoNotes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios del curso y plan de la clase",
+   "detalle": "Entregas del proyecto final, reacciones a charlas de invitados y el plan de la clase, con un aviso sobre la CNN de caracteres que no se había visto antes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Coreferencia y menciones en The Star",
+   "detalle": "Definición de coreferencia y análisis de un cuento corto para identificar menciones, cadenas de correferencia y split antecedents.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 356,
+   "fin_s": 969
+  },
+  {
+   "inicio": "16:09",
+   "tema": "Por qué importa la coreferencia en NLP",
+   "detalle": "Aplicaciones en question answering, traducción automática y sistemas de diálogo donde hay que resolver a qué entidad se refiere cada mención.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 969,
+   "fin_s": 1102
+  },
+  {
+   "inicio": "18:22",
+   "tema": "Pipeline clásico: detección de menciones y clustering",
+   "detalle": "Los dos pasos tradicionales son detectar menciones con POS tagger, NER y parsing, y luego agruparlas, con el problema de las menciones no referenciales como el 'it' pleonástico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1102,
+   "fin_s": 1708
+  },
+  {
+   "inicio": "28:28",
+   "tema": "De pipelines a modelos neuronales end-to-end",
+   "detalle": "Los sistemas neuronales recientes consideran spans como candidatos y resuelven mención y coreferencia en un solo modelo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1708,
+   "fin_s": 1803
+  },
+  {
+   "inicio": "30:03",
+   "tema": "Coreferencia, anáfora, catáfora y bridging anaphora",
+   "detalle": "Se distinguen las menciones coreferentes, la dependencia textual de la anáfora y la catáfora, y el bridging anaphora como 'the tickets' con 'the concert'.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1803,
+   "fin_s": 2382
+  },
+  {
+   "inicio": "39:42",
+   "tema": "Familias de modelos y el algoritmo de Hobbs",
+   "detalle": "Panorama de las cuatro familias de modelos de coreferencia y explicación de las reglas escritas a mano del algoritmo de Hobbs para resolver pronombres.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2382,
+   "fin_s": 2894
+  },
+  {
+   "inicio": "48:14",
+   "tema": "Crítica de Hobbs y los Winograd schemas",
+   "detalle": "Argumento de que resolver pronombres exige entender el significado y el sentido común, con ejemplos como pitcher/cup y city council/women.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2894,
+   "fin_s": 3372
+  },
+  {
+   "inicio": "56:12",
+   "tema": "Modelo mention-pair y clustering por transitividad",
+   "detalle": "Clasificación binaria por pares de menciones, umbral de decisión y cierre transitivo, con su sensibilidad a un solo error de enlace positivo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3372,
+   "fin_s": 3562
+  },
+  {
+   "inicio": "59:22",
+   "tema": "Mention ranking y modelo feed-forward de Kevin Clark",
+   "detalle": "Elegir un antecedente entre varias opciones con un token NA para entidades nuevas, y la red feed-forward de 2015 que puntúa pares con embeddings y features.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3562,
+   "fin_s": 3786
+  },
+  {
+   "inicio": "1:03:06",
+   "tema": "CNNs 1D para texto, pooling y caracteres",
+   "detalle": "Convolución 1D sobre ventanas de palabras con padding, max pooling para representar la oración y CNN a nivel de caracteres para manejar palabras fuera de vocabulario.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3786,
+   "fin_s": 4300
+  },
+  {
+   "inicio": "1:11:40",
+   "tema": "Modelo end-to-end de Lee: spans y atención",
+   "detalle": "Representación de spans con BiLSTM, head por atención y poda de candidatos en el modelo de la Universidad de Washington de 2017.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4300,
+   "fin_s": 4588
+  },
+  {
+   "inicio": "1:16:28",
+   "tema": "BERT, SpanBERT y coreferencia como question answering",
+   "detalle": "Mejoras del estado del arte con modelos preentrenados que enmascaran spans, y el enfoque de tratar la coreferencia como una tarea de QA.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4588,
+   "fin_s": 4682
+  },
+  {
+   "inicio": "1:18:02",
+   "tema": "Métrica de clustering y evolución de resultados",
+   "detalle": "Cómo se puntúa la coreferencia con una métrica de clustering y cómo evolucionaron los resultados desde 2010 hasta un estado del arte cercano a 83.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4682,
+   "fin_s": 4814
+  },
+  {
+   "inicio": "1:20:14",
+   "tema": "Límites: OntoNotes, noticias y diálogo",
+   "detalle": "La coreferencia en noticias es mucho más fácil que en diálogos de novelas, así que los números altos no significan que el problema esté resuelto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4814,
+   "fin_s": 4906
+  }
+ ],
+ "modelo": "haiku"
+}

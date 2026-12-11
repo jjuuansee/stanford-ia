@@ -1,0 +1,129 @@
+{
+ "resumen": "Daniele Gammelli cierra el tema de optimización de dimensión finita con las condiciones KKT para restricciones de desigualdad y arranca con los métodos indirectos de control óptimo. Introduce el cálculo de variaciones (functionals, normas, variación de un funcional) y el teorema fundamental, que aplica al problema más simple de control para llegar a la ecuación de Euler.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "restricciones activas e inactivas",
+  "condiciones KKT",
+  "multiplicadores de Lagrange",
+  "métodos indirectos vs directos",
+  "optimize then discretize",
+  "functional",
+  "norma de una función",
+  "variación de un funcional",
+  "teorema fundamental del cálculo de variaciones",
+  "integración por partes",
+  "lema fundamental",
+  "ecuación de Euler"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y plan de la clase",
+   "detalle": "Se recapitula la formulación general del problema de control óptimo y la optimización finita vista la semana pasada, y se presenta el plan: restricciones de desigualdad y luego cálculo de variaciones.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 200
+  },
+  {
+   "inicio": "03:20",
+   "tema": "Restricciones de desigualdad y active set",
+   "detalle": "Se define el problema con restricciones de desigualdad y el concepto de restricciones activas e inactivas con un ejemplo gráfico.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 200,
+   "fin_s": 423
+  },
+  {
+   "inicio": "07:03",
+   "tema": "Mínimo local sin restricciones inactivas",
+   "detalle": "Se esboza por contradicción que un mínimo local del problema completo lo es también del problema que solo mantiene las restricciones activas, con preguntas sobre el borde.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 423,
+   "fin_s": 838
+  },
+  {
+   "inicio": "13:58",
+   "tema": "Condiciones necesarias y teorema KKT",
+   "detalle": "Se reutiliza el Lagrangiano del caso con igualdades para obtener las condiciones KKT, con multiplicadores no negativos y nulos en restricciones inactivas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 838,
+   "fin_s": 1522
+  },
+  {
+   "inicio": "25:22",
+   "tema": "Ejemplo resuelto de KKT",
+   "detalle": "Se minimiza x² + y² con 2x + y ≤ 2 analizando los casos de restricción activa e inactiva, y se descarta el primero por dar multiplicador negativo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1522,
+   "fin_s": 2015
+  },
+  {
+   "inicio": "33:35",
+   "tema": "Hoja de ruta: métodos indirectos y directos",
+   "detalle": "Se ubica el curso en métodos open loop, y se contrasta optimize-then-discretize (indirectos) con discretize-then-optimize (directos) y su utilidad práctica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2015,
+   "fin_s": 2366
+  },
+  {
+   "inicio": "39:26",
+   "tema": "Functionals y calculus of variations",
+   "detalle": "Se plantea el problema de control como optimización sobre funciones y se introduce el cálculo de variaciones, mapeándolo al caso finito dimensional.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2366,
+   "fin_s": 2592
+  },
+  {
+   "inicio": "43:12",
+   "tema": "Functionals lineales y normas de funciones",
+   "detalle": "Se definen functional, linealidad (homogeneidad y aditividad) y norma de una función como medida de cercanía, con ejemplos y preguntas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2592,
+   "fin_s": 3041
+  },
+  {
+   "inicio": "50:41",
+   "tema": "Extremos, incremento y variación de un functional",
+   "detalle": "Se define mínimo local de un functional, el incremento y la noción de diferenciabilidad que da la variación como parte lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3041,
+   "fin_s": 3530
+  },
+  {
+   "inicio": "58:50",
+   "tema": "Teorema fundamental del cálculo de variaciones",
+   "detalle": "Se enuncia que la variación del functional debe anularse en un extremal, análogo a gradiente igual a cero, con intuición de qué es delta x.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3530,
+   "fin_s": 3905
+  },
+  {
+   "inicio": "1:05:05",
+   "tema": "Problema simple y variación vía Taylor",
+   "detalle": "Se aplica el teorema a minimizar la integral de g(x, x dot, t) con extremos fijos, extrayendo la parte lineal con expansión de Taylor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3905,
+   "fin_s": 4421
+  },
+  {
+   "inicio": "1:13:41",
+   "tema": "Integración por partes y condiciones de borde",
+   "detalle": "Se usa integración por partes para expresar todo en términos de delta x y se anula el término de frontera porque las variaciones admisibles en los extremos son nulas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4421,
+   "fin_s": 4827
+  },
+  {
+   "inicio": "1:20:27",
+   "tema": "Lema fundamental y ecuación de Euler",
+   "detalle": "El lema fundamental implica que el integrando debe ser cero en todo el intervalo, lo que da la ecuación de Euler como condición necesaria.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4827,
+   "fin_s": 4977
+  }
+ ],
+ "modelo": "sonnet"
+}

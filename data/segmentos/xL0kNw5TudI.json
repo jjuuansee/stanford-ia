@@ -1,0 +1,209 @@
+{
+ "resumen": "La clase introduce la lógica como paradigma de modelado en IA, con foco en la lógica proposicional: sintaxis, semántica (modelos e interpretación) e inferencia. Explica las relaciones entre bases de conocimiento y fórmulas (entailment, contradicción y contingencia), cómo reducirlas a satisfiabilidad, y por qué las reglas de inferencia como modus ponens deben ser sound y complete, lo que lleva a las Horn clauses. Cierra con un adelanto de la resolución para la próxima clase.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Interacción humano-IA",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Lógica proposicional",
+  "Sintaxis y semántica",
+  "Modelos (asignaciones de verdad)",
+  "Función de interpretación",
+  "Entailment, contradicción y contingencia",
+  "Base de conocimiento",
+  "Satisfiabilidad y model checking",
+  "Reglas de inferencia y modus ponens",
+  "Soundness y completeness",
+  "Horn clauses",
+  "Resolución",
+  "Expresividad vs. eficiencia computacional"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación con un sistema de ecuaciones lineales",
+   "detalle": "Se plantea un problema con X_1 + X_2 = 10 y X_1 − X_2 = 4 para mostrar que la estructura del problema permite inferir la respuesta más rápido que con backtracking.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Recapitulación del paradigma modelado-inferencia-aprendizaje",
+   "detalle": "Se repasan las preguntas de inferencia de search, MDPs, juegos, CSPs y redes bayesianas, junto con los algoritmos de aprendizaje asociados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 66,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Familias de modelos: estados, variables y lógica",
+   "detalle": "Se distinguen los modelos basados en estados, los basados en variables y los basados en lógica, y se da un breve repaso histórico de la lógica en IA y sus limitaciones (determinismo y reglas rígidas).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 159,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Asistente tipo Star Trek y base de conocimiento",
+   "detalle": "Se presenta la idea de un asistente que almacena información y responde preguntas razonando sobre ella, con el ejemplo de los estudiantes que gustan de CS221 y Alice.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 349,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Lenguaje natural y sus ambigüedades en la inferencia",
+   "detalle": "Se muestra con el ejemplo de las monedas y de 'world peace' por qué el lenguaje natural es impreciso y facilita razonamientos incorrectos, y se propone usar lenguajes lógicos formales y declarativos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 476,
+   "fin_s": 569
+  },
+  {
+   "inicio": "09:29",
+   "tema": "Componentes de un lenguaje lógico",
+   "detalle": "Se definen los tres componentes de una lógica (sintaxis, semántica e reglas de inferencia) y las dos propiedades que debe tener: expresividad suficiente y capacidad de razonar con el conocimiento.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 569,
+   "fin_s": 664
+  },
+  {
+   "inicio": "11:04",
+   "tema": "Diferencia entre sintaxis y semántica",
+   "detalle": "Con ejemplos como 2+3 vs. 3+2 y 3/2, se muestra que la sintaxis no alcanza para conocer el significado, y se presenta el trade-off entre expresividad y eficiencia computacional.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 664,
+   "fin_s": 793
+  },
+  {
+   "inicio": "13:13",
+   "tema": "Sintaxis de la lógica proposicional",
+   "detalle": "Se definen los símbolos proposicionales, los conectivos (not, and, or, implies, bidirectional implication) y la construcción recursiva de fórmulas, con ejemplos válidos e inválidos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 793,
+   "fin_s": 1051
+  },
+  {
+   "inicio": "17:31",
+   "tema": "Modelos e interpretación de fórmulas",
+   "detalle": "Un modelo es una asignación de valores de verdad a los símbolos, y la función de interpretación evalúa recursivamente una fórmula en un modelo usando tablas de verdad, con un ejemplo paso a paso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1051,
+   "fin_s": 1531
+  },
+  {
+   "inicio": "25:31",
+   "tema": "Fórmulas como conjuntos de modelos y bases de conocimiento",
+   "detalle": "Una fórmula representa el conjunto de modelos donde es verdadera, y una base de conocimiento es la intersección de esos conjuntos, de modo que agregar fórmulas achica el conjunto de mundos posibles.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1531,
+   "fin_s": 1888
+  },
+  {
+   "inicio": "31:28",
+   "tema": "Entailment, contradicción y contingencia",
+   "detalle": "Se clasifica la relación entre una base de conocimiento y una nueva fórmula en tres casos según la intersección de sus modelos, y se explica la relación entre contradicción y entailment de la negación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1888,
+   "fin_s": 2177
+  },
+  {
+   "inicio": "36:17",
+   "tema": "Operaciones tell y ask del asistente",
+   "detalle": "Se traducen entailment, contradicción y contingencia a respuestas concretas del asistente al recibir información o una pregunta, con tres posibles respuestas para preguntas de sí/no.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2177,
+   "fin_s": 2309
+  },
+  {
+   "inicio": "38:29",
+   "tema": "Analogía probabilística con redes bayesianas",
+   "detalle": "Se generaliza la relación entre base de conocimiento y fórmula a probabilidades, calculando P(f | KB) como cociente de probabilidades de eventos, lo que extiende la lógica a incertidumbre.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2309,
+   "fin_s": 2599
+  },
+  {
+   "inicio": "43:19",
+   "tema": "Satisfiabilidad y model checking",
+   "detalle": "Se reducen tell y ask a como máximo dos llamadas a satisfiabilidad, que equivale a un CSP con símbolos como variables, y se mencionan algoritmos como DPLL y WalkSat.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2599,
+   "fin_s": 2927
+  },
+  {
+   "inicio": "48:47",
+   "tema": "Reglas de inferencia y modus ponens",
+   "detalle": "Se vuelve al ejemplo inicial: las reglas de inferencia operan sobre la sintaxis, y modus ponens permite derivar q a partir de p y p implies q.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2927,
+   "fin_s": 3118
+  },
+  {
+   "inicio": "51:58",
+   "tema": "Derivación mecánica y noción de prueba",
+   "detalle": "Se define que KB deriva f cuando se la alcanza aplicando reglas repetidamente, en contraste con entailment, y se ilustra con un ejemplo de inferencia hacia adelante sobre lluvia, mojado y resbaloso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3118,
+   "fin_s": 3442
+  },
+  {
+   "inicio": "57:22",
+   "tema": "Soundness y completeness de un sistema de inferencia",
+   "detalle": "Soundness significa que sólo se derivan consecuencias válidas, y completeness que se derivan todas; se usa la metáfora de 'nothing but the truth' y 'the whole truth'.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3442,
+   "fin_s": 3633
+  },
+  {
+   "inicio": "1:00:33",
+   "tema": "Chequeo de soundness de modus ponens",
+   "detalle": "Se verifica que modus ponens es sound comparando los conjuntos de modelos de la KB y de la fórmula derivada, y se muestra un caso unsound con 'wet' a partir de 'rain implies wet'.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3633,
+   "fin_s": 3762
+  },
+  {
+   "inicio": "1:02:42",
+   "tema": "Incompletitud de modus ponens y preguntas de la clase",
+   "detalle": "Con el ejemplo de rain y rain or snow implies wet se muestra que modus ponens no puede razonar sobre disyunciones, y se responde a dudas sobre la notación y sobre probabilidades de modelos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3762,
+   "fin_s": 4113
+  },
+  {
+   "inicio": "1:08:33",
+   "tema": "Horn clauses y definite clauses",
+   "detalle": "Se definen las definite clauses (conjunción de símbolos que implica un símbolo) y las goal clauses, incluyendo ejemplos válidos e inválidos y el caso de k = 0.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4113,
+   "fin_s": 4312
+  },
+  {
+   "inicio": "1:11:52",
+   "tema": "Completitud de modus ponens sobre Horn clauses",
+   "detalle": "Se enuncia que, para KBs con sólo Horn clauses, modus ponens es sound y complete, de modo que entailment equivale a derivación, y se muestra un ejemplo con traffic.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4312,
+   "fin_s": 4468
+  },
+  {
+   "inicio": "1:14:28",
+   "tema": "Intuición sobre límites de modus ponens y disyunciones",
+   "detalle": "Modus ponens sólo maneja información positiva y no ramificaciones, por lo que no sirve para disyunciones; se discute cómo reescribir a y b y c como definite clauses.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4468,
+   "fin_s": 4627
+  },
+  {
+   "inicio": "1:17:07",
+   "tema": "Cierre y adelanto de la resolución",
+   "detalle": "Se resumen sintaxis, semántica, entailment, satisfiabilidad e inferencia, y se anticipa que la resolución permitirá manejar disyunciones en la próxima clase.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4627,
+   "fin_s": 4714
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,113 @@
+{
+ "resumen": "El lab del capítulo 11 introduce el análisis de supervivencia, donde los datos son tiempos hasta un evento y pueden estar censurados. Usa el dataset de cáncer de cerebro (88 pacientes) para ajustar curvas de Kaplan-Meier, comparar grupos con el test de logrank y entrenar un modelo de Cox de riesgos proporcionales. Al final interpreta los coeficientes y grafica curvas de supervivencia según el tipo de diagnóstico.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Análisis de supervivencia",
+  "Datos censurados",
+  "Función de pérdida para tiempos",
+  "Estimador de Kaplan-Meier",
+  "Curva de supervivencia",
+  "Test de logrank",
+  "Modelo de Cox de riesgos proporcionales",
+  "Función de riesgo (hazard)",
+  "Coeficientes exponenciados e^β",
+  "Tests de Wald, score y razón de verosimilitud",
+  "Índice de Karnofsky",
+  "Paquete lifelines"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al análisis de tiempo hasta evento",
+   "detalle": "Se presenta el capítulo y se explica que los datos de supervivencia son tiempos hasta un evento, como la muerte por cáncer o la publicación de un documento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Censura y pérdida específica para datos de tiempo",
+   "detalle": "Se explica que el modelo de Cox usa una pérdida distinta al error cuadrático o a la clasificación, y que la censura se maneja dentro de esa pérdida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 64,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Temas del lab y paquete lifelines",
+   "detalle": "Se enumeran los temas a ver: Kaplan-Meier, Cox, test de logrank y su versión multivariada, junto con las importaciones necesarias.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 97,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Dataset de cáncer de cerebro y sus variables",
+   "detalle": "Se describen las variables de cada paciente, incluidos el diagnóstico, el sexo, el índice de Karnofsky, el volumen tumoral y las variables time y status.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 129,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Ajuste y graficado del Kaplan-Meier",
+   "detalle": "Se ajusta un estimador de Kaplan-Meier, se compara su API con la de scikit-learn y se grafica la función de supervivencia con sus intervalos de error.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 223,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Curvas de Kaplan-Meier separadas por sexo",
+   "detalle": "Se comparan las curvas de supervivencia de hombres y mujeres usando groupby, y se nota que los intervalos se superponen y que una muestra más grande ayudaría.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 351,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "Test de logrank para comparar dos grupos",
+   "detalle": "Se explica que el test de logrank compara la supervivencia entre dos grupos promediando sobre todos los tiempos, y se obtiene un p-valor de 0.23.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 444,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Modelo de Cox con una variable y relación con logrank",
+   "detalle": "Se ajusta un Cox con solo sexo, se obtiene el mismo p-valor que en el logrank y se presenta el modelo de Cox como una generalización de ese test.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 539,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Firma de fit en lifelines y test de razón de verosimilitud",
+   "detalle": "Se muestra que fit recibe dos columnas para la respuesta (tiempo y status) y se calcula el test de razón de verosimilitud, que también da 0.23.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 666,
+   "fin_s": 731
+  },
+  {
+   "inicio": "12:11",
+   "tema": "Modelo de Cox completo y lectura de coeficientes",
+   "detalle": "Se eliminan los datos faltantes, se ajusta el modelo con todas las covariables y se interpreta el signo de los coeficientes como riesgo mayor o menor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 731,
+   "fin_s": 891
+  },
+  {
+   "inicio": "14:51",
+   "tema": "Curvas de supervivencia típicas por diagnóstico",
+   "detalle": "Se fijan valores típicos para las demás covariables y se grafican cuatro curvas, una por diagnóstico, mostrando que el glioma de alto grado tiene el peor pronóstico.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 891,
+   "fin_s": 1012
+  }
+ ],
+ "modelo": "haiku"
+}

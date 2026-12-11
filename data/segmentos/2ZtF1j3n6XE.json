@@ -1,0 +1,152 @@
+{
+ "resumen": "Clase de CS221 que introduce los Markov Decision Processes (MDPs) como generalización de los problemas de búsqueda, donde las acciones tienen resultados estocásticos. Se definen políticas, rollouts, utilidad con discount y el valor de una política, y se presentan dos algoritmos basados en recurrencias: policy evaluation y value iteration.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "Markov Decision Process",
+  "transiciones probabilísticas",
+  "reward",
+  "policy",
+  "rollout",
+  "discount factor",
+  "utilidad esperada",
+  "Monte Carlo policy evaluation",
+  "Q-value",
+  "policy evaluation",
+  "value iteration",
+  "bootstrapping"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de búsqueda y motivación de los MDPs",
+   "detalle": "Se recuerda que en búsqueda las acciones son deterministas y se motiva incorporar incertidumbre del mundo real con MDPs.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Qué significa Markov Decision Process",
+   "detalle": "Se explica el origen del término: Markov (el pasado y el futuro son independientes dado el estado), decision y process.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 131,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Ejemplo: el tranvía que falla (FlakyTramMDP)",
+   "detalle": "Se define el problema del tram con probabilidad de falla 0.4, sus successors con probabilidades y rewards, y su grafo con chance nodes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 227,
+   "fin_s": 579
+  },
+  {
+   "inicio": "09:39",
+   "tema": "Notación matemática y función de transición",
+   "detalle": "Se responde de dónde vienen las probabilidades y se traduce el código a Actions(s), Reward(s,a,s') y T(s,a,s'), que suma 1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 579,
+   "fin_s": 798
+  },
+  {
+   "inicio": "13:18",
+   "tema": "Ejemplo: juego de dados quit/stay",
+   "detalle": "Se plantea un juego con dos estados donde quedarse da $4 con chance de continuar y salirse da $10, y se compara MDP con búsqueda.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 798,
+   "fin_s": 1053
+  },
+  {
+   "inicio": "17:33",
+   "tema": "Políticas como solución de un MDP",
+   "detalle": "Se define la policy como función de estado a acción, en lugar de una secuencia fija de acciones, con ejemplos de políticas simples.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1053,
+   "fin_s": 1212
+  },
+  {
+   "inicio": "20:12",
+   "tema": "Rollouts, utilidad y discount",
+   "detalle": "Se simula una política con rollouts y se define la utilidad como suma descontada de rewards, mostrando los casos de discount 1, 0 y 0.5.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1212,
+   "fin_s": 1596
+  },
+  {
+   "inicio": "26:36",
+   "tema": "Preguntas sobre discount y forma del reward",
+   "detalle": "Se discute la intuición del discount como valor presente o penalización de longitud y por qué el reward depende de s, a y s'.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1596,
+   "fin_s": 1949
+  },
+  {
+   "inicio": "32:29",
+   "tema": "Valor de una política y Monte Carlo",
+   "detalle": "Se define el valor como utilidad esperada y se estima promediando rollouts, con error de orden 1/√n.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1949,
+   "fin_s": 2367
+  },
+  {
+   "inicio": "39:27",
+   "tema": "Comparar quit vs stay en el juego de dados",
+   "detalle": "Con Monte Carlo, quedarse rinde cerca de 12.8 contra 10 de salirse, y se motiva calcular valores de forma exacta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2367,
+   "fin_s": 2532
+  },
+  {
+   "inicio": "42:12",
+   "tema": "Q-value y recurrencia para evaluar una política",
+   "detalle": "Se introduce el Q-value como suma ponderada sobre sucesores de reward más discount por valor siguiente, con un ejemplo en el estado 9.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2532,
+   "fin_s": 3069
+  },
+  {
+   "inicio": "51:09",
+   "tema": "Algoritmo de policy evaluation y convergencia",
+   "detalle": "Se itera con bootstrapping hasta que la distancia L-infinito entre valores sea menor que la tolerancia, convergiendo a -12 en el tram.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3069,
+   "fin_s": 3660
+  },
+  {
+   "inicio": "1:01:00",
+   "tema": "Recurrencia en matemática y fases de convergencia",
+   "detalle": "Se escribe la recurrencia de policy evaluation y se explica que primero se alcanzan los estados y luego el error decae exponencialmente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3660,
+   "fin_s": 4029
+  },
+  {
+   "inicio": "1:07:09",
+   "tema": "Policy evaluation en el juego de dados",
+   "detalle": "Se verifica que el valor de quedarse converge exactamente a 12 y se resume el rol del Q-value y el bootstrapping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4029,
+   "fin_s": 4159
+  },
+  {
+   "inicio": "1:09:19",
+   "tema": "Value iteration y política óptima",
+   "detalle": "Se reemplaza la acción de la política por un max sobre acciones, obteniendo el valor óptimo -7.3 y la política de caminar hasta 5 y luego tomar el tram.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4159,
+   "fin_s": 4640
+  },
+  {
+   "inicio": "1:17:20",
+   "tema": "Políticas deterministas y resumen final",
+   "detalle": "Se aclara que en MDPs alcanza con políticas deterministas, se resume la clase y se anticipa reinforcement learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4640,
+   "fin_s": 4820
+  }
+ ],
+ "modelo": "sonnet"
+}

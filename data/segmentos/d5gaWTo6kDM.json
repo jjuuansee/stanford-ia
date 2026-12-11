@@ -1,0 +1,161 @@
+{
+ "resumen": "La clase retoma el aprendizaje por refuerzo a partir de los MDP (Markov decision processes). Explica las funciones de valor V_π y V*, la ecuación de Bellman, y los algoritmos value iteration y policy iteration para encontrar la política óptima. Cierra con la estimación de las probabilidades de transición desde datos y el dilema de exploración vs. explotación.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "MDP (Markov decision process)",
+  "Función de valor V_π",
+  "Función de valor óptima V*",
+  "Ecuación de Bellman",
+  "Value iteration",
+  "Policy iteration",
+  "Bellman backup",
+  "Actualización sincrónica vs. asincrónica",
+  "Estimación de P(s'|s,a) por máxima verosimilitud",
+  "Exploración vs. explotación",
+  "Epsilon-greedy",
+  "Intrinsic motivation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Apertura, anécdota del Mars lander y agenda",
+   "detalle": "El profesor comenta el aterrizaje de InSight en Marte como ejemplo de robótica autónoma y anuncia los temas de la clase.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Repaso del MDP y hoja de ruta",
+   "detalle": "Se recuerda la tupla del MDP con el ejemplo de 11 estados y se plantea que buscar la política óptima por fuerza bruta es combinatoriamente inviable.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 99,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Función de valor de una política V_π",
+   "detalle": "Se define V_π(s) como el payoff total esperado al arrancar en s y seguir la política π, con un ejemplo numérico sobre el grid.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 389,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Ecuación de Bellman para V_π",
+   "detalle": "Se explica la ecuación como recompensa inmediata más γ por el valor esperado del siguiente estado, con el detalle de cómo S' se distribuye según P(s, π(s)).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 696,
+   "fin_s": 1182
+  },
+  {
+   "inicio": "19:42",
+   "tema": "Resolver V_π como sistema lineal",
+   "detalle": "Las ecuaciones de Bellman para una política fija forman un sistema lineal de 11 ecuaciones con 11 incógnitas que se resuelve con un solver de álgebra lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1182,
+   "fin_s": 1512
+  },
+  {
+   "inicio": "25:12",
+   "tema": "Función de valor óptima V* y Bellman de optimalidad",
+   "detalle": "Se define V*(s) como el máximo de V_π(s) sobre todas las políticas y se deriva la versión de Bellman que usa max sobre las acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1512,
+   "fin_s": 1804
+  },
+  {
+   "inicio": "30:04",
+   "tema": "De V* a la política óptima π*",
+   "detalle": "Se muestra que π*(s) es el argmax sobre las acciones de la expectativa de V*(s'), y que V*(s) ≥ V_π(s) para cualquier otra política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1804,
+   "fin_s": 2103
+  },
+  {
+   "inicio": "35:03",
+   "tema": "Algoritmo de value iteration",
+   "detalle": "Se inicializa V en cero y se aplica repetidamente la ecuación de Bellman de optimalidad hasta que V converge a V*.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2103,
+   "fin_s": 2300
+  },
+  {
+   "inicio": "38:20",
+   "tema": "Sincrónica vs. asincrónica y convergencia",
+   "detalle": "Se comparan las actualizaciones sincrónicas y asincrónicas de los valores, se introduce el Bellman backup y se explica que el error se reduce geométricamente en cada iteración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2300,
+   "fin_s": 2715
+  },
+  {
+   "inicio": "45:15",
+   "tema": "Ejemplo: acción óptima en un estado",
+   "detalle": "Con V* calculado, se comparan los valores esperados de ir al oeste y al norte en un estado para concluir cuál es la acción óptima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2715,
+   "fin_s": 3018
+  },
+  {
+   "inicio": "50:18",
+   "tema": "Policy iteration: algoritmo",
+   "detalle": "Se inicializa π al azar y se alternan dos pasos: evaluar V_π resolviendo el sistema lineal y mejorar π con argmax sobre las acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3018,
+   "fin_s": 3298
+  },
+  {
+   "inicio": "54:58",
+   "tema": "Pros y contras: value vs. policy iteration",
+   "detalle": "Policy iteration converge en un número finito de pasos y conviene con espacios chicos, mientras que value iteration escala mejor porque evita resolver sistemas grandes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3298,
+   "fin_s": 3521
+  },
+  {
+   "inicio": "58:41",
+   "tema": "Estimar P desde datos y workflow práctico",
+   "detalle": "Cuando P(s'|s,a) es desconocida, se estima por conteos, se usa un heurístico para pares nunca visitados y se itera entre explorar, estimar y resolver el MDP.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3521,
+   "fin_s": 3952
+  },
+  {
+   "inicio": "1:05:52",
+   "tema": "Recompensas desconocidas o aleatorias",
+   "detalle": "Se plantea que la recompensa también puede ser desconocida o estocástica, y que se puede estimar su valor esperado por estado con el mismo proceso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3952,
+   "fin_s": 4051
+  },
+  {
+   "inicio": "1:07:31",
+   "tema": "Exploración vs. explotación",
+   "detalle": "Se muestra que un agente greedy puede converger a un óptimo local, y se ilustra el trade-off con el ejemplo de los anuncios online.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4051,
+   "fin_s": 4433
+  },
+  {
+   "inicio": "1:13:53",
+   "tema": "Epsilon-greedy y otras estrategias de exploración",
+   "detalle": "Se explica epsilon-greedy, su nombre engañoso, y se mencionan alternativas como decaer epsilon y Boltzmann exploration.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4433,
+   "fin_s": 4654
+  },
+  {
+   "inicio": "1:17:34",
+   "tema": "Preguntas finales y cierre de la clase",
+   "detalle": "Se responde sobre recompensas intrínsecas por descubrir estados nuevos y sobre la frecuencia de actualización de π, y se anuncia que el próximo día se verán estados continuos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4654,
+   "fin_s": 4754
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

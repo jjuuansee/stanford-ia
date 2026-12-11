@@ -1,0 +1,233 @@
+{
+ "resumen": "Chris Potts presenta una charla sobre el estado del procesamiento de lenguaje natural (NLU), con foco en la tarea de natural language inference (NLI). Argumenta que, aunque los sistemas superan benchmarks clásicos, fallan ante ejemplos adversariales, y propone el adversarial testing como forma de evaluar y mejorar la generalización. Luego se presentan el formato del curso XCS224U y dos proyectos finales de estudiantes.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "adversarial testing",
+  "natural language inference (NLI)",
+  "benchmarks y sistemas superhumanos",
+  "SNLI y MultiNLI",
+  "partición train/test",
+  "sustitución léxica con WordNet",
+  "transformers (RoBERTa, BERT)",
+  "ANLI y human-in-the-loop",
+  "GloVe y word-level entailment",
+  "fallas de comprensión superficial",
+  "bake-offs y proyectos del curso",
+  "grafos de conocimiento para QA"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y encuadre de la charla",
+   "detalle": "Se presenta a Chris Potts y se anuncia que la charla tratará la edad dorada del NLU y el adversarial testing.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Una edad dorada para el NLU",
+   "detalle": "Se plantea que el área vivió cambios cualitativos en los últimos 15 años, aunque quedan problemas de investigación abiertos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 71,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Asistentes de voz y traducción automática",
+   "detalle": "Se muestran ejemplos de asistentes como Siri y Google Home, y de Google Translate, con buena calidad frente a estándares previos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 133,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Image captioning y el caso Watson",
+   "detalle": "Se describen los avances en generación de descripciones de imágenes y en la victoria de Watson en Jeopardy como hitos de question answering.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 288,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "La tarea de natural language inference",
+   "detalle": "Se define NLI como clasificar pares premisa-hipótesis en entailment, neutral o contradiction, con ejemplos ilustrativos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 379,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Benchmarks SNLI y MultiNLI",
+   "detalle": "Se muestra la evolución del F1 en SNLI y MultiNLI, con sistemas que superan la estimación de desempeño humano en esos datasets.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 439,
+   "fin_s": 627
+  },
+  {
+   "inicio": "10:27",
+   "tema": "Superinteligencia frente al alcance real",
+   "detalle": "Se menciona el libro de Bostrom sobre superinteligencia y se advierte que superar un benchmark no implica superar a humanos en sentido amplio.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 627,
+   "fin_s": 658
+  },
+  {
+   "inicio": "10:58",
+   "tema": "Detrás de la cortina: asistentes de voz",
+   "detalle": "Se analizan ejemplos cómicos de Siri que muestran keyword matching superficial en vez de comprensión profunda.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 658,
+   "fin_s": 780
+  },
+  {
+   "inicio": "13:00",
+   "tema": "Fallas de comprensión en traducción, captioning y Watson",
+   "detalle": "Se muestra que la traducción produce oraciones fluidas ante entradas aleatorias, que el captioning falla en escenas simples y que Watson responde de forma superficial.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 780,
+   "fin_s": 903
+  },
+  {
+   "inicio": "15:03",
+   "tema": "Dos perspectivas opuestas sobre la IA",
+   "detalle": "Se contrastan la visión de Bostrom con la visión más moderada del libro de Daniel Wilson sobre robots.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 903,
+   "fin_s": 933
+  },
+  {
+   "inicio": "15:33",
+   "tema": "Evaluación estándar: train, dev y test",
+   "detalle": "Se describe el protocolo habitual de partir datos, desarrollar en train y evaluar una sola vez en un test reservado, y sus límites de generalización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 933,
+   "fin_s": 1024
+  },
+  {
+   "inicio": "17:04",
+   "tema": "Adversarial testing: un nuevo protocolo",
+   "detalle": "Se propone agregar un test set adversarial diseñado a partir de las debilidades del sistema, reportando el desempeño sobre él.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1024,
+   "fin_s": 1087
+  },
+  {
+   "inicio": "18:07",
+   "tema": "Caso Glockner: sustituciones léxicas en NLI",
+   "detalle": "Se muestra cómo reemplazar sad por unhappy o wine por champagne cambia predicciones de modelos buenos, con caídas de hasta 30 puntos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1087,
+   "fin_s": 1241
+  },
+  {
+   "inicio": "20:41",
+   "tema": "Transformers como RoBERTa frente al test adversarial",
+   "detalle": "Se evalúa RoBERTa preentrenado en el dataset de Glockner, con una mejora notable respecto de dos años antes.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1241,
+   "fin_s": 1336
+  },
+  {
+   "inicio": "22:16",
+   "tema": "ANLI: adversarios dentro del ciclo de entrenamiento",
+   "detalle": "Se explica el proceso human-in-the-loop donde anotadores escriben hipótesis hasta engañar al modelo, y se muestran los resultados bajos del estado del arte.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1336,
+   "fin_s": 1430
+  },
+  {
+   "inicio": "23:50",
+   "tema": "Temas, assignments y bake-offs del curso",
+   "detalle": "Se resumen los tópicos del curso, el formato hands-on con cuatro assignments, bake-offs y el proyecto final guiado por un mentor.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1430,
+   "fin_s": 1554
+  },
+  {
+   "inicio": "25:54",
+   "tema": "Bake-off de entailment léxico con GloVe",
+   "detalle": "Se presenta una versión a nivel palabra de NLI con vocabularios disjuntos entre train y test para forzar conocimiento léxico generalizable.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1554,
+   "fin_s": 1615
+  },
+  {
+   "inicio": "26:55",
+   "tema": "Código base en PyTorch y grafo computacional",
+   "detalle": "Se muestra cómo el código del curso separa la construcción del grafo de la optimización, para experimentar con redes profundas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1615,
+   "fin_s": 1738
+  },
+  {
+   "inicio": "28:58",
+   "tema": "Bake-off de generación de descripciones de colores",
+   "detalle": "Se introduce una tarea de NLG con encoder-decoder que describe parches de color en contexto, conectando lenguaje con información no lingüística.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1738,
+   "fin_s": 1768
+  },
+  {
+   "inicio": "29:28",
+   "tema": "Cierre de la charla y propósito del curso",
+   "detalle": "Se reafirma que el campo está en una etapa de bases sólidas para avances futuros y que el objetivo es formar investigadores responsables.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1768,
+   "fin_s": 1862
+  },
+  {
+   "inicio": "31:02",
+   "tema": "Presentación de proyectos finales",
+   "detalle": "Se introduce la sesión de proyectos de estudiantes y se invita a consultar los cursos de la certificación en IA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1862,
+   "fin_s": 1892
+  },
+  {
+   "inicio": "31:32",
+   "tema": "Proyecto de Gokan: adversarial NLI con transformers",
+   "detalle": "Se evalúan BERT, RoBERTa y XLNet sobre un dataset adversarial multi-ronda, con F1 por debajo del 50% y ensembles que apenas llegan al 51%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1892,
+   "fin_s": 2424
+  },
+  {
+   "inicio": "40:24",
+   "tema": "Proyecto de Mohan: QA sobre grafos de conocimiento",
+   "detalle": "Se compara un enfoque de knowledge graph con embeddings contextuales frente al baseline en Simple Questions, con mejora marginal y mayor costo de tiempo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2424,
+   "fin_s": 2949
+  },
+  {
+   "inicio": "49:09",
+   "tema": "Preguntas: adversarios, GANs, ELECTRA y deep RL",
+   "detalle": "Se responde sobre generación de ejemplos adversariales con humanos, modelos y GANs, sobre si ELECTRA es más robusto y sobre el rol del reinforcement learning.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2949,
+   "fin_s": 3352
+  },
+  {
+   "inicio": "55:52",
+   "tema": "Predicciones sobre el futuro del NLU",
+   "detalle": "Se anticipan avances en representaciones contextuales, lenguaje fundamentado, multimodalidad y mayor cobertura de idiomas distintos del inglés.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3352,
+   "fin_s": 3507
+  },
+  {
+   "inicio": "58:27",
+   "tema": "Agradecimientos y cierre del webinar",
+   "detalle": "Se agradece a los oradores y a los equipos de proyecto, y se invita a consultar los cursos de la certificación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3507,
+   "fin_s": 3565
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

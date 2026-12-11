@@ -1,0 +1,97 @@
+{
+ "resumen": "El video responde las preguntas clave que surgen al usar regresión lineal en problemas reales: si al menos un predictor sirve para predecir la respuesta, qué predictores son importantes y cómo elegirlos, y cómo incorporar variables cualitativas mediante variables dummy. Usa como ejemplo los datos de ventas y el dataset de tarjetas de crédito.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "regresión lineal múltiple",
+  "prueba F",
+  "porcentaje de varianza explicada (R²)",
+  "best subsets regression",
+  "forward selection",
+  "backward selection",
+  "Cp de Mallows",
+  "AIC y BIC",
+  "validación cruzada",
+  "variable dummy",
+  "categoría baseline",
+  "variables cualitativas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Preguntas clave que responde la regresión",
+   "detalle": "Se enumeran las preguntas típicas: si algún predictor es útil, cuáles importan, qué tan bien ajusta el modelo, qué predicción dar y qué tan precisa es.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Prueba F: ¿algún predictor es útil?",
+   "detalle": "Se usa la caída del error de entrenamiento, el porcentaje de varianza explicada (0,897) y el estadístico F para concluir que los predictores tienen un efecto fuerte sobre las ventas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 62,
+   "fin_s": 186
+  },
+  {
+   "inicio": "03:06",
+   "tema": "Búsqueda de subconjuntos de variables (best subsets)",
+   "detalle": "Se explica que probar todos los subconjuntos crece como 2^p, lo que con p=40 supera los mil millones de modelos y vuelve inviable el enfoque exhaustivo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 186,
+   "fin_s": 282
+  },
+  {
+   "inicio": "04:42",
+   "tema": "Forward y backward selection",
+   "detalle": "Se describe agregar variables de a una según la menor RSS (forward) o eliminar de a una la menos significativa según el estadístico t (backward), con criterios de parada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 282,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Criterios para elegir el mejor modelo",
+   "detalle": "Se mencionan Cp de Mallows, AIC, BIC, R² ajustado y validación cruzada como formas de balancear error de entrenamiento y tamaño del modelo, que se verán en clases posteriores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 439,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Introducción a predictores cualitativos",
+   "detalle": "Se define qué son las variables categóricas o factor y se presenta el dataset de tarjetas de crédito con variables cuantitativas y cualitativas como género, estado de estudiante, estado civil y etnia.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 475,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Variable dummy para dos niveles",
+   "detalle": "Se crea una variable 0/1 para género y se interpreta su coeficiente (19,73, p=0,66) como la diferencia frente a la categoría base, concluyendo que no hay diferencia significativa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 575,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "Dummies para variables con tres niveles",
+   "detalle": "Se explica que una variable con k niveles necesita k-1 dummies, y se muestra cómo se codifica la etnia con dos variables indicadoras y African-American como referencia.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 703,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Elección del baseline y sus contrastes",
+   "detalle": "Se aclara que la categoría base no cambia el ajuste ni la RSS del modelo, pero sí cambia las comparaciones realizadas y, por lo tanto, los valores p de cada coeficiente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 828,
+   "fin_s": 892
+  }
+ ],
+ "modelo": "haiku"
+}

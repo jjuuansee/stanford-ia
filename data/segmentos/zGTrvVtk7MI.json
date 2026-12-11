@@ -1,0 +1,122 @@
+{
+ "resumen": "La clase introduce el machine learning como alternativa a los sistemas basados en reglas escritas a mano: en lugar de codificar el conocimiento, el algoritmo aprende un modelo a partir de datos históricos. Explica la construcción y validación de modelos, la distinción entre aprendizaje supervisado y no supervisado (regresión y clasificación), las métricas de desempeño, el problema del overfitting y el empirical risk minimization, y cierra con ejemplos, datasets y herramientas de software.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Sistemas basados en conocimiento vs. machine learning",
+  "Features y representación de datos",
+  "Clase de modelo y parámetros",
+  "Aprendizaje supervisado vs. no supervisado",
+  "Regresión vs. clasificación",
+  "Train set, test set y validación",
+  "Overfitting",
+  "RMS error y error rate",
+  "Likelihood",
+  "Empirical risk minimization y loss function",
+  "Datasets: MNIST, ImageNet, Kaggle",
+  "Frameworks como Flux, TensorFlow y Keras"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: knowledge-based vs. machine learning",
+   "detalle": "Se presenta la idea general de IA y se compara la programación con reglas escritas por expertos frente a un predictor aprendido de datos históricos, usando diagnóstico médico como ejemplo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Construcción del modelo: features, clase y parámetros",
+   "detalle": "Se explica que construir un modelo implica transformar los datos en features, elegir la forma del modelo (como una recta, un árbol o una red neuronal) y ajustar sus parámetros.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 196,
+   "fin_s": 397
+  },
+  {
+   "inicio": "06:37",
+   "tember": "",
+   "tema": "Validación y prueba del modelo",
+   "detalle": "Se explica que el modelo debe probarse con datos que no se usaron para entrenarlo, y que el proceso de construcción y prueba es iterativo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 397,
+   "fin_s": 462
+  },
+  {
+   "inicio": "07:42",
+   "tema": "Tipos de modelos: supervisado y no supervisado",
+   "detalle": "Se distingue entre predicción supervisada (regresión y clasificación) y modelado no supervisado, y entre predicciones puntuales y probabilísticas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 462,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Ejemplos de problemas supervisados y no supervisados",
+   "detalle": "Se revisan casos como predicción de lluvia, reconocimiento de rostros, diagnóstico, clustering de clientes, riesgo de accidentes, detección de anomalías y generación de datos sintéticos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 725,
+   "fin_s": 1171
+  },
+  {
+   "inicio": "19:31",
+   "tema": "Métricas de desempeño: RMS, error rate y likelihood",
+   "detalle": "Se presentan el error cuadrático medio y su raíz para regresión, el error rate para clasificación y la likelihood para modelos probabilísticos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1171,
+   "fin_s": 1368
+  },
+  {
+   "inicio": "22:48",
+   "tema": "División train/test y overfitting",
+   "detalle": "Se explica que los datos deben separarse en entrenamiento y prueba, y que un modelo que memoriza el train set sin generalizar sufre overfitting.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1368,
+   "fin_s": 1525
+  },
+  {
+   "inicio": "25:25",
+   "tema": "Empirical risk minimization y funciones de pérdida",
+   "detalle": "Se describe cómo elegir los parámetros minimizando la pérdida promedio sobre los datos de entrenamiento, con una loss function como figura de mérito.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1525,
+   "fin_s": 1625
+  },
+  {
+   "inicio": "27:05",
+   "tema": "Ejemplo de diagnóstico con síntomas booleanos",
+   "detalle": "Se modela la predicción de una enfermedad a partir de diez síntomas binarios como un clasificador evaluado por su error rate, y se comenta la conveniencia de agregar más variables.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1625,
+   "fin_s": 1820
+  },
+  {
+   "inicio": "30:20",
+   "tema": "Datasets: MNIST, ImageNet, Street View y Lyft",
+   "detalle": "Se presentan datasets clásicos y públicos, como MNIST, ImageNet, imágenes de números de Street View y los datos de sensores de Lyft para autos autónomos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1820,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Software de machine learning y aceleración por GPU",
+   "detalle": "Se enumeran frameworks como Torch, Keras, TensorFlow y Flux, se destaca el soporte para GPUs y la ejecución en la nube, y se menciona que se usará Flux en Julia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2207,
+   "fin_s": 2272
+  },
+  {
+   "inicio": "37:52",
+   "tema": "Filosofía del curso: entender más que programar",
+   "detalle": "Se aclara que el curso busca enseñar cómo funciona el machine learning, cómo formular problemas y elegir modelos, con poco código escrito a mano.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2272,
+   "fin_s": 2371
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

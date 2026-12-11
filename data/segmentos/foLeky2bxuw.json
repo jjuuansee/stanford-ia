@@ -1,0 +1,145 @@
+{
+ "resumen": "El profesor presenta un enfoque de modelos gráficos probabilísticos para el aprendizaje por refuerzo: primero explica variational inference y modelos de variables latentes (con ejemplos como el VAE y el Kalman filter), y después plantea el control como inferencia. A partir de ahí deriva un algoritmo de soft Q-learning y, por último, un método de meta-RL basado en inferencia variacional, conocido como PEARL.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "Variational inference",
+  "Cota inferior variacional (ELBO)",
+  "Modelos de variables latentes",
+  "Amortized variational inference",
+  "Control as inference",
+  "Variable de optimalidad",
+  "Soft Q-learning",
+  "Entropía de la política",
+  "Forward-backward algorithm",
+  "Meta-RL con variable latente de tarea",
+  "PEARL",
+  "Posterior sampling"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta el plan de la clase: variational inference, control como inferencia y, al final, un nuevo algoritmo de meta-RL, junto con una advertencia sobre la cantidad de matemática.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Modelos de variables latentes: mezclas y VAE",
+   "detalle": "Se explica por qué conviene usar variables latentes discretas y continuas para modelar datos, con el ejemplo de una mezcla de Gaussianas y la integral sobre z que la vuelve intratable.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 133,
+   "fin_s": 582
+  },
+  {
+   "inicio": "09:42",
+   "tema": "Control como inferencia: comportamiento estocástico óptimo",
+   "detalle": "Se motiva el marco de control como inferencia con el ejemplo del perro que va hacia su dueño: el comportamiento óptimo pero estocástico de humanos y animales, y la idea de describirlo con un modelo probabilístico.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 582,
+   "fin_s": 740
+  },
+  {
+   "inicio": "12:20",
+   "tema": "Variational inference y la cota ELBO",
+   "detalle": "Se deriva la cota inferior variacional a partir de la log-likelihood usando Jensen, y se pasa a amortized variational inference con un único q(z|x).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 740,
+   "fin_s": 1028
+  },
+  {
+   "inicio": "17:08",
+   "tema": "VAE: encoder, decoder y término KL",
+   "detalle": "Se interpreta la ELBO como encoder más decoder, con un término de reconstrucción y una penalización KL que evita que el encoder haga trampa; luego se responden preguntas sobre la elección de Gaussianas y del prior p(z).",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1028,
+   "fin_s": 1475
+  },
+  {
+   "inicio": "24:35",
+   "tema": "Modelo gráfico de control con variable de optimalidad",
+   "detalle": "Se introduce la variable binaria de optimalidad O_t, cuya probabilidad crece exponencialmente con la recompensa, para describir un agente intencional que intenta ser óptimo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1475,
+   "fin_s": 1757
+  },
+  {
+   "inicio": "29:17",
+   "tema": "Hidden Markov models y forward-backward",
+   "detalle": "Se hace un repaso de los HMM y del algoritmo forward-backward para inferir estados latentes a partir de observaciones, con una discusión sobre la dirección de las flechas en el modelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1757,
+   "fin_s": 2038
+  },
+  {
+   "inicio": "33:58",
+   "tema": "Mensajes backward, Bellman suave y política exponencial",
+   "detalle": "Se derivan los mensajes backward β y se muestra que dan una ecuación tipo Q-learning con log-sum-exp en lugar de max, y que la política es proporcional a la exponencial de la ventaja; también se aclara cómo se inicializa el pase hacia atrás en el horizonte T.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2038,
+   "fin_s": 2764
+  },
+  {
+   "inicio": "46:04",
+   "tema": "Variational inference sobre el modelo de control",
+   "detalle": "Se define una distribución variacional q(a|s) sobre el modelo de control, se aplica la cota y se obtiene un objetivo con recompensa más entropía de la política, lo que lleva a soft Q-learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2764,
+   "fin_s": 3208
+  },
+  {
+   "inicio": "53:28",
+   "tema": "Soft Q-learning: exploración, robustez y preguntas",
+   "detalle": "Se comparan Q-learning y soft Q-learning con ejemplos de exploración con un robot tipo hormiga, diversidad de comportamientos y robustez en robots reales, y se responde una pregunta sobre el término softmax.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3208,
+   "fin_s": 3751
+  },
+  {
+   "inicio": "62:31",
+   "tema": "Meta-RL: tarea latente y PEARL como inferencia",
+   "detalle": "Se plantea el problema de meta-RL en el que el perro no conoce la tarea, se introduce una variable latente z para la tarea y se usa variational inference sobre el contexto de transiciones observadas para obtener el objetivo de PEARL.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3751,
+   "fin_s": 4324
+  },
+  {
+   "inicio": "72:04",
+   "tema": "PEARL: posterior sampling y eficiencia off-policy",
+   "detalle": "Se explica cómo PEARL adivina la tarea a partir del contexto, actúa como si fuera esa tarea y converge por posterior sampling, y se destaca que al ser off-policy es mucho más eficiente que RL-squared, MAML o ProMP.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4324,
+   "fin_s": 4487
+  },
+  {
+   "inicio": "74:47",
+   "tema": "Exploración en el círculo y estrategias alternativas",
+   "detalle": "Se discute la intuición del comportamiento de PEARL en una tarea con recompensa en un círculo y se reconoce que el posterior sampling no siempre es la mejor estrategia para explorar.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4487,
+   "fin_s": 4487
+  },
+  {
+   "inicio": "74:47",
+   "tema": "Cierre, próximas clases y recursos",
+   "detalle": "Se resume lo visto, se adelantan los temas de la próxima semana (generación de tareas propias, jerarquías y aprendizaje continuo) y se recomiendan tutoriales de Sergey Levine, el blog de PEARL y el curso de Berkeley.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4487,
+   "fin_s": 4617
+  },
+  {
+   "inicio": "76:57",
+   "tema": "Preguntas finales: epsilon-greedy vs. entropía",
+   "detalle": "Se compara la heurística de epsilon-greedy con el objetivo de entropía de la política y se aclara que ambos pueden combinarse, y que los algoritmos de RL profundo más fuertes usan objetivos blandos como soft actor-critic.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4617,
+   "fin_s": 4725
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

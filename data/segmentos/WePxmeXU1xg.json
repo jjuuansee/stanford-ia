@@ -1,0 +1,162 @@
+{
+ "resumen": "Primera clase de datos del curso CS336: repasa de dónde sale la data de preentrenamiento de los LLMs, desde BERT y WebText hasta Common Crawl, C4, The Pile, FineWeb, DCLM y Nemotron-CC, con sus filtros de calidad y deduplicación. Después trata copyright y fair use, y cierra con mid-training y post-training (long context, instruction data y datos sintéticos).",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Common Crawl",
+  "filtrado por calidad",
+  "deduplicación",
+  "fastText classifier",
+  "DCLM-baseline",
+  "Nemotron-CC",
+  "copyright y fair use",
+  "data poisoning",
+  "mid-training",
+  "long context extension",
+  "instruction data sintética",
+  "HTML a texto (WARC vs WET)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué los datos son lo más importante",
+   "detalle": "Se argumenta que los datos son el factor clave y que las empresas casi no los revelan, a diferencia de la arquitectura.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Etapas de entrenamiento y ejemplo de OLMo",
+   "detalle": "Se distinguen pre-training, mid-training y post-training, con los data mixes de AI2 como ejemplo concreto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 164,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "BERT: BooksCorpus y Wikipedia",
+   "detalle": "Se analiza qué hay realmente en BooksCorpus y en Wikipedia, y se muestra el riesgo de data poisoning en los dumps.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 384,
+   "fin_s": 735
+  },
+  {
+   "inicio": "12:15",
+   "tema": "GPT-2 WebText y Common Crawl",
+   "detalle": "WebText usa links de Reddit con karma como filtro de calidad, y se explica cómo funciona el crawling de Common Crawl y los formatos WARC y WET.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 735,
+   "fin_s": 1088
+  },
+  {
+   "inicio": "18:08",
+   "tema": "Preguntas: robots.txt, filtrado y medios",
+   "detalle": "Se responden dudas sobre filtrado de contenido ofensivo, robots.txt, crawlers propios de los laboratorios e imágenes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1088,
+   "fin_s": 1283
+  },
+  {
+   "inicio": "21:23",
+   "tema": "CCNet y C4: filtrado de Common Crawl",
+   "detalle": "Se compara el filtrado basado en modelo (n-gram sobre Wikipedia) con el filtrado por reglas heurísticas de C4.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1283,
+   "fin_s": 1665
+  },
+  {
+   "inicio": "27:45",
+   "tema": "GPT-3 y The Pile",
+   "detalle": "Se describe el clasificador de calidad de GPT-3 y la composición de The Pile, con fuentes como PubMed, arXiv, Enron y Gutenberg.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1665,
+   "fin_s": 1963
+  },
+  {
+   "inicio": "32:43",
+   "tema": "Libros, shadow libraries y ventaja de datos",
+   "detalle": "Se discute si plataformas como X o Google tienen ventaja por sus datos, y el caso de Books3 y LibGen.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1963,
+   "fin_s": 2190
+  },
+  {
+   "inicio": "36:30",
+   "tema": "Stack Exchange y GitHub",
+   "detalle": "Se muestra cómo el contenido tipo QA de Stack Exchange borra la línea con post-training y cómo se procesa GitHub (The Stack).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2190,
+   "fin_s": 2505
+  },
+  {
+   "inicio": "41:45",
+   "tema": "MassiveText, Llama y RedPajama",
+   "detalle": "Se repasan los datasets de Gopher y Llama, con filtros por reglas, y sus reproducciones abiertas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2505,
+   "fin_s": 2794
+  },
+  {
+   "inicio": "46:34",
+   "tema": "RefinedWeb, FineWeb y Dolma",
+   "detalle": "Datasets centrados en la web con reglas y deduplicación, sin filtrado basado en modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2794,
+   "fin_s": 3054
+  },
+  {
+   "inicio": "50:54",
+   "tema": "DCLM: filtrado con clasificador fastText",
+   "detalle": "Se explica cómo DCLM reduce 240T tokens a 3.8T con un clasificador entrenado con datos tipo instrucción y ELI5.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3054,
+   "fin_s": 3316
+  },
+  {
+   "inicio": "55:16",
+   "tema": "Nemotron-CC: más tokens con calidad",
+   "detalle": "Combina clasificadores, ensemble por buckets y reescritura con LLMs para obtener 6.3T tokens.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3316,
+   "fin_s": 3628
+  },
+  {
+   "inicio": "1:00:28",
+   "tema": "Copyright, licencias y fair use",
+   "detalle": "Se explica la ley de copyright, licencias y Creative Commons, los criterios de fair use y cómo aplican al entrenamiento.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3628,
+   "fin_s": 4202
+  },
+  {
+   "inicio": "1:10:02",
+   "tema": "Mid-training y long context",
+   "detalle": "El contexto largo se agrega tarde en el entrenamiento usando libros y datos sintéticos con dependencias de largo alcance.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4202,
+   "fin_s": 4333
+  },
+  {
+   "inicio": "1:12:13",
+   "tema": "Datos de instrucciones y post-training",
+   "detalle": "De Flan y Super-NaturalInstructions a Alpaca, Vicuna, Llama 2 y Llama-Nemotron, con datos sintéticos y anotadores.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4333,
+   "fin_s": 4631
+  },
+  {
+   "inicio": "1:17:11",
+   "tema": "Conclusiones",
+   "detalle": "Los datos no caen del cielo: requieren procesamiento heurístico y son lo que diferencia a los modelos, con cuestiones legales y éticas abiertas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4631,
+   "fin_s": 4747
+  }
+ ],
+ "modelo": "sonnet"
+}

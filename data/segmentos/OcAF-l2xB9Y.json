@@ -1,0 +1,105 @@
+{
+ "resumen": "La clase explica el algoritmo de backpropagation como una forma general de calcular gradientes automáticamente, usando computation graphs para descomponer funciones como la loss de una red neuronal en bloques simples. Muestra la fase forward y la backward con un ejemplo numérico y cierra con consejos prácticos para entrenar redes no convexas.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "computation graph",
+  "regla de la cadena",
+  "gradiente",
+  "hinge loss",
+  "square loss",
+  "forward y backward pass",
+  "función no convexa",
+  "inicialización de pesos",
+  "overparameterization",
+  "vanishing y exploding gradients",
+  "adaptive step sizes (AdaGrad, Adam)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: gradientes de una red de cuatro capas",
+   "detalle": "Se plantea que entrenar con SGD exige el gradiente de la loss respecto de cada peso, y que derivar a mano es tedioso.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Computation graphs: definición y objetivos",
+   "detalle": "Se define el computation graph como un DAG cuya raíz es la expresión final, y se explica que sirve para calcular gradientes automáticamente y entender la estructura modular.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 133,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Bloques básicos: suma, producto, potencia, max y sigmoide",
+   "detalle": "Se derivan los gradientes locales de cada operación elemental (suma, producto, cuadrado, max, logística) usando perturbaciones con epsilon.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 227,
+   "fin_s": 515
+  },
+  {
+   "inicio": "08:35",
+   "tema": "Composición de gradientes con la regla de la cadena",
+   "detalle": "Se muestra que, combinando los gradientes de los bloques, el gradiente total es el producto de los valores a lo largo de las aristas, verificado con a^4.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 515,
+   "fin_s": 607
+  },
+  {
+   "inicio": "10:07",
+   "tema": "Ejemplo: hinge loss en clasificación lineal",
+   "detalle": "Se construye el computation graph de la hinge loss, se aplica la chuleta de gradientes arista por arista y se obtiene el gradiente respecto de w.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 607,
+   "fin_s": 825
+  },
+  {
+   "inicio": "13:45",
+   "tema": "Red de dos capas: gradientes respecto de w y v",
+   "detalle": "Se arma el grafo de una red de dos capas con square loss y se calculan los gradientes respecto de w (usando h) y de v (con la derivada de sigma y elementwise product).",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 825,
+   "fin_s": 1179
+  },
+  {
+   "inicio": "19:39",
+   "tema": "Algoritmo de backpropagation: pasadas forward y backward",
+   "detalle": "Se presenta el algoritmo general con valores numéricos concretos: forward guarda valores de los nodos y backward propaga gradientes desde la raíz, dando (6,12) como resultado.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1179,
+   "fin_s": 1463
+  },
+  {
+   "inicio": "24:23",
+   "tema": "Convexidad y mínimos locales en redes neuronales",
+   "detalle": "Se contrasta que la loss de un predictor lineal convexo tiene un único mínimo global, mientras que en redes neuronales no hay garantías de convergencia al óptimo global.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1463,
+   "fin_s": 1559
+  },
+  {
+   "inicio": "25:59",
+   "tema": "Consejos prácticos para entrenar redes neuronales",
+   "detalle": "Se explican la inicialización (no usar 0), la overparameterization, los step sizes adaptativos (AdaGrad, Adam) y evitar que los gradientes se anulen o exploten.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1559,
+   "fin_s": 1776
+  },
+  {
+   "inicio": "29:36",
+   "tema": "Resumen: computation graphs y differential programming",
+   "detalle": "Se resume que los computation graphs y backpropagation son generales y habilitan iterar rápido sobre nuevos modelos, anticipando el paradigma de differential programming.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1776,
+   "fin_s": 1847
+  }
+ ],
+ "modelo": "haiku"
+}

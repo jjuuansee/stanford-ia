@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase retoma los energy-based models (EBMs) y explica por qué entrenarlos por máxima verosimilitud es difícil: la función de partición es intratable y hay que muestrear en cada paso. Después presenta alternativas que evitan el muestreo durante el entrenamiento, como score matching, Fisher divergence y noise contrastive estimation, además de repasar MCMC y Langevin dynamics para generar muestras.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Energy-based models (EBMs)",
+  "Función de partición (normalización intratable)",
+  "Contrastive divergence",
+  "MCMC y detailed balance",
+  "Langevin dynamics",
+  "Score function (gradiente del log-likelihood respecto de x)",
+  "Fisher divergence",
+  "Integración por partes en score matching",
+  "Traza del Hessiano",
+  "Noise contrastive estimation (NCE)",
+  "Z como parámetro aprendible",
+  "Flow contrastive estimation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de EBMs y función de partición intractable",
+   "detalle": "Se repasa la definición de un EBM con energía f theta, por qué Z theta es intratable y qué sí se puede comparar entre dos datos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Máxima verosimilitud y contrastive divergence",
+   "detalle": "Se explica por qué el gradiente del log-likelihood necesita muestras del modelo y cómo contrastive divergence aproxima ese gradiente contrastando datos reales contra muestras falsas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 133,
+   "fin_s": 518
+  },
+  {
+   "inicio": "08:38",
+   "tema": "MCMC y detailed balance para muestrear EBMs",
+   "detalle": "Se describe el muestreo con cadenas de Markov tipo Metropolis, con aceptación de movimientos hacia arriba y hacia abajo, y por qué detailed balance garantiza que p theta sea punto fijo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 518,
+   "fin_s": 899
+  },
+  {
+   "inicio": "14:59",
+   "tema": "Costo del muestreo y transición hacia Langevin",
+   "detalle": "Se explica que MCMC necesita muchos pasos para dar muestras buenas, lo que lo hace inviable dentro del loop de entrenamiento de contrastive divergence.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 899,
+   "fin_s": 1148
+  },
+  {
+   "inicio": "19:08",
+   "tema": "Langevin dynamics: ruido, step size y versión ajustada",
+   "detalle": "Se define el paso de gradient ascent con ruido gaussiano, el balance entre señal y ruido según el step size, y la diferencia entre la versión ajustada con accept/reject y la no ajustada.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1148,
+   "fin_s": 1339
+  },
+  {
+   "inicio": "22:19",
+   "tema": "Gradiente en x y costo del muestreo en entrenamiento",
+   "detalle": "Se muestra que el gradiente respecto de x no depende de Z, lo que vuelve eficiente a Langevin en inferencia, pero el muestreo sigue siendo demasiado caro si se hace en cada paso de entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1339,
+   "fin_s": 1629
+  },
+  {
+   "inicio": "27:09",
+   "tema": "Score function y su independencia de la función de partición",
+   "detalle": "Se define el score como gradiente del log-likelihood respecto de x, se muestra con ejemplos gaussianos y de mezcla de gaussianas que no depende de Z, y se lo interpreta como campo vectorial conservativo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1629,
+   "fin_s": 2079
+  },
+  {
+   "inicio": "34:39",
+   "tema": "Fisher divergence como alternativa al KL",
+   "detalle": "Se propone comparar p y q por la diferencia L2 entre sus scores, lo que da una pérdida que no requiere la función de partición y se relaciona con la derivada del KL al convolucionar con ruido.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2079,
+   "fin_s": 2431
+  },
+  {
+   "inicio": "40:31",
+   "tema": "Integración por partes para eliminar el score de los datos",
+   "detalle": "Se reescribe el término cruzado de la Fisher divergence con integración por partes, asumiendo que pdata decae en los bordes, para obtener una pérdida que solo depende del modelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2431,
+   "fin_s": 2989
+  },
+  {
+   "inicio": "49:49",
+   "tema": "Score matching con muestras y traza del Hessiano",
+   "detalle": "Se llega a la pérdida de score matching estimable con datos de entrenamiento, con la traza del Hessiano como término costoso, y se discute su intuición de que los datos sean máximos locales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2989,
+   "fin_s": 3434
+  },
+  {
+   "inicio": "57:14",
+   "tema": "Noise contrastive estimation con Z aprendible",
+   "detalle": "Se entrena un discriminador cuya forma funcional es el cociente entre el modelo EBM y el ruido, tratando la función de partición como un parámetro más que se optimiza con cross-entropy.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3434,
+   "fin_s": 4294
+  },
+  {
+   "inicio": "1:11:34",
+   "tema": "Dudas sobre ruido, Z estimado y muestreo",
+   "detalle": "Se responden preguntas sobre cómo muestrear en NCE, por qué un Z estimado no es la función de partición real, y cómo influye la elección de la distribución de ruido.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4294,
+   "fin_s": 4679
+  },
+  {
+   "inicio": "1:17:59",
+   "tema": "NCE frente a GANs: diferencias de entrenamiento",
+   "detalle": "Se comparan NCE y GANs: ambos entrenan un clasificador con cross-entropy, pero NCE no tiene minimax, fija el ruido y necesita evaluar su likelihood.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4679,
+   "fin_s": 4838
+  },
+  {
+   "inicio": "1:20:38",
+   "tema": "Flow contrastive estimation: ruido aprendido adversarialmente",
+   "detalle": "Se presenta una variante donde la distribución de ruido es un normalizing flow entrenado en modo minimax para dificultar al discriminador, con muestras generadas por el flow.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4838,
+   "fin_s": 4966
+  },
+  {
+   "inicio": "1:22:46",
+   "tema": "Cierre de la clase y muestras del paper",
+   "detalle": "Se cierra la clase por falta de tiempo mostrando muestras generadas por el flow y anticipando que score matching es la base de los modelos de difusión.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4966,
+   "fin_s": 4995
+  }
+ ],
+ "modelo": "haiku"
+}

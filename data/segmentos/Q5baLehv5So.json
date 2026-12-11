@@ -1,0 +1,165 @@
+{
+ "resumen": "Tercera clase del curso CME295 de Stanford. Introduce los LLMs como modelos decoder-only a gran escala, con mixture of experts para escalar sin aumentar el cómputo, las estrategias de generación de tokens (greedy, beam search, sampling, temperatura) y técnicas de prompting como in-context learning y chain of thought. Cierra con optimizaciones de inferencia: KV cache, PagedAttention, multi-latent attention, speculative decoding y multi-token prediction.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia",
+  "Prompting, razonamiento y agentes",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "decoder-only",
+  "mixture of experts",
+  "routing collapse",
+  "beam search",
+  "top-k y top-p sampling",
+  "temperatura",
+  "guided decoding",
+  "in-context learning",
+  "chain of thought",
+  "self-consistency",
+  "KV cache",
+  "PagedAttention",
+  "multi-latent attention",
+  "speculative decoding",
+  "multi-token prediction"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios y repaso de arquitecturas",
+   "detalle": "Se repasan los tres tipos de modelos basados en el transformer: encoder-decoder, encoder-only y decoder-only.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Qué es un LLM",
+   "detalle": "Se define un LLM como un language model decoder-only grande en parámetros, datos y cómputo, y se mencionan ejemplos como LLaMA, Gemma o DeepSeek.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 229,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Mixture of experts: idea y gating",
+   "detalle": "Se presenta la idea de activar solo un subconjunto de la red mediante experts y un router, con la diferencia entre MoE denso y sparse.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 450,
+   "fin_s": 940
+  },
+  {
+   "inicio": "15:40",
+   "tema": "MoE en el feedforward y routing collapse",
+   "detalle": "Los experts reemplazan el feedforward network, y se explica el routing collapse y la loss auxiliar que balancea el uso de experts.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 940,
+   "fin_s": 1445
+  },
+  {
+   "inicio": "24:05",
+   "tema": "Preguntas sobre MoE y capacidad",
+   "detalle": "Se responden dudas sobre noisy gating, parámetros activos, escalado a trillones de parámetros y routers específicos por capa.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1445,
+   "fin_s": 2172
+  },
+  {
+   "inicio": "36:12",
+   "tema": "Generación de tokens: greedy y beam search",
+   "detalle": "Se analizan las limitaciones de elegir siempre el token más probable y cómo beam search mantiene los k caminos más probables.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2172,
+   "fin_s": 2782
+  },
+  {
+   "inicio": "46:22",
+   "tema": "Sampling, top-k y top-p",
+   "detalle": "Se explica el muestreo del siguiente token desde la distribución de probabilidad, restringido con top-k o top-p.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2782,
+   "fin_s": 3036
+  },
+  {
+   "inicio": "50:36",
+   "tema": "Softmax y temperatura",
+   "detalle": "Se deriva matemáticamente cómo la temperatura vuelve la distribución más spiky o más uniforme, y se discute el no determinismo en la práctica.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3036,
+   "fin_s": 3898
+  },
+  {
+   "inicio": "1:04:58",
+   "tema": "Guided decoding para formatos como JSON",
+   "detalle": "Se muestra cómo filtrar tokens inválidos durante la generación para forzar una salida con formato específico.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3898,
+   "fin_s": 4031
+  },
+  {
+   "inicio": "1:07:11",
+   "tema": "Context length y context rot",
+   "detalle": "Se define la longitud de contexto, sus órdenes de magnitud y cómo el rendimiento de retrieval cae al crecer el contexto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4031,
+   "fin_s": 4297
+  },
+  {
+   "inicio": "1:11:37",
+   "tema": "Estructura de un prompt",
+   "detalle": "Se describen los componentes típicos de un prompt: contexto, instrucciones, inputs y constraints.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4297,
+   "fin_s": 4454
+  },
+  {
+   "inicio": "1:14:14",
+   "tema": "In-context learning: zero-shot y few-shot",
+   "detalle": "Se comparan zero-shot y few-shot y se discute cuándo mejores instrucciones superan a los ejemplos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4454,
+   "fin_s": 4707
+  },
+  {
+   "inicio": "1:18:27",
+   "tema": "Chain of thought y self-consistency",
+   "detalle": "Se explica cómo forzar un razonamiento antes de la respuesta mejora el desempeño, y cómo el majority voting lo hace más robusto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4707,
+   "fin_s": 5096
+  },
+  {
+   "inicio": "1:24:56",
+   "tema": "KV cache y PagedAttention",
+   "detalle": "Se presentan técnicas exactas de inferencia: cachear keys y values, grouped-query attention y manejo de memoria por bloques con PagedAttention.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5096,
+   "fin_s": 5807
+  },
+  {
+   "inicio": "1:36:47",
+   "tema": "Multi-latent attention de DeepSeek",
+   "detalle": "Se explica cómo comprimir keys y values en una representación latente compartida entre heads para reducir el cache.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5807,
+   "fin_s": 6092
+  },
+  {
+   "inicio": "1:41:32",
+   "tema": "Speculative decoding",
+   "detalle": "Un draft model chico propone tokens que el modelo grande verifica en un solo pass con un esquema de acceptance-rejection que preserva la distribución objetivo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6092,
+   "fin_s": 6407
+  },
+  {
+   "inicio": "1:46:47",
+   "tema": "Multi-token prediction",
+   "detalle": "Se presenta la variante donde múltiples heads sobre el último decoder actúan como draft model dentro del mismo modelo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6407,
+   "fin_s": 6525
+  }
+ ],
+ "modelo": "sonnet"
+}

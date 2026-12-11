@@ -1,0 +1,37 @@
+# AI in Healthcare Series: Inside the Rise of AI in Healthcare, Open Evidence and Cyber Risks
+
+**AI in Healthcare** · Clase 12 de 16 · 38 min · [Ver en YouTube](https://www.youtube.com/watch?v=GasnZ5EecRA)
+
+## Resumen
+
+Un panel de podcast con DJ Patil analiza los riesgos de ciberseguridad para los sistemas de salud, donde los hospitales son blancos fáciles y casi no están preparados. También discute cómo la IA ya se usa masivamente por pacientes y médicos (como OpenEvidence), qué métricas deberían medir su impacto y qué marcos regulatorios, como los sandboxes y la transparencia tipo autos autónomos, podrían permitir innovar sin dejar a los pacientes desprotegidos.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Interacción humano-IA](../../temas/interaccion-humano-ia.md)
+
+**Conceptos:** Ciberseguridad en hospitales, Project Glasswing y modelo Mythos, Infraestructura crítica de salud, Nube vs. on-premise, OpenEvidence para médicos, GPT for clinicians y verificación por NPI, Medicina en la sombra (off-label, GLP-1), Métricas de impacto: esperanza de vida, Post-training para prevenir autolesiones, Transparencia tipo autos autónomos, Regulatory sandbox para desiertos de salud, Caso Doctronic en Utah
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:10](https://www.youtube.com/watch?v=GasnZ5EecRA&t=10s) | **Presentación del invitado y riesgo cibernético en salud** | Se presenta a DJ Patil y se plantea la preocupación por ataques cibernéticos a hospitales, incluyendo el impacto de modelos avanzados y actores estatales. |
+| [01:12](https://www.youtube.com/watch?v=GasnZ5EecRA&t=72s) | **Lenta adopción tecnológica del sistema de salud** | Se explica que el sistema de salud adopta tecnología lentamente y que la digitalización financiada con 30 mil millones de dólares benefició más al sistema y a los pagadores que a los pacientes. |
+| [02:46](https://www.youtube.com/watch?v=GasnZ5EecRA&t=166s) | **Hospitales como blanco fácil de ataques** | Se argumenta que la salud debería tratarse como infraestructura crítica nacional, porque la ventaja de los atacantes está en los sistemas desordenados y poco defendidos. |
+| [03:48](https://www.youtube.com/watch?v=GasnZ5EecRA&t=228s) | **Nube, on-premise y costos de una brecha** | Se debate si migrar a la nube aumenta o reduce la superficie de ataque y se advierte sobre las consecuencias financieras y de parálisis en la atención si hay una brecha. |
+| [06:54](https://www.youtube.com/watch?v=GasnZ5EecRA&t=414s) | **Ataques simples y falta de coordinación federal** | Se advierte que modelos básicos bastan para causar daños y se critica la fragmentación de responsabilidades entre el Servicio Secreto, el FBI, CISA y el DOJ. |
+| [08:30](https://www.youtube.com/watch?v=GasnZ5EecRA&t=510s) | **Cambio a noticias positivas sobre engagement** | Se pasa a aspectos positivos y se destaca el alto nivel de participación de los pacientes en la gestión de su propia salud con herramientas de IA. |
+| [09:32](https://www.youtube.com/watch?v=GasnZ5EecRA&t=572s) | **OpenEvidence, adopción médica y GPT for clinicians** | Se describe el crecimiento viral de OpenEvidence entre médicos, el proyecto Consensus para ciencia general y la verificación con NPI, licencia y foto en GPT for clinicians. |
+| [13:07](https://www.youtube.com/watch?v=GasnZ5EecRA&t=787s) | **Paternalismo médico y acceso del paciente a la información** | Se discute si conviene restringir o abrir herramientas poderosas a los pacientes, y se plantea la responsabilidad moral frente a la falta de acceso a la atención en EE. UU. |
+| [15:42](https://www.youtube.com/watch?v=GasnZ5EecRA&t=942s) | **Qué métrica de salud debería cambiar con la IA** | Se cuestiona qué indicador de salud mejoraría con el uso de chatbots, ya que el acceso al cuidado sigue siendo el cuello de botella. |
+| [16:45](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1005s) | **Medicina en la sombra e información de calidad** | Se describe el uso informal de medicamentos como GLP-1 y péptidos, y se plantea que la IA podría mejorar la información sobre vacunación y prevención. |
+| [18:19](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1099s) | **Apuesta sobre la esperanza de vida como métrica** | Se debate qué apuesta medible tiene sentido, con foco en el acceso a estudios diagnósticos, el pago de bolsillo y la esperanza de vida como indicador general. |
+| [22:59](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1379s) | **Decisiones de salud en redes y comunidades** | Se explica que muchas decisiones de salud se toman en foros y redes sociales y que, por eso, los chatbots pueden tener un papel de influencia creciente. |
+| [24:01](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1441s) | **Riesgo de autolesiones y lecciones de redes** | Se citan cifras de OpenAI sobre millones de usuarios con ideación suicida por semana y se extraen lecciones de cómo se usaron mal las redes sociales. |
+| [25:35](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1535s) | **Propuestas: post-training y líneas de crisis** | Se propone que los modelos deriven a líneas como el 988 o Crisis Text Line ante cualquier señal de autolesión, usando post-training para lograrlo. |
+| [27:39](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1659s) | **Consorcio público-privado y reforma de pagos** | Se propone un consorcio entre empresas de modelos y gobierno, pasar de APIs a protocolos como MCP, y crear nuevos modelos de pago por el trabajo asistido con IA. |
+| [28:41](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1721s) | **Transparencia pública y puntos ciegos** | Se reclama más transparencia sobre el uso real de los productos y sobre los riesgos, y se recuerda el tiempo que tardaron en verse los daños de las redes sociales. |
+| [30:14](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1814s) | **Regulación: litigios, reportes y control posterior** | Se contrastan los litigios civiles con marcos técnicos, se compara el enfoque de Biden con el de la administración Trump y se propone reportar datos de seguridad como en los autos autónomos. |
+| [33:18](https://www.youtube.com/watch?v=GasnZ5EecRA&t=1998s) | **Sandboxes regulatorios para desiertos de salud** | Se propone habilitar sandboxes regulatorios en zonas sin acceso a médicos, con transparencia extrema, certificación y vínculo estrecho con la academia. |
+| [34:50](https://www.youtube.com/watch?v=GasnZ5EecRA&t=2090s) | **Caso Doctronic en Utah y su backlash** | Se analiza el caso de Doctronic, que pudo renovar recetas en Utah sin un marco de estudio, y cómo eso generó rechazo que podría afectar a quienes más lo necesitan. |
+| [35:53](https://www.youtube.com/watch?v=GasnZ5EecRA&t=2153s) | **Precedentes: autos, drones y experimentos locales** | Se recuerdan casos previos como autos autónomos y drones con programas federales y pruebas locales, y se menciona el rol de ARPA-H como forma de escalar lo que funciona. |
+| [38:29](https://www.youtube.com/watch?v=GasnZ5EecRA&t=2309s) | **Cierre del episodio y agradecimientos** | Se resume la idea de que cada experimento local es una chispa que, con emprendedores y capital, puede convertirse en un ecosistema, y se agradece al invitado. |

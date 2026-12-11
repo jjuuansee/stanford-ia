@@ -1,0 +1,119 @@
+{
+ "resumen": "Clase de Stanford CS236 (2023) sobre modelos generativos. Empieza cerrando la interpretación del VAE como autoencoder estocástico (ELBO, término de reconstrucción vs. KL con el prior) y responde muchas preguntas de la audiencia. Después introduce los normalizing flows: transformaciones invertibles de una distribución simple, con la fórmula de cambio de variables (determinante del Jacobiano) y ejemplos lineales, 1D y no lineales.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "VAE (variational autoencoder)",
+  "ELBO",
+  "KL divergence",
+  "Posterior collapse",
+  "Prior gaussiano",
+  "Normalizing flows",
+  "Transformaciones invertibles",
+  "Fórmula de cambio de variables",
+  "Determinante del Jacobiano",
+  "Muestreo por Monte Carlo",
+  "Autoencoder estocástico"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del objetivo ELBO del VAE",
+   "detalle": "Se recuerda la cota inferior del likelihood marginal y cómo el encoder q aproxima la posterior, con el término de entropía que reparte la masa de probabilidad.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "VAE como autoencoder estocástico",
+   "detalle": "Se descompone el ELBO en término de reconstrucción y KL contra el prior para explicar el nombre 'autoencoder' y cómo se generan muestras desde la distribución a priori.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 196,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Preguntas sobre el término KL y el prior",
+   "detalle": "La audiencia pregunta por qué la representación latente se parece a una Gaussiana, por el rol del KL, el posterior collapse y la posibilidad de usar otros priors.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 513,
+   "fin_s": 1081
+  },
+  {
+   "inicio": "18:01",
+   "tema": "Dudas sobre la pérdida y el muestreo de z",
+   "detalle": "Se aclara que la cota es el objetivo real y no solo el término de reconstrucción, y que conviene muestrear z de la posterior en lugar de tomar siempre la más probable.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1081,
+   "fin_s": 1753
+  },
+  {
+   "inicio": "29:13",
+   "tema": "Interpretabilidad de z y datos desbalanceados",
+   "detalle": "Se discute cómo interpretar las dimensiones latentes, cómo ponderar clases poco frecuentes y el riesgo de entrenar con datos sintéticos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1753,
+   "fin_s": 2099
+  },
+  {
+   "inicio": "34:59",
+   "tema": "Motivación de los flow models",
+   "detalle": "Se presentan los flujos como modelos con variables latentes donde la verosimilitud es tratable, y se compara con autoregresivos y VAEs.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2099,
+   "fin_s": 2554
+  },
+  {
+   "inicio": "42:34",
+   "tema": "Cambio de variables en 1D",
+   "detalle": "Se derivan con ejemplos (multiplicar por 4, exponencial) las densidades de variables transformadas, y por qué hay que corregir por la derivada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2554,
+   "fin_s": 3318
+  },
+  {
+   "inicio": "55:18",
+   "tema": "Transformaciones lineales en vectores",
+   "detalle": "Se extiende el cambio de variables a vectores con una matriz A, usando el determinante como cambio de volumen del hipercubo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3318,
+   "fin_s": 3922
+  },
+  {
+   "inicio": "01:05:22",
+   "tema": "Transformaciones no lineales y Jacobiano",
+   "detalle": "Se generaliza la fórmula con el determinante del Jacobiano para redes invertibles y se muestra un ejemplo bidimensional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3922,
+   "fin_s": 4204
+  },
+  {
+   "inicio": "01:10:04",
+   "tema": "Preguntas sobre invertibilidad y dimensiones",
+   "detalle": "Se responde si z y x deben tener la misma dimensión, qué pasa con imágenes discretas y cuándo falla la invertibilidad.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4204,
+   "fin_s": 4643
+  },
+  {
+   "inicio": "01:17:23",
+   "tema": "Relación con difusión y costo del Jacobiano",
+   "detalle": "Se comenta que los modelos de difusión pueden verse como flujos de profundidad infinita y se aclara que el flujo no comprime, solo cambia el sistema de coordenadas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4643,
+   "fin_s": 4926
+  },
+  {
+   "inicio": "01:22:06",
+   "tema": "Flujos con variables discretas y cierre",
+   "detalle": "Se explica por qué las transformaciones invertibles requieren continuidad y que, en discreto, solo quedan permutaciones.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4926,
+   "fin_s": 4982
+  }
+ ],
+ "modelo": "haiku"
+}

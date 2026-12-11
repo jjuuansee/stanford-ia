@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de estrategia de proyectos de deep learning en la que el docente plantea el caso de un detector de frase de activación (\"Robert turn on\") y recorre, en formato de decisiones, cómo buscar literatura, armar datasets, etiquetar audio y diagnosticar problemas como el desbalance y el overfitting. Remarca que la velocidad de iteración y las decisiones tempranas pesan tanto como la técnica.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Estrategia de proyecto en ML",
+  "Detección de trigger word",
+  "Revisión de literatura en paralelo",
+  "Conjuntos train/dev/test",
+  "Etiquetado de audio por ventanas",
+  "Clasificación binaria sobre audio",
+  "Desbalance de clases",
+  "Reponderación y resampling",
+  "Overfitting y data augmentation",
+  "Mezcla de audio con ruido de fondo",
+  "Debugging iterativo del modelo",
+  "Velocidad de iteración como ventaja"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Dinámica interactiva y planteo del caso",
+   "detalle": "Se presenta la clase en formato elige tu propia aventura y se introduce el caso de un lámpara que se activa con la frase \"Robert turn on\".",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 346
+  },
+  {
+   "inicio": "05:46",
+   "tema": "Revisión de literatura y lectura en paralelo",
+   "detalle": "Se explica cómo explorar papers, blogs y código de forma paralela, con consejos sobre papers dudosos y cuándo contactar a los autores.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 346,
+   "fin_s": 665
+  },
+  {
+   "inicio": "11:05",
+   "tema": "Implementación inicial y ausencia de consenso",
+   "detalle": "Se aclara que en detección de trigger words no hay consenso sobre el mejor algoritmo, así que conviene arrancar con una implementación rápida.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 665,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Qué datos reunir para el primer modelo",
+   "detalle": "Se discute qué conjuntos train/dev/test conviene juntar al principio y cuándo tiene sentido postergar la data augmentation.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 725,
+   "fin_s": 949
+  },
+  {
+   "inicio": "15:49",
+   "tema": "Grabación de 100 clips de 10 segundos",
+   "detalle": "Se propone recolectar clips de audio de 10 segundos con personas reales y estimar el tiempo que lleva conseguirlos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 949,
+   "fin_s": 1205
+  },
+  {
+   "inicio": "20:05",
+   "tema": "Convertir audio en clasificación binaria",
+   "detalle": "Se explica cómo cortar ventanas de 3 segundos de cada clip y etiquetarlas como 0 o 1 para entrenar un clasificador binario.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1205,
+   "fin_s": 1468
+  },
+  {
+   "inicio": "24:28",
+   "tema": "Alta accuracy con cero detecciones por desbalance",
+   "detalle": "Un modelo con 99,5% de accuracy que nunca detecta la frase muestra que la métrica no refleja lo que importa, y se analizan reponderación, resampling y etiquetado extendido.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1468,
+   "fin_s": 1946
+  },
+  {
+   "inicio": "32:26",
+   "tema": "Flujo de trabajo como debugging iterativo",
+   "detalle": "Se sostiene que construir modelos se parece más a depurar software: se corrige un problema, aparece otro y se itera hasta que funcione.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1946,
+   "fin_s": 2072
+  },
+  {
+   "inicio": "34:32",
+   "tema": "Overfitting y data augmentation con ruido",
+   "detalle": "Tras detectar un gap grande entre train y dev, se propone sintetizar datos superponiendo palabras y frases sobre fondos de ruido reales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2072,
+   "fin_s": 2291
+  },
+  {
+   "inicio": "38:11",
+   "tema": "Estimar costo de tres fuentes de ruido",
+   "detalle": "Se comparan tres formas de conseguir 10 horas de ruido de fondo (grabación propia, videos online y Mechanical Turk) estimando tiempos y calidad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2291,
+   "fin_s": 2727
+  },
+  {
+   "inicio": "45:27",
+   "tema": "Cierre técnico y dudas sobre el micrófono",
+   "detalle": "Se cierra la discusión sobre la calidad de los datos y se responde si el micrófono usado para grabar afecta el resultado final.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2727,
+   "fin_s": 2822
+  },
+  {
+   "inicio": "47:02",
+   "tema": "Velocidad de iteración como ventaja competitiva",
+   "detalle": "Se argumenta que un equipo que llega al mismo resultado en la mitad del tiempo gana una ventaja sustancial frente a la competencia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2822,
+   "fin_s": 2979
+  },
+  {
+   "inicio": "49:39",
+   "tema": "Encuesta de cierre de la clase",
+   "detalle": "Se pide a los estudiantes completar una encuesta anónima de feedback para mejorar el curso y se cierra la sesión.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2979,
+   "fin_s": 3024
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

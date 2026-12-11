@@ -1,0 +1,186 @@
+{
+ "resumen": "La clase explica el Empirical Risk Minimization (ERM), el método para elegir los parámetros de un predictor minimizando el riesgo empírico sobre los datos de entrenamiento. Luego introduce la regularización, que penaliza la sensibilidad del predictor para mejorar su generalización, y muestra cómo resolver mínimos cuadrados y ridge regression de forma analítica, con un ejemplo práctico sobre datos de diabetes.",
+ "temas": [
+  "Fundamentos de ML",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Empirical risk minimization (ERM)",
+  "Función de pérdida",
+  "Riesgo empírico",
+  "Regularización",
+  "Regularized ERM (RERM)",
+  "Hiperparámetro λ",
+  "Regularization path",
+  "Mínimos cuadrados",
+  "Ridge regression",
+  "Norma de Frobenius",
+  "Sensibilidad del predictor",
+  "Validación para selección de λ"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Predictores parametrizados y el rol central de ERM",
+   "detalle": "Se define el predictor ŷ = g(x, Θ), con g fija y Θ aprendido a partir de los datos, con ejemplos de regresión lineal y árboles.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Regresión lineal multivariada y datos de entrenamiento",
+   "detalle": "Se extiende el modelo lineal a salidas vectoriales usando una matriz Θ y se presenta el conjunto de n pares (x_i, y_i) para ajustar el modelo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 132,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Mínimos cuadrados como criterio de ajuste",
+   "detalle": "Se plantea elegir Θ minimizando la suma de los errores cuadráticos de predicción, que es el punto de partida de ERM.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 230,
+   "fin_s": 300
+  },
+  {
+   "inicio": "05:00",
+   "tema": "Funciones de pérdida: cuadrática, absoluta y fraccional",
+   "detalle": "Se define la función de pérdida como medida de qué tan mal aproxima ŷ a y, con ejemplos cuadrático, absoluto y fraccional o relativo y sus casos de uso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 300,
+   "fin_s": 561
+  },
+  {
+   "inicio": "09:21",
+   "tema": "Riesgo empírico frente a métrica de desempeño",
+   "detalle": "El riesgo empírico es la pérdida promedio sobre los datos usada para entrenar, mientras que la métrica de desempeño sirve para juzgar el modelo, y a veces coinciden.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 561,
+   "fin_s": 721
+  },
+  {
+   "inicio": "12:01",
+   "tema": "ERM: solución analítica frente a optimización numérica",
+   "detalle": "Se explica que ERM puede resolverse en forma cerrada en casos como mínimos cuadrados, pero en general requiere optimización numérica que solo aproxima el mínimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 721,
+   "fin_s": 881
+  },
+  {
+   "inicio": "14:41",
+   "tema": "Validación y motivación de la regularización",
+   "detalle": "Se indica que la pérdida y el regularizador se eligen por validación con una métrica externa, y se introduce la preocupación por el sobreajuste.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 881,
+   "fin_s": 945
+  },
+  {
+   "inicio": "15:45",
+   "tema": "Sensibilidad del predictor y generalización",
+   "detalle": "Un predictor insensible a pequeños cambios en x tiende a generalizar mejor a datos nuevos, sobre todo cuando hay pocos datos de entrenamiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 945,
+   "fin_s": 1104
+  },
+  {
+   "inicio": "18:24",
+   "tema": "Regularizador, cota de Cauchy-Schwarz y norma de Frobenius",
+   "detalle": "Se usa Cauchy-Schwarz para acotar la sensibilidad de un predictor lineal por la norma de Θ y se generaliza la cota al caso matricial con la norma de Frobenius.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1104,
+   "fin_s": 1553
+  },
+  {
+   "inicio": "25:53",
+   "tema": "Ridge, norma 1 y tratamiento del término constante",
+   "detalle": "Se presentan los regularizadores ridge (norma 2 al cuadrado) y norma 1, y se explica que la fila del término constante no debe regularizarse.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1553,
+   "fin_s": 1812
+  },
+  {
+   "inicio": "30:12",
+   "tema": "ERM regularizado (RERM) y el hiperparámetro λ",
+   "detalle": "Se define RERM como minimizar la pérdida más λ por el regularizador, y se analiza el efecto de λ desde 0 hasta valores muy grandes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1812,
+   "fin_s": 2078
+  },
+  {
+   "inicio": "34:38",
+   "tema": "Selección de λ y regularization path",
+   "detalle": "Se describe la búsqueda de λ en una grilla logarítmica, resolviendo RERM para cada valor y evaluando cada predictor en validación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2078,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Mínimos cuadrados en forma matricial",
+   "detalle": "Se escribe el riesgo como una norma de Frobenius de XΘ − Y y se resuelve la solución Θ = X†Y columna por columna.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2207,
+   "fin_s": 2662
+  },
+  {
+   "inicio": "44:22",
+   "tema": "Ridge regression en forma analítica",
+   "detalle": "Se combinan el término de pérdida y el regularizador en una única expresión de mínimos cuadrados aumentados, cuya solución cerrada existe para λ > 0.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2662,
+   "fin_s": 2959
+  },
+  {
+   "inicio": "49:19",
+   "tema": "Implementación en Julia de ridge sin regularizar la constante",
+   "detalle": "Se muestran implementaciones en Julia de ridge regression y de la variante que no regulariza la primera fila de Θ usando una matriz de selección E.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2959,
+   "fin_s": 3122
+  },
+  {
+   "inicio": "52:02",
+   "tema": "Ejemplo práctico con datos de diabetes",
+   "detalle": "Se presenta el dataset de 442 pacientes con 10 indicadores, un split 80/20 para entrenamiento y validación, y un rango de λ entre 10^-5 y 10^4.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3122,
+   "fin_s": 3257
+  },
+  {
+   "inicio": "54:17",
+   "tema": "Regularization path y shrinkage de parámetros",
+   "detalle": "Se analiza cómo cambian el riesgo empírico, el regularizador y los coeficientes de Θ al aumentar λ, hasta llegar a predictores constantes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3257,
+   "fin_s": 3518
+  },
+  {
+   "inicio": "58:38",
+   "tema": "Error de entrenamiento frente a validación según λ",
+   "detalle": "El error de entrenamiento sube con λ, pero el error de validación baja hasta un mínimo, lo que muestra el beneficio de regularizar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3518,
+   "fin_s": 3614
+  },
+  {
+   "inicio": "1:00:14",
+   "tema": "Elección práctica de λ y margen de insensibilidad",
+   "detalle": "Se sugiere elegir un λ algo mayor que el mínimo de validación para ganar más robustez, y se comenta que la mejora varía según el dataset.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3614,
+   "fin_s": 3773
+  },
+  {
+   "inicio": "1:02:53",
+   "tema": "Resumen: ERM, RERM y mínimos cuadrados",
+   "detalle": "Se resumen los conceptos de riesgo empírico, ERM, RERM, validación de pérdida y regularizador, y las soluciones cerradas de least squares y ridge regression.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3773,
+   "fin_s": 3874
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

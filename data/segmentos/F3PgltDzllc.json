@@ -1,0 +1,88 @@
+{
+ "resumen": "La clase introduce el tema de deep learning para grafos, con foco en las graph neural networks (GNNs). Repasa los node embeddings con el esquema encoder-decoder y sus limitaciones (shallow encoding: costo de parámetros, transductividad y falta de node features). Luego plantea los deep graph encoders y por qué los grafos son más difíciles que las grillas y las secuencias.",
+ "temas": [
+  "Grafos y GNNs",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "node embeddings",
+  "encoder-decoder",
+  "shallow encoding",
+  "dot product como decoder",
+  "transductive learning",
+  "node features",
+  "deep graph encoders",
+  "graph neural networks (GNN)",
+  "entrenamiento end-to-end",
+  "parameter sharing",
+  "grillas y secuencias como datos simples",
+  "ausencia de localidad espacial y de orden en grafos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción al tema de GNNs y deep learning para grafos",
+   "detalle": "Se anuncia el nuevo tema, que ocupará las próximas dos semanas y es central en el curso.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Repaso de node embeddings y framework encoder-decoder",
+   "detalle": "Se recuerda la idea de mapear nodos a vectores de d dimensiones donde nodos similares queden cerca, medido con dot product.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 34,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Shallow encoding como lookup de embeddings",
+   "detalle": "Se explica que el encoder shallow es una tabla de embeddings aprendida, con una columna por nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 129,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Limitaciones del shallow encoding: parámetros y transductividad",
+   "detalle": "Se señala que el número de parámetros crece con los nodos, no hay parameter sharing, no se generaliza a nodos no vistos y no usa node features.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 225,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Deep graph encoders como transformaciones no lineales",
+   "detalle": "Se presentan las GNNs como encoders profundos que generan embeddings mediante capas no lineales basadas en la estructura del grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 318,
+   "fin_s": 381
+  },
+  {
+   "inicio": "06:21",
+   "tema": "Entrenamiento end-to-end y tareas posibles con GNNs",
+   "detalle": "Se muestra que la red puede entrenarse desde las etiquetas hasta la estructura del grafo y aplicarse a node classification, link prediction y clustering.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 381,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Límites del deep learning clásico frente a datos complejos",
+   "detalle": "Se explica que las herramientas actuales manejan bien matrices de tamaño fijo y secuencias lineales, pero no datos más complejos como grafos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 477,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Por qué los grafos son difíciles de representar",
+   "detalle": "Se describe que los grafos tienen tamaño arbitrario, topología compleja, sin localidad espacial ni orden fijo, y pueden ser dinámicos y multimodales.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 575,
+   "fin_s": 631
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

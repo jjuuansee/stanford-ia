@@ -1,0 +1,229 @@
+{
+ "resumen": "Richard Socher presenta decaNLP, un marco que convierte diez tareas de NLP (traducción, resumen, question answering, NLI, sentiment, SRL, extracción de relaciones, SQL, Winograd, etc.) en un único formato de pregunta y respuesta, para entrenar un solo modelo multitarea. Explica la motivación (evitar reiniciar el aprendizaje en cada proyecto), la arquitectura con punteros y softmax, los resultados de transferencia y zero-shot, y los problemas de interferencia, entrenamiento y evaluación que aparecen al combinar tareas.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "decaNLP",
+  "multitask learning",
+  "question answering como formato unificado",
+  "meta-supervised learning",
+  "punteros (pointer mechanisms) y softmax",
+  "pointer switch",
+  "GloVe y CoVe",
+  "co-attention",
+  "zero-shot classification",
+  "catastrophic interference y forgetting",
+  "anti-curriculum learning",
+  "round robin mini-batches",
+  "decaScore",
+  "domain adaptation",
+  "neural architecture search"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y contexto del curso",
+   "detalle": "Se presenta a Richard Socher, su vínculo con el curso y el tema general de multitask learning en NLP.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Evolución: de features manuales a deep learning",
+   "detalle": "Se repasa cómo el NLP pasó de features diseñadas a mano a word vectors entrenados con backpropagation y arquitecturas específicas por tarea.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 101,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Por qué conviene un modelo multitarea continuo",
+   "detalle": "Se argumenta que reiniciar cada proyecto desde cero impide llegar a un modelo único que acumule complejidad del lenguaje.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 195,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Pre-entrenamiento: de word vectors a BERT",
+   "detalle": "Se revisa la historia del pre-entrenamiento en NLP, desde word vectors y CoVe hasta ELMo y BERT, y la pregunta de pre-entrenar el modelo completo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 287,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Razonamientos variados y necesidad de supervisión",
+   "detalle": "Se explica por qué NLP requiere distintos tipos de razonamiento y supervisión humana, y por qué la fragmentación en benchmarks separados dificulta la integración.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 414,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Objetivos: transferencia, zero-shot y despliegue",
+   "detalle": "Se plantea que el modelo unificado debe decidir solo cómo transferir conocimiento entre tareas y adaptarse más fácilmente a nuevos problemas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 574,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Tres formatos de tarea y tres supertareas",
+   "detalle": "Se agrupan las tareas de NLP en secuenciación, clasificación y generación de secuencias, y se proponen language modeling, QA y diálogo como supertareas equivalentes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 701,
+   "fin_s": 798
+  },
+  {
+   "inicio": "13:18",
+   "tema": "Todas las tareas como question answering",
+   "detalle": "Se justifica usar question answering como formalismo común y se presenta el formato de contexto, pregunta y respuesta para las diez tareas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 798,
+   "fin_s": 1053
+  },
+  {
+   "inicio": "17:33",
+   "tema": "Casos particulares: SQL, Winograd y zero-shot",
+   "detalle": "Se describen tareas como traducción a SQL, resolución de anáforas tipo Winograd y extracción de relaciones zero-shot, y cómo se formulan como preguntas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1053,
+   "fin_s": 1214
+  },
+  {
+   "inicio": "20:14",
+   "tema": "Meta-supervised learning: la tarea como input",
+   "detalle": "Se explica que la tarea se incluye en la entrada del modelo, lo que permite que aprenda a decidir cómo resolverla en lugar de usar un if por tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1214,
+   "fin_s": 1338
+  },
+  {
+   "inicio": "22:18",
+   "tema": "Arquitectura general: punteros y softmax",
+   "detalle": "Se presenta el esquema de generación de la respuesta palabra por palabra mediante punteros al contexto, punteros a la pregunta y un softmax externo, combinados con un pointer switch.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1338,
+   "fin_s": 1468
+  },
+  {
+   "inicio": "24:28",
+   "tema": "Componentes: GloVe, BiLSTM, co-attention y transformers",
+   "detalle": "Se detallan las capas del encoder compartido y por qué los transformers fueron difíciles de optimizar en este escenario multitarea.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1468,
+   "fin_s": 1784
+  },
+  {
+   "inicio": "29:44",
+   "tema": "Datasets, métricas y suma de puntajes (decaScore)",
+   "detalle": "Se describen los datasets elegidos y su tamaño para que se puedan entrenar con poco hardware, y la decisión de sumar las métricas originales de cada tarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1784,
+   "fin_s": 1942
+  },
+  {
+   "inicio": "32:22",
+   "tema": "Tabla de ablaciones de arquitectura",
+   "detalle": "Se interpreta la tabla que compara modelo de un solo task y modelo multitarea al agregar self-attention, co-attention y question pointer.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1942,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Transferencia negativa, interferencia y olvido catastrófico",
+   "detalle": "Se muestra que el modelo multitarea inicialmente empeora en varias tareas y que el olvido catastrófico se recupera rápido con pocos ejemplos del task original.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2100,
+   "fin_s": 2325
+  },
+  {
+   "inicio": "38:45",
+   "tema": "Ganancias zero-shot y brecha frente a modelos separados",
+   "detalle": "Se destaca la mejora en extracción de relaciones zero-shot y se compara el modelo único con un oracle que elige el modelo correcto por tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2325,
+   "fin_s": 2613
+  },
+  {
+   "inicio": "43:33",
+   "tema": "Ruteo de tareas y baseline por tarea",
+   "detalle": "Se discute que un clasificador de tarea con 90% de precisión penaliza mucho el decaScore y se aclara que los baselines se entrenan por separado.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2613,
+   "fin_s": 2773
+  },
+  {
+   "inicio": "46:13",
+   "tema": "Pesos por tarea, NAS y conflictos de learning rate",
+   "detalle": "Se explica que cada tarea necesita learning rates distintos y que la búsqueda de arquitectura con neural architecture search podría resolver el diseño multitarea.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2773,
+   "fin_s": 2934
+  },
+  {
+   "inicio": "48:54",
+   "tema": "Entrenamiento round robin y anti-curriculum",
+   "detalle": "Se describe el entrenamiento por mini-batches rotativos de cada tarea y la idea de empezar por las tareas más difíciles en lugar de las simples.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2934,
+   "fin_s": 3092
+  },
+  {
+   "inicio": "51:32",
+   "tema": "Problema de traducción y mejoras que reducen la brecha",
+   "detalle": "Se analiza por qué traducción rinde mal (softmax con vocabulario propio) y cómo el sobremuestreo y mejores vectores contextuales achican la brecha a un punto.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3092,
+   "fin_s": 3378
+  },
+  {
+   "inicio": "56:18",
+   "tema": "Limitaciones de las métricas y análisis de punteros",
+   "detalle": "Se cuestiona la fiabilidad de BLEU y ROUGE, se muestran errores de word vectors en resumen y qué mecanismo de salida usa el modelo en cada tarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3378,
+   "fin_s": 3602
+  },
+  {
+   "inicio": "60:02",
+   "tema": "Transferencia a nuevas tareas y dominios",
+   "detalle": "Se muestran la convergencia más rápida en tareas nuevas, la adaptación de dominio en sentiment y SNLI, y la disponibilidad del código.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3602,
+   "fin_s": 3821
+  },
+  {
+   "inicio": "63:41",
+   "tema": "Comparación con BERT y sus límites",
+   "detalle": "Se explica por qué BERT no es un modelo único para todas las tareas, que requiere ajuste específico en las capas superiores y que tiene límite de longitud de contexto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3821,
+   "fin_s": 4011
+  },
+  {
+   "inicio": "66:51",
+   "tema": "Muestreo priorizado y zero-shot con preguntas",
+   "detalle": "Se discute el muestreo priorizado y se muestran ejemplos de zero-shot como responder si una historia es feliz o triste apuntando a la palabra en la pregunta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4011,
+   "fin_s": 4262
+  },
+  {
+   "inicio": "71:02",
+   "tema": "Conclusión y trabajo futuro",
+   "detalle": "Se resume el marco decaNLP como benchmark para NLP general y se plantea como próximo paso compartir más pesos y lograr zero-shot composicional.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4262,
+   "fin_s": 4314
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

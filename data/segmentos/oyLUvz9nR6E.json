@@ -1,0 +1,146 @@
+{
+ "resumen": "Última clase del curso: primero se hace un repaso integrador de todo lo visto (diffusion, score matching, flow matching, latent space, arquitecturas, entrenamiento y evaluación) y se comparan con los modelos state-of-the-art actuales. Después se exploran campos adyacentes (video, edición de imágenes, diffusion para LLMs) y se cierra con costos, desafíos, y recomendaciones para seguir aprendiendo.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Visión por computadora y CNNs",
+  "Transformers y atención",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "flow matching",
+  "rectified flow",
+  "VAE y latent space",
+  "classifier-free guidance",
+  "diffusion transformer (DiT/MMDiT)",
+  "Elo score y FID",
+  "causal 3D VAE",
+  "space-time patches",
+  "diffusion para LLMs (masked tokens)",
+  "block diffusion",
+  "model collapse",
+  "watermarking (SynthID, C2PA)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta la estructura de la última clase: repaso del curso y luego campos adyacentes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Repaso: diffusion y ELBO (lecture 1)",
+   "detalle": "Se recuerda el proceso forward que corrompe imágenes con ruido Gaussiano y la loss L2 para predecir el ruido derivada del ELBO.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 70,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Repaso: score matching y SDEs (lecture 2)",
+   "detalle": "Se repasa el score como brújula hacia la distribución de datos, el denoising score matching y la formulación continua con SDEs (VP y VE).",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 317,
+   "fin_s": 748
+  },
+  {
+   "inicio": "12:28",
+   "tema": "Repaso: flow matching y rectified flow (lecture 3)",
+   "detalle": "Se resume el campo de velocidades, la ecuación de continuidad y la conditional flow matching loss, y por qué hoy se usa flow matching por defecto.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 748,
+   "fin_s": 1136
+  },
+  {
+   "inicio": "18:56",
+   "tema": "Repaso: latent space, VAE y guidance (lecture 4)",
+   "detalle": "Se recuerda por qué comprimir imágenes con autoencoders y VAE, los encoders (ViT, CLIP) y classifier-free guidance.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1136,
+   "fin_s": 1511
+  },
+  {
+   "inicio": "25:11",
+   "tema": "Repaso: arquitecturas U-Net, DiT y MMDiT (lecture 5)",
+   "detalle": "Se comparan U-Net y diffusion transformer, con adaptive layer norm y joint attention en MMDiT.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1511,
+   "fin_s": 1795
+  },
+  {
+   "inicio": "29:55",
+   "tema": "Repaso: entrenamiento, tuning y distillation (lecture 6)",
+   "detalle": "Se cubren el muestreo logit-normal de timesteps, el efecto de la resolución, las etapas de pre-training, DreamBooth, LoRA y distillation.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1795,
+   "fin_s": 2244
+  },
+  {
+   "inicio": "37:24",
+   "tema": "Repaso: evaluación con Elo, FID y MLLM judge (lecture 7)",
+   "detalle": "Se resumen el Elo rating para comparaciones por pares, el FID como métrica automática y el uso de MLLMs como jueces.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2244,
+   "fin_s": 2650
+  },
+  {
+   "inicio": "44:10",
+   "tema": "Modelos state-of-the-art actuales",
+   "detalle": "Se analiza el leaderboard y cómo FLUX 2 y Qwen Image siguen lo visto en clase, mientras un modelo nuevo trabaja en pixel space sin VAE ni text encoder pre-entrenado.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2650,
+   "fin_s": 3282
+  },
+  {
+   "inicio": "54:42",
+   "tema": "Generación de video: desafíos y métricas",
+   "detalle": "Se introduce la dimensión temporal, la consistencia temporal, el costo computacional y métricas como Fréchet video distance.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3282,
+   "fin_s": 3538
+  },
+  {
+   "inicio": "58:58",
+   "tema": "Video: causal 3D VAE y DiT espacio-temporal",
+   "detalle": "Se explican la compresión espacio-temporal, el frame ancla, la convolución causal y los DiT con space-time patches y self-attention completa (ej. Wan).",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3538,
+   "fin_s": 4367
+  },
+  {
+   "inicio": "1:12:47",
+   "tema": "Edición de imágenes con VLMs",
+   "detalle": "Se plantea editar imágenes como acciones sobre software de edición guiadas por un VLM, en lugar de generar desde cero, y cómo conseguir datos de intención del usuario.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4367,
+   "fin_s": 4849
+  },
+  {
+   "inicio": "1:20:49",
+   "tema": "Diffusion para LLMs",
+   "detalle": "Se explica generar texto con tokens enmascarados y denoising iterativo en vez de autoregresivo, con ventajas de velocidad, fill-in-the-middle, block diffusion y manejo de largo variable.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4849,
+   "fin_s": 5944
+  },
+  {
+   "inicio": "1:39:04",
+   "tema": "Costos, desafíos y futuro del campo",
+   "detalle": "Se discuten el precio por megapixel, reasoning con imágenes, robótica, hardware, model collapse, C2PA, watermarking y seguridad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5944,
+   "fin_s": 6390
+  },
+  {
+   "inicio": "1:46:30",
+   "tema": "Cómo seguir actualizado y cierre",
+   "detalle": "Se recomiendan seguir arXiv, clonar repos de código, comunidades y el curso CS231n, y se despide el curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6390,
+   "fin_s": 6574
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,31 @@
+# From Large Language Models to Large Multimodal Models
+
+**CS25 — Transformers United** · Clase 31 de 50 · 1 h 20 min · [Ver en YouTube](https://www.youtube.com/watch?v=cYfKQ6YG9Qo)
+
+## Resumen
+
+Ming Ding, investigador de Zhipu AI, repasa la evolución de los LLM (BERT, GPT-3, ChatGPT) y las técnicas prácticas de entrenamiento: arquitectura del transformer, infraestructura y alineación. Después muestra cómo esas ideas llegaron a los modelos visión-lenguaje y de generación de imágenes y video, y cierra con tendencias y preguntas de la audiencia.
+
+**Temas:** [LLMs: preentrenamiento y escalado](../../temas/llms-preentrenamiento-y-escalado.md) · [Transformers y atención](../../temas/transformers-y-atencion.md) · [Visión por computadora y CNNs](../../temas/vision-por-computadora-y-cnns.md) · [Modelos generativos (difusión, VAE, GAN, flujos)](../../temas/modelos-generativos-difusion-vae-gan-flujos.md)
+
+**Conceptos:** Scaling laws, Loss de preentrenamiento como predictor de rendimiento, Decoder-only transformer, Pre-layer norm y RoPE, Grouped query attention y mixture-of-experts, ZeRO y activation checkpointing, Tensor, pipeline y context parallel, SFT, RLHF y DPO, Calidad de datos sobre arquitectura, LLaVA, Q-former y CogVLM, Difusión frente a generación autoregresiva, DiT y MM-DiT
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=cYfKQ6YG9Qo) | **Presentación del orador y agenda de la charla** | Se presenta a Ming Ding, su trayectoria en Zhipu AI y el recorrido del talk: historia de los LLM, técnicas de entrenamiento, modelos visión-lenguaje y líneas de investigación. |
+| [02:45](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=165s) | **Momentos clave: BERT, GPT y el paper GLM** | Se describen los primeros debates sobre preentrenamiento auto-supervisado, la idea de GLM como unificación de BERT, GPT y T5, y por qué el enfoque autoregresivo terminó imponiéndose. |
+| [06:33](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=393s) | **Scaling laws y la era GPT-3** | Se explica que añadir cómputo produce mejoras predecibles en perplejidad, lo que convirtió el desarrollo de LLM en un trabajo más de ingeniería que de innovación arquitectónica. |
+| [09:13](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=553s) | **Momento ChatGPT y el loss de preentrenamiento** | Se argumenta que la adaptación a tareas es barata y que el rendimiento downstream depende del loss de preentrenamiento más que del tamaño del modelo, por lo que las 'habilidades emergentes' serían un efecto de la curva de loss. |
+| [12:38](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=758s) | **Arquitectura del transformer usada hoy** | Se repasan las adaptaciones que hoy son estándar: decoder-only, pre-layer norm, RoPE, grouped query attention, GLU y mixture-of-experts, muchas de ellas originadas en trabajos de Noam Shazeer. |
+| [15:55](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=955s) | **Infraestructura de entrenamiento y contexto largo** | Se describen ZeRO y DeepSpeed para reducir memoria, activation checkpointing, tensor y pipeline parallel de Megatron, y context parallel con ring attention para contextos de más de 100.000 tokens con atención completa. |
+| [24:19](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=1459s) | **Alineación: SFT, RLHF y DPO** | Se explica el fine-tuning supervisado con datos de anotadores expertos, por qué PPO es difícil de implementar y cómo DPO reemplaza al reward model usando pares de preferencias. |
+| [28:41](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=1721s) | **Los datos como factor clave del rendimiento** | Se sostiene que limpieza, filtrado y síntesis de datos son lo más importante en una empresa de LLM, y que datos, algoritmos y arquitectura son intercambiables, con el ejemplo de multi-hop QA resuelto con contexto largo. |
+| [34:18](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=2058s) | **Modelos visión-lenguaje: de BLIP-2 a CogVLM y GLM-4V** | Se comparan Q-former, la proyección lineal de LLaVA y los vision experts de CogVLM que preservan el comportamiento del lenguaje, y se presenta CogAgent para agentes web con alta resolución mediante cross attention. |
+| [43:51](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=2631s) | **Generación de imágenes: autoregresivo, difusión y DiT** | Se contrastan CogView y la tokenización discreta con la difusión, se presenta Relay Diffusion para resoluciones altas y se explica cómo DiT y MM-DiT llevan transformers a la difusión con AdaLN y expertos de visión y texto. |
+| [57:45](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=3465s) | **Generación de video y lo que hace posible a Sora** | Se resume el trabajo previo de texto a video autoregresivo, y se atribuyen las mejoras de Sora a latentes 3D, escalado, contexto largo con context parallel y una gran cobertura de datos recaptionados. |
+| [59:52](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=3592s) | **Tendencias: video, embodied AI y consejos de investigación** | Se proyecta que grounding y el reconocimiento básico se resolverán en uno o dos años, que la comprensión de video y el embodied AI crecerán, y se recomienda invertir en datasets, benchmarks, audio, sistemas y arquitecturas nuevas. |
+| [1:07:39](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=4059s) | **Q&A: costo del contexto largo y calidad de datos** | Se responde que el costo del contexto largo está sobre todo en el prefill, y se debate si la calidad de los datos determina más el rendimiento que la arquitectura, con la idea de que una arquitectura general del transformer sigue siendo valiosa. |
+| [1:12:06](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=4326s) | **Q&A: por qué el autoregresivo pierde contra la difusión** | Se explica que la generación token por token de imágenes de alta resolución es mucho más lenta que los pasos de difusión sobre la imagen completa, y que la relación espacial entre píxeles también es un factor. |
+| [1:14:46](https://www.youtube.com/watch?v=cYfKQ6YG9Qo&t=4486s) | **Q&A: CogAgent, comprensión de video y tree of thoughts** | Se aclara que CogAgent usa cross attention liviana para alta resolución en pantallas web, se discute si el video ayuda a entender la física y si tree of thoughts supera al beam search al incluir caminos fallidos en el contexto. |

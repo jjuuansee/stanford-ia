@@ -1,0 +1,95 @@
+{
+ "resumen": "La clase muestra cómo obtener predictores no lineales usando la misma maquinaria de predictores lineales, cambiando el feature vector phi(x). Se ven ejemplos de regresión con features cuadráticas, constantes por tramos y periódicas, y después clasificación con fronteras de decisión circulares. Cierra con la idea de que 'lineal' es ambiguo: el predictor es lineal en w aunque no lo sea en x.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "predictor lineal",
+  "clase de hipótesis",
+  "feature map phi(x)",
+  "features cuadráticas",
+  "predictor constante por tramos",
+  "funciones indicadoras",
+  "maldición de la dimensionalidad",
+  "features periódicas",
+  "frontera de decisión",
+  "espacio de features",
+  "linealidad en w vs. en x"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Clase de hipótesis de los predictores lineales",
+   "detalle": "Se repasa la regresión lineal con hipótesis f(x) = w · phi(x) y se plantea que una recta no alcanza para datos curvos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Features cuadráticas para obtener curvas",
+   "detalle": "Agregando x² a phi(x) se obtienen predictores cuadráticos, y se advierte que en d dimensiones hacen falta d² features.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 99,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Predictores constantes por tramos con indicadoras",
+   "detalle": "Se parte el espacio de entrada en regiones con features indicadoras y se muestra que en d dimensiones el número de features crece exponencialmente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 230,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Features periódicas y diseño libre de features",
+   "detalle": "Se suma un término coseno para modelar patrones periódicos como ventas o tráfico, mostrando que se pueden diseñar features arbitrarias.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 387,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Linealidad en w frente a linealidad en x",
+   "detalle": "El score es lineal en w, por eso el aprendizaje sigue siendo fácil, aunque la función sea no lineal en x.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 451,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "No linealidad en clasificación por frontera de decisión",
+   "detalle": "En clasificación la no linealidad se define por la forma de la frontera de decisión, y se retoma el caso lineal en dos dimensiones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 551,
+   "fin_s": 615
+  },
+  {
+   "inicio": "10:15",
+   "tema": "Clasificador cuadrático con frontera circular",
+   "detalle": "Agregando x1² + x2² y eligiendo pesos adecuados, se obtiene una frontera circular que separa los puntos positivos de los negativos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 615,
+   "fin_s": 714
+  },
+  {
+   "inicio": "11:54",
+   "tema": "Separación lineal en el espacio de features",
+   "detalle": "Con una animación se muestra que puntos no separables en 2D se vuelven separables por un plano en 3D, lo que induce un círculo en el espacio original.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 714,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Resumen de linealidad y tipos de features",
+   "detalle": "Se resume que en regresión la no linealidad está en el predictor y en clasificación en la frontera, y se recuerdan los tipos de features vistos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 811,
+   "fin_s": 845
+  }
+ ],
+ "modelo": "haiku"
+}

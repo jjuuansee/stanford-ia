@@ -1,0 +1,45 @@
+# Stanford CS153 Frontier Systems | The Road Ahead: Resilience Required
+
+**Artificial Intelligence** · Clase 13 de 58 · 1 h 05 min · [Ver en YouTube](https://www.youtube.com/watch?v=g50FHC-PzK8)
+
+## Resumen
+
+Joe Sullivan, exCSO de Uber, Facebook y Cloudflare, cuenta su trayectoria en seguridad informática y el caso penal que enfrentó por encubrir el hackeo de 2016 en Uber. Luego conecta esa experiencia con la resiliencia en crisis, la ciberseguridad frente a la IA y los agentes, y el rol del gobierno y la regulación.
+
+**Temas:** [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Prompting, razonamiento y agentes](../../temas/prompting-razonamiento-y-agentes.md) · [LLMs: preentrenamiento y escalado](../../temas/llms-preentrenamiento-y-escalado.md)
+
+**Conceptos:** Responsible disclosure, Bug bounty, Ransomware, Resiliencia operativa, Gestión de crisis y transparencia, Ley de fraude informático (CFAA), Doxxing, Modelos de ciberseguridad con IA, Agentes con acceso a sistemas internos, Vibe coding y seguridad de aplicaciones, Criptografía post-cuántica, Regulación de IA
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=g50FHC-PzK8) | **Trayectoria profesional en seguridad: del DOJ a Cloudflare** | Repasa su carrera desde el Departamento de Justicia hasta eBay, PayPal, Facebook, Uber y Cloudflare, y su trabajo de construcción de equipos de seguridad. |
+| [03:17](https://www.youtube.com/watch?v=g50FHC-PzK8&t=197s) | **Intersección entre gobierno y empresas tecnológicas** | Cuenta cómo como fiscal federal fue ganando la confianza de las empresas para que reportaran ciberdelitos, incluido un caso de malversación en Cisco. |
+| [04:51](https://www.youtube.com/watch?v=g50FHC-PzK8&t=291s) | **El problema de confianza en eBay y PayPal** | Explica cómo eBay tuvo que ganar confianza en los pagos online y trabajar con reguladores y policías de decenas de países. |
+| [06:25](https://www.youtube.com/watch?v=g50FHC-PzK8&t=385s) | **Snowden, NSA y el contexto de Uber en 2015** | Describe el impacto de las filtraciones de Snowden en la relación entre Silicon Valley y el gobierno, y la explosión móvil que dio origen a Uber. |
+| [07:59](https://www.youtube.com/watch?v=g50FHC-PzK8&t=479s) | **Filtración de datos en Uber y despido del entrevistado** | Relata cómo se enteró por un periodista de la noticia del pago a hackers para borrar datos de 57 millones de personas, y del despido posterior. |
+| [10:04](https://www.youtube.com/watch?v=g50FHC-PzK8&t=604s) | **Llegada a Cloudflare y ataques de doxxing** | Explica que tras el despido recibió ofertas de varias empresas, eligió Cloudflare y sufrió doxxing de su familia que afectó a la empresa. |
+| [11:40](https://www.youtube.com/watch?v=g50FHC-PzK8&t=700s) | **Cultura de transparencia en incidentes de Cloudflare** | Describe cómo el CEO y el CTO de Cloudflare priorizaron documentar y comunicar los incidentes de seguridad en tiempo real. |
+| [13:44](https://www.youtube.com/watch?v=g50FHC-PzK8&t=824s) | **Caída global de Cloudflare y reacción positiva** | Cuenta cómo una regla de WAF afectó a gran parte de internet y cómo la comunicación transparente generó elogios en lugar de críticas. |
+| [14:46](https://www.youtube.com/watch?v=g50FHC-PzK8&t=886s) | **Cargos penales por obstrucción y encubrimiento** | Relata cómo se enteró de que el FBI lo acusaba en 2020 y explica los cargos de obstrucción de la justicia y encubrimiento de un delito grave. |
+| [16:18](https://www.youtube.com/watch?v=g50FHC-PzK8&t=978s) | **Responsible disclosure y programas de bug bounty** | Explica la historia de las políticas de divulgación responsable desde PayPal y Facebook hasta el lanzamiento de bug bounties. |
+| [19:25](https://www.youtube.com/watch?v=g50FHC-PzK8&t=1165s) | **Incidente de 2016: vulnerabilidad y manejo interno** | Detalla cómo llegó el reporte de una vulnerabilidad en la configuración de AWS, la respuesta del equipo y las aprobaciones internas del pago. |
+| [22:34](https://www.youtube.com/watch?v=g50FHC-PzK8&t=1354s) | **Búsqueda y contacto con los atacantes** | Explica cómo el equipo identificó a los dos atacantes, a quienes el FBI no había encontrado, y los contactó para verificar el borrado de datos. |
+| [24:36](https://www.youtube.com/watch?v=g50FHC-PzK8&t=1476s) | **Juicio y la interpretación de la ley de hacking** | Analiza la pregunta del jurado sobre si una empresa puede dar autorización posterior a un acceso no autorizado bajo el CFAA, y cómo eso derrumbó la defensa. |
+| [26:39](https://www.youtube.com/watch?v=g50FHC-PzK8&t=1599s) | **Después del juicio: trabajo voluntario en Ucrania** | Cuenta cómo tras perder el juicio se volcó a la ONG Ukraine Friends y al programa Digital Wings para llevar computadoras a niños afectados por la guerra. |
+| [29:45](https://www.youtube.com/watch?v=g50FHC-PzK8&t=1785s) | **Proceso de sentencia y cartas de apoyo** | Describe el reporte de libertad condicional, las más de 200 cartas al juez y la petición de la fiscalía de 18 meses de prisión. |
+| [31:51](https://www.youtube.com/watch?v=g50FHC-PzK8&t=1911s) | **Sentencia: libertad condicional y la frase sobre encubrimiento** | Relata que el juez dijo que no fue un encubrimiento, criticó que no se acusara también al CEO y dictó tres años de probation con una multa. |
+| [33:25](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2005s) | **Evolución de la ciberseguridad y el caso Jaguar Land Rover** | Explica cómo la preocupación pasó de la fuga de datos al ransomware y la resiliencia operativa, con el ejemplo del ataque que paralizó a Jaguar Land Rover. |
+| [35:28](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2128s) | **Presión del gobierno por modelos de IA de ciberseguridad** | Comenta que su trabajo con agencias lo llevó a ver cómo modelos muy potentes de IA para ciberseguridad obligan a reforzar las defensas en pocos meses. |
+| [37:33](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2253s) | **Resiliencia personal y liderazgo en crisis** | Plantea que la resiliencia es la competencia clave de los líderes de seguridad y compara el rol con el de un boxeador que sabe que va a recibir golpes. |
+| [40:07](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2407s) | **Reconstrucción de reputación tras el caso** | Responde cómo recuperó la reputación con apoyo familiar y comunitario, y con charlas en Black Hat y DEF CON. |
+| [43:47](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2627s) | **Riesgos de seguridad del vibe coding** | Describe el aumento masivo de código generado por IA, los problemas de revisión de vulnerabilidades y el riesgo de que no técnicos conecten sistemas externos. |
+| [46:54](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2814s) | **Agentes dentro de la empresa: guardrails y anomaly detection** | Argumenta que los guardrails no bastan para los agentes y propone monitoreo en tiempo real, comparando a los agentes con niños pequeños en una casa. |
+| [47:25](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2845s) | **Qué haría distinto en Uber y relación con los ejecutivos** | Dice que no cambiaría las decisiones técnicas, pero sí la documentación y la coordinación con legal y comunicación, y que el líder de seguridad debe trabajar con el equipo ejecutivo. |
+| [49:59](https://www.youtube.com/watch?v=g50FHC-PzK8&t=2999s) | **Riesgo cuántico y criptografía** | Expone que la mayor amenaza actual es el almacenamiento masivo de datos cifrados hoy que podrían descifrarse con computación cuántica en unos años. |
+| [51:31](https://www.youtube.com/watch?v=g50FHC-PzK8&t=3091s) | **Liberación gradual de modelos de ciberseguridad** | Evalúa el rollout de modelos de ciberseguridad de Anthropic y OpenAI, y el debate sobre el acceso selectivo que puede favorecer a unos sobre otros. |
+| [54:38](https://www.youtube.com/watch?v=g50FHC-PzK8&t=3278s) | **Regulación de IA y redes sociales** | Defiende una regulación inteligente que proteja a las personas sin frenar la innovación, y pone ejemplos de Facebook y de disidentes en África. |
+| [57:17](https://www.youtube.com/watch?v=g50FHC-PzK8&t=3437s) | **Robo de propiedad intelectual y seguridad física de ejecutivos** | Explica que el principal riesgo de las startups es el robo de IP, la presión sobre empleados en el extranjero y la necesidad de protección física de ejecutivos. |
+| [1:00:20](https://www.youtube.com/watch?v=g50FHC-PzK8&t=3620s) | **Futuro de los LLMs y modelos open source** | Señala que nadie sabe qué modelos dominarán en tres años, pone en duda que los LLMs sean el centro y que se mantenga el ritmo de avance por la economía. |
+| [1:01:53](https://www.youtube.com/watch?v=g50FHC-PzK8&t=3713s) | **Historia del ransomware y el rol del gobierno** | Recorre cómo el ransomware nació en ataques estatales y se volvió negocio, y analiza la necesidad de que el gobierno pase de la respuesta a la prevención. |

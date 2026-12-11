@@ -1,0 +1,154 @@
+{
+ "resumen": "El profesor explica por qué el descenso por gradiente (GD y SGD) funciona bien en optimización no convexa, pese a los resultados de NP-hardness. La idea central es analizar el landscape de la función de pérdida: si todos los mínimos locales son globales y se cumple la condición strict-saddle, GD converge en tiempo polinomial. Luego aplica este análisis a PCA y a matrix completion, y muestra que en ambos casos los mínimos locales son globales.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "landscape de optimización",
+  "descenso por gradiente (GD y SGD)",
+  "mínimos locales y globales",
+  "NP-hardness de la optimización no convexa",
+  "condición strict-saddle",
+  "puntos de silla",
+  "cubic regularization",
+  "PCA como factorización de rango uno",
+  "forma cuadrática del Hessiano",
+  "matrix completion",
+  "condición de incoherencia",
+  "muestreo aleatorio de entradas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos de la clase: landscape de optimización",
+   "detalle": "Se presenta el enfoque de analizar la superficie de la función de pérdida, más que diseñar algoritmos, y se recuerda la pregunta de la clase anterior sobre por qué métodos pensados para funciones convexas funcionan en redes profundas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Motivación: por qué GD funciona en no convexo",
+   "detalle": "Se plantea que, en machine learning, GD y SGD suelen optimizar bien funciones no convexas, con excepciones como redes profundas que sufren gradientes que se desvanecen o explotan.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 98,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Repaso de GD y observaciones sobre optimización no convexa",
+   "detalle": "Se define la actualización de gradient descent y se listan observaciones: GD no siempre llega a un mínimo global, encontrar el mínimo global es NP-hard, las pérdidas de deep learning son no convexas y en la práctica GD suele dar mínimos aproximadamente globales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 227,
+   "fin_s": 617
+  },
+  {
+   "inicio": "10:17",
+   "tema": "Reconciliar resultados negativos con la práctica",
+   "detalle": "Se explica que las cotas de imposibilidad son sobre funciones del peor caso, y se propone estudiar una familia intermedia entre las convexas y las generales que tenga propiedades benignas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 617,
+   "fin_s": 842
+  },
+  {
+   "inicio": "14:02",
+   "tema": "Idea central: mínimos locales que son globales",
+   "detalle": "Se argumenta que si GD converge a un mínimo local y todos los mínimos locales son globales, entonces GD encuentra el mínimo global, y se advierte que converger a un mínimo local tiene sus sutilezas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 842,
+   "fin_s": 978
+  },
+  {
+   "inicio": "16:18",
+   "tema": "Condiciones de segundo orden y contraejemplo",
+   "detalle": "Se define mínimo local, se muestran las condiciones necesarias de gradiente cero y Hessiano semidefinido positivo con el contraejemplo x1² + x2³, y se afirma que encontrar un mínimo local también es NP-hard.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 978,
+   "fin_s": 1375
+  },
+  {
+   "inicio": "22:55",
+   "tema": "Condición strict-saddle: definición y convergencia",
+   "detalle": "Se motiva la condición strict-saddle para descartar los casos patológicos de puntos de silla, se define con los parámetros alpha, beta y gamma, y se enuncia que los optimizadores como GD y SGD convergen a un mínimo local en tiempo polinomial bajo esa condición.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1375,
+   "fin_s": 2063
+  },
+  {
+   "inicio": "34:23",
+   "tema": "Teorema: strict-saddle más mínimos globales",
+   "detalle": "Se combina la condición strict-saddle con la hipótesis de que todos los mínimos locales son globales para obtener convergencia al mínimo global en tiempo polinomial, y se menciona cubic regularization como ejemplo de optimizador.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2063,
+   "fin_s": 2408
+  },
+  {
+   "inicio": "40:08",
+   "tema": "PCA como factorización de rango uno",
+   "detalle": "Se plantea la aproximación de rango uno de una matriz simétrica PSD como problema no convexo de norma de Frobenius, y se ilustra con el caso unidimensional, que tiene dos mínimos locales que son globales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2408,
+   "fin_s": 2799
+  },
+  {
+   "inicio": "46:39",
+   "tema": "Puntos estacionarios de PCA son autovectores",
+   "detalle": "Se calcula el gradiente de la función objetivo y se muestra que los puntos con gradiente cero son autovectores escalados por la raíz de su autovalor.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2799,
+   "fin_s": 3028
+  },
+  {
+   "inicio": "50:28",
+   "tema": "Hessiano mediante la forma cuadrática",
+   "detalle": "Se explica cómo calcular la forma cuadrática v transpuesta por Hessiano por v mediante expansión de Taylor, sin escribir la matriz completa, y se elige el autovector principal v1 como dirección informativa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3028,
+   "fin_s": 3321
+  },
+  {
+   "inicio": "55:21",
+   "tema": "Prueba: todo mínimo local es global en PCA",
+   "detalle": "Se usa un argumento por contradicción sobre la forma cuadrática: si un punto estacionario no es el autovector principal, moverse en v1 mejora la función de segundo orden, así que no puede ser mínimo local.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3321,
+   "fin_s": 3706
+  },
+  {
+   "inicio": "1:01:46",
+   "tema": "Matrix completion: planteo y recomendaciones",
+   "detalle": "Se define el problema de recuperar una matriz de rango uno a partir de entradas observadas al azar, con su vínculo con sistemas de recomendación, y se cuenta cuántas observaciones hacen falta según los grados de libertad.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3706,
+   "fin_s": 4100
+  },
+  {
+   "inicio": "1:08:20",
+   "tema": "Función objetivo práctica e incoherencia",
+   "detalle": "Se presenta la función objetivo sobre las entradas observadas, que se usa en la práctica con gradient descent porque es más rápida que la optimización convexa, y se introduce la condición de incoherencia para evitar matrices con la masa concentrada en una entrada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4100,
+   "fin_s": 4358
+  },
+  {
+   "inicio": "1:12:38",
+   "tema": "Teorema de matrix completion y strict-saddle",
+   "detalle": "Se enuncia que, con suficientes observaciones e incoherencia, los mínimos locales están cerca de la verdad salvo signo, y se advierte que probar solo que todos los mínimos locales son globales puede engañar si no se controla la condición strict-saddle.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4358,
+   "fin_s": 4546
+  },
+  {
+   "inicio": "1:15:46",
+   "tema": "Preguntas: redes donde valen estas propiedades",
+   "detalle": "Se responde que no hay pruebas globales para redes neuronales reales, que existen resultados para redes linealizadas y de dos capas con entradas linealmente separables, y se adelanta el enfoque NTK para la próxima clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4546,
+   "fin_s": 4667
+  }
+ ],
+ "modelo": "haiku"
+}

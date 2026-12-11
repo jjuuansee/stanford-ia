@@ -1,0 +1,217 @@
+{
+ "resumen": "Selma Mursh (Microsoft Research, grupo CHI) presenta trabajos para que el etiquetado de datos y la depuración de modelos de machine learning sean más usables para las personas. Explica la técnica de structured labeling, que ayuda a organizar y revisar decisiones de etiquetado, y la herramienta Model Tracker, que muestra errores y su severidad en una sola visualización dentro del sistema ICE.",
+ "temas": [
+  "Interacción humano-IA",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Structured labeling",
+  "Evolución del concepto durante el etiquetado",
+  "Consistencia de etiquetas",
+  "Grupos y tags",
+  "Model Tracker",
+  "Visualización threshold independent",
+  "Matriz de confusión",
+  "Precision y recall",
+  "Feature engineering",
+  "Sistema ICE",
+  "Overfitting",
+  "Hiperparámetros"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:12",
+   "tema": "Presentación y motivación del usable ML",
+   "detalle": "La oradora se presenta, ubica al grupo CHI en MSR y plantea el objetivo de hacer el machine learning más usable para las personas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 12,
+   "fin_s": 43
+  },
+  {
+   "inicio": "00:43",
+   "tema": "Por qué importa el machine learning hoy",
+   "detalle": "Se explica cómo los modelos transforman datos crudos en información usable y cómo funciona el flujo de aprendizaje supervisado con datos etiquetados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 43,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Mejorar algoritmos o mejorar al usuario",
+   "detalle": "Se contrasta tratar las limitaciones humanas dentro de los algoritmos con diseñar herramientas e interfaces que reduzcan el input humano ruidoso.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 289,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Structured labeling: el problema del etiquetado",
+   "detalle": "Se presenta el proyecto de structured labeling y se explica que etiquetar datos no es trivial porque las personas aplican un concepto objetivo que va cambiando.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Concepto que evoluciona y consistencia de expertos",
+   "detalle": "Con el ejemplo de páginas sobre cocina se muestra cómo el criterio cambia al observar datos, y un estudio con nueve expertos revela solo cerca del 80% de consistencia consigo mismos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 411,
+   "fin_s": 659
+  },
+  {
+   "inicio": "10:59",
+   "tema": "Grupos y tags para revisar decisiones de etiquetado",
+   "detalle": "Se explica que crear subgrupos con tags permite recordar, revisar y mover ejemplos en bloque, y así postergar decisiones difíciles.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 659,
+   "fin_s": 784
+  },
+  {
+   "inicio": "13:04",
+   "tema": "Versión asistida con resúmenes y recomendaciones",
+   "detalle": "Se describe cómo el sistema genera resúmenes automáticos de los grupos, sugiere dónde ubicar ejemplos similares y muestra vecinos para decidir qué merece esfuerzo de etiquetado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 784,
+   "fin_s": 908
+  },
+  {
+   "inicio": "15:08",
+   "tema": "Evaluación de structured labeling con participantes",
+   "detalle": "Se resume el diseño within-subjects con 100 páginas y varios conceptos, mostrando que la gente crea más grupos y revisa más sus etiquetas, con mayor consistencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 908,
+   "fin_s": 1061
+  },
+  {
+   "inicio": "17:41",
+   "tema": "Costo de tiempo, preferencias y resumen de la técnica",
+   "detalle": "Se aclara que la técnica tarda más al inicio pero la diferencia baja con el tiempo, que los usuarios la prefieren en general y que la estructura también puede servir como fuente de features.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1061,
+   "fin_s": 1215
+  },
+  {
+   "inicio": "20:15",
+   "tema": "Model Tracker: métricas resumen insuficientes para depurar",
+   "detalle": "Se critica que las métricas agregadas indican que hay un problema pero no dónde está, lo que lleva a un enfoque de prueba y error al construir modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1215,
+   "fin_s": 1403
+  },
+  {
+   "inicio": "23:23",
+   "tema": "Demo de ICE y de la visualización Model Tracker",
+   "detalle": "Se hace una demo del sistema ICE y se explica cómo cada ejemplo etiquetado aparece como caja ubicada según su score, permitiendo ver errores y su severidad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1403,
+   "fin_s": 1774
+  },
+  {
+   "inicio": "29:34",
+   "tema": "Model Tracker frente a matriz de confusión y PR",
+   "detalle": "Se muestra que la visualización reúne la información de matrices de confusión y curvas precision-recall en todos los thresholds a la vez.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1774,
+   "fin_s": 1992
+  },
+  {
+   "inicio": "33:12",
+   "tema": "Anotaciones, outliers y correlación de features",
+   "detalle": "Se describen funciones como anotar ejemplos, marcar outliers y ver la correlación de cada feature con la clase para depurar a nivel de feature.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1992,
+   "fin_s": 2115
+  },
+  {
+   "inicio": "35:15",
+   "tema": "Extracción de entidades y problemas multiclase",
+   "detalle": "Se explica que la extracción de entidades se modela como multiclase binarizado, y que Model Tracker se usa cambiando entre visualizaciones por clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2115,
+   "fin_s": 2208
+  },
+  {
+   "inicio": "36:48",
+   "tema": "Despliegue real y discusión sobre frecuencia de uso",
+   "detalle": "Se reportan seis meses con siete usuarios reales que usaron la herramienta en 35 de 40 sesiones, y se debate si más o menos interacción indica mejor desempeño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2208,
+   "fin_s": 2492
+  },
+  {
+   "inicio": "41:32",
+   "tema": "Qué clickean los usuarios y errores según threshold",
+   "detalle": "Se observa que los usuarios revisan sobre todo los extremos del gráfico, pero también ejemplos correctos o cercanos al umbral, porque los errores dependen del threshold.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2492,
+   "fin_s": 2584
+  },
+  {
+   "inicio": "43:04",
+   "tema": "Experimento controlado contra sorting y filtrado",
+   "detalle": "Con 14 participantes arreglando un modelo roto, Model Tracker fue preferido sin perder capacidad de depuración frente a las herramientas tradicionales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2584,
+   "fin_s": 2710
+  },
+  {
+   "inicio": "45:10",
+   "tema": "Oportunidades abiertas y rol de HCI",
+   "detalle": "Se mencionan desafíos como ayudar a crear features, explorar datasets grandes, elegir parámetros y visualizar múltiples clases, y el aporte que puede hacer HCI.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2710,
+   "fin_s": 2864
+  },
+  {
+   "inicio": "47:44",
+   "tema": "Cierre del grupo CHI y plataforma ICE web",
+   "detalle": "Se presentan los proyectos del grupo, la futura versión web de ICE y la búsqueda de interns interesados en el área.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2864,
+   "fin_s": 2901
+  },
+  {
+   "inicio": "48:21",
+   "tema": "Preguntas sobre confianza y layout continuo",
+   "detalle": "Se discute si las pequeñas diferencias de score en la visualización son interpretables y por qué se eligió un layout continuo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2901,
+   "fin_s": 2996
+  },
+  {
+   "inicio": "49:56",
+   "tema": "Uso por no expertos y usuarios finales",
+   "detalle": "Se responde que ICE está pensado para no expertos, que la herramienta puede enseñar cómo afectan features y labels, y que el enfoque aplica también a recomendadores.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2996,
+   "fin_s": 3088
+  },
+  {
+   "inicio": "51:28",
+   "tema": "Hiperparámetros y reentrenamiento automático",
+   "detalle": "Se explica que ICE ajusta parámetros y puede cambiar de algoritmo en segundo plano, con el dilema entre control para expertos y simplicidad para novatos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3088,
+   "fin_s": 3180
+  },
+  {
+   "inicio": "53:00",
+   "tema": "Escala de datos, test y overfitting",
+   "detalle": "Se aclara que ICE maneja cientos o miles de ejemplos, que el split de test puede generar riesgos de overfitting al mirarlo y que se piensa usar cross-validation.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3180,
+   "fin_s": 3430
+  },
+  {
+   "inicio": "57:10",
+   "tema": "Recolección de etiquetas para extracción de entidades",
+   "detalle": "Se describe cómo los usuarios etiquetan tokens de direcciones, cada uno convertido en una caja de Model Tracker, y se usa un CRF detrás de escena.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3430,
+   "fin_s": 3604
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

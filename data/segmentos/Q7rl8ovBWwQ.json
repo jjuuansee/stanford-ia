@@ -1,0 +1,185 @@
+{
+ "resumen": "Clase de CS234 con la charla de Rafael Rafailov, Archit Sharma y Eric Mitchell sobre Direct Preference Optimization (DPO). Repasa el pipeline de RLHF, deriva DPO como alternativa directa a PPO y analiza sus límites, sobre todo el reward hacking y la sobreoptimización.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "DPO (Direct Preference Optimization)",
+  "RLHF",
+  "Modelo Bradley-Terry",
+  "Función de partición",
+  "Penalización KL y modelo de referencia",
+  "Reward hacking",
+  "PPO",
+  "Frontera de Pareto (reward vs KL)",
+  "Win rate",
+  "Nash learning from human feedback",
+  "Weight averaging (WARM)",
+  "Reward implícito"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del midterm y recordatorios",
+   "detalle": "Se anuncian las reglas del midterm del miércoles, el material evaluable y la entrega de soluciones de la Homework 2.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 152
+  },
+  {
+   "inicio": "02:32",
+   "tema": "Quiz sobre Bradley-Terry y recompensas",
+   "detalle": "Se discuten las respuestas de un quiz sobre el modelo Bradley-Terry y cómo transformar la recompensa sin cambiar las preferencias.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 152,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Repaso de RLHF y presentación de los invitados",
+   "detalle": "Se repasan preferencias por pares, reward models y best-of-n como alternativa a PPO, y luego se presentan los invitados.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 317,
+   "fin_s": 884
+  },
+  {
+   "inicio": "14:44",
+   "tema": "Pipeline de RLHF en tres etapas",
+   "detalle": "Se describe el flujo de preentrenamiento, SFT como política de referencia, recolección de preferencias y optimización de la política con RL.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 884,
+   "fin_s": 1041
+  },
+  {
+   "inicio": "17:21",
+   "tema": "Preferencias por pares y modelo Bradley-Terry",
+   "detalle": "Se explica por qué se piden comparaciones en vez de puntajes absolutos y cómo el modelo Bradley-Terry lleva el entrenamiento del reward model a una clasificación binaria.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1041,
+   "fin_s": 1295
+  },
+  {
+   "inicio": "21:35",
+   "tema": "Regularización KL y modelo de referencia",
+   "detalle": "Se justifica la penalización KL contra el modelo SFT porque el reward model solo es confiable cerca de su distribución de entrenamiento, y se responde sobre cobertura de datos y generalización.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1295,
+   "fin_s": 1553
+  },
+  {
+   "inicio": "25:53",
+   "tema": "Derivación de DPO desde la política óptima",
+   "detalle": "Se parte del objetivo de RLHF con KL, se usa la solución cerrada tipo Boltzmann y se expresa la recompensa en términos de la política óptima.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1553,
+   "fin_s": 2023
+  },
+  {
+   "inicio": "33:43",
+   "tema": "Experimento IMDb y frontera de Pareto",
+   "detalle": "Se presenta el experimento controlado con un clasificador de sentimiento como recompensa de oro y cómo leer la curva reward vs KL para comparar optimizadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2023,
+   "fin_s": 2433
+  },
+  {
+   "inicio": "40:33",
+   "tema": "Adopción de DPO en la comunidad",
+   "detalle": "Se muestran ejemplos de modelos entrenados con DPO en leaderboards abiertos, Mistral y LLaMA 3, y se mencionan extensiones como DPO como Q-learning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2433,
+   "fin_s": 2562
+  },
+  {
+   "inicio": "42:42",
+   "tema": "Debate DPO vs PPO y reward implícito",
+   "detalle": "Se analiza si el reward implícito de DPO es tan bueno como el explícito, con resultados de RewardBench, y se plantea que un optimizador más débil como PPO podría regularizar.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2562,
+   "fin_s": 2719
+  },
+  {
+   "inicio": "45:19",
+   "tema": "Reward hacking y verbosidad en DPO",
+   "detalle": "Se muestra que DPO sobreoptimizado produce respuestas cada vez más largas y fuera de distribución, y se conecta con el reward hacking documentado en RLHF clásico.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2719,
+   "fin_s": 3155
+  },
+  {
+   "inicio": "52:35",
+   "tema": "Preguntas sobre reward hacking y cobertura de datos",
+   "detalle": "Se discute si el problema viene de la función Bradley-Terry, de la falta de cobertura de datos y de la exploración en la recolección de preferencias.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3155,
+   "fin_s": 3374
+  },
+  {
+   "inicio": "56:14",
+   "tema": "Recompensas multi-paso y datos sintéticos",
+   "detalle": "Se responde si DPO sirve con recompensas al final de una secuencia (credit assignment por token) y se aclara la diferencia entre datos reales y sintéticos en el experimento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3374,
+   "fin_s": 3598
+  },
+  {
+   "inicio": "59:58",
+   "tema": "Preferencias no transitivas y Nash learning",
+   "detalle": "Se plantea qué pasa si las preferencias no son transitivas (tipo piedra, papel o tijera) y se presentan los enfoques de Nash learning como juego entre políticas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3598,
+   "fin_s": 3754
+  },
+  {
+   "inicio": "1:02:34",
+   "tema": "Beta, ensembles y weight averaging",
+   "detalle": "Se explica el rol del parámetro beta en la saturación de la sigmoide y se proponen ensembles y promediar pesos (WARM) como defensa contra el reward hacking.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3754,
+   "fin_s": 4075
+  },
+  {
+   "inicio": "1:07:55",
+   "tema": "Paralelos con DQN y overfitting",
+   "detalle": "Se comparan los trucos de estabilidad de DQN con los de LLMs, como el promedio de pesos tipo Polyak, y se discute el overfitting con datasets chicos y varias epochs.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4075,
+   "fin_s": 4264
+  },
+  {
+   "inicio": "1:11:04",
+   "tema": "Combinar SFT con preferencias y exploración iterativa",
+   "detalle": "Se analiza por qué se hace instruction tuning antes de RLHF, si conviene unir ambas etapas y por qué muestrear y pedir nuevas preferencias sigue siendo útil.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4264,
+   "fin_s": 4419
+  },
+  {
+   "inicio": "1:13:39",
+   "tema": "Win rate y objetivos tipo Nash",
+   "detalle": "Se contrasta optimizar reward con evaluar win rate, se presentan objetivos de Nash que optimizan la preferencia directamente y se compara con PPO.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4419,
+   "fin_s": 4580
+  },
+  {
+   "inicio": "1:16:20",
+   "tema": "Normalización de recompensa como baseline",
+   "detalle": "Se explica que restar una línea base de humanos no cambia la política óptima pero reduce mucho la varianza del gradiente de PPO.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4580,
+   "fin_s": 4642
+  },
+  {
+   "inicio": "1:17:22",
+   "tema": "DPO multiobjetivo y cierre de la charla",
+   "detalle": "Se presenta MODPO para condicionar la política a una combinación de objetivos sin reentrenar, y se cierran la charla y la clase.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4642,
+   "fin_s": 4724
+  }
+ ],
+ "modelo": "haiku"
+}

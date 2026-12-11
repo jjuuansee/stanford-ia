@@ -1,0 +1,128 @@
+{
+ "resumen": "La clase introduce los score-based models, que en vez de modelar la densidad de probabilidad modelan su gradiente logarítmico (el score), lo que evita la constante de normalización. Se explica cómo entrenarlos con score matching y sus versiones escalables (denoising y sliced), y cómo generar muestras con Langevin MCMC, cuyos problemas de mezcla lenta motivan los modelos de difusión de la próxima clase.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "score function (gradiente del log-densidad)",
+  "normalización de la densidad y función de partición",
+  "score matching",
+  "Fisher divergence",
+  "trace del Jacobiano",
+  "denoising score matching",
+  "fórmula de Tweedie",
+  "sliced score matching",
+  "Langevin dynamics (MCMC)",
+  "manifold hypothesis",
+  "mezcla lenta de MCMC en modos separados"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Panorama de modelos generativos y motivación del enfoque",
+   "detalle": "Se repasan los modelos basados en verosimilitud (autoregresivos, flujos, VAE, EBMs) y los implícitos (GANs), con sus limitaciones de normalización e inestabilidad de entrenamiento, y se presenta la idea de modelar el score.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "El score como gradiente del log-densidad",
+   "detalle": "Se define el score como el gradiente respecto de x del log de la densidad, se interpreta como un campo vectorial y se explica por qué no requiere normalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 199,
+   "fin_s": 449
+  },
+  {
+   "inicio": "07:29",
+   "tema": "Score matching: de EBMs a familias generales",
+   "detalle": "Se muestra cómo la Fisher divergence permite entrenar EBMs sin calcular la función de partición y por qué el objetivo sirve para cualquier familia que permita calcular el gradiente respecto de x.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 449,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Modelar directamente el campo vectorial de scores",
+   "detalle": "La red neuronal pasa a ser una función vectorial que estima el score, sin necesidad de que sea gradiente de un escalar, y se plantea el objetivo de ajustarla a la densidad de los datos a partir de muestras.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 732,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Preguntas sobre zonas de baja densidad y overfitting",
+   "detalle": "La clase discute si el modelo puede aprender el score en regiones sin datos entre clusters, el riesgo de overfitting y la relación entre aprender el score y aprender la verosimilitud.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 958,
+   "fin_s": 1373
+  },
+  {
+   "inicio": "22:53",
+   "tema": "Fisher divergence e integración por partes",
+   "detalle": "Se formaliza el problema de comparar campos vectoriales con la Fisher divergence y se usa integración por partes para reescribir el objetivo sin depender de la densidad real, quedando un término con el trace del Jacobiano.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1373,
+   "fin_s": 1884
+  },
+  {
+   "inicio": "31:24",
+   "tema": "Denoising score matching: suavizar con ruido gaussiano",
+   "detalle": "Se propone estimar el score de la densidad de datos con ruido agregado, lo que elimina el costoso trace del Jacobiano, y se deriva el objetivo mediante la expansión del cuadrado y el truco del gradiente del log.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1884,
+   "fin_s": 2619
+  },
+  {
+   "inicio": "43:39",
+   "tema": "Objetivo denoising e interpretación como eliminación de ruido",
+   "detalle": "El objetivo se reduce a una pérdida L2 donde la red predice el ruido agregado a cada dato, y se discute que el estimador aprende el score de la densidad suavizada aunque no del dato limpio.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2619,
+   "fin_s": 3310
+  },
+  {
+   "inicio": "55:10",
+   "tema": "Fórmula de Tweedie y denoising óptimo",
+   "detalle": "Se explica que el mejor denoiser sigue el gradiente de la log-densidad con ruido, con ejemplos de tres imágenes y de si la elección del ruido gaussiano es necesaria para la equivalencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3310,
+   "fin_s": 3564
+  },
+  {
+   "inicio": "59:24",
+   "tema": "Sliced score matching con proyecciones aleatorias",
+   "detalle": "Se comparan los campos vectoriales proyectados sobre direcciones aleatorias, lo que se calcula con un solo backpropagation mediante productos Jacobiano-vector, y se discuten la varianza y los resultados experimentales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3564,
+   "fin_s": 4135
+  },
+  {
+   "inicio": "1:08:55",
+   "tema": "Muestreo con gradient ascent y Langevin MCMC",
+   "detalle": "Con el score estimado se generan muestras partiendo de ruido y siguiendo el campo vectorial, primero con gradient ascent y luego agregando ruido gaussiano en cada paso (Langevin MCMC), que converge a la densidad en el límite.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4135,
+   "fin_s": 4420
+  },
+  {
+   "inicio": "1:13:40",
+   "tema": "Fallas de Langevin: manifolds y densidades bajas",
+   "detalle": "El muestreo ingenuo no da buenas muestras con MNIST, CelebA o CIFAR-10 porque los datos viven en manifolds donde el score no está bien definido y el modelo estima mal el score lejos de los datos de entrenamiento.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4420,
+   "fin_s": 4736
+  },
+  {
+   "inicio": "1:18:56",
+   "tema": "Mezcla lenta de Langevin con modos separados",
+   "detalle": "Cuando la densidad es mezcla de soportes disjuntos, el score no depende de los pesos de la mezcla, así que Langevin no reproduce las proporciones correctas; esto motiva los modelos de difusión de la próxima clase.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4736,
+   "fin_s": 4916
+  }
+ ],
+ "modelo": "haiku"
+}

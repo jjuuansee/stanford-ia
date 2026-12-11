@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase de Stanford CS221 que hace la transición a PyTorch y avanza hacia el aprendizaje no lineal. Se explica por qué los modelos lineales no alcanzan, cómo los feature maps y las activaciones no lineales (ReLU) llevan a los MLPs y redes profundas, y se repasan los trucos para entrenarlas: residual connections, layer norm, initialization y SGD.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "PyTorch tensors",
+  "requires_grad y detach",
+  "training loop",
+  "feature map",
+  "ReLU",
+  "multilayer perceptron",
+  "dead neurons",
+  "vanishing/exploding gradients",
+  "residual connections",
+  "layer norm",
+  "Xavier initialization",
+  "stochastic gradient descent"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y transición de NumPy a PyTorch",
+   "detalle": "Se presenta la agenda de la clase y se motiva el pasaje de la librería de computation graph hecha a mano a PyTorch o Jax.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Tensors de PyTorch como nodos del grafo",
+   "detalle": "Se compara el grafo propio con torch.tensor, requires_grad y backward, destacando la evaluación eager y que los tensors son nodos y no solo valores.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 131,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "detach y torch.no_grad",
+   "detail": "Se muestra cómo cortar el grafo con detach y evitar el cómputo de gradientes con torch.no_grad, por ejemplo en inferencia.",
+   "detalle": "Se muestra cómo cortar el grafo con detach y evitar el cómputo de gradientes con torch.no_grad, por ejemplo en inferencia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 447,
+   "fin_s": 819
+  },
+  {
+   "inicio": "13:39",
+   "tema": "Modelo lineal, loss y optimizer en PyTorch",
+   "detalle": "Se arma un clasificador lineal con nn.Linear, cross-entropy y SGD, y se distingue loss.backward de optimizer.step.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 819,
+   "fin_s": 1087
+  },
+  {
+   "inicio": "18:07",
+   "tema": "El training loop completo",
+   "detalle": "Se recorre el loop de entrenamiento (forward, zero_grad, backward, step), se monitorea la loss y se resume el menú de modelo, loss y optimizer.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1087,
+   "fin_s": 1599
+  },
+  {
+   "inicio": "26:39",
+   "tema": "Límites de lo lineal y feature maps",
+   "detalle": "Se muestra que un clasificador cuadrático es lineal en un espacio de features no lineal, lo que permite resolver problemas no lineales con código lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1599,
+   "fin_s": 2061
+  },
+  {
+   "inicio": "34:21",
+   "tema": "Red de dos capas y el problema de la linealidad",
+   "detalle": "Se aprende el feature map con una red de dos capas, pero se ve que sin no linealidad colapsa a un clasificador lineal por la asociatividad del producto de matrices.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2061,
+   "fin_s": 2415
+  },
+  {
+   "inicio": "40:15",
+   "tema": "Activaciones no lineales y ReLU",
+   "detalle": "Se introduce la ReLU para obtener un MLP verdaderamente expresivo y se discuten las dead neurons y los gradientes cercanos a cero.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2415,
+   "fin_s": 2900
+  },
+  {
+   "inicio": "48:20",
+   "tema": "Redes profundas y features abstractas",
+   "detalle": "Se apilan varios MLPs y se explica la intuición de que cada capa aprende features más abstractas, como en visión por computadora.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2900,
+   "fin_s": 3123
+  },
+  {
+   "inicio": "52:03",
+   "tema": "Vanishing y exploding gradients",
+   "detalle": "Con un ejemplo escalar se ve cómo multiplicar muchas capas hace que los gradientes tiendan a cero o explotan.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3123,
+   "fin_s": 3318
+  },
+  {
+   "inicio": "55:18",
+   "tema": "Residual connections",
+   "detalle": "Se explica cómo sumar la entrada a la salida de cada capa crea un camino para que fluya el gradiente y mejora el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3318,
+   "fin_s": 3540
+  },
+  {
+   "inicio": "59:00",
+   "tema": "Layer normalization",
+   "detalle": "Se estandarizan las activaciones con media y desvío, con epsilon y parámetros aprendibles, para mantener las magnitudes controladas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3540,
+   "fin_s": 3764
+  },
+  {
+   "inicio": "1:02:44",
+   "tema": "Initialization de los pesos",
+   "detalle": "Se muestra que dividir por la raíz de la dimensión de entrada (Xavier initialization) evita activaciones demasiado grandes o chicas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3764,
+   "fin_s": 3955
+  },
+  {
+   "inicio": "1:05:55",
+   "tema": "SGD, mini-batches y Adam",
+   "detalle": "Se compara gradient descent con stochastic gradient descent usando mini-batches y permutaciones por epoch, y se menciona Adam como reemplazo directo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3955,
+   "fin_s": 4234
+  },
+  {
+   "inicio": "1:10:34",
+   "tema": "Resumen de la clase",
+   "detalle": "Se repasan PyTorch, las capas no lineales y los trucos para entrenar redes profundas de forma estable.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4234,
+   "fin_s": 4306
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,161 @@
+{
+ "resumen": "Segunda clase sobre modelos generativos: arranca con las GANs (generador vs. discriminador, juego minimax y por qué son difíciles de entrenar) y pasa a los modelos de difusión, en particular rectified flow. Cubre classifier-free guidance, latent diffusion, diffusion transformers, text-to-image y text-to-video, distillation y los formalismos matemáticos de difusión, cerrando con cómo todos los modelos se combinan en el pipeline moderno.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Transformers y atención",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "GAN",
+  "generador y discriminador",
+  "juego minimax",
+  "mode collapse",
+  "diffusion models",
+  "rectified flow",
+  "classifier-free guidance",
+  "latent diffusion",
+  "diffusion transformer (DiT)",
+  "text-to-video",
+  "distillation",
+  "score function"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y modelos de densidad implícita",
+   "detalle": "Se repasan modelos generativos vs. discriminativos, la taxonomía de modelos generativos, autoregressive models y VAEs, y se introduce la rama de modelos de densidad implícita.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 189
+  },
+  {
+   "inicio": "03:09",
+   "tema": "Idea de las GANs: generador y discriminador",
+   "detalle": "Se plantea el generador que transforma ruido z en datos y el discriminador que clasifica real vs. fake, entrenados en competencia con gradientes que fluyen al generador.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 189,
+   "fin_s": 537
+  },
+  {
+   "inicio": "08:57",
+   "tema": "Objetivo minimax y entrenamiento de GANs",
+   "detalle": "Se explica el objetivo minimax término a término, el entrenamiento alternado de ascenso y descenso de gradiente, y por qué el valor de V no funciona como loss interpretable.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 537,
+   "fin_s": 952
+  },
+  {
+   "inicio": "15:52",
+   "tema": "Dinámica de entrenamiento y trucos prácticos",
+   "detalle": "Se discuten los gradientes planos al inicio del entrenamiento, el truco del loss no saturante, la no estacionariedad del problema y preguntas sobre generalización y local minima.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 952,
+   "fin_s": 1324
+  },
+  {
+   "inicio": "22:04",
+   "tema": "Óptimo teórico, DC-GAN y StyleGAN",
+   "detalle": "Se presenta el discriminador óptimo y la garantía de que PG = pdata en el óptimo, sus caveats, y las arquitecturas DC-GAN y StyleGAN con interpolación suave en el espacio latente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1324,
+   "fin_s": 1609
+  },
+  {
+   "inicio": "26:49",
+   "tema": "Pros, contras y preguntas sobre GANs",
+   "detalle": "Se resumen ventajas (muestras nítidas, inferencia rápida) y problemas (inestabilidad, mode collapse, sin mapeo de x a z) en comparación con los VAEs.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1609,
+   "fin_s": 1860
+  },
+  {
+   "inicio": "31:00",
+   "tema": "Intuición de los modelos de difusión",
+   "detalle": "Se introduce la idea de corromper datos con niveles de ruido t y entrenar una red para quitar ruido de a poco, generando muestras iterativamente desde ruido puro.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1860,
+   "fin_s": 2139
+  },
+  {
+   "inicio": "35:39",
+   "tema": "Rectified flow: entrenamiento y sampling",
+   "detalle": "Se explica la interpolación lineal entre dato y ruido, la predicción del vector velocidad v con loss MSE, el loop de entrenamiento simple y el sampling iterativo con pasos a lo largo de v.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2139,
+   "fin_s": 2608
+  },
+  {
+   "inicio": "43:28",
+   "tema": "Generación condicional y classifier-free guidance",
+   "detalle": "Se ve cómo condicionar rectified flow con y, y cómo CFG combina velocidades condicional e incondicional con un peso w a costa de duplicar el costo de sampling.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2608,
+   "fin_s": 2987
+  },
+  {
+   "inicio": "49:47",
+   "tema": "Distribución de t y noise schedules",
+   "detalle": "Se explica por qué los niveles de ruido intermedios son más difíciles y se presentan logit-normal sampling y noise schedules desplazados para alta resolución.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2987,
+   "fin_s": 3141
+  },
+  {
+   "inicio": "52:21",
+   "tema": "Latent diffusion: VAE, GAN y difusión juntos",
+   "detalle": "Se describe el pipeline en dos etapas con un autoencoder (VAE más discriminador GAN) y difusión entrenada sobre el espacio latente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3141,
+   "fin_s": 3330
+  },
+  {
+   "inicio": "55:30",
+   "tema": "Diffusion Transformers y condicionamiento",
+   "detalle": "Se presentan los DiTs y los mecanismos para inyectar timestep y texto: scale/shift, cross-attention y joint attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3330,
+   "fin_s": 3424
+  },
+  {
+   "inicio": "57:04",
+   "tema": "Text-to-image y text-to-video",
+   "detalle": "Se muestra el pipeline con text encoder congelado, ejemplo de FLUX, la extensión a video con latentes temporales y el costo de secuencias de decenas de miles de tokens.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3424,
+   "fin_s": 3644
+  },
+  {
+   "inicio": "1:00:44",
+   "tema": "Modelos de video: Sora y Veo 3",
+   "detalle": "Se repasa la ola reciente de modelos de video, desde Sora hasta el anuncio de Veo 3 con audio generado.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3644,
+   "fin_s": 3745
+  },
+  {
+   "inicio": "1:02:25",
+   "tema": "Distillation para acelerar el sampling",
+   "detalle": "Se menciona que el sampling iterativo es lento y que las técnicas de distillation reducen los pasos, incluso hasta uno, a costa de calidad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3745,
+   "fin_s": 3839
+  },
+  {
+   "inicio": "1:03:59",
+   "tema": "Formalismos matemáticos de la difusión",
+   "detalle": "Se resumen variantes de parametrización (variance preserving/exploding, targets) y las tres interpretaciones: variable latente, score function y ecuaciones diferenciales estocásticas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3839,
+   "fin_s": 4243
+  },
+  {
+   "inicio": "1:10:43",
+   "tema": "Cierre y pipeline moderno combinado",
+   "detalle": "Se recomienda el blog de Sander Dieleman, se menciona el recipe autoregresivo con discrete VAE y se resume cómo GANs, VAEs y difusión convergen en latent diffusion.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4243,
+   "fin_s": 4329
+  }
+ ],
+ "modelo": "sonnet"
+}

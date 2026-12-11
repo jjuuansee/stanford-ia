@@ -1,0 +1,117 @@
+{
+ "resumen": "La clase presenta el backtracking search con ordenamiento dinámico para resolver CSPs (Constraint Satisfaction Problems) modelados como factor graphs, donde se busca la asignación de máximo peso. Explica cómo evaluar pesos de asignaciones parciales, la técnica de forward checking para podar dominios y las heurísticas MCV y LCV para elegir variables y valores. Cierra señalando que estas heurísticas no garantizan mejoras y adelanta técnicas de lookahead más avanzadas.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "CSP (Constraint Satisfaction Problem)",
+  "factor graph",
+  "peso de asignación (assignment weight)",
+  "backtracking search",
+  "asignación parcial y factores dependientes",
+  "forward checking",
+  "lookahead",
+  "Most Constrained Variable (MCV)",
+  "Least Constrained Value (LCV)",
+  "poda de dominios"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de la definición de CSP",
+   "detalle": "Se recuerda que un CSP se define con un factor graph de variables, dominios y factores no negativos, y que el objetivo es hallar la asignación de máximo peso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 76
+  },
+  {
+   "inicio": "01:16",
+   "tema": "Backtracking search como esquema base",
+   "detalle": "Se presenta el árbol de búsqueda que asigna variables una a una, prueba valores y retrocede, guardando la mejor asignación encontrada en las hojas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 76,
+   "fin_s": 172
+  },
+  {
+   "inicio": "02:52",
+   "tema": "Pesos de asignaciones parciales y factores dependientes",
+   "detalle": "Se explica cómo calcular el peso de una asignación parcial con los factores ya evaluables y se define formalmente el conjunto de factores dependientes D(x, Xi).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 172,
+   "fin_s": 335
+  },
+  {
+   "inicio": "05:35",
+   "tema": "Algoritmo general de backtracking con delta y dominios",
+   "detalle": "Se describe el pseudocódigo: en las hojas se actualiza el mejor peso, se multiplica por delta, se corta si delta es 0 y se aplica lookahead antes de recursar.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 335,
+   "fin_s": 464
+  },
+  {
+   "inicio": "07:44",
+   "tema": "Introducción a forward checking",
+   "detalle": "Se presentan los tres puntos de decisión del algoritmo (variable, orden de valores y lookahead) y se introduce forward checking como lookahead de un paso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 464,
+   "fin_s": 527
+  },
+  {
+   "inicio": "08:47",
+   "tema": "Ejemplo de forward checking con mapa de colores",
+   "detalle": "Con el ejemplo de Australia se eliminan valores inconsistentes de los vecinos y se muestra cómo un dominio vacío permite podar la búsqueda antes de tiempo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 527,
+   "fin_s": 683
+  },
+  {
+   "inicio": "11:23",
+   "tema": "Heurística MCV para elegir la variable",
+   "detalle": "Se explica que MCV elige la variable con el dominio más chico para restringir el factor de ramificación, usando el ejemplo de SA con un solo valor posible.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 683,
+   "fin_s": 746
+  },
+  {
+   "inicio": "12:26",
+   "tema": "Heurística LCV para ordenar valores",
+   "detalle": "Se ordenan los valores de la variable elegida según cuántos valores consistentes quedan en los vecinos, eligiendo el que deja más libertad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 746,
+   "fin_s": 873
+  },
+  {
+   "inicio": "14:33",
+   "tema": "Por qué MCV y LCV no son contradictorias",
+   "detalle": "Se justifica la aparente oposición: las variables deben asignarse todas, así que conviene fallar temprano, mientras que los valores solo necesitan uno que funcione.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 873,
+   "fin_s": 937
+  },
+  {
+   "inicio": "15:37",
+   "tema": "Cuándo ayudan las heurísticas MCV y LCV",
+   "detalle": "MCV sirve cuando hay al menos un factor restrictivo que pueda valer 0, y LCV cuando todos los factores son restricciones con pesos 0 o 1, permitiendo parar al encontrar peso máximo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 937,
+   "fin_s": 1068
+  },
+  {
+   "inicio": "17:48",
+   "tema": "Resumen del backtracking con tres puntos de decisión",
+   "detalle": "Se resume el algoritmo: elegir variable con MCV, ordenar valores con LCV, actualizar el peso y los dominios con forward checking, y podar si algún dominio queda vacío.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1068,
+   "fin_s": 1136
+  },
+  {
+   "inicio": "18:56",
+   "tema": "Limitaciones de las heurísticas y cierre",
+   "detalle": "Se aclara que ninguna heurística garantiza acelerar la búsqueda aunque en la práctica suelen ayudar, y se anticipa que la próxima clase verá lookahead más potente que forward checking.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1136,
+   "fin_s": 1157
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

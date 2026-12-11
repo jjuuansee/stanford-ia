@@ -1,0 +1,96 @@
+{
+ "resumen": "El video presenta el bootstrap, una técnica de Brad Efron para estimar la distribución muestral y el error estándar de estadísticos que son muy difíciles de calcular teóricamente. Lo ilustra con la fórmula no lineal de alpha para elegir la combinación de mínimo riesgo de dos inversiones, implementada en R con la función boot(). Al final muestra cómo leer el resumen y los gráficos de la distribución bootstrap.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "bootstrap",
+  "distribución muestral",
+  "error estándar",
+  "sesgo (bias)",
+  "muestreo con reemplazo",
+  "estadístico no lineal",
+  "mínimo riesgo de portafolio",
+  "varianza y covarianza",
+  "boot() en R",
+  "with() en R",
+  "set.seed",
+  "Q-Q plot"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Qué es el bootstrap y cuándo conviene",
+   "detalle": "Se presenta el bootstrap como herramienta para obtener la distribución muestral de estadísticos cuya teoría es difícil de desarrollar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Fórmula de alpha para mínimo riesgo",
+   "detalle": "Se repasa la fórmula no lineal de alpha, basada en varianzas y covarianza, para combinar dos inversiones con el menor riesgo posible (sección 5.2 del libro).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 32,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "Problema: error estándar de un estadístico no lineal",
+   "detalle": "Se plantea que no es obvio cuál es la variabilidad muestral de alpha, y que ahí el bootstrap resulta especialmente útil.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 135,
+   "fin_s": 169
+  },
+  {
+   "inicio": "02:49",
+   "tema": "Función alpha() en R sobre el dataset portfolio",
+   "detalle": "Se escribe una función que calcula alpha a partir de los vectores x e y, y al correrla sobre portfolio da 0.5758.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 169,
+   "fin_s": 200
+  },
+  {
+   "inicio": "03:20",
+   "tema": "Wrapper alpha.fn y uso de with()",
+   "detalle": "Se crea alpha.fn, que recibe un data frame y un índice de filas, y usa with() para trabajar con las variables x e y de la muestra; se verifica que con el índice original se obtiene el mismo valor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 200,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Semilla aleatoria y muestra bootstrap",
+   "detalle": "Se fija set.seed(1) y se toma una muestra de 100 índices con reemplazo, que es lo que el bootstrap repite una y otra vez.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 328,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "Ejecución de boot() con 1000 réplicas",
+   "detalle": "Se llama a boot() con el dataset portfolio, alpha.fn y 1000 réplicas, y el cálculo termina casi de inmediato.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 359,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Resumen de boot.out: sesgo y error estándar",
+   "detalle": "boot.out muestra la estimación original de 0.575, un sesgo despreciable y un error estándar de 0.08 calculado por bootstrap.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 390,
+   "fin_s": 421
+  },
+  {
+   "inicio": "07:01",
+   "tema": "Histograma y Q-Q plot de la distribución bootstrap",
+   "detalle": "Los gráficos muestran una distribución casi simétrica y cercana a la gaussiana, con una cola derecha algo más pesada, y cierran con la idea de que el bootstrap da buenos errores estándar para estadísticos complicados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 421,
+   "fin_s": 461
+  }
+ ],
+ "modelo": "haiku"
+}

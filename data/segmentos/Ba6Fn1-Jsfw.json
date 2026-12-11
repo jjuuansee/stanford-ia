@@ -1,0 +1,171 @@
+{
+ "resumen": "Segunda parte de la clase sobre modelos de lenguaje y redes recurrentes: se evalúa el modelo con perplexity, se explican los problemas de vanishing y exploding gradients en RNN y cómo el LSTM los mitiga con compuertas y una memoria aditiva. Termina con la traducción automática, desde los enfoques estadísticos hasta la arquitectura encoder-decoder (seq2seq).",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "language models",
+  "perplexity",
+  "cross-entropy",
+  "vanishing gradients",
+  "exploding gradients",
+  "gradient clipping",
+  "LSTM",
+  "forget / input / output gates",
+  "cell state",
+  "residual connections",
+  "bidirectional RNN",
+  "encoder-decoder",
+  "neural machine translation",
+  "statistical machine translation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de language models y RNN",
+   "detalle": "Se recuerda qué es un language model y qué es una RNN, y se anticipa el plan de LSTM y traducción automática.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Evaluación de modelos de lenguaje con perplexity",
+   "detalle": "Se explica que un buen modelo asigna alta probabilidad a texto humano y que perplexity es la exponencial de la cross-entropy.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 130,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Origen histórico de la perplexity y progreso",
+   "detalle": "Se cuenta por qué se usa perplexity desde la época de IBM y se comparan números de n-gramas, RNN y LSTM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 320,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Vanishing gradients en RNN simples",
+   "detalle": "Se muestra con la regla de la cadena por qué el gradiente se achica al propagarse hacia atrás y por qué eso impide aprender dependencias largas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 505,
+   "fin_s": 1048
+  },
+  {
+   "inicio": "17:28",
+   "tema": "Exploding gradients y gradient clipping",
+   "detalle": "Se explica el problema de los gradientes que explotan y la solución práctica de recortar la norma del gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1048,
+   "fin_s": 1209
+  },
+  {
+   "inicio": "20:09",
+   "tema": "Por qué el RNN simple no retiene memoria",
+   "detalle": "Se explica que el hidden state se reescribe en cada paso, lo que hace difícil conservar información, y se discuten preguntas sobre las no linealidades.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1209,
+   "fin_s": 1369
+  },
+  {
+   "inicio": "22:49",
+   "tema": "Historia del LSTM y sus creadores",
+   "detalle": "Se presentan Hochreiter, Schmidhuber, Gers, Graves e Hinton y cómo el LSTM llegó a dominar a mediados de los 2010.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1369,
+   "fin_s": 1723
+  },
+  {
+   "inicio": "28:43",
+   "tema": "Arquitectura del LSTM: compuertas y cell state",
+   "detalle": "Se describen las compuertas forget, input y output, el cell state y el hidden state, con las ecuaciones de actualización.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1723,
+   "fin_s": 2215
+  },
+  {
+   "inicio": "36:55",
+   "tema": "Visualización del LSTM y preguntas sobre compuertas",
+   "detalle": "Se muestra el diagrama de la celda LSTM y se responde por qué hace falta la output gate y la tanh.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2215,
+   "fin_s": 2478
+  },
+  {
+   "inicio": "41:18",
+   "tema": "Actualización aditiva y flujo de gradientes",
+   "detalle": "Se explica que la suma en el cell state permite preservar información y evita el vanishing gradient.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2478,
+   "fin_s": 2611
+  },
+  {
+   "inicio": "43:31",
+   "tema": "Gradientes en redes profundas y conexiones residuales",
+   "detalle": "Se muestra que el mismo problema aparece en redes profundas y se presentan residual networks, DenseNet y HighwayNet como soluciones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2611,
+   "fin_s": 2898
+  },
+  {
+   "inicio": "48:18",
+   "tema": "Usos de RNN en NLP: tagging, clasificación y bidireccionales",
+   "detalle": "Se repasan aplicaciones como POS tagging, NER, clasificación de sentimiento, bidirectional LSTM y RNN apiladas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2898,
+   "fin_s": 3310
+  },
+  {
+   "inicio": "55:10",
+   "tema": "Historia de la traducción automática y sus fracasos",
+   "detalle": "Se cuenta cómo la traducción automática nació en la Guerra Fría y por qué los primeros enfoques basados en reglas no funcionaron.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3310,
+   "fin_s": 3566
+  },
+  {
+   "inicio": "59:26",
+   "tema": "Traducción estadística y descomposición con Bayes",
+   "detalle": "Se explica el modelo de traducción estadística que separa el modelo de traducción del modelo de lenguaje del idioma destino, y se muestra un ejemplo de error de Google Translate.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3566,
+   "fin_s": 3921
+  },
+  {
+   "inicio": "1:05:21",
+   "tema": "Neural machine translation con arquitectura seq2seq",
+   "detalle": "Se presenta la traducción neuronal como un sistema end-to-end con un encoder LSTM y un decoder LSTM condicionado por el estado final.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3921,
+   "fin_s": 4208
+  },
+  {
+   "inicio": "1:10:08",
+   "tema": "Encoder-decoder frente a redes profundas y entrenamiento",
+   "detalle": "Se explica el entrenamiento con corpus paralelo y por qué un encoder-decoder maneja mejor los cambios de orden y longitud que una red profunda.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4208,
+   "fin_s": 4432
+  },
+  {
+   "inicio": "1:13:52",
+   "tema": "NMT como primer gran éxito del deep learning en NLP",
+   "detalle": "Se describe cómo la NMT superó en pocos años a los sistemas estadísticos y se desplegó en Google y otras empresas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4432,
+   "fin_s": 4591
+  },
+  {
+   "inicio": "1:16:31",
+   "tema": "Cierre y resumen de la clase",
+   "detalle": "Se resumen las ideas clave: LSTM, gradient clipping, bidirectional LSTM y encoder-decoder para NMT.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4591,
+   "fin_s": 4629
+  }
+ ],
+ "modelo": "haiku"
+}

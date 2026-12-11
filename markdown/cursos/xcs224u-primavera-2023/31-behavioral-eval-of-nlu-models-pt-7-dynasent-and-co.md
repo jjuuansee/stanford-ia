@@ -1,0 +1,35 @@
+# Behavioral Eval of NLU Models, Pt 7: DynaSent and Conclusion
+
+**XCS224U — Natural Language Understanding (Primavera 2023)** · Clase 31 de 50 · 13 min · [Ver en YouTube](https://www.youtube.com/watch?v=2K0BH52EtIw)
+
+## Resumen
+
+El video es la última clase de la serie sobre evaluación conductual de NLU y hace un recorrido en profundidad por DynaSent, un dataset de sentimiento con más de 120.000 oraciones construido en dos rondas adversariales con Dynabench. Explica cómo se cosecharon los ejemplos, cómo se entrenó con distribuciones de etiquetas y cómo se diseñó la validación humana. Cierra con preguntas abiertas sobre si el adversarial training mejora los sistemas y si el behavioral testing alcanza para certificar confiabilidad.
+
+**Temas:** [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [NLP y embeddings](../../temas/nlp-y-embeddings.md) · [Teoría del aprendizaje](../../temas/teoria-del-aprendizaje.md)
+
+**Conceptos:** DynaSent, Dynabench, adversarial training, behavioral evaluation, model 0 y model 1 (RoBERTa), majority label training, distributional training, prompt condition en crowdsourcing, validación humana con 5 workers, F1 de humanos vs. modelos, generalización no-IID, lenguaje no literal (ironía, sarcasmo)
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=2K0BH52EtIw) | **Introducción a la serie y a DynaSent** | Se presenta la última clase de la serie sobre evaluación conductual y se conecta con el adversarial training visto antes, anticipando un análisis en profundidad de DynaSent. |
+| [00:36](https://www.youtube.com/watch?v=2K0BH52EtIw&t=36s) | **Visión general del proyecto y sus dos rondas** | Se describen el tamaño del dataset (más de 120.000 oraciones con cinco etiquetas gold cada una) y el diagrama del proyecto con dos rondas, dos modelos y validación humana en cada una. |
+| [01:09](https://www.youtube.com/watch?v=2K0BH52EtIw&t=69s) | **Ronda 1: model 0 como cosechador de ejemplos** | Se explica que model 0, un RoBERTa entrenado con varios benchmarks de sentimiento ternario, sirve para encontrar casos interesantes en la naturaleza, no como clasificador final. |
+| [02:13](https://www.youtube.com/watch?v=2K0BH52EtIw&t=133s) | **Desempeño de model 0 en benchmarks externos** | Se muestran los resultados de model 0 en SST-3, Yelp y Amazon, que son sólidos aunque no espectaculares por la dificultad del sentimiento multidominio. |
+| [02:46](https://www.youtube.com/watch?v=2K0BH52EtIw&t=166s) | **Heurística de cosecha y validación humana** | Se detalla la heurística de elegir reseñas de 1 estrella que model 0 predice positivas (y viceversa) y la interfaz donde cinco workers etiquetan positivo, negativo, sin sentimiento o mixto. |
+| [03:18](https://www.youtube.com/watch?v=2K0BH52EtIw&t=198s) | **Tamaño de la ronda 1 y proporción adversarial** | Se resumen las cifras del dataset, señalando que el 47% de los ejemplos son adversariales y que incluir también casos no adversariales es clave para la calidad del benchmark. |
+| [03:48](https://www.youtube.com/watch?v=2K0BH52EtIw&t=228s) | **Majority label vs. distributional training** | Se contrasta entrenar con la etiqueta mayoritaria (con una categoría Elsewhere para los casos sin mayoría) frente a distributional training, que repite cada ejemplo con cada etiqueta recibida y da modelos más robustos. |
+| [04:50](https://www.youtube.com/watch?v=2K0BH52EtIw&t=290s) | **Dev/Test balanceados y rendimiento en ronda 1** | Se describen los splits de Dev y Test balanceados en tres clases y se muestra que model 0 queda en chance mientras los humanos alcanzan cerca de 88% de F1, con 614 de 1.200 workers sin desacuerdos con la mayoría. |
+| [05:53](https://www.youtube.com/watch?v=2K0BH52EtIw&t=353s) | **Ejemplos de ronda 1 y lenguaje no literal** | Se muestran ejemplos cortos de todas las combinaciones de predicción y distribución de etiquetas, con mucho uso de lenguaje no literal. |
+| [06:25](https://www.youtube.com/watch?v=2K0BH52EtIw&t=385s) | **Ronda 2: model 1 y motivación desde ANLI** | Se introduce model 1, un RoBERTa entrenado con benchmarks externos y con la ronda 1, y la idea de usar rondas previas de la colección dinámica para entrenar el siguiente modelo. |
+| [07:28](https://www.youtube.com/watch?v=2K0BH52EtIw&t=448s) | **Rendimiento de model 1 en benchmarks y ronda 1** | Se muestra que model 1 llega a cerca de 80% en la ronda 1 con una leve caída en los benchmarks externos, producto del domain shift al dar más peso a la ronda 1. |
+| [08:00](https://www.youtube.com/watch?v=2K0BH52EtIw&t=480s) | **Crowdsourcing: de escribir desde cero a editar** | Se explica que escribir oraciones adversariales desde cero era muy difícil y generaba artefactos, por lo que se pasó a la prompt condition, en la que los workers editan una oración real de Yelp para engañar al modelo. |
+| [09:01](https://www.youtube.com/watch?v=2K0BH52EtIw&t=541s) | **Ronda 2: tasa adversarial y acuerdo humano** | Se presentan las cifras de la ronda 2 (19% adversariales, splits balanceados y algo más chicos) y un F1 humano de alrededor de 90%, con 116 de 244 workers sin desacuerdos. |
+| [10:02](https://www.youtube.com/watch?v=2K0BH52EtIw&t=602s) | **Ejemplos de ronda 2: sintaxis, sarcasmo e ironía** | Se muestran ejemplos que usan estructuras sintácticas intrincadas y lenguaje figurado como metáfora, sarcasmo e ironía, intuitivos para humanos pero difíciles para los mejores modelos. |
+| [10:35](https://www.youtube.com/watch?v=2K0BH52EtIw&t=635s) | **Conclusiones: ¿el adversarial training mejora los sistemas?** | Se plantea la primera pregunta abierta, con evidencia de que sí, aunque con matices que requieren calibración. |
+| [11:05](https://www.youtube.com/watch?v=2K0BH52EtIw&t=665s) | **Equidad en los tests de generalización no-IID** | Se retoma la noción de fairness en las evaluaciones conductuales y se cuestiona si es justo pedirles a los sistemas generalizaciones que a los humanos les resultan intuitivas. |
+| [11:35](https://www.youtube.com/watch?v=2K0BH52EtIw&t=695s) | **Behavioral testing y certificación de confiabilidad** | Se argumenta que el behavioral testing sirve para encontrar fallas pero no alcanza para certificar seguridad y confiabilidad, y que eso se abordará en la próxima unidad. |
+| [12:06](https://www.youtube.com/watch?v=2K0BH52EtIw&t=726s) | **¿Los sistemas encuentran soluciones sistemáticas?** | Se plantea que, si un sistema aprende soluciones sistemáticas, podríamos confiar en él, mientras que un buen comportamiento superficial no garantiza lo mismo. |
+| [12:37](https://www.youtube.com/watch?v=2K0BH52EtIw&t=757s) | **Generalización humana y diseño de sistemas de IA** | Se cierra con la pregunta filosófica sobre cómo debería diseñarse la IA para lograr objetivos de aprendizaje casi cognitivos y conductuales que los humanos alcanzan sin experiencia directa, sin una respuesta definitiva. |

@@ -1,0 +1,154 @@
+{
+ "resumen": "Es la última clase de CS234 (Stanford, 2024), dedicada al repaso de las preguntas del quiz final y a una reflexión sobre qué es el aprendizaje por refuerzo y cuándo conviene usarlo. Se analizan casos reales como AlphaTensor, el control de plasma y el testeo de COVID en fronteras, y se cierra con los desafíos abiertos del campo.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Teoría del aprendizaje",
+  "Búsqueda, planificación y lógica",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "PPO (Proximal Policy Optimization)",
+  "On-policy vs off-policy",
+  "Importance sampling",
+  "Alignment y autonomía del usuario",
+  "Monte Carlo tree search y AlphaZero",
+  "Aprendizaje PAC y regret",
+  "Offline RL y pesimismo",
+  "Distribution shift",
+  "Bandits por lotes con delay y Thompson sampling",
+  "Actor-critic con simulador",
+  "Eficiencia de datos vs computación",
+  "Modelos, valores y políticas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y repaso de preguntas del quiz",
+   "detalle": "Se presenta la clase final y se repasan las primeras preguntas del quiz, con foco en PPO y en cuándo las actualizaciones son on-policy u off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Alignment, autonomía y paternalismo en el quiz",
+   "detalle": "Se discute la pregunta sobre preferencias individuales, utilidad social y autonomía, con el ejemplo de decisiones dañinas como fumar y las dudas de los estudiantes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 227,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Monte Carlo tree search y AlphaZero",
+   "detalle": "Se aclara que MCTS sirve tanto para modelos Markov como no Markov, que el muestreo evita enumerar estados y que UCT es una variante de MCTS usada en AlphaZero.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 514,
+   "fin_s": 705
+  },
+  {
+   "inicio": "11:45",
+   "tema": "Preguntas sobre PAC, regret y offline RL",
+   "detalle": "Se repasan las garantías de los algoritmos PAC, la diferencia entre epsilon-óptimo y óptimo, el regret lineal y por qué offline RL es útil en salud y contextos de alto riesgo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 705,
+   "fin_s": 1023
+  },
+  {
+   "inicio": "17:03",
+   "tema": "Objetivos del curso y evaluación de algoritmos",
+   "detalle": "Se recuerdan los objetivos de la materia y los criterios para evaluar algoritmos de RL, como regret, sample complexity, complejidad computacional y el trade-off entre exploración y explotación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1023,
+   "fin_s": 1146
+  },
+  {
+   "inicio": "19:06",
+   "tema": "Ejercicio: formular AlphaTensor, plasma y testeo COVID",
+   "detalle": "Se propone a los estudiantes clasificar tres dominios (bandit o multi-step, online u offline, estados, acciones y recompensas) y discutir qué algoritmos usarían.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1146,
+   "fin_s": 2046
+  },
+  {
+   "inicio": "34:06",
+   "tema": "AlphaTensor como problema multi-step de RL",
+   "detalle": "Se explica que AlphaTensor busca algoritmos de multiplicación de matrices con la mínima cantidad de pasos correctos, usando MCTS con redes de política y valor solo durante el entrenamiento.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2046,
+   "fin_s": 2422
+  },
+  {
+   "inicio": "40:22",
+   "tema": "Control de plasma de fusión con actor-critic",
+   "detalle": "Se analiza el uso de un simulador de alta fidelidad, un actor simple para tiempo real y un critic complejo offline, además de penalizar regiones inseguras dentro de la función de recompensa.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2422,
+   "fin_s": 2892
+  },
+  {
+   "inicio": "48:12",
+   "tema": "Testeo COVID en fronteras como bandit por lotes",
+   "detalle": "Se modela la asignación de tests como un bandit repetido con resultados retrasados de 24 horas, restricciones de capacidad y el problema de usar métricas de largo plazo como recompensa.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2892,
+   "fin_s": 3142
+  },
+  {
+   "inicio": "52:22",
+   "tema": "Características del RL y espectro online-offline",
+   "detalle": "Se destaca que las acciones cambian la distribución de datos, lo que genera distribution shift, y se comparan bandits, MDP generales y Markov, además de los escenarios online y offline.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3142,
+   "fin_s": 3266
+  },
+  {
+   "inicio": "54:26",
+   "tema": "Off-policy, extrapolación y pesimismo",
+   "detalle": "Se repasan las formas de controlar el error por extrapolación, como el clipping de PPO, DAgger, pessimistic Q-learning, CQL y MOPO, y se recuerda que el problema sigue abierto.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3266,
+   "fin_s": 3488
+  },
+  {
+   "inicio": "58:08",
+   "tema": "Modelos, valores y políticas: dónde representar incertidumbre",
+   "detalle": "Se argumenta que la incertidumbre es más fácil de representar en un modelo de dinámica porque es un problema de predicción, mientras que la Q-function y la política son más útiles para decidir.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3488,
+   "fin_s": 3679
+  },
+  {
+   "inicio": "1:01:19",
+   "tema": "Computación versus eficiencia de datos",
+   "detalle": "Se explica que con un simulador datos y cómputo son equivalentes, mientras que con datos limitados hay que invertir más cómputo para exprimirlos, y que en tiempo real el cómputo es una restricción.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3679,
+   "fin_s": 3773
+  },
+  {
+   "inicio": "1:02:53",
+   "tema": "Desafíos abiertos: robustez e hiperparámetros",
+   "detalle": "Se señala que RL no tuvo el mismo impacto que otras áreas por la falta de métodos robustos, la dificultad de elegir hiperparámetros online y la necesidad de tuning automático.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3773,
+   "fin_s": 3895
+  },
+  {
+   "inicio": "1:04:55",
+   "tema": "Desafíos abiertos: MDP, multitarea, feedback y multiagente",
+   "detalle": "Se plantea si el formalismo MDP es el mejor marco, la utilidad de aprender muchas tareas juntas, los feedbacks más ricos como lenguaje o preferencias, y los escenarios multiagente y de system identification.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3895,
+   "fin_s": 4111
+  },
+  {
+   "inicio": "1:08:31",
+   "tema": "Cierre: impacto social y cursos avanzados en Stanford",
+   "detalle": "Se invita a usar el decision making basado en datos para mejorar la sociedad, se recomiendan cursos avanzados de RL y bandits en Stanford y se anuncia la sesión de posters del miércoles.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4111,
+   "fin_s": 4173
+  }
+ ],
+ "modelo": "haiku"
+}

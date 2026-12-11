@@ -1,0 +1,120 @@
+{
+ "resumen": "El video repasa el pipeline de diseño y entrenamiento de GNNs de la clase anterior y luego aborda cómo partir un dataset de grafos en train, validation y test. Explica por qué los grafos generan leakage, las configuraciones transductiva e inductiva, y los dos niveles de splits que requiere link prediction.",
+ "temas": [
+  "Grafos y GNNs",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "message passing",
+  "fixed split vs random split",
+  "data leakage en grafos",
+  "setting transductivo",
+  "setting inductivo",
+  "split de graph classification",
+  "link prediction autosupervisado",
+  "supervision edges",
+  "message-passing edges",
+  "split transductivo de link prediction",
+  "conjuntos de aristas anidados",
+  "DeepSNAP y GraphGym"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del pipeline de diseño de GNNs",
+   "detalle": "Se recuerdan las decisiones de diseño de la clase anterior: input graph, capas GNN, node embeddings, prediction heads, loss, backpropagation y métricas de evaluación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Splits fijos y aleatorios de train, validation y test",
+   "detalle": "Se distingue un split fijo, que se usa siempre igual, de un split aleatorio, donde se promedian resultados sobre varias particiones y se reporta el test solo al final.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 101,
+   "fin_s": 233
+  },
+  {
+   "inicio": "03:53",
+   "tema": "Por qué partir grafos es distinto",
+   "detalle": "A diferencia de imágenes o documentos, los nodos no son independientes, porque cada predicción usa información de sus vecinos y eso puede filtrar datos del test set.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 233,
+   "fin_s": 329
+  },
+  {
+   "inicio": "05:29",
+   "tema": "Settings transductivo e inductivo en node classification",
+   "detalle": "En el transductivo el grafo completo se observa en todos los splits y solo se separan las etiquetas, mientras que en el inductivo se cortan las aristas para obtener grafos independientes, con pérdida de información estructural.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 329,
+   "fin_s": 641
+  },
+  {
+   "inicio": "10:41",
+   "tema": "Split inductivo en graph classification",
+   "detalle": "Como cada grafo es independiente, alcanza con repartir los grafos completos entre train, validation y test sin riesgo de leakage.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 641,
+   "fin_s": 671
+  },
+  {
+   "inicio": "11:11",
+   "tema": "Link prediction y su carácter autosupervisado",
+   "detalle": "El objetivo es predecir aristas faltantes, y como no hay etiquetas dadas hay que crear las etiquetas y los splits ocultando algunas aristas del propio grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 671,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Aristas de message passing y de supervisión",
+   "detalle": "Se separan las aristas que la GNN usa para calcular embeddings de las aristas de supervisión, que sirven solo para calcular la loss y evaluar al modelo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 732,
+   "fin_s": 796
+  },
+  {
+   "inicio": "13:16",
+   "tema": "Split inductivo de link prediction",
+   "detalle": "Cada split (train, validation y test) es un grafo independiente con sus propias aristas de message passing y de supervisión.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 796,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "Split transductivo de link prediction con conjuntos anidados",
+   "detalle": "Sobre un único grafo se ocultan aristas de validation y de test, y los conjuntos de aristas quedan anidados: el grafo es más denso en cada etapa, de train a validation y de validation a test.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 859,
+   "fin_s": 952
+  },
+  {
+   "inicio": "15:52",
+   "tema": "Interpretación temporal y los cuatro tipos de aristas",
+   "detalle": "El crecimiento progresivo del grafo se compara con una evolución en el tiempo, y se resume que el split transductivo usa cuatro tipos de aristas: message passing y supervisión de train, más validation y test.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 952,
+   "fin_s": 1013
+  },
+  {
+   "inicio": "16:53",
+   "tema": "Herramientas DeepSNAP y GraphGym",
+   "detalle": "Se mencionan DeepSNAP y GraphGym como herramientas que automatizan la generación de splits y la gestión del pipeline completo de GNNs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1013,
+   "fin_s": 1044
+  },
+  {
+   "inicio": "17:24",
+   "tema": "Cierre: resumen del pipeline de GNNs",
+   "detalle": "Se resumen los temas vistos en el curso: capas GNN, apilado de capas, feature y structure augmentation, y objetivos de aprendizaje con la forma de definir las tareas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1044,
+   "fin_s": 1069
+  }
+ ],
+ "modelo": "haiku"
+}

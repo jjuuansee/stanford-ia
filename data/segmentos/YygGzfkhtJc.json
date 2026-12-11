@@ -1,0 +1,203 @@
+{
+ "resumen": "La clase cierra temas de optimización de modelos y luego se centra en cómo evaluar sistemas de NLP: por qué la inicialización aleatoria, el early stopping y las corridas múltiples afectan los resultados, y qué significan accuracy, precision, recall, F1 y sus variantes macro, weighted y micro. Al final, Atticus presenta la evaluación con generalización difícil y adversarial testing, con ejemplos en QA y NLI.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "hyper-parameter tuning",
+  "early stopping",
+  "curvas de aprendizaje",
+  "inicialización aleatoria",
+  "catastrophic failure",
+  "McNemar's test",
+  "matriz de confusión",
+  "accuracy",
+  "precision y recall",
+  "F1 y macro averaging",
+  "cross-entropy",
+  "adversarial testing",
+  "split word-disjoint"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y próximas semanas",
+   "detalle": "Se presenta la agenda: cerrar métodos, revisar métricas con un notebook y dar paso a Atticus sobre generalización y adversarial testing.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Hyper-parameter tuning y recursos de grandes empresas",
+   "detalle": "Se discute si el tuning masivo queda solo en manos de empresas como Google y qué papel juega la intuición humana frente a la búsqueda de hiperparámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 100,
+   "fin_s": 263
+  },
+  {
+   "inicio": "04:23",
+   "tema": "Convergencia y early stopping en redes neuronales",
+   "detalle": "Se explica que las redes raramente convergen, que parar temprano actúa como regularización y que el desempeño en test depende de cuándo se detiene el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 263,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Evaluación incremental en el dev set",
+   "detalle": "Se propone evaluar el modelo en el dev set durante el entrenamiento para decidir cuándo parar, sin tocar nunca el test set, y se comparan los soportes de PyTorch y TensorFlow.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 389,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "Curvas de aprendizaje contra un solo número",
+   "detalle": "Se muestran curvas de F1 y error por iteración y el caso Mittens vs GloVe, para argumentar que reportar la trayectoria completa es más honesto que elegir el mejor punto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 551,
+   "fin_s": 931
+  },
+  {
+   "inicio": "15:31",
+   "tema": "Inicialización aleatoria, catastrophic failure y XOR",
+   "detalle": "Se muestra que la inicialización puede cambiar mucho los resultados, incluso con fallas catastróficas, y que una red chica resuelve XOR solo 8 de cada 10 veces.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 931,
+   "fin_s": 1226
+  },
+  {
+   "inicio": "20:26",
+   "tema": "Recomendaciones: múltiples corridas y McNemar",
+   "detalle": "Se propone reportar varias corridas completas con intervalos de confianza o tests estadísticos, y se discute que McNemar's test, que usa una sola corrida, puede ser lo único posible si el entrenamiento es muy caro.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1226,
+   "fin_s": 1385
+  },
+  {
+   "inicio": "23:05",
+   "tema": "Preguntas sobre suerte en la inicialización",
+   "detalle": "Se debate si es un problema que algunos investigadores tengan buena suerte con la inicialización y reporten solo esa corrida, y si esas inicializaciones pueden dar pistas para nuevos esquemas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1385,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "Introducción a métricas de clasificación",
+   "detalle": "Se plantea que cada métrica codifica valores distintos con sesgos y debilidades propias, por lo que la elección debe justificarse, y que conviene usar la guía de scikit-learn.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1579,
+   "fin_s": 1798
+  },
+  {
+   "inicio": "29:58",
+   "tema": "Matriz de confusión y el problema del umbral",
+   "detalle": "Se explica cómo se construye la matriz de confusión a partir de probabilidades y que un umbral mal elegido puede ocultar que el clasificador discrimina bien.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1798,
+   "fin_s": 1957
+  },
+  {
+   "inicio": "32:37",
+   "tema": "Accuracy: límites y relación con cross-entropy",
+   "detalle": "Se define accuracy, se muestra que favorece a las clases grandes con un clasificador que siempre predice neutral y se vincula con la cross-entropy y el KL divergence.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1957,
+   "fin_s": 2247
+  },
+  {
+   "inicio": "37:27",
+   "tema": "Precision y recall: definiciones y tradeoff",
+   "detalle": "Se definen precision (conservadora) y recall (permisiva) por clase, con sus casos límite, por ejemplo precision perfecta por abstenerse casi siempre.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2247,
+   "fin_s": 2403
+  },
+  {
+   "inicio": "40:03",
+   "tema": "Recall y el trade-off con precision",
+   "detalle": "Se muestra que recall puede llegar a 1 si siempre se predice la clase, y que cada métrica compensa los defectos de la otra.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2403,
+   "fin_s": 2530
+  },
+  {
+   "inicio": "42:10",
+   "tema": "F-scores, beta y caso de toxicidad",
+   "detalle": "Se presenta la media armónica de precision y recall con el parámetro beta, y se ilustra con un sistema de moderación de toxicidad cuándo conviene favorecer una u otra.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2530,
+   "fin_s": 2821
+  },
+  {
+   "inicio": "47:01",
+   "tema": "F1 por clase, dice y promedios macro, weighted y micro",
+   "detalle": "Se señala que F1 ignora parte de la matriz, se vincula con el coeficiente dice y se comparan macro (cada clase pesa igual), weighted y micro, este último equivalente a accuracy.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2821,
+   "fin_s": 3009
+  },
+  {
+   "inicio": "50:09",
+   "tema": "Macro vs weighted F1 y el Test de Turing",
+   "detalle": "Se justifica usar macro F1 porque importan las clases chicas, y se cierra la discusión con una anécdota sobre el Test de Turing y las métricas basadas en accuracy.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3009,
+   "fin_s": 3164
+  },
+  {
+   "inicio": "52:44",
+   "tema": "Atticus: generalización y el split word-disjoint",
+   "detalle": "Atticus presenta el marco de train/test estándar y cómo en bake-off 3 se usó un split word-disjoint para exigir generalización a vocabulario no visto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3164,
+   "fin_s": 3292
+  },
+  {
+   "inicio": "54:52",
+   "tema": "Adversarial testing en QA: SQuAD y Jia et al.",
+   "detalle": "Se muestra cómo agregar oraciones engañosas a los pasajes de SQuAD baja el F1 de 75% a 36%, y que parchear con un tipo de perturbación no generaliza a otras.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3292,
+   "fin_s": 3672
+  },
+  {
+   "inicio": "1:01:12",
+   "tema": "Adversarial testing en NLI: léxico y composición",
+   "detalle": "Se describen experimentos que reemplazan palabras o cambian sujeto y objeto en premisas de SNLI, y cómo los modelos confunden relaciones de entailment en esos casos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3672,
+   "fin_s": 3990
+  },
+  {
+   "inicio": "1:06:30",
+   "tema": "Qué aprenden realmente los modelos de NLI",
+   "detalle": "Se concluye que los modelos aprenden un subconjunto de semántica léxica y composicional ajustado al test de SNLI, y que los benchmarks adversariales ofrecen margen para proyectos nuevos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3990,
+   "fin_s": 4058
+  },
+  {
+   "inicio": "1:07:38",
+   "tema": "Dataset artificial de NLI y modelo CompTreeNN",
+   "detalle": "Atticus muestra su dataset sintético con cuantificadores y negación, y su modelo CompTreeNN, que obtienen accuracy alta en el split estándar pero resultan demasiado fáciles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4058,
+   "fin_s": 4248
+  },
+  {
+   "inicio": "1:10:48",
+   "tema": "Split desafiante y conclusiones sobre evaluación",
+   "detalle": "Se define un split justo según un baseline de lógica natural, donde las redes neuronales fallan fuerte, y se concluye que hay que pensar qué mide realmente cada experimento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4248,
+   "fin_s": 4292
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

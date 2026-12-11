@@ -1,0 +1,162 @@
+{
+ "resumen": "Jake Williams, de Drexel University, presenta una arquitectura \"near-shallow\" de self-attention alternativa, en la que los pesos de atención se predicen con una capa feedforward y no con las matrices de query y key. Propone inicializar la red sin backpropagation con un método warm start basado en coocurrencias y embeddings bit-cipher, y muestra un caso de uso con un modelo pequeño que aprende a encender una lámpara desde la voz en un microcontrolador.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Optimización y entrenamiento",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "self-attention",
+  "arquitectura near-shallow",
+  "softmax como activación",
+  "embeddings bit-cipher",
+  "warm start sin backpropagation",
+  "lottery ticket hypothesis",
+  "coocurrencias",
+  "perplexity",
+  "modelos de contexto por bloque, radial y documento",
+  "caching de comparaciones",
+  "packing y batching dinámico",
+  "wav2vec"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y enfoque cuantitativo",
+   "detalle": "Se presenta a Jake Williams y su background en matemática, física y lingüística cuantitativa, y se plantea el enfoque no convencional del trabajo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Planteo del self-attention alternativo y arquitectura near-shallow",
+   "detalle": "Se propone predecir los pesos de atención con una capa feedforward sobre vectores de baja dimensión y se describe la arquitectura de solo dos capas efectivas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 165,
+   "fin_s": 547
+  },
+  {
+   "inicio": "09:07",
+   "tema": "Embeddings, dimensionalidad y lottery ticket hypothesis",
+   "detalle": "Se relacionan las matrices de query y key con embeddings, la indeterminación de las dimensiones y la dificultad de entrenar la capa de embeddings.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 547,
+   "fin_s": 773
+  },
+  {
+   "inicio": "12:53",
+   "tema": "Bit-cipher y hipótesis de discernibilidad",
+   "detalle": "Se presenta el algoritmo bit-cipher, que asigna vectores binarios de baja dimensión dando más claridad a los tokens más frecuentes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 773,
+   "fin_s": 937
+  },
+  {
+   "inicio": "15:37",
+   "tema": "Warm start sin backpropagation y su extensión a self-attention",
+   "detalle": "Se deriva una inicialización no aleatoria basada en coocurrencias con softmax, y se extiende a self-attention definiendo targets ocultos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 937,
+   "fin_s": 1285
+  },
+  {
+   "inicio": "21:25",
+   "tema": "Warm start frente a cold start en perplexity",
+   "detalle": "Se muestra que la inicialización warm start arranca con menor perplexity y converge más rápido que el entrenamiento desde cero.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1285,
+   "fin_s": 1475
+  },
+  {
+   "inicio": "24:35",
+   "tema": "Reformulación de self-attention: producto de Wk y Wq",
+   "detalle": "Se argumenta que multiplicar las matrices Wk y Wq equivale a una sola matriz paramétrica, y que los vectores deben ser comparables para el producto interno.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1475,
+   "fin_s": 1766
+  },
+  {
+   "inicio": "29:26",
+   "tema": "Requisitos de no negatividad y normas en MNIST",
+   "detalle": "Se explica que el método exige features no negativas y cómo ajustar el valor de k a la norma promedio de las entradas, con ejemplos de imágenes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1766,
+   "fin_s": 1924
+  },
+  {
+   "inicio": "32:04",
+   "tema": "Contexto largo, modelos de contexto y coocurrencias",
+   "detalle": "Se comparan los modelos de contexto por bloque, radial y documento, y se construyen embeddings con coocurrencias sobre vectores bit-cipher.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1924,
+   "fin_s": 2362
+  },
+  {
+   "inicio": "39:22",
+   "tema": "Eficiencia: caching de comparaciones con embeddings estáticos",
+   "detalle": "Con embeddings estáticos en la primera capa, las comparaciones cuadráticas se precalculan y el costo de inferencia se reduce a lineal.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2362,
+   "fin_s": 2521
+  },
+  {
+   "inicio": "42:01",
+   "tema": "Padding, batching dinámico y packing de documentos",
+   "detalle": "Se comparan el packing de documentos con el batching dinámico por longitud, que preserva el modelo de contexto sin contaminar información entre documentos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2521,
+   "fin_s": 2744
+  },
+  {
+   "inicio": "45:44",
+   "tema": "Usos potenciales: edge computing y entrenamiento desde cero",
+   "detalle": "Se plantea que el modelo puede entrenarse localmente en dispositivos pequeños sin preentrenamiento, con foco en edge computing.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2744,
+   "fin_s": 2899
+  },
+  {
+   "inicio": "48:19",
+   "tema": "Entrenamiento en tres fases y escala de cómputo",
+   "detalle": "Se describe el pipeline con warm start, entrenamiento con embeddings congelados y finetuning, usando el dataset de baby language model challenge y una GPU chica.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2899,
+   "fin_s": 3308
+  },
+  {
+   "inicio": "55:08",
+   "tema": "Caso de uso: lámpara que aprende de la voz",
+   "detalle": "Se describe un sistema con micrófono, wav2vec, un anticipador que genera datos de entrenamiento y un operador que controla el interruptor de la lámpara.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3308,
+   "fin_s": 3601
+  },
+  {
+   "inicio": "1:00:01",
+   "tema": "Resultados en microcontrolador, límites y trabajo futuro",
+   "detalle": "Se muestran resultados con 20 minutos de datos en un microcontrolador, la latencia que todavía tiene el sistema y los pasos pendientes de optimización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3601,
+   "fin_s": 4043
+  },
+  {
+   "inicio": "1:07:23",
+   "tema": "Preguntas del público: warm start, IoT e imágenes",
+   "detalle": "Se aclara que el experimento warm vs cold no usa self-attention, se discute su aplicación a IoT y a datos de imagen con capas convolucionales, y se responde sobre el reconocimiento de voz.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4043,
+   "fin_s": 4580
+  },
+  {
+   "inicio": "1:16:20",
+   "tema": "Preguntas sobre packing, código y cierre",
+   "detalle": "Se responde sobre la eficiencia del packing frente al batching dinámico, la generalidad del warm start a otras redes y la disponibilidad futura de la implementación.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4580,
+   "fin_s": 4796
+  }
+ ],
+ "modelo": "haiku"
+}

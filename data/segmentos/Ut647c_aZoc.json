@@ -1,0 +1,146 @@
+{
+ "resumen": "El video es un laboratorio de R (Keras y TensorFlow vía RStudio) del capítulo 10 de STATS-R. Compara un modelo lineal, LASSO y redes neuronales sobre los datos Hitters, y luego entrena redes multicapa sobre el dataset MNIST de dígitos manuscritos, con accuracy de alrededor del 98%.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Keras y TensorFlow desde R",
+  "Operador pipe en R",
+  "Regresión lineal baseline",
+  "LASSO con cv.glmnet",
+  "Dropout",
+  "Stochastic gradient descent",
+  "Batch size y epochs",
+  "Sobreajuste y curvas de entrenamiento",
+  "Dataset MNIST",
+  "Escalado de variables",
+  "Softmax y categorical cross-entropy",
+  "Regresión logística multiclase como red sin capas ocultas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Keras, TensorFlow y entorno de R Markdown",
+   "detalle": "Se presenta Keras como interfaz de R a TensorFlow en Python, los requisitos de instalación y el libro de referencia, junto con el uso de R Markdown en RStudio.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Baseline lineal sobre el dataset Hitters",
+   "detalle": "Se ajusta una regresión lineal para predecir salary en Hitters, se separa un conjunto de test y se calcula el error absoluto medio con la función with().",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 158,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Matriz de diseño y LASSO con cv.glmnet",
+   "detalle": "Se construye la matriz x con model.matrix y scale, sin intercepto, y se ajusta un LASSO con validación cruzada usando error absoluto medio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 322,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Definición de una red de una capa oculta",
+   "detalle": "Se arma la arquitectura feedforward con 50 unidades ReLU, dropout de 0.4 y una salida lineal, usando keras_model_sequential y el operador pipe.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 481,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "Compilación del modelo: pérdida y optimizador",
+   "detalle": "Se especifica el error cuadrático medio como pérdida y el optimizador por defecto, explicando que compile() comunica la configuración al objeto de Python.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 699,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Stochastic gradient descent, batch size y epochs",
+   "detalle": "Se explica que cada paso usa un mini-batch de 32 observaciones, que una epoch equivale a unos cinco pasos de gradiente y que el número de épocas se redujo a 600 para que tarde menos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 760,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Curvas de entrenamiento y regularización",
+   "detalle": "Se interpretan las curvas de pérdida y error absoluto de entrenamiento y validación, se observa que no hay sobreajuste y se discuten el learning rate y el rol del dropout.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 855,
+   "fin_s": 979
+  },
+  {
+   "inicio": "16:19",
+   "tema": "Reanudar entrenamiento y reproducibilidad",
+   "detalle": "Se aclara que volver a ejecutar fit() continúa desde donde quedó, se compara el resultado con los mínimos cuadrados y se advierte que fijar la semilla no garantiza resultados idénticos en Keras.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 979,
+   "fin_s": 1074
+  },
+  {
+   "inicio": "17:54",
+   "tema": "Carga y preprocesado del dataset MNIST",
+   "detalle": "Se cargan los 60.000 imágenes de entrenamiento y 10.000 de test, se aplanan los arreglos de 28x28 a vectores de 784 valores, se codifica la respuesta como categórica y se escalan los píxeles a [0, 1].",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1074,
+   "fin_s": 1264
+  },
+  {
+   "inicio": "21:04",
+   "tema": "Red multicapa y conteo de parámetros",
+   "detalle": "Se define una red con dos capas ocultas de 256 y 128 unidades ReLU, dropout y una salida softmax de 10 clases, y se verifica el número de parámetros incluyendo los sesgos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1264,
+   "fin_s": 1420
+  },
+  {
+   "inicio": "23:40",
+   "tema": "Entrenamiento en MNIST con validation split",
+   "detalle": "Se compila con categorical cross-entropy, se entrena con batch de 128, 15 epochs y un validation split de 0.2, y se explica que esta pérdida equivale a la log-verosimilitud de la regresión logística multiclase.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1420,
+   "fin_s": 1514
+  },
+  {
+   "inicio": "25:14",
+   "tema": "Tiempo de cómputo en una laptop",
+   "detalle": "Se comenta que el entrenamiento de unos 250.000 parámetros tarda unos 144 segundos en una MacBook Pro, y se atribuye el rendimiento al software y hardware de TensorFlow y Google.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1514,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "Accuracy del 98% en el conjunto de test",
+   "detalle": "Se define una función accuracy que compara las predicciones de predict_classes con la verdad y se obtiene 98% de accuracy sobre el test, usando pipe para pasar los resultados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1579,
+   "fin_s": 1642
+  },
+  {
+   "inicio": "27:22",
+   "tema": "Regresión logística multiclase como red sin capas ocultas",
+   "detalle": "Se explica que glmnet resulta lento con estos datos, por lo que la regresión logística multiclase se implementa como una red directa de entrada a salida con softmax, cuyo conteo de parámetros coincide con el modelo teórico.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1642,
+   "fin_s": 1713
+  },
+  {
+   "inicio": "28:33",
+   "tema": "Comparación: regresión logística frente a la red",
+   "detalle": "Se entrena el modelo lineal por 30 epochs, que llega a cerca de 93% de accuracy frente al 98% de la red, y se discute que el SGD no alcanza exactamente el mínimo global, aunque el rendimiento sea parecido.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1713,
+   "fin_s": 1774
+  }
+ ],
+ "modelo": "haiku"
+}

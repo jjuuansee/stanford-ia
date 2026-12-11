@@ -1,0 +1,106 @@
+{
+ "resumen": "Christopher Potts presenta la primera sesión de la serie sobre métodos y métricas para proyectos de NLP, con foco en cómo evaluar con rigor en lugar de perseguir resultados de leaderboard. Recorre cómo cambiaron las prácticas metodológicas desde 2010, critica el uso de métricas genéricas como F1 y el sesgo de los leaderboards, y propone evaluaciones multidimensionales centradas en usuarios y tareas humanas.",
+ "temas": [
+  "Datos y evaluación",
+  "Interacción humano-IA",
+  "IA y sociedad, ética y economía",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Sesgo de publicación",
+  "Overfitting al dev set",
+  "Hyperparameter tuning",
+  "Regla de no seleccionar modelos con el test set",
+  "Ley de Strathern",
+  "Leaderboards",
+  "Métricas atadas al problema",
+  "F1",
+  "Dynascore",
+  "Métricas multidimensionales",
+  "Test de Turing",
+  "Crowdsourcing y performance humana"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos de la serie sobre métodos y métricas",
+   "detalle": "Se presenta el propósito de la serie: acompañar a los estudiantes en datos, baselines, comparación de modelos y decisiones difíciles, con recursos como notebooks y lecturas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Criterios de evaluación de proyectos y sesgo de publicación",
+   "detalle": "Se explica que los proyectos no se evalúan por qué tan buenos son los resultados, sino por la adecuación de las métricas, la solidez de los métodos y la claridad sobre las limitaciones, y se critica el sesgo hacia resultados positivos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 127,
+   "fin_s": 313
+  },
+  {
+   "inicio": "05:13",
+   "tema": "Cómo cambiaron los métodos desde 2010 hasta hoy",
+   "detalle": "Se compara el flujo experimental ideal de 2010 con la realidad de 2023, donde el costo de la validación cruzada o del tuning vuelve inviables los ideales, y se fijan dos reglas que no se negocian: nunca seleccionar modelos con el test set y dar a cada sistema su mejor oportunidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 313,
+   "fin_s": 561
+  },
+  {
+   "inicio": "09:21",
+   "tema": "Leaderboards: beneficios, problemas y la Ley de Strathern",
+   "detalle": "Se analiza cómo los leaderboards aportan una base objetiva para comparar, pero también confunden mejoras en benchmarks con progreso real y benchmarks con capacidades.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 561,
+   "fin_s": 685
+  },
+  {
+   "inicio": "11:25",
+   "tema": "Elegir métricas según el problema real",
+   "detalle": "A partir de escenarios como seguridad, búsqueda de ejemplares, priorización, restricciones de hardware, equidad entre grupos y predicciones bloqueadas, se muestra que F1 no es adecuada para la mayoría de ellos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 685,
+   "fin_s": 874
+  },
+  {
+   "inicio": "14:34",
+   "tema": "Valores codificados en la investigación de ML",
+   "detalle": "Se presenta el estudio de Birhane et al. (2021) que muestra el predominio del rendimiento frente a valores como privacidad, equidad o beneficencia, y se propone elevar esos valores mediante leaderboards multidimensionales y Dynascore.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 874,
+   "fin_s": 1095
+  },
+  {
+   "inicio": "18:15",
+   "tema": "Test de Turing como criterio de evaluación",
+   "detalle": "Se discuten los casos de Eugene Goostman, Google Duplex y la dificultad de las personas para distinguir textos humanos de los generados por LLMs, para advertir que el Test de Turing no es un diagnóstico confiable.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1095,
+   "fin_s": 1251
+  },
+  {
+   "inicio": "20:51",
+   "tema": "Performance humana en crowdsourcing",
+   "detalle": "Se muestra con ejemplos de inferencia en lenguaje natural que los anotadores de crowdsourcing son forzados a elegir una etiqueta, por lo que la performance humana reportada es en realidad el promedio de trabajadores apurados haciendo una tarea de máquina.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1251,
+   "fin_s": 1408
+  },
+  {
+   "inicio": "23:28",
+   "tema": "Qué buscamos en las métricas: más allá del benchmark",
+   "detalle": "Se plantea que una evaluación útil debe considerar si el sistema se comporta de forma sistemática, si sabe cuándo no responder y si mejora la productividad y el bienestar de las personas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1408,
+   "fin_s": 1503
+  },
+  {
+   "inicio": "25:03",
+   "tema": "De evaluación unidimensional a evaluación contextual y cierre",
+   "detalle": "Se contrasta la evaluación actual, unidimensional y opaca, con una evaluación futura de alta dimensionalidad, sensible al contexto y definida por usuarios y stakeholders, y se invita a los estudiantes a empujar esa dirección en sus proyectos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1503,
+   "fin_s": 1586
+  }
+ ],
+ "modelo": "haiku"
+}

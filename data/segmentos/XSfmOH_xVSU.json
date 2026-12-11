@@ -1,0 +1,138 @@
+{
+ "resumen": "Yunzhu Li (Columbia) da un panorama de robot learning: cómo se formula el problema (objetivo, estados, acciones, recompensas), en qué se diferencia la percepción robótica de la visión por computadora clásica, y los grandes enfoques para que un robot actúe: reinforcement learning, aprendizaje de modelos con planificación, imitation learning y robotic foundation models. Cierra con los desafíos abiertos, sobre todo la evaluación y los world models.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Aprendizaje por refuerzo y control",
+  "Visión por computadora y CNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "Robot learning",
+  "Sequential decision making",
+  "Reward y credit assignment",
+  "Percepción activa y embodied",
+  "Q-learning",
+  "Sim-to-real y domain randomization",
+  "Model-based planning",
+  "Neural dynamics model",
+  "Behavior cloning y cascading error",
+  "Diffusion policy",
+  "Vision-Language-Action models",
+  "Evaluación en el mundo real"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y contexto de robot learning",
+   "detalle": "Presentación del orador y comparación entre supervised/self-supervised learning y el aprendizaje de robots que interactúan con el mundo, junto con el auge de startups y empresas del área.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Formulación del problema: goal, states, actions, rewards",
+   "detalle": "Se define el marco agente-entorno con ejemplos (cart-pole, locomoción, Atari, Go, LLMs, doblar ropa) y se explica que robótica es un problema de optimización con restricciones físicas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 290,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Percepción robótica vs. computer vision",
+   "detalle": "Los robots usan múltiples sensores, lidian con oclusiones y dinámica, y su visión es embodied, active y situated, acoplada a la acción.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 761,
+   "fin_s": 1111
+  },
+  {
+   "inicio": "18:31",
+   "tema": "Reinforcement learning vs. supervised learning",
+   "detalle": "Se comparan ambos paradigmas: estocasticidad, credit assignment, no diferenciabilidad del entorno y nonstationarity.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1111,
+   "fin_s": 1423
+  },
+  {
+   "inicio": "23:43",
+   "tema": "Q-learning, Atari y la saga AlphaGo",
+   "detalle": "Se explica la Q function con CNNs sobre píxeles, el ejemplo de Breakout y la evolución de AlphaGo a MuZero, StarCraft y Dota, con la bitter lesson.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1423,
+   "fin_s": 1899
+  },
+  {
+   "inicio": "31:39",
+   "tema": "RL en el mundo físico: locomoción y manipulación",
+   "detalle": "Locomoción casi resuelta con sim-to-real y domain randomization, mientras la manipulación diestra sigue limitada, con problemas de sample efficiency y seguridad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1899,
+   "fin_s": 2184
+  },
+  {
+   "inicio": "36:24",
+   "tema": "Preguntas sobre sim-to-real y comandos de alto nivel",
+   "detalle": "Respuestas sobre cómo se randomiza la simulación, qué comandos da el humano y qué tan precisa debe ser la simulación en manipulación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2184,
+   "fin_s": 2498
+  },
+  {
+   "inicio": "41:38",
+   "tema": "Aprender modelos y planificación model-based",
+   "detalle": "Se aprende un forward model del entorno y se optimizan acciones por gradiente o sampling en GPU, con distintas representaciones de estado: píxeles, keypoints y partículas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2498,
+   "fin_s": 2878
+  },
+  {
+   "inicio": "47:58",
+   "tema": "Robot que hace dumplings con neural dynamics",
+   "detalle": "Un sistema con 15 herramientas y un modelo dinámico basado en partículas planifica a dos niveles y es robusto a perturbaciones humanas, superando a un simulador MPM.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2878,
+   "fin_s": 3286
+  },
+  {
+   "inicio": "54:46",
+   "tema": "Imitation learning y behavior cloning",
+   "detalle": "Aprendizaje de políticas por supervisión desde demostraciones, el problema del cascading error, la recolección iterativa de datos e inverse reinforcement learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3286,
+   "fin_s": 3570
+  },
+  {
+   "inicio": "59:30",
+   "tema": "Políticas implícitas y diffusion policy",
+   "detalle": "Se pasa de energy-based models a diffusion policy como clase de función para políticas, con resultados en tareas de manipulación fina.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3570,
+   "fin_s": 3788
+  },
+  {
+   "inicio": "1:03:08",
+   "tema": "Robotic foundation models y Pi-Zero",
+   "detalle": "Se presentan los VLAs y su evolución (RT-1 a Pi-0.5), y el pipeline de Pi-Zero: pre-training con un VLM, post-training y evaluación sobre tareas dentro y fuera de distribución.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3788,
+   "fin_s": 4261
+  },
+  {
+   "inicio": "1:11:01",
+   "tema": "Preguntas sobre velocidad y generalización de VLAs",
+   "detalle": "Se discute por qué las políticas son más lentas que los humanos, la necesidad de abstracciones de alto nivel en tareas largas y el origen de la generalización semántica.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4261,
+   "fin_s": 4418
+  },
+  {
+   "inicio": "1:13:38",
+   "tema": "Desafíos: evaluación y world models",
+   "detalle": "La evaluación real es costosa y ruidosa, el training loss correlaciona poco con el éxito, la simulación tiene sus límites y se plantea construir foundation world models.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4418,
+   "fin_s": 4713
+  }
+ ],
+ "modelo": "sonnet"
+}

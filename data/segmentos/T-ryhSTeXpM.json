@@ -1,0 +1,105 @@
+{
+ "resumen": "Chris Potts presenta estrategias de modelado para Natural Language Inference (NLI), desde features hand-built como word overlap y cross-product hasta modelos de deep learning. Compara los sentence encoding models, que codifican premisa e hipótesis por separado, con los modelos encadenados, que las procesan como una sola secuencia. Cierra con variantes como bidirectional, pooling y capas profundas, y adelanta que attention se verá en la próxima clase.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Natural Language Inference (NLI)",
+  "Word overlap",
+  "Word cross-product features",
+  "Alineación premisa-hipótesis",
+  "Distributed representations",
+  "Sentence encoding models",
+  "RNN de dos parámetros separados",
+  "TreeNN",
+  "Chain models",
+  "Boundary marker",
+  "Pooling y bidirectional",
+  "Transfer desde NLI"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y features hand-built básicas",
+   "detalle": "Se presenta la clase como complemento del notebook y se introduce word overlap como baseline de features para NLI.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Features de alineación, negación y WordNet",
+   "detalle": "Se explican word cross-product, relaciones de WordNet, edit distance, word differences, negación, cuantificadores y named entity recognition.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 34,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Paso a deep learning y sentence encoding con embeddings",
+   "detalle": "Se justifica el uso de arquitecturas profundas y se muestra cómo codificar premisa e hipótesis por separado promediando embeddings como GloVe.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 160,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Motivación del sentence encoding y transfer",
+   "detalle": "Se explica por qué codificar por separado ayuda a encontrar relaciones abstractas y puede servir para tareas más generales de pretraining.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 283,
+   "fin_s": 346
+  },
+  {
+   "inicio": "05:46",
+   "tema": "Sentence encoding con RNN separadas",
+   "detalle": "Cada oración pasa por su propia RNN con parámetros distintos y los estados finales se combinan antes del clasificador.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 346,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Implementación en PyTorch del modelo de dos RNN",
+   "detalle": "Se describen los tres cambios necesarios en el código del notebook: dataset con pares, modelo con dos RNN y método predict.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 442,
+   "fin_s": 535
+  },
+  {
+   "inicio": "08:55",
+   "tema": "TreeNN para sentence encoding",
+   "detalle": "Se presenta la variante con redes recursivas sobre árboles de parseo, útil en la literatura temprana aunque difícil de implementar eficientemente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 535,
+   "fin_s": 597
+  },
+  {
+   "inicio": "09:57",
+   "tema": "Modelos encadenados y uso del boundary marker",
+   "detalle": "Se propone concatenar premisa e hipótesis en una sola secuencia para una RNN estándar, separándolas con un marcador de frontera.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 597,
+   "fin_s": 692
+  },
+  {
+   "inicio": "11:32",
+   "tema": "Híbrido: RNN separadas encadenadas por estado",
+   "detalle": "El estado oculto final de la premisa inicializa la RNN de la hipótesis, combinando parámetros separados con un flujo continuo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 692,
+   "fin_s": 724
+  },
+  {
+   "inicio": "12:04",
+   "tema": "Otras variantes: bidireccional, pooling y capas profundas",
+   "detalle": "Se mencionan bidirectional, pooling con max o mean sobre todos los estados, capas ocultas adicionales y el adelanto de attention para la próxima clase.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 724,
+   "fin_s": 800
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

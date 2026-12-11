@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase de CS224N sobre los fundamentos matemáticos de las redes neuronales. Explica por qué hacen falta las funciones de activación no lineales, cómo se calculan los gradientes con cálculo matricial y Jacobianos, y cómo el algoritmo de backpropagation los automatiza con grafos computacionales.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "regla de la cadena",
+  "Jacobiano",
+  "cálculo matricial",
+  "funciones de activación",
+  "ReLU",
+  "no linealidad",
+  "forward pass y backward pass",
+  "grafo computacional",
+  "gradient checking",
+  "convención de forma (shape convention)",
+  "gradiente descendente estocástico"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: assignments, PyTorch y lecturas",
+   "detalle": "Se repasan los objetivos del assignment 2 (dependency parsing y primer uso de PyTorch), el tutorial del viernes y las lecturas sugeridas de matrix calculus.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "De regresión logística a capas de neuronas",
+   "detalle": "Se conecta la regresión logística con las redes en capas: cada capa calcula Wx + b y luego aplica una no linealidad, y las representaciones intermedias se aprenden solas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 196,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Funciones de activación: de threshold a ReLU",
+   "detalle": "Se recorre la historia de las activaciones, desde el threshold de los 1940 hasta sigmoid, tanh, ReLU, leaky ReLU y swish/gelu, y por qué importan los slopes para el aprendizaje basado en gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 447,
+   "fin_s": 894
+  },
+  {
+   "inicio": "14:54",
+   "tema": "Por qué necesitamos no linealidades",
+   "detalle": "Se explica que varias multiplicaciones de matrices sin activaciones colapsan en una sola transformación lineal, por lo que las no linealidades son necesarias para aproximar funciones complejas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 894,
+   "fin_s": 1021
+  },
+  {
+   "inicio": "17:01",
+   "tema": "Gradient-based learning y plan de la clase",
+   "detalle": "Se presenta el SGD como la regla de actualización basada en gradientes y se anuncia que la clase combina el cálculo a mano con el algoritmo de backpropagation.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1021,
+   "fin_s": 1114
+  },
+  {
+   "inicio": "18:34",
+   "tema": "Cálculo matricial, derivadas y Jacobianos",
+   "detalle": "Se repasan la derivada de una variable, la idea de que el cálculo multivariable es igual pero con matrices, el Jacobiano y la regla de la cadena aplicada como producto de Jacobianos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1114,
+   "fin_s": 1648
+  },
+  {
+   "inicio": "27:28",
+   "tema": "Jacobianos de activaciones y de Wx + b",
+   "detalle": "Se calculan los Jacobianos de una activación elemento a elemento (diagonal), de la capa lineal respecto de x (W) y de b (identidad), y del producto punto uᵀh.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1648,
+   "fin_s": 2251
+  },
+  {
+   "inicio": "37:31",
+   "tema": "Gradientes de la puntuación respecto de b y W",
+   "detalle": "Se aplica la regla de la cadena a s = uᵀf(Wx + b) para obtener ds/db y ds/dW, y se identifica el término compartido delta que se reutiliza.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2251,
+   "fin_s": 2692
+  },
+  {
+   "inicio": "44:52",
+   "tema": "Convención de forma para los gradientes",
+   "detalle": "Se explica la diferencia entre la forma Jacobiana y la convención de forma, que mantiene los gradientes con la misma forma que los parámetros para poder restarlos en SGD, y el resultado ds/dW = δᵀxᵀ.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2692,
+   "fin_s": 3018
+  },
+  {
+   "inicio": "50:18",
+   "tema": "Backpropagation como grafo computacional",
+   "detalle": "Se presenta el forward pass como cálculo sobre un grafo y el backward pass como propagación del gradiente, multiplicando el gradiente upstream por el gradiente local en cada nodo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3018,
+   "fin_s": 3504
+  },
+  {
+   "inicio": "58:24",
+   "tema": "Ejemplo numérico y reglas de gradientes en nodos",
+   "detalle": "Se resuelve f(x,y,z) = (x+y)·max(y,z) paso a paso y se muestra cómo suma, max y multiplicación distribuyen o enrutan los gradientes, incluida la suma de gradientes en ramas divergentes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3504,
+   "fin_s": 3696
+  },
+  {
+   "inicio": "61:36",
+   "tema": "Eficiencia, grafos generales y autodiff",
+   "detalle": "Se muestra que reutilizar cómputo compartido da complejidad similar a la del forward pass, se generaliza a cualquier DAG con orden topológico y se comparan autodiff simbólico (Theano) con los frameworks actuales.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3696,
+   "fin_s": 4105
+  },
+  {
+   "inicio": "68:25",
+   "tema": "Gradient checking numérico",
+   "detalle": "Se explica cómo verificar gradientes con diferencias finitas centradas usando un h pequeño, por qué es útil para depurar y por qué es demasiado lento para entrenar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4105,
+   "fin_s": 4267
+  },
+  {
+   "inicio": "71:07",
+   "tema": "Cierre: backprop y frameworks modernos",
+   "detalle": "Se resume que backpropagation es la regla de la cadena aplicada eficientemente, que los frameworks automatizan el cálculo de gradientes y que entender el mecanismo ayuda con problemas como exploding y vanishing gradients.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4267,
+   "fin_s": 4407
+  }
+ ],
+ "modelo": "haiku"
+}

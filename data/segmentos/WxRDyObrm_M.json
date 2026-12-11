@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase de Stanford CS224R sobre imitation learning: cómo entrenar una policy a partir de demostraciones de un experto. Explica por qué la regresión L2 falla con datos multimodales, cómo representar distribuciones expresivas con redes neuronales (GMM, autoregresivo discretizado, diffusion) y cómo mitigar los compounding errors con DAgger e intervenciones humanas.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "imitation learning",
+  "demostraciones del experto",
+  "regresión L2 / behavior cloning",
+  "distribuciones multimodales",
+  "Gaussian mixture model",
+  "autoregressive discretizado",
+  "diffusion sobre acciones",
+  "negative log likelihood",
+  "compounding errors",
+  "covariate shift",
+  "DAgger",
+  "algoritmos offline vs online",
+  "intervenciones del experto"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y plan de la clase",
+   "detalle": "Se recapitula la notación (estados, observaciones, acciones, reward, policy) y se presentan los objetivos: imitation learning, distribuciones expresivas y compounding errors.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Planteo del problema de imitation learning",
+   "detalle": "Se define el dataset de demostraciones de un experto (ej. manejo autónomo) y el objetivo de igualar la policy del experto.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 163,
+   "fin_s": 263
+  },
+  {
+   "inicio": "04:23",
+   "tema": "Versión 0: regresión supervisada a las acciones",
+   "detalle": "Se entrena una policy determinística minimizando la diferencia entre la acción predicha y la del demostrador, como aprendizaje supervisado común.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 263,
+   "fin_s": 421
+  },
+  {
+   "inicio": "07:01",
+   "tema": "Por qué falla L2 con datos multimodales",
+   "detalle": "En el ejemplo de manejo, ir recto o doblar a la izquierda produce una distribución bimodal y L2 predice la media, una acción de baja probabilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 421,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Redes que devuelven parámetros de distribuciones",
+   "detalle": "La red outputea los parámetros de una distribución sobre acciones: categórica para acciones discretas y Gaussiana para continuas, con sus límites de expresividad.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 866,
+   "fin_s": 1250
+  },
+  {
+   "inicio": "20:50",
+   "tema": "Modelos generativos y mezcla de Gaussianas",
+   "detalle": "Se conectan diffusion y modelos autoregresivos con la distribución de acciones y se introduce el Gaussian mixture model con número de componentes como hiperparámetro.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1250,
+   "fin_s": 1565
+  },
+  {
+   "inicio": "26:05",
+   "tema": "Modelo autoregresivo con acciones discretizadas",
+   "detalle": "Se discretizan las dimensiones de la acción y se predice una dimensión por vez condicionando en las anteriores, como en un language model.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1565,
+   "fin_s": 2181
+  },
+  {
+   "inicio": "36:21",
+   "tema": "Entrenamiento con log-likelihood y cross-entropy",
+   "detalle": "El objetivo común es minimizar el negative log likelihood de las acciones del experto, que en el caso discreto es cross-entropy y en GMM se deriva de la PDF.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2181,
+   "fin_s": 2655
+  },
+  {
+   "inicio": "44:15",
+   "tema": "Diffusion y expresividad de la distribución",
+   "detalle": "Se menciona diffusion sobre acciones y se aclara que agrandar la red no reemplaza una distribución de salida más expresiva.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2655,
+   "fin_s": 2850
+  },
+  {
+   "inicio": "47:30",
+   "tema": "Resultados empíricos y modelos en robótica",
+   "detalle": "Experimentos con robots y modelos de gran escala en robótica y conducción muestran que las distribuciones expresivas mejoran el éxito, sobre todo con datos de muchas personas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2850,
+   "fin_s": 3108
+  },
+  {
+   "inicio": "51:48",
+   "tema": "Resumen y algoritmos offline vs online",
+   "detalle": "Se resume cuándo usar políticas unimodales o expresivas y se distingue entre algoritmos offline y online, con sus costos y riesgos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3108,
+   "fin_s": 3300
+  },
+  {
+   "inicio": "55:00",
+   "tema": "Compounding errors y covariate shift",
+   "detalle": "A diferencia del supervised learning, los errores de la policy la sacan de la distribución del experto y se acumulan, generando covariate shift.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3300,
+   "fin_s": 3520
+  },
+  {
+   "inicio": "58:40",
+   "tema": "DAgger: datos correctivos del experto",
+   "detalle": "Se ejecuta la policy, se consulta al experto en los estados visitados, se agregan los datos y se re-entrena de forma iterativa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3520,
+   "fin_s": 3799
+  },
+  {
+   "inicio": "1:03:19",
+   "tema": "Intervenciones del experto y limitaciones",
+   "detalle": "El experto toma control total ante un error y aporta demostraciones parciales; el rendimiento queda acotado por el experto y la diversidad de los datos correctivos importa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3799,
+   "fin_s": 4025
+  }
+ ],
+ "modelo": "sonnet"
+}

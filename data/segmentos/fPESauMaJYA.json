@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase introductoria a search como forma de razonamiento en un mundo determinístico. Se formalizan los search problems (estado inicial, successors, is end, costos) y se comparan algoritmos exactos (exhaustive search, dynamic programming) y aproximados (best of n, beam search), cerrando con una aplicación a test-time compute en language models.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "LLMs: preentrenamiento y escalado",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "search problem",
+  "start state",
+  "successors",
+  "is end",
+  "future cost",
+  "exhaustive search",
+  "dynamic programming",
+  "memoization",
+  "best of n",
+  "beam search",
+  "policy y rollout",
+  "test-time compute"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de ML y por qué estudiar search",
+   "detalle": "Se contrasta el predictor reflexivo del ML con problemas que requieren razonamiento y planificación, y se cita la Bitter Lesson de Sutton: search y learning son los métodos que escalan con cómputo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Definición de un search problem",
+   "detalle": "Con el ejemplo de la calle con tram se definen start state, successors (acción, costo, estado siguiente) e is end, y el objetivo de minimizar el costo total.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 319,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Diseño del estado: tickets y restricciones",
+   "detalle": "Se extiende el problema con tickets limitados y la prohibición de usar el tram dos veces seguidas, mostrando que el estado debe contener la información necesaria y mantenerse chico.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 666,
+   "fin_s": 1080
+  },
+  {
+   "inicio": "18:00",
+   "tema": "Modelado versus algoritmo",
+   "detalle": "Se enfatiza que el modelado es formalizar el problema (de forma lossy) y delegar la solución a un algoritmo general, respondiendo preguntas sobre restricciones.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1080,
+   "fin_s": 1241
+  },
+  {
+   "inicio": "20:41",
+   "tema": "Future cost y recurrencia de exhaustive search",
+   "detalle": "Se define el future cost como el mínimo sobre los successors de costo inmediato más future cost, y se lo ilustra en el pizarrón.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1241,
+   "fin_s": 1570
+  },
+  {
+   "inicio": "26:10",
+   "tema": "Implementación y complejidad de exhaustive search",
+   "detalle": "Se recorre el código recursivo, se ve que explora estados repetidos, con tiempo exponencial y memoria lineal en el largo de la solución.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1570,
+   "fin_s": 1990
+  },
+  {
+   "inicio": "33:10",
+   "tema": "Ciclos, umbral de pasos y costos infinitos",
+   "detalle": "Se muestra cómo evitar ciclos agregando el número de pasos al estado, con un umbral en is end y costo infinito para estados inválidos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1990,
+   "fin_s": 2241
+  },
+  {
+   "inicio": "37:21",
+   "tema": "Dynamic programming: exhaustive search con caché",
+   "detalle": "Se introduce la memoización con tres líneas de código nuevas, se resuelve el problema para 100 ubicaciones y se ve el caché con las soluciones de cada estado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2241,
+   "fin_s": 2692
+  },
+  {
+   "inicio": "44:52",
+   "tema": "Cuándo conviene usar dynamic programming",
+   "detalle": "Funciona si los estados caben en memoria y hay muchos caminos hacia un mismo estado (estructura tipo lattice); si cada camino es independiente no ayuda.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2692,
+   "fin_s": 3000
+  },
+  {
+   "inicio": "50:00",
+   "tema": "Búsqueda aproximada y best of n",
+   "detalle": "Cuando el espacio de estados es intractable se usan heurísticas; best of n hace rollouts con una policy uniforme y se queda con el mejor, siendo embarrassingly parallel.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3000,
+   "fin_s": 3470
+  },
+  {
+   "inicio": "57:50",
+   "tema": "Beam search",
+   "detalle": "Se mantienen beam width candidatos parciales, se expanden todas sus acciones y se podan a los mejores, con el código y un ejemplo con ancho 2.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3470,
+   "fin_s": 4094
+  },
+  {
+   "inicio": "1:08:14",
+   "tema": "Elección del beam width y comparación",
+   "detalle": "Se discute qué beam width usar, el caso greedy y exhaustivo, y se compara beam search con best of n y particle filtering.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4094,
+   "fin_s": 4287
+  },
+  {
+   "inicio": "1:11:27",
+   "tema": "Test-time compute con language models",
+   "detalle": "Se plantea la generación de un LLM como search problem (estado = prompt más prefijo, costo = -log prob) y se aplica best of n con un verifier usando Qwen3 0.6B.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4287,
+   "fin_s": 4794
+  },
+  {
+   "inicio": "1:19:54",
+   "tema": "Resumen y conexión con learning",
+   "detalle": "Se resumen los algoritmos exactos y aproximados, la sinergia entre costos aprendidos y search, y se adelanta el tratamiento de ciclos en la próxima clase.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4794,
+   "fin_s": 4904
+  }
+ ],
+ "modelo": "sonnet"
+}

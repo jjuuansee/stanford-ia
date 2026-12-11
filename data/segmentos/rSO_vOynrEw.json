@@ -1,0 +1,113 @@
+{
+ "resumen": "Christopher Potts presenta el primer screencast de la unidad de métodos de análisis en NLP, orientada a mejorar los proyectos finales. Cubre dos familias de evaluación: las behavioral evaluations, con adversarial testing (ejemplos del paper Breaking NLI), y las structural evaluations, con probing y feature attribution mediante Integrated Gradients.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "adversarial testing",
+  "Breaking NLI",
+  "natural language inference (NLI)",
+  "robustez sistemática",
+  "adversarial training",
+  "probing de representaciones",
+  "representaciones latentes",
+  "BERT (capas)",
+  "feature attribution",
+  "Integrated Gradients",
+  "evaluaciones conductuales vs. estructurales",
+  "RoBERTa fine-tuned en MultiNLI"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al módulo de métodos de análisis",
+   "detalle": "Potts presenta la unidad y los cuatro métodos que va a cubrir, orientados a mejorar los proyectos finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Motivaciones para analizar sistemas de NLP",
+   "detalle": "Se explica que encontrar límites, entender el comportamiento interno y lograr sistemas más robustos son los objetivos principales del análisis.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 68,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Aporte de estos métodos a la sección de análisis",
+   "detalle": "Estas técnicas sirven como guía concreta para escribir secciones de análisis de papers, que suelen ser abiertas y poco estructuradas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 132,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Adversarial testing con Breaking NLI",
+   "detalle": "Se muestran ejemplos de SNLI modificados con cambios léxicos mínimos (negación, champagne vs. wine) que revelan falta de sistematicidad en modelos de inferencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 163,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Resultados de modelos previos a los transformers",
+   "detalle": "Los modelos de 2018 rinden bien en SNLI pero caen fuerte en el test adversarial, salvo WordNet y KIM, que tenían acceso indirecto al recurso léxico usado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 224,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "RoBERTa-MNLI supera el test adversarial",
+   "detalle": "Un RoBERTa fine-tuned en MultiNLI obtiene más de 90 de F1 en el Breaking NLI sin haber sido diseñado para ello, lo que sugiere un progreso real.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 255,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "Adversarial training y datasets adversariales",
+   "detalle": "Se mencionan datasets grandes construidos con dinámicas adversariales en razonamiento de sentido común, NLI, QA, sentimiento y discurso de odio, útiles para entrenar y evaluar robustez.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 316,
+   "fin_s": 348
+  },
+  {
+   "inicio": "05:48",
+   "tema": "Probing de representaciones internas",
+   "detalle": "Los probes son modelos supervisados simples entrenados sobre las representaciones internas para detectar qué información codifican latentemente.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 348,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "Resultados de probing por capas de BERT",
+   "detalle": "Las capas bajas codifican información sintáctica y las altas, contenido semántico y discursivo como coreferencia y extracción de relaciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 379,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Feature attribution con Integrated Gradients",
+   "detalle": "Integrated Gradients asigna importancia a cada palabra en la predicción, mostrando cómo las features influyen en la salida del modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 411,
+   "fin_s": 441
+  },
+  {
+   "inicio": "07:21",
+   "tema": "Análisis de un modelo de sentimiento con variaciones",
+   "detalle": "Con una frase de sentido ambiguo y variantes verbales, el modelo mayormente predice bien, pero cambia a negativo con 'he sells', lo que pone en duda su robustez.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 441,
+   "fin_s": 507
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

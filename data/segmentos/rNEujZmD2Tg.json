@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase introduce el problema de aprender un modelo generativo que aproxime una distribución de datos desconocida, y por qué la maldición de la dimensionalidad vuelve inviable representarla directamente. Repasa factorizaciones con regla de la cadena, supuestos de independencia, redes bayesianas, Naive Bayes y regresión logística, y termina con cómo las redes neuronales permiten construir modelos generativos profundos como el VAE.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Distribución de datos p_data",
+  "Maldición de la dimensionalidad",
+  "Familia de modelos y función de pérdida",
+  "Regla de la cadena",
+  "Independencia condicional",
+  "Supuesto de Markov",
+  "Redes bayesianas (DAG)",
+  "Naive Bayes",
+  "Modelo generativo vs discriminativo",
+  "Regresión logística y sigmoide",
+  "Densidad gaussiana",
+  "Variational autoencoder (VAE)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan y maldición de la dimensionalidad",
+   "detalle": "Presenta el plan de la clase y el problema de representar distribuciones de probabilidad sobre espacios de alta dimensión.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Marco general de un modelo generativo",
+   "detalle": "Explica datos, p_data, familia de modelos y función de pérdida, y para qué sirve tener una densidad: muestreo, density estimation, anomalías y aprendizaje no supervisado.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 131,
+   "fin_s": 599
+  },
+  {
+   "inicio": "09:59",
+   "tema": "Distribuciones básicas y explosión combinatoria",
+   "detalle": "Muestra cómo Bernoulli y categórica sirven para pocas variables, pero el número de parámetros crece exponencialmente al modelar píxeles RGB o imágenes binarias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 599,
+   "fin_s": 1135
+  },
+  {
+   "inicio": "18:55",
+   "tema": "Independencia total y regla de la cadena",
+   "detalle": "Muestra que asumir independencia reduce drásticamente los parámetros pero es un supuesto demasiado fuerte, y presenta la regla de la cadena como factorización general sin supuestos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1135,
+   "fin_s": 1359
+  },
+  {
+   "inicio": "22:39",
+   "tema": "Factorización autorregresiva y supuesto de Markov",
+   "detalle": "Calcula cuántos parámetros necesita cada factorización por regla de la cadena y cómo el supuesto de Markov lo reduce a un crecimiento lineal en n.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1359,
+   "fin_s": 1777
+  },
+  {
+   "inicio": "29:37",
+   "tema": "Redes bayesianas y factorización por DAG",
+   "detalle": "Define redes bayesianas como grafos acíclicos dirigidos y usa el ejemplo del examen, la inteligencia y la nota para mostrar cómo las dependencias locales simplifican el joint.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1777,
+   "fin_s": 2381
+  },
+  {
+   "inicio": "39:41",
+   "tema": "Naive Bayes para clasificar spam",
+   "detalle": "Modela emails con palabras independientes dada la clase y aplica Bayes para estimar p(y|x) y clasificar nuevos mensajes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2381,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Generativo vs discriminativo: qué modela cada uno",
+   "detalle": "Compara la factorización p(x,y) con p(y|x) y explica por qué el modelo discriminativo no modela las entradas, mientras que el generativo sí.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2791,
+   "fin_s": 3045
+  },
+  {
+   "inicio": "50:45",
+   "tema": "Regresión logística y la función sigmoide",
+   "detalle": "Introduce la regresión logística como modelo de p(y|x) con combinación lineal de features y sigmoide para obtener probabilidades válidas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3045,
+   "fin_s": 3395
+  },
+  {
+   "inicio": "56:35",
+   "tema": "Preguntas sobre independencia y producto de marginales",
+   "detalle": "Responde preguntas de la clase aclarando que la regresión logística no implica una factorización conjunta del tipo producto de marginales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3395,
+   "fin_s": 3555
+  },
+  {
+   "inicio": "59:15",
+   "tema": "Frontera lineal, Naive Bayes vs logística e imputación",
+   "detalle": "Discute la frontera de decisión lineal, el doble conteo de evidencia de Naive Bayes y por qué el discriminativo no puede imputar valores faltantes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3555,
+   "fin_s": 3885
+  },
+  {
+   "inicio": "1:04:45",
+   "tema": "De regresión logística a redes profundas",
+   "detalle": "Muestra que agregar capas ocultas da más flexibilidad, y que las redes neuronales pueden reemplazar los condicionales de la regla de la cadena con pesos compartidos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3885,
+   "fin_s": 4396
+  },
+  {
+   "inicio": "1:13:16",
+   "tema": "Variables continuas: densidades y Gaussianas",
+   "detalle": "Pasa de pmf a pdf, presenta la Gaussiana y la mezcla de dos Gaussianas como redes bayesianas simples con una variable latente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4396,
+   "fin_s": 4682
+  },
+  {
+   "inicio": "1:18:02",
+   "tema": "VAE como red bayesiana y cierre",
+   "detalle": "Presenta el VAE con z gaussiana y x condicionada por redes neuronales, y anuncia que la próxima clase trata modelos autorregresivos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4682,
+   "fin_s": 4809
+  }
+ ],
+ "modelo": "haiku"
+}

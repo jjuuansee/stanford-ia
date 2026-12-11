@@ -1,0 +1,106 @@
+{
+ "resumen": "El video introduce la regresión logística como modelo lineal que predice probabilidades entre 0 y 1 mediante la transformación logit. Explica cómo se estiman los coeficientes con máxima verosimilitud, cómo leer en R la salida del ajuste (errores estándar, z y p-valores) y cómo interpretar las pendientes según las unidades de la variable. Cierra con predicciones de probabilidad de default usando balance y la variable binaria student.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "regresión logística",
+  "función logística",
+  "log-odds (logit)",
+  "probabilidad condicional p(x)",
+  "máxima verosimilitud",
+  "verosimilitud conjunta",
+  "coeficientes beta",
+  "error estándar",
+  "estadístico z",
+  "p-valor",
+  "interpretación de pendientes por unidad",
+  "variable binaria codificada 0/1",
+  "probabilidad de default",
+  "interacciones entre predictores"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Forma de la función logística",
+   "detalle": "Se presenta la ecuación de la regresión logística con e elevado a un modelo lineal y se explica por qué la salida queda entre 0 y 1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Transformación logit y log-odds",
+   "detalle": "Se muestra que el logit de la probabilidad es lineal en x, lo que da el nombre de logística al modelo y explica que se modela un lineal en escala no lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 99,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Máxima verosimilitud y su origen con Fisher",
+   "detalle": "Se introduce la estimación por máxima verosimilitud como método popular para ajustar el modelo y se atribuye su desarrollo a Ronald Fisher en los años 1920.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 130,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Verosimilitud conjunta de datos binarios",
+   "detalle": "Se construye la probabilidad de la secuencia observada de ceros y unos multiplicando p(xi) o 1 menos p(xi) bajo independencia, y se busca maximizarla con respecto a los parámetros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 192,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Ajuste con glm en R y coeficientes",
+   "detalle": "Se muestra la función glm de R, que estima los coeficientes (intercepto de -10 y pendiente de 0.0055 para balance) junto con errores estándar, z y p-valores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 255,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Errores estándar, z y p-valores",
+   "detalle": "Se explica que el estadístico z es una pendiente estandarizada y que el p-valor de balance es menor a 0.001, por lo que la pendiente es significativa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 286,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Unidades de balance e interpretación del intercepto",
+   "detalle": "Se aclara que la pendiente depende de las unidades en dólares (0.0055 por dólar equivale a 5 por cada $1,000) y que el p-valor del intercepto importa menos que el de la pendiente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 317,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Predicción de probabilidad con balance",
+   "detalle": "Se calcula la probabilidad estimada de default con balance de $1,000 (0.006) y $2,000 (0.586), mostrando el fuerte aumento al subir el balance.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 411,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Variable binaria student como predictor",
+   "detalle": "Se codifica student como variable 0/1 y se ajusta un modelo logístico simple con coeficiente de 0.4049, que resulta significativo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 475,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Probabilidad de default según student",
+   "detalle": "Se comparan las probabilidades de default para estudiantes (0.04) y no estudiantes (0.029), y se anticipa que más adelante se examinarán las interacciones entre student y balance.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 506,
+   "fin_s": 548
+  }
+ ],
+ "modelo": "haiku"
+}

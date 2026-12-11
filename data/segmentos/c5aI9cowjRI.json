@@ -1,0 +1,87 @@
+{
+ "resumen": "El video explica backward stepwise selection, un método de selección de predictores que parte del modelo con todos los predictores y los elimina de a uno hasta llegar al modelo solo con intercepto. Compara su costo computacional con best subset selection y muestra que no alcanza con RSS o R² para elegir entre modelos de distinto tamaño, porque miden error de entrenamiento y no error de test.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "backward stepwise selection",
+  "forward stepwise selection",
+  "best subset selection",
+  "mínimos cuadrados (least squares)",
+  "RSS y R²",
+  "error de entrenamiento vs. error de test",
+  "cross-validation, AIC, BIC y R² ajustado",
+  "cantidad de modelos: p²/2",
+  "condición n > p",
+  "selección de modelos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Backward stepwise como alternativa opuesta a forward",
+   "detalle": "Se presenta backward stepwise como una alternativa eficiente a best subset selection que funciona al revés que forward stepwise.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 33
+  },
+  {
+   "inicio": "00:33",
+   "tema": "Procedimiento: de Mp a M0 eliminando predictores",
+   "detalle": "Se explica que se arranca con el modelo de mínimos cuadrados con los p predictores y en cada paso se quita el predictor menos útil hasta llegar a M0.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 33,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Elección del modelo final con validación",
+   "detalle": "Se indica que entre los modelos M0 a Mp se elige usando cross-validation, AIC, BIC o R² ajustado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 100,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Cantidad de modelos evaluados: aproximadamente p²/2",
+   "detalle": "Se señala que backward considera alrededor de p² modelos, en realidad p²/2, y se deja como ejercicio para pensar por qué.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 131,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Sin garantía de óptimo, pero útil para test",
+   "detalle": "Se aclara que backward no garantiza el mejor modelo para cada tamaño, pero puede dar mejores resultados en test y es más eficiente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 164,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Requisito: n mayor que p para backward",
+   "detalle": "Se explica que backward solo puede usarse cuando hay más observaciones que variables, porque el modelo completo necesita mínimos cuadrados definidos, mientras forward funciona también con p mayor que n.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 195,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "El modelo completo siempre gana en RSS y R²",
+   "detalle": "Se muestra que RSS siempre baja y R² siempre sube al agregar predictores, así que comparar modelos con esas métricas siempre favorece al más grande.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 229,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Por qué el error de entrenamiento no sirve para elegir",
+   "detalle": "Se concluye que RSS y R² basados en error de entrenamiento no sirven para elegir modelos con distinto número de predictores, porque se necesita un modelo con bajo error de test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 292,
+   "fin_s": 327
+  }
+ ],
+ "modelo": "haiku"
+}

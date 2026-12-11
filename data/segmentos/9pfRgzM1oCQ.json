@@ -1,0 +1,79 @@
+{
+ "resumen": "El video introduce la forma de trabajar de scikit-learn con clasificadores: se crea el objeto, se ajusta con fit y se predice con predict. Después compara LDA, QDA y Naive Bayes sobre datos financieros, revisando sus parámetros, la matriz de confusión y el efecto de cambiar el umbral de probabilidad. Cierra anunciando el próximo clasificador, k-nearest neighbors.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "LinearDiscriminantAnalysis (LDA)",
+  "QuadraticDiscriminantAnalysis (QDA)",
+  "Naive Bayes",
+  "API de scikit-learn: fit y predict",
+  "Matriz de covarianza común",
+  "Matriz de covarianza por clase",
+  "Función discriminante",
+  "Matriz de confusión",
+  "Umbral de probabilidad de clase",
+  "Covarianza diagonal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Patrón de scikit-learn y ajuste de LDA",
+   "detalle": "Se explica cómo se crea un estimador en scikit-learn, se ajusta con fit sobre los datos de entrenamiento sin intercepto y se advierte sobre la covarianza no invertible.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Parámetros estimados del modelo LDA",
+   "detalle": "Se revisan la covarianza común, las medias por clase, las etiquetas y la matriz de scalings que define la función discriminante.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 66,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Predicción y matriz de confusión con LDA",
+   "detalle": "Se usa el método predict sobre el conjunto de test y se arma la matriz de confusión con las mismas etiquetas de prueba.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 159,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Cambiar el umbral de probabilidad de clase",
+   "detalle": "Se muestra que el umbral de 50% puede modificarse sobre el vector de probabilidades, lo que afecta los errores fuera de la diagonal y la precisión final.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 223,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "QDA con covarianza específica por clase",
+   "detalle": "Se ajusta QDA de forma casi idéntica a LDA, se explica que su función discriminante es cuadrática y se evalúa con la matriz de confusión, logrando cerca de 60% de precisión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 320,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Naive Bayes como versión restringida de QDA",
+   "detalle": "Se presenta Naive Bayes como un QDA con covarianzas diagonales, con menos parámetros, y se examinan sus atributos de varianza por clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 448,
+   "fin_s": 579
+  },
+  {
+   "inicio": "09:39",
+   "tema": "Cierre del análisis discriminante y transición a KNN",
+   "detalle": "Se comparan los resultados de los métodos discriminantes, con Naive Bayes cerca de 59% de precisión, y se anuncia que lo próximo es k-nearest neighbors.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 579,
+   "fin_s": 598
+  }
+ ],
+ "modelo": "haiku"
+}

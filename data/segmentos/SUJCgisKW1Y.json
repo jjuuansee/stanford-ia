@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase de CS330 (Stanford, otoño 2022) cierra el módulo de meta-learning presentando los métodos no paramétricos de few-shot learning, como Siamese networks, matching networks y prototypical networks, que aprenden un embedding y luego clasifican por distancia sin hacer gradient descent en test. Después muestra un caso de estudio real de feedback automático sobre código Python en Code in Place, compara los tres enfoques de meta-learning (black box, optimization-based y no paramétricos) y cierra con aplicaciones en robótica, moléculas y predicción de movimiento.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Regresión y clasificación",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Few-shot learning",
+  "Non-parametric learners",
+  "Siamese networks",
+  "Matching networks",
+  "Prototypical networks",
+  "Prototipos (average embedding por clase)",
+  "Nearest neighbors en espacio aprendido",
+  "Expressive power vs. consistency",
+  "Task augmentation",
+  "Feedback automático con rubricas (Code in Place)",
+  "CodeBERT / RoBERTa como encoder",
+  "Comparación black box vs. optimization-based vs. no paramétrico"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos de la clase y recap de meta-learning",
+   "detalle": "Se presenta el plan de la clase y se repasan black-box y optimization-based meta-learning, con sus costos de optimización de segundo orden.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Nearest neighbors y la idea de métodos no paramétricos",
+   "detalle": "Se explica por qué métodos simples como nearest neighbors sirven en regímenes de pocos datos y cómo usar learners paramétricos que producen predictores no paramétricos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 192,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Elección de la métrica de distancia para comparar imágenes",
+   "detalle": "Se muestra que la distancia L2 en espacio de píxeles es mala para imágenes y se discuten alternativas como embeddings de redes preentrenadas o métricas aprendidas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 253,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Siamese networks: entrenamiento binario y uso como métrica",
+   "detalle": "Se describe la red siamesa con pesos compartidos que se entrena como clasificador binario de pares y se usa para comparar el test con cada ejemplo de entrenamiento.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 510,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Mismatch entre meta-train y meta-test y matching networks",
+   "detalle": "Se argumenta que hay que igualar lo que pasa en meta-train con meta-test, reemplazando el indicador duro por una versión soft diferenciable, lo que lleva a matching networks con votación ponderada.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 800,
+   "fin_s": 1336
+  },
+  {
+   "inicio": "22:16",
+   "tema": "Predicción directa y limitaciones de votar con varios ejemplos",
+   "detalle": "Se explica cómo los métodos no paramétricos integran los parámetros de la tarea y por qué la votación independiente de ejemplos puede fallar, motivando el uso de prototipos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1336,
+   "fin_s": 1587
+  },
+  {
+   "inicio": "26:27",
+   "tema": "Prototypical networks: promedio por clase y distancia",
+   "detalle": "Se define el prototipo de cada clase como el promedio de embeddings, se calcula la distancia al test y se aplica softmax sobre distancias negadas, con notas sobre la distancia y mezcla de prototipos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1587,
+   "fin_s": 2037
+  },
+  {
+   "inicio": "33:57",
+   "tema": "Ventajas computacionales y limitaciones de los métodos no paramétricos",
+   "detalle": "Se destaca que el test es totalmente feedforward y rápido, pero que escala mal con K grande y se limita a clasificación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2037,
+   "fin_s": 2192
+  },
+  {
+   "inicio": "36:32",
+   "tema": "Caso de estudio: feedback automático en Code in Place",
+   "detalle": "Se presenta el problema de dar feedback por rúbricas a código Python de 12.000 estudiantes, formulado como meta-learning con tareas por ítem de rúbrica, prototypical networks sobre RoBERTa/CodeBERT y aumento de tareas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2192,
+   "fin_s": 3023
+  },
+  {
+   "inicio": "50:23",
+   "tema": "Resultados del despliegue real y chequeo de sesgos",
+   "detalle": "Se reportan mejoras sobre supervisado de 8% a 17%, acuerdo de estudiantes con el feedback del sistema y utilidad 4.6/5, y ausencia de sesgo por género y país.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3023,
+   "fin_s": 3280
+  },
+  {
+   "inicio": "54:40",
+   "tema": "Comparación conceptual de los tres enfoques de meta-learning",
+   "detalle": "Se muestran los tres enfoques como un mismo grafo de cómputo con distinto interior, los híbridos intermedios y las propiedades de expresividad y consistencia.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3280,
+   "fin_s": 3597
+  },
+  {
+   "inicio": "59:57",
+   "tema": "Costos, recomendaciones y cuándo usar cada enfoque",
+   "detalle": "Se comparan pros y contras de cada familia, se recomienda métodos no paramétricos para clasificación y optimization-based o black-box en otros casos, y se discute meta-learning frente a multitask con pocas tareas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3597,
+   "fin_s": 4171
+  },
+  {
+   "inicio": "1:09:31",
+   "tema": "Uncertainty awareness y aplicaciones de meta-learning",
+   "detalle": "Se menciona la incertidumbre como propiedad futura y se presentan aplicaciones en imitación de una sola demo, predicción de propiedades moleculares y predicción de movimiento.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4171,
+   "fin_s": 4456
+  },
+  {
+   "inicio": "1:14:16",
+   "tema": "Tareas con ruido y cierre de la clase",
+   "detalle": "Se explica que el inner loop puede tener etiquetas ruidosas o distribución distinta, y se cierra con el adelanto de aprendizaje no supervisado y los recordatorios del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4456,
+   "fin_s": 4665
+  }
+ ],
+ "modelo": "haiku"
+}

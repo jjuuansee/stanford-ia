@@ -1,0 +1,146 @@
+{
+ "resumen": "Charles, de Modal, explica cómo servir modelos de lenguaje en producción, que es donde los modelos terminan generando valor, en vez de enfocarse solo en entrenarlos. Recorre los arquetipos de aplicaciones y sus workloads y SLOs, los motores de inferencia, el hardware y el despliegue con autoscaling, la observabilidad y las técnicas de optimización como speculative decoding y cuantización.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "inferencia vs. entrenamiento",
+  "prefill y decode",
+  "KV cache y prefix caching",
+  "TTFT y latencia inter-token",
+  "SLO y SLA",
+  "arithmetic intensity",
+  "motores de inferencia (vLLM, SGLang, TensorRT-LLM)",
+  "CUDA graphs",
+  "speculative decoding",
+  "cuantización FP8/FP4",
+  "autoscaling de réplicas",
+  "observabilidad y logging de token IDs"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué importa la inferencia frente al entrenamiento",
+   "detalle": "Se presenta al orador y se argumenta que la inferencia es donde se genera el ingreso, mientras que el entrenamiento es un centro de costos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 501
+  },
+  {
+   "inicio": "08:21",
+   "tema": "Arquetipos de aplicaciones LLM: chatbot, agente y procesador de datos",
+   "detalle": "Se clasifican las aplicaciones en chatbot plus, agentes de fondo y procesadores de datos según sus restricciones de latencia y volumen.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 501,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Definición de workloads, QPS, prefix reuse y latencia",
+   "detalle": "Se explica cómo describir un workload con QPS, tokens de entrada y salida, prefix reuse y presupuestos de TTFT y tiempo por token.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 691,
+   "fin_s": 1136
+  },
+  {
+   "inicio": "18:56",
+   "tema": "Métricas por réplica y benchmark de throughput",
+   "detalle": "Se propone razonar por réplica y medir latencia mínima y throughput máximo para escalar luego la cantidad de réplicas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1136,
+   "fin_s": 1390
+  },
+  {
+   "inicio": "23:10",
+   "tema": "Modelos: efficiency-bound frente a capability-bound",
+   "detalle": "Se distingue entre workloads donde el costo manda y modelos abiertos chicos, y workloads donde la capacidad exige modelos grandes multi-GPU y multi-nodo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1390,
+   "fin_s": 1987
+  },
+  {
+   "inicio": "33:07",
+   "tema": "Motores de inferencia: scheduler, tokenización y comparativa",
+   "detalle": "Se describe la arquitectura de un motor (servidor, tokenizers, scheduler en CPU, detokenizers) y se comparan vLLM, SGLang y TensorRT-LLM.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1987,
+   "fin_s": 2404
+  },
+  {
+   "inicio": "40:04",
+   "tema": "Hardware: prefill, decode, HBM y tensor cores",
+   "detalle": "Se explica por qué decode tiene baja intensidad aritmética y por qué importan la HBM, el form factor SXM y los tensor cores, con comentarios sobre CPUs, TPUs y otros chips.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2404,
+   "fin_s": 2939
+  },
+  {
+   "inicio": "48:59",
+   "tema": "Despliegue en cloud, fallas de GPUs y variabilidad de tráfico",
+   "detalle": "Se explican la latencia de red, la alta tasa de fallas de las GPUs y la baja utilización causada por la variabilidad del tráfico.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2939,
+   "fin_s": 3190
+  },
+  {
+   "inicio": "53:10",
+   "tema": "Autoscaling, buffers de réplicas y arranque rápido",
+   "detalle": "Se describen buffers de máquinas ociosas, carga perezosa de archivos y checkpoint/restore para acelerar el arranque de réplicas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3190,
+   "fin_s": 3412
+  },
+  {
+   "inicio": "56:52",
+   "tema": "Bugs de modelo, tokenizers y observabilidad",
+   "detalle": "Se clasifican los bugs en de aplicación, de calidad del modelo y de performance, y se insiste en loguear token IDs y no solo strings.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3412,
+   "fin_s": 3701
+  },
+  {
+   "inicio": "61:41",
+   "tema": "Evals y métricas para observabilidad de inferencia",
+   "detalle": "Se recomienda tratar las evals como tests permanentes y loguear métricas de TTFT, TPOT, colas, prefix hit rate, temperatura y utilización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3701,
+   "fin_s": 4011
+  },
+  {
+   "inicio": "66:51",
+   "tema": "Priorizar optimizaciones y speculative decoding",
+   "detalle": "Se ordenan las palancas de optimización y se explica speculative decoding con modelos de draft, multi-token prediction y Eagle y DFlash.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4011,
+   "fin_s": 4393
+  },
+  {
+   "inicio": "73:13",
+   "tema": "Cuantización de pesos y KV cache",
+   "detalle": "Se explica el impacto de FP8 y FP4 en memoria y cómputo, sus riesgos de precisión en secuencias largas y la dificultad de cuantizar el KV cache.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4393,
+   "fin_s": 4584
+  },
+  {
+   "inicio": "76:24",
+   "tema": "Overhead de host, CUDA graphs y herramientas de profiling",
+   "detalle": "Se muestra cómo detectar cuellos de botella del CPU con temperatura, potencia, py-spy y Nsight, y cómo CUDA graphs reduce los lanzamientos de kernels.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4584,
+   "fin_s": 4813
+  },
+  {
+   "inicio": "80:13",
+   "tema": "Hacia adelante: agentes, engines a medida y hardware nuevo",
+   "detalle": "Se anticipan los cambios de hardware heterogéneo, optimizaciones lossy y el rol creciente de los agentes en construir y operar sistemas de inferencia.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4813,
+   "fin_s": 4951
+  }
+ ],
+ "modelo": "haiku"
+}

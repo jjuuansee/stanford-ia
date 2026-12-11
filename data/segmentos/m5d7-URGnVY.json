@@ -1,0 +1,138 @@
+{
+ "resumen": "El video aplica support vector machines al dataset Heart, con dos clases (enfermedad cardíaca o no), y compara su desempeño con curvas ROC y AUC en datos de entrenamiento y de test. Después trata la clasificación multiclase (OVA y OVO) y termina con la relación entre SVM y regresión logística, incluyendo la hinge loss y las ventajas y desventajas de cada método.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "support vector classifier",
+  "kernel radial y parámetro gamma",
+  "curva ROC",
+  "AUC",
+  "overfitting en training vs test",
+  "parámetro de costo C",
+  "clasificación multiclase OVA y OVO",
+  "hinge loss",
+  "regresión logística vs SVM",
+  "vectores de soporte",
+  "soft margin",
+  "selección de variables con Lasso",
+  "probabilidades de clase"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:02",
+   "tema": "Introducción: SVM aplicado al dataset Heart",
+   "detalle": "Se presenta el dataset Heart, con unas 10 variables y dos clases (enfermedad cardíaca o no), y se anuncia que se evaluará el desempeño de SVM en training y test.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2,
+   "fin_s": 33
+  },
+  {
+   "inicio": "00:33",
+   "tema": "Curvas ROC y umbral de decisión",
+   "detalle": "Se repasa cómo el umbral sobre la función ajustada define la frontera de decisión, y cómo la curva ROC traza verdaderos positivos contra falsos positivos al cambiar ese umbral.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 33,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "AUC y comparación SVC lineal contra LDA",
+   "detalle": "Se explica el AUC como medida resumen de qué tan cerca de la esquina noroeste queda la curva, con valores entre 0.5 y 1, y se compara el SVC lineal con LDA en training, con rendimiento casi igual.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 129,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Kernel radial y efecto de gamma en training",
+   "detalle": "Se muestra que, en training, un gamma más grande produce una frontera más compleja y mejor ajuste, por lo que la comparación con gamma chico no es justa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 195,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Evaluación de los clasificadores en test",
+   "detalle": "Se separan 80 observaciones como test y se muestra que el gamma más grande, que era el mejor en training, es el peor en test, mientras que el SVM lineal rinde bien por sobreajuste previo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 259,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Gamma y C como hiperparámetros a ajustar",
+   "detalle": "Se explica que gamma y C son parámetros de ajuste que deben elegirse con cross-validation o un conjunto de validación, y que el kernel tiene dos hiperparámetros frente a uno del SVC lineal.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 322,
+   "fin_s": 358
+  },
+  {
+   "inicio": "05:58",
+   "tema": "Clasificación multiclase: OVA y OVO",
+   "detalle": "Se describen los dos enfoques para más de dos clases: one versus all, con K clasificadores, y one versus one, con K choose 2 clasificadores y votación por pares.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 358,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "SVM como optimización del margen en forma lineal",
+   "detalle": "Se introduce la reformulación del problema del support vector classifier como una suma de pérdidas más un término de penalización cuadrática tipo ridge, con parámetro lambda.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 481,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Hinge loss y su equivalencia con SVM",
+   "detalle": "Se describe la hinge loss, que es cero cuando el margen y·f(x) supera 1 y crece linealmente para puntos del lado equivocado, y se indica que su minimización equivale al SVM.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 542,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Pérdida logística y soft margin",
+   "detalle": "Se compara la log-likelihood de la regresión logística con la hinge loss, mostrando que la logística tiene una curva suave y puede verse como un soft margin que da más peso a puntos cercanos al margen.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 637,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "Vectores de soporte frente a pérdida suave",
+   "detalle": "Se señala que la esquina de la hinge loss es la que produce pesos exactamente cero y por lo tanto los vectores de soporte, algo que la pérdida suave no tiene, aunque algunos pesos quedan cerca de cero.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 699,
+   "fin_s": 731
+  },
+  {
+   "inicio": "12:11",
+   "tema": "Cuándo elegir SVM o regresión logística",
+   "detalle": "Se resume que SVM rinde mejor con clases casi separables y kernels no lineales, mientras que la regresión logística con penalización ridge o Lasso es más útil cuando hay solapamiento porque estima probabilidades.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 731,
+   "fin_s": 796
+  },
+  {
+   "inicio": "13:16",
+   "tema": "Limitaciones de SVM: interpretación y probabilidades",
+   "detalle": "Rob Tibshirani señala el no free lunch: SVM usa todas las variables sin selección explícita, y no entrega probabilidades de clase, algo importante en problemas como diagnóstico de cáncer.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 796,
+   "fin_s": 858
+  },
+  {
+   "inicio": "14:18",
+   "tema": "Alternativas: Lasso logístico y ajustes posteriores",
+   "detalle": "Se mencionan extensiones de la comunidad como la eliminación recursiva de variables y el cálculo de probabilidades ajustando una regresión logística sobre el SVM, y se propone directamente la regresión logística con Lasso como opción.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 858,
+   "fin_s": 888
+  }
+ ],
+ "modelo": "haiku"
+}

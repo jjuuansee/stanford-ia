@@ -1,0 +1,123 @@
+{
+ "resumen": "Clase sobre cómo usar múltiples GPUs para entrenar modelos. Primero se explican las operaciones colectivas (all reduce, all gather, reduce scatter, all to all), el hardware de interconexión (NVLink, NVSwitch, InfiniBand, RDMA) y su uso en PyTorch con benchmarking de ancho de banda. Después se implementan data parallelism (DDP), tensor parallelism y pipeline parallelism sobre MLPs, y se comparan según el hardware.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "collective operations",
+  "all reduce",
+  "all gather",
+  "reduce scatter",
+  "all to all",
+  "NVLink y NVSwitch",
+  "InfiniBand",
+  "RDMA",
+  "NCCL",
+  "effective bandwidth",
+  "data parallelism (DDP)",
+  "tensor parallelism",
+  "pipeline parallelism y bubbles",
+  "micro-batches",
+  "overlap de comunicación y cómputo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "De una GPU a múltiples GPUs",
+   "detalle": "Se extiende la jerarquía de memoria a multi-GPU y multi-nodo, y se explica por qué paralelizar: memoria insuficiente y velocidad, con el costo de comunicación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 296
+  },
+  {
+   "inicio": "04:56",
+   "tema": "Plan de la clase y operaciones colectivas básicas",
+   "detalle": "Se introducen ranks, world size y las primitivas broadcast, scatter, gather y reduce como calentamiento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 296,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "All gather, reduce scatter, all reduce y all to all",
+   "detalle": "Se definen las operaciones clave del entrenamiento distribuido, que all reduce equivale a reduce scatter más all gather, y el rol de all to all en MoE.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 741,
+   "fin_s": 1302
+  },
+  {
+   "inicio": "21:42",
+   "tema": "Hardware: NVLink, NVSwitch, InfiniBand y RDMA",
+   "detalle": "Se describe la topología de conexión entre GPUs y nodos, los anchos de banda relativos, RDMA, NVL72 y RoCE.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1302,
+   "fin_s": 1787
+  },
+  {
+   "inicio": "29:47",
+   "tema": "NCCL y preguntas sobre hardware",
+   "detalle": "NCCL traduce las colectivas a kernels de comunicación; se responden dudas sobre racks, RDMA y nodos con GPUs impares.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1787,
+   "fin_s": 2180
+  },
+  {
+   "inicio": "36:20",
+   "tema": "Colectivas en torch.distributed",
+   "detalle": "Se recorre código con spawn, barriers y ejemplos de all reduce, reduce scatter y all gather, incluyendo ejecución async.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2180,
+   "fin_s": 2789
+  },
+  {
+   "inicio": "46:29",
+   "tema": "Benchmarking del ancho de banda efectivo",
+   "detalle": "Se mide el tiempo de all reduce y reduce scatter y se calcula el effective bandwidth, independiente del world size y la topología.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2789,
+   "fin_s": 3310
+  },
+  {
+   "inicio": "55:10",
+   "tema": "Data parallelism con DDP",
+   "detalle": "Se parte el batch entre ranks y se promedian los gradientes con all reduce tras el backward pass, manteniendo los parámetros sincronizados.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3310,
+   "fin_s": 3762
+  },
+  {
+   "inicio": "1:02:42",
+   "tema": "Tensor parallelism por columnas",
+   "detalle": "Se parte cada capa entre ranks y se usa all gather de las activaciones en el forward (y reduce scatter en el backward).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3762,
+   "fin_s": 4170
+  },
+  {
+   "inicio": "1:09:30",
+   "tema": "Pipeline parallelism y micro-batches",
+   "detalle": "Se reparten las capas entre ranks con send y receive, y se usan micro-batches para reducir los pipeline bubbles.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4170,
+   "fin_s": 4470
+  },
+  {
+   "inicio": "1:14:30",
+   "tema": "Lo que falta y elección según hardware",
+   "detalle": "Se mencionan overlap de comunicación y cómputo, sequence y expert parallelism, y cómo combinar técnicas según el ancho de banda y el critical batch size.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4470,
+   "fin_s": 4694
+  },
+  {
+   "inicio": "1:18:14",
+   "tema": "Compiladores, resumen y cierre",
+   "detalle": "Se contrasta el enfoque manual con el de compiladores/TPUs y se resumen las formas de paralelizar y el tradeoff entre recomputar, almacenar y mover datos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4694,
+   "fin_s": 4863
+  }
+ ],
+ "modelo": "sonnet"
+}

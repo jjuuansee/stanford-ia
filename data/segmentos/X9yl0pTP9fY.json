@@ -1,0 +1,120 @@
+{
+ "resumen": "La clase presenta el razonamiento en knowledge graphs usando embeddings, extendiendo la completion de enlaces a consultas de varios saltos y consultas lógicas. Se usa un grafo biomédico pequeño como ejemplo y se plantea que responder consultas sobre grafos incompletos debe tratarse como una tarea de predicción.",
+ "temas": [
+  "Grafos y GNNs",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "knowledge graph completion",
+  "multi-hop reasoning",
+  "path queries",
+  "conjunctive queries",
+  "Query2box",
+  "anchor node",
+  "query plan",
+  "link prediction",
+  "grafos incompletos",
+  "imputación implícita",
+  "predictive queries",
+  "explosión exponencial de caminos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de knowledge graphs y completion",
+   "detalle": "Se recuerda la definición de knowledge graph con nodos y relaciones tipadas, y la tarea de predecir links faltantes dado un head y una relación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Objetivo: razonamiento multi-hop y lógico",
+   "detalle": "Se plantea generalizar la completion hacia consultas de varios saltos y lógicas, con dos enfoques: path queries y conjunctive queries con Query2box.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 67,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Grafo biomédico de ejemplo",
+   "detalle": "Se presenta un knowledge graph biomédico chico con drogas, enfermedades, efectos adversos y proteínas, que sirve de base para los ejemplos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 128,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Ejemplos de consultas: un salto, caminos y lógicas",
+   "detalle": "Se muestran consultas de un salto, de caminos y con conjunciones (drogas que tratan cáncer de mama y causan migraña), escritas en lenguaje natural, como fórmula o como grafo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 191,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Consultas de un salto como link prediction",
+   "detalle": "Se muestra que las consultas de un salto equivalen a predecir enlaces, es decir, a la completion de grafos, y que el desafío real es responder sobre grafos incompletos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 350,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Path queries: definición y query plan",
+   "detalle": "Se formaliza una path query con un anchor node y una secuencia de relaciones, representada como query plan, con el ejemplo de proteínas asociadas a efectos causados por Fulvestrant.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 446,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Respuesta por recorrido en grafo completo",
+   "detalle": "Si el grafo estuviera completo, la respuesta se obtiene recorriendo el grafo según el plan, desde Fulvestrant hasta llegar a las proteínas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 573,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "El problema de la incompletitud del grafo",
+   "detalle": "Como los grafos biomédicos están incompletos, un recorrido directo pierde respuestas válidas, como BIRC2, que no es alcanzable por falta de una arista.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 667,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Por qué no conviene completar todo el grafo",
+   "detalle": "Aplicar completion a todos los triples agrega aristas probabilísticas y hace que el número de caminos crezca exponencialmente con la longitud de la consulta.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 761,
+   "fin_s": 861
+  },
+  {
+   "inicio": "14:21",
+   "tema": "Predictive queries: responder prediciendo entidades",
+   "detalle": "Se propone tratar las consultas como tareas de predicción que imputen implícitamente la información faltante, sin materializar las aristas antes de recorrer.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 861,
+   "fin_s": 926
+  },
+  {
+   "inicio": "15:26",
+   "tema": "Propiedades deseadas y generalización de link prediction",
+   "detalle": "El método debe responder consultas de cualquier estructura en test sin haberlas entrenado, ser robusto al ruido del grafo y generalizar la predicción de enlaces a varios pasos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 926,
+   "fin_s": 992
+  },
+  {
+   "inicio": "16:32",
+   "tema": "Cierre: consultas como predicción de entidades",
+   "detalle": "Se resume que responder consultas deja de ser recorrer el grafo y pasa a predecir qué entidades son respuesta a la consulta.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 992,
+   "fin_s": 1013
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,87 @@
+{
+ "resumen": "El video presenta los métodos clásicos para controlar la family-wise error rate (FWER) en pruebas múltiples, con foco en la corrección de Bonferroni. Explica su justificación con la desigualdad de la unión y la aplica a un ejemplo de cinco fund managers, mostrando el costo de perder poder estadístico y por qué hay que contar todas las pruebas realizadas.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "family-wise error rate (FWER)",
+  "corrección de Bonferroni",
+  "desigualdad de la unión (union bound)",
+  "error tipo I",
+  "p-value",
+  "hipótesis nula",
+  "nivel alpha",
+  "test múltiple",
+  "poder estadístico",
+  "fund managers (ejemplo)",
+  "retorno excedente"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Métodos clásicos para controlar el FWER",
+   "detalle": "Se plantea el problema de controlar el FWER y se anticipa que los métodos clásicos sirven para un m mediano, mientras que otros enfoques modernos son para m muy grande.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Derivación de la corrección de Bonferroni",
+   "detalle": "Se muestra que la probabilidad de la unión de los eventos de error tipo I está acotada por la suma de probabilidades, lo que lleva a rechazar solo si p < alpha/m.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 30,
+   "fin_s": 123
+  },
+  {
+   "inicio": "02:03",
+   "tema": "Ventajas de Bonferroni y ejemplo de fund managers",
+   "detalle": "Se destacan las dos razones de su popularidad, que garantiza el control del FWER y es simple de aplicar, y se presenta el dataset de cinco fund managers.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 123,
+   "fin_s": 185
+  },
+  {
+   "inicio": "03:05",
+   "tema": "Interpretación de retornos y p-values de los fund managers",
+   "detalle": "Se explica qué miden la media, el desvío y el p-value de cada manager, y que la hipótesis nula es que el retorno excedente verdadero es cero.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 185,
+   "fin_s": 250
+  },
+  {
+   "inicio": "04:10",
+   "tema": "Aplicación de Bonferroni con m igual a 5",
+   "detalle": "Sin corrección, los managers uno y tres parecen significativos, pero con el umbral corregido de 1% solo el manager uno sigue siendo significativo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 250,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Costo de Bonferroni: menos rechazos posibles",
+   "detalle": "Se remarca que la corrección es simple pero reduce la cantidad de hipótesis que se pueden rechazar, porque el umbral se vuelve más exigente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 314,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Honestidad al reportar todas las pruebas realizadas",
+   "detalle": "Se explica que la corrección es necesaria solo si se reconoce que se hicieron varias pruebas, y que ignorar los demás managers evita la corrección de forma engañosa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 344,
+   "fin_s": 376
+  },
+  {
+   "inicio": "06:16",
+   "tema": "Multiple testing al explorar datos sin declararlo",
+   "detalle": "Se advierte que mirar los datos y elegir después la hipótesis más interesante equivale a hacer muchas pruebas implícitas, y eso genera problemas de multiple testing aunque no haya mala intención.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 376,
+   "fin_s": 392
+  }
+ ],
+ "modelo": "haiku"
+}

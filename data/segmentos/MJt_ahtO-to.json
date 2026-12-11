@@ -1,0 +1,170 @@
+{
+ "resumen": "La clase trata sobre cómo evaluar modelos generativos, un problema difícil porque no hay una tarea única ni consenso sobre la métrica correcta. Se repasan métricas basadas en likelihood y compresión, métodos para estimar densidades, evaluación humana, Inception Score, FID y KID, y finalmente la evaluación de representaciones y de modelos de lenguaje mediante prompting y benchmarks.",
+ "temas": [
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "evaluación de modelos generativos",
+  "likelihood y average log likelihood",
+  "compresión y código de longitud variable",
+  "perplexity",
+  "kernel density estimation y bandwidth",
+  "importance sampling y annealed importance sampling",
+  "evaluación humana (HYPE)",
+  "Inception Score (sharpness y diversity)",
+  "FID y KID (MMD en espacio de features)",
+  "clustering y métricas de homogeneidad",
+  "disentanglement",
+  "prompting few-shot"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y repaso de familias de modelos generativos",
+   "detalle": "Se presenta el objetivo de la clase y se repasan las familias de modelos (autoregresivos, flujos, VAE, EBM, GAN, score-based) y los objetivos de entrenamiento vistos antes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Por qué evaluar y qué tarea define la calidad",
+   "detalle": "Se explica que comparar modelos generativos es difícil porque no está claro qué tarea importa: density estimation, compresión, generación de muestras, representaciones o prompting.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 195,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "Likelihood, compresión y perplexity",
+   "detalle": "Se muestra que maximizar likelihood equivale a comprimir datos, con códigos de longitud proporcional a log(1/p), arithmetic coding y la perplexity usada en modelos de lenguaje.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 512,
+   "fin_s": 830
+  },
+  {
+   "inicio": "13:50",
+   "tema": "Compresión como camino a la inteligencia: Hutter Prize y Shannon",
+   "detalle": "Se discute por qué comprimir bien requiere detectar patrones y estructura, se citan el Hutter Prize y el experimento de Shannon con humanos prediciendo caracteres, y se comparan con LLMs.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 830,
+   "fin_s": 1120
+  },
+  {
+   "inicio": "18:40",
+   "tema": "Limitaciones de likelihood y modelos sin verosimilitud",
+   "detalle": "Se señala que la compresión trata todos los bits por igual, y que GANs, EBMs y VAEs no permiten comparar likelihoods directamente, salvo cotas como el ELBO.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1120,
+   "fin_s": 1347
+  },
+  {
+   "inicio": "22:27",
+   "tema": "Estimación de densidad con kernels y bandwidth",
+   "detalle": "Se explica cómo aproximar la densidad a partir de muestras con histogramas y kernel density estimation gaussiano, el rol del bandwidth y por qué el método falla en alta dimensión.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1347,
+   "fin_s": 1926
+  },
+  {
+   "inicio": "32:06",
+   "tema": "Likelihood en VAEs: importance sampling",
+   "detalle": "Se describe cómo estimar la likelihood de un VAE integrando sobre las variables latentes y por qué conviene annealed importance sampling cuando prior y posterior difieren mucho.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1926,
+   "fin_s": 2055
+  },
+  {
+   "inicio": "34:15",
+   "tema": "Calidad de muestras y evaluación humana",
+   "detalle": "Se presenta la evaluación humana como estándar de oro, con sus costos y su sensibilidad al diseño, y el método perceptual de tiempo de exposición para distinguir real de falso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2055,
+   "fin_s": 2369
+  },
+  {
+   "inicio": "39:29",
+   "tema": "Inception Score: sharpness y diversity",
+   "detalle": "Se explica el Inception Score combinando la entropía condicional del clasificador (nitidez) con la entropía de la distribución marginal (diversidad) y sus fallas conocidas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2369,
+   "fin_s": 2838
+  },
+  {
+   "inicio": "47:18",
+   "tema": "FID y KID: comparación de features reales y generadas",
+   "detalle": "Se explica el FID como distancia de Wasserstein entre gaussianas ajustadas a features de una red preentrenada, y el KID como test de dos muestras con MMD, más principled pero más costoso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2838,
+   "fin_s": 3406
+  },
+  {
+   "inicio": "56:46",
+   "tema": "Métricas para text-to-image y benchmark HEIM",
+   "detalle": "Se amplía la evaluación a alineación con el caption, robustez, sesgos y toxicidad, presentando el benchmark HEIM de Stanford para modelos text-to-image.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3406,
+   "fin_s": 3530
+  },
+  {
+   "inicio": "58:50",
+   "tema": "Evaluación de representaciones: clustering",
+   "detalle": "Se plantea cómo medir features no supervisadas agrupando con K-means y usando métricas como completeness, homogeneity y V-measure, y se muestra la ambigüedad al comparar dos embeddings.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3530,
+   "fin_s": 3818
+  },
+  {
+   "inicio": "1:03:38",
+   "tema": "Reconstrucción y disentanglement de representaciones",
+   "detalle": "Se evalúa la reconstrucción desde el espacio latente (compresión lossy frente a JPEG) y el disentanglement, que busca factores de variación independientes, y se advierte que es imposible aprenderlo sin etiquetas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3818,
+   "fin_s": 4117
+  },
+  {
+   "inicio": "1:08:37",
+   "tema": "Prompting para resolver tareas con modelos de lenguaje",
+   "detalle": "Se muestra cómo convertir una tarea como análisis de sentimiento en predicción del siguiente token usando ejemplos en el prompt.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4117,
+   "fin_s": 4404
+  },
+  {
+   "inicio": "1:13:24",
+   "tema": "Benchmarks multitarea para modelos de lenguaje",
+   "detalle": "Se describen HELM de Stanford y el benchmark colaborativo de más de 200 tareas como formas de comparar LLMs en muchos escenarios y métricas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4404,
+   "fin_s": 4532
+  },
+  {
+   "inicio": "1:15:32",
+   "tema": "Prompting en imágenes y zero-shot en modelos grandes",
+   "detalle": "Se discute que el prompting es menos natural para modelos que generan imágenes y se explica que el zero-shot de modelos grandes sale de preentrenamiento más instruction tuning.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4532,
+   "fin_s": 4655
+  },
+  {
+   "inicio": "1:17:35",
+   "tema": "Fine-tuning con preferencias humanas",
+   "detalle": "Se explica cómo ajustar un modelo de difusión con datos de preferencia humana y se comparan costos, expertise y ventajas de prompting frente a fine-tuning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4655,
+   "fin_s": 4820
+  },
+  {
+   "inicio": "1:20:20",
+   "tema": "Cierre: evaluación generativa sigue abierta",
+   "detalle": "Se concluye que no hay una métrica definitiva, que los benchmarks grandes plantean el problema de cómo ponderar tareas y métricas, y se remite a ideas útiles para el proyecto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4820,
+   "fin_s": 4894
+  }
+ ],
+ "modelo": "haiku"
+}

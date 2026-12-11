@@ -1,0 +1,179 @@
+{
+ "resumen": "Clase de Stanford sobre la economía de la inferencia en IA, con Brad Gerstner (Altimeter) y Sunny Mudra (Groq, ahora parte de Nvidia). Analizan por qué el costo marginal de servir IA no es cercano a cero como en el software, cómo bajó el costo por token, la integración entre Groq y Nvidia y si el auge de la IA es sostenible.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "IA y sociedad, ética y economía",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "inferencia (inference)",
+  "costo marginal de distribución",
+  "tokens por unidad de inteligencia",
+  "FLOPs por token",
+  "arquitectura data flow y compilador determinístico",
+  "SRAM vs HBM",
+  "prefill y decode",
+  "NVLink Fusion",
+  "razonamiento en tiempo de inferencia",
+  "agentes y harnesses",
+  "márgenes brutos de los labs",
+  "deflación tecnológica y ley de Moore",
+  "disposición a pagar por inteligencia",
+  "burbuja de IA"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Premisa: por qué el costo marginal de la IA no es cero",
+   "detalle": "Se plantea que el software tuvo costo de distribución casi nulo, pero cada usuario de apps de IA consume mucho cómputo, y se presenta el formato de la sesión.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 40
+  },
+  {
+   "inicio": "00:40",
+   "tema": "Presentación de oradores e Invest America",
+   "detalle": "Se presenta a Brad Gerstner, su trayectoria en inversiones y la iniciativa Invest America, una cuenta de inversión federal para cada recién nacido.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 40,
+   "fin_s": 324
+  },
+  {
+   "inicio": "05:24",
+   "tema": "PBI per cápita, tecnología y economía de la IA",
+   "detalle": "Gerstner muestra la historia del PBI per cápita, el peso creciente de la tecnología en el PBI global y por qué las empresas tech crecen más en ganancias por acción.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 324,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Origen de Groq y del TPU de Google",
+   "detalle": "Sunny Mudra cuenta cómo Jonathan Ross, creador del TPU en Google, fundó Groq para llevar a todo el mundo un chip de inferencia más eficiente.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 514,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Arquitectura determinística y costo en FLOPs por token",
+   "detalle": "Se explica la arquitectura data flow con compilador determinístico y que el cómputo por token crece con el tamaño del modelo y el largo de contexto.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 640,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Del preentrenamiento al razonamiento en inferencia",
+   "detalle": "Jensen Huang describe el paso del preentrenamiento al razonamiento en tiempo de inferencia, y los equipos discuten cómo eso cambió las necesidades de cómputo y la estrategia de Groq hacia la nube y las APIs.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 734,
+   "fin_s": 919
+  },
+  {
+   "inicio": "15:19",
+   "tema": "Integración Groq-Nvidia: prefill, decode y NVLink Fusion",
+   "detalle": "Se explica cómo separar prefill y decode, y cómo desagregar el decode entre funciones intensivas en cómputo y en ancho de banda de memoria, conectando chips Groq con GPUs Nvidia vía NVLink Fusion.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 919,
+   "fin_s": 1104
+  },
+  {
+   "inicio": "18:24",
+   "tema": "Cierre del acuerdo con Nvidia en 30 días",
+   "detalle": "Gerstner y Mudra relatan cómo un correo entre competidores llevó a un prototipo compartido, a un acuerdo de inversión de unos 20 mil millones de dólares y a compatibilidad de culturas de ingeniería.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1104,
+   "fin_s": 1322
+  },
+  {
+   "inicio": "22:02",
+   "tema": "Caída del costo de inferencia y sus palancas",
+   "detalle": "Se muestra que el costo de inferencia bajó entre 90% y 99%, y se analizan los factores: cadena de suministro, litografía, chips más grandes, innovación en software y crecimiento del tamaño de los modelos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1322,
+   "fin_s": 1538
+  },
+  {
+   "inicio": "25:38",
+   "tema": "Márgenes, ingresos de Anthropic y debate de burbuja",
+   "detalle": "Se explica por qué OpenAI y Anthropic tenían márgenes brutos negativos y ahora positivos, y cómo el crecimiento de ingresos de Anthropic responde a la pregunta de si la inversión en cómputo es una burbuja.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1538,
+   "fin_s": 1883
+  },
+  {
+   "inicio": "31:23",
+   "tema": "Harnesses y agentes en el trabajo diario",
+   "detalle": "Mudra describe cómo los harnesses alrededor de los modelos, como Claude Code y asistentes internos en Nvidia, multiplican el consumo de tokens al trabajar en segundo plano y de forma continua.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1883,
+   "fin_s": 2099
+  },
+  {
+   "inicio": "34:59",
+   "tema": "Pipeline de modelos y el desafío de 100x de Jensen",
+   "detalle": "Se discuten los próximos modelos entrenados en hardware Blackwell y Rubin, el reto de Jensen de mejorar 100x cada componente y el uso de IA para diseñar chips.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2099,
+   "fin_s": 2283
+  },
+  {
+   "inicio": "38:03",
+   "tema": "Fin del exponencial, distribución y contrato social",
+   "detalle": "Gerstner sostiene que los líderes del sector perciben que se acerca el fin del exponencial, y que el reto será la distribución de la riqueza, lo que lleva a defender Invest America y un nuevo contrato social.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2283,
+   "fin_s": 2470
+  },
+  {
+   "inicio": "41:10",
+   "tema": "Preguntas sobre empleo y ventaja humana",
+   "detalle": "Gerstner responde sobre el futuro del trabajo: la IA democratiza servicios como tutorías y medicina, y la ventaja humana pasa a ser EQ, liderazgo y redes frente a un IQ commoditizado.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2470,
+   "fin_s": 2685
+  },
+  {
+   "inicio": "44:45",
+   "tema": "IA en el dispositivo, Apple y limitaciones de batería",
+   "detalle": "Se debate la estrategia de Apple con modelos locales y privacidad, y se señala que un modelo de 8 mil millones de parámetros puede agotar la batería de un iPhone en unos 30 minutos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2685,
+   "fin_s": 2873
+  },
+  {
+   "inicio": "47:53",
+   "tema": "Hype de los CEOs, riesgos y sandbox de Mythos",
+   "detalle": "Gerstner discute si los CEOs exageran los riesgos, por qué Anthropic aisló Mythos en un sandbox y cómo el consorcio Project Glasswing busca corregir vulnerabilidades antes de un lanzamiento público.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2873,
+   "fin_s": 3058
+  },
+  {
+   "inicio": "50:58",
+   "tema": "Costo de entrenamiento vs inferencia y reconversión de clusters",
+   "detalle": "Se explica que el hardware usado para entrenar se reutiliza para inferencia y que las innovaciones de modelos grandes reducen costos, aunque el cómputo total siga creciendo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3058,
+   "fin_s": 3151
+  },
+  {
+   "inicio": "52:31",
+   "tema": "Modelo económico y posición competitiva de Nvidia",
+   "detalle": "Gerstner analiza la valuación de Nvidia, su crecimiento, la competencia de TPU, Trainium y Cerebras, y por qué sostiene que la demanda de cómputo sigue superando la oferta.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3151,
+   "fin_s": 3340
+  },
+  {
+   "inicio": "55:40",
+   "tema": "Cierre de la sesión y preguntas posteriores",
+   "detalle": "Se agradece a los oradores, se anuncia que habrá preguntas adicionales fuera de la sesión y se cierra el encuentro.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3340,
+   "fin_s": 3361
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

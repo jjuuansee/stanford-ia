@@ -1,0 +1,135 @@
+{
+ "resumen": "La clase es el lab del capítulo 4 de Statistical Learning con Python y arranca presentando el dataset de mercado de acciones, cuyo objetivo es predecir si el precio sube o baja. Se ajusta una regresión logística con statsmodels, se evalúa con una matriz de confusión y después se compara el error de entrenamiento con el de test usando un split temporal.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "regresión logística",
+  "GLM binomial",
+  "lag returns",
+  "matriz de confusión",
+  "accuracy",
+  "umbral de probabilidad",
+  "split temporal train/test",
+  "error de entrenamiento vs. error de test",
+  "bias-variance trade-off",
+  "LDA, QDA, Naive Bayes y KNN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del lab y del dataset de mercado",
+   "detalle": "Se introduce el capítulo 4 sobre clasificación y el objetivo de predecir la dirección del precio de una acción.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Imports y cambios en los paquetes",
+   "detalle": "Se repasan los imports de ISLP y scikit-learn y se advierte que estas librerías cambian seguido.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 32,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Errata y foro para reportar errores",
+   "detalle": "Se explica dónde reportar errores del código y dónde revisar la errata del libro.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 66,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Clasificadores de scikit-learn y patrón de fit",
+   "detalle": "Se mencionan LDA, QDA, Gaussian Naive Bayes y KNN, y se señala que el ajuste sigue el mismo patrón en sklearn.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 96,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Variables del dataset: dirección y lag returns",
+   "detalle": "Se describe la variable Direction binaria, los cinco lag returns y el volumen normalizado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 128,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Matriz de correlación y tendencia del volumen",
+   "detalle": "Se analiza la correlación entre variables y se explica que el volumen sube con el tiempo porque se opera más cada año.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 160,
+   "fin_s": 252
+  },
+  {
+   "inicio": "04:12",
+   "tema": "Regresión logística con GLM binomial",
+   "detalle": "Se ajusta una regresión logística con el GLM de statsmodels usando la familia binomial, a diferencia del OLS del capítulo 3.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 252,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Significancia de coeficientes y dificultad de predecir mercados",
+   "detalle": "Se interpretan los p-values y los coeficientes, y se concluye que ningún predictor es fuerte, lo que refleja lo difícil que es predecir el mercado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 314,
+   "fin_s": 345
+  },
+  {
+   "inicio": "05:45",
+   "tema": "Probabilidades predichas y umbral de 50%",
+   "detalle": "Se obtienen las probabilidades predichas de subida y se convierten en etiquetas usando un umbral de 0.5.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 345,
+   "fin_s": 406
+  },
+  {
+   "inicio": "06:46",
+   "tema": "Matriz de confusión y accuracy cercano al 52%",
+   "detalle": "Se arma la matriz de confusión con la función de ISLP, se calcula el accuracy y se discute que un 52% sea una ventaja en finanzas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 406,
+   "fin_s": 500
+  },
+  {
+   "inicio": "08:20",
+   "tema": "Error de entrenamiento y split temporal",
+   "detalle": "Se explica que el error de entrenamiento es optimista y se separa el dataset en train (hasta 2005) y test (período posterior) respetando el orden temporal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 500,
+   "fin_s": 596
+  },
+  {
+   "inicio": "09:56",
+   "tema": "Accuracy en test: peor que el azar",
+   "detalle": "Se evalúan las predicciones sobre el conjunto de test con un design matrix nuevo y el accuracy da cerca del 48%, apenas por debajo del azar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 596,
+   "fin_s": 628
+  },
+  {
+   "inicio": "10:28",
+   "tema": "Modelo más simple con dos lags y bias-variance",
+   "detalle": "Se prueba un modelo con solo dos lags para reducir la varianza, lo que lleva el accuracy de test a cerca del 56%.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 628,
+   "fin_s": 689
+  },
+  {
+   "inicio": "11:29",
+   "tema": "Predicciones hacia adelante con nuevos lags",
+   "detalle": "Se muestra cómo calcular probabilidades predichas para días futuros a partir de lags observados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 689,
+   "fin_s": 704
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,171 @@
+{
+ "resumen": "Clase sobre train time scaling y scaling de RL para mejorar el razonamiento matemático de los LLMs. Se recorren tres papers: STaR (bootstrap de rationales), DeepSeekMath con GRPO y DAPO, que estabiliza el RL con cadenas de razonamiento largas. Se discuten además los límites actuales: mejora el majority@K pero no el pass@K, y se sigue sin aprender bien de los fracasos.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes",
+  "Aprendizaje por refuerzo y control",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "train time scaling",
+  "STaR",
+  "rationalization",
+  "GRPO",
+  "group baseline",
+  "advantage",
+  "DAPO",
+  "asymmetric clipping",
+  "dynamic sampling",
+  "token-level loss",
+  "entropy collapse",
+  "majority@K vs pass@K",
+  "verifiable rewards"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y motivación: modelos chicos en AIME",
+   "detalle": "Se presentan los tres papers de la clase y se muestra cómo modelos pequeños con train time scaling alcanzan alta accuracy en AIME.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Ideas clave y el loop de train time scaling",
+   "detalle": "Se contrastan pre-training, fine-tuning y test time scaling, y se define train time scaling como fine-tuning sobre outputs filtrados del propio modelo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 196,
+   "fin_s": 354
+  },
+  {
+   "inicio": "05:54",
+   "tema": "o1, verifiabilidad y compute en train vs test",
+   "detalle": "Las curvas de o1 muestran mejoras al escalar ambos tipos de compute, y se discute por qué funciona sobre todo en dominios verificables.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 354,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Patrones de razonamiento en modelos thinking",
+   "detalle": "Ejemplos de problem analysis, task decomposition y self-correction en cadenas de pensamiento, y en qué dominios mejora más el win rate.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 448,
+   "fin_s": 735
+  },
+  {
+   "inicio": "12:15",
+   "tema": "Preguntas sobre balance test-time vs train-time",
+   "detalle": "Se debate el rol del verificador, el costo del test-time compute y cuándo conviene escalar train time.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 735,
+   "fin_s": 954
+  },
+  {
+   "inicio": "15:54",
+   "tema": "STaR: motivación y algoritmo",
+   "detalle": "Se explica el loop de generar rationales, filtrar las correctas, rationalization con hint de la respuesta y fine-tuning iterativo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 954,
+   "fin_s": 1269
+  },
+  {
+   "inicio": "21:09",
+   "tema": "Supuestos y limitaciones de STaR",
+   "detalle": "Discusión sobre la calidad de los rationales, la falta de filtrado en el paso de rationalization y el aprendizaje desde ejemplos negativos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1269,
+   "fin_s": 1517
+  },
+  {
+   "inicio": "25:17",
+   "tema": "Detalle de STaR y resultados experimentales",
+   "detalle": "Setup con GPT-J en GSM8K, CommonsenseQA y aritmética, con resultados que muestran más eficiencia de datos pero poca ganancia en GSM8K.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1517,
+   "fin_s": 1963
+  },
+  {
+   "inicio": "32:43",
+   "tema": "Conclusiones, variantes y debate sobre STaR",
+   "detalle": "Desafíos de evaluar rationales, comparación con distillation, y variantes como V-STaR y Quiet-STaR.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1963,
+   "fin_s": 2254
+  },
+  {
+   "inicio": "37:34",
+   "tema": "Qué limita el desempeño de STaR",
+   "detalle": "Discusión grupal sobre cómo el techo lo marca la capacidad del modelo base para razonar y rationalizar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2254,
+   "fin_s": 2451
+  },
+  {
+   "inicio": "40:51",
+   "tema": "DeepSeekMath: datos y modelo base",
+   "detalle": "Se muestra cómo partir de un modelo de código y curar datos matemáticos de Common Crawl supera entrenar con arXiv.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2451,
+   "fin_s": 2643
+  },
+  {
+   "inicio": "44:03",
+   "tema": "GRPO: RL sin critic",
+   "detalle": "Se presenta GRPO con baseline por grupo, advantage normalizado, y su comparación con PPO, rejection fine-tuning y STaR.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2643,
+   "fin_s": 2863
+  },
+  {
+   "inicio": "47:43",
+   "tema": "Distribución de rewards, KL y majority@K",
+   "detalle": "Se discute por qué hace falta variedad de rewards, el rol del término KL y que GRPO mejora consistencia (majority@K) más que pass@K.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2863,
+   "fin_s": 3202
+  },
+  {
+   "inicio": "53:22",
+   "tema": "DAPO: estabilizar RL en problemas difíciles",
+   "detalle": "Se presentan asymmetric clipping y dynamic sampling para evitar entropy collapse y mantener señal en el gradiente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3202,
+   "fin_s": 3454
+  },
+  {
+   "inicio": "57:34",
+   "tema": "Token-level loss, penalización de longitud y resultados",
+   "detalle": "Se explican el token-level loss y la penalización de respuestas truncadas, con la ablación que lleva de 30 a 50 en AIME.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3454,
+   "fin_s": 3614
+  },
+  {
+   "inicio": "1:00:14",
+   "tema": "Aprendizajes y comparación STaR, GRPO y DAPO",
+   "detalle": "Qué monitorear en RL (entropy, longitud, accuracy) y cuándo usar cada técnica, además de SFT versus RL.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3614,
+   "fin_s": 3802
+  },
+  {
+   "inicio": "1:03:22",
+   "tema": "Qué no mejoran estas técnicas y problemas abiertos",
+   "detalle": "No mejoran la capacidad fundamental ni el pass@K; se plantean verificadores, aprender de fallas y direcciones de investigación.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3802,
+   "fin_s": 4080
+  },
+  {
+   "inicio": "1:08:00",
+   "tema": "Preguntas finales sobre RL y datos",
+   "detalle": "Proporción de RL frente a pre-training en modelos frontera, exploración dentro de lo que el modelo ya sabe y suficiencia de datos para verificar.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4080,
+   "fin_s": 4359
+  }
+ ],
+ "modelo": "sonnet"
+}

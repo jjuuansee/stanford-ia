@@ -1,0 +1,121 @@
+{
+ "resumen": "Clase de Stanford CS236 (2023) sobre score-based models y modelos de difusión. Explica por qué el score matching directo falla en alta dimensión, cómo el denoising score matching y el uso de múltiples niveles de ruido (annealed Langevin dynamics) resuelven el problema, y cómo la generación pasa a ser resolver una SDE/ODE inversa en tiempo continuo, con preguntas frecuentes de la audiencia.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Score matching",
+  "Denoising score matching",
+  "Sliced score matching",
+  "Langevin dynamics",
+  "Annealed Langevin dynamics",
+  "Niveles de ruido (sigma)",
+  "Noise-conditional score network",
+  "Función de pérdida ponderada",
+  "Stochastic differential equation (SDE)",
+  "Proceso inverso en tiempo",
+  "Ecuación diferencial ordinaria y flujos normalizantes",
+  "Modelos de difusión"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de score matching y sus limitaciones",
+   "detalle": "Se recuerda que el score es un campo vectorial y que el score matching clásico no escala en alta dimensión por el término de la traza del Jacobiano.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Denoising y sliced score matching como alternativas",
+   "detalle": "Se explican las dos formas de hacer el score matching escalable: denoising score matching, que estima el score de la densidad con ruido, y sliced score matching, que usa proyecciones aleatorias.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 137,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Problemas de Langevin dynamics y el rol del ruido",
+   "detalle": "Se analizan los fallos de estimar scores en regiones de baja densidad y en variedades de baja dimensión, y cómo agregar ruido ayuda a estimarlos mejor.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 439,
+   "fin_s": 733
+  },
+  {
+   "inicio": "12:13",
+   "tema": "Dilema de la cantidad de ruido en el entrenamiento",
+   "detalle": "Se discute el compromiso entre agregar poco ruido (muestras limpias pero scores malos) y mucho ruido (scores buenos pero de una distribución equivocada), con preguntas de la audiencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 733,
+   "fin_s": 1444
+  },
+  {
+   "inicio": "24:04",
+   "tema": "Múltiples niveles de ruido y annealed Langevin dynamics",
+   "detalle": "Se presenta la idea de estimar scores de los datos con varios niveles de ruido y generar muestras bajando el ruido gradualmente con Langevin.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1444,
+   "fin_s": 1743
+  },
+  {
+   "inicio": "29:03",
+   "tema": "Red condicionada por sigma y pérdida ponderada",
+   "detalle": "Se describe una única red que recibe el nivel de ruido como entrada y se entrena con una mezcla ponderada de objetivos de denoising score matching.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1743,
+   "fin_s": 2403
+  },
+  {
+   "inicio": "40:03",
+   "tema": "Elección de los niveles de ruido y pesos",
+   "detalle": "Se definen el ruido máximo (distancia entre datos), el mínimo, la progresión geométrica entre niveles y la función de pesos lambda.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2403,
+   "fin_s": 2968
+  },
+  {
+   "inicio": "49:28",
+   "tema": "Ruido continuo y proceso de difusión hacia adelante",
+   "detalle": "Se pasa de un número finito de niveles a un índice continuo t, describiendo el proceso como una SDE que va de datos a ruido puro.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2968,
+   "fin_s": 3435
+  },
+  {
+   "inicio": "57:15",
+   "tema": "Generación resolviendo la SDE inversa",
+   "detalle": "Se muestra cómo generar muestras invirtiendo el tiempo de la SDE con el score estimado y discretizándola como en Langevin.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3435,
+   "fin_s": 3797
+  },
+  {
+   "inicio": "01:03:17",
+   "tema": "Comparación con GANs y resultados de calidad",
+   "detalle": "Se discute por qué estos modelos superan a los GANs en la práctica (inferencia costosa, entrenamiento estable) y se muestran resultados en imágenes de alta resolución.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3797,
+   "fin_s": 4573
+  },
+  {
+   "inicio": "01:16:13",
+   "tema": "Preguntas sobre memorización y overfitting",
+   "detalle": "Se responde si los modelos generan imágenes nuevas o memorizan el dataset, y se mencionan limitaciones como las manos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4573,
+   "fin_s": 4804
+  },
+  {
+   "inicio": "01:20:04",
+   "tema": "Conexión con flujos normalizantes y ODE",
+   "detalle": "Se explica que la SDE tiene una ODE equivalente con las mismas marginales, lo que la convierte en un flujo normalizante de profundidad infinita con likelihood calculable.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4804,
+   "fin_s": 5103
+  }
+ ],
+ "modelo": "haiku"
+}

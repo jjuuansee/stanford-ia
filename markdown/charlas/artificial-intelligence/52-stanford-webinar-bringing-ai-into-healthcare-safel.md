@@ -1,0 +1,40 @@
+# Stanford Webinar - Bringing AI into Healthcare Safely and Ethically
+
+**Artificial Intelligence** · Clase 52 de 58 · 54 min · [Ver en YouTube](https://www.youtube.com/watch?v=OgPYgzSk41M)
+
+## Resumen
+
+Webinar de Stanford sobre cómo llevar la IA a la salud de forma segura y ética, presentado por los docentes del programa AI and Healthcare. Recorre desde la estructura del sistema de salud de EE.UU. y los datos clínicos disponibles, hasta los fundamentos de machine learning, la evaluación de modelos, el despliegue clínico, los sesgos y la regulación.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md)
+
+**Conceptos:** Sistema de salud de EE.UU. (proveedores, pagadores, farma), Línea de tiempo del paciente, Datos clínicos y claims, Cohortes de pacientes, Estratificación de riesgo, Sensibilidad y falsos positivos, Trade-offs entre algoritmos, Evaluación de utilidad, factibilidad e impacto, Sesgo algorítmico y equidad, MINIMAR (reporte de modelos), Regulación de software como dispositivo médico (FDA), Generalización entre poblaciones, Despliegue prospectivo
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=OgPYgzSk41M) | **Presentación de oradores y bienvenida** | Se presentan los docentes del programa AI and Healthcare y sus credenciales académicas en Stanford. |
+| [01:45](https://www.youtube.com/watch?v=OgPYgzSk41M&t=105s) | **Sistema de salud de EE.UU.: actores y flujos de fondos** | Se describen proveedores, pagadores, farma, distribuidores y farmacias, y cómo circulan los fondos y los datos entre ellos. |
+| [09:31](https://www.youtube.com/watch?v=OgPYgzSk41M&t=571s) | **Línea de tiempo del paciente y tipos de datos clínicos** | Se explica la idea del registro longitudinal del paciente y los distintos tipos de datos: diagnósticos, laboratorio, medicación, notas, imágenes y señales. |
+| [12:39](https://www.youtube.com/watch?v=OgPYgzSk41M&t=759s) | **Formulación de preguntas clínicas y selección de cohortes** | Con el caso de una adolescente con lupus se muestra cómo filtrar pacientes según criterios y tiempos, trabajo que ocupa gran parte del esfuerzo antes del modelado. |
+| [14:48](https://www.youtube.com/watch?v=OgPYgzSk41M&t=888s) | **Decisiones de tratar y cómo tratar** | Se plantea que los datos sirven para decidir si tratar (estratificación de riesgo, por ejemplo de trombosis) y cómo tratar, aunque el segundo punto no se desarrolla en la clase. |
+| [15:51](https://www.youtube.com/watch?v=OgPYgzSk41M&t=951s) | **Objetivos del curso de fundamentos de ML en salud** | Se presenta el enfoque multidisciplinario del curso, que combina perspectiva clínica y de machine learning para evaluar y proponer proyectos en cada dominio. |
+| [19:29](https://www.youtube.com/watch?v=OgPYgzSk41M&t=1169s) | **Caja de herramientas: algoritmos clásicos y deep learning** | Se repasan regresión, árboles de decisión, support vector machines y deep learning, junto con los trade-offs para elegir modelo según la tarea y los datos. |
+| [21:03](https://www.youtube.com/watch?v=OgPYgzSk41M&t=1263s) | **Evaluación de modelos: sensibilidad, falsos positivos y sesgos** | Se muestra que el mejor modelo depende del contexto, comparando sensibilidad y tasa de falsos positivos, y se advierten trampas como los sesgos en los datos. |
+| [23:37](https://www.youtube.com/watch?v=OgPYgzSk41M&t=1417s) | **Evaluación más allá del rendimiento: utilidad, factibilidad e impacto** | Se propone un marco que pregunta quién recibe la salida del modelo, qué acción de mitigación se toma y si el modelo es viable de implementar en el punto de atención. |
+| [28:14](https://www.youtube.com/watch?v=OgPYgzSk41M&t=1694s) | **Sesgos, equidad algorítmica y reporte con MINIMAR** | Se describen los tipos de sesgo que pueden entrar en los datos y los modelos, algoritmos de mitigación y la importancia de reportar la información con el estándar MINIMAR. |
+| [29:16](https://www.youtube.com/watch?v=OgPYgzSk41M&t=1756s) | **Regulación de IA en salud: FDA, UE y China** | Se revisan las vías regulatorias de la FDA para software como dispositivo médico y las diferencias con la Unión Europea y China. |
+| [30:17](https://www.youtube.com/watch?v=OgPYgzSk41M&t=1817s) | **Preguntas sobre requisitos y perfil de los alumnos** | Se responde si el programa es para perfiles sin título de salud o sin experiencia en programación, y se aclara que el curso se enfoca en conceptos y no exige programar. |
+| [33:30](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2010s) | **Proyecto capstone con casos simulados** | Se explica el capstone integrador, con un caso en el que un profesional quiere desplegar un modelo y atraviesa las barreras vistas en los módulos, usando datos simulados. |
+| [34:32](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2072s) | **R o Python para el análisis de datos** | Se comparan R y Python como lenguajes para el análisis, señalando que Python es más conveniente con imágenes y texto y R con datos categóricos y numéricos. |
+| [36:08](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2168s) | **Blockchain y fuentes de datos fragmentadas** | Se aclara que blockchain todavía tiene poco uso real en salud y se plantea que, para tener el panorama completo, hay que unir datos de la historia clínica, farmacias, pagadores y pacientes. |
+| [38:16](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2296s) | **Generalización de modelos entre sistemas de salud** | Se discute que un modelo que funciona en un sistema puede no generalizar a otros por diferencias de sistemas, datos y poblaciones, aunque el fine-tuning local y los enfoques de datos compartidos ayudan. |
+| [40:52](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2452s) | **Alcance del curso: datos de claims y datos simulados** | Se aclara que el curso cubre también datos de claims además de los clínicos, y que el capstone usa datos simulados que combinan historia clínica y reclamos. |
+| [41:23](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2483s) | **Predicción cardiovascular y escalado a poblaciones diversas** | Se mencionan modelos de predicción en riesgo cardiovascular y de lesión renal aguda que llegaron al mercado, y se analiza cómo escalar un modelo a poblaciones con distinta genética, fisiología y etnia. |
+| [43:28](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2608s) | **Limpieza de datos en salud** | Se responde que el curso no cubre en profundidad la limpieza de datos, que es un tema amplio que merece una especialización propia. |
+| [43:59](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2639s) | **Enfoque en el sistema de salud de EE.UU.** | Se explica que el curso usa el sistema de EE.UU. como base por su complejidad, mencionando también diferencias con otros países y principios que se pueden generalizar. |
+| [45:32](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2732s) | **IA para rehabilitación y terapia ocupacional** | Se mencionan iniciativas de Stanford, como el Mobilize Center, que usan IA para analizar movimiento y marcha en rehabilitación. |
+| [47:06](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2826s) | **Especialidades que más se benefician: imagen y texto** | Se explica que la imagen médica (radiología, oftalmología, dermatología, ECG) se benefició primero del deep learning y que el texto y las secuencias vienen en la misma dirección. |
+| [49:43](https://www.youtube.com/watch?v=OgPYgzSk41M&t=2983s) | **Pasos para llevar un modelo a la clínica** | Se describe el camino desde la evaluación técnica hasta el despliegue: utilidad clínica, costos, uso por parte de los clínicos, despliegue silencioso y escalado. |
+| [51:15](https://www.youtube.com/watch?v=OgPYgzSk41M&t=3075s) | **Recursos, lecturas y cierre del webinar** | Se recomiendan un artículo sobre modelos predictivos útiles en la práctica y un informe de la National Academy of Medicine sobre IA en salud, y se cierra el evento con la invitación al programa. |

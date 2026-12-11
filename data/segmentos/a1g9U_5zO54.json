@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Stanford AA203 sobre policy optimization en reinforcement learning. Se deriva el policy gradient y el algoritmo REINFORCE, se analiza su alta varianza y cómo reducirla con causalidad y baselines, y se presentan los métodos actor-critic (advantage actor-critic) y su uso en AlphaGo.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "policy optimization",
+  "policy gradient",
+  "REINFORCE",
+  "log-derivative trick",
+  "varianza del estimador",
+  "reward to go",
+  "baseline",
+  "métodos on-policy",
+  "actor-critic",
+  "advantage function",
+  "A2C",
+  "AlphaGo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y panorama de la clase",
+   "detalle": "Se ubica la clase en el roadmap: tras los métodos value-based, se pasa a policy optimization con una política parametrizada explícitamente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Objetivo de RL y política parametrizada",
+   "detalle": "Se retoma la distribución de trayectorias del MDP y se plantea el objetivo de RL como optimización sobre los parámetros theta de la política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 133,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Gradient ascent y estimación por sampling",
+   "detalle": "Se motiva el uso de gradient ascent sobre el objetivo y se aproxima la esperanza con rollouts y media empírica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 352,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Derivación del policy gradient",
+   "detalle": "Con el log-derivative trick y la factorización de la trayectoria, los términos de dinámica desaparecen y queda una expresión calculable con muestras.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 583,
+   "fin_s": 1097
+  },
+  {
+   "inicio": "18:17",
+   "tema": "Algoritmo REINFORCE",
+   "detalle": "Se presenta el ciclo de muestrear trayectorias, estimar el gradiente con retornos Monte Carlo y dar un paso en el espacio de parámetros.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1097,
+   "fin_s": 1259
+  },
+  {
+   "inicio": "20:59",
+   "tema": "Intuición: maximum likelihood ponderado",
+   "detalle": "El policy gradient se interpreta como un gradiente de behavior cloning ponderado por el retorno, que formaliza el aprendizaje por prueba y error.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1259,
+   "fin_s": 1616
+  },
+  {
+   "inicio": "26:56",
+   "tema": "Alta varianza del policy gradient",
+   "detalle": "Con un ejemplo de trayectorias con retornos desplazados se muestra por qué el estimador es ruidoso y cómo eso afecta la convergencia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1616,
+   "fin_s": 1973
+  },
+  {
+   "inicio": "32:53",
+   "tema": "Reducción de varianza: causalidad",
+   "detalle": "Se usa que una acción no afecta recompensas pasadas, por lo que se suma solo el reward to go y se reduce la varianza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1973,
+   "fin_s": 2132
+  },
+  {
+   "inicio": "35:32",
+   "tema": "Baselines y prueba de ausencia de sesgo",
+   "detalle": "Se introduce el baseline para centrar los retornos y se demuestra que su esperanza es cero, así que el estimador sigue siendo insesgado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2132,
+   "fin_s": 2581
+  },
+  {
+   "inicio": "43:01",
+   "tema": "On-policy, pros y contras",
+   "detalle": "Se discute que policy gradient es on-policy y sample-inefficient, pero maneja acciones continuas y optimiza directamente el objetivo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2581,
+   "fin_s": 3020
+  },
+  {
+   "inicio": "50:20",
+   "tema": "Actor-critic: critic para el reward to go",
+   "detalle": "Se reemplaza el reward to go muestreado por una función de valor parametrizada (critic) para bajar la varianza.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3020,
+   "fin_s": 3351
+  },
+  {
+   "inicio": "55:51",
+   "tema": "Baseline de valor y advantage function",
+   "detalle": "Se muestra que el baseline V(x) es el valor esperado de Q bajo la política, lo que da la advantage function como señal de aprendizaje.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3351,
+   "fin_s": 3924
+  },
+  {
+   "inicio": "1:05:24",
+   "tema": "Preguntas sobre el critic",
+   "detalle": "Se aclara la dependencia del critic respecto de la política y cómo se ajustan sus parámetros.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3924,
+   "fin_s": 3987
+  },
+  {
+   "inicio": "1:06:27",
+   "tema": "Actor-critic vs fitted Q-learning y A2C",
+   "detalle": "Se compara con fitted Q-learning y se describe advantage actor-critic, que ajusta solo V usando Q ≈ r + V(siguiente), con targets Monte Carlo o TD.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3987,
+   "fin_s": 4418
+  },
+  {
+   "inicio": "1:13:38",
+   "tema": "Caso AlphaGo y cierre",
+   "detalle": "Se revisa AlphaGo como ejemplo de policy gradient con baseline de valor, self-play y Monte Carlo tree search, y se anticipa model-based RL.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4418,
+   "fin_s": 4818
+  }
+ ],
+ "modelo": "sonnet"
+}

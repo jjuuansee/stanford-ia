@@ -1,0 +1,170 @@
+{
+ "resumen": "Stefano, el instructor, presenta CS236 y explica la idea central de los modelos generativos profundos: si un modelo puede generar imágenes, texto, audio o video, es señal de que entiende los datos. Recorre aplicaciones en imágenes, audio, lenguaje, video, robótica y ciencia, y después describe el temario, los prerrequisitos y la evaluación del curso.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "LLMs: preentrenamiento y escalado",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Modelos generativos como distribuciones de probabilidad p(x)",
+  "Data simulators y señales de control (conditioning)",
+  "Inverse graphics",
+  "Modelos de difusión (diffusion models)",
+  "GANs (redes generativas adversarias)",
+  "Modelos autoregresivos",
+  "Modelos de flujo (flow-based models)",
+  "Modelos de variable latente y VAE",
+  "Modelos implícitos y two-sample tests",
+  "Inpainting y super-resolution",
+  "Imitation learning",
+  "Proyecto final (40% de la nota)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y entender es poder crear",
+   "detalle": "El instructor presenta el curso y la analogía de Feynman: si entendés un concepto, deberías poder generarlo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Graphics, inverse graphics y priors vs. datos",
+   "detalle": "Compara la generación por computer graphics con los modelos estadísticos basados en datos y el espectro entre priors y datos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 323,
+   "fin_s": 555
+  },
+  {
+   "inicio": "09:15",
+   "tema": "Modelos generativos como distribuciones de probabilidad",
+   "detalle": "Define el modelo como una distribución p(x) que se entrena con datos, se muestrea para generar y funciona como simulador controlable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 555,
+   "fin_s": 777
+  },
+  {
+   "inicio": "12:57",
+   "tema": "Control por señales, medicina y detección de outliers",
+   "detalle": "Muestra cómo controlar el generador con bocetos, captions o mediciones de CT, y cómo la probabilidad sirve para detectar entradas anómalas o adversarias.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 777,
+   "fin_s": 963
+  },
+  {
+   "inicio": "16:03",
+   "tema": "Evolución de GANs y difusión en imágenes",
+   "detalle": "Recorre el progreso de las GANs a los modelos de difusión y cómo estos impulsan sistemas de text-to-image como Stable Diffusion y DALL-E.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 963,
+   "fin_s": 1280
+  },
+  {
+   "inicio": "21:20",
+   "tema": "Problemas inversos: inpainting, super-resolution y edición",
+   "detalle": "Explica cómo los modelos resuelven colorización, super-resolution, inpainting y edición de imágenes guiada por texto o bocetos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1280,
+   "fin_s": 1564
+  },
+  {
+   "inicio": "26:04",
+   "tema": "Audio y speech: WaveNet y text-to-speech",
+   "detalle": "Compara WaveNet con sistemas recientes de text-to-speech y muestra super-resolution aplicada a audio.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1564,
+   "fin_s": 1693
+  },
+  {
+   "inicio": "28:13",
+   "tema": "Lenguaje, LLMs, traducción y generación de código",
+   "detalle": "Muestra modelos de lenguaje que completan texto, responden consultas y generan código y traducciones automáticas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1693,
+   "fin_s": 2009
+  },
+  {
+   "inicio": "33:29",
+   "tema": "Generación de video a partir de texto",
+   "detalle": "Muestra ejemplos de video generado desde captions o imágenes semilla, junto con sus limitaciones actuales de duración y coherencia.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2009,
+   "fin_s": 2304
+  },
+  {
+   "inicio": "38:24",
+   "tema": "Robótica y diseño científico de moléculas y proteínas",
+   "detalle": "Explica el uso de imitation learning para generar trayectorias de acciones y de modelos generativos para diseñar fármacos, proteínas y catalizadores.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2304,
+   "fin_s": 2492
+  },
+  {
+   "inicio": "41:32",
+   "tema": "Otras modalidades 3D y riesgo de deepfakes",
+   "detalle": "Menciona la generación de objetos 3D y advierte sobre los deepfakes y el potencial de uso indebido de estos sistemas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2492,
+   "fin_s": 2585
+  },
+  {
+   "inicio": "43:05",
+   "tema": "Enfoque del curso: representación, aprendizaje e inferencia",
+   "detalle": "Plantea las tres ideas clave: representar distribuciones con muchas variables, aprender comparando con los datos e inferir muestras eficientemente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2585,
+   "fin_s": 2870
+  },
+  {
+   "inicio": "47:50",
+   "tema": "Familias de modelos: autoregresivos, flujos, VAE, GAN y difusión",
+   "detalle": "Presenta el temario por familias: modelos con likelihood explícita, variables latentes, modelos implícitos como GANs y modelos basados en energía y difusión.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2870,
+   "fin_s": 3026
+  },
+  {
+   "inicio": "50:26",
+   "tema": "Prerrequisitos: probabilidad, cálculo y PyTorch",
+   "detalle": "Indica los conocimientos previos necesarios, como probabilidad, cálculo, álgebra lineal, gradient descent y Python con PyTorch.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3026,
+   "fin_s": 3117
+  },
+  {
+   "inicio": "51:57",
+   "tema": "Recursos del curso, notas y equipo docente",
+   "detalle": "Aclara que no hay libro de texto, que existen notas de clase y un sitio web en actualización, y que el equipo de TAs atiende por office hours y por Ed.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3117,
+   "fin_s": 3186
+  },
+  {
+   "inicio": "53:06",
+   "tema": "Evaluación: homeworks, midterm y peso del proyecto",
+   "detalle": "Detalla tres homeworks de 15% cada uno, un midterm presencial y un proyecto que vale 40% de la nota.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3186,
+   "fin_s": 3248
+  },
+  {
+   "inicio": "54:08",
+   "tema": "Proyecto final: hitos, formato y tipos de trabajo",
+   "detalle": "Describe los hitos del proyecto (propuesta, informe de avance, poster y reporte final), el trabajo en grupos de hasta tres personas y tres tipos típicos de proyecto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3248,
+   "fin_s": 3375
+  },
+  {
+   "inicio": "56:15",
+   "tema": "Sugerencias de proyectos, cloud credits y cierre",
+   "detalle": "Anuncia proyectos sugeridos por TAs y profesores, cupones de Google Cloud, ejemplos de años anteriores y el inicio de la próxima clase sobre autoregresivos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3375,
+   "fin_s": 3448
+  }
+ ],
+ "modelo": "haiku"
+}

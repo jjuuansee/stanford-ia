@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase introduce las redes neuronales para grafos (GNNs) como una generalización de las redes profundas. Explica por qué las matrices de adyacencia no sirven directamente como entrada, cómo el vecindario de cada nodo define su computation graph y cómo se agregan mensajes entre capas. Cierra con el entrenamiento supervisado y no supervisado, y con la capacidad inductiva de estos modelos para trabajar con nodos y grafos nuevos.",
+ "temas": [
+  "Grafos y GNNs",
+  "Optimización y entrenamiento",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Graph neural networks (GNN)",
+  "Matriz de adyacencia",
+  "Node features y one-hot encodings",
+  "Computation graph por nodo",
+  "Neighborhood aggregation",
+  "Invarianza a permutación",
+  "Embeddings por capa (hops)",
+  "Parámetros compartidos W y B",
+  "Multiplicación matricial D^-1 A H",
+  "Pérdida de entropía cruzada",
+  "Entrenamiento no supervisado con random walks",
+  "Capacidad inductiva"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a deep learning para grafos",
+   "detalle": "Se presenta el objetivo de generalizar redes neuronales a grafos y el temario de la clase.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 72
+  },
+  {
+   "inicio": "01:12",
+   "tema": "Planteo del problema: grafo, features y vecinos",
+   "detalle": "Se define el grafo con matriz de adyacencia, los node features (con ejemplos) y la notación N(v) de vecinos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 72,
+   "fin_s": 171
+  },
+  {
+   "inicio": "02:51",
+   "tema": "Enfoque ingenuo y sus problemas",
+   "detalle": "Se explica por qué meter la matriz de adyacencia en una red densa falla por cantidad de parámetros, tamaño variable y dependencia del orden de los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 171,
+   "fin_s": 297
+  },
+  {
+   "inicio": "04:57",
+   "tema": "Inspiración en convoluciones de CNNs",
+   "detalle": "Se compara la ventana deslizante de las CNNs con la idea de agregar información de los vecinos en un grafo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 297,
+   "fin_s": 524
+  },
+  {
+   "inicio": "08:44",
+   "tema": "El vecindario define la arquitectura de la red",
+   "detalle": "Se introduce la idea de que la estructura alrededor de un nodo determina su computation graph, en dos pasos: construirlo y propagar información.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 524,
+   "fin_s": 622
+  },
+  {
+   "inicio": "10:22",
+   "tema": "Ejemplo de computation graphs por nodo",
+   "detalle": "Con un grafo de seis nodos se muestra cómo el nodo A y otros nodos generan redes de distinta forma según sus vecinos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 622,
+   "fin_s": 875
+  },
+  {
+   "inicio": "14:35",
+   "tema": "Profundidad del modelo y embeddings por capa",
+   "detalle": "Se explica que el embedding de capa 0 son los features, que cada capa corresponde a un hop y que no hace falta correr hasta convergencia.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 875,
+   "fin_s": 999
+  },
+  {
+   "inicio": "16:39",
+   "tema": "Agregación vecinal e invarianza a permutación",
+   "detalle": "Se explica que el operador de agregación debe ser invariante al orden de los vecinos, y que la diferencia entre arquitecturas está en cómo se agrega.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 999,
+   "fin_s": 1152
+  },
+  {
+   "inicio": "19:12",
+   "tema": "Agregación por promedio con transformación no lineal",
+   "detalle": "Se presenta la ecuación de la capa: promedio de embeddings vecinos, transformación con matrices y no linealidad, sumada al propio embedding.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1152,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "Parámetros compartidos y forma matricial",
+   "detalle": "Se aclara que las matrices W y B se comparten entre nodos y se muestra cómo escribir la agregación como producto de matrices, con multiplicación dispersa eficiente.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1381,
+   "fin_s": 1670
+  },
+  {
+   "inicio": "27:50",
+   "tema": "Entrenamiento no supervisado con random walks",
+   "detalle": "Se define la pérdida no supervisada usando similitud por random walks y producto punto entre embeddings.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1670,
+   "fin_s": 1794
+  },
+  {
+   "inicio": "29:54",
+   "tema": "Entrenamiento supervisado y entropía cruzada",
+   "detalle": "Se muestra cómo predecir etiquetas de nodos (por ejemplo, tóxico o seguro) y se explica la pérdida de entropía cruzada binaria.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1794,
+   "fin_s": 1957
+  },
+  {
+   "inicio": "32:37",
+   "tema": "Procedimiento de entrenamiento por batches",
+   "detalle": "Se resume el pipeline: definir agregación, elegir la función de pérdida y entrenar sobre batches de nodos con sus computation graphs.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1957,
+   "fin_s": 2022
+  },
+  {
+   "inicio": "33:42",
+   "tema": "Capacidad inductiva y transferencia entre grafos",
+   "detalle": "Se explica que el modelo genera embeddings para nodos no vistos y que puede entrenarse en un grafo y aplicarse a otro sin reentrenar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2022,
+   "fin_s": 2083
+  },
+  {
+   "inicio": "34:43",
+   "tema": "Resumen de la clase y adelanto de GraphSAGE",
+   "detalle": "Se resumen los embeddings por agregación de vecinos y se anticipa que la próxima clase verá GraphSAGE con distintos tipos de agregación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2083,
+   "fin_s": 2141
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

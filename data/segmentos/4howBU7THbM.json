@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS231N sobre self-supervised learning en visión por computadora. Se explica cómo entrenar encoders sin etiquetas manuales mediante pretext tasks (rotación, jigsaw, inpainting, colorización, masked autoencoders) y se introduce contrastive learning con la loss InfoNCE y frameworks como SimCLR y MoCo.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Meta-learning, multitarea y transfer",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "Self-supervised learning",
+  "Pretext task",
+  "Downstream task",
+  "Linear probing",
+  "Predicción de rotación",
+  "Jigsaw puzzle",
+  "Inpainting",
+  "Colorización",
+  "Masked autoencoders (MAE)",
+  "Contrastive learning",
+  "InfoNCE loss",
+  "SimCLR y MoCo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y motivación: el costo de las etiquetas",
+   "detalle": "Se repasan las clases anteriores y se plantea que las features de las redes son buenas representaciones, pero entrenarlas a escala requiere muchísimo etiquetado manual.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 0,
+   "fin_s": 269
+  },
+  {
+   "inicio": "04:29",
+   "tema": "Idea general de self-supervised learning",
+   "detalle": "Se define el esquema pretext task más downstream task: se entrena un encoder sin etiquetas y luego se transfiere agregando una capa liviana para la tarea de interés.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 269,
+   "fin_s": 517
+  },
+  {
+   "inicio": "08:37",
+   "tema": "Ejemplos de pretext tasks y cómo evaluarlas",
+   "detalle": "Se presentan rotación, jigsaw, completar imágenes y colorización, y se discute cómo evaluar con la calidad de representaciones, t-SNE y el rendimiento en la tarea downstream.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 517,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Self-supervised en LLMs, robótica y agenda",
+   "detalle": "Se muestra el pipeline de rotación con capas FC y se remarca que el mismo paradigma sustenta a los LLMs, el habla y la robótica, antes de pasar a la agenda de la clase.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 741,
+   "fin_s": 936
+  },
+  {
+   "inicio": "15:36",
+   "tema": "Predicción de rotaciones y resultados",
+   "detalle": "Se explica la tarea de clasificar cuatro ángulos de rotación y se muestran resultados en CIFAR10 y PASCAL VOC frente a inicialización aleatoria y pre-training supervisado.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 936,
+   "fin_s": 1293
+  },
+  {
+   "inicio": "21:33",
+   "tema": "Atención de los modelos y patches con jigsaw",
+   "detalle": "Se comparan los mapas de atención de modelos supervisados y self-supervised, y se pasa a predecir la posición de patches y a resolver jigsaw con 64 permutaciones.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1293,
+   "fin_s": 1590
+  },
+  {
+   "inicio": "26:30",
+   "tema": "Inpainting con reconstruction loss",
+   "detalle": "Se describe la tarea de reconstruir regiones enmascaradas con un encoder-decoder, calculando la loss solo sobre el área enmascarada y sumando una loss adversarial.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1590,
+   "fin_s": 1884
+  },
+  {
+   "inicio": "31:24",
+   "tema": "Colorización y split-brain autoencoder",
+   "detalle": "Se explica predecir los canales A y B del espacio LAB a partir de la luminosidad, y su generalización al split-brain autoencoder y a datos RGB-D.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1884,
+   "fin_s": 2175
+  },
+  {
+   "inicio": "36:15",
+   "tema": "Colorización de video y tracking",
+   "detalle": "Se muestra cómo colorizar video usando un frame de referencia y attention entre píxeles, lo que permite aprender a trackear objetos sin etiquetas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2175,
+   "fin_s": 2463
+  },
+  {
+   "inicio": "41:03",
+   "tema": "Preguntas sobre encoder, decoder y permutaciones",
+   "detalle": "Se responden dudas sobre cómo se entrena el encoder con las labels del pretext task, la relación entre encoder y decoder y la elección de 64 permutaciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2463,
+   "fin_s": 2747
+  },
+  {
+   "inicio": "45:47",
+   "tema": "Masked Autoencoders (MAE)",
+   "detalle": "Se detalla MAE: un ViT encoder que ve solo el 25% de los patches, mask tokens compartidos, un decoder y loss MSE sobre los patches enmascarados.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2747,
+   "fin_s": 3076
+  },
+  {
+   "inicio": "51:16",
+   "tema": "Linear probing, fine-tuning y ablaciones de MAE",
+   "detalle": "Se distingue linear probing de full fine-tuning y se revisan ablaciones como el masking ratio de 75% y el muestreo aleatorio, con MAE superando a Dino y MoCo v3.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3076,
+   "fin_s": 3268
+  },
+  {
+   "inicio": "54:28",
+   "tema": "Límites de las pretext tasks y preguntas",
+   "detalle": "Se resume que cada pretext task aprende features poco generales y se responden preguntas sobre split-brain y sobre cómo los tokens llegan al decoder en MAE.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3268,
+   "fin_s": 3492
+  },
+  {
+   "inicio": "58:12",
+   "tema": "Contrastive learning y loss InfoNCE",
+   "detalle": "Se plantea atraer muestras positivas y repeler negativas, se formula la loss InfoNCE como cross entropy sobre scores y se la vincula con una cota inferior de la información mutua.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3492,
+   "fin_s": 3943
+  },
+  {
+   "inicio": "1:05:43",
+   "tema": "SimCLR y decisiones de diseño",
+   "detalle": "Se describe SimCLR con dos augmentations por imagen, la projection head y la necesidad de batches grandes, con resultados cercanos al aprendizaje supervisado.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3943,
+   "fin_s": 4273
+  },
+  {
+   "inicio": "1:11:13",
+   "tema": "MoCo, CPC y DINO",
+   "detalle": "Se presenta MoCo con su cola de negativos y su momentum encoder, la mejora de MoCo v2 y se menciona CPC, MoCo v3 y DINO con arquitectura student-teacher.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4273,
+   "fin_s": 4482
+  }
+ ],
+ "modelo": "sonnet"
+}

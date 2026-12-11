@@ -1,0 +1,217 @@
+{
+ "resumen": "Chris Potts, profesor de Stanford, hace un repaso de la era actual de NLU y los grandes modelos de lenguaje, desde el impacto del escalado y el in-context learning hasta cómo funcionan los Transformers y el preentrenamiento. Luego se enfoca en retrieval augmented in-context learning (RAG) como un espacio abierto de investigación y cierra con predicciones, preguntas de la audiencia y recomendaciones para quienes quieren contribuir.",
+ "temas": [
+  "RAG y recuperación de información",
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "in-context learning",
+  "retrieval augmented generation (RAG)",
+  "self-supervision",
+  "Transformer y attention",
+  "escalado de parámetros",
+  "habilidades emergentes",
+  "saturación de benchmarks",
+  "RLHF y feedback humano",
+  "chain of thought",
+  "procedencia y trazabilidad de respuestas",
+  "DSP (demonstrate-search-predict)",
+  "The Last Mile problem"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y del curso CS224U",
+   "detalle": "La moderadora presenta a Chris Potts y su curso de comprensión del lenguaje natural, con links para inscribirse.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 72
+  },
+  {
+   "inicio": "01:12",
+   "tema": "La era dorada de la comprensión del lenguaje natural",
+   "detalle": "Potts reflexiona sobre cómo cambió el campo desde 2012 y muestra la variedad de modelos accesibles hoy, como DALL-E 2, Copilot, Whisper y GPT-3.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 72,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Demo adversarial con tamarinos: DaVinci 2 vs. DaVinci 3",
+   "detalle": "Se compara cómo DaVinci 2 se confunde con una pregunta absurda y DaVinci 3 responde de forma sensata, mostrando progreso en robustez.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 230,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Benchmarks que se saturan cada vez más rápido",
+   "detalle": "Repaso de MNIST, Switchboard, ImageNet, SQuAD y GLUE, que alcanzaron el nivel humano en tiempos cada vez menores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 323,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Habilidades emergentes y crecimiento de parámetros",
+   "detalle": "Se muestran tareas que aparecen de golpe al superar cierto tamaño de modelo y la evolución desde 100 millones hasta más de 500 mil millones de parámetros.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 450,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Cómo contribuir a NLU sin recursos masivos",
+   "detalle": "Potts propone cuatro líneas de trabajo (RAG, benchmarks, el last mile y explicabilidad) y elige RAG e in-context learning como tema central.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 605,
+   "fin_s": 793
+  },
+  {
+   "inicio": "13:13",
+   "tema": "In-context learning frente a la supervisión tradicional",
+   "detalle": "Se explica cómo GPT-3 aprende una tarea desde ejemplos en el prompt, en contraste con entrenar un modelo custom por cada problema.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 793,
+   "fin_s": 1010
+  },
+  {
+   "inicio": "16:50",
+   "tema": "Transformer, attention y por qué funciona",
+   "detalle": "Repaso de la arquitectura Transformer, con embeddings, positional encodings y attention como núcleo, y la pregunta abierta sobre por qué funciona tan bien.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1010,
+   "fin_s": 1104
+  },
+  {
+   "inicio": "18:24",
+   "tema": "Autosupervisión y preentrenamiento a gran escala",
+   "detalle": "Se describe el aprendizaje por co-ocurrencias de símbolos y la historia de word2vec, GloVe, ELMo, BERT, GPT y GPT-3, con la liberación de parámetros como factor clave.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1104,
+   "fin_s": 1263
+  },
+  {
+   "inicio": "21:03",
+   "tema": "El rol del feedback humano en los modelos InstructGPT",
+   "detalle": "Se explica el fine-tuning con supervisión humana y el paso posterior de ranking de salidas con un aprendizaje por refuerzo liviano.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1263,
+   "fin_s": 1389
+  },
+  {
+   "inicio": "23:09",
+   "tema": "Prompting paso a paso y chain of thought",
+   "detalle": "Con el ejemplo de la negación, se muestra cómo diseñar prompts con razonamiento explícito y por qué esto funciona como una forma liviana de programar IA.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1389,
+   "fin_s": 1513
+  },
+  {
+   "inicio": "25:13",
+   "tema": "Búsqueda con LLMs y question answering abierta",
+   "detalle": "Se pasa de la QA extractiva con passage dado a la QA abierta que depende de un retriever, y se revisa el impacto de los LLM en los buscadores.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1513,
+   "fin_s": 1697
+  },
+  {
+   "inicio": "28:17",
+   "tema": "Riesgos de 'LLMs para todo' y el contrato de confianza",
+   "detalle": "Se analizan los problemas de eficiencia, actualización y procedencia de los modelos opacos, ilustrados con la pregunta sobre pegar alitas en las gorras de béisbol.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1697,
+   "fin_s": 1945
+  },
+  {
+   "inicio": "32:25",
+   "tema": "Arquitectura RAG y sus ventajas",
+   "detalle": "Se describe el pipeline de encoder de consultas, índice de documentos y generador-lector, y cómo mejora la actualizabilidad y la trazabilidad.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1945,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Diseño de sistemas con prompts y message passing",
+   "detalle": "Se presenta el espacio de diseño donde retriever y LLM se comunican en lenguaje natural, incluyendo demostraciones, reescritura de consultas y el framework DSP con sus resultados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2100,
+   "fin_s": 2503
+  },
+  {
+   "inicio": "41:43",
+   "tema": "Bake-offs del curso y few-shot open QA con ColBERT",
+   "detalle": "Se describen las competencias del curso y el último bake-off, en el que los estudiantes trabajan en RAG con ColBERT.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2503,
+   "fin_s": 2566
+  },
+  {
+   "inicio": "42:46",
+   "tema": "Los datasets como recurso fundamental del progreso",
+   "detalle": "Potts sostiene que crear benchmarks nuevos y más difíciles es lo más importante y advierte sobre la contaminación de los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2566,
+   "fin_s": 2629
+  },
+  {
+   "inicio": "43:49",
+   "tema": "Explicabilidad fiel y garantías analíticas",
+   "detalle": "Se argumenta que hacen falta explicaciones interpretables y fieles del comportamiento de los modelos como base para cualquier avance responsable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2629,
+   "fin_s": 2693
+  },
+  {
+   "inicio": "44:53",
+   "tema": "El last mile: accesibilidad de imágenes para usuarios ciegos",
+   "detalle": "El último 5% de desarrollo, ilustrado con la generación de descripciones de imágenes para personas ciegas o con baja visión, requiere HCI, lingüística y expertos de dominio.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2693,
+   "fin_s": 2788
+  },
+  {
+   "inicio": "46:28",
+   "tema": "Predicciones para los próximos años y autocrítica",
+   "detalle": "Potts repasa sus predicciones de 2020 sobre industrias, asistentes y mal uso de la IA, y reconoce que no anticipó el auge de los modelos de imagen.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2788,
+   "fin_s": 2976
+  },
+  {
+   "inicio": "49:36",
+   "tema": "Preguntas de la audiencia: costo energético y centralización",
+   "detalle": "Se discute el impacto ambiental del entrenamiento y servicio de modelos grandes frente al beneficio de usar componentes congelados compartidos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2976,
+   "fin_s": 3129
+  },
+  {
+   "inicio": "52:09",
+   "tema": "Confiabilidad de los modelos frente a los humanos",
+   "detalle": "Potts plantea que los estándares de confiabilidad para la IA deberían ser más altos que para las personas, porque sus errores se amplifican a toda la población.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3129,
+   "fin_s": 3221
+  },
+  {
+   "inicio": "53:41",
+   "tema": "Creatividad, innovación y el riesgo de entrenar con output propio",
+   "detalle": "Se debate si los LLM pueden generar ciencia nueva y se advierte sobre el riesgo de un ciclo en el que los modelos se entrenan con su propia salida.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3221,
+   "fin_s": 3345
+  },
+  {
+   "inicio": "55:45",
+   "tema": "Recomendaciones finales y cierre del webinar",
+   "detalle": "Potts aconseja combinar la experiencia de dominio con las técnicas del curso, y la moderadora cierra el evento pidiendo sugerencias por encuesta.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3345,
+   "fin_s": 3473
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

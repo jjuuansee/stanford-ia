@@ -1,0 +1,121 @@
+{
+ "resumen": "Clase de Stanford CS336 sobre modelos multimodales, centrada en cómo incorporar imágenes a un transformer. Se recorren CLIP y SigLIP como encoders de visión, las familias de VLMs LLaVA y Qwen (con dynamic resolution, M-RoPE y DeepStack) y el enfoque alternativo de Chameleon que discretiza todo con VQ-VAE.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Transformers y atención",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "omni model",
+  "tokenización de imágenes",
+  "CLIP (contrastive loss)",
+  "Vision Transformer (ViT)",
+  "SigLIP (sigmoid loss)",
+  "adapter / projector",
+  "LLaVA",
+  "AnyRes / dynamic resolution",
+  "M-RoPE",
+  "DeepStack",
+  "Chameleon",
+  "VQ-VAE"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: hacia modelos omni",
+   "detalle": "Se plantea que el mundo es multimodal y que el objetivo es un omni model, y que los transformers requieren convertir imágenes y audio en tokens discretos o continuos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "CLIP: objetivo contrastivo y datos",
+   "detalle": "Se explica el entrenamiento de CLIP con pares imagen-texto, la pérdida contrastiva sobre la matriz de similitudes, los datos (400M, LAION-5B) y el preprocesamiento.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 257,
+   "fin_s": 749
+  },
+  {
+   "inicio": "12:29",
+   "tema": "Vision Transformer y text encoder de CLIP",
+   "detalle": "Se describe el ViT con patches, positional embeddings y attention pooling, junto con el encoder de texto estilo GPT-2.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 749,
+   "fin_s": 1034
+  },
+  {
+   "inicio": "17:14",
+   "tema": "Resultados zero-shot y límites de CLIP",
+   "detalle": "CLIP supera a un ResNet supervisado en ImageNet de forma zero-shot; se discuten el ruido de los datos y la comparación con predecir texto, además de la dependencia de batches enormes.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1034,
+   "fin_s": 1362
+  },
+  {
+   "inicio": "22:42",
+   "tema": "SigLIP: pérdida sigmoide y eficiencia",
+   "detalle": "SigLIP reemplaza el softmax por clasificación binaria por par, lo que permite paralelizar mejor, desacoplar el batch size de la pérdida y entrenar con menos cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1362,
+   "fin_s": 1706
+  },
+  {
+   "inicio": "28:26",
+   "tema": "Receta de VLMs y LLaVA",
+   "detalle": "Se arma un VLM conectando un vision encoder con un LLM mediante una proyección, con datos sintéticos generados por GPT-4 y entrenamiento en dos etapas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1706,
+   "fin_s": 2125
+  },
+  {
+   "inicio": "35:25",
+   "tema": "LLaVA OneVision: AnyRes y multi-imagen/video",
+   "detalle": "Se introduce AnyRes para manejar alta resolución, el manejo de imágenes múltiples y video, el curado de datos y la transferencia entre modalidades.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2125,
+   "fin_s": 2771
+  },
+  {
+   "inicio": "46:11",
+   "tema": "Qwen-VL y Qwen2-VL: resolución dinámica y M-RoPE",
+   "detalle": "Se recorre la evolución de Qwen-VL hacia dynamic resolution y rotary embeddings multimodales en tres dimensiones (alto, ancho, tiempo).",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2771,
+   "fin_s": 3161
+  },
+  {
+   "inicio": "52:41",
+   "tema": "Qwen3-VL: DeepStack, timestamps y contexto largo",
+   "detalle": "Qwen3-VL añade SigLIP-2, interleaved M-RoPE, timestamps explícitos, loss normalizada por raíz de longitud, DeepStack y entrenamiento a 256K de contexto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3161,
+   "fin_s": 3594
+  },
+  {
+   "inicio": "59:54",
+   "tema": "Preguntas: generación, sistemas y tamaño del encoder",
+   "detalle": "Se discuten por qué estos modelos solo generan texto, los costos de sistemas y data loading en video, el balance de tokens y el tamaño reducido del vision encoder.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3594,
+   "fin_s": 4033
+  },
+  {
+   "inicio": "1:07:13",
+   "tema": "Chameleon: todo como tokens discretos",
+   "detalle": "Se presenta el enfoque de mapear imágenes a tokens discretos con VQ-VAE para entrenar un único modelo que entiende y genera texto e imágenes intercaladas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4033,
+   "fin_s": 4483
+  },
+  {
+   "inicio": "1:14:43",
+   "tema": "Reflexiones finales sobre multimodalidad",
+   "detalle": "Se resumen los desafíos: encoders continuos para entender, difusión para generar, balance entre modalidades y la vigencia de CLIP y transformers.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4483,
+   "fin_s": 4660
+  }
+ ],
+ "modelo": "sonnet"
+}

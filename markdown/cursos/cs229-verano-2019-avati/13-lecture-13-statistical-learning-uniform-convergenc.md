@@ -1,0 +1,35 @@
+# Lecture 13-Statistical Learning Uniform Convergence
+
+**CS229 — Machine Learning (Verano 2019 (Avati))** · Clase 13 de 23 · 1 h 55 min · [Ver en YouTube](https://www.youtube.com/watch?v=AbhV49lfaWw)
+
+## Resumen
+
+La clase trata el trade-off entre sesgo y varianza, y el rol de la regularización y de la clase de hipótesis en ese equilibrio. Primero repasa la descomposición del error en estadística clásica y en predicción, y muestra con regresión lineal L2 cómo lambda afecta ambas componentes. Después introduce la teoría estadística del aprendizaje, con uniform convergence y una cota del exceso de riesgo.
+
+**Temas:** [Fundamentos de ML](../../temas/fundamentos-de-ml.md) · [Teoría del aprendizaje](../../temas/teoria-del-aprendizaje.md) · [Regresión y clasificación](../../temas/regresion-y-clasificacion.md) · [Probabilidad, estadística y matemática](../../temas/probabilidad-estadistica-y-matematica.md)
+
+**Conceptos:** trade-off sesgo-varianza, error irreducible, estimador y distribución muestral, regularización L2 (ridge), estimación MAP y prior gaussiano, prior de Laplace y Lasso, validación cruzada, riesgo verdadero vs. riesgo empírico, uniform convergence, error de aproximación, exceso de riesgo (estimation error), clase de hipótesis finita
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=AbhV49lfaWw) | **Objetivos de la clase: bias-varianza y regularización** | Se presentan los temas del día: el trade-off sesgo-varianza, el rol de la regularización y el de la clase de hipótesis. |
+| [01:38](https://www.youtube.com/watch?v=AbhV49lfaWw&t=98s) | **Repaso: sesgo y varianza de un estimador** | Se recuerda que el estimador theta hat es una variable aleatoria, que su distribución muestral define sesgo y varianza y cómo se visualiza. |
+| [04:47](https://www.youtube.com/watch?v=AbhV49lfaWw&t=287s) | **Sesgo y varianza en problemas de predicción** | Se traslada la idea a predicciones f hat n sobre un x nuevo y se descompone el error cuadrático medio en error irreducible, sesgo al cuadrado y varianza. |
+| [11:46](https://www.youtube.com/watch?v=AbhV49lfaWw&t=706s) | **Motivación de la regularización** | Se explica que penalizar valores grandes de theta evita hipótesis muy oscilantes, y se agrega el término de regularización a la función de costo. |
+| [13:23](https://www.youtube.com/watch?v=AbhV49lfaWw&t=803s) | **Interpretación bayesiana: MAP, prior gaussiano y Laplace** | Se muestra que la regularización equivale a estimar el MAP con un prior: gaussiano da penalización L2 y Laplace da L1, que lleva a parámetros dispersos (Lasso). Se responden preguntas sobre esta derivación. |
+| [23:32](https://www.youtube.com/watch?v=AbhV49lfaWw&t=1412s) | **Regresión lineal L2: sesgo y varianza de theta hat** | Se obtiene la solución cerrada con lambda I y se usa la eigendescomposición de X transpose X para mostrar que el estimador queda sesgado y que la varianza se reduce con lambda. |
+| [30:21](https://www.youtube.com/watch?v=AbhV49lfaWw&t=1821s) | **Trade-off de lambda: sesgo sube y varianza baja** | Se analiza que, al aumentar lambda, la esperanza de theta hat se contrae hacia cero (más sesgo) y la covarianza se achica (menos varianza), y se discute la intuición geométrica. |
+| [39:07](https://www.youtube.com/watch?v=AbhV49lfaWw&t=2347s) | **Sesgo y varianza de la predicción con L2** | Se relaciona el sesgo y la varianza del predictor con los del estimador mediante x star, y se concluye que el efecto de lambda es el mismo en ambos casos. |
+| [45:31](https://www.youtube.com/watch?v=AbhV49lfaWw&t=2731s) | **Minimizar el error de generalización y elegir lambda** | Se resumen las tres componentes del error y se explica por qué no se puede minimizar analíticamente: f(x star) es desconocida. Por eso se elige lambda con un conjunto de validación. |
+| [49:48](https://www.youtube.com/watch?v=AbhV49lfaWw&t=2988s) | **Heurística de diagnóstico: error de entrenamiento y brecha** | Se propone usar el error de entrenamiento como estimación del sesgo y la brecha entre validación y entrenamiento como estimación de la varianza, y se decide qué atacar según cuál sea mayor (más modelo o más datos y regularización). |
+| [59:40](https://www.youtube.com/watch?v=AbhV49lfaWw&t=3580s) | **Teoría estadística del aprendizaje: supuestos y riesgo** | Se introduce el marco de la teoría: datos i.i.d. de la misma distribución en entrenamiento y test, y las definiciones de riesgo de una hipótesis y de riesgo empírico. |
+| [1:06:39](https://www.youtube.com/watch?v=AbhV49lfaWw&t=3999s) | **Brecha entre riesgo verdadero y empírico; clase de hipótesis** | Se plantean las preguntas centrales (cuánto se parece el error de entrenamiento al de generalización y qué tan lejos está del mejor posible), se define la clase H, el error irreducible y el error de aproximación. |
+| [1:17:58](https://www.youtube.com/watch?v=AbhV49lfaWw&t=4678s) | **Exceso de riesgo: error de estimación y descomposición** | Se define el excess risk entre h hat (el minimizador del riesgo empírico) y h star (el mejor de la clase) como el error de estimación, causado por tener un dataset finito. |
+| [1:22:01](https://www.youtube.com/watch?v=AbhV49lfaWw&t=4921s) | **Uniform convergence: idea y forma de la cota** | Se presenta el template de uniform convergence: con probabilidad al menos 1 menos delta, la diferencia entre riesgo verdadero y empírico es menor que gamma para toda h, y gamma depende de n, delta y la clase H. |
+| [1:32:17](https://www.youtube.com/watch?v=AbhV49lfaWw&t=5537s) | **Cota de exceso de riesgo y su demostración con 2 gamma** | Se demuestra que el exceso de riesgo es menor o igual a 2 gamma usando uniform convergence en h hat y en h star, y la minimización empírica de riesgo. |
+| [1:42:34](https://www.youtube.com/watch?v=AbhV49lfaWw&t=6154s) | **Preguntas sobre la cota y clases de hipótesis infinitas** | Se aclara que el riesgo empírico de h star puede quedar por encima o por debajo del de h hat, y se responde qué pasa con clases infinitas como las redes neuronales. |
+| [1:46:48](https://www.youtube.com/watch?v=AbhV49lfaWw&t=6408s) | **Clase finita de hipótesis y gamma con log(2K/delta)** | Se justifica que en la práctica la clase es finita por la precisión numérica de la computadora, y se deriva gamma = sqrt(log(2K/delta) / 2n) con K el tamaño de la clase. |
+| [1:51:14](https://www.youtube.com/watch?v=AbhV49lfaWw&t=6674s) | **Trade-off del tamaño de la clase de hipótesis** | Se muestra que agrandar H reduce el término de sesgo (mínimo del riesgo sobre la clase) pero aumenta el de varianza por el log K, y se mencionan las clases infinitas con VC dimension como material opcional. |
+| [1:52:24](https://www.youtube.com/watch?v=AbhV49lfaWw&t=6744s) | **Conclusión: sesgo-varianza y diagnóstico práctico** | Se cierra con el mensaje central: el error de generalización tiene dos componentes, hay que estimarlos con heurísticas y atacar primero el que sea mayor, porque cada acción puede empeorar el otro. |

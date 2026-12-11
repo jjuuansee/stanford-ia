@@ -1,0 +1,177 @@
+{
+ "resumen": "Jeff Bigham, investigador en accesibilidad y HCI, explica que los supuestos de habilidad incorporados en las interfaces (la GUI, el mouse, el touch) dejan fuera a muchas personas, y que la accesibilidad es un problema amplio y de diseño. Presenta ejemplos como Slide Rule, lectores de pantalla, alt text, CAPTCHAs y dispositivos de voz, y argumenta que el machine learning aplicado con criterio de HCI puede ayudar a resolver problemas de escala, legado y datos.",
+ "temas": [
+  "Interacción humano-IA",
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "supuestos de habilidad (ability assumptions)",
+  "accesibilidad como extensión de HCI",
+  "lectores de pantalla (screen readers)",
+  "representación de la GUI y recorrido del árbol",
+  "texto alternativo (alt text)",
+  "habilidades de primera y segunda clase",
+  "descubribilidad (discoverability)",
+  "CAPTCHA de audio",
+  "outliers de habilidad",
+  "dataset de preguntas visuales (VizWiz)",
+  "detección de dislexia con ML",
+  "modelo de interdependencia"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Accesibilidad como problema amplio y supuestos de habilidad en HCI",
+   "detalle": "Se presenta la accesibilidad como un campo amplio que incluye discapacidades y situational impairments, y se muestra cómo la GUI, el mouse y el touch fijaron supuestos sobre las capacidades de los usuarios.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Slide Rule: exploración sin riesgo en el iPhone",
+   "detalle": "Se explica el sistema Slide Rule, que usa la pantalla táctil para explorar sin activar elementos y que dio origen a funciones de lectores de pantalla en teléfonos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 386,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Lectores de pantalla y representación de la interfaz",
+   "detalle": "Se describe cómo funciona un screen reader, que construye una representación de la interfaz y la recorre en profundidad para convertirla en voz o braille, seguido de preguntas sobre el cambio de la interfaz textual a la GUI y su impacto.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 514,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "Brecha de accesibilidad y problema de las imágenes sin texto",
+   "detalle": "Se plantea cómo medir la brecha de accesibilidad entre usuarios y se muestra que las imágenes sin descripción impiden a los lectores de pantalla leer contenido clave en la web.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 829,
+   "fin_s": 950
+  },
+  {
+   "inicio": "15:50",
+   "tema": "Alt text en Twitter y decisiones de diseño",
+   "detalle": "Se analiza un estudio sobre tweets con imágenes donde casi nadie usa alt text, en parte porque la opción estaba escondida tras varios menús.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 950,
+   "fin_s": 1043
+  },
+  {
+   "inicio": "17:23",
+   "tema": "Valor organizacional y habilidades de primera vs. segunda clase",
+   "detalle": "Se argumenta que la accesibilidad avanza cuando la organización la adopta como valor, y se presenta un estudio que muestra que los usuarios ciegos tardan entre dos y cuatro veces más y que no saber si algo es inaccesible o no disponible genera confusión.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1043,
+   "fin_s": 1231
+  },
+  {
+   "inicio": "20:31",
+   "tema": "Control por voz y diseño de lo que los usuarios no quieren",
+   "detalle": "Se describe el problema de los dispositivos de voz como Alexa, que no son accesibles para personas con habla atípica, y la propuesta de usar el teléfono como intermediario, con la reacción negativa de la comunidad sorda.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1231,
+   "fin_s": 1481
+  },
+  {
+   "inicio": "24:41",
+   "tema": "Descubribilidad de las funciones de accesibilidad",
+   "detalle": "Se muestra que muchas personas no conocen funciones básicas como agrandar la fuente del navegador, y que el problema no es solo la falta de solución sino que nadie sabe que existe.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1481,
+   "fin_s": 1607
+  },
+  {
+   "inicio": "26:47",
+   "tema": "Gráficos táctiles y el legado de las capturas de pantalla",
+   "detalle": "Se presenta el proyecto de gráficos táctiles para libros de ciencia y, luego, una herramienta que incrusta información estructurada en las capturas de pantalla para no perder accesibilidad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1607,
+   "fin_s": 1732
+  },
+  {
+   "inicio": "28:52",
+   "tema": "CAPTCHAs de audio y la distinción entre modalidades",
+   "detalle": "Se muestra que los CAPTCHAs de audio son mucho más difíciles que los visuales, y que una interfaz mal diseñada empeora la tarea, aunque pudo mejorarse cambiándola.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1732,
+   "fin_s": 1926
+  },
+  {
+   "inicio": "32:06",
+   "tema": "Conexiones entre accesibilidad y machine learning",
+   "detalle": "Se proponen paralelos entre accesibilidad y ML: la importancia de escalar frente al legado, la personalización automática, y que las personas con discapacidad suelen ser las primeras usuarias de tecnologías de IA.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1926,
+   "fin_s": 2112
+  },
+  {
+   "inicio": "35:12",
+   "tema": "ML con HCI: cuándo aplicarlo y diseñar para outliers",
+   "detalle": "Se argumenta que gran parte del desarrollo de sistemas de ML reales son problemas de HCI, con el ejemplo de robots de reparto que bloquean rampas, y que el reto es diseñar para usuarios poco frecuentes con poca data.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2112,
+   "fin_s": 2233
+  },
+  {
+   "inicio": "37:13",
+   "tema": "Definición de problemas y recolección de datos: dislexia y VizWiz",
+   "detalle": "Se describe la detección temprana de dislexia con un test basado en ML y el dataset de preguntas visuales crowdsourced hecho con usuarios ciegos, con sus desafíos de privacidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2233,
+   "fin_s": 2542
+  },
+  {
+   "inicio": "42:22",
+   "tema": "Problemas acotados: memes, imágenes y máquinas expendedoras",
+   "detalle": "Se muestra que los problemas acotados, como describir memes con plantillas fijas o leer interfaces de máquinas con visión por computadora, se pueden resolver de forma confiable, a diferencia de la descripción general de imágenes.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2542,
+   "fin_s": 2714
+  },
+  {
+   "inicio": "45:14",
+   "tema": "Interfaces físicas accesibles: impresión 3D y touch screens",
+   "detalle": "Se muestra cómo generar versiones táctiles de interfaces con escaneo y impresión 3D, y una tapa de dedo impresa para explorar pantallas táctiles, con una demo de máquina de café.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2714,
+   "fin_s": 2875
+  },
+  {
+   "inicio": "47:55",
+   "tema": "Conclusión: oportunidad de ML aplicado a problemas reales",
+   "detalle": "Bigham sostiene que el trabajo práctico de aplicar ML a problemas reales y construir datasets es una gran oportunidad para resolver problemas de accesibilidad de larga data.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2875,
+   "fin_s": 2970
+  },
+  {
+   "inicio": "49:30",
+   "tema": "Empresas, valor de la accesibilidad y regulación",
+   "detalle": "Se discuten las razones por las que las empresas invierten poco en accesibilidad, el peso de la presión legal como la ADA y el caso de Kindle y las universidades, y la resistencia de algunas compañías.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2970,
+   "fin_s": 3329
+  },
+  {
+   "inicio": "55:29",
+   "tema": "Visibilidad de la accesibilidad y difusión del conocimiento",
+   "detalle": "Se comenta que muchas personas no saben que existen soluciones accesibles, y que la defensa y la difusión en redes sociales son parte necesaria para que se adopten.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3329,
+   "fin_s": 3460
+  },
+  {
+   "inicio": "57:40",
+   "tema": "Apoyo humano, crowdsourcing y modelo de interdependencia",
+   "detalle": "Se plantea si conviene diseñar sistemas donde las personas se apoyen entre sí, y se presenta el modelo de interdependencia de Cynthia Bennett como alternativa a la independencia absoluta.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3460,
+   "fin_s": 3581
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

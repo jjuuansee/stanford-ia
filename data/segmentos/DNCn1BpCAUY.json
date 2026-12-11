@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase de Kian Katanforoosh (CS230) que repasa neuronas y redes y recorre casos de estudio de proyectos supervisados: clasificación día/noche, detección de trigger word y verificación/identificación facial con triplet loss. Después introduce self-supervised learning (SimCLR, next token prediction) y weakly supervised learning, con embeddings compartidos entre modalidades como ImageBind.",
+ "temas": [
+  "Fundamentos de ML",
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Arquitectura y parámetros",
+  "Gradient descent y loss function",
+  "One-hot y multi-hot",
+  "Capacidad del modelo y overfitting",
+  "Feature learning vs feature engineering",
+  "Encoding vs embedding",
+  "Estrategia de labeling",
+  "Triplet loss",
+  "K-Nearest neighbors y K-Means",
+  "Contrastive learning (SimCLR)",
+  "Next token prediction",
+  "Weakly supervised learning y embeddings multimodales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y agenda de la clase",
+   "detalle": "Kian se presenta, cuenta el enfoque industrial de las clases presenciales y adelanta los temas del curso y la estructura de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Repaso: aprendizaje supervisado y componentes",
+   "detalle": "Se repasa el setup de entrada, arquitectura y parámetros, loss function y gradient descent, y qué elementos pueden variar (inputs, outputs, arquitectura, loss).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 194,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Neuronas, multiclase y one-hot labels",
+   "detalle": "Se muestra la neurona como regresión logística y cómo extenderla a varios animales con más neuronas de salida y labels one-hot o multi-hot.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 539,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Capacidad, notación y qué aprenden las capas",
+   "detalle": "Se explica la notación de capas, la capacidad frente al tamaño del dataset y cómo las primeras capas codifican bordes y las profundas rasgos faciales complejos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 789,
+   "fin_s": 1045
+  },
+  {
+   "inicio": "17:25",
+   "tema": "Feature learning, encodings y embeddings",
+   "detalle": "Se contrasta feature engineering con feature learning end-to-end y se distingue encoding de embedding.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1045,
+   "fin_s": 1109
+  },
+  {
+   "inicio": "18:29",
+   "tema": "Caso 1: clasificación día/noche",
+   "detalle": "Se discute cómo definir la tarea, qué datos juntar, casos difíciles, resolución (64x64x3 usando humanos como proxy), salida sigmoid y binary cross-entropy.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1109,
+   "fin_s": 2043
+  },
+  {
+   "inicio": "34:03",
+   "tema": "Caso 2: trigger word detection y datos",
+   "detalle": "Se plantea la cascada de modelos de un asistente virtual, la diversidad de datos (acentos, edad, ruido) y un experimento humano sobre esquemas de labeling.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2043,
+   "fin_s": 2808
+  },
+  {
+   "inicio": "46:48",
+   "tema": "Labeling secuencial y síntesis de datos",
+   "detalle": "Se detalla el etiquetado por time step, la generación sintética con ruido de fondo, palabras positivas y negativas, y la búsqueda de arquitectura con ayuda de expertos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2808,
+   "fin_s": 3308
+  },
+  {
+   "inicio": "55:08",
+   "tema": "Caso 3: face verification con encodings",
+   "detalle": "Se plantea verificar ID de estudiantes, por qué falla la comparación de píxeles y cómo usar encodings de una red entrenada con un umbral de distancia.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3308,
+   "fin_s": 3913
+  },
+  {
+   "inicio": "1:05:13",
+   "tema": "Triplet loss y diseño de la loss function",
+   "detalle": "Se construyen triplets anchor/positive/negative, se vota qué distancia minimizar y se presenta FaceNet.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3913,
+   "fin_s": 4367
+  },
+  {
+   "inicio": "1:12:47",
+   "tema": "Face identification y clustering",
+   "detalle": "Se extiende el encoder a identificación con K-Nearest neighbors y a face clustering con K-Means.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4367,
+   "fin_s": 4839
+  },
+  {
+   "inicio": "1:20:39",
+   "tema": "Self-supervised learning y contrastive (SimCLR)",
+   "detalle": "Se pasa de supervisado a self-supervised, usando data augmentation para crear pares positivos sin labels.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4839,
+   "fin_s": 5217
+  },
+  {
+   "inicio": "1:26:57",
+   "tema": "Next token prediction y comportamientos emergentes",
+   "detalle": "Se ven ejemplos de predicción de la próxima palabra y qué capacidades emergentes (hechos, razonamiento) aparecen a escala.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 5217,
+   "fin_s": 5568
+  },
+  {
+   "inicio": "1:32:48",
+   "tema": "Self-supervision en otras modalidades",
+   "detalle": "Se discuten audio, video y biología con enmascaramiento de partes de la entrada para predecirlas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 5568,
+   "fin_s": 5665
+  },
+  {
+   "inicio": "1:34:25",
+   "tema": "Weakly supervised y embeddings multimodales",
+   "detalle": "Se explican los pares naturales entre modalidades y ImageBind, con texto como pivote de un espacio compartido, y se cierra la clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 5665,
+   "fin_s": 5988
+  }
+ ],
+ "modelo": "sonnet"
+}

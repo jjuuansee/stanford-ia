@@ -1,0 +1,143 @@
+{
+ "resumen": "El video compara métodos para medir la distancia o similitud entre vectores de palabras, como Euclidean distance, cosine distance y otras medidas de matching y probabilísticas. Muestra cómo la normalización L2 cambia qué información del espacio se conserva y qué criterios formales (simetría, identidad y triangle inequality) debe cumplir una métrica. Cierra con una advertencia sobre los resultados poco intuitivos de la función Neighbors con el espacio vectorial sin ajustar.",
+ "temas": [
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Espacio vectorial de conteos",
+  "Frecuencia bruta vs. perfil proporcional",
+  "Distancia euclidiana",
+  "Normalización L2",
+  "Similitud coseno",
+  "Coeficientes de matching (Jaccard, Dice, Overlap)",
+  "Divergencia KL y Jensen-Shannon",
+  "Métrica de distancia propia",
+  "Desigualdad triangular",
+  "Equivalencia de ranking entre métricas",
+  "Función Neighbors"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Ejemplo de juguete y dos perspectivas sobre frecuencia",
+   "detalle": "Se presenta un espacio vectorial pequeño con tres palabras (A, B, C) y dos dimensiones, y se muestran dos maneras de ver la similitud: por frecuencia bruta y por proporciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 95
+  },
+  {
+   "inicio": "01:35",
+   "tema": "Distancia euclidiana en el espacio de ejemplo",
+   "detalle": "Se define la distancia euclidiana como la raíz de la suma de diferencias al cuadrado y se muestra que favorece la frecuencia bruta, uniendo B y C.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 95,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Normalización por longitud L2",
+   "detalle": "Se explica cómo dividir cada vector por su norma L2 cambia el espacio, acercando A y B y capturando el perfil proporcional.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 159,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Similitud y distancia coseno",
+   "detalle": "Se define la similitud coseno como el producto punto dividido por el producto de las normas L2, y la distancia como 1 menos esa similitud, midiendo ángulos entre vectores.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 222,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Relación entre coseno y normalización L2",
+   "detalle": "Se muestra que el coseno produce los mismos valores con o sin el paso de normalización L2, porque ese efecto ya está incluido en el denominador.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 286,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Métodos de matching y probabilísticos",
+   "detalle": "Se presentan Jaccard, Dice y Overlap como métodos de matching, y la divergencia KL con sus variantes simétricas y Jensen-Shannon como métodos probabilísticos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 350,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Requisitos para una métrica de distancia propia",
+   "detalle": "Se enumeran las tres propiedades necesarias: simetría, distancia cero entre vectores idénticos y cumplimiento de la desigualdad triangular, y se señala que KL divergence no es simétrica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 413,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "El coseno no cumple la desigualdad triangular",
+   "detalle": "Con un ejemplo simple se muestra que la distancia coseno sin corregir viola la desigualdad triangular, aunque el problema es fácil de corregir.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 446,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Elegir métricas propias y coseno corregido",
+   "detalle": "Si se priorizan métricas propias, quedan Euclidean, Jaccard para binarios y Jensen-Shannon para probabilidades, y se propone una versión corregida del coseno que sí cumple las tres propiedades.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 479,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Comparación empírica del coseno corregido y el simple",
+   "detalle": "Sobre vectores muestreados de un VSM, la correlación entre ambas versiones del coseno es casi perfecta, así que para comparar rankings conviene usar la versión más simple.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 509,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Generalizaciones y equivalencias en el ranking",
+   "detalle": "Euclidean y coseno con vectores normalizados en L2 dan el mismo ranking, y Jaccard y Dice también son equivalentes en ranking, aunque Euclidean sobre conteos crudos favorece la frecuencia.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 539,
+   "fin_s": 571
+  },
+  {
+   "inicio": "09:31",
+   "tema": "Normalización L2 y distribuciones por filas",
+   "detalle": "Se advierte que la normalización L2 y la conversión a distribuciones de probabilidad pueden ocultar la cantidad de evidencia, afectando la confiabilidad de coseno, Euclidean y KL.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 571,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Valor de la frecuencia bruta y su balance",
+   "detalle": "Se concluye que la frecuencia cruda aporta información valiosa, que se pierde al abstraerla, y que balancear esas presiones competitivas es difícil.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 602,
+   "fin_s": 634
+  },
+  {
+   "inicio": "10:34",
+   "tema": "Utilidades del repositorio y función Neighbors",
+   "detalle": "Se presentan las utilidades del repositorio del curso para distancias y normalización, y la función Neighbors del módulo VSM, que rankea el vocabulario respecto de una palabra objetivo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 634,
+   "fin_s": 664
+  },
+  {
+   "inicio": "11:04",
+   "tema": "Vecinos de 'bad' y anticipo de mejoras",
+   "detalle": "Se muestran los vecinos de 'bad' con coseno y Jaccard, se señala que no son muy intuitivos y se anticipa que el curso va a ajustar y mejorar los espacios vectoriales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 664,
+   "fin_s": 704
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

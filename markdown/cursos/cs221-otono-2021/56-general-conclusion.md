@@ -1,0 +1,40 @@
+# General Conclusion
+
+**CS221 — Artificial Intelligence: Principles and Techniques (Otoño 2021)** · Clase 56 de 60 · 1 h 11 min · [Ver en YouTube](https://www.youtube.com/watch?v=iUGmupxCdjs)
+
+## Resumen
+
+Es la clase final del curso CS221 de Stanford, con un repaso de los paradigmas de modelado, inferencia y aprendizaje (modelos de reflejo, de estados, de variables y lógicos). Después presenta cursos avanzados relacionados y cierra con una reflexión sobre el impacto social de la IA: sesgos, datos, objetivos mal alineados, correlaciones espurias y la diferencia entre automatización y augmentación.
+
+**Temas:** [Logística del curso](../../temas/logistica-del-curso.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** Modelado, inferencia y aprendizaje, Minimización de pérdida y SGD, Modelos de reflejo vs. basados en estados, Factor graphs y Bayesian networks, Máxima verosimilitud y EM, Lógica proposicional y de primer orden, Correlaciones espurias, Confusores y causal inference, Sesgos en los datos y trabajo humano oculto, Surrogates y objetivos desalineados, Dual use y automatización vs. augmentación
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=iUGmupxCdjs) | **Introducción y estructura de la clase final** | El profesor anuncia que la clase tiene tres partes: repaso del curso, cursos futuros y reflexiones sobre hacia dónde va la IA. |
+| [01:07](https://www.youtube.com/watch?v=iUGmupxCdjs&t=67s) | **Repaso: modelado, inferencia y aprendizaje** | Se explica el paradigma que separa modelar (qué modelo), inferir (usarlo para responder) y aprender (producir el modelo a partir de datos). |
+| [02:10](https://www.youtube.com/watch?v=iUGmupxCdjs&t=130s) | **Aprendizaje como minimización de pérdida con SGD** | Se presenta el marco de minimizar una función de pérdida sobre el training set, optimizada de forma aproximada con stochastic gradient descent. |
+| [03:18](https://www.youtube.com/watch?v=iUGmupxCdjs&t=198s) | **Modelos basados en estados: búsqueda, MDPs y juegos** | Se repasan problemas de búsqueda determinista (UCS, A*), MDPs con value iteration, juegos con min-max y su conexión con reinforcement learning. |
+| [04:54](https://www.youtube.com/watch?v=iUGmupxCdjs&t=294s) | **Modelos basados en variables: factor graphs y redes bayesianas** | Se explican factor graphs, CSP con backtracking y beam search, Markov networks con Gibbs sampling, Bayesian networks y filtrado en cadenas. |
+| [05:56](https://www.youtube.com/watch?v=iUGmupxCdjs&t=356s) | **Aprendizaje en redes bayesianas y EM** | Se muestra que con máxima verosimilitud el aprendizaje en Bayesian networks es cerrado (contar y normalizar) y que con variables latentes se usa EM. |
+| [06:28](https://www.youtube.com/watch?v=iUGmupxCdjs&t=388s) | **Modelos basados en lógica** | Se introduce la lógica como forma de expresar cosas complejas o infinitas de manera sucinta, con inferencia por model checking, modus ponens y resolución. |
+| [08:34](https://www.youtube.com/watch?v=iUGmupxCdjs&t=514s) | **Qué herramienta probar primero y sistemas 1 y 2** | Se discute que la elección depende del problema, que el ML requiere datos, y que los modelos reflexivos (como AlphaGo) conviven con el razonamiento deliberado. |
+| [11:17](https://www.youtube.com/watch?v=iUGmupxCdjs&t=677s) | **ML aplicado a problemas de búsqueda y lógica** | Se explica la structure prediction, donde la inferencia es una búsqueda y el aprendizaje se hace con un perceptrón estructurado, y se menciona Markov logic. |
+| [12:54](https://www.youtube.com/watch?v=iUGmupxCdjs&t=774s) | **Mapa de cursos relacionados con CS221** | Se proponen categorías de cursos: métodos avanzados, aplicaciones y fundamentos matemáticos, y la importancia de profundizar fuera de IA. |
+| [15:27](https://www.youtube.com/watch?v=iUGmupxCdjs&t=927s) | **Cursos de ML, RL y modelos generativos** | Se recomiendan CS229 (derivaciones y kernels), CS230 (deep learning práctico), CS234 (RL con policy search), CS228 (modelos gráficos probabilísticos) y modelos generativos con deep learning. |
+| [19:03](https://www.youtube.com/watch?v=iUGmupxCdjs&t=1143s) | **Cursos de visión, robótica y lenguaje** | Se mencionan CS231N, CS231A y un curso de gráficos para visión, y cursos de robótica como Introduction to Robotics y CS237. |
+| [21:12](https://www.youtube.com/watch?v=iUGmupxCdjs&t=1272s) | **Cursos de lenguaje natural y LLMs** | Se comparan CS224N y CS224U, y se anuncia el próximo curso sobre Understanding and Developing Large Language Models, con aspectos sociales y éticos. |
+| [22:13](https://www.youtube.com/watch?v=iUGmupxCdjs&t=1333s) | **Cursos de fundamentos: optimización, estadística y neurociencia** | Se recomiendan optimización convexa, statistical inference, teoría del aprendizaje y cursos de ciencia cognitiva y neurociencia, incluyendo la pregunta sobre la plausibilidad biológica de backpropagation. |
+| [26:24](https://www.youtube.com/watch?v=iUGmupxCdjs&t=1584s) | **Recursos para seguir aprendiendo y preguntas sobre cursos** | Se sugieren papers, blogs, tutoriales y hablar con profesores y estudiantes, y se responde si se puede tomar CS230 sin CS229 o CS224N sin experiencia previa en deep learning. |
+| [30:41](https://www.youtube.com/watch?v=iUGmupxCdjs&t=1841s) | **Estado actual de la IA: AlphaGo y GPT-3** | Se describe el optimismo del campo a partir de AlphaGo y GPT-3, un modelo de lenguaje de 175 mil millones de parámetros que sirve para tareas no entrenadas explícitamente. |
+| [34:01](https://www.youtube.com/watch?v=iUGmupxCdjs&t=2041s) | **Impacto social: traducción automática y sesgos de género** | Se muestra cómo la traducción automática del húngaro al inglés reproduce estereotipos profesionales de género, y cómo estos sesgos se amplifican en la sociedad. |
+| [36:43](https://www.youtube.com/watch?v=iUGmupxCdjs&t=2203s) | **Correlaciones espurias en diagnóstico por imágenes** | Un modelo de rayos X de colapso pulmonar aprende a detectar el tubo de drenaje, lo que da buenos resultados promedio pero falla en los pacientes sin tratamiento previo. |
+| [38:47](https://www.youtube.com/watch?v=iUGmupxCdjs&t=2327s) | **Confusores y causal inference en datos de tratamiento** | El ejemplo de supervivencia con tratamiento muestra que la correlación engaña por un confusor oculto (la gravedad de la enfermedad), y se recomienda causal inference en contextos de alto riesgo. |
+| [40:55](https://www.youtube.com/watch?v=iUGmupxCdjs&t=2455s) | **Ética de IA y problemas con los datos** | Se revisan principios éticos de códigos y guías, y se analizan problemas de datos como TinyImages, el web scraping, el consentimiento y el sesgo histórico de representación. |
+| [48:57](https://www.youtube.com/watch?v=iUGmupxCdjs&t=2937s) | **Objetivos, surrogates, incentivos y desigualdad** | Se advierte que las métricas sustitutas como clicks pueden desalinearse del bien social, se menciona el caso Gender Shades, group DRO y la importancia de la auditoría. |
+| [52:38](https://www.youtube.com/watch?v=iUGmupxCdjs&t=3158s) | **Aplicaciones éticamente discutibles: armas, deepfakes y dual use** | Con votación del público se discuten armas autónomas, deepfakes y generación de imágenes, y se explica que la misma tecnología puede ser de uso dual. |
+| [58:26](https://www.youtube.com/watch?v=iUGmupxCdjs&t=3506s) | **Automatización vs. augmentación de humanos** | Se contrasta el framing de la IA como agente que reemplaza humanos (Turing test, AGI) con la tradición de IA como intelligence augmentation, centrada en ayudar a las personas. |
+| [1:01:15](https://www.youtube.com/watch?v=iUGmupxCdjs&t=3675s) | **Cierre y preguntas finales sobre deepfakes y sentido común** | El profesor resume que la IA es una tecnología de uso dual que hay que evaluar antes de construir, y responde preguntas sobre la erosión de la verdad verificable, la democratización de la IA, el sentido común y las fuentes para seguir la industria. |

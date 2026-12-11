@@ -1,0 +1,113 @@
+{
+ "resumen": "Christopher Potts presenta el primer capítulo de su serie sobre in-context learning y recorre sus orígenes en NLP. Repasa los trabajos decaNLP, GPT, GPT-2 y GPT-3, que mostraron que un modelo congelado puede resolver tareas guiado solo por texto y ejemplos en el prompt.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "in-context learning",
+  "few-shot learning",
+  "zero-shot learning",
+  "prompting",
+  "demostraciones en el prompt",
+  "modelos frozen (sin fine-tuning)",
+  "modelos n-gram masivos",
+  "decaNLP y multitarea con instrucciones",
+  "GPT-2 y prompt TL;DR",
+  "GPT-3 y escalado a 175 mil millones de parámetros",
+  "task-agnostic few-shot",
+  "contaminación de datos en corpus web"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y contexto de la serie",
+   "detalle": "Se presenta la serie sobre in-context learning, su relación con la serie de information retrieval y los trabajos prácticos Homework 2 y Bakeoff 2.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 38
+  },
+  {
+   "inicio": "00:38",
+   "tema": "ChomskyBot: un modelo de patrones como broma",
+   "detalle": "Se usa el ChomskyBot, un modelo simple basado en patrones, para reflexionar sobre lo que podrían estar haciendo los LLM actuales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 38,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Modelos n-gram masivos antes del deep learning",
+   "detalle": "Se describen los modelos n-gram gigantes de la era pre-deep learning, como el de 300 mil millones de parámetros de Brants et al. 2007 usado en traducción automática.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 68,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "decaNLP y los primeros indicios en GPT-1",
+   "detalle": "decaNLP entrena multitarea con instrucciones en lenguaje natural, y el paper de GPT de 2018 deja propuestas tentativas de experimentos con prompts.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 100,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "GPT-2: tareas en zero-shot sin modificar el modelo",
+   "detalle": "El paper de GPT-2 muestra que un modelo preentrenado puede resolver tareas downstream sin cambios en sus parámetros ni en su arquitectura.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 165,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Demostraciones y prompts: TL;DR, traducción y QA",
+   "detalle": "GPT-2 usa el token TL;DR para resumir y pares de ejemplos en el contexto para traducir y responder preguntas, lo que muestra que las demostraciones guían la tarea.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 197,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "GPT-3 y el escalado few-shot sin gradientes",
+   "detalle": "Se lee el abstract de GPT-3, que destaca el escalado a 175 mil millones de parámetros y un desempeño few-shot agnóstico a la tarea, sin gradient updates ni fine-tuning.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 293,
+   "fin_s": 388
+  },
+  {
+   "inicio": "06:28",
+   "tema": "Modelo completamente congelado: sin fine-tuning",
+   "detalle": "Se explica por qué los autores insisten en que el modelo está totalmente congelado, algo poco familiar para la comunidad de la época.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 388,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Diversidad de tareas y límites de GPT-3",
+   "detalle": "GPT-3 se evalúa en traducción, QA, cloze, razonamiento al vuelo y aritmética, y el paper reconoce tareas donde el few-shot todavía falla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 419,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Contaminación de datos en corpus web",
+   "detalle": "Los autores admiten problemas metodológicos por entrenar con corpus web que podían contener datos relevantes para las tareas de test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 451,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Cierre: apertura de los papers de GPT",
+   "detalle": "Se cierra destacando la transparencia y la exploración amplia de GPT-2 y GPT-3 como antecedentes directos del in-context learning.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 482,
+   "fin_s": 502
+  }
+ ],
+ "modelo": "haiku"
+}

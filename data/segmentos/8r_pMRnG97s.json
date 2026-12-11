@@ -1,0 +1,79 @@
+{
+ "resumen": "Gareth y el narrador presentan el método de Holm para controlar la family-wise error rate (FWER) como alternativa a Bonferroni. Explican cómo funciona el procedimiento escalonado sobre los p-valores ordenados, lo muestran con el ejemplo de los fund managers y con gráficos, y comparan cuándo Holm logra más rechazos. Al final concluyen que Bonferroni, más simple, suele alcanzar y es el más usado.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Holm's method",
+  "family-wise error rate (FWER)",
+  "Bonferroni correction",
+  "p-valores ordenados",
+  "hipótesis nula",
+  "umbral alpha/m",
+  "múltiples pruebas de hipótesis",
+  "conservadurismo de Bonferroni",
+  "rechazos (discoveries)",
+  "fund managers (ejemplo)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al método de Holm",
+   "detalle": "Se presenta Holm como alternativa algo superior a Bonferroni, aunque más complicada, y se explica que arranca con los mismos tests y p-valores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Procedimiento escalonado de Holm paso a paso",
+   "detalle": "Se ordenan los p-valores de menor a mayor y se compara cada uno con alpha/(m+1-j), buscando el primer punto donde se rompe la regla para rechazar los nulos anteriores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 30,
+   "fin_s": 122
+  },
+  {
+   "inicio": "02:02",
+   "tema": "Holm frente a Bonferroni en el ejemplo de managers",
+   "detalle": "Con los fund managers, Holm rechaza dos hipótesis (la segunda cae justo bajo el umbral alpha/(m-1)) mientras Bonferroni rechaza solo una, y ambos controlan el FWER.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 122,
+   "fin_s": 186
+  },
+  {
+   "inicio": "03:06",
+   "tema": "Por qué Bonferroni puede ser demasiado conservador",
+   "detalle": "Se aclara que Bonferroni garantiza un FWER de como máximo 5%, pero en la práctica puede quedar bastante por debajo, lo que lo vuelve excesivamente conservador.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 186,
+   "fin_s": 218
+  },
+  {
+   "inicio": "03:38",
+   "tema": "Gráfico de 10 tests: el umbral de Holm",
+   "detalle": "Con m=10 se muestra que la línea de Holm arranca igual que la de Bonferroni pero queda estrictamente por encima, permitiendo un rechazo extra (punto rojo) que Bonferroni no logra.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 218,
+   "fin_s": 281
+  },
+  {
+   "inicio": "04:41",
+   "tema": "Ejemplo extremo: 8 rechazos contra 3",
+   "detalle": "Un caso muy extremo donde Bonferroni rechaza tres hipótesis y Holm ocho, mostrando que el método puede generar muchos más descubrimientos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 281,
+   "fin_s": 312
+  },
+  {
+   "inicio": "05:12",
+   "tema": "Cuándo elegir Holm o Bonferroni",
+   "detalle": "Se discute que Holm rechaza más pero es algo más complejo, mientras Bonferroni es más simple y suele alcanzar; los presentadores bromean sobre su propia pereza y la popularidad de Bonferroni.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 312,
+   "fin_s": 357
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,226 @@
+{
+ "resumen": "Yulia Tsvetkov, profesora de Carnegie Mellon, da una charla motivacional sobre ética en NLP: propone preguntas prácticas para evaluar tecnologías predictivas (quién se beneficia, quién sale dañado, qué sesgos tienen los datos) y las ilustra con casos como el clasificador de IQ y el estudio 'AI Gaydar'. Luego repasa los grandes temas del campo y explica por qué los modelos reproducen sesgos sociales, con ejemplos de traducción automática y chatbots.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Ética en NLP",
+  "Algoritmic bias (sesgo algorítmico)",
+  "Proxy biasado",
+  "Dual use",
+  "Costo de los falsos positivos y negativos",
+  "Consentimiento y datos públicos vs. publicados",
+  "Sistema 1 y Sistema 2 (Kahneman)",
+  "Microagresiones",
+  "Spurious correlations",
+  "Amplificación de sesgos",
+  "Enfoque data-centric vs. people-centric",
+  "Fairness y trade-offs entre métricas",
+  "Traducción automática con sesgo de género"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación, logística y estructura de la charla",
+   "detalle": "El profesor Chris presenta a Yulia Tsvetkov y explica cómo funcionarán las preguntas interactivas por chat y Q&A, además de la estructura de la charla en tres partes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Por qué la ética en NLP: el lenguaje es sobre personas",
+   "detalle": "Se argumenta que el lenguaje siempre involucra personas y sus sesgos, por lo que los modelos pueden reproducir desigualdades sociales, y se define la ética como la práctica del bien y lo correcto.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 222,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Dilemas éticos: tranvía y clasificador de pollitos",
+   "detalle": "Mediante el dilema del tranvía y el clasificador que decide el destino de los pollitos según su sexo, se muestra que las cuestiones éticas son difíciles, tienen zonas grises y cambian con el tiempo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 352,
+   "fin_s": 766
+  },
+  {
+   "inicio": "12:46",
+   "tema": "Clasificador de IQ: beneficiarios, daños y proxies",
+   "detalle": "Se analiza un clasificador de IQ a partir de fotos y textos, discutiendo quién se beneficia, cómo puede usarse mal, por qué el IQ es un proxy sesgado del éxito y quién es responsable del resultado.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 766,
+   "fin_s": 1515
+  },
+  {
+   "inicio": "25:15",
+   "tema": "Caso AI Gaydar: pregunta de investigación y contraargumentos",
+   "detalle": "Se resume el estudio que predice orientación sexual a partir de fotos, se cuestiona la ética de la pregunta de investigación por los riesgos para minorías y se discuten los argumentos a favor de publicarlo como alerta.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1515,
+   "fin_s": 2069
+  },
+  {
+   "inicio": "34:29",
+   "tema": "Consentimiento y diferencia entre público y publicado",
+   "detalle": "Se cuestiona la recolección de fotos de un sitio de citas, señalando que lo público no implica consentimiento para usos masivos y que se viola el contrato social con los usuarios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2069,
+   "fin_s": 2230
+  },
+  {
+   "inicio": "37:10",
+   "tema": "Sesgos del dataset y costo de los errores",
+   "detalle": "Se muestra que el dataset es poco representativo y balanceado de forma artificial, y que la accuracy no alcanza porque el costo de cada tipo de error varía mucho, como ilustra el caso del gorila de Google.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2230,
+   "fin_s": 2551
+  },
+  {
+   "inicio": "42:31",
+   "tema": "Preguntas para evaluar tecnología y panorama de ética en NLP",
+   "detalle": "Se resumen las preguntas clave sobre beneficiarios, daños, privacidad, sesgos y evaluación, y luego se listan los grandes temas del campo como incivilidad, privacidad, desinformación y brecha tecnológica.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2551,
+   "fin_s": 3033
+  },
+  {
+   "inicio": "50:33",
+   "tema": "Sesgos implícitos y Sistema 1 vs. Sistema 2",
+   "detalle": "A partir de un ejercicio interactivo sobre palabras asociadas a géneros y edades, se explica con Kahneman cómo el pensamiento automático genera estereotipos que luego pasan al lenguaje y a los sistemas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3033,
+   "fin_s": 3480
+  },
+  {
+   "inicio": "58:00",
+   "tema": "Microagresiones, sesgo en datos y anotadores",
+   "detalle": "Se explica que las microagresiones no siempre se detectan con análisis de sentimiento y que los sesgos entran al sistema por los datos, la selección de muestras y los propios anotadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3480,
+   "fin_s": 3733
+  },
+  {
+   "inicio": "1:02:13",
+   "tema": "Qué falta: toxicidad, correlaciones espurias e interpretabilidad",
+   "detalle": "Se señala que los detectores de toxicidad solo captan lenguaje explícito, que los modelos aprenden correlaciones espurias como nombres o raza, y que las redes profundas son opacas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3733,
+   "fin_s": 3898
+  },
+  {
+   "inicio": "1:04:58",
+   "tema": "Daños reales: búsqueda de imágenes y reconocimiento facial",
+   "detalle": "Se muestran ejemplos de búsquedas de imágenes con estereotipos de género y raza, y cámaras que no reconocen rostros asiáticos o negros, como consecuencias de datos sesgados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3898,
+   "fin_s": 4028
+  },
+  {
+   "inicio": "1:07:08",
+   "tema": "Sesgo de género en traducción automática",
+   "detalle": "Se explica cómo la traducción desde idiomas sin género en el pronombre a inglés asigna géneros estereotipados, y cómo se puede mitigar con tokens de control y con cambios en la interfaz.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4028,
+   "fin_s": 4153
+  },
+  {
+   "inicio": "1:09:13",
+   "tema": "Chatbots dañinos: enfoque reactivo vs. proactivo",
+   "detalle": "Se critica que el campo reaccione tarde ante escándalos de chatbots racistas o peligrosos, y se propone un enfoque proactivo que empiece por los datos y las personas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4153,
+   "fin_s": 4277
+  },
+  {
+   "inicio": "1:11:17",
+   "tema": "Casos de estudio del grupo y cierre de la charla",
+   "detalle": "Se presentan brevemente las líneas de trabajo del grupo sobre detección de sesgo no supervisada e interpretabilidad para hate speech, y luego la oradora cierra la charla agradeciendo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4277,
+   "fin_s": 4570
+  },
+  {
+   "inicio": "1:16:10",
+   "tema": "Chatbots Tay y origen de los sesgos",
+   "detalle": "Se responde en el Q&A que el caso Tay combinó usuarios malintencionados con un diseño de aprendizaje continuo sin filtros, y se señala la falta de buenas herramientas de análisis.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4570,
+   "fin_s": 4699
+  },
+  {
+   "inicio": "1:18:19",
+   "tema": "Medición de sesgos y dificultad de datasets",
+   "detalle": "Se explica que faltan benchmarks para sesgos sutiles porque no se detectan con léxico y porque cada anotador introduce sus propios sesgos, por lo que se necesitan anotadores entrenados y múltiples anotaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4699,
+   "fin_s": 4899
+  },
+  {
+   "inicio": "1:21:39",
+   "tema": "Fairness: trade-offs entre métricas (Kleinberg)",
+   "detalle": "Ante una pregunta sobre el teorema de Kleinberg, se admite que calibración y tasas de error son incompatibles en general, y que la justicia depende mucho del contexto y de objetivos en competencia como la monetización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4899,
+   "fin_s": 5155
+  },
+  {
+   "inicio": "1:25:55",
+   "tema": "Ética de publicar AI Gaydar y rol de científicos sociales",
+   "detalle": "Se discute si publicar el estudio sirvió como alerta, comparando con la seguridad informática, y se concluye que exponer tecnologías que dañan personas tiene costos reales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5155,
+   "fin_s": 5374
+  },
+  {
+   "inicio": "1:29:34",
+   "tema": "Incorporar ética en proyectos de NLP",
+   "detalle": "Se propone a los estudiantes hacerse preguntas sobre usuarios, casos límite, dual use y errores dañinos durante el diseño, aunque el proyecto no sea explícitamente de ética.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5374,
+   "fin_s": 5599
+  },
+  {
+   "inicio": "1:33:19",
+   "tema": "Amplificación de sesgos: ¿el modelo está mal?",
+   "detalle": "Se argumenta que los modelos no solo reflejan sesgos sino que los amplifican, por lo que intervenir es justificable en casos claros como mostrar solo CEOs hombres, aunque la respuesta general es subjetiva.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5599,
+   "fin_s": 5764
+  },
+  {
+   "inicio": "1:36:04",
+   "tema": "Quién define qué es una microagresión",
+   "detalle": "Se reconoce que la definición es cultural y subjetiva, por lo que el grupo se enfocó en microagresiones percibidas como negativas por quienes las vivieron, y se propone usar múltiples anotadores entrenados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5764,
+   "fin_s": 5951
+  },
+  {
+   "inicio": "1:39:11",
+   "tema": "Detección no supervisada de sesgo de género",
+   "detalle": "Se explica el método que predice el género del destinatario de un comentario mientras se suprimen confounds del emisor y del destinatario, de modo que lo que quede prediciendo sea sesgo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 5951,
+   "fin_s": 6167
+  },
+  {
+   "inicio": "1:42:47",
+   "tema": "Privacidad de datos y quién decide qué es sesgo",
+   "detalle": "Se aclara que los datos de microagresiones se anonimizaron y se extrajeron solo las citas, y se reconoce que los propios investigadores pueden introducir sesgos en el análisis y en la desbiasación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 6167,
+   "fin_s": 6357
+  },
+  {
+   "inicio": "1:45:57",
+   "tema": "Participación de comunidades y perspectivas a futuro",
+   "detalle": "Se señala que las comunidades minorizadas casi no participan en el diseño de sistemas contra el racismo, y se cierra con una mirada optimista sobre el cambio en el campo, la presión de empresas y la importancia de NLP en fairness.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 6357,
+   "fin_s": 6675
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase invitada de Minkai Xu sobre grafos geométricos, es decir, grafos con coordenadas 3D para átomos, y cómo diseñar modelos que respeten simetrías como rotaciones y traslaciones. Recorre GNNs invariantes (SchNet, DimeNet) y equivariantes (PaiNN) para predecir energías y fuerzas moleculares. Cierra con modelos de difusión que generan estructuras 3D de moléculas, proteínas y anticuerpos.",
+ "temas": [
+  "Grafos y GNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Grafo geométrico (coordenadas 3D por nodo)",
+  "Message passing y agregación en GNNs",
+  "Invarianza vs. equivarianza",
+  "Grupo SE(3): rotación y traslación",
+  "Simetría de permutación",
+  "SchNet y distancias como features",
+  "DimeNet y ángulos entre enlaces",
+  "PaiNN y features vectoriales",
+  "Simulación molecular y campo de fuerzas",
+  "Pooling a nivel de grafo",
+  "Diffusion model para geometría 3D",
+  "Predicción de binding affinity"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la clase y del expositor",
+   "detalle": "Jure presenta la clase invitada sobre geometric graph learning y el expositor, Minkai Xu, comenta su trabajo en modelos generativos moleculares.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Esquema de la charla y repaso de GNNs",
+   "detalle": "Se presenta el plan de la charla y se repasa cómo una GNN agrega información de vecinos mediante message passing y actualiza los embeddings de cada nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 100,
+   "fin_s": 425
+  },
+  {
+   "inicio": "07:05",
+   "tema": "Predicción a nivel de grafo y pooling",
+   "detalle": "Se explica cómo predecir propiedades de una molécula completa y cómo el pooling agrupa estructuras locales como anillos químicos en supernodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 425,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Representaciones de moléculas: 2D vs. 3D",
+   "detalle": "Se muestra que la mayoría de las propiedades dependen de la estructura 3D, que cambia según la temperatura y el solvente, y no sólo de la matriz de adyacencia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 583,
+   "fin_s": 770
+  },
+  {
+   "inicio": "12:50",
+   "tema": "Definición de grafo geométrico",
+   "detalle": "Se define el grafo geométrico agregando coordenadas 3D a cada nodo, y se distingue entre features escalares (tipo de átomo) y features tensoriales (direcciones).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 770,
+   "fin_s": 871
+  },
+  {
+   "inicio": "14:31",
+   "tema": "Tareas: binding affinity, simulación y generación",
+   "detalle": "Se ejemplifican tareas como predecir binding affinity de proteínas, aprender fuerzas para simulación molecular y generar nuevas moléculas en el contexto del descubrimiento de fármacos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 871,
+   "fin_s": 1315
+  },
+  {
+   "inicio": "21:55",
+   "tema": "El problema del sistema de coordenadas",
+   "detalle": "Se muestra que concatenar coordenadas como features a una GNN tradicional rompe la invarianza, porque la misma molécula rotada o trasladada produce predicciones distintas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1315,
+   "fin_s": 1472
+  },
+  {
+   "inicio": "24:32",
+   "tema": "Invarianza, equivarianza y grupo SE(3)",
+   "detalle": "Se definen formalmente equivarianza e invarianza con ejemplos de energía y fuerza, se menciona el grupo SE(3) y se contrasta con la simetría de permutación de los grafos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1472,
+   "fin_s": 2267
+  },
+  {
+   "inicio": "37:47",
+   "tema": "Diseñar GNNs que respetan simetrías",
+   "detalle": "Se compara la data augmentation, costosa, con diseñar arquitecturas que ya sean invariantes o equivariantes, lo que restringe el espacio de funciones aprendibles.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2267,
+   "fin_s": 2715
+  },
+  {
+   "inicio": "45:15",
+   "tema": "SchNet, DimeNet y límites de la invarianza",
+   "detalle": "Se explican SchNet con filtros basados en distancias y DimeNet, que suma ángulos, y se muestra que dos moléculas con las mismas distancias y ángulos pueden distinguirse sólo con información direccional, con discusión sobre isomerización.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2715,
+   "fin_s": 3168
+  },
+  {
+   "inicio": "52:48",
+   "tema": "GNNs equivariantes con features vectoriales (PaiNN)",
+   "detalle": "Se presenta PaiNN, que mantiene features escalares y vectoriales por nodo, actualiza ambos en cada capa y así conserva la equivarianza al rotar la molécula.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3168,
+   "fin_s": 3619
+  },
+  {
+   "inicio": "1:00:19",
+   "tema": "Generación de estructuras 3D moleculares",
+   "detalle": "Se plantea que dado un grafo molecular hay una distribución de estructuras 3D estables, por lo que el problema es de generación y no de predicción, con preguntas sobre representaciones 2D y 3D.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3619,
+   "fin_s": 3875
+  },
+  {
+   "inicio": "1:04:35",
+   "tema": "Diffusion models: ruido y denoising",
+   "detalle": "Se explica la idea de difusión: un proceso de ruido gaussiano predefinido sobre los datos y una red que aprende a revertirlo paso a paso para generar muestras.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3875,
+   "fin_s": 4290
+  },
+  {
+   "inicio": "1:11:30",
+   "tema": "Diffusion geométrico con denoising equivariante",
+   "detalle": "Se presenta el trabajo del expositor que extiende diffusion a geometría parametrizando el denoising con una GNN equivariante, lo que hace invariante la likelihood ante rotaciones y traslaciones.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4290,
+   "fin_s": 4509
+  },
+  {
+   "inicio": "1:15:09",
+   "tema": "Aplicaciones: proteínas y anticuerpos generados",
+   "detalle": "Se muestran ejemplos de diffusion aplicado a proteínas y anticuerpos que ya producen candidatos prometedores, aunque todavía requieren ensayos clínicos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4509,
+   "fin_s": 4579
+  },
+  {
+   "inicio": "1:16:19",
+   "tema": "Trabajo futuro y cierre",
+   "detalle": "Se mencionan líneas en curso como diseño de fármacos para bolsillos de proteínas y mutaciones de anticuerpos, y se cierra con la lista de referencias y agradecimientos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4579,
+   "fin_s": 4678
+  }
+ ],
+ "modelo": "haiku"
+}

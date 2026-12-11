@@ -1,0 +1,144 @@
+{
+ "resumen": "Christopher Potts presenta el modelo Rational Speech Acts (RSA), que explica el uso pragmático del lenguaje mediante una recursión de razonamiento entre oyentes y hablantes. Muestra un ejemplo sencillo donde la ambigüedad se resuelve con esa recursión y cierra con las limitaciones del modelo para escalar a machine learning moderno.",
+ "temas": [
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "Rational Speech Acts (RSA)",
+  "Literal listener",
+  "Pragmatic speaker",
+  "Pragmatic listener",
+  "Lexicón semántico",
+  "Parámetro alpha (temperatura)",
+  "Costo de los mensajes",
+  "Recursión pragmática",
+  "Decisión softmax",
+  "Sumatoria sobre todos los mensajes",
+  "Ambigüedad y eficiencia comunicativa"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la serie y origen del modelo RSA",
+   "detalle": "Potts ubica el video dentro de la serie sobre comprensión del lenguaje con grounding y presenta RSA como puente entre cognición, lingüística y machine learning.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Recursos para profundizar en RSA",
+   "detalle": "Se recomiendan el paper de Goodman y Frank, un screencast técnico previo y una implementación de referencia en Python.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 34,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Literal listener y su lexicón semántico",
+   "detalle": "El literal listener interpreta mensajes según sus condiciones de verdad y solo incorpora el prior como elemento pragmático.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 97,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Pragmatic speaker y el parámetro alpha",
+   "detalle": "El hablante pragmático razona sobre el literal listener, descuenta el costo de los mensajes y usa una decisión softmax controlada por alpha.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 129,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Pragmatic listener y recursión entre mentes",
+   "detalle": "El pragmatic listener razona sobre el hablante pragmático, lo que genera una recursión de razonamiento sobre otras mentes que da lugar al uso pragmático del lenguaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 160,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Ejemplo con Lewis, Grice y Shannon",
+   "detalle": "Se define una gramática semántica mínima con tres mensajes (beard, glasses, tie) y tres referentes para ilustrar el modelo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 254,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Literal listener con priors planos",
+   "detalle": "Al normalizar por filas la matriz de verdad, glasses y tie quedan ambiguos entre dos referentes, mientras que beard es inequívoco.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 285,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Pragmatic speaker con costo cero",
+   "detalle": "Con costo de mensaje nulo, el hablante elige beard para Lewis y tie para Shannon, aunque Grice sigue sin preferencia clara, y el sistema ya es más eficiente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 318,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Pragmatic listener y desambiguación completa",
+   "detalle": "Tras la recursión, cada mensaje apunta a un único referente y el sistema queda probabilísticamente sin ambigüedad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 350,
+   "fin_s": 381
+  },
+  {
+   "inicio": "06:21",
+   "tema": "Perspectiva del hablante para generación",
+   "detalle": "Para tareas de generación conviene partir del hablante, que razona directamente sobre las condiciones de verdad del lenguaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 381,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Modelo formulado desde el hablante y su recursión",
+   "detalle": "Se describe la cadena literal speaker, pragmatic listener y pragmatic speaker, con el mismo patrón de indirección hacia el lexicón.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 411,
+   "fin_s": 474
+  },
+  {
+   "inicio": "07:54",
+   "tema": "Limitación: lexicón escrito a mano",
+   "detalle": "Especificar el lexicón a mano sirve en experimentos controlados, pero es un obstáculo en dominios abiertos con corpus grandes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 474,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Sumatoria intratable sobre todos los mensajes",
+   "detalle": "El denominador del hablante requiere sumar sobre un conjunto de mensajes potencialmente infinito, lo que vuelve el cálculo intratable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 504,
+   "fin_s": 535
+  },
+  {
+   "inicio": "08:55",
+   "tema": "Sesgo alto, racionalidad imperfecta y preferencias",
+   "detalle": "RSA tiene mucho sesgo inductivo y poca capacidad de aprender de datos, y los hablantes reales no son perfectamente racionales ni neutrales en sus elecciones.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 535,
+   "fin_s": 567
+  },
+  {
+   "inicio": "09:27",
+   "tema": "Falta de escalabilidad y próxima clase",
+   "detalle": "Potts concluye que RSA tal como está presentado no escala a los problemas de la materia y anuncia que el siguiente screencast lo integrará en modelos de machine learning a gran escala.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 567,
+   "fin_s": 589
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

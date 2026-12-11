@@ -1,0 +1,185 @@
+{
+ "resumen": "La clase de Stanford CS330 introduce el aprendizaje de skills sin supervisión y el aprendizaje por refuerzo jerárquico (HRL). Repasa conceptos de teoría de la información como entropía, KL-divergence y mutual information, y luego presenta algoritmos como DIAYN, DADS, Option-Critic, Relay Policy Learning y HIRO.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "skill discovery sin supervisión",
+  "aprendizaje por refuerzo jerárquico (HRL)",
+  "entropía",
+  "KL-divergence",
+  "mutual information",
+  "empowerment",
+  "políticas condicionadas por skill (z)",
+  "DIAYN",
+  "DADS y skill dynamics model",
+  "planificación basada en modelo en el espacio de skills",
+  "Option-Critic y opciones",
+  "hindsight relabeling y off-policy correction"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta el temario: motivación de skill discovery, teoría de la información, algoritmos de skills y de HRL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Motivación: skills sin supervisión y biología",
+   "detalle": "Se compara el aprendizaje autónomo de un bebé con estudios en ranas y con el análisis PCA de agarres humanos, que sugieren pocas habilidades núcleo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 69,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Dificultad de diseñar un conjunto grande de tareas",
+   "detalle": "Se hace un ejercicio con ideas de tareas de manipulación y se discute que las tareas deben tener dificultad similar y compartir estructura.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 258,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Por qué usar niveles de abstracción jerárquicos",
+   "detalle": "Se explica que planificar a distintos niveles, como cocinar un cheesecake, mejora la planificación y la exploración en tareas de largo plazo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 510,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Preguntas sobre jerarquías impuestas por humanos",
+   "detalle": "Se responde si una jerarquía definida por humanos puede ser subóptima y se anticipa que luego se aprenderán jerarquías junto con las skills.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 640,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "Entropía y distribuciones",
+   "detalle": "Se define la entropía como medida de qué tan amplia o aleatoria es una distribución, ilustrada con una Bernoulli.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 703,
+   "fin_s": 956
+  },
+  {
+   "inicio": "15:56",
+   "tema": "KL-divergence y su comportamiento mode-seeking",
+   "detalle": "Se define la KL-divergence como distancia entre distribuciones y se muestra que minimizarla respecto de q genera una distribución que busca modas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 956,
+   "fin_s": 1206
+  },
+  {
+   "inicio": "20:06",
+   "tema": "Mutual information y ejemplos de dependencia",
+   "detalle": "Se define la mutual information como medida de dependencia entre variables y se ilustra con ejemplos de lluvia, calles mojadas y vida en Marte.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1206,
+   "fin_s": 1521
+  },
+  {
+   "inicio": "25:21",
+   "tema": "Empowerment como mutual information de acciones",
+   "detalle": "Se presenta el empowerment como la información mutua entre la acción actual y el próximo estado, que mide cuánto controla el agente su entorno.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1521,
+   "fin_s": 1587
+  },
+  {
+   "inicio": "26:27",
+   "tema": "De soft Q-learning a políticas con skills",
+   "detalle": "Se parte de soft Q-learning con entropía y se plantea una política condicionada por un índice z que produzca comportamientos distintos según z.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1587,
+   "fin_s": 1878
+  },
+  {
+   "inicio": "31:18",
+   "tema": "Recompensa por diversidad y juego de dos jugadores",
+   "detalle": "Se propone recompensar estados poco probables para otros z, con un clasificador entrenado con supervisión que compite con la política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1878,
+   "fin_s": 2256
+  },
+  {
+   "inicio": "37:36",
+   "tema": "Conexión con mutual information y número de skills",
+   "detalle": "Se muestra que el objetivo de diversidad equivale a maximizar la mutual information entre z y el estado, y se discute cuántos z usar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2256,
+   "fin_s": 2477
+  },
+  {
+   "inicio": "41:17",
+   "tema": "Reutilizar skills con una política de alto nivel",
+   "detalle": "Se propone aprender una política sobre los z para resolver tareas nuevas, como en DIAYN, y se señalan sus límites de utilidad y costo de muestras.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2477,
+   "fin_s": 2663
+  },
+  {
+   "inicio": "44:23",
+   "tema": "Qué hace útil a una skill: predictibilidad y DADS",
+   "detalle": "Se propone que una skill es útil si sus consecuencias son predecibles, lo que lleva al algoritmo DADS con un modelo de dinámica de skills.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2663,
+   "fin_s": 3302
+  },
+  {
+   "inicio": "55:02",
+   "tema": "Planificación en el espacio de skills y zero-shot",
+   "detalle": "Se usa el modelo de dinámica de skills para planificar con rollouts imaginarios y resolver tareas nuevas sin datos adicionales.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3302,
+   "fin_s": 3457
+  },
+  {
+   "inicio": "57:37",
+   "tema": "Preguntas sobre DADS, empowerment y manipulación",
+   "detalle": "Se responde cómo entrenar el modelo de skills, su relación con el empowerment, por qué la manipulación es más difícil y cómo variar la diversidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3457,
+   "fin_s": 3682
+  },
+  {
+   "inicio": "1:01:22",
+   "tema": "Marco de diseño del aprendizaje por refuerzo jerárquico",
+   "detalle": "Se introduce una arquitectura de dos niveles y cuatro ejes de diseño: goal-conditioning, entrenamiento previo o end-to-end, terminación y tipo on/off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3682,
+   "fin_s": 4063
+  },
+  {
+   "inicio": "1:07:43",
+   "tema": "Ejemplos: Locomotor Controllers y Option-Critic",
+   "detalle": "Se analizan los diseños de Learning Locomotor Controllers y Option-Critic, con controladores de alto y bajo nivel y opciones que terminan solas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4063,
+   "fin_s": 4523
+  },
+  {
+   "inicio": "1:15:23",
+   "tema": "Relay Policy Learning y HIRO",
+   "detalle": "Se explican Relay Policy Learning, con demostraciones y relabeling de metas, y HIRO, con off-policy correction para entrenar jerarquías fuera de política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4523,
+   "fin_s": 4836
+  },
+  {
+   "inicio": "1:20:36",
+   "tema": "Cierre y problema del huevo y la gallina",
+   "detalle": "Se resume la clase, se discute por qué no se usan muchos niveles jerárquicos y cómo mitigar la inestabilidad entre niveles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4836,
+   "fin_s": 5100
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

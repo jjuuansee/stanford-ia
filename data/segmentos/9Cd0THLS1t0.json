@@ -1,0 +1,145 @@
+{
+ "resumen": "Segunda clase sobre datos para entrenar modelos de lenguaje. Se explican algoritmos de filtrado basados en modelos (n-gram con KenLM, fasttext e importance sampling) y sus aplicaciones (identificación de idioma, calidad, toxicidad), y luego algoritmos de deduplicación exacta (hashing, Bloom filters) y aproximada (MinHash y LSH).",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "filtrado basado en modelos",
+  "KenLM / Kneser-Ney",
+  "fasttext",
+  "importance sampling",
+  "hashing de n-grams",
+  "language identification",
+  "quality filtering",
+  "deduplicación exacta",
+  "Bloom filter",
+  "Jaccard similarity",
+  "MinHash",
+  "locality sensitive hashing (LSH)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Repaso de la clase anterior y planteo de profundizar en filtrado de calidad y deduplicación como algoritmos de big data.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Primitiva general de filtrado",
+   "detalle": "Dado un target data chico y raw data enorme, se busca un subconjunto parecido al target con un método que generalice y sea muy rápido.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 67,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Filtrado con n-gram models y KenLM",
+   "detalle": "Se explica el conteo de n-grams, el smoothing de Kneser-Ney y cómo se usa la perplexity para filtrar, como hizo CCNet.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 164,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Clasificadores lineales con fasttext",
+   "detalle": "Fasttext reduce dimensionalidad con un clasificador casi lineal, usa n-grams con hashing y es mucho más barato que modelos grandes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 514,
+   "fin_s": 804
+  },
+  {
+   "inicio": "13:24",
+   "tema": "Importance sampling para selección de datos",
+   "detalle": "Se repasa importance resampling y se lo aplica estimando distribuciones sobre n-grams hasheados del target y del raw data.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 804,
+   "fin_s": 1163
+  },
+  {
+   "inicio": "19:23",
+   "tema": "Receta común y preguntas",
+   "detalle": "Se unifican los tres métodos como scoring functions sobre el raw data y se discute la limitación de los n-grams locales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1163,
+   "fin_s": 1416
+  },
+  {
+   "inicio": "23:36",
+   "tema": "Identificación de idioma",
+   "detalle": "Se discute por qué filtrar por idioma, se prueba el modelo de fasttext y se muestra el caso de OpenWebMath.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1416,
+   "fin_s": 1809
+  },
+  {
+   "inicio": "30:09",
+   "tema": "Filtrado de calidad",
+   "detalle": "Se revisan los clasificadores de calidad de GPT-3, Llama y phi-1, donde GPT-4 genera el target data.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1809,
+   "fin_s": 2126
+  },
+  {
+   "inicio": "35:26",
+   "tema": "Filtrado de toxicidad",
+   "detalle": "Dolma entrena clasificadores fasttext con el dataset Jigsaw para detectar hate y NSFW.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2126,
+   "fin_s": 2224
+  },
+  {
+   "inicio": "37:04",
+   "tema": "Duplicados exactos y casi duplicados",
+   "detalle": "Se muestran ejemplos de duplicación en la web, por qué la deduplicación ayuda y el espacio de diseño del problema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2224,
+   "fin_s": 2548
+  },
+  {
+   "inicio": "42:28",
+   "tema": "Hash functions y deduplicación exacta",
+   "detalle": "Se usan funciones de hash para agrupar ítems idénticos y quedarse con uno, como en C4.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2548,
+   "fin_s": 2802
+  },
+  {
+   "inicio": "46:42",
+   "tema": "Bloom filters",
+   "detalle": "Se construye un Bloom filter, se analiza su tasa de falsos positivos y cómo elegir bins y cantidad de hash functions.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2802,
+   "fin_s": 3514
+  },
+  {
+   "inicio": "58:34",
+   "tema": "Similitud de Jaccard y MinHash",
+   "detalle": "Se define near-duplicate vía Jaccard y se muestra que la probabilidad de colisión de MinHash es igual a la Jaccard.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3514,
+   "fin_s": 3926
+  },
+  {
+   "inicio": "1:05:26",
+   "tema": "Locality sensitive hashing con bandas",
+   "detalle": "Se agrupan hash functions en bandas con estructura and/or para lograr un umbral de colisión nítido, ajustando b y r.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3926,
+   "fin_s": 4412
+  },
+  {
+   "inicio": "1:13:32",
+   "tema": "Preguntas y cierre",
+   "detalle": "Se discute deduplicación semántica, datos duplicados de alta calidad y se resumen las herramientas de filtrado y hashing.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4412,
+   "fin_s": 4752
+  }
+ ],
+ "modelo": "sonnet"
+}

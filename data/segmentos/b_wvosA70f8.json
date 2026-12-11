@@ -1,0 +1,195 @@
+{
+ "resumen": "Clase de Stanford CS234 sobre aprendizaje por refuerzo sin modelo: primero se revisan políticas estocásticas, epsilon-greedy y los métodos de control Monte Carlo, SARSA y Q-learning en el caso tabular. Después se pasa a la aproximación de funciones con redes neuronales, sus problemas de estabilidad y el DQN que aprendió a jugar Atari desde píxeles.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Q-learning",
+  "DQN",
+  "epsilon-greedy",
+  "Exploración vs. explotación",
+  "Monte Carlo control",
+  "SARSA (on-policy)",
+  "Q-learning (off-policy)",
+  "Condiciones GLIE",
+  "Robbins-Monro (tasas de aprendizaje)",
+  "Aproximación de funciones",
+  "Deadly triad",
+  "Experience replay",
+  "Q-targets fijos",
+  "Double DQN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a DQN y jugar Atari desde píxeles",
+   "detalle": "Se presenta el hito de DeepMind de agentes que aprenden a jugar videojuegos desde píxeles y se anuncia el temario de la clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Repaso: políticas deterministas y falta de datos",
+   "detalle": "Se discute en la encuesta de Ed por qué una política determinista no da datos sobre otras acciones en el mismo estado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 155,
+   "fin_s": 402
+  },
+  {
+   "inicio": "06:42",
+   "tema": "Objetivos: control model-free a partir de experiencia",
+   "detalle": "Se plantea aprender una política óptima directamente de la experiencia, sin modelo explícito de dinámica ni de recompensa, y se anuncia el paso a Q-learning profundo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 402,
+   "fin_s": 497
+  },
+  {
+   "inicio": "08:17",
+   "tema": "Políticas estocásticas y dilema exploración-explotación",
+   "detalle": "Se explica que una política estocástica prueba varias acciones y que explorar tiene el costo de explotar menos el conocimiento actual.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 497,
+   "fin_s": 662
+  },
+  {
+   "inicio": "11:02",
+   "tema": "Epsilon-greedy y garantía de mejora monótona",
+   "detalle": "Se define la política epsilon-greedy, con la analogía del restaurante, y se muestra que la mejora de política sigue siendo monótona con este tipo de políticas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 662,
+   "fin_s": 883
+  },
+  {
+   "inicio": "14:43",
+   "tema": "Control Monte Carlo: evaluación de la política",
+   "detalle": "Se recuerda la evaluación Monte Carlo con retornos de episodios completos y se muestra cómo usar políticas epsilon-greedy en ella.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 883,
+   "fin_s": 1071
+  },
+  {
+   "inicio": "17:51",
+   "tema": "Monte Carlo online control y preguntas sobre el bucle",
+   "detalle": "Se describe el algoritmo que alterna un episodio de evaluación con una mejora de política epsilon-greedy, y se responden dudas sobre el índice k y la política usada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1071,
+   "fin_s": 1334
+  },
+  {
+   "inicio": "22:14",
+   "tema": "¿Q estima Q pi_k? Discusión sobre el control Monte Carlo",
+   "detalle": "Se analiza por qué Q no es una estimación fiel de Q pi_k, ya que promedia políticas que cambian y usa un solo rollout por vez.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1334,
+   "fin_s": 1872
+  },
+  {
+   "inicio": "31:12",
+   "tema": "Condiciones GLIE y convergencia a Q estrella",
+   "detalle": "Se presenta GLIE, que exige visitar infinitamente todos los pares estado-acción y volverse greedy en el límite, como condición para converger a Q*.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1872,
+   "fin_s": 2190
+  },
+  {
+   "inicio": "36:30",
+   "tema": "SARSA: control TD on-policy",
+   "detalle": "Se introduce SARSA con su regla de actualización usando la acción realmente tomada, el manejo de estados terminales y la diferencia con Monte Carlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2190,
+   "fin_s": 2602
+  },
+  {
+   "inicio": "43:22",
+   "tema": "Convergencia tabular de SARSA y Robbins-Monro",
+   "detalle": "Se explica que SARSA converge a Q* bajo GLIE y condiciones sobre las tasas de aprendizaje, con referencia a la aproximación estocástica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2602,
+   "fin_s": 2794
+  },
+  {
+   "inicio": "46:34",
+   "tema": "Q-learning off-policy: el máximo sobre acciones",
+   "detalle": "Se presenta Q-learning, que usa el máximo sobre la siguiente acción en vez de la acción tomada, y así aprende Q* aun con una política de comportamiento distinta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2794,
+   "fin_s": 3143
+  },
+  {
+   "inicio": "52:23",
+   "tema": "Aproximación de funciones y gradiente estocástico",
+   "detalle": "Se motiva la aproximación de funciones para espacios grandes, como píxeles, y se muestra cómo ajustar Q con pérdida de error cuadrático medio mediante SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3143,
+   "fin_s": 3472
+  },
+  {
+   "inicio": "57:52",
+   "tema": "Monte Carlo y TD con aproximación de funciones",
+   "detalle": "Se describe cómo reemplazar la tabla por parámetros usando el retorno observado como objetivo en Monte Carlo y el bootstrapping en TD.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3472,
+   "fin_s": 3692
+  },
+  {
+   "inicio": "1:01:32",
+   "tema": "Control con aproximación: SARSA y Q-learning con redes",
+   "detalle": "Se extienden SARSA y Q-learning al caso con función aproximadora, típicamente una red neuronal profunda.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3692,
+   "fin_s": 3785
+  },
+  {
+   "inicio": "1:03:05",
+   "tema": "The deadly triad y riesgos de divergencia",
+   "detalle": "Se explica que bootstrapping, aproximación de funciones y aprendizaje off-policy juntos pueden hacer que Q no converja, y se cita el ejemplo de Gordon de 1995.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3785,
+   "fin_s": 3947
+  },
+  {
+   "inicio": "1:05:47",
+   "tema": "Motivación de DQN: correlación y targets no estacionarios",
+   "detalle": "Se identifican los problemas de datos no i.i.d. y de objetivos que cambian con los pesos como las causas de la inestabilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3947,
+   "fin_s": 4075
+  },
+  {
+   "inicio": "1:07:55",
+   "tema": "Experience replay: reuso de datos y decorrelación",
+   "detalle": "Se describe el buffer de replay, que guarda transiciones pasadas y las muestrea al azar para mejorar la eficiencia de datos y romper correlaciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4075,
+   "fin_s": 4171
+  },
+  {
+   "inicio": "1:09:31",
+   "tema": "Q-targets fijos y pseudocódigo de DQN",
+   "detalle": "Se introducen los pesos objetivo que se actualizan periódicamente, se recorre el pseudocódigo de DQN y se discute el costo de memoria que implica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4171,
+   "fin_s": 4442
+  },
+  {
+   "inicio": "1:14:02",
+   "tema": "Arquitectura CNN de DQN y ablations en Atari",
+   "detalle": "Se describe la red convolucional que devuelve un valor Q por acción y se muestran resultados donde el replay aporta más que la red profunda sola.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4442,
+   "fin_s": 4601
+  },
+  {
+   "inicio": "1:16:41",
+   "tema": "Double DQN, resumen y adelanto de policy gradient",
+   "detalle": "Se mencionan las mejoras posteriores como Double DQN, se resumen los objetivos de la clase y se anuncia que la próxima clase cubre policy gradient.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4601,
+   "fin_s": 4715
+  }
+ ],
+ "modelo": "haiku"
+}

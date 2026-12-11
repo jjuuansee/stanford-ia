@@ -1,0 +1,143 @@
+{
+ "resumen": "La clase presenta beam search, una heurística simple para aproximar la asignación de máximo peso en un CSP cuando no se quiere pagar el costo completo del backtracking. Se explica por qué greedy search y beam search renuncian a la corrección, se analiza su complejidad temporal y se compara con backtracking usando como ejemplo el tracking de un objeto.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Beam search",
+  "Constraint satisfaction problem (CSP)",
+  "Factor graph",
+  "Función de factor y peso de una asignación",
+  "Greedy search",
+  "Backtracking search",
+  "Parámetro K (tamaño del beam)",
+  "Poda de candidatos (top K)",
+  "Complejidad temporal O(nKb log K)",
+  "Trade-off entre eficiencia y precisión",
+  "Analogía DFS vs BFS",
+  "Factores locales evaluables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a beam search como búsqueda aproximada",
+   "detalle": "Se presenta beam search como un algoritmo simple para encontrar asignaciones de máximo peso de forma eficiente cuando hay poco tiempo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Repaso de CSPs, factor graphs y pesos",
+   "detalle": "Se recuerda que un CSP se define con variables, dominios y factores, y que el peso de una asignación es el producto de los factores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 37,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Modelado del tracking de objetos como CSP",
+   "detalle": "Se modela el seguimiento de un objeto con lecturas de sensor ruidosas usando factores de observación y de transición entre posiciones.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 70,
+   "fin_s": 172
+  },
+  {
+   "inicio": "02:52",
+   "tema": "Costo del backtracking y renuncia a la corrección",
+   "detalle": "Se explica que backtracking puede ser exponencial en el peor caso y que, para ganar velocidad, se sacrifica la garantía de optimalidad al no hacer backtracking.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 172,
+   "fin_s": 203
+  },
+  {
+   "inicio": "03:23",
+   "tema": "Greedy search: algoritmo y formalización",
+   "detalle": "Se describe greedy search como una extensión parcial que elige en cada variable el valor de mayor peso parcial, sin volver atrás.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 203,
+   "fin_s": 302
+  },
+  {
+   "inicio": "05:02",
+   "tema": "Demo de greedy search en tracking de objetos",
+   "detalle": "Se recorre paso a paso greedy search sobre el ejemplo de tracking y se obtiene la asignación 0, 1, 1 con peso 4, lejos del óptimo de peso 8.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 302,
+   "fin_s": 397
+  },
+  {
+   "inicio": "06:37",
+   "tema": "Limitación miope de greedy y idea de beam",
+   "detalle": "Se señala que greedy es demasiado miope porque conserva un solo candidato, y que beam search lo generaliza manteniendo hasta K candidatos por nivel.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 397,
+   "fin_s": 427
+  },
+  {
+   "inicio": "07:07",
+   "tema": "Ejemplo de beam search con K igual a 4",
+   "detalle": "Se muestra cómo se expanden los candidatos del beam y cómo se reducen de 8 a 4 calculando sus pesos y quedándose con los de mayor peso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 427,
+   "fin_s": 491
+  },
+  {
+   "inicio": "08:11",
+   "tema": "Formalización del algoritmo de beam search",
+   "detalle": "Se formaliza el algoritmo: se inicializa el conjunto de candidatos, se extiende cada uno por variable y se poda conservando los K de mayor peso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 491,
+   "fin_s": 557
+  },
+  {
+   "inicio": "09:17",
+   "tema": "Beam search en tracking y sin garantía de óptimo",
+   "detalle": "Se aplica beam search al ejemplo de tracking, que llega a la asignación 1, 2, 2 con peso 8, y se aclara que no siempre se encuentra el óptimo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 557,
+   "fin_s": 658
+  },
+  {
+   "inicio": "10:58",
+   "tema": "Análisis de complejidad temporal de beam search",
+   "detalle": "Se calcula el tiempo como n·K·b·log K, usando un heap para seleccionar los K mejores de K·b candidatos, lo que es lineal en la cantidad de variables.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 658,
+   "fin_s": 721
+  },
+  {
+   "inicio": "12:01",
+   "tema": "Resumen de beam search como heurística",
+   "detalle": "Se resume que beam search es una heurística para aproximar asignaciones de máximo peso, útil cuando no se necesita el óptimo exacto.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 721,
+   "fin_s": 752
+  },
+  {
+   "inicio": "12:32",
+   "tema": "Parámetro K: eficiencia frente a precisión",
+   "detalle": "Se explica que K controla el trade-off: con K igual a 1 se obtiene greedy search y con K infinito se recorre todo el árbol con costo exponencial.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 752,
+   "fin_s": 784
+  },
+  {
+   "inicio": "13:04",
+   "tema": "Analogía con DFS y BFS en el árbol de búsqueda",
+   "detalle": "Se compara backtracking, que equivale a un DFS que completa una asignación por vez, con beam search, que se parece a un BFS por niveles con poda heurística.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 784,
+   "fin_s": 848
+  },
+  {
+   "inicio": "14:08",
+   "tema": "Requisito: factores locales evaluables temprano",
+   "detalle": "Se concluye que beam search funciona bien solo si los factores son locales y pueden evaluarse durante la búsqueda, y no todos al final.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 848,
+   "fin_s": 870
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

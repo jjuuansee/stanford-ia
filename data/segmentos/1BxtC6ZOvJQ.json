@@ -1,0 +1,71 @@
+{
+ "resumen": "La clase presenta el bootstrap como un método general de remuestreo con reemplazo para estimar la varianza de estadísticos complicados, sin fórmulas cerradas. Lo ilustra con un problema de inversión en dos activos que minimiza la varianza, y muestra cómo calcular el error estándar bootstrap en Python. Cierra con un ejercicio de regresión lineal y una mención a Brad Efron, su inventor.",
+ "temas": [
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "bootstrap",
+  "remuestreo con reemplazo",
+  "error estándar bootstrap",
+  "varianza de un estadístico",
+  "covarianza",
+  "problema de inversión en dos activos",
+  "intervalo de confianza",
+  "semilla aleatoria (seed)",
+  "regresión lineal",
+  "cross-validation",
+  "Brad Efron"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bootstrap para estimar la varianza de estadísticos complejos",
+   "detalle": "Se presenta el bootstrap como un procedimiento más general que cross-validation, útil para medir la variabilidad de estadísticos complicados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Estadístico de inversión sin forma cerrada",
+   "detalle": "Se describe el problema de elegir la inversión óptima en dos activos a partir de la ecuación 5.7 del libro, un cociente de varianzas y covarianzas sin expresión cerrada para su varianza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 31,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Función de covarianza y remuestreo con índices",
+   "detalle": "Se escribe en código la fórmula 5.7 como una función que recibe un data frame e índices, y el bootstrap muestrea filas con reemplazo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 63,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Error estándar bootstrap: concepto y ejemplo",
+   "detalle": "Se repite el remuestreo muchas veces, se calcula el estadístico en cada muestra (punto de partida cerca de 0,58, una réplica da 0,61) y la desviación estándar de esas estimaciones es el error estándar bootstrap.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 128,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Función boot_SE escrita a mano y resultado",
+   "detalle": "Se revisa la función boot_SE que aplica el estimador a 1000 muestras bootstrap con semilla fija para reproducibilidad, obteniendo un error estándar de unos 0,09 y un intervalo aproximado de 0,58 ± 2 × 0,09.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 190,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Ejercicio de regresión lineal y cierre",
+   "detalle": "Se deja como ejercicio aplicar el bootstrap a una regresión lineal con la misma lógica, y se destaca que el método es simple pero funciona con funciones complicadas, junto con la mención a Brad Efron, su inventor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 253,
+   "fin_s": 334
+  }
+ ],
+ "modelo": "haiku"
+}

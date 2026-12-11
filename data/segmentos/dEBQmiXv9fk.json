@@ -1,0 +1,120 @@
+{
+ "resumen": "El video extiende el modelo lineal con interacciones entre variables (el efecto sinergia entre medios publicitarios), con variables cualitativas y con efectos no lineales mediante polinomios. También repasa temas omitidos del capítulo y anticipa los métodos de clasificación, árboles y regularización que siguen en el curso.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Interacción (efecto sinergia)",
+  "Término de producto",
+  "Efecto principal",
+  "Principio de jerarquía",
+  "Variable dummy",
+  "Pendiente e intercepto por grupo",
+  "R²",
+  "p-value",
+  "Regresión polinomial",
+  "Modelo lineal en los coeficientes",
+  "Colinealidad",
+  "Ridge y lasso"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Efecto sinergia y limitaciones del modelo aditivo",
+   "detalle": "Explica que el modelo lineal asume efectos independientes entre medios publicitarios y presenta el efecto sinergia (interacción) con su superficie de regresión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 124
+  },
+  {
+   "inicio": "02:04",
+   "tema": "Términos de producto para modelar interacciones",
+   "detalle": "Muestra cómo incorporar una interacción como término de producto y reinterpreta el coeficiente de TV como función de radio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 124,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Significancia y R² con la interacción",
+   "detalle": "Evalúa la significancia de la interacción con su p-value bajo y el aumento de R² de 89,7% a 96,8%.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 192,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Interpretación de coeficientes con interacción",
+   "detalle": "Interpreta los efectos de TV y radio como funciones de la otra variable cuando hay interacción.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 254,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Principio de jerarquía de efectos principales",
+   "detalle": "Define el principio de jerarquía: incluir siempre los efectos principales cuando se incluye una interacción, aunque su p-value no sea significativo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 318,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Interacción entre variable cualitativa y cuantitativa",
+   "detalle": "Modela la interacción entre estudiante (cualitativa) e ingreso (cuantitativa) con variables dummy, obteniendo interceptos y pendientes distintos por grupo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 385,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Motivación de efectos no lineales con polinomios",
+   "detalle": "Introduce las no linealidades comparando un ajuste lineal con polinomios de grado 2 y 5 sobre mpg y horsepower.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 543,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "Polinomios como variables adicionales en regresión",
+   "detalle": "Muestra cómo agregar horsepower² como variable nueva y por qué el modelo sigue siendo lineal en los coeficientes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 635,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Temas no cubiertos: outliers, leverage y colinealidad",
+   "detalle": "Repasa temas omitidos del capítulo: outliers, varianza no constante de los errores, puntos de alto leverage y colinealidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 696,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Transición a clasificación y no linealidades",
+   "detalle": "Anticipa la regresión logística, las SVM y técnicas no lineales como kernel smoothing, splines y modelos aditivos generalizados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 729,
+   "fin_s": 795
+  },
+  {
+   "inicio": "13:15",
+   "tema": "Árboles, bagging, random forests y boosting",
+   "detalle": "Adelanta los métodos basados en árboles y sus extensiones (bagging, random forests y boosting) para capturar no linealidades e interacciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 795,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Regularización: ridge regression y lasso",
+   "detalle": "Anticipa la regularización con ridge regression y lasso para datasets con muchísimas variables.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 828,
+   "fin_s": 857
+  }
+ ],
+ "modelo": "haiku"
+}

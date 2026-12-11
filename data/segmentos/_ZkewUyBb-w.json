@@ -1,0 +1,89 @@
+{
+ "resumen": "El video presenta ANLI, un benchmark de NLI construido con un proceso adversarial: anotadores escriben hipótesis que engañan a un modelo state-of-the-art y luego se validan con humanos. Muestra que BERT rinde muy mal en ANLI aun después de entrenar con sus rondas, y conecta esta idea con SWAG, HellaSWAG y la plataforma Dynabench, que apuesta a benchmarks que evolucionan junto a los modelos.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Entrenamiento adversarial",
+  "ANLI (Adversarial NLI)",
+  "NLI: entailment, contradiction, neutral",
+  "Creación de datos con humanos en el bucle",
+  "Reason texts como supervisión indirecta",
+  "BERT en NLI",
+  "Rondas adversariales",
+  "SWAG y HellaSWAG",
+  "Benchmarks saturados",
+  "Moving post target",
+  "Dynabench",
+  "DynaSent"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: entrenar con ejemplos adversariales",
+   "detalle": "Se plantea usar casos adversariales en el train set, no solo en el test, porque los modelos que superaban el desempeño humano fallaban en fenómenos simples de sistematicidad y composicionalidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Proceso de creación del dataset ANLI",
+   "detalle": "El anotador recibe una premisa y una condición de label, escribe una hipótesis, el modelo predice y, si lo engaña, el par se valida con otros anotadores; si no, se vuelve a intentar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 69,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Ejemplos y los reason texts de ANLI",
+   "detalle": "Se describen las características de los ejemplos (premisas largas, hipótesis desafiantes) y los reason texts, explicaciones de los anotadores sobre por qué el modelo podría fallar, poco usados pero útiles como supervisión indirecta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 131,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Resultados de BERT en ANLI por rondas",
+   "detalle": "BERT entrenado solo con SNLI y MultiNLI obtiene cerca de 20% en ANLI, y mejora al sumar datos de rondas anteriores, aunque el desempeño sigue muy por debajo de los otros benchmarks.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 161,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Antecedentes: SWAG, HellaSWAG y co-evolución",
+   "detalle": "Zellers et al. proponen benchmarks que co-evolucionan con los modelos: SWAG fue resuelto por BERT y la respuesta fue HellaSWAG, que sigue siendo difícil.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 223,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Moving post frente a benchmarks estáticos",
+   "detalle": "La idea es reemplazar benchmarks que se saturan con nuevos desafíos, en lugar de invertir esfuerzo en ganar décimas de punto sobre los mismos datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 287,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Dynabench: plataforma y datasets derivados",
+   "detalle": "Dynabench es una plataforma open source para recolección de datos dinámica y adversarial, que ya produjo ANLI y otros datasets de QA, sentimiento y discurso de odio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 318,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Cierre y anticipo de DynaSent",
+   "detalle": "El profesor cierra la clase y adelanta que la próxima explicación será un análisis en profundidad de DynaSent, otro dataset derivado de Dynabench.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 351,
+   "fin_s": 377
+  }
+ ],
+ "modelo": "haiku"
+}

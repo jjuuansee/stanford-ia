@@ -1,0 +1,138 @@
+{
+ "resumen": "Charla invitada de Joseph Jay Williams sobre cómo transformar los puntos de contacto cotidianos (mails, mensajes, explicaciones, interfaces con LLMs) en intervenciones inteligentes que se prueban y mejoran continuamente mediante experimentación adaptativa. Presenta herramientas como ABScribe y Eustress, la idea de comparaciones A/B cualitativas y combinar juicio humano con modelos bayesianos. En la segunda mitad analiza multi-armed bandits con Thompson sampling, sus problemas de inferencia (falsos positivos y poca potencia) y propone TS-Postdiff junto con tests estadísticos adaptados al algoritmo.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Interacción humano-IA",
+  "Probabilidad, estadística y matemática",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "adaptive experimentation",
+  "AdapComp",
+  "A/B testing cualitativo",
+  "multi-armed bandit",
+  "Thompson sampling",
+  "modelo Beta-Bernoulli",
+  "contextual bandits",
+  "Epsilon-Thompson sampling",
+  "TS-Postdiff",
+  "algorithm-induced test statistic",
+  "falsos positivos y power",
+  "elicitación de creencias humanas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos de la charla y mensaje compartible",
+   "detalle": "Williams presenta sus recursos y pide que cada asistente se lleve un mensaje compartible y una acción concreta.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Coaching de cambio de comportamiento e intervenciones inteligentes",
+   "detalle": "Plantea la visión de coaches inteligentes hacia 2034 y las tres líneas de trabajo: herramientas de experimentación adaptativa, intervenciones personalizadas y ciencia acelerada.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 99,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "El framework AdapComp en mensajes, mails y LLMs",
+   "detalle": "Muestra cómo convertir mensajes de texto, emails, sitios web y respuestas de LLMs en componentes que se prueban y se adaptan con A/B testing.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 289,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Poder estadístico y A/B testing cualitativo",
+   "detalle": "Responde a la objeción sobre poca data proponiendo comparaciones A/B cualitativas y 'thought A/B experiments' cuando no hay muestras grandes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 505,
+   "fin_s": 665
+  },
+  {
+   "inicio": "11:05",
+   "tema": "Aleatorización ponderada según creencias",
+   "detalle": "Explica asignar versiones con probabilidad proporcional a la creencia de que son mejores, en lugar de 100/0 o 50/50, y debate cómo fijar esas probabilidades.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 665,
+   "fin_s": 1131
+  },
+  {
+   "inicio": "18:51",
+   "tema": "ABScribe y experimento Eustress",
+   "detalle": "Describe la herramienta ABScribe para generar variantes con LLMs y el experimento sobre mensajes de estrés que mejoró notas cerca de 4%.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1131,
+   "fin_s": 1509
+  },
+  {
+   "inicio": "25:09",
+   "tema": "Combinar datos cuantitativos con juicio humano",
+   "detalle": "Discute usar juicios subjetivos y enfoques bayesianos para estimar probabilidades, y la dificultad de que las personas cuantifiquen creencias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1509,
+   "fin_s": 1822
+  },
+  {
+   "inicio": "30:22",
+   "tema": "Bandits, Thompson sampling y modelo Beta-Bernoulli",
+   "detalle": "Formaliza el problema como multi-armed bandit y muestra cómo las distribuciones Beta se actualizan y Thompson sampling estima la probabilidad de que un brazo sea mejor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1822,
+   "fin_s": 2262
+  },
+  {
+   "inicio": "37:42",
+   "tema": "Formalizar creencias humanas como pseudo-observaciones",
+   "detalle": "Propone traducir probabilidades de expertos y novatos a éxitos y fracasos ficticios, ponderarlos y robustecerlos frente a manipulación y HIPO.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2262,
+   "fin_s": 2675
+  },
+  {
+   "inicio": "44:35",
+   "tema": "Intervenciones personalizadas y LLM como thought partner",
+   "detalle": "Repasa trabajos sobre mensajes de SMS, historias contextualizadas con LLMs y la interfaz Spark para generar mensajes contra la procrastinación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2675,
+   "fin_s": 2898
+  },
+  {
+   "inicio": "48:18",
+   "tema": "Contextual bandits y minorías estadísticas",
+   "detalle": "Muestra cómo el efecto promedio puede perjudicar a un subgrupo y cómo asignar adaptativamente por contexto mejora resultados y potencia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2898,
+   "fin_s": 3215
+  },
+  {
+   "inicio": "53:35",
+   "tema": "Epsilon-Thompson sampling y análisis de datos adaptativos",
+   "detalle": "Introduce mezclar exploración uniforme con Thompson sampling y el uso de un test estadístico adaptado al algoritmo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3215,
+   "fin_s": 3530
+  },
+  {
+   "inicio": "58:50",
+   "tema": "Falsos positivos y baja potencia de Thompson sampling",
+   "detalle": "Explica con el test Wald Z por qué Thompson sampling infla falsos positivos y reduce la power, y cómo el algorithm-induced test corrige los umbrales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3530,
+   "fin_s": 3933
+  },
+  {
+   "inicio": "1:05:33",
+   "tema": "TS-Postdiff y cierre",
+   "detalle": "Presenta TS-Postdiff, que define epsilon según la probabilidad de que la diferencia sea chica, compara power entre algoritmos y cierra con las conclusiones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3933,
+   "fin_s": 4241
+  }
+ ],
+ "modelo": "sonnet"
+}

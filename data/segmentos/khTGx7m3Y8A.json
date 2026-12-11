@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase presenta el algoritmo EM como una forma de hacer MLE en modelos con variables latentes, usando convexidad y la desigualdad de Jensen para construir una cota inferior (ELBO) que se optimiza iterativamente. Luego aplica el método a GMM, derivando los pesos posteriores (E-step) y las actualizaciones de medias, covarianzas y pesos de mezcla (M-step), incluyendo el manejo de restricciones con multiplicadores de Lagrange.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Variables latentes",
+  "Estimación por máxima verosimilitud (MLE)",
+  "Convexidad y funciones cóncavas",
+  "Desigualdad de Jensen",
+  "ELBO (cota inferior de la log-verosimilitud)",
+  "Algoritmo EM (paso E y paso M)",
+  "Pesos posteriores w_ij",
+  "Modelo de mezcla gaussiana (GMM)",
+  "Restricciones y multiplicadores de Lagrange",
+  "Monotonía y convergencia a óptimo local",
+  "Factor analysis (adelanto)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de k-means, GMM y variables latentes",
+   "detalle": "Se repasan k-means y GMM como primeros algoritmos no supervisados y la idea de adivinar la variable latente y luego resolver un problema tipo supervisado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Motivación: pasar a MLE y hoja de ruta",
+   "detalle": "Se plantea que EM se va a derivar desde un marco de máxima verosimilitud más principiado y se adelanta que factor analysis será el siguiente ejemplo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 129,
+   "fin_s": 249
+  },
+  {
+   "inicio": "04:09",
+   "tema": "Convexidad: conjuntos y funciones convexas",
+   "detalle": "Se define convexidad de conjuntos con segmentos entre puntos y luego de funciones mediante su grafo, con ejemplos gráficos como x al cuadrado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 249,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Test de convexidad con segunda derivada",
+   "detalle": "Se prueba con Taylor que una segunda derivada positiva implica convexidad y se distingue convexidad estricta de fuerte.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 860,
+   "fin_s": 1202
+  },
+  {
+   "inicio": "20:02",
+   "tema": "Desigualdad de Jensen y funciones cóncavas",
+   "detalle": "Se enuncia Jensen como E[f(X)] mayor o igual que f(E[X]) para f convexa, se extiende a funciones cóncavas y se explica por qué se maximiza con ellas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1202,
+   "fin_s": 1519
+  },
+  {
+   "inicio": "25:19",
+   "tema": "Formulación de MLE con variables latentes",
+   "detalle": "Se escribe la log-verosimilitud de los datos marginalizando la variable latente z sobre P(x, z; theta).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1519,
+   "fin_s": 1769
+  },
+  {
+   "inicio": "29:29",
+   "tema": "Curvas sustitutas y pasos E y M",
+   "detalle": "Se describe el procedimiento iterativo: en cada paso se construye una cota inferior tight de la función objetivo, se maximiza y se repite desde el nuevo theta.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1769,
+   "fin_s": 2114
+  },
+  {
+   "inicio": "35:14",
+   "tema": "Construcción de la cota con Q y Jensen",
+   "detalle": "Se introduce una distribución Q sobre z, se reescribe el término como esperanza y se aplica Jensen para obtener una cota inferior término a término.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2114,
+   "fin_s": 2840
+  },
+  {
+   "inicio": "47:20",
+   "tema": "ELBO y formalización del algoritmo EM",
+   "detalle": "Se define el ELBO, se elige Q(z) como la posterior p(z given x; theta) para que la cota sea exacta en el theta actual y se escriben los pasos E y M.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2840,
+   "fin_s": 3286
+  },
+  {
+   "inicio": "54:46",
+   "tema": "Resumen de EM como MLE y convergencia",
+   "detalle": "Se aclara que la secuencia de verosimilitudes es monótona no decreciente, que no garantiza óptimo global y cómo decidir el criterio de corte.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3286,
+   "fin_s": 3382
+  },
+  {
+   "inicio": "56:22",
+   "tema": "Planteo de EM para el modelo GMM",
+   "detalle": "Se retoma el modelo de mezcla gaussiana en una dimensión con clusters, medias, varianzas y probabilidades de cluster para aplicar el marco general.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3382,
+   "fin_s": 3570
+  },
+  {
+   "inicio": "59:30",
+   "tema": "E-step de GMM: pesos posteriores con Bayes",
+   "detalle": "Se calcula la probabilidad de que cada punto pertenezca a cada cluster combinando verosimilitud gaussiana y peso del cluster mediante la regla de Bayes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3570,
+   "fin_s": 3938
+  },
+  {
+   "inicio": "65:38",
+   "tema": "M-step de GMM: objetivo fi(theta) y notación",
+   "detalle": "Se escribe explícitamente la función objetivo fi(theta) con los pesos w_ij, la densidad gaussiana con covarianza dependiente de j y el término de mezcla phi_j.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3938,
+   "fin_s": 4307
+  },
+  {
+   "inicio": "71:47",
+   "tema": "Estimación de las medias como promedios ponderados",
+   "detalle": "Se derivan respecto de mu_j, se igualan a cero usando que la covarianza es full rank y se obtiene la media ponderada por los pesos w_ij.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4307,
+   "fin_s": 4596
+  },
+  {
+   "inicio": "76:36",
+   "tema": "Restricción de phi y multiplicadores de Lagrange",
+   "detalle": "Se explica que los phi_j deben sumar 1, se introduce el multiplicador de Lagrange y se obtiene phi_j como promedio de los pesos w_ij.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4596,
+   "fin_s": 5140
+  },
+  {
+   "inicio": "85:40",
+   "tema": "Cierre: GMM es EM y adelanto de factor analysis",
+   "detalle": "Se resume que GMM es un caso de EM, se recomienda repasar medias ponderadas y optimización con restricciones, y se anticipa factor analysis para la próxima clase.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5140,
+   "fin_s": 5272
+  }
+ ],
+ "modelo": "haiku"
+}

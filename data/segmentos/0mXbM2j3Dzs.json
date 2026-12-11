@@ -1,0 +1,129 @@
+{
+ "resumen": "Cuarta y última parte de la serie sobre in-context learning, dedicada a técnicas de prompting como demonstrations, chain of thought, self-consistency y Self-Ask, usadas en el marco de DSP para preguntas y respuestas de dominio abierto. El profesor también plantea que el prompt debe pensarse como diseño de sistemas de IA y da recomendaciones prácticas, como crear dev y test sets y combinar el LM con otras herramientas.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "in-context learning",
+  "demonstrations",
+  "few-shot prompting",
+  "selección de demostraciones",
+  "chain of thought",
+  "generic step-by-step con instrucciones",
+  "self-consistency",
+  "Self-Ask",
+  "reescritura iterativa de prompts",
+  "DSP",
+  "dsp.majority",
+  "dev y test sets"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y advertencia sobre técnicas vigentes",
+   "detalle": "El profesor anuncia la última parte de la serie y aclara que las técnicas pueden quedar obsoletas pronto, aunque las lecciones sobre lo que funciona seguirán vigentes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Demonstrations en prompts de QA de dominio abierto",
+   "detalle": "Se explica por qué incluir pares pregunta-respuesta como ejemplos ayuda al modelo, y por qué conviene usar respuestas y pasajes recuperados o generados por el propio LM en lugar de los gold.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 35,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Estrategias para elegir y transformar demostraciones",
+   "detalle": "Se presentan formas de seleccionar demostraciones por similitud o por cobertura de etiquetas, filtrarlas y reescribirlas con el LM para ajustarlas a su estilo y capacidades.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 191,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Prompts con texto generado por el mismo modelo",
+   "detalle": "Se advierte que los substrings del prompt pueden haber sido generados por otras llamadas al mismo LM, incluso de forma recursiva, y que esto es clave para alinear el comportamiento del sistema.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 318,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Validación automática de demostraciones con el LM",
+   "detalle": "Con el ejemplo de BERT y ELMo se muestra cómo usar el propio modelo para detectar demostraciones con evidencia irrelevante y descartarlas comparando su respuesta con el gold.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 350,
+   "fin_s": 538
+  },
+  {
+   "inicio": "08:58",
+   "tema": "Chain of thought para problemas complejos",
+   "detalle": "Se explica que pedir la respuesta directa puede ser demasiado, y que las demostraciones con razonamiento paso a paso guían al modelo hacia respuestas más correctas, aunque también puede equivocarse.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 538,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Generic step-by-step con instrucciones explícitas",
+   "detalle": "Se muestra una variante genérica que usa instrucciones de alto nivel y un formato aprendido en el instruct fine-tuning, con un ejemplo de razonamiento lógico condicional donde el modelo mejora.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 631,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Self-consistency y votación por mayoría",
+   "detalle": "Se describe muestrear varios caminos de razonamiento y quedarse con la respuesta más frecuente, y cómo dsp.majority simplifica esta técnica dentro de un programa DSP.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 725,
+   "fin_s": 853
+  },
+  {
+   "inicio": "14:13",
+   "tema": "Self-Ask combinado con búsqueda externa",
+   "detalle": "Self-Ask hace que el modelo descomponga preguntas multi-hop en subpreguntas, y estas pueden responderse con un motor de búsqueda como Google en lugar de confiar en el modelo.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 853,
+   "fin_s": 915
+  },
+  {
+   "inicio": "15:15",
+   "tema": "Reescritura iterativa del prompt en multi-hop",
+   "detalle": "Se muestra cómo sintetizar evidencia de varias fuentes reescribiéndola con el LM, útil cuando la ventana de prompt es limitada o la información es muy compleja.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 915,
+   "fin_s": 981
+  },
+  {
+   "inicio": "16:21",
+   "tema": "Resultados de DSP en benchmarks intensivos en conocimiento",
+   "detalle": "Se presentan los resultados de DSP en competencias de QA y diálogo de búsqueda de información, con ventajas grandes en datasets poco explorados como MuSiQue y PopQA, y se advierte que la brecha probablemente se cierre.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 981,
+   "fin_s": 1076
+  },
+  {
+   "inicio": "17:56",
+   "tema": "Recomendaciones prácticas para trabajar con prompts",
+   "detalle": "Se sugiere crear dev y test sets antes de explorar, conocer el modelo y su instruct fine-tuning, y escribir código sistemático que trate el prompt como parte del diseño del sistema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1076,
+   "fin_s": 1170
+  },
+  {
+   "inicio": "19:30",
+   "tema": "Prompts con componentes preentrenados y herramientas",
+   "detalle": "Se propone combinar el LM con otros modelos preentrenados y herramientas como calculadoras o APIs del clima, y el video cierra invitando a explorar esa línea.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1170,
+   "fin_s": 1220
+  }
+ ],
+ "modelo": "haiku"
+}

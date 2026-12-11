@@ -1,0 +1,210 @@
+{
+ "resumen": "Charla de Stanford sobre cómo usar crowdsourcing para generar datos de machine learning, separando los requisitos de los datos de entrenamiento de los de evaluación. Presenta métodos basados en teoría de la decisión (POMDP), argumentación entre trabajadores, aprendizaje adaptativo de los anotadores y mejora automática de instrucciones, y cierra con reactive learning e impact sampling para decidir qué datos etiquetar.",
+ "temas": [
+  "Datos y evaluación",
+  "Interacción humano-IA",
+  "Aprendizaje por refuerzo y control",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Crowdsourcing",
+  "Datos de entrenamiento vs. de test",
+  "POMDP",
+  "Gold questions",
+  "Expectation-maximization",
+  "Argumentación entre trabajadores",
+  "Gated instructions",
+  "Distant supervision",
+  "VC dimension",
+  "Uncertainty sampling",
+  "Impact sampling",
+  "Reactive learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Datos de entrenamiento vs. de test en crowdsourcing",
+   "detalle": "Se plantea que el dato de test necesita alta precisión, mientras que para entrenamiento importa más el rendimiento final del clasificador.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 140
+  },
+  {
+   "inicio": "02:20",
+   "tema": "Workflow iterativo de mejora de captions",
+   "detalle": "Se describe el workflow de Greg Little, donde los trabajadores mejoran un caption y votan cuál es mejor, y las preguntas abiertas sobre cuántos votos y vueltas hacer.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 140,
+   "fin_s": 268
+  },
+  {
+   "inicio": "04:28",
+   "tema": "MDP y POMDP aplicados a crowdsourcing",
+   "detalle": "Se explican los procesos de decisión de Markov y su versión parcialmente observable, y cómo mapear acciones de workers, observaciones y recompensas a ese modelo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 268,
+   "fin_s": 549
+  },
+  {
+   "inicio": "09:09",
+   "tema": "Resultados del POMDP frente al método de Greg",
+   "detalle": "El enfoque basado en POMDP logra captions de mayor calidad con alrededor de 30% menos costo laboral, asignando votos de forma más inteligente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 549,
+   "fin_s": 672
+  },
+  {
+   "inicio": "11:12",
+   "tema": "Aprendizaje offline vs. online de los modelos",
+   "detalle": "Se aclara que los primeros experimentos aprendieron los modelos de probabilidad offline con supervisión, y que el trabajo posterior usa reinforcement learning con expectation maximization en línea.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 672,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Gold questions y su calibración",
+   "detalle": "Se critica el uso de porcentajes fijos de preguntas con respuesta conocida y la dificultad de definir parámetros de filtrado correctos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 734,
+   "fin_s": 886
+  },
+  {
+   "inicio": "14:46",
+   "tema": "Gold questions adaptativas con POMDP",
+   "detalle": "Se propone decidir dinámicamente si conviene hacer una pregunta de control, una pregunta real o reemplazar al trabajador, modelando su habilidad y diligencia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 886,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "Enseñanza adaptativa de trabajadores",
+   "detalle": "La política aprendida resulta simple: seguir enseñando y corrigiendo hasta acertar K preguntas seguidas, similar a lo que hace Khan Academy.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1042,
+   "fin_s": 1171
+  },
+  {
+   "inicio": "19:31",
+   "tema": "Anotación de relaciones entre oraciones",
+   "detalle": "Se presenta la tarea de determinar si una oración implica un hecho, como vivir en un lugar, con reglas complejas que hacen difícil obtener etiquetas de calidad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1171,
+   "fin_s": 1325
+  },
+  {
+   "inicio": "22:05",
+   "tema": "Votación vs. argumentación entre trabajadores",
+   "detalle": "Los resultados con voto mayoritario y EM rondan 59% y 65% de acierto, lo que motiva probar que los trabajadores se discutan entre sí.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1325,
+   "fin_s": 1357
+  },
+  {
+   "inicio": "22:37",
+   "tema": "Tareas assess, justify y reconsider",
+   "detalle": "Se diseñan microtareas donde un trabajador evalúa, justifica su respuesta y luego reconsidera tras ver un contraargumento de otro trabajador.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1357,
+   "fin_s": 1449
+  },
+  {
+   "inicio": "24:09",
+   "tema": "Filtrado de trabajadores discerning y resultados",
+   "detalle": "El primer intento falla, así que solo se habilita la reconsideración a quienes escriben justificaciones complejas (medido con Flesch-Kincaid), lo que sube el acierto de 65% a 84%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1449,
+   "fin_s": 1575
+  },
+  {
+   "inicio": "26:15",
+   "tema": "Justificaciones persuasivas y debate sincrónico",
+   "detalle": "Se usa RL para encontrar justificaciones más convincentes y se prueba un chat en tiempo real donde los trabajadores debaten argumentos específicos, aunque es más caro.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1575,
+   "fin_s": 1734
+  },
+  {
+   "inicio": "28:54",
+   "tema": "Distant supervision combinada con crowdsourcing",
+   "detalle": "Se propone mezclar datos de distant supervision de baja calidad con una pequeña cantidad de etiquetas humanas, y se analizan trabajos previos que concluyeron que no mejoraba.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1734,
+   "fin_s": 1889
+  },
+  {
+   "inicio": "31:29",
+   "tema": "Gated instructions y mejora automática de instrucciones",
+   "detalle": "Se obliga a los trabajadores a leer y pasar pruebas antes de avanzar, y se describe un meta-workflow donde el solicitante corrige instrucciones según las confusiones detectadas, con el ejemplo de clasificar pájaros.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1889,
+   "fin_s": 2138
+  },
+  {
+   "inicio": "35:38",
+   "tema": "Más etiquetas o más datos con presupuesto fijo",
+   "detalle": "Se simula cuál conviene más: una etiqueta por ejemplo o varias, encontrando que depende del dominio y que con más presupuesto suele convenir más datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2138,
+   "fin_s": 2291
+  },
+  {
+   "inicio": "38:11",
+   "tema": "Factores que determinan la estrategia de etiquetado",
+   "detalle": "Se identifican tres factores: la VC dimension del clasificador, la precisión de los trabajadores (más útil relabel si son intermedios) y el presupuesto disponible.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2291,
+   "fin_s": 2481
+  },
+  {
+   "inicio": "41:21",
+   "tema": "Reactive learning e impact sampling",
+   "detalle": "Se propone decidir qué ejemplo volver a etiquetar según el impacto esperado en el clasificador, lo que supera a uncertainty sampling, que cae en bucles infinitos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2481,
+   "fin_s": 2638
+  },
+  {
+   "inicio": "43:58",
+   "tema": "Conclusiones y funciones de utilidad",
+   "detalle": "Se resume el enfoque de teoría de la decisión con POMDP para cualquier decisión de crowdsourcing y se distinguen dos utilidades: calidad de los datos o calidad del clasificador.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2638,
+   "fin_s": 2766
+  },
+  {
+   "inicio": "46:06",
+   "tema": "Preguntas sobre la intuición de impact sampling",
+   "detalle": "Se responde con la analogía de las campañas electorales: se busca ejemplos cuya etiqueta cambie más el clasificador, ponderados por la probabilidad de que cambien.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2766,
+   "fin_s": 2890
+  },
+  {
+   "inicio": "48:10",
+   "tema": "Humanos, nudging e instrucciones como interfaz",
+   "detalle": "Se discute cómo guiar a expertos sin imponer tareas, y se compara el diseño de tareas de crowdsourcing con el diseño de interfaces, incluyendo casos ambiguos como imágenes dudosas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2890,
+   "fin_s": 3138
+  },
+  {
+   "inicio": "52:18",
+   "tema": "Dependencia de la arquitectura del clasificador",
+   "detalle": "Se aclara que el beneficio depende de la arquitectura usada y que puede extenderse probando distintos clasificadores durante el proceso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3138,
+   "fin_s": 3262
+  },
+  {
+   "inicio": "54:22",
+   "tema": "Incentivos de trabajadores y etiquetas cambiantes",
+   "detalle": "Se menciona que los incentivos son una dimensión poco explorada y se cierra la charla con preguntas sobre tareas donde las etiquetas evolucionan con el tiempo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3262,
+   "fin_s": 3371
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

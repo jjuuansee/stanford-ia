@@ -1,0 +1,203 @@
+{
+ "resumen": "Rebecca Fiebrink, investigadora en HCI y creadora de Wekinator, explica cómo el machine learning puede servir a artistas y creadores como herramienta de apoyo y no como reemplazo, con foco en el aprendizaje supervisado interactivo a partir de sensores y ejemplos. Muestra demos en vivo, proyectos musicales y hallazgos sobre cómo cambian los datos de entrenamiento el proceso creativo, y cierra con temas de inclusión, accesibilidad y educación en ML.",
+ "temas": [
+  "Interacción humano-IA",
+  "Regresión y clasificación",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Aprendizaje supervisado",
+  "Clasificación y regresión en tiempo real",
+  "Aprendizaje interactivo (human-in-the-loop)",
+  "Wekinator",
+  "Sensores y entradas de movimiento",
+  "Datos de entrenamiento como interfaz",
+  "Datos no i.i.d.",
+  "Overfitting intencional",
+  "Prototipado rápido con ML",
+  "Modelos generativos (WaveNet, texto, imágenes)",
+  "RapidMix API",
+  "Accesibilidad y personalización",
+  "Predicción de golpes de baqueta con latencia cero"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y ML como detección de patrones",
+   "detalle": "Se presenta la charla y se explica el machine learning como herramienta para encontrar patrones en datos, con ejemplos de una tienda online.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Generación de contenido: gatos, audio y texto",
+   "detalle": "Se muestran modelos generativos que producen imágenes de gatos, piano con WaveNet y nombres de disfraces de Halloween.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 136,
+   "fin_s": 232
+  },
+  {
+   "inicio": "03:52",
+   "tema": "Límites del botón creativo y mirada crítica",
+   "detalle": "Se cuestiona la idea de un botón que genera contenido creativo, señalando la necesidad de muchos datos, expertise técnico y una interacción limitada.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 232,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "ML para apoyar, no reemplazar, la práctica creativa",
+   "detalle": "Se plantea la agenda de investigación de diez años enfocada en apoyar prácticas creativas existentes y en hacer herramientas usables por no programadores.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 359,
+   "fin_s": 421
+  },
+  {
+   "inicio": "07:01",
+   "tema": "Fuentes de datos para creadores y predicción con sensores",
+   "detalle": "Se describen fuentes de datos como sensores, cámaras, historiales de edición y redes sociales, y se introduce la predicción de sonido a partir de movimiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 421,
+   "fin_s": 578
+  },
+  {
+   "inicio": "09:38",
+   "tema": "Wekinator: arquitectura modular para instrumentos",
+   "detalle": "Se presenta el software que permite conectar sensores, un modelo predictivo y un motor de sonido, con construcción del modelo por usuarios sin conocimientos de programación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 578,
+   "fin_s": 641
+  },
+  {
+   "inicio": "10:41",
+   "tema": "Demo: clasificador con webcam y batería",
+   "detalle": "Se entrena un clasificador con ejemplos de la webcam para disparar sonidos de batería, corrigiendo errores agregando más datos en vivo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 641,
+   "fin_s": 865
+  },
+  {
+   "inicio": "14:25",
+   "tema": "Demo: regresión con Leap Motion para controlar audio",
+   "detalle": "Se usa la posición y forma de la mano captada con Leap Motion para controlar en forma continua el pitch y otros parámetros de una muestra de audio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 865,
+   "fin_s": 960
+  },
+  {
+   "inicio": "16:00",
+   "tema": "Preguntas sobre algoritmos y defaults de Wekinator",
+   "detalle": "Se responde sobre la elección de algoritmos, la configuración por defecto definida con compositores y el estudio continuo del uso real del software.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 960,
+   "fin_s": 1084
+  },
+  {
+   "inicio": "18:04",
+   "tema": "Hallazgos: proyectos creativos con sensores",
+   "detalle": "Se muestran hallazgos de investigación y ejemplos de obras musicales, instrumentos con sensores de luz hechos con corteza de árbol, y proyectos inesperados de otros creadores.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1084,
+   "fin_s": 1416
+  },
+  {
+   "inicio": "23:36",
+   "tema": "ML interactivo: los datos como interfaz, no ground truth",
+   "detalle": "Se explica que en contextos creativos la precisión es un objetivo subjetivo y que modificar los datos de entrenamiento suele ser más efectivo que cambiar el algoritmo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1416,
+   "fin_s": 1634
+  },
+  {
+   "inicio": "27:14",
+   "tema": "Datos no i.i.d., overfitting y aprendizaje eficiente",
+   "detalle": "Se muestra que las personas dan ejemplos no i.i.d. y funcionan como un active learning implícito, lo que reduce datos necesarios pero exige no evitar demasiado el overfitting.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1634,
+   "fin_s": 1788
+  },
+  {
+   "inicio": "29:48",
+   "tema": "Prototipado rápido y exploración de hipótesis",
+   "detalle": "Se describe cómo los usuarios modifican los datos para probar ideas de diseño, tratando el entrenamiento como un diálogo experimental con el material.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1788,
+   "fin_s": 1880
+  },
+  {
+   "inicio": "31:20",
+   "tema": "Herramientas para desarrolladores: RapidMix y API",
+   "detalle": "Se presenta el proyecto RapidMix, con una API para C++ y otros entornos, y los desafíos de diseñar APIs de ML comprensibles para desarrolladores creativos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1880,
+   "fin_s": 2067
+  },
+  {
+   "inicio": "34:27",
+   "tema": "Programación por ejemplos y predicción de golpes de baqueta",
+   "detalle": "Se argumenta que la programación basada en ejemplos evita el salto cognitivo entre el movimiento y la ecuación, y se muestra la predicción del próximo golpe para colaboración con latencia casi nula.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2067,
+   "fin_s": 2190
+  },
+  {
+   "inicio": "36:30",
+   "tema": "Herramientas generativas para no expertos y artistas",
+   "detalle": "Se analizan generadores comerciales de música y de imágenes como herramientas para creadores sin formación, junto con artistas que usan redes neuronales como curadores.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2190,
+   "fin_s": 2512
+  },
+  {
+   "inicio": "41:52",
+   "tema": "Usos artísticos: instrumentos impredecibles y mapeos sorpresivos",
+   "detalle": "Se discute a una música que busca instrumentos un poco salvajes que se adapten, y un proyecto que genera mapeos sorpresivos a partir de sensores.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2512,
+   "fin_s": 2636
+  },
+  {
+   "inicio": "43:56",
+   "tema": "Inclusión: nuevos creadores, terapia musical y accesibilidad",
+   "detalle": "Se presentan talleres con estudiantes, instrumentos personalizados para niños con discapacidad con musicoterapeutas y un proyecto de visión por computadora para personas ciegas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2636,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Datos personales, empoderamiento y educación en ML",
+   "detalle": "Se reflexiona sobre cómo dar valor a los datos de las personas, se describe un MOOC sobre ML para practicantes creativos y el proyecto Teachable Machine de Google.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2791,
+   "fin_s": 2948
+  },
+  {
+   "inicio": "49:08",
+   "tema": "Preguntas: creatividad, novedad y rol humano",
+   "detalle": "Se debate si las máquinas pueden generar novedad real, si siempre harán falta humanos y el papel de las heurísticas humanas en productos como Jukedeck.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2948,
+   "fin_s": 3076
+  },
+  {
+   "inicio": "51:16",
+   "tema": "Preguntas: enseñanza de ML y diseño de sistemas",
+   "detalle": "Se explica el modelo de entrada-salida que se enseña en talleres, la dificultad de imaginar qué es factible y la importancia de la documentación educativa.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3076,
+   "fin_s": 3202
+  },
+  {
+   "inicio": "53:22",
+   "tema": "Preguntas: detección de datos mal etiquetados",
+   "detalle": "Se responde si el software ayuda a detectar datos mal etiquetados o solapados en el espacio de features, y se mencionan trabajos relacionados de otros investigadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3202,
+   "fin_s": 3322
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,122 @@
+{
+ "resumen": "La clase estudia el efecto de regularización implícita en un modelo lineal no lineal en los parámetros, donde beta se eleva al cuadrado entrada por entrada. Con GD desde una inicialización muy chica y datos sobreparametrizados y sparse, el optimizador recupera la solución real sin regularización explícita. El docente muestra la intuición, el teorema y parte de la demostración, tanto para el caso poblacional como para el empírico, y cierra con la discusión sobre weight decay en la práctica.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "regularización implícita",
+  "inicialización pequeña",
+  "parametrización β⊙β",
+  "sobreparametrización (n < d)",
+  "vectores r-sparse",
+  "lasso y norma L1",
+  "solución de mínima norma L2",
+  "propiedad RIP",
+  "riesgo poblacional vs. empírico",
+  "punto de silla en el origen",
+  "gradient descent",
+  "early stopping",
+  "weight decay"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y presentación del modelo no lineal",
+   "detalle": "Se retoma la clase anterior sobre inicialización en cero y se introduce el modelo f(x)=⟨β⊙β, x⟩, lineal en x pero no en β.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Supuesto de sparsity y sobreparametrización",
+   "detalle": "Se define β* r-sparse con n menor que d, de modo que sin sparsity no sería posible aprender nada con pocos datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 223,
+   "fin_s": 358
+  },
+  {
+   "inicio": "05:58",
+   "tema": "Datos sintéticos y alternativa clásica con lasso",
+   "detalle": "Se describe la generación de datos sin ruido y se muestra que L1 sobre θ equivale a L2 sobre β, lo que conecta con la regularización clásica.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 358,
+   "fin_s": 647
+  },
+  {
+   "inicio": "10:47",
+   "tema": "Algoritmo de GD con inicialización chica y teorema",
+   "detalle": "Se plantea GD sin regularización desde α·1 y se enuncia el teorema de convergencia a β* bajo las condiciones de n, α y número de pasos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 647,
+   "fin_s": 1012
+  },
+  {
+   "inicio": "16:52",
+   "tema": "Interpretación del teorema y el rol de α",
+   "detalle": "Se discuten los múltiples mínimos globales por sobreparametrización, por qué el runtime depende de log(α), el early stopping como artefacto de la prueba y por qué no se puede inicializar en cero.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1012,
+   "fin_s": 1314
+  },
+  {
+   "inicio": "21:54",
+   "tema": "Mínima norma L2 y comparación con regresión lineal",
+   "detalle": "Se muestra que β* es el argmin de la norma L2 entre los mínimos que ajustan los datos, en paralelo con el caso lineal de GD desde cero.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1314,
+   "fin_s": 1536
+  },
+  {
+   "inicio": "25:36",
+   "tema": "Riesgo poblacional y propiedad RIP",
+   "detalle": "Se calcula el riesgo poblacional y se muestra que la concentración uniforme vale solo para vectores sparse, algo que se formaliza con la condición RIP.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1536,
+   "fin_s": 2203
+  },
+  {
+   "inicio": "36:43",
+   "tema": "Intuición geométrica de trayectorias en vectores sparse",
+   "detalle": "Se argumenta que las trayectorias empírica y poblacional se mantienen dentro del conjunto de vectores sparse y evitan las soluciones que sobreajustan, con preguntas de la audiencia.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2203,
+   "fin_s": 2855
+  },
+  {
+   "inicio": "47:35",
+   "tema": "Dinámica de GD poblacional coordenada a coordenada",
+   "detalle": "Se calcula el gradiente, se separa la actualización por coordenadas y se analizan los casos de coordenadas dentro y fuera del soporte de β*, con crecimiento exponencial y convergencia a 1.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2855,
+   "fin_s": 3938
+  },
+  {
+   "inicio": "1:05:38",
+   "tema": "Caso empírico con R=1 y control del error",
+   "detalle": "Se bosqueja la prueba para datos finitos, donde la dificultad es controlar cómo crece la diferencia entre la trayectoria empírica y la poblacional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3938,
+   "fin_s": 4333
+  },
+  {
+   "inicio": "1:12:13",
+   "tema": "Descomposición r_t·e1 + ζ_t y sus recursiones",
+   "detalle": "Se representa β_t como r_t e1 más un error ζ_t pequeño, y se muestra que la recursión de r_t es igual a la poblacional y que ζ_t se acota usando la de β_t.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4333,
+   "fin_s": 4842
+  },
+  {
+   "inicio": "1:20:42",
+   "tema": "Weight decay en la práctica y preguntas finales",
+   "detalle": "Se discute por qué weight decay en redes profundas no regulariza como en la teoría, por ejemplo al memorizar etiquetas aleatorias, y se cierra la clase.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4842,
+   "fin_s": 5054
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,139 @@
+{
+ "resumen": "El video es el lab 10.R.4 de STATS-R y muestra cómo usar redes recurrentes (LSTM y RNN) con Keras en R. Primero aplica un RNN a clasificación de sentimiento de reseñas de películas y luego a predicción de series de tiempo del NYSE, comparándolo con modelos autorregresivos lineales y con una red neuronal aplanada. El cierre aclara que, en varios casos, los modelos simples rinden igual o mejor que el deep learning.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "RNN",
+  "LSTM",
+  "embedding",
+  "one-hot encoding",
+  "padding y truncamiento de secuencias",
+  "bag of words",
+  "modelo autorregresivo (AR)",
+  "lags",
+  "R cuadrado",
+  "dropout",
+  "validación temporal",
+  "glmnet y LASSO",
+  "flatten de la red",
+  "Keras y TensorFlow"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Preparación de reseñas: longitud y padding",
+   "detalle": "Se mira la longitud promedio de los documentos (unas 178 palabras) y se fija un máximo de 500 palabras, truncando o rellenando las reseñas según corresponda.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "De bag of words a secuencias de palabras",
+   "detalle": "Se explica que un RNN usa el orden de las palabras, mientras que bag of words solo considera su presencia, y cada palabra se representa como un vector one-hot disperso de 10.000 dimensiones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 66,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Carga de datos y capa de embedding",
+   "detalle": "Se cargan los documentos como índices de palabras y se aprende una capa de embedding de 32 dimensiones que reemplaza al one-hot encoding durante el entrenamiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 129,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Entrenamiento del RNN de sentimiento",
+   "detalle": "Se especifica una capa recurrente de 32 unidades con salida de sentimiento, se entrena por tres épocas con batch de 128 y se detiene por lentitud.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 191,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "El RNN rinde peor que el modelo de bag of words",
+   "detalle": "El RNN queda por debajo del glmnet y de la red neuronal sobre bag of words, por lo que se descarta esta versión.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 260,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Series de tiempo del NYSE y partición temporal",
+   "detalle": "Se cargan los datos del NYSE (Dow Jones, log volume y log volatility) escalados, y se parte el dataset en entrenamiento y prueba respetando el orden temporal por la autocorrelación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 291,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Creación de lags para el modelo autorregresivo",
+   "detalle": "Se arma una función de lags para generar la matriz autorregresiva con rezagos de 1 a 5 días de las tres variables, y se eliminan las filas con datos faltantes al inicio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 356,
+   "fin_s": 426
+  },
+  {
+   "inicio": "07:06",
+   "tema": "Regresión lineal autorregresiva con R cuadrado 41%",
+   "detalle": "Se ajusta un modelo lineal sobre los lags, se calcula el error cuadrático medio y se obtiene un R cuadrado de 41%.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 426,
+   "fin_s": 495
+  },
+  {
+   "inicio": "08:15",
+   "tema": "El día de la semana mejora el R cuadrado",
+   "detalle": "Agregar el día de la semana como factor sube el R cuadrado a 46%, lo que muestra que es una variable importante para predecir el volumen.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 495,
+   "fin_s": 527
+  },
+  {
+   "inicio": "08:47",
+   "tema": "Secuencias de lags como entrada del RNN",
+   "detalle": "Cada observación se transforma en una secuencia de longitud 5 donde cada paso tiene un vector de 3 medidas, con 6.046 días de entrenamiento.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 527,
+   "fin_s": 593
+  },
+  {
+   "inicio": "09:53",
+   "tema": "Ajuste del RNN con dropout y sus limitaciones",
+   "detalle": "Se entrena un RNN con dropout y 12 unidades ocultas, que comparte pesos entre pasos y se diferencia de un AR no lineal; obtiene un R cuadrado de 41%, sin mejorar al AR simple y sin incluir el día de la semana.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 593,
+   "fin_s": 723
+  },
+  {
+   "inicio": "12:03",
+   "tema": "Red neuronal aplanada iguala al modelo AR",
+   "detalle": "Se aplana la estructura de features del modelo autorregresivo y se ajusta una red neuronal común, que logra el mismo rendimiento que el AR, incluso con día de la semana.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 723,
+   "fin_s": 815
+  },
+  {
+   "inicio": "13:35",
+   "tema": "Cuándo conviene un modelo simple frente al deep learning",
+   "detalle": "Los docentes concluyen que el modelo AR, más simple y explicable, rinde igual que las redes, mientras que en imágenes las redes siguen siendo la mejor opción.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 815,
+   "fin_s": 845
+  },
+  {
+   "inicio": "14:05",
+   "tema": "Cierre del lab y alternativas: PyTorch y Torch",
+   "detalle": "Se resume lo hecho con Keras y TensorFlow y se anuncian versiones en PyTorch y en el paquete Torch para R, desarrollado por RStudio.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 845,
+   "fin_s": 905
+  }
+ ],
+ "modelo": "haiku"
+}

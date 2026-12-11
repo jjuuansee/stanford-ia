@@ -1,0 +1,104 @@
+{
+ "resumen": "La clase explica cómo obtener representaciones estáticas de palabras a partir de modelos contextuales como BERT, un problema que surge porque estos modelos producen vectores que cambian según el contexto. Presenta dos métodos de Bommasani et al., el decontextualizado y el agregado, y resume los resultados en SimVerb-3500, donde las capas inferiores y el mean pooling dan los mejores resultados.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Representaciones estáticas vs. contextuales",
+  "BERT como caja negra",
+  "Capas y tokens especiales ([CLS], [SEP])",
+  "Embeddings posicionales",
+  "Tokenización en subpalabras (subword)",
+  "Hugging Face: tokenizer y hidden_states",
+  "Enfoque decontextualizado",
+  "Enfoque agregado (context pooling)",
+  "Mean pooling",
+  "Capas inferiores vs. superiores",
+  "SimVerb-3500 y correlación de Spearman"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: embeddings estáticos desde BERT",
+   "detalle": "Se plantea la tensión entre los embeddings estáticos del curso y las representaciones contextuales de BERT, y la pregunta de si se pueden derivar los primeros a partir de los segundos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Respuesta de Bommasani et al. y objetivos de la clase",
+   "detalle": "Se presenta el trabajo de Bommasani et al. como respuesta afirmativa y se propone tratar a BERT como caja negra que recibe secuencias y devuelve representaciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 64,
+   "fin_s": 125
+  },
+  {
+   "inicio": "02:05",
+   "tema": "Estructura de BERT: capas y tokens especiales",
+   "detalle": "Se describe cómo BERT procesa secuencias con tokens [CLS] y [SEP], una capa de embedding y varias capas que producen una grilla de vectores.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 125,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Por qué BERT es contextual y posiciones",
+   "detalle": "Se muestra que el mismo token recibe representaciones distintas según su contexto y posición, incluso en la capa de embedding, que combina embedding estático y codificación posicional.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 190,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Tokenización por subpalabras y vocabulario de BERT",
+   "detalle": "Se explica cómo BERT divide palabras desconocidas en subpalabras, lo que le permite un vocabulario de unos 30.000 tokens frente a los 400.000 de GloVe.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 283,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Uso de tokenizer, modelo y hidden states",
+   "detalle": "Con Hugging Face se cargan el tokenizer y el modelo BERT con los mismos pesos preentrenados, y se obtienen los estados ocultos de las 13 capas con sus dimensiones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 347,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Enfoque decontextualizado con pooling de subpalabras",
+   "detalle": "Se procesa cada palabra de forma aislada, se combinan sus subpalabras con un pooling (mean, max, min o last) y se elige la capa, obteniendo un vector estático aunque la entrada sea poco natural para BERT.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 440,
+   "fin_s": 532
+  },
+  {
+   "inicio": "08:52",
+   "tema": "Enfoque agregado sobre contextos del corpus",
+   "detalle": "Se procesan muchos ejemplos del corpus que contienen la palabra objetivo y se promedian sus representaciones, lo que da entradas más naturales pero es muy costoso computacionalmente.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 532,
+   "fin_s": 625
+  },
+  {
+   "inicio": "10:25",
+   "tema": "Resultados en SimVerb-3500: capas y pooling",
+   "detalle": "Se analizan los resultados con correlación de Spearman sobre SimVerb-3500, mostrando que las capas inferiores conservan mejor la información a nivel palabra y que mean es la mejor opción de pooling.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 625,
+   "fin_s": 690
+  },
+  {
+   "inicio": "11:30",
+   "tema": "Conclusiones: agregado vs. decontextualizado",
+   "detalle": "Se concluye que el enfoque agregado supera al decontextualizado, pero que este con mean pooling es competitivo y mucho más barato, mientras que min y max dan peores resultados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 690,
+   "fin_s": 736
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,215 @@
+{
+ "resumen": "Ken Kahn, investigador retirado de Oxford, cuenta sus experimentos construyendo aplicaciones web en JavaScript mediante conversaciones con GPT-4, usándolo como colega de programación más que como simple herramienta. Muestra ejemplos como una app de fuegos artificiales, apps de voz, un clasificador de confianza y un generador de cuentos ilustrados, y cierra con una discusión sobre el rol humano, la pérdida de contexto y los límites actuales del modelo.",
+ "temas": [
+  "Interacción humano-IA",
+  "Prompting, razonamiento y agentes",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Pair programming con un LLM",
+  "Prompt de rol tutor vs. copiloto",
+  "Ventana de contexto y límite de tokens",
+  "Pérdida de contexto y nombres de variables inconsistentes",
+  "speechSynthesis y reconocimiento de voz en el navegador",
+  "hand pose con TensorFlow.js",
+  "Universal Sentence Encoder",
+  "Overfitting en un clasificador pequeño",
+  "DALL·E para generación de ilustraciones",
+  "Seguridad del código generado (API keys en front-end)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y su trayectoria",
+   "detalle": "Se presenta a Ken Kahn, su trabajo previo en IA clásica, Toontalk, Snap! y su enfoque de colaborar con chatbots como colegas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 263
+  },
+  {
+   "inicio": "04:23",
+   "tema": "Roles tutor vs. pair programming y capacidades de GPT-4",
+   "detalle": "Compara modelos probados (Bing, Bard, Claude) y explica que GPT-4 da explicaciones, comentarios, corrige bugs y sugiere mejoras, además de adaptar el vocabulario a un niño.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 263,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "Por qué elegir apps web con JavaScript",
+   "detalle": "Justifica HTML, CSS y JavaScript porque no requieren instalación, los navegadores tienen APIs potentes y las apps se comparten fácilmente como páginas estáticas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 512,
+   "fin_s": 607
+  },
+  {
+   "inicio": "10:07",
+   "tema": "Fireworks: primer prompt en modo tutor",
+   "detalle": "Se le pide a GPT-4 que actúe como tutor de principiantes que nunca da soluciones completas, y se arma el plan inicial con canvas y animación.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 607,
+   "fin_s": 798
+  },
+  {
+   "inicio": "13:18",
+   "tema": "Fireworks: clases, física y errores de carga",
+   "detalle": "Se construyen la clase Fireworks con update y gravedad, se discute el orden de actualización de velocidad y posición, y se resuelve un error por ejecutar el script antes de cargar la página.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 798,
+   "fin_s": 1048
+  },
+  {
+   "inicio": "17:28",
+   "tema": "Fireworks: explosión y herencia de clases",
+   "detalle": "Se genera la explosión con partículas aleatorias, se propone una clase base MovingObject con subclases y se ajustan velocidad y gravedad para llegar a la altura adecuada.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1048,
+   "fin_s": 1267
+  },
+  {
+   "inicio": "21:07",
+   "tema": "Fireworks: audio, botón de inicio y rendering",
+   "detalle": "Se agregan efectos de sonido con la API de audio, un botón que arranca la animación, y se discute si requestAnimationFrame conviene al inicio o al final del loop.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1267,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "Fireworks: mejoras, globalAlpha y balance final",
+   "detalle": "Se incorporan alpha, una nota de créditos y la corrección de un error de super constructor, y se notan olvidos del modelo al perder contexto en conversaciones largas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1579,
+   "fin_s": 1921
+  },
+  {
+   "inicio": "32:01",
+   "tema": "App de números hablados y loro que repite",
+   "detalle": "Se construye una página que lee números aleatorios con voces e idiomas variables, con manejo asíncrono de voces, y luego un loro que repite lo que dice el usuario usando reconocimiento de voz.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1921,
+   "fin_s": 2270
+  },
+  {
+   "inicio": "37:50",
+   "tema": "Traducción con APIs y Hugging Face",
+   "detalle": "Se intenta sumar traducción con Google Translate y luego Hugging Face, y se explica el error por modelos que tardan en cargar, por lo que se usa la API de Google.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2270,
+   "fin_s": 2458
+  },
+  {
+   "inicio": "40:58",
+   "tema": "Dibujar con el dedo usando hand pose",
+   "detalle": "GPT-4 genera código con TensorFlow.js y un modelo de hand pose que ubica 21 puntos de la mano para detectar el dedo y dibujar en un canvas, con problemas de coordenadas entre pose y canvas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2458,
+   "fin_s": 2613
+  },
+  {
+   "inicio": "43:33",
+   "tema": "Cambio de color por voz y depuración de variables",
+   "detalle": "Se agrega reconocimiento de voz para cambiar el color del trazo, pero aparecen errores por nombres de variables que el modelo olvida o cambia entre partes del código.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2613,
+   "fin_s": 2892
+  },
+  {
+   "inicio": "48:12",
+   "tema": "Clasificador de confianza con TensorFlow.js",
+   "detalle": "Con 60 ejemplos etiquetados y el Universal Sentence Encoder, se arma en el navegador un modelo que predice la confianza de un texto, tras corregir que el modelo se fue a Python.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2892,
+   "fin_s": 3077
+  },
+  {
+   "inicio": "51:17",
+   "tema": "Demo del clasificador: overfitting y mayúsculas",
+   "detalle": "Se muestra el entrenamiento con pérdida de validación subiendo (overfitting), se prueban predicciones y se nota que las mayúsculas cambian el resultado, algo que se soluciona pasando a minúsculas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3077,
+   "fin_s": 3210
+  },
+  {
+   "inicio": "53:30",
+   "tema": "Conversación entre personajes y app de flores",
+   "detalle": "Se arma una app donde GPT-4 hace hablar a personajes como Aristóteles y Galileo, con un bug de roles que se corrige, y luego una app de flores que se marchitan y reviven con globos de agua, que se rompe al agregar funciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3210,
+   "fin_s": 3463
+  },
+  {
+   "inicio": "57:43",
+   "tema": "Cuento en 111 intercambios: generación y crítica",
+   "detalle": "Se parte de un cuento inspirado en Sandman, GPT-4 genera párrafos y luego los critica y aplica las sugerencias de forma autocorrectiva hasta armar una historia completa.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3463,
+   "fin_s": 3619
+  },
+  {
+   "inicio": "1:00:19",
+   "tema": "Ilustraciones con DALL·E y demo del generador",
+   "detalle": "Se integra DALL·E para generar ilustraciones a partir de descripciones, se permite criticar y regenerar imágenes, y se muestra el resultado final con texto e imágenes intercalados.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3619,
+   "fin_s": 4060
+  },
+  {
+   "inicio": "1:07:40",
+   "tema": "Reflexión: diversión, Papert y futuro de la IA",
+   "detalle": "Se pregunta si la IA quita la diversión de programar, se menciona el concepto hard fun de Papert y se especula sobre GPT-4 con imágenes y sobre modelos open source.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4060,
+   "fin_s": 4280
+  },
+  {
+   "inicio": "1:11:20",
+   "tema": "Preguntas: rol humano y seguridad del código",
+   "detalle": "Kahn describe el trabajo como copiar, pegar y reportar errores, y luego discute un estudio sobre código inseguro generado con Copilot y el riesgo de exponer API keys en páginas estáticas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4280,
+   "fin_s": 4591
+  },
+  {
+   "inicio": "1:16:31",
+   "tema": "Límites de contexto y tokens del modelo",
+   "detalle": "Se explica que una app de 500 líneas excede la ventana de contexto de GPT-4 de 8000 tokens y se comparan ventanas más grandes y papers sobre contextos de un millón de tokens.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4591,
+   "fin_s": 4689
+  },
+  {
+   "inicio": "1:18:09",
+   "tema": "Preguntas sobre la IA como componente del sistema",
+   "detalle": "Se discute cómo la IA se usa como parte de sistemas más grandes, la complejidad de conversar con el modelo frente a ajustar datos, y cómo aprenderán los chicos a usarla.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4689,
+   "fin_s": 4818
+  },
+  {
+   "inicio": "1:20:18",
+   "tema": "Límites de conocimiento sobre APIs y estilos de código",
+   "detalle": "Se pregunta por los bordes del conocimiento del modelo (como la herencia prototípica), y Kahn observa que alterna entre onload y DOMContentLoaded y entre estilos de listeners.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4818,
+   "fin_s": 4973
+  },
+  {
+   "inicio": "1:22:53",
+   "tema": "Role playing y técnicas de prompting para público infantil",
+   "detalle": "Se analiza si el role playing ayuda a adaptar explicaciones a niños, se comparte el caso de un educador que lo usó para crear contenidos, y se mencionan estructuración y ejemplos como otras técnicas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4973,
+   "fin_s": 5384
+  },
+  {
+   "inicio": "1:29:44",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "Kahn menciona el tutor de Khan Academy que da pistas en vez de respuestas, y el moderador cierra la charla agradeciendo y comentando sobre el aprendizaje de los niños frente a los adultos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5384,
+   "fin_s": 5442
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

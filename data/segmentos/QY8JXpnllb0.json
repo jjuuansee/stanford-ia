@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase de CS330 (Stanford, 2019) presenta el meta-learning bayesiano: por qué conviene modelar la incertidumbre sobre la función subyacente y no solo sobre las predicciones. Repasa la idea de estructura compartida entre tareas con un modelo gráfico, y luego recorre métodos basados en variational inference, ensembles y muestreo tipo Hamiltonian Monte Carlo, junto con formas de evaluarlos.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Incertidumbre sobre la función (no solo sobre los datos)",
+  "Modelo gráfico con parámetros compartidos Theta y específicos Phi",
+  "Ambigüedad en few-shot learning",
+  "Point estimate vs. distribución posterior",
+  "ELBO (evidence lower bound)",
+  "Amortized variational inference",
+  "Reparametrization trick",
+  "Ensembles de MAML y Stein variational gradient descent",
+  "Muestreo tipo Hamiltonian Monte Carlo en test-time",
+  "Calibración de la incertidumbre",
+  "Active learning guiado por entropía predictiva",
+  "Meta-overfitting a nivel de tareas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Logística: homework, proyecto y poster",
+   "detalle": "Se anuncian las fechas del homework 2, la propuesta de proyecto y la sesión de posters.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Disclaimers y repaso de la clase anterior",
+   "detalle": "Se advierte que el tema es muy activo y avanzado, y se repasan la perspectiva de grafos de cómputo y las propiedades algorítmicas de los métodos de meta-learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 66,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Incertidumbre y motivación del enfoque bayesiano",
+   "detalle": "Se define la incertidumbre como la capacidad de razonar sobre la ambigüedad y se explica su utilidad para active learning, exploración en RL y seguridad.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 194,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Estructura compartida entre tareas y modelo gráfico",
+   "detalle": "Se formaliza la estructura como dependencia estadística de una variable latente compartida Theta, con Phi independientes condicionadas a Theta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 291,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Ejercicios: cuándo Theta acelera el aprendizaje",
+   "detalle": "Se discute en qué casos aprender Phi a partir de Theta es más rápido que desde cero, según la entropía condicional.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 446,
+   "fin_s": 672
+  },
+  {
+   "inicio": "11:12",
+   "tema": "Qué captura Theta y riesgo de pocas tareas",
+   "detalle": "Se ilustra con sinusoides y traducción qué información contiene Theta y se explica el meta-overfitting cuando hay pocas tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 672,
+   "fin_s": 861
+  },
+  {
+   "inicio": "14:21",
+   "tema": "Limitación de los point estimates y ambigüedad",
+   "detalle": "Se muestra con un ejemplo de atributos (sonrisa, sombrero, edad) que en few-shot la función puede ser ambigua y que sampling permite cuantificarla para active learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 861,
+   "fin_s": 1147
+  },
+  {
+   "inicio": "19:07",
+   "tema": "Salidas como distribuciones sobre las etiquetas",
+   "detalle": "Se presenta el enfoque más simple, que hace que la red prediga los parámetros de una distribución sobre y, con sus ventajas y límites de calibración.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1147,
+   "fin_s": 1368
+  },
+  {
+   "inicio": "22:48",
+   "tema": "Máxima verosimilitud sobre los parámetros Phi",
+   "detalle": "Se discute si es posible modelar una distribución sobre Phi con máxima verosimilitud y por qué no hay labels directos para Phi.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1368,
+   "fin_s": 1595
+  },
+  {
+   "inicio": "26:35",
+   "tema": "Toolbox de deep learning bayesiano",
+   "detalle": "Se repasan variational inference, ensembles, distribuciones sobre pesos, normalizing flows y energy-based models/GANs como herramientas para representar distribuciones.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1595,
+   "fin_s": 1878
+  },
+  {
+   "inicio": "31:18",
+   "tema": "ELBO, VAE y reparametrization trick",
+   "detalle": "Se deriva la evidence lower bound con desigualdad de Jensen, se describen p(x|z), p(z) y q(z|x), y se explica el reparametrization trick para backpropagation.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1878,
+   "fin_s": 2611
+  },
+  {
+   "inicio": "43:31",
+   "tema": "Amortized variational inference para black-box meta-learning",
+   "detalle": "Se plantea una red que, dado el dataset de entrenamiento, produce una distribución sobre Phi, con el ELBO adaptado a meta-learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2611,
+   "fin_s": 3135
+  },
+  {
+   "inicio": "52:15",
+   "tema": "Gradient descent dentro de la inferencia y ensembles",
+   "detalle": "Se presenta la inferencia con SGD sobre media y varianza de los pesos, y luego los ensembles de MAML con Stein variational gradient descent para diversidad.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3135,
+   "fin_s": 3620
+  },
+  {
+   "inicio": "1:00:20",
+   "tema": "Muestreo en test-time con ruido y gradient descent",
+   "detalle": "Se describe un método híbrido que muestrea Theta, aplica unos pasos de gradient descent y obtiene soluciones multimodales con una sola instancia del modelo, junto con el resumen comparativo de métodos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3620,
+   "fin_s": 4134
+  },
+  {
+   "inicio": "1:08:54",
+   "tema": "Evaluación: benchmarks, toy examples y casos reales",
+   "detalle": "Se discuten las limitaciones de MiniImageNet para medir incertidumbre y se muestran ejemplos toy, generación de imágenes y clasificación con atributos ambiguos, junto con métricas de calibración.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4134,
+   "fin_s": 4643
+  },
+  {
+   "inicio": "1:17:23",
+   "tema": "Active learning como evaluación y cierre",
+   "detalle": "Se evalúa la selección de datos por entropía predictiva frente a muestreo aleatorio y se anuncian los temas de la próxima clase y de reinforcement learning.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4643,
+   "fin_s": 4792
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

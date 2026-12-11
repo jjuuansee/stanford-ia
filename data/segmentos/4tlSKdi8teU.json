@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase sobre el problema de exploración en reinforcement learning: se parte de bandits (regret, UCB, posterior sampling) y se discute por qué en MDPs grandes la exploración desde cero es intratable y se usan demostraciones y modelos base. Luego se retoma meta-RL y se presenta DREAM, un método que desacopla exploración y ejecución, con garantías de eficiencia y una aplicación para detectar bugs en programas de estudiantes.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "exploración vs explotación",
+  "recompensas dispersas",
+  "multi-armed bandits",
+  "regret",
+  "upper confidence bound (UCB)",
+  "posterior sampling",
+  "epsilon-greedy",
+  "meta-RL",
+  "variational information bottleneck",
+  "DREAM",
+  "task identifier",
+  "information gain por paso"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "El problema de exploración y Montezuma's Revenge",
+   "detalle": "Se muestra por qué RL funciona en Breakout pero falla en juegos de recompensa dispersa como Montezuma's Revenge, con la analogía del juego Mao.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Exploración vs explotación y espectro de problemas",
+   "detalle": "Se define el trade-off con ejemplos (restaurantes, ads, petróleo) y se recorre el rango desde bandits hasta MDPs grandes sin estructura.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 261,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Bandits y definición de regret",
+   "detalle": "Se formula el bandit como RL de un paso con recompensa estocástica y se define el regret como brecha respecto a la acción óptima.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 509,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Curvas de regret y preguntas",
+   "detalle": "Se comparan curvas de regret óptimo, lineal (sin aprendizaje) y sublineal, y se aclara su carácter de herramienta de análisis.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 734,
+   "fin_s": 1203
+  },
+  {
+   "inicio": "20:03",
+   "tema": "Estrategias: UCB y posterior sampling",
+   "detalle": "Se explican el optimismo ante la incertidumbre (UCB) y el muestreo de modelos plausibles del bandit (posterior sampling), usados en recomendadores y ads.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1203,
+   "fin_s": 1520
+  },
+  {
+   "inicio": "25:20",
+   "tema": "Simulación interactiva: ensayo de drogas",
+   "detalle": "La clase juega un bandit de drogas contra una plaga y se comparan greedy, epsilon-greedy, UCB y posterior sampling en regret.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1520,
+   "fin_s": 1932
+  },
+  {
+   "inicio": "32:12",
+   "tema": "Exploración en MDPs grandes, robótica y LLMs",
+   "detalle": "Se argumenta que explorar desde cero es intratable y que se depende de demostraciones, modelos base preentrenados y reward shaping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1932,
+   "fin_s": 2154
+  },
+  {
+   "inicio": "35:54",
+   "tema": "Exploración en test time y meta-RL",
+   "detalle": "Se retoma la necesidad de explorar al desplegar una política y el problema de acoplamiento al optimizar exploración y explotación end-to-end.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2154,
+   "fin_s": 2310
+  },
+  {
+   "inicio": "38:30",
+   "tema": "Exploración desacoplada con task identifier",
+   "detalle": "Se propone una política de exploración recompensada por identificar la tarea y una política de ejecución condicionada al identificador.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2310,
+   "fin_s": 2695
+  },
+  {
+   "inicio": "44:55",
+   "tema": "Representaciones compactas e information bottleneck",
+   "detalle": "Se explica cómo comprimir el identificador de tarea agregando ruido y una penalización KL/L2 para que generalice a tareas nuevas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2695,
+   "fin_s": 3142
+  },
+  {
+   "inicio": "52:22",
+   "tema": "Entrenamiento de la política de ejecución",
+   "detalle": "Se detalla el objetivo: maximizar reward con un encoder estocástico de z más un término de KL contra una gaussiana unitaria.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3142,
+   "fin_s": 3604
+  },
+  {
+   "inicio": "1:00:04",
+   "tema": "Recompensa de exploración e information gain",
+   "detalle": "La política de exploración recibe como reward la reducción del error de predicción de z en cada paso, lo que da una señal densa (algoritmo DREAM).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3604,
+   "fin_s": 3890
+  },
+  {
+   "inicio": "1:04:50",
+   "tema": "Garantías, eficiencia y resultados de DREAM",
+   "detalle": "DREAM recupera exploración óptima y requiere A log A muestras frente a A² log A end-to-end, con experimentos donde el agente lee un cartel y elige el objeto correcto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3890,
+   "fin_s": 4147
+  },
+  {
+   "inicio": "1:09:07",
+   "tema": "Resumen y aplicación a bugs en programas",
+   "detalle": "Se resumen los enfoques y se muestra DREAM aplicado a detectar bugs en juegos de estudiantes, logrando corrección 44% más rápida y 6% más precisa.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4147,
+   "fin_s": 4362
+  }
+ ],
+ "modelo": "sonnet"
+}

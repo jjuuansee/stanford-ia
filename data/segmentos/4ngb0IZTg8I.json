@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase de Stanford CS234 (2024, lecture 7) sobre métodos de policy gradient: se repasan PPO, la estimación de ventaja con GAE y la teoría de mejora monótona con cotas inferiores. Después se introduce el imitation learning, con behavior cloning, DAgger y la idea de recuperar la función de recompensa a partir de demostraciones.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "PPO (clipped objective y KL penalty)",
+  "Generalized Advantage Estimation (GAE)",
+  "Estimadores n-step y trade-off bias-varianza",
+  "Telescoping sum",
+  "Mejora monótona y cota inferior (minorize-maximize)",
+  "Actor-critic",
+  "Behavior cloning",
+  "Compounding errors y distribution shift",
+  "DAgger",
+  "Inverse reinforcement learning",
+  "Identificabilidad de la reward",
+  "Feature matching con reward lineal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: baselines y políticas deterministas",
+   "detalle": "Se revisan preguntas de comprensión sobre si el baseline reduce la varianza, por qué una política determinista es problemática y si un paso de policy gradient puede empeorar la política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Motivación de PPO: sample efficiency y KL",
+   "detalle": "Se presentan los problemas de sample efficiency de REINFORCE y la idea de que distancia en parámetros no equivale a distancia en acciones, lo que lleva a penalizar la divergencia KL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 262,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Estimadores de ventaja n-step y telescoping",
+   "detalle": "Se define delta_t como el backup TD y se muestra con una suma telescópica que las ventajas de k pasos se expresan como sumas de deltas, con sus sesgos y varianzas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 417,
+   "fin_s": 827
+  },
+  {
+   "inicio": "13:47",
+   "tema": "Generalized Advantage Estimation: definición con lambda",
+   "detalle": "GAE se construye como un promedio ponderado exponencial de los estimadores k-step usando lambda y gamma, y se simplifica con una serie geométrica para no guardar cada estimador por separado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 827,
+   "fin_s": 1149
+  },
+  {
+   "inicio": "19:09",
+   "tema": "Efecto de lambda en bias y varianza de GAE",
+   "detalle": "Se analiza con preguntas de la clase qué pasa con lambda igual a 0 y lambda igual a 1, y por qué un lambda intermedio balancea sesgo y varianza en la estimación del advantage.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1149,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "GAE truncado en PPO",
+   "detalle": "PPO usa una versión truncada de GAE que se calcula cada T pasos, lo que permite actualizar sin esperar al final de episodios largos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1579,
+   "fin_s": 1709
+  },
+  {
+   "inicio": "28:29",
+   "tema": "Mejora monótona por maximización de cota inferior",
+   "detalle": "Se demuestra con el argumento del argmax y la ventaja de una política respecto de sí misma que maximizar la cota inferior garantiza que la nueva política sea al menos tan buena como la anterior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1709,
+   "fin_s": 2326
+  },
+  {
+   "inicio": "38:46",
+   "tema": "Limitaciones de la cota y takeaways de PPO",
+   "detalle": "Se explica por qué la constante C con gamma cerca de 1 vuelve los pasos demasiado chicos en la práctica, se resumen los takeaways de PPO y se menciona el uso de actor-critic con redes profundas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2326,
+   "fin_s": 2737
+  },
+  {
+   "inicio": "45:37",
+   "tema": "Imitation learning: motivación y learning from demonstrations",
+   "detalle": "Se justifica aprender de demostraciones de expertos cuando es difícil especificar una reward y cuando el feedback humano en línea es costoso, con trayectorias de estados y acciones sin recompensas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2737,
+   "fin_s": 3021
+  },
+  {
+   "inicio": "50:21",
+   "tema": "Behavior cloning como aprendizaje supervisado",
+   "detalle": "Se reduce la imitación a supervised learning sobre pares estado-acción, con ejemplos históricos como ALVINN y la posibilidad de usar modelos con historia como RNNs.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3021,
+   "fin_s": 3272
+  },
+  {
+   "inicio": "54:32",
+   "tema": "Compounding errors y DAgger",
+   "detalle": "Se muestra cómo los errores de behavior cloning se acumulan por distribution shift, hasta cuadráticamente en T, y cómo DAgger corrige agregando datos etiquetados por el experto sobre los estados que visita la política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3272,
+   "fin_s": 3813
+  },
+  {
+   "inicio": "1:03:33",
+   "tema": "Inverse RL y ambigüedad de la función de recompensa",
+   "detalle": "Se plantea por qué aprender la reward (para entender preferencias humanas o para luego optimizar una política) y se muestra con una pregunta de la clase que muchas recompensas son compatibles con la misma política óptima.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3813,
+   "fin_s": 4201
+  },
+  {
+   "inicio": "1:10:01",
+   "tema": "Reward lineal sobre features y feature matching",
+   "detalle": "Se escribe el valor de una política como producto interno de los pesos con la distribución de features descontada, y se reduce el problema a igualar los features del experto, aunque sigue sin resolverse la unicidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4201,
+   "fin_s": 4585
+  },
+  {
+   "inicio": "1:16:25",
+   "tema": "Cierre: próximos temas de inverse RL",
+   "detalle": "Se aclara que feature matching no resuelve la ambigüedad de las recompensas y se anuncia que la próxima clase verá maximum entropy inverse RL y GAIL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4585,
+   "fin_s": 4723
+  }
+ ],
+ "modelo": "haiku"
+}

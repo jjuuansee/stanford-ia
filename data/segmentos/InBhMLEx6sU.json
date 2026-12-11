@@ -1,0 +1,85 @@
+{
+ "resumen": "Un ejemplo real de clustering jerárquico aplicado a datos de expresión génica de 88 pacientes con cáncer de mama (unos 8.000 genes). Muestra cómo los heatmaps y el clustering permiten encontrar subtipos de la enfermedad con distinto pronóstico de supervivencia. Cierra con un repaso del aprendizaje no supervisado: PCA y clustering, sus usos y sus limitaciones frente al aprendizaje supervisado.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Clustering jerárquico",
+  "Heatmap",
+  "Expresión génica",
+  "Genes intrínsecos",
+  "Distancia por correlación",
+  "Average linkage",
+  "Curvas de Kaplan-Meier",
+  "Subtipos de cáncer de mama",
+  "PCA (análisis de componentes principales)",
+  "Aprendizaje no supervisado"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Contexto del estudio de cáncer de mama",
+   "detalle": "Se presenta el estudio de Therese Sorlie con mediciones de expresión génica de 88 pacientes y unos 8.000 genes.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Elección de métrica y clustering de pacientes",
+   "detalle": "Se explica el uso de average linkage con distancia por correlación, porque importa la forma de la expresión relativa más que su nivel absoluto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 67,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Selección de genes intrínsecos",
+   "detalle": "Como el clustering con todos los genes no era informativo, se eligen los 500 genes con menor variación dentro de cada mujer respecto de la variación entre mujeres.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 98,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Lectura del heatmap con clustering en ambas direcciones",
+   "detalle": "Se describe cómo leer el heatmap, con filas como genes y columnas como pacientes, y por qué el orden de las hojas del árbol revela patrones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 191,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Valor del heatmap como herramienta de visualización",
+   "detalle": "Se destaca el heatmap como display pionero de la genómica, útil para ver patrones generales en datos de alta dimensión.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 315,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Clusters y nombres biológicos de los subtipos",
+   "detalle": "Se muestran ocho clusters con nombres como basal, ERBB2, luminal A y luminal B, elegidos según los genes que expresan.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 347,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Supervivencia por subtipo con Kaplan-Meier",
+   "detalle": "Las curvas de Kaplan-Meier muestran que los grupos basal y ERBB2 tienen peor supervivencia que luminal A, lo que motiva encontrar los genes responsables.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 443,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Cierre: aprendizaje no supervisado y sus límites",
+   "detalle": "Se resume que PCA y clustering sirven para explorar estructura sin etiquetas, que es más difícil que lo supervisado porque no hay gold standard, y se mencionan otras técnicas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 506,
+   "fin_s": 565
+  }
+ ],
+ "modelo": "haiku"
+}

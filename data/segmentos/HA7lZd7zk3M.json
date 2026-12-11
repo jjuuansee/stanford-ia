@@ -1,0 +1,187 @@
+{
+ "resumen": "Guillermo Rauch, fundador de Vercel y creador de Next.js, presenta cómo los coding agents y la IA agéntica cambian la infraestructura de la nube, donde el cómputo, el deployment y el pricing por tokens pasan a ser centrales. En la sesión de preguntas discute si el software tradicional está muriendo, qué valor se acumula en la pila de IA y por qué la composabilidad y la facilidad de uso para agentes importan tanto.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Prompting, razonamiento y agentes",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Coding agents",
+  "Infraestructura agéntica",
+  "Cómputo elástico",
+  "Sandboxes",
+  "AI Gateway",
+  "Tokens como commodity",
+  "Pricing por consumo",
+  "Composabilidad",
+  "Local reasoning",
+  "Context window",
+  "Software descartable",
+  "Evals",
+  "Rate limiting",
+  "Post-training"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del invitado y su trayectoria",
+   "detalle": "Se presenta a Guillermo Rauch, su historia como autodidacta en Argentina, su salto a San Francisco y su rol como fundador de Vercel.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Vercel, open source y democratización del desarrollo",
+   "detalle": "Explica el ecosistema de herramientas open source de Vercel, su apuesta por la developer experience y cómo la IA amplía el universo de personas que crean software.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 133,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Coding agents y la demanda de deployment",
+   "detalle": "Describe el crecimiento de Vercel desde Opus 4.5 y por qué desplegar y ejecutar software, y no solo escribirlo, es lo que genera valor.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 411,
+   "fin_s": 535
+  },
+  {
+   "inicio": "08:55",
+   "tema": "Cloud agéntica y cómputo para agentes",
+   "detalle": "Plantea que la nube pasa de respuestas instantáneas a tareas de horas, y que el cómputo elástico pensado para humanos debe rediseñarse para agentes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 535,
+   "fin_s": 721
+  },
+  {
+   "inicio": "12:01",
+   "tema": "Tokens como commodity y cambio en el pricing",
+   "detalle": "Compara el streaming de píxeles con el streaming de inteligencia en tokens y el paso del pricing por asiento al pricing por consumo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 721,
+   "fin_s": 814
+  },
+  {
+   "inicio": "13:34",
+   "tema": "Los tres pilares de la infraestructura agéntica",
+   "detalle": "Presenta la infraestructura para coding agents, para construir agentes propios y para la automatización de operaciones como las tres patas del modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 814,
+   "fin_s": 907
+  },
+  {
+   "inicio": "15:07",
+   "tema": "Sesgo de los agentes hacia librerías conocidas",
+   "detalle": "Muestra que los modelos eligen tecnologías que aprendieron del internet, como shadcn, Next.js y Vercel, y por qué reinventar software no es eficiente.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 907,
+   "fin_s": 1031
+  },
+  {
+   "inicio": "17:11",
+   "tema": "AI Gateway: un CDN para tokens",
+   "detalle": "Describe el AI Gateway como capa de observabilidad, failover, caché y balanceo de carga para tokens de distintos proveedores de modelos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1031,
+   "fin_s": 1160
+  },
+  {
+   "inicio": "19:20",
+   "tema": "Sandboxes y post-entrenamiento con computadoras",
+   "detalle": "Argumenta que los modelos rinden mejor cuando tienen una computadora, y que en el post-entrenamiento se los entrena con contenedores Docker.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1160,
+   "fin_s": 1253
+  },
+  {
+   "inicio": "20:53",
+   "tema": "Seguridad de sandboxes y agentes",
+   "detalle": "Advierte sobre la exfiltración de datos por parte de agentes y anticipa una nueva categoría de productos de ciberseguridad para agentes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1253,
+   "fin_s": 1283
+  },
+  {
+   "inicio": "21:23",
+   "tema": "Cloud autónoma y fin de las guardias nocturnas",
+   "detalle": "Imagina una nube que se configura y optimiza sola, con agentes que proponen PRs y miden el impacto en conversión.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1283,
+   "fin_s": 1346
+  },
+  {
+   "inicio": "22:26",
+   "tema": "Casos de clientes: Meta y Notion",
+   "detalle": "Relata cómo Meta usó la infraestructura para avanzar más rápido en sus labs de modelos y cómo Notion incorpora agentes sobre Vercel.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1346,
+   "fin_s": 1440
+  },
+  {
+   "inicio": "24:00",
+   "tema": "Preguntas: ¿está muriendo el software?",
+   "detalle": "El moderador pregunta si el vibe coding reemplaza software comercial y Rauch responde que el software se vuelve más a medida y más vivo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1440,
+   "fin_s": 1720
+  },
+  {
+   "inicio": "28:40",
+   "tema": "Retención y software descartable",
+   "detalle": "Discute si el software creado con IA se usa de forma efímera y cómo la reflexividad de la IA genera engagement y prototipos de un solo uso.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1720,
+   "fin_s": 1876
+  },
+  {
+   "inicio": "31:16",
+   "tema": "Soporte agente a agente y evals",
+   "detalle": "Explica cómo el soporte pasa a ser comunicación entre agentes y cómo los transcripts se convierten en evals para entender fallas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1876,
+   "fin_s": 1942
+  },
+  {
+   "inicio": "32:22",
+   "tema": "Cuota de mercado y composabilidad",
+   "detalle": "Atribuye la cuota casi monopólica en UI y deployment a contenido, APIs de calidad y a decisiones como Tailwind y la local reasoning.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1942,
+   "fin_s": 2221
+  },
+  {
+   "inicio": "37:01",
+   "tema": "Estrategia de hacerlo todo y dogfooding",
+   "detalle": "Justifica por qué Vercel construye sandbox, gateway y workflows propios, reutilizando su infraestructura de CDN y virtualización.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2221,
+   "fin_s": 2409
+  },
+  {
+   "inicio": "40:09",
+   "tema": "Dónde se acumula el valor en la pila de IA",
+   "detalle": "Debate si el valor está en chips, energía y modelos o en las capas de aplicación, dominios, DNS, seguridad y los negocios que ganan o pierden.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2409,
+   "fin_s": 2779
+  },
+  {
+   "inicio": "46:19",
+   "tema": "Rate limits, consumo y demanda de agentes",
+   "detalle": "Explica por qué Vercel eliminó los rate limits fijos y cómo el pricing por uso acompaña la demanda explosiva de deployments de agentes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2779,
+   "fin_s": 2873
+  },
+  {
+   "inicio": "47:53",
+   "tema": "Cierre: Marte, energía y preguntas personales",
+   "detalle": "Cierra con su interés en la civilización multiplanetaria, la energía y la analogía entre infraestructura y resiliencia.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2873,
+   "fin_s": 2962
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

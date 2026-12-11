@@ -1,0 +1,169 @@
+{
+ "resumen": "Charla de Anthony Corso, investigador de Stanford, sobre cómo construir y verificar sistemas autónomos seguros, como autos y aviones, donde los modelos de machine learning pueden fallar de forma inesperada. Repasa la robustez, los ataques adversarios, la evaluación de riesgos raros, la verificación formal y el monitoreo tras el despliegue. También presenta un curso corto sobre estos temas y discute riesgos sociales y de IA generativa.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Robustez ante cambios del entorno",
+  "Distribution shift",
+  "Ataques adversarios",
+  "Riesgo = probabilidad × consecuencias",
+  "Eventos raros y testeo con agentes adversarios",
+  "Verificación formal",
+  "Validación y verificación previa al despliegue",
+  "Cuantificación de incertidumbre",
+  "Runtime monitoring",
+  "Sesgos y equidad en datos",
+  "Riesgo existencial y desalineación",
+  "Fallback strategies"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y del seminario",
+   "detalle": "Se presenta a Anthony Corso y se anuncia un seminario sobre sistemas autónomos seguros que se dictará a fin de julio.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Trayectoria de Anthony en seguridad del transporte",
+   "detalle": "Anthony cuenta su trabajo en IA para mejorar la seguridad y eficiencia del transporte, y su tesis sobre cómo testear sistemas de alto riesgo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 102,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Sistemas autónomos y fragilidad ante cambios del entorno",
+   "detalle": "Se define qué es un sistema autónomo y por qué los modelos de ML son frágiles: funcionan bien en laboratorio, pero fallan cuando el entorno cambia levemente, como en el caso de los peatones en otra zona geográfica.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 197,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "IA más segura que humanos y riesgo a escala",
+   "detalle": "Se plantea que la IA puede superar a los humanos en tareas como salud o conducción, pero que al escalar un fallo afecta a muchísimas personas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 384,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Ataques adversarios a sistemas de visión",
+   "detalle": "Se describe cómo un sticker en una señal de stop puede engañar a un modelo de visión, y por qué un mismo algoritmo compartido vuelve el riesgo más amplio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 477,
+   "fin_s": 571
+  },
+  {
+   "inicio": "09:31",
+   "tema": "Riesgo según consecuencias y contexto de uso",
+   "detalle": "Se explica que el riesgo combina probabilidad y gravedad del fallo, con ejemplos de aviación (FAA, una falla en mil millones de horas) frente a publicidad, y la importancia del entorno de operación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 571,
+   "fin_s": 664
+  },
+  {
+   "inicio": "11:04",
+   "tema": "Riesgo existencial y desalineación de objetivos",
+   "detalle": "Se resume el argumento del riesgo existencial por desalineación de objetivos y se aclara que la investigación de Anthony se centra en sistemas que ya existen en las calles.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 664,
+   "fin_s": 820
+  },
+  {
+   "inicio": "13:40",
+   "tema": "Ética, equidad y sesgos en los datos",
+   "detalle": "Se plantea la equidad entre grupos como un caso de falta de robustez, originado en sesgos de los datasets y en correlaciones espurias de los modelos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 820,
+   "fin_s": 881
+  },
+  {
+   "inicio": "14:41",
+   "tema": "Fases de construcción y verificación de un sistema",
+   "detalle": "Se distinguen dos etapas: construir el sistema con buenos datos y buenas prácticas, y verificar sus riesgos antes del despliegue, con el ejemplo del sistema anticolisión de aeronaves que tardó ocho años en validarse.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 881,
+   "fin_s": 1097
+  },
+  {
+   "inicio": "18:17",
+   "tema": "Eventos raros y testeo con agentes adversarios",
+   "detalle": "Se explica cómo testear sistemas tan seguros que sus fallas son muy raras, usando un agente de IA que manipula el entorno para descubrir modos de falla, y la diferencia con sistemas tradicionales basados en primeros principios.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1097,
+   "fin_s": 1348
+  },
+  {
+   "inicio": "22:28",
+   "tema": "Verificación formal y pruebas matemáticas",
+   "detalle": "Se explica qué es la verificación formal, que demuestra matemáticamente propiedades de seguridad bajo ciertos supuestos, y por qué esos supuestos pueden romperse.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1348,
+   "fin_s": 1473
+  },
+  {
+   "inicio": "24:33",
+   "tema": "Contenido del curso de cinco días",
+   "detalle": "Se presenta la motivación del curso frente a los tutoriales habituales, se define robustez y se resumen los contenidos de los primeros días: robustez, explicabilidad, detección de fallas y verificación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1473,
+   "fin_s": 1783
+  },
+  {
+   "inicio": "29:43",
+   "tema": "Cuantificación de incertidumbre y estrategias de respaldo",
+   "detalle": "Se explica cómo detectar situaciones nuevas y pasar a un fallback seguro, y por qué los modelos pueden ser muy confiados aun estando equivocados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1783,
+   "fin_s": 1907
+  },
+  {
+   "inicio": "31:47",
+   "tema": "Aplicabilidad a almacenes e industria",
+   "detalle": "Se discute si los principios sirven en entornos controlados como almacenes o maquinaria industrial, donde igual hay cambios de luz, estacionalidad y variaciones del entorno.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1907,
+   "fin_s": 2063
+  },
+  {
+   "inicio": "34:23",
+   "tema": "Distribution shift, sensores y monitoreo en producción",
+   "detalle": "Se explica cómo elegir escenarios de prueba a partir de expertos y ejemplos de distribution shift, cómo pueden degradarse los sensores y por qué conviene monitorear el rendimiento y revalidar con datos nuevos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2063,
+   "fin_s": 2343
+  },
+  {
+   "inicio": "39:03",
+   "tema": "Futuro de la autonomía e IA generativa",
+   "detalle": "Anthony expresa esperanza en la IA para ampliar recursos y menciona riesgos de la IA generativa, como toxicidad, discriminación, copyright y misinformation a gran escala.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2343,
+   "fin_s": 2466
+  },
+  {
+   "inicio": "41:06",
+   "tema": "Principios aplicados a LLMs como ChatGPT",
+   "detalle": "Se discute si las técnicas de robustez y verificación sirven para LLMs de propósito general, donde medir daños es más difícil, y por qué no conviene usarlos todavía en tareas críticas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2466,
+   "fin_s": 2589
+  },
+  {
+   "inicio": "43:09",
+   "tema": "Cierre y agradecimientos del encuentro",
+   "detalle": "Se cierra el encuentro agradeciendo a Anthony y a los participantes por su tiempo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2589,
+   "fin_s": 2620
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

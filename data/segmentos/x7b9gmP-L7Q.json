@@ -1,0 +1,72 @@
+{
+ "resumen": "Segunda parte de la serie de model selection: se usa validación cruzada de 10 folds (k-fold) sobre el dataset Hitters en R Markdown. Se asignan folds aleatorios, se entrena regsubsets en cada fold, se predice con el método predict propio para cada tamaño de subconjunto y se promedia el error. El resultado se grafica como curva de RMSE, que resulta más suave que la del validation set y sugiere modelos de 11 o 12 variables.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Model selection",
+  "Cross-validation (10-fold)",
+  "Folds aleatorios",
+  "regsubsets",
+  "Best subsets regression",
+  "predict method personalizado",
+  "Mean squared error (MSE)",
+  "Root mean squared error (RMSE)",
+  "Validation set",
+  "Hitters dataset",
+  "Set seed"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:01",
+   "tema": "Repaso de métodos de selección de modelos",
+   "detalle": "Se recuerdan best subsets, forward stepwise, validation set y el estadístico CP, y se anuncia que ahora se usará cross-validation.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Presentación del R Markdown y la validación cruzada",
+   "detalle": "Se explica por qué se usa R Markdown para combinar texto y comandos, y se introduce el encabezado de selección de modelos por cross-validation con 10 folds.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 35,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Asignación aleatoria de folds a las observaciones",
+   "detalle": "Se fija la semilla 11 y se crea un vector de folds del 1 al 10 mezclado con sample, con tamaños casi iguales por fold para las 263 observaciones de Hitters.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 66,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Bucle doble: entrenamiento por fold y predicción",
+   "detalle": "Para cada fold k se entrena regsubsets con los datos fuera de k y, para cada tamaño de subconjunto i, se predicen los datos del fold k usando el predict propio.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 161,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Cálculo y promedio de errores por tamaño de modelo",
+   "detalle": "Se calcula el MSE de cada fold y cada tamaño, se promedia por columnas y se toma la raíz para obtener el RMSE.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 262,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "Gráfico de la curva de validación cruzada",
+   "detalle": "Se grafica el RMSE por tamaño de modelo, se compara con la curva del validation set y se concluye que conviene un modelo de 11 o 12 variables.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 293,
+   "fin_s": 333
+  }
+ ],
+ "modelo": "haiku"
+}

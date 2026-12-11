@@ -1,0 +1,95 @@
+{
+ "resumen": "El video explica el test de hipótesis sobre la pendiente de una regresión lineal simple: se plantea H0 (beta1 = 0), se calcula el estadístico t y su p-value, y se aplica al ejemplo de publicidad de TV y ventas. Después se muestra la relación entre tests e intervalos de confianza, y se introduce el R² como medida de la varianza explicada por el modelo.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Test de hipótesis",
+  "Hipótesis nula (H0: beta1 = 0)",
+  "Hipótesis alternativa",
+  "Estadístico t",
+  "Distribución t (n - 2 grados de libertad)",
+  "P-value",
+  "Error estándar del coeficiente",
+  "Intervalo de confianza",
+  "Suma residual de cuadrados (RSS)",
+  "R² (fracción de varianza explicada)",
+  "Correlación al cuadrado"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al test de hipótesis sobre la pendiente",
+   "detalle": "Se presenta la hipótesis nula (no hay relación, beta1 = 0) frente a la alternativa (beta1 distinto de 0) como la primera pregunta a hacer sobre un predictor.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Estadístico t y cálculo del p-value",
+   "detalle": "Se define el estadístico t como la pendiente estimada dividida por su error estándar, que sigue aproximadamente una distribución t con n - 2 grados de libertad bajo H0, y se explica el p-value.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 62,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Resultados del ejemplo con TV y ventas",
+   "detalle": "Se interpretan los coeficientes, errores estándar y estadísticos t del modelo con solo TV; el t de 17 da un p-value muy chico y se concluye que la publicidad en TV tiene efecto sobre las ventas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 126,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Equivalencia entre tests de hipótesis e intervalos de confianza",
+   "detalle": "Se explica que si el test rechaza H0 el intervalo no contiene al 0, y si no rechaza el intervalo sí lo contiene, por lo que el intervalo además muestra el tamaño del efecto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 223,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Magnitud del efecto y cierre de la regresión simple",
+   "detalle": "Se interpreta el límite inferior del intervalo para el efecto de TV (0.042, en miles de dólares por unidad de sales) y se introduce la pregunta sobre el ajuste global del modelo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 290,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Error residual y suma de cuadrados",
+   "detalle": "Se retoma la RSS que minimiza least squares y el error medio cuadrático residual, comparándolo con el error de un modelo que solo predice la media (TSS).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 322,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "R² como fracción de varianza explicada",
+   "detalle": "Se define R² como (TSS - RSS) / TSS, se muestra que siempre es menor o igual a TSS por la optimización de least squares, y que equivale al cuadrado de la correlación entre x e y.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 387,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Interpretación del R² según el dominio",
+   "detalle": "Con TV el R² es 0.61, lo que se considera muy alto para negocios y finanzas, y se aclara que la interpretación de un R² depende del área de aplicación, como medicina.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 451,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Cierre y transición a regresión múltiple",
+   "detalle": "Se cierra la regresión con un solo predictor y se anuncia que la próxima sección aborda la regresión múltiple con varios predictores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 482,
+   "fin_s": 505
+  }
+ ],
+ "modelo": "haiku"
+}

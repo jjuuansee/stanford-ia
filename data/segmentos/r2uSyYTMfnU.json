@@ -1,0 +1,113 @@
+{
+ "resumen": "La clase presenta cómo usar R Markdown en RStudio para combinar texto y código R, y aplica esa forma de trabajo a la selección de modelos con best subset regression. Se prepara el dataset Hitters (eliminando filas con valores faltantes), se usa regsubsets del paquete leaps, se compara la selección con el estadístico Cp y se genera un HTML final con todo el análisis.",
+ "temas": [
+  "Logística del curso",
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "R Markdown",
+  "chunks de código R",
+  "best subset regression",
+  "regsubsets",
+  "paquete leaps",
+  "estadístico Cp",
+  "selección de modelos",
+  "dataset Hitters",
+  "valores faltantes (na.omit)",
+  "gráfico de subconjuntos",
+  "coeficientes del modelo",
+  "Knit HTML"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la sesión de selección de modelos",
+   "detalle": "Se anuncia que la sesión trata sobre selección de modelos con validación y cross-validation, en formato R Markdown.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Qué es R Markdown y cómo funciona",
+   "detalle": "Se explica que R Markdown mezcla texto y código R en chunks y permite generar un documento HTML.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 32,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Estructura de chunks y ejecución de código",
+   "detalle": "Se muestra cómo se escriben los chunks de R, se ejecutan con atajo de teclado y se ven las convenciones básicas del documento.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 94,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Carga del dataset Hitters y valores faltantes",
+   "detalle": "Se carga la base Hitters de béisbol con la variable respuesta salary, se detectan 59 valores faltantes y se eliminan con na.omit.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 127,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Concepto de best subset regression",
+   "detalle": "Se repasa que best subset evalúa todos los modelos posibles para cada tamaño y se usa la función regsubsets del paquete leaps.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 225,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Ejecución y resumen de regsubsets",
+   "detalle": "Se corre regsubsets hasta tamaño 19, se examina el resumen de subconjuntos y se nota que no siempre son anidados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 287,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Componentes del objeto summary de regsubsets",
+   "detalle": "Se identifican las métricas disponibles como R², RSS, R² ajustado, Cp y BIC para comparar modelos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 351,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Selección del modelo con menor Cp",
+   "detalle": "Se grafica Cp contra el número de variables, se identifica el mínimo con which.min y se marca el punto elegido en rojo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 415,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Interpretación del gráfico plot de regsubsets",
+   "detalle": "Se aprende a leer el gráfico de cuadrados negros y blancos que indica qué variables entran en cada modelo según el Cp.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 479,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Coeficientes del modelo elegido y cierre",
+   "detalle": "Se extraen los coeficientes del modelo de 10 variables y se cierra la sesión anunciando las siguientes sesiones con otros métodos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 542,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Generación del reporte HTML con Knit",
+   "detalle": "Se muestra cómo usar Knit HTML para generar una página web con comandos, encabezados, salida y gráficos del trabajo realizado.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 574,
+   "fin_s": 637
+  }
+ ],
+ "modelo": "haiku"
+}

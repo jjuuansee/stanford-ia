@@ -1,0 +1,87 @@
+{
+ "resumen": "El video explica cómo organizar los datos para evaluar modelos: por qué NLP usa splits fijos de train/dev/test y qué problemas tienen. Después presenta cross-validation como alternativa para datasets chicos o sin particiones, comparando random splits con k-fold y sus trade-offs.",
+ "temas": [
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "train/dev/test split",
+  "test set bajo llave",
+  "hill climbing sobre el test set",
+  "datasets sin splits predefinidos",
+  "cross-validation",
+  "random splits",
+  "muestreo estratificado",
+  "intervalo de confianza en evaluaciones",
+  "k-fold cross-validation",
+  "optimización de hiperparámetros",
+  "varianza en la evaluación con datasets chicos",
+  "scikit-learn"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Splits train/dev/test y uso del test set",
+   "detalle": "Se explica por qué NLP trabaja con splits fijos de train, dev y test, el acuerdo de usar el test set solo al final y el riesgo de hill climbing comunitario sobre él.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "Datasets sin splits predefinidos",
+   "detalle": "Se muestra que datasets de otras disciplinas, como psicología, suelen venir sin particiones y que hay que usar los mismos splits en todos los experimentos para comparaciones robustas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 103,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Imponer splits versus datasets chicos",
+   "detalle": "Imponer splits sirve en datasets grandes y reduce la optimización de hiperparámetros, pero en datasets chicos deja evaluaciones muy ruidosas, lo que motiva usar cross-validation.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 134,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Random splits: procedimiento y trade-offs",
+   "detalle": "Se describe repetir k veces el shuffle y el split train/test, agregar los scores con promedio o intervalos de confianza y usar splits estratificados, señalando como ventaja que k es independiente del tamaño de train y como desventaja que no todos los ejemplos se usan la misma cantidad de veces.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 196,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Recomendación de random splits con scikit-learn",
+   "detalle": "El profesor dice que los random splits son su opción preferida para datasets de tamaño razonable y recomienda usar las utilidades de scikit-learn para implementarlos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 291,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "K-fold cross-validation: procedimiento",
+   "detalle": "Se ilustra con tres folds disjuntos cómo cada fold cumple de forma rotativa el rol de test mientras los demás se usan para entrenar, cubriendo todas las combinaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 322,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Trade-offs de k-fold: acoplamiento entre k y train",
+   "detalle": "Cada ejemplo aparece k-1 veces en train y una vez en test, pero el valor de k fija el porcentaje de train y test, lo que impide elegir cantidad de experimentos sin cambiar la proporción de datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 355,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Preferencia por random splits y cierre",
+   "detalle": "Se concluye que random splits es preferible casi siempre por la confusión que introduce k-fold, y se remite a scikit-learn para implementar k-fold con los protocolos deseados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 419,
+   "fin_s": 445
+  }
+ ],
+ "modelo": "haiku"
+}

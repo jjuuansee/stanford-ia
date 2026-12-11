@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase de CS229 que justifica least squares desde un modelo probabilístico con ruido Gaussiano IID y presenta el principio de maximum likelihood. Con ese marco se deriva logistic regression para clasificación binaria, y se cierra con el método de Newton comparado con SGD en costo y uso práctico.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "maximum likelihood",
+  "probabilistic interpretation",
+  "ruido Gaussiano IID",
+  "log-likelihood",
+  "least squares",
+  "logistic regression",
+  "sigmoid / link function",
+  "clasificación binaria",
+  "gradient ascent/descent",
+  "método de Newton",
+  "Hessian",
+  "SGD vs Newton"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda: clasificación y maximum likelihood",
+   "detalle": "Se presenta el plan de la clase: interpretación probabilística de regresión lineal, logistic regression y Newton's method, todo bajo el marco de maximum likelihood.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 180
+  },
+  {
+   "inicio": "03:00",
+   "tema": "Repaso de least squares y modelo con ruido",
+   "detalle": "Se retoma el objetivo de least squares y se asume que los datos se generan como y = theta·x + epsilon, con epsilon como ruido que abstrae lo que no se modela.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 180,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Supuestos sobre el ruido: media cero e IID",
+   "detalle": "Se asume que los errores tienen media cero, son independientes e idénticamente distribuidos y con varianza sigma cuadrado, lo que lleva a Gaussianas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 445,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "La distribución Gaussiana y sus partes",
+   "detalle": "Se repasa la notación normal, la densidad y el rol de la varianza, con preguntas sobre distribuciones asimétricas y multimodales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 822,
+   "fin_s": 1140
+  },
+  {
+   "inicio": "19:00",
+   "tema": "Distribución de y condicionada a x y theta",
+   "detalle": "Se deduce que y dado x es normal con media theta·x y varianza sigma cuadrado, y se distingue condicionar de parametrizar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1140,
+   "fin_s": 1440
+  },
+  {
+   "inicio": "24:00",
+   "tema": "Likelihood y log-likelihood",
+   "detalle": "Por independencia la likelihood es un producto sobre los datos; al tomar logs se obtiene una suma numéricamente estable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1440,
+   "fin_s": 1680
+  },
+  {
+   "inicio": "28:00",
+   "tema": "Maximum likelihood equivale a least squares",
+   "detalle": "Se muestra que maximizar la log-likelihood Gaussiana es minimizar la loss de least squares, y se discute de dónde sale sigma cuadrado.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1680,
+   "fin_s": 2070
+  },
+  {
+   "inicio": "34:30",
+   "tema": "Por qué least squares falla para clasificación",
+   "detalle": "Con labels 0/1, el ajuste por least squares se ve afectado por puntos lejanos y produce predicciones fuera de rango.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2070,
+   "fin_s": 2280
+  },
+  {
+   "inicio": "38:00",
+   "tema": "Link function sigmoide y logistic regression",
+   "detalle": "Se introduce una link function monótona y suave (sigmoide) para interpretar la salida como probabilidad de pertenecer a la clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2280,
+   "fin_s": 2490
+  },
+  {
+   "inicio": "41:30",
+   "tema": "Maximum likelihood para logistic regression",
+   "detalle": "Se arma la likelihood binaria, se toman logs y se resuelve con gradient ascent/SGD, obteniendo la forma error por x.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2490,
+   "fin_s": 2790
+  },
+  {
+   "inicio": "46:30",
+   "tema": "Resumen de la receta y puente a la próxima clase",
+   "detalle": "Se resume el patrón modelar la probabilidad, pasar a logs y correr gradient descent, que se extenderá a GLMs.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2790,
+   "fin_s": 2875
+  },
+  {
+   "inicio": "47:55",
+   "tema": "Método de Newton",
+   "detalle": "Se deriva Newton's method con la aproximación lineal de Taylor, su versión multidimensional con Hessian y pseudo inversa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2875,
+   "fin_s": 3320
+  },
+  {
+   "inicio": "55:20",
+   "tema": "Costo de Newton vs SGD y su uso real",
+   "detalle": "Se compara el costo por paso de SGD, minibatch, gradient descent y Newton, y se discute dónde se usa Newton, L-BFGS y AdaGrad/Adam.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3320,
+   "fin_s": 3690
+  },
+  {
+   "inicio": "1:01:30",
+   "tema": "Cierre y adelanto de GLMs",
+   "detalle": "Se resume lo visto y se anticipa que la próxima clase trata generalized linear models, retomando el tema multi-clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3690,
+   "fin_s": 3734
+  }
+ ],
+ "modelo": "sonnet"
+}

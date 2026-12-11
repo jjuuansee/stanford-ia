@@ -1,0 +1,110 @@
+{
+ "resumen": "La clase introduce cómo apilar capas de una Graph Neural Network (GNN) de forma secuencial y el problema de over-smoothing que aparece al usar demasiadas capas, porque los receptive fields se solapan y los embeddings de nodos se vuelven parecidos. Luego propone formas de mejorar la expresividad sin aumentar la profundidad, como capas MLP de pre y post-procesamiento, y skip connections (incluyendo Jumping Knowledge Networks).",
+ "temas": [
+  "Grafos y GNNs",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "GNN multicapa",
+  "over-smoothing",
+  "receptive field",
+  "k-hop neighborhood",
+  "skip connections",
+  "mixture models",
+  "capas de pre y post-procesamiento",
+  "Jumping Knowledge Networks",
+  "profundidad vs. expresividad",
+  "message passing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de capas GNN y apilado secuencial",
+   "detalle": "Se recuerda la capa GNN de transformación y agregación de mensajes y se introduce el apilado secuencial de capas, partiendo de las features crudas como embedding de capa 0.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Over-smoothing y profundidad de la GNN",
+   "detalle": "Se define over-smoothing como la convergencia de los embeddings de nodos a valores muy parecidos y se distingue la profundidad de una GNN de la profundidad de una CNN.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 130,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Receptive fields y solapamiento de vecindarios",
+   "detalle": "Se explica que el receptive field de un nodo en una GNN de K capas es su vecindario de K saltos, y que al aumentar la profundidad los vecindarios de dos nodos se solapan cada vez más.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 194,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Por qué el over-smoothing hace difícil distinguir nodos",
+   "detalle": "Si los receptive fields se solapan mucho, los nodos agregan la misma información de la misma forma y sus embeddings quedan muy similares, lo que dificulta diferenciarlos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 414,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Elegir la cantidad de capas GNN",
+   "detalle": "Se propone analizar cuánta información se necesita para la predicción y elegir L algo mayor que el receptive field necesario, sin hacerlo innecesariamente grande.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 478,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Más expresividad dentro de cada capa",
+   "detalle": "Se propone reemplazar la transformación y la agregación lineales por MLPs de varias capas, para aumentar la expresividad sin agregar más saltos de mensajes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 542,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Capas MLP de pre y post-procesamiento",
+   "detalle": "Se agregan capas MLP antes y después de las capas GNN para codificar features de entrada (por ejemplo con una CNN para imágenes) y razonar sobre los embeddings, útil en graph classification y knowledge graphs.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 639,
+   "fin_s": 735
+  },
+  {
+   "inicio": "12:15",
+   "tema": "Skip connections para mitigar over-smoothing",
+   "detalle": "Se motiva que los embeddings de capas tempranas distinguen mejor los nodos y se introducen skip connections que suman el mensaje transformado con el mensaje sin transformar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 735,
+   "fin_s": 830
+  },
+  {
+   "inicio": "13:50",
+   "tema": "Skip connections como modelos de mezcla",
+   "detalle": "Se interpreta la red con skip connections como una combinación ponderada de capas, con 2^n caminos posibles de paso de mensajes para n skips.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 830,
+   "fin_s": 930
+  },
+  {
+   "inicio": "15:30",
+   "tema": "Skip connections en una GCN",
+   "detalle": "Se muestra cómo agregar una skip connection a una capa GCN, sumando f(x) con el mensaje de la capa anterior antes de la no linealidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 930,
+   "fin_s": 994
+  },
+  {
+   "inicio": "16:34",
+   "tema": "Jumping Knowledge Networks",
+   "detalle": "Se presenta Jumping Knowledge Networks, que conecta embeddings de todas las capas con la capa final para que el modelo pondere información de vecindarios de distinto tamaño.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 994,
+   "fin_s": 1091
+  }
+ ],
+ "modelo": "haiku"
+}

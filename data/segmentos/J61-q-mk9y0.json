@@ -1,0 +1,129 @@
+{
+ "resumen": "John Yang explica cómo se usa verificación y grading en la evaluación de agentes: unit tests, anotación humana y LLM-as-a-judge. Recorre la evolución desde reemplazar BLEU/ROUGE, pasando por reward models de preferencias humanas (RLHF), hasta agentes que juzgan trayectorias, además de sesgos del judge y cómo reportar resultados con rollouts múltiples (pass@k vs pass^k).",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "LLM-as-a-judge",
+  "unit tests como verificación",
+  "pass@k",
+  "pass^k",
+  "reward model",
+  "RLHF",
+  "position bias",
+  "length bias",
+  "agent-as-a-judge",
+  "G-Eval",
+  "Chatbot Arena",
+  "nondeterminism"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se retoma el esquema de benchmarks (entorno, problema, verificación) y se anticipa el foco en la verificación y en LLM-as-a-judge.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Por qué importa la verificación",
+   "detalle": "Los unit tests son deterministas pero no cubren tareas abiertas ni cambiantes, y verificaciones defectuosas (SWE-bench, Tau-squared-bench) marcan mal soluciones correctas o incorrectas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 257,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Nondeterminism: average, pass@k y pass^k",
+   "detalle": "Se presentan tres formas de reportar varios rollouts por tarea y por qué la elección depende de la naturaleza de la tarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 676,
+   "fin_s": 898
+  },
+  {
+   "inicio": "14:58",
+   "tema": "Tipos de graders: unit tests",
+   "detalle": "Los unit tests son baratos y rápidos, y pueden subir de abstracción (ProgramBench), pero son estáticos, prescriptivos y reductivos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 898,
+   "fin_s": 1436
+  },
+  {
+   "inicio": "23:56",
+   "tema": "Grading con anotadores humanos",
+   "detalle": "Humanos como oráculos en GDPval o Co-Gym resuelven tareas abiertas, pero son caros y generan desacuerdo y baja reproducibilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1436,
+   "fin_s": 1655
+  },
+  {
+   "inicio": "27:35",
+   "tema": "Formas de LLM-as-a-judge",
+   "detalle": "Se distinguen el scoring con rúbrica o referencia y la comparación pairwise, y cómo el judge cubre desde checks exactos hasta preferencias abiertas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1655,
+   "fin_s": 1878
+  },
+  {
+   "inicio": "31:18",
+   "tema": "Judges reemplazando BLEU y ROUGE",
+   "detalle": "G-Eval y GPTScore muestran que los LLM correlacionan mejor con humanos que las métricas de n-gram overlap en summarization y diálogo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1878,
+   "fin_s": 2382
+  },
+  {
+   "inicio": "39:42",
+   "tema": "Fiabilidad del judge frente a expertos",
+   "detalle": "Se compara la estabilidad y alineación de LLMs con expertos en tareas abiertas, y aparece el sesgo hacia sus propias generaciones y el texto no natural.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2382,
+   "fin_s": 2537
+  },
+  {
+   "inicio": "42:17",
+   "tema": "Reward models y preferencias humanas",
+   "detalle": "El trabajo de summarization de OpenAI e InstructGPT entrenan reward models sobre preferencias humanas, base de RLHF.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2537,
+   "fin_s": 3171
+  },
+  {
+   "inicio": "52:51",
+   "tema": "Chatbot Arena, MT-Bench y Prometheus",
+   "detalle": "Variantes pairwise y single-answer, confianza estadística del judge, sesgo de posición y un judge open-source entrenado con rúbricas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3171,
+   "fin_s": 3625
+  },
+  {
+   "inicio": "1:00:25",
+   "tema": "Agent-as-a-judge: WebVoyager y trayectorias",
+   "detalle": "Agentes que navegan artefactos y juzgan trayectorias en web, GUI y coding, con resultados mixtos en el juicio de trayectorias.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3625,
+   "fin_s": 4259
+  },
+  {
+   "inicio": "1:10:59",
+   "tema": "Sesgos de orden y longitud en judges",
+   "detalle": "Se muestran inconsistencias por orden de respuestas, sesgo por longitud en AlpacaEval y Autometrics para judges con pocas etiquetas humanas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4259,
+   "fin_s": 4549
+  },
+  {
+   "inicio": "1:15:49",
+   "tema": "Resumen de pass@k vs pass^k y cierre",
+   "detalle": "Se formaliza el cálculo de pass@k y pass^k con n rollouts, se compara con el promedio y se anuncian las próximas clases.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4549,
+   "fin_s": 4802
+  }
+ ],
+ "modelo": "sonnet"
+}

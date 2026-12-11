@@ -1,0 +1,95 @@
+{
+ "resumen": "El video explica cómo estimar los parámetros de una red bayesiana con máxima verosimilitud y por qué esto puede dar probabilidades cero que sobreajustan el modelo. Presenta el Laplace smoothing, que suma un valor lambda a cada conteo, y muestra cómo el efecto del suavizado se diluye a medida que aparecen más datos.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Redes bayesianas",
+  "Estimación por máxima verosimilitud (MLE)",
+  "Conteo y normalización",
+  "Overfitting",
+  "Laplace smoothing",
+  "Lambda (valor de suavizado)",
+  "Pseudo-cuentas",
+  "Probabilidad condicional",
+  "Distribución uniforme",
+  "Datos de entrenamiento"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de MLE en redes bayesianas",
+   "detalle": "Se recuerda el ejemplo de dos variables (género y rating) y cómo estimar sus parámetros contando y normalizando los datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 38
+  },
+  {
+   "inicio": "00:38",
+   "tema": "Probabilidad cero por falta de datos",
+   "detalle": "Se muestra que P(rating=2 | comedia) queda en 0 solo porque no apareció en los datos, lo que es un caso de overfitting.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 38,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "Idea del Laplace smoothing con ejemplo numérico",
+   "detalle": "Se introduce sumar un lambda a cada conteo inicial y se recalculan las distribuciones locales con los datos de entrenamiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 103,
+   "fin_s": 202
+  },
+  {
+   "inicio": "03:22",
+   "tema": "Resultado del suavizado sobre la probabilidad cero",
+   "detalle": "La probabilidad de rating 2 dada comedia pasa de 0 a 1/7, de modo que incluso los eventos no vistos reciben probabilidad positiva.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 202,
+   "fin_s": 235
+  },
+  {
+   "inicio": "03:55",
+   "tema": "Algoritmo general de MLE con suavizado",
+   "detalle": "Para cada distribución local se agrega lambda a cada conteo, luego se cuentan los datos, se recuenta y se normaliza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 235,
+   "fin_s": 267
+  },
+  {
+   "inicio": "04:27",
+   "tema": "Lambda como pseudo-cuentas",
+   "detalle": "Se interpreta el suavizado como si se hubieran observado lambda ejemplos ficticios antes de tener datos reales.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 267,
+   "fin_s": 298
+  },
+  {
+   "inicio": "04:58",
+   "tema": "Cómo influye la magnitud de lambda",
+   "detalle": "Un lambda mayor acerca las estimaciones a la distribución uniforme, comparando los casos con lambda 1/2 y lambda 1.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 298,
+   "fin_s": 329
+  },
+  {
+   "inicio": "05:29",
+   "tema": "Los datos terminan imponiéndose al suavizado",
+   "detalle": "Con muchos ejemplos de drama, la estimación se acerca a 0.999 aunque se use suavizado, porque la evidencia supera al lambda.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 329,
+   "fin_s": 393
+  },
+  {
+   "inicio": "06:33",
+   "tema": "Resumen final del suavizado",
+   "detalle": "Se recapitula que el suavizado aleja las probabilidades de cero hacia la uniforme y que su efecto desaparece con más datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 393,
+   "fin_s": 422
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

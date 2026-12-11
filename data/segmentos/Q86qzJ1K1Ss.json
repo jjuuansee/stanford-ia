@@ -1,0 +1,194 @@
+{
+ "resumen": "Última clase del curso CME295: primero se hace un recap de las lecciones 1 a 8 (tokenización, self-attention, transformers, LLMs, entrenamiento, RLHF, razonamiento con GRPO, RAG, agentes y evaluación). Después se ven tendencias de 2025 como Vision Transformers, LLMs basados en diffusion y la reutilización de ideas entre modalidades. Cierra con líneas de investigación abiertas (arquitectura, datos, hardware, SLMs), casos de uso futuros y recursos para mantenerse al día.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "self-attention",
+  "tokenización subword",
+  "rotary position embeddings (RoPE)",
+  "mixture of experts",
+  "scaling laws",
+  "flash attention",
+  "GRPO",
+  "RAG",
+  "LLM as a judge",
+  "Vision Transformer (ViT)",
+  "masked diffusion models",
+  "model collapse"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y agenda de la clase",
+   "detalle": "Se presenta el plan de la última clase: recap del curso, tendencias actuales y cierre con próximos pasos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Recap: tokenización, embeddings y self-attention",
+   "detalle": "Se repasa cómo se pasa de tokens a embeddings (word2vec, RNNs) hasta la idea de query, key y value en self-attention y la arquitectura transformer.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 68,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Recap: mejoras al transformer y variantes",
+   "detalle": "Se repasan RoPE, grouped query attention, pre-norm vs post-norm y los modelos encoder-only (BERT), decoder-only (GPT) y encoder-decoder (T5).",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 383,
+   "fin_s": 670
+  },
+  {
+   "inicio": "11:10",
+   "tema": "Recap: LLMs, mixture of experts y sampling",
+   "detalle": "Se recuerda qué es un LLM, cómo funciona mixture of experts y cómo la temperatura controla el sampling del próximo token.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 670,
+   "fin_s": 900
+  },
+  {
+   "inicio": "15:00",
+   "tema": "Recap: scaling laws y entrenamiento eficiente",
+   "detalle": "Se repasan las scaling laws, la regla de 20 tokens por parámetro, flash attention y el paralelismo de datos y de modelo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 900,
+   "fin_s": 1251
+  },
+  {
+   "inicio": "20:51",
+   "tema": "Recap: pretraining, SFT y preference tuning",
+   "detalle": "Se resumen las tres etapas de entrenamiento de un LLM: pretraining, supervised fine-tuning y preference tuning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1251,
+   "fin_s": 1448
+  },
+  {
+   "inicio": "24:08",
+   "tema": "Recap: RL, reward models y reward hacking",
+   "detalle": "Se retoma el paralelo entre LLM y policy de RL, el modelo de Bradley-Terry y las restricciones para evitar reward hacking.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1448,
+   "fin_s": 1773
+  },
+  {
+   "inicio": "29:33",
+   "tema": "Recap: modelos de razonamiento y GRPO",
+   "detalle": "Se explica cómo se entrena el razonamiento con chain of thought y por qué GRPO reemplaza a PPO al evitar el value model y usar rewards verificables.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1773,
+   "fin_s": 2228
+  },
+  {
+   "inicio": "37:08",
+   "tema": "Extensiones de GRPO y sesgo de longitud",
+   "detalle": "Se explica el sesgo hacia respuestas largas e incorrectas por la normalización de GRPO y las variantes como Dr. GRPO y DAPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2228,
+   "fin_s": 2323
+  },
+  {
+   "inicio": "38:43",
+   "tema": "Recap: RAG, tool calling y agentes",
+   "detalle": "Se repasa el pipeline de RAG con candidate retrieval y reranking, el tool calling en dos pasos y los flujos agénticos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2323,
+   "fin_s": 2670
+  },
+  {
+   "inicio": "44:30",
+   "tema": "Recap: evaluación y LLM as a judge",
+   "detalle": "Se repasan métricas como BLEU y ROUGE, el LLM as a judge con sus sesgos y los benchmarks actuales, además del alcance del examen final.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2670,
+   "fin_s": 2919
+  },
+  {
+   "inicio": "48:39",
+   "tema": "Vision Transformers: transformers más allá del texto",
+   "detalle": "Se muestra cómo ViT divide la imagen en patches, usa el encoder con token CLS para clasificar y compite con las CNNs pese al bajo inductive bias.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2919,
+   "fin_s": 3560
+  },
+  {
+   "inicio": "59:20",
+   "tema": "Modelos multimodales y otros usos del transformer",
+   "detalle": "Se explican las dos formas de combinar imagen y texto en un VLM y se mencionan otros dominios como diffusion transformers y recomendación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3560,
+   "fin_s": 3818
+  },
+  {
+   "inicio": "1:03:38",
+   "tema": "LLMs basados en diffusion: motivación",
+   "detalle": "Se plantea el límite de la generación autoregresiva, que no se puede paralelizar en inferencia, y el interés actual en modelos de texto con diffusion.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3818,
+   "fin_s": 4114
+  },
+  {
+   "inicio": "1:08:34",
+   "tema": "Cómo funciona diffusion y masked diffusion",
+   "detalle": "Se explica la diffusion en imágenes (noise a imagen) y su adaptación a texto reemplazando el ruido por mask tokens en los masked diffusion models.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4114,
+   "fin_s": 4817
+  },
+  {
+   "inicio": "1:20:17",
+   "tema": "Ventajas y estado actual de diffusion LLMs",
+   "detalle": "Se destacan la velocidad, el fill in the middle y el estado del rendimiento frente a los modelos autoregresivos, junto con las líneas de trabajo abiertas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4817,
+   "fin_s": 5010
+  },
+  {
+   "inicio": "1:23:30",
+   "tema": "Polinización cruzada entre imagen y texto",
+   "detalle": "Se muestran ejemplos de ideas compartidas entre modalidades: transformers en diffusion de imágenes, DeepSeek OCR y RoPE en 2D.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5010,
+   "fin_s": 5301
+  },
+  {
+   "inicio": "1:28:21",
+   "tema": "Investigación abierta: optimizadores, normalización y datos",
+   "detalle": "Se discuten decisiones de diseño aún en debate (Muon, RMS norm, activaciones, MoE) y el problema del model collapse con datos generados por LLMs.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5301,
+   "fin_s": 5691
+  },
+  {
+   "inicio": "1:34:51",
+   "tema": "Small language models y hardware especializado",
+   "detalle": "Se plantea la necesidad de modelos más baratos y eficientes (SLMs) y un hardware analógico que ejecute attention como efecto de su física.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5691,
+   "fin_s": 5984
+  },
+  {
+   "inicio": "1:39:44",
+   "tema": "Casos de uso actuales y futuro de los agentes",
+   "detalle": "Se repasan usos en coding, asistencia general, creatividad y aprendizaje, y desafíos como seguridad en browsers, confiabilidad, aprendizaje continuo y alucinaciones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5984,
+   "fin_s": 6472
+  },
+  {
+   "inicio": "1:47:52",
+   "tema": "Recursos para mantenerse al día y cierre",
+   "detalle": "Se recomiendan arXiv, conferencias, código de papers, YouTube y blogs, y se despiden agradeciendo al curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6472,
+   "fin_s": 6691
+  }
+ ],
+ "modelo": "sonnet"
+}

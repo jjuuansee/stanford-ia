@@ -1,0 +1,105 @@
+{
+ "resumen": "El video explica por qué el promedio de vecinos cercanos (y los smoothers en general) deja de funcionar cuando crece la cantidad de variables, por la maldición de la dimensionalidad. Después presenta los modelos estructurados, como el lineal y las thin-plate splines, junto con los compromisos al elegir entre ellos. Cierra con un mapa de los métodos del curso según su interpretabilidad y flexibilidad.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "maldición de la dimensionalidad",
+  "smoothers",
+  "vecinos más cercanos (nearest neighbor averaging)",
+  "modelo lineal",
+  "término cuadrático (regresión polinómica)",
+  "thin-plate splines",
+  "sobreajuste (overfitting)",
+  "subajuste (underfitting)",
+  "parsimonia vs black-box",
+  "interpretabilidad vs flexibilidad",
+  "subset selection y lasso",
+  "bagging, boosting y SVM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Cuándo falla el promedio de vecinos cercanos",
+   "detalle": "Explica que el promedio de vecinos cercanos y los smoothers funcionan con pocas variables y N grande, pero pueden fallar cuando p crece.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Maldición de la dimensionalidad: vecinos lejanos",
+   "detalle": "En altas dimensiones los vecinos quedan lejos, así que un vecindario del 10% deja de ser local y la estimación pierde sentido.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 62,
+   "fin_s": 124
+  },
+  {
+   "inicio": "02:04",
+   "tema": "Vecindarios del 10% en 1 a 10 dimensiones",
+   "detalle": "Con datos uniformes en un cubo, muestra que el radio necesario para captar el 10% de los puntos crece con p, hasta casi cubrir todo el espacio en 10 dimensiones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 124,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Modelos estructurados y el modelo lineal",
+   "detalle": "Introduce los modelos con estructura para evitar la maldición, con el modelo lineal de p+1 parámetros, que casi nunca es correcto pero sirve como aproximación interpretable.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 255,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Aproximación lineal y término cuadrático",
+   "detalle": "Compara un ajuste lineal con otro que suma un término cuadrático, lineal en valores transformados de X, que ajusta mejor los datos de ejemplo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 321,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Superficie 2D: lineal frente a thin-plate splines",
+   "detalle": "Con datos simulados de ingreso según educación y antigüedad, compara una regresión lineal de tres parámetros con thin-plate splines, más flexibles y suaves.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 387,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Suavidad ajustable y sobreajuste",
+   "detalle": "Muestra cómo un parámetro de suavidad controla la complejidad y que, llevado a cero, la superficie pasa por todos los puntos, lo que es sobreajuste.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 479,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Compromisos: precisión, interpretabilidad y ajuste",
+   "detalle": "Presenta los trade-offs al construir modelos: precisión frente a interpretabilidad, buen ajuste frente a sobreajuste o subajuste, y parsimonia frente a black-box.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 509,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Mapa de métodos por interpretabilidad y flexibilidad",
+   "detalle": "Repasa un esquema de los métodos del curso ordenados por flexibilidad: subset selection y lasso, mínimos cuadrados, modelos aditivos, bagging, boosting y SVM.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 602,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Cierre: hace falta un criterio para elegir",
+   "detalle": "Resume lo visto sobre regresión lineal y vecinos cercanos, y anticipa que hace falta un criterio para elegir entre los métodos, que es el tema del próximo segmento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 666,
+   "fin_s": 701
+  }
+ ],
+ "modelo": "haiku"
+}

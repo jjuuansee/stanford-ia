@@ -1,0 +1,115 @@
+{
+ "resumen": "Christopher Potts presenta la evaluación adversarial en NLP como una forma de estimar mejor cómo se comportará un sistema en el mundo real, más allá de un test set del mismo origen que el entrenamiento. Repasa antecedentes como el Turing test y los Winograd schemas, discute cómo distinguir una debilidad del dataset de una debilidad del modelo, y muestra ejemplos en SQuAD y NLI (SNLI y MultiNLI) con técnicas como inoculation by fine-tuning.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "evaluación adversarial",
+  "test set de desafío",
+  "evaluación estándar con test set held out",
+  "Turing test",
+  "Winograd schemas",
+  "dataset weakness vs. model weakness",
+  "inoculation by fine-tuning",
+  "annotation artifacts",
+  "Jia y Liang (SQuAD con frases engañosas)",
+  "SQuAD 2.0 y superhuman performance",
+  "SNLI y MultiNLI",
+  "Breaking NLI y stress tests de Naik et al.",
+  "RoBERTa fine-tuned en MultiNLI"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la evaluación adversarial en NLP",
+   "detalle": "Se presenta la serie sobre métodos de análisis y se plantea el objetivo de usar pocos ejemplos bien diseñados para aprender sobre el sistema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Brecha entre evaluación estándar y mundo real",
+   "detalle": "Se explica por qué el test set held out sobreestima la capacidad de generalización, ya que el mundo real no proviene de un único proceso homogéneo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 67,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Definición de evaluación adversarial con test set nuevo",
+   "detalle": "Se describe el paso extra de crear un test set de desafío que se sospecha difícil para el sistema y para su dataset de entrenamiento, y se evalúa sobre él con accuracy.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 132,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Antecedentes: Turing test, Winograd y Levesque",
+   "detalle": "Se traza el origen del enfoque desde el Turing test y Winograd hasta los Winograd schemas y la propuesta de Levesque, con ejemplos como el trofeo y la valija o el consejo y los manifestantes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 164,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Consideraciones prácticas y limitaciones de las métricas",
+   "detalle": "Se aconseja no ser demasiado adversarial, pensar en qué fenómenos se quieren probar y reconocer que las métricas basadas en accuracy o F1 limitan la evaluación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Debilidad del dataset vs. debilidad del modelo",
+   "detalle": "Se analiza cómo interpretar un fallo en el test adversarial, distinguiendo si se debe a un vacío del dataset de entrenamiento o a una limitación inherente de la familia de modelos, y por qué algunas tareas tienen learning targets indeterminados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 445,
+   "fin_s": 598
+  },
+  {
+   "inicio": "09:58",
+   "tema": "Inoculation by fine-tuning y sus tres resultados posibles",
+   "detalle": "Se explica el método de Liu et al. de hacer fine-tuning con pocos ejemplos del desafío y reevaluar, interpretando si el resultado indica dataset weakness, model weakness o degradación por artefactos de anotación.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 598,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "SQuAD: frases engañosas de Jia y Liang",
+   "detalle": "Se muestra cómo agregar oraciones engañosas al principio o al final de los pasajes hace caer fuertemente a los sistemas de SQuAD, mientras que los humanos las ignoran.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 759,
+   "fin_s": 918
+  },
+  {
+   "inicio": "15:18",
+   "tema": "Rankings caóticos en tests adversariales vs. correlación en tests estándar",
+   "detalle": "Se compara el ranking de sistemas en SQuAD original y adversarial, que se reordena de forma caótica, con el caso de datasets de imágenes donde los nuevos test sets por el mismo protocolo mantienen una correlación fuerte.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 918,
+   "fin_s": 980
+  },
+  {
+   "inicio": "16:20",
+   "tema": "NLI: Breaking NLI, RoBERTa y tests de Naik et al.",
+   "detalle": "Se muestra que los sistemas con alto rendimiento en SNLI y MultiNLI fallan ante modificaciones simples de hipótesis, que RoBERTa resuelve mejor, y que la batería de Naik et al. con antónimos, solapamiento de palabras, negación y razonamiento numérico deja resultados muy bajos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 980,
+   "fin_s": 1137
+  },
+  {
+   "inicio": "18:57",
+   "tema": "Inoculación en MultiNLI: lecciones sobre dataset y modelo",
+   "detalle": "Se revisan los resultados de inoculation sobre la batería de MultiNLI: en word overlap y negación el fallo era del dataset, en spelling errors y length mismatch es un límite del modelo, y en razonamiento numérico aparece degradación caótica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1137,
+   "fin_s": 1272
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

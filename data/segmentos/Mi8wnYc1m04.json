@@ -1,0 +1,169 @@
+{
+ "resumen": "Esta clase de CS229 cierra el repaso de probabilidad (variables aleatorias, esperanza, varianza, distribuciones conjuntas, independencia, Bayes y la Gaussiana multivariada) y explica por qué la estadística es la base del machine learning. Termina con la estimación por máxima verosimilitud (MLE), derivada para la Gaussiana, y presenta el planteo de la regresión lineal como problema de aprendizaje supervisado.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "espacio muestral y eventos",
+  "variable aleatoria",
+  "función de distribución acumulada (CDF)",
+  "PMF y PDF",
+  "esperanza y Monte Carlo",
+  "varianza y mediana",
+  "distribución conjunta y marginal",
+  "regla de Bayes y regla de la cadena",
+  "covarianza",
+  "Gaussiana multivariada",
+  "esperanza condicional",
+  "máxima verosimilitud (MLE)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de la clase anterior y plan de hoy",
+   "detalle": "Se recuerdan determinante, descomposiciones de matrices y cálculo matricial, y se anuncia que hoy se termina probabilidad, se introduce estadística y se empieza con regresión lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Espacio muestral, eventos e independencia",
+   "detalle": "Se definen espacio muestral, eventos como subconjuntos y los axiomas de probabilidad, junto con la independencia entre eventos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 101,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Variables aleatorias y función de distribución acumulada",
+   "detalle": "Una variable aleatoria mapea resultados a la recta real y su CDF asigna probabilidad a los valores menores o iguales a un umbral.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 163,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "PMF, PDF y probabilidad en variables continuas",
+   "detalle": "Se distingue la función de masa para discretas y la densidad para continuas, y se explica por qué la probabilidad de un valor puntual es cero en el caso continuo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 380,
+   "fin_s": 648
+  },
+  {
+   "inicio": "10:48",
+   "tema": "Esperanza y estimación Monte Carlo",
+   "detalle": "Se define la esperanza de g(X) como promedio ponderado, y se muestra que el promedio de muestras converge a ella según la ley de los grandes números.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 648,
+   "fin_s": 1061
+  },
+  {
+   "inicio": "17:41",
+   "tema": "Varianza, mediana y parámetros de distribuciones",
+   "detalle": "La varianza mide la dispersión alrededor de la media, la mediana divide la masa en partes iguales y los parámetros resumen la forma de una distribución.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1061,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "Distribuciones conjuntas, marginales y regla de la cadena",
+   "detalle": "Se presentan la CDF y PMF/PDF conjuntas, la marginalización por suma o integración y la regla de la cadena que descompone la conjunta en marginal por condicional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1381,
+   "fin_s": 1865
+  },
+  {
+   "inicio": "31:05",
+   "tema": "Independencia de variables y covarianza",
+   "detalle": "Dos variables son independientes si la conjunta es el producto de las marginales, y la covarianza mide su relación lineal, con Cov(X,X) igual a Var(X).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1865,
+   "fin_s": 2194
+  },
+  {
+   "inicio": "36:34",
+   "tema": "Densidad de la Gaussiana multivariada",
+   "detalle": "Se analiza la fórmula de la densidad normal multivariada, con media, matriz de covarianza semidefinida positiva, forma cuadrática y constante de normalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2194,
+   "fin_s": 2543
+  },
+  {
+   "inicio": "42:23",
+   "tema": "Intuición de media y covarianza en la Gaussiana",
+   "detalle": "Con ejemplos en dos dimensiones se ve cómo la media desplaza la distribución y la covarianza define la forma, la dispersión y la correlación entre variables.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2543,
+   "fin_s": 3052
+  },
+  {
+   "inicio": "50:52",
+   "tema": "Esperanza condicional, ley total y Bayes",
+   "detalle": "E[X|Y] es una variable aleatoria, la ley de esperanza total descompone E[X] condicionando en Y y se presenta la regla de Bayes condicional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3052,
+   "fin_s": 3706
+  },
+  {
+   "inicio": "1:01:46",
+   "tema": "Estadística versus machine learning",
+   "detalle": "La probabilidad parte de los parámetros para predecir datos, la estadística parte de los datos para inferir parámetros, y el machine learning usa esas herramientas para predecir datos futuros.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3706,
+   "fin_s": 4098
+  },
+  {
+   "inicio": "1:08:18",
+   "tema": "Máxima verosimilitud y supuesto IID",
+   "detalle": "Se plantea la estimación por MLE con datos Gaussianos y el supuesto de muestras independientes e idénticamente distribuidas, que permite factorizar la densidad conjunta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4098,
+   "fin_s": 4714
+  },
+  {
+   "inicio": "1:18:34",
+   "tema": "Verosimilitud versus densidad de probabilidad",
+   "detalle": "La misma expresión se interpreta como densidad en función de los datos o como verosimilitud en función de los parámetros, y la verosimilitud no necesariamente integra a uno.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4714,
+   "fin_s": 5085
+  },
+  {
+   "inicio": "1:24:45",
+   "tema": "Procedimiento MLE y log-verosimilitud",
+   "detalle": "Se busca el argmax de la verosimilitud y se justifica pasar al logaritmo, que es monótono, convierte el producto en suma y no cambia el estimador.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5085,
+   "fin_s": 5545
+  },
+  {
+   "inicio": "1:32:25",
+   "tema": "Derivación del estimador de media Gaussiana",
+   "detalle": "Se derivan respecto de mu la log-verosimilitud Gaussiana, usando derivadas de formas cuadráticas, hasta obtener que la media estimada es el promedio de los datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5545,
+   "fin_s": 6191
+  },
+  {
+   "inicio": "1:43:11",
+   "tema": "Derivación del estimador de covarianza Gaussiana",
+   "detalle": "Mediante el cambio de variable S igual a la inversa de Sigma y derivadas de log-determinante, se obtiene que la covarianza estimada es el promedio de los productos de desvíos respecto de la media.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6191,
+   "fin_s": 6585
+  },
+  {
+   "inicio": "1:49:45",
+   "tema": "Aprendizaje supervisado y planteo de regresión lineal",
+   "detalle": "Se introduce el aprendizaje supervisado con pares (x, y), la función hipótesis h_theta que el algoritmo aprende y predice sobre nuevos datos, como preámbulo de la regresión lineal de la próxima clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 6585,
+   "fin_s": 6759
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

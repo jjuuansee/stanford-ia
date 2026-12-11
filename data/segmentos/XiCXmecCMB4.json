@@ -1,0 +1,127 @@
+{
+ "resumen": "El video introduce forward stepwise selection como alternativa greedy a best subset selection, que produce una secuencia anidada de modelos. Luego compara los modelos con Cp, separa los datos en entrenamiento y validación para medir el error de predicción, e implementa en R una función predict para objetos regsubsets.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Forward stepwise selection",
+  "Best subset selection",
+  "Algoritmo greedy",
+  "Secuencia anidada de modelos",
+  "Cp (estadístico de Mallows)",
+  "Validation set",
+  "Partición train/validación (2/3 y 1/3)",
+  "RSS y RMSE",
+  "regsubsets (method = forward)",
+  "model.matrix",
+  "predict.regsubsets (función propia)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Forward stepwise como algoritmo greedy anidado",
+   "detalle": "Se contrasta forward stepwise, que agrega en cada paso la variable que más mejora el ajuste, con best subset, que evalúa todos los subconjuntos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Ajuste forward con regsubsets sobre 19 variables",
+   "detalle": "Se usa regsubsets con method = forward para ajustar los 19 tamaños de modelo y se verifica que cada modelo contiene al anterior más una variable.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 30,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Gráfico de Cp y comparación con best subset",
+   "detalle": "Se grafica el Cp de los modelos forward y se compara con el patrón obtenido en best subset, que muestra un grupo estable de variables en la zona de Cp bajo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 93,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Motivación para usar un validation set",
+   "detalle": "Se plantea seleccionar modelos con un conjunto de validación en lugar de Cp, adjusted R² o BIC.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 126,
+   "fin_s": 156
+  },
+  {
+   "inicio": "02:36",
+   "tema": "Partición de 263 observaciones en 2/3 y 1/3",
+   "detalle": "Se decide usar aproximadamente 180 observaciones para entrenamiento y el resto para validación, fijando una semilla para reproducibilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 156,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "Muestreo aleatorio de índices con sample",
+   "detalle": "Se genera la secuencia 1 a 263 con seq y se extraen 180 índices sin reemplazo con sample para definir el conjunto de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 188,
+   "fin_s": 249
+  },
+  {
+   "inicio": "04:09",
+   "tema": "Ajuste forward sobre el conjunto de entrenamiento",
+   "detalle": "Se vuelve a correr regsubsets con method = forward usando solo las filas indexadas por train.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 249,
+   "fin_s": 280
+  },
+  {
+   "inicio": "04:40",
+   "tema": "Matriz de diseño de validación con índice negativo",
+   "detalle": "Se arma la matriz x de validación con model.matrix usando la fórmula salary ~ ., indexando con -train para tomar las observaciones restantes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 280,
+   "fin_s": 345
+  },
+  {
+   "inicio": "05:45",
+   "tema": "Predicción manual para cada tamaño de modelo",
+   "detalle": "Como regsubsets no tiene método predict, se recorren los tamaños con coef, se seleccionan las columnas correspondientes y se multiplica por los coeficientes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 345,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Cálculo y lectura del error de validación",
+   "detalle": "Se calcula el MSE de validación para cada tamaño, se grafica el RMSE y se observa que el mínimo está cerca de 5 variables, con cierto ruido por el tamaño del conjunto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 413,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "RSS de entrenamiento monótono y leyenda del gráfico",
+   "detalle": "Se superpone el RSS de entrenamiento, que decrece siempre por construcción de forward stepwise, y se agrega una leyenda con PCH 19 para mejorar la visualización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 475,
+   "fin_s": 537
+  },
+  {
+   "inicio": "08:57",
+   "tema": "Necesidad de una función predict para regsubsets",
+   "detalle": "Se explica que escribir código repetitivo a mano conviene encapsularlo en una función, y que la predicción para regsubsets se necesitará en la siguiente sesión.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 537,
+   "fin_s": 568
+  },
+  {
+   "inicio": "09:28",
+   "tema": "Definición de predict.regsubsets paso a paso",
+   "detalle": "Se escribe el método predict.regsubsets usando el componente call y la fórmula guardada en el objeto, se construye la model.matrix, se extraen los coeficientes del tamaño pedido y se multiplica, dejando la función lista para cross-validation.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 568,
+   "fin_s": 633
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,169 @@
+{
+ "resumen": "Primera clase de CS224N (Stanford, 2021), a cargo de Christopher Manning. Presenta los objetivos del curso y explica por qué el significado de las palabras puede representarse con vectores densos. Recorre la semántica distribucional, el algoritmo word2vec con su función objetivo y el cálculo de gradientes, y cierra con demos de similitud y analogías y preguntas del público.",
+ "temas": [
+  "NLP y embeddings",
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "word embeddings",
+  "semántica distribucional",
+  "representación one-hot",
+  "word2vec (skip-gram)",
+  "función objetivo y log-likelihood",
+  "softmax y producto punto",
+  "gradiente descendente",
+  "WordNet y semántica denotacional",
+  "analogías vectoriales",
+  "few-shot prompting",
+  "negative sampling",
+  "dos vectores por palabra (centro y contexto)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida, objetivos y logística del curso",
+   "detalle": "Manning presenta el curso CS224N, sus tres objetivos (fundamentos, lingüística y construcción de sistemas en PyTorch) y el plan de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Lenguaje como sistema social y su historia",
+   "detalle": "Se discute el lenguaje como sistema construido por personas y cambiante, con ejemplos de ambigüedad y su aparición reciente en la evolución humana.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 194,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Avances recientes: traducción automática y GPT-3",
+   "detalle": "Se muestran ejemplos de traducción automática de calidad razonable y se presenta GPT-3 como paso hacia modelos universales preentrenados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 514,
+   "fin_s": 737
+  },
+  {
+   "inicio": "12:17",
+   "tema": "Few-shot prompting y traducción a SQL",
+   "detalle": "Se explica cómo dar algunos ejemplos en el prompt le permite a GPT-3 realizar tareas nuevas, como convertir lenguaje natural en consultas SQL.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 737,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Significado de palabras y WordNet",
+   "detalle": "Se contrasta la semántica denotacional con los recursos tradicionales como WordNet y sus limitaciones de cobertura y matices.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 860,
+   "fin_s": 1053
+  },
+  {
+   "inicio": "17:33",
+   "tema": "Límites de los símbolos discretos (one-hot)",
+   "detalle": "Las palabras como vectores one-hot son ortogonales entre sí, por lo que no capturan similitud, y el vocabulario vuelve esos vectores enormes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1053,
+   "fin_s": 1211
+  },
+  {
+   "inicio": "20:11",
+   "tema": "Semántica distribucional y word embeddings",
+   "detalle": "Se define el significado de una palabra por su contexto (Firth, 'you shall know a word by the company it keeps') y se introducen los vectores densos llamados embeddings, además de la distinción entre types y tokens.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1211,
+   "fin_s": 1468
+  },
+  {
+   "inicio": "24:28",
+   "tema": "Visualización de embeddings en 2D",
+   "detalle": "Se muestran proyecciones bidimensionales de los embeddings aprendidos, donde aparecen agrupados países, nacionalidades y verbos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1468,
+   "fin_s": 1654
+  },
+  {
+   "inicio": "27:34",
+   "tema": "Word2vec: corpus, ventana y predicción de contexto",
+   "detalle": "Se presenta word2vec (Mikolov et al., 2013) como modelo que predice palabras de contexto dentro de una ventana alrededor de una palabra central.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1654,
+   "fin_s": 1873
+  },
+  {
+   "inicio": "31:13",
+   "tema": "Función objetivo y log-likelihood",
+   "detalle": "Se formaliza la verosimilitud del corpus, se pasa a log-likelihood promedio y se minimiza la función de costo negativa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1873,
+   "fin_s": 2002
+  },
+  {
+   "inicio": "33:22",
+   "tema": "Softmax y producto punto como probabilidad",
+   "detalle": "Se usa el producto punto de dos vectores como medida de similitud y se lo convierte en distribución de probabilidad con softmax.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2002,
+   "fin_s": 2292
+  },
+  {
+   "inicio": "38:12",
+   "tema": "Derivación del gradiente de word2vec",
+   "detalle": "Se calcula paso a paso la derivada parcial de la log-probabilidad respecto del vector central con la regla de la cadena, llegando a la forma observado menos esperado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2292,
+   "fin_s": 3393
+  },
+  {
+   "inicio": "56:33",
+   "tema": "Demo: similitud de palabras con GloVe",
+   "detalle": "En un notebook con vectores GloVe de 100 dimensiones se consultan palabras más similares a croissant, USA y banana.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3393,
+   "fin_s": 3587
+  },
+  {
+   "inicio": "59:47",
+   "tema": "Analogías con vectores de palabras",
+   "detalle": "Se muestra que la aritmética vectorial (king - man + woman ≈ queen) funciona en varios casos de analogías semánticas y sintácticas, con sus limitaciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3587,
+   "fin_s": 3907
+  },
+  {
+   "inicio": "1:05:07",
+   "tema": "Preguntas: dos vectores por palabra y polisemia",
+   "detalle": "Se explica por qué cada palabra tiene un vector central y otro de contexto que luego se promedian, y se responde sobre cómo tratar palabras con múltiples significados.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3907,
+   "fin_s": 4363
+  },
+  {
+   "inicio": "1:12:43",
+   "tema": "Preguntas: alcance del curso y speech",
+   "detalle": "Se aclara que el curso se enfoca en texto y que el reconocimiento de voz y los sistemas de diálogo se ven en CS224S.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4363,
+   "fin_s": 4552
+  },
+  {
+   "inicio": "1:15:52",
+   "tema": "Preguntas: antónimos, palabras funcionales y skip-gram",
+   "detalle": "Se explica que word2vec no captura bien antónimos ni sentimiento, que las palabras funcionales son difíciles de representar y que skip-gram con negative sampling es más eficiente que el softmax ingenuo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4552,
+   "fin_s": 4935
+  },
+  {
+   "inicio": "1:22:15",
+   "tema": "Inicialización aleatoria y gradiente descendente",
+   "detalle": "Se resume el proceso de entrenamiento: vectores inicializados al azar y actualizados iterativamente con gradientes hasta que emergen representaciones de significado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4935,
+   "fin_s": 5067
+  }
+ ],
+ "modelo": "haiku"
+}

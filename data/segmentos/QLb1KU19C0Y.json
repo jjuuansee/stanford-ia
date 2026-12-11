@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase sobre cómo entrenar redes muy profundas: se analiza empíricamente por qué las residual connections funcionan, se hace un análisis de signal propagation al estilo muP (varianzas, Jacobiano, normalización, pre/post-norm) y se muestran alternativas exóticas sin skip connections y variantes modernas como hyper-connections y mHC de DeepSeek.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "residual connection",
+  "signal propagation",
+  "ResNet v2",
+  "pre-norm vs post-norm",
+  "LayerNorm / batch norm",
+  "análisis de varianzas al estilo muP",
+  "Jacobiano end-to-end",
+  "trainable depth",
+  "inicialización ortogonal",
+  "redes skipless",
+  "hyper-connections",
+  "matrices doblemente estocásticas (mHC)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: arquitectura y por qué es difícil",
+   "detalle": "Se plantea que las arquitecturas se desarrollaron más por ablaciones empíricas que por teoría, y se anuncia el foco en componentes tractables.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Historia: entrenar redes profundas era difícil",
+   "detalle": "Repaso del pre-entrenamiento capa por capa, la inicialización y normalización, y cómo ResNet resolvió que redes de 56 capas rindieran peor que las de 20.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 71,
+   "fin_s": 360
+  },
+  {
+   "inicio": "06:00",
+   "tema": "Plan de la clase y residual connection",
+   "detalle": "Se presenta la idea de la residual como autopista de señal hacia adelante y atrás, y las tres partes de la clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 360,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "ResNet v1 vs v2: mantener limpio el residual",
+   "detalle": "Quitar la ReLU del camino residual mejora el entrenamiento de redes de 1000 capas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 573,
+   "fin_s": 700
+  },
+  {
+   "inicio": "11:40",
+   "tema": "Ablaciones: escalado, gating y dropout en el residual",
+   "detalle": "Cualquier intervención sobre el residual stream (escalas, gates, dropout, ruido) empeora el entrenamiento, y el dropout es especialmente destructivo en el backward.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 700,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Capas que casi no aportan: vista como ensemble",
+   "detalle": "Las redes residuales funcionan como ensemble de caminos cortos, por lo que se pueden eliminar capas sin gran pérdida, incluso en LLMs.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1049,
+   "fin_s": 1489
+  },
+  {
+   "inicio": "24:49",
+   "tema": "Preguntas sobre residuals y profundidad efectiva",
+   "detalle": "Discusión sobre el ensemble, pruning y por qué entrenar modelos grandes sigue siendo más fácil.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1489,
+   "fin_s": 1613
+  },
+  {
+   "inicio": "26:53",
+   "tema": "Teoría de signal propagation estilo muP",
+   "detalle": "Se plantea el análisis de magnitudes y correlaciones entre vectores propagados, con el parámetro chi que separa regímenes ordenado y caótico.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1613,
+   "fin_s": 2049
+  },
+  {
+   "inicio": "34:09",
+   "tema": "Trainable depth y predicciones empíricas",
+   "detalle": "Sigma W y sigma b determinan la profundidad entrenable, y las predicciones coinciden con la accuracy en MNIST y con dropout.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2049,
+   "fin_s": 2367
+  },
+  {
+   "inicio": "39:27",
+   "tema": "Cómo se calcula chi y la correlación",
+   "detalle": "Respuesta a preguntas sobre el cálculo de C y chi a partir del decaimiento de la correlación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2367,
+   "fin_s": 2428
+  },
+  {
+   "inicio": "40:28",
+   "tema": "Normalización y crecimiento del residual stream",
+   "detalle": "Sin normalización la norma crece exponencialmente; con norm crece linealmente, y escalar por 1/sqrt(L) o inicializar alpha en 0 permite entrenar sin batch norm.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2428,
+   "fin_s": 2880
+  },
+  {
+   "inicio": "48:00",
+   "tema": "Pre-norm vs post-norm en transformers",
+   "detalle": "Post-norm pone LayerNorm en el camino residual y hace que las últimas capas dominen el gradiente; pre-norm es más parejo, y hoy se usan norms antes y después.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2880,
+   "fin_s": 3192
+  },
+  {
+   "inicio": "53:12",
+   "tema": "Más allá de batch norm y conclusiones",
+   "detalle": "ReZero, Fixup y el truco de inicializar en identidad, más la lección de trackear varianzas y preguntas sobre pre/post-norm.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3192,
+   "fin_s": 3571
+  },
+  {
+   "inicio": "59:31",
+   "tema": "Redes profundas sin skip connections",
+   "detalle": "Con Jacobiano end-to-end cercano a isometría, tanh en zona lineal y matrices ortogonales se entrenan ConvNets de 10.000 capas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3571,
+   "fin_s": 4104
+  },
+  {
+   "inicio": "1:08:24",
+   "tema": "Transformers sin skip connections",
+   "detalle": "Attention apilada colapsa las representaciones de los tokens; diseñando el patrón de mezcla end-to-end se logra un transformer skipless entrenable.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4104,
+   "fin_s": 4321
+  },
+  {
+   "inicio": "1:12:01",
+   "tema": "Hyper-connections y mHC de DeepSeek",
+   "detalle": "Múltiples residual streams mezclados con matrices inicializadas en identidad, y la variante con matrices doblemente estocásticas usada en DeepSeek V4.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4321,
+   "fin_s": 4696
+  },
+  {
+   "inicio": "1:18:16",
+   "tema": "Cierre y adelanto de attention residuals",
+   "detalle": "Resumen de que la señal es clave para redes profundas, aunque no es una ley absoluta, y adelanto de attention en la dimensión de profundidad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4696,
+   "fin_s": 4754
+  }
+ ],
+ "modelo": "sonnet"
+}

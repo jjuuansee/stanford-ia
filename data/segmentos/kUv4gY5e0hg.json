@@ -1,0 +1,128 @@
+{
+ "resumen": "La clase presenta el problema de frequent subgraph mining: encontrar los subgrafos (motifs) que más se repiten en un grafo grande, algo computacionalmente muy costoso por la explosión combinatoria. Propone SPMiner, que usa un embedding en order embedding space para estimar frecuencias con GNNs y una búsqueda greedy que crece el motif nodo por nodo. Cierra con resultados experimentales que muestran que el método recupera los motifs más frecuentes con mucha más precisión y velocidad que los heurísticos aproximados.",
+ "temas": [
+  "Grafos y GNNs",
+  "Búsqueda, planificación y lógica",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "frequent subgraph mining",
+  "motifs",
+  "subgraph isomorphism",
+  "explosión combinatoria",
+  "frecuencia a nivel de nodo",
+  "node-anchored neighborhoods",
+  "order embedding space",
+  "SPMiner",
+  "búsqueda greedy por crecimiento de motif",
+  "violación total",
+  "super-graph region"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Del subgraph query al frequent subgraph mining",
+   "detalle": "Se conecta la clase anterior sobre predecir si un query graph es subgrafo de un grafo mayor con el nuevo objetivo de hallar subgrafos frecuentes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Definición del problema y sus dos desafíos",
+   "detalle": "Se define encontrar los building blocks frecuentes de un grafo y se explica que hay que enumerar todos los subgrafos conectados de tamaño k y luego contar su frecuencia en el grafo objetivo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 69,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Costo combinatorio del conteo de subgrafos",
+   "detalle": "Se muestra con un ejemplo de tamaño 3 cómo se cuentan instancias y por qué el problema equivale a subgraph isomorphism, con crecimiento super-exponencial que limita los métodos tradicionales a tamaños de 3 a 7.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 159,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Idea general: predecir frecuencias con GNNs y búsqueda guiada",
+   "detalle": "Se presentan las dos innovaciones: predecir la frecuencia de un query en vez de contarla y hacer crecer un subgrafo desde uno pequeño para evitar enumerar todos los patrones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 253,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Setup formal y definición de frecuencia por nodo",
+   "detalle": "Se formaliza el problema con el grafo objetivo, k y r resultados, y se define la frecuencia a nivel de nodo con el ejemplo de la estrella, donde el ancla hace que la frecuencia sea 1.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 380,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Visión general del método SPMiner",
+   "detalle": "Se describe la arquitectura: descomponer el grafo en vecindarios anclados en cada nodo, codificarlos con una GNN y luego buscar motifs que crezcan iterativamente.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 505,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Estimación de frecuencia con order embedding space",
+   "detalle": "Se explica que la frecuencia de un query es la cantidad de vecindarios embebidos en su región superior derecha, lo que permite estimarla muy rápido sin hacer matching.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 600,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Búsqueda que arranca desde un nodo y crece",
+   "detalle": "Se parte de un nodo elegido al azar en el grafo objetivo, expandiendo su vecindario y agregando vecinos al motif mientras se mantiene alta la frecuencia estimada.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 822,
+   "fin_s": 977
+  },
+  {
+   "inicio": "16:17",
+   "tema": "Objetivo y criterio de terminación del crecimiento",
+   "detalle": "Se define que el motif se construye para maximizar la cantidad de vecindarios en la región roja al llegar a tamaño k, y que al terminar se devuelve el motif con su frecuencia predicha.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 977,
+   "fin_s": 1102
+  },
+  {
+   "inicio": "18:22",
+   "tema": "Violación total y heurística greedy de selección",
+   "detalle": "Se introduce la violación total como el número de vecindarios que no contienen el subgrafo, de modo que minimizarla equivale a maximizar la frecuencia, y se elige en cada paso el nodo que la reduce más.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1102,
+   "fin_s": 1199
+  },
+  {
+   "inicio": "19:59",
+   "tema": "Resultados sobre los top-10 motifs frecuentes",
+   "detalle": "Se compara el método contra el conteo exacto usando como ground truth los motifs de tamaño 5 y 6, mostrando que SPMiner recupera casi todos los top-10 con frecuencias muy cercanas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1199,
+   "fin_s": 1359
+  },
+  {
+   "inicio": "22:39",
+   "tema": "Comparación con heurísticos y motifs de gran tamaño",
+   "detalle": "Se muestra que los métodos aproximados tradicionales fallan mucho más, por ejemplo en el décimo motif, y que el método también encuentra motifs grandes de tamaño 14 a 20 con frecuencias altas y bajo costo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1359,
+   "fin_s": 1419
+  },
+  {
+   "inicio": "23:39",
+   "tema": "Resumen de subgrafos, motifs y mining neuronal",
+   "detalle": "Se repasan la importancia de los motifs como features, la dificultad combinatoria, el order embedding para predicción de isomorfismo y frecuencia, y la búsqueda guiada por embeddings que cierra el tratamiento de subgrafos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1419,
+   "fin_s": 1554
+  }
+ ],
+ "modelo": "haiku"
+}

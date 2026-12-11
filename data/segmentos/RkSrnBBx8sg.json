@@ -1,0 +1,146 @@
+{
+ "resumen": "El video explica cómo ajustar funciones no lineales en R con splines cúbicos de nudos fijos y smoothing splines, controlando la flexibilidad con grados de libertad o validación cruzada. Después presenta los modelos aditivos generalizados (GAM) con el paquete gam, para combinar varios predictores, graficar sus efectos y probar si un término necesita ser no lineal. Cierra mostrando que el método plot de gam también sirve para modelos lm y glm con splines naturales.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "splines cúbicos",
+  "nudos (knots)",
+  "continuidad de primera y segunda derivada",
+  "smoothing splines",
+  "penalización de rugosidad",
+  "grados de libertad efectivos",
+  "validación cruzada leave-one-out",
+  "modelos aditivos generalizados (GAM)",
+  "función s() para términos suaves",
+  "GAM logístico y escala del logit",
+  "prueba ANOVA para no linealidad",
+  "splines naturales (ns)",
+  "plot.gam sobre modelos lm"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a splines y carga del paquete",
+   "detalle": "Se presenta el paso de los polinomios a los splines, más flexibles, y se carga el paquete splines en R.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Spline cúbico con nudos fijos en 25, 40 y 60",
+   "detalle": "Se ajusta un spline cúbico sobre wage y se explica que cada tramo es un polinomio cúbico, con continuidad hasta la segunda derivada y más local que un polinomio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 31,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Smoothing splines y penalización de rugosidad",
+   "detalle": "Se presentan los smoothing splines, que tienen nudos en todos los puntos y controlan la suavidad mediante un término de penalización de rugosidad.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 128,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "smooth.spline con 16 grados de libertad",
+   "detalle": "Se ajusta smooth.spline fijando 16 df, lo que deja pasar ondulaciones posiblemente excesivas en la curva.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 160,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Elección del suavizado por validación cruzada",
+   "detalle": "Se deja que smooth.spline elija el parámetro de rugosidad con leave-one-out cross-validation, y se aclara que la advertencia por empates en x no es un problema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 191,
+   "fin_s": 252
+  },
+  {
+   "inicio": "04:12",
+   "tema": "Grados de libertad efectivos frente al spline de nudos",
+   "detalle": "Se explica que los grados efectivos no son enteros (6.79 aquí) y se comparan con el spline de nudos fijos, que tiene seis parámetros.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 252,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Motivación de los modelos aditivos generalizados",
+   "detalle": "Se plantea la necesidad de mezclar varios predictores en un solo modelo y de producir gráficos claros, para lo que se usa el paquete gam.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 314,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Ajuste de un GAM con age, year y education",
+   "detalle": "Se ajusta gam sobre wage con términos suaves s() de 4 df para age y year, y education como factor con efectos lineales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 347,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Lectura de los gráficos de efectos parciales",
+   "detalle": "Se interpretan las curvas: el salario sube con year con un bajón hacia 2005, aumenta monótonamente con education, y el gráfico no muestra todas las etiquetas del factor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 440,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "GAM logístico para la variable binaria de wage",
+   "detalle": "Se ajusta un GAM con respuesta binaria y se grafican las contribuciones de age, year y education a la probabilidad en escala logit, sin errores estándar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 503,
+   "fin_s": 563
+  },
+  {
+   "inicio": "09:23",
+   "tema": "Prueba ANOVA para descartar no linealidad en year",
+   "detalle": "Se compara un modelo con year lineal contra otro con término suave usando anova, y el p-valor de 0.82 indica que alcanza un término lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 563,
+   "fin_s": 594
+  },
+  {
+   "inicio": "09:54",
+   "tema": "El método plot de gam también sirve para lm y glm",
+   "detalle": "Se anuncia que el método de graficado de gam puede usarse con modelos ajustados por lm y glm, no solo con objetos gam.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 594,
+   "fin_s": 625
+  },
+  {
+   "inicio": "10:25",
+   "tema": "Modelo lm con splines naturales ns()",
+   "detalle": "Se ajusta un lm con ns() para age y year, definiendo los splines por grados de libertad en lugar de nudos, y education como lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 625,
+   "fin_s": 656
+  },
+  {
+   "inicio": "10:56",
+   "tema": "Graficar un lm con plot.gam",
+   "detalle": "Como lm no es de clase gam, se invoca plot.gam explícitamente para dibujar las funciones ajustadas con sus errores estándar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 656,
+   "fin_s": 686
+  },
+  {
+   "inicio": "11:26",
+   "tema": "Cierre y referencias para profundizar en GAM",
+   "detalle": "Se recomienda revisar la ayuda de gam, el libro de 1991 de Hastie y Tibshirani sobre modelos aditivos generalizados y el capítulo de ISL sobre el tema.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 686,
+   "fin_s": 736
+  }
+ ],
+ "modelo": "haiku"
+}

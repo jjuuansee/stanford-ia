@@ -1,0 +1,40 @@
+# Stanford CS229 I Machine Learning I Building Large Language Models (LLMs)
+
+**Large Language Models (LLMs)** · Clase 1 de 1 · 1 h 44 min · [Ver en YouTube](https://www.youtube.com/watch?v=9vM4p9NN0Ts)
+
+## Resumen
+
+Stanford CS229 explica cómo se construyen los Large Language Models (LLMs) en una clase introductoria. Recorre el preentrenamiento como modelado autorregresivo del lenguaje, con tokenización, perplexity y leyes de escalado, y después el post-entrenamiento para convertir el modelo en asistente, con SFT, RLHF, DPO y evaluación. Remarca que datos, evaluación y sistemas pesan más en la práctica que la arquitectura.
+
+**Temas:** [LLMs: preentrenamiento y escalado](../../temas/llms-preentrenamiento-y-escalado.md) · [LLMs: fine-tuning, RLHF y alineación](../../temas/llms-fine-tuning-rlhf-y-alineacion.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Sistemas, GPUs y eficiencia](../../temas/sistemas-gpus-y-eficiencia.md)
+
+**Conceptos:** Modelado autorregresivo del lenguaje, Predicción del siguiente token, Cross-entropy loss, Tokenización y Byte Pair Encoding (BPE), Perplexity, Pipeline de datos y deduplicación, Scaling laws, Chinchilla: tokens por parámetro, Supervised fine-tuning (SFT), RLHF con reward model y PPO, DPO (Direct Preference Optimization), LLM-as-judge y sesgo de longitud
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:05](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=5s) | **Introducción: componentes para entrenar LLMs** | Se presentan los cinco componentes clave (arquitectura, loss, datos, evaluación y sistemas) y se explica que la clase se enfoca en todo lo que no es arquitectura. |
+| [03:40](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=220s) | **Modelado de lenguaje autorregresivo** | Se define el language modeling como distribución de probabilidad sobre secuencias y se descompone con la regla de la cadena en predicción del siguiente token. |
+| [06:43](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=403s) | **Predicción del siguiente token y cross-entropy** | Se describe el pipeline de un forward pass: tokenizar, embeber, pasar por el Transformer, aplicar softmax y entrenar con cross-entropy, que equivale a maximizar la likelihood. |
+| [10:50](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=650s) | **Tokenizers y Byte Pair Encoding** | Se explica por qué hace falta tokenizar en subpalabras y cómo BPE fusiona pares frecuentes para construir el vocabulario, con ejemplos de espacios, código y números. |
+| [19:12](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=1152s) | **Perplexity y benchmarks académicos** | Se define perplexity como exponencial de la loss promedio por token y se muestran benchmarks como MMLU y HELM, junto con cómo se evalúa por likelihood de respuestas. |
+| [28:32](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=1712s) | **Inconsistencias en benchmarks y contaminación** | Se muestran diferencias de resultados según el método de evaluación y se propone una forma de detectar contaminación del test set en los datos de entrenamiento. |
+| [35:46](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=2146s) | **Pipeline de datos: crawling, filtrado y deduplicación** | Se describe cómo pasar de Common Crawl a un corpus limpio con extracción de texto, filtros de contenido, deduplicación y filtrado heurístico y basado en modelos. |
+| [41:01](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=2461s) | **Mezcla de dominios, datasets y escala de datos** | Se explican el ponderado de dominios como código o libros, el fine-tuning final sobre datos de alta calidad y ejemplos de datasets como The Pile, Llama 2 y Llama 3. |
+| [45:08](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=2708s) | **Scaling laws: pérdida vs cómputo, datos y parámetros** | Se muestra que la loss de validación baja de forma predecible en escala log-log al aumentar cómputo, datos y parámetros, sin señales claras de sobreajuste ni de meseta. |
+| [49:52](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=2992s) | **Uso de scaling laws para diseñar experimentos** | Se propone tunear hiperparámetros en modelos chicos, ajustar una scaling law y extrapolar, comparando por ejemplo Transformers contra LSTMs. |
+| [52:58](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=3178s) | **Chinchilla: asignación óptima de cómputo** | Se resume el resultado de Chinchilla de unos 20 tokens por parámetro y el ajuste práctico a unos 150 tokens por parámetro al considerar el costo de inferencia. |
+| [55:36](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=3336s) | **Cálculo aproximado de costo de Llama 3 400B** | Se estiman los FLOPs con la fórmula 6ND, los GPU-hours y el costo en dólares y en emisiones de CO2 de entrenar un modelo de esa escala. |
+| [59:51](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=3591s) | **Post-training: por qué alinear un modelo** | Se explica que un modelo solo preentrenado completa texto como una página de internet y no responde preguntas, por lo que hace falta alinearlo para que siga instrucciones y sea seguro. |
+| [1:02:26](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=3746s) | **SFT: fine-tuning con respuestas humanas** | Se describe el supervised fine-tuning con pares pregunta-respuesta, el caso de Alpaca con datos generados por LLM y el argumento de que aprende formato más que conocimiento nuevo. |
+| [1:09:47](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=4187s) | **RLHF: reward model y PPO** | Se explica el pipeline de RLHF que entrena un reward model con preferencias humanas tipo Bradley-Terry y optimiza el LLM con PPO con regularización contra la sobreoptimización. |
+| [1:19:44](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=4784s) | **DPO como alternativa simple sin reinforcement learning** | Se presenta DPO, que maximiza la probabilidad de las respuestas preferidas frente a las no preferidas, logrando resultados similares a PPO con una pérdida de máxima verosimilitud. |
+| [1:22:48](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=4968s) | **Anotación humana: costos, sesgos y ética** | Se discuten los problemas de los anotadores humanos como baja concordancia, sesgos hacia la longitud, distribución de anotadores y condiciones laborales de los crowdworkers. |
+| [1:26:28](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=5188s) | **LLMs como anotadores de preferencias** | Se muestra que LLMs pueden reemplazar a humanos como anotadores, con más concordancia con la moda humana y unas 50 veces menos costo. |
+| [1:28:01](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=5281s) | **Evaluación de post-training: Chatbot Arena y AlpacaEval** | Se presentan Chatbot Arena, con preferencias de usuarios reales, y AlpacaEval, que usa un LLM como juez con alta correlación con humanos a bajo costo. |
+| [1:33:46](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=5626s) | **Sesgo de longitud en evaluación con LLM-as-judge** | Se muestra que los jueces basados en LLM prefieren respuestas más largas, con grandes variaciones según el prompt, y se propone controlar esa variable con análisis de regresión. |
+| [1:34:17](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=5657s) | **Fine-tuning en la práctica: pesos, LoRA y learning rate** | Se aclara que la industria actualiza todos los pesos, que LoRA modifica solo algunas partes y que el preentrenamiento funciona como inicialización del modelo. |
+| [1:36:57](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=5817s) | **Sistemas: GPUs, cuellos de botella y precisión mixta** | Se explican las limitaciones de comunicación y memoria de las GPUs, la métrica MFU y el uso de precisión mixta de 16 y 32 bits para acelerar el entrenamiento. |
+| [1:42:08](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=6128s) | **Operator fusion y torch.compile** | Se explica por qué fusionar operaciones reduce los viajes entre memoria global y cómputo, y cómo torch.compile puede acelerar un modelo alrededor de dos veces. |
+| [1:43:11](https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=6191s) | **Temas no cubiertos y cursos recomendados** | Se mencionan temas no tratados como inferencia, arquitecturas, multimodalidad y legalidad de los datos, y se recomiendan cursos como CS224N, CS324 y CS336. |

@@ -1,0 +1,119 @@
+{
+ "resumen": "El video es la tercera parte del curso de IR de Stanford XCS224U y trata sobre cómo evaluar sistemas de recuperación de información. Presenta los tipos de datos de relevancia y las métricas clásicas (Success@K, Reciprocal Rank, Precision, Recall, Average Precision), y cierra con la idea de que no hay una única respuesta sobre la calidad de un sistema, por lo que hay que considerar trade-offs de latencia, costo y accuracy.",
+ "temas": [
+  "RAG y recuperación de información",
+  "Datos y evaluación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Métricas de IR",
+  "Success@K",
+  "Reciprocal Rank y MRR",
+  "Precision@K y Recall@K",
+  "Average Precision",
+  "F1@K",
+  "Latencia y throughput",
+  "Costo de memoria y disco del índice",
+  "Juicios de relevancia parciales o binarios",
+  "Frontera de Pareto"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Calidad de sistemas IR más allá de accuracy",
+   "detalle": "Se introduce la evaluación holística de sistemas IR, con latencia, throughput, FLOPs, memoria y disco como dimensiones de costo además de la accuracy.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Tipos de datos de relevancia para IR",
+   "detalle": "Se revisan los rankings completos o parciales, los juicios binarios de relevancia (incluido el weak supervision) y las tuplas con un documento positivo y negativos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 195,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Definición de rank, Success@K y RR@K",
+   "detalle": "Se define el rank como la posición del primer documento relevante y se construyen Success@K, RR@K y MRR@K a partir de él.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 317,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Tres rankings de ejemplo para comparar",
+   "detalle": "Se presentan tres rankings de seis documentos con relevancias distintas para discutir cuál es mejor según la perspectiva y la métrica elegida.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 410,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Success y RR aplicados a los ejemplos",
+   "detalle": "Se calculan Success@2 y RR@2 para los tres rankings y se muestra cómo difieren según la posición del primer documento relevante.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 507,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Precision y Recall en el conjunto recuperado",
+   "detalle": "Se definen el return set y el relevant set, y se explican Precision@K y Recall@K como métricas duales sobre los documentos en o sobre K.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 573,
+   "fin_s": 735
+  },
+  {
+   "inicio": "12:15",
+   "tema": "Sensibilidad de Precision y Recall al valor de K",
+   "detalle": "Con K=5 cambia el orden de los rankings, lo que muestra cuánto depende la evaluación de la elección de K.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 735,
+   "fin_s": 796
+  },
+  {
+   "inicio": "13:16",
+   "tema": "Average Precision como alternativa menos sensible a K",
+   "detalle": "Se explica Average Precision como el promedio de precisiones en las posiciones relevantes, y se aplica a los tres rankings.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 796,
+   "fin_s": 893
+  },
+  {
+   "inicio": "14:53",
+   "tema": "Cómo elegir la métrica según el caso de uso",
+   "detalle": "Se discuten trade-offs entre costo de revisar resultados, costo de perder documentos relevantes y cantidad de relevantes por query para elegir entre Success, RR, Precision, Recall y F1@K.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 893,
+   "fin_s": 985
+  },
+  {
+   "inicio": "16:25",
+   "tema": "Leaderboard sintético: accuracy frente a hardware",
+   "detalle": "Se muestra un leaderboard armado a partir de la literatura que compara MRR, latencia y recursos de hardware de sistemas como ColBERT y SPLADE.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 985,
+   "fin_s": 1081
+  },
+  {
+   "inicio": "18:01",
+   "tema": "Frontera de Pareto entre costo y accuracy",
+   "detalle": "Se grafica costo contra MRR para ver qué sistemas dominan a otros, con BM25 como baseline barato pero poco preciso y BT-SPLADE como opción de gran mejora por poco costo extra.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1081,
+   "fin_s": 1144
+  },
+  {
+   "inicio": "19:04",
+   "tema": "Conclusión: no existe una única calidad",
+   "detalle": "Se cierra recordando que la calidad de un sistema depende de muchas dimensiones y trade-offs, por lo que la decisión debe ser holística.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1144,
+   "fin_s": 1163
+  }
+ ],
+ "modelo": "haiku"
+}

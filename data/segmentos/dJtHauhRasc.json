@@ -1,0 +1,201 @@
+{
+ "resumen": "Andrew Lampinen (Anthropic, ex Google DeepMind) presenta investigaciones sobre cómo los modelos de lenguaje generalizan a partir de lo que aprendieron en sus parámetros y de lo que reciben en el contexto. Muestra que el contexto generaliza mejor en relaciones como las reversiones, y propone tres caminos para cerrar esa brecha: augmentación offline, retrieval episódico y razonamiento aprendido con RL. Al final relaciona estos hallazgos con la memoria hipocampal y la neocorteza.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "in-context learning",
+  "fine-tuning",
+  "reversal curse",
+  "generalización latente",
+  "data augmentation sintética",
+  "retrieval episódico",
+  "chain of thought",
+  "RL para razonamiento",
+  "memoria paramétrica vs. contextual",
+  "data processing inequality",
+  "co-ocurrencias estadísticas",
+  "complementariedad cortex-hipocampo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del speaker y pregunta de fondo",
+   "detalle": "Se presenta a Andrew Lampinen y se plantea la pregunta de qué principios computacionales comparten la inteligencia natural y la artificial.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Aprender en parámetros vs. aprender en contexto",
+   "detalle": "Se distinguen los dos modos en que un modelo de lenguaje aprende: optimizar parámetros sobre un corpus grande y usar información presente en el contexto.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 69,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Reversal curse y la generalización de relaciones",
+   "detalle": "Se presenta el paper de la reversal curse, donde el fine-tuning en una dirección no permite responder la relación inversa, algo que en el chat sí funciona bien.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 192,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Fine-tuning vs. contexto en reversiones y silogismos",
+   "detalle": "Se comparan modelos con fine-tuning y modelos con todo el dataset en contexto: el segundo logra 99% en reversiones y generaliza mejor en silogismos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 318,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Entrenar desde cero reproduce la brecha de generalización",
+   "detalle": "Un modelo pequeño entrenado desde cero también falla en las reversiones held-out, lo que muestra un problema más fundamental; la sesión de preguntas cubre el tamaño de los datos y el uso de lenguajes formales.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 505,
+   "fin_s": 913
+  },
+  {
+   "inicio": "15:13",
+   "tema": "Información latente en los datos de entrenamiento",
+   "detalle": "Los datos transmiten contenido explícito y también información latente; la memoria paramétrica queda atada a cómo se expresó lo explícito, mientras que el contexto es más flexible.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 913,
+   "fin_s": 1068
+  },
+  {
+   "inicio": "17:48",
+   "tema": "Co-ocurrencias estadísticas, compresión y tres caminos",
+   "detalle": "Las co-ocurrencias pueden permitir generalizaciones sin razonamiento estructurado, con sus errores, y se discute si la compresión pierde información útil antes de introducir los tres caminos para cerrar la brecha.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1068,
+   "fin_s": 1473
+  },
+  {
+   "inicio": "24:33",
+   "tema": "Augmentación de datos con ICL antes del entrenamiento",
+   "detalle": "Se usa in-context learning para generar trazas de razonamiento que completan relaciones faltantes, y luego se destila todo en el modelo mediante fine-tuning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1473,
+   "fin_s": 1568
+  },
+  {
+   "inicio": "26:08",
+   "tema": "Datos sintéticos y el data processing inequality",
+   "detalle": "Se argumenta que la augmentación no crea información nueva sino que vuelve explícita la información latente, y se citan trabajos de Lombrozo y de Ermon.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1568,
+   "fin_s": 1664
+  },
+  {
+   "inicio": "27:44",
+   "tema": "Retrieval episódico como memoria en contexto",
+   "detalle": "Con un oráculo de memoria episódica (recall perfecto, precisión imperfecta) se traen documentos al contexto y mejora la generalización en reversiones.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1664,
+   "fin_s": 1913
+  },
+  {
+   "inicio": "31:53",
+   "tema": "RL para regenerar información en el chain of thought",
+   "detalle": "Se entrena con RL a los modelos para reconstruir en su razonamiento la información necesaria; funciona bien en silogismos pero poco en reversiones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1913,
+   "fin_s": 2228
+  },
+  {
+   "inicio": "37:08",
+   "tema": "Costos y tradeoffs de los tres métodos",
+   "detalle": "La augmentación offline es cara en entrenamiento pero gratis en test, mientras que el retrieval y el razonamiento agregan costo de inferencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2228,
+   "fin_s": 2445
+  },
+  {
+   "inicio": "40:45",
+   "tema": "Conclusión y paralelo con hipocampo y neocorteza",
+   "detalle": "Se propone que la inteligencia natural combina consolidación paramétrica con memoria episódica, con evidencia de replay offline y online en el hipocampo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2445,
+   "fin_s": 2666
+  },
+  {
+   "inicio": "44:26",
+   "tema": "Agradecimientos y apertura de preguntas",
+   "detalle": "Cierre de la charla con agradecimientos a colaboradores y comienzo de la ronda de preguntas, en línea y presencial.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2666,
+   "fin_s": 2758
+  },
+  {
+   "inicio": "45:58",
+   "tema": "Sensibilidad al tamaño de contexto y a las palabras",
+   "detalle": "Se responde sobre el efecto del largo de contexto, el reemplazo de nombres reales por palabras sin sentido y la ausencia de experimentos con sparsity.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2758,
+   "fin_s": 2981
+  },
+  {
+   "inicio": "49:41",
+   "tema": "Aprendizaje lento, memoria rápida y consolidación",
+   "detalle": "Se explica por qué la neocorteza aprende despacio para generalizar, mientras el episodio se guarda rápido y se reproduce, y por qué los modelos son demasiado sensibles al contexto.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2981,
+   "fin_s": 3178
+  },
+  {
+   "inicio": "52:58",
+   "tema": "Aprendizaje continuo y rendimiento de la augmentación",
+   "detalle": "Se responde sobre aprendizaje continuo a partir de feedback y se explica por qué la augmentación puede superar a ICL al muestrear más trazas de razonamiento.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3178,
+   "fin_s": 3311
+  },
+  {
+   "inicio": "55:11",
+   "tema": "Datos abstractos y el rol de la estadística",
+   "detalle": "Se discute si preentrenar con datos abstractos daría toda la generalización posible, y por qué la estructura estadística ayuda a acotar inferencias útiles.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3311,
+   "fin_s": 3564
+  },
+  {
+   "inicio": "59:24",
+   "tema": "Analogía entre la atención y el hipocampo",
+   "detalle": "Se comparan la atención de transformers con la recuperación hipocampal y se señalan los límites de la analogía: la confabulación y la generación de recuerdos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3564,
+   "fin_s": 3815
+  },
+  {
+   "inicio": "63:35",
+   "tema": "Constitución del modelo y consistencia del contexto",
+   "detalle": "Una pregunta sobre system prompts muestra que el contexto con información inconsistente dificulta garantizar la confiabilidad del comportamiento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3815,
+   "fin_s": 3940
+  },
+  {
+   "inicio": "65:40",
+   "tema": "Tradeoffs de cómputo y leyes de escalado",
+   "detalle": "Se comenta que el balance entre cómputo de entrenamiento, cómputo de inferencia y augmentación requeriría nuevas leyes de escalado.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3940,
+   "fin_s": 4037
+  },
+  {
+   "inicio": "67:17",
+   "tema": "Costos, alucinaciones y prompts de augmentación",
+   "detalle": "Se analizan el costo de la augmentación (unas diez veces mayor), el efecto de las alucinaciones independientes, la regularización del fine-tuning y la dependencia de los prompts, y se cierra la sesión de preguntas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4037,
+   "fin_s": 4350
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,219 @@
+{
+ "resumen": "Pranav Rajpurkar, doctorando de Stanford, presenta una visión general de la IA aplicada a la salud, con foco en imágenes médicas. Recorre tres casos de estudio del laboratorio: detección de arritmias con ECG, detección de neumonía en radiografías y análisis de resonancias de rodilla en 3D. La clase cierra con un ejercicio práctico de segmentación de células, preguntas sobre transfer learning y explicabilidad, y la logística del curso.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Visión por computadora y CNNs",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Niveles de preguntas: descriptivas, diagnósticas, predictivas y prescriptivas",
+  "Detección de arritmias con ECG",
+  "CNN 1D de 34 capas con residual connections",
+  "Detección de neumonía en radiografías de tórax",
+  "DenseNet y evaluación contra radiólogos",
+  "Class activation maps (CAM) para interpretar modelos",
+  "Clasificación multi-etiqueta en resonancias de rodilla",
+  "Validación externa y generalización entre hospitales",
+  "Automation bias en la colaboración humano-IA",
+  "Partición train/dev/test según distribución de datos",
+  "Data augmentation y sus límites",
+  "Transfer learning: capas congeladas y capas nuevas",
+  "Segmentación con clase de borde y pérdida ponderada",
+  "Gradientes respecto de la entrada para explicar predicciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y temario de la clase",
+   "detalle": "Se presenta a Pranav Rajpurkar y se anuncian los tres temas: panorama de IA en salud, tres casos de estudio y formas de involucrarse.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Niveles de preguntas que se pueden hacer con datos clínicos",
+   "detalle": "Se distinguen preguntas descriptivas, diagnósticas, predictivas y prescriptivas, siendo estas últimas la mayor oportunidad y también la más difícil.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 100,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Del feature engineering al deep learning y AutoML",
+   "detalle": "Se compara el cambio de paradigma de features manuales a extracción automática con deep learning, y la posibilidad de automatizar también el diseño de arquitecturas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 192,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Caso 1: arritmias, ECG y desafíos de la detección",
+   "detalle": "Se explica por qué el monitoreo prolongado con ECG genera demasiados datos para revisar a mano y qué dificulta la detección automática: un solo electrodo y diferencias sutiles entre ritmos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 287,
+   "fin_s": 613
+  },
+  {
+   "inicio": "10:13",
+   "tema": "CNN 1D de 34 capas y ResNet",
+   "detalle": "Se describe la red convolucional 1D que etiqueta segmentos de la señal y la idea de residual connections para entrenar redes profundas sin degradación.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 613,
+   "fin_s": 773
+  },
+  {
+   "inicio": "12:53",
+   "tema": "Datos de parches ECG, anotación y comparación con cardiólogos",
+   "detalle": "Se presenta el dataset de unos 30.000 pacientes, el gold standard fijado por un comité de cardiólogos, las métricas F1 frente a expertos individuales y las preguntas sobre privacidad y aprobaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 773,
+   "fin_s": 1153
+  },
+  {
+   "inicio": "19:13",
+   "tema": "Caso 2: detección de neumonía en radiografías de tórax",
+   "detalle": "Se plantea el problema clínico de la neumonía, la radiografía como estudio más común y la dificultad de distinguir el patrón visual de otras causas de opacidad.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1153,
+   "fin_s": 1277
+  },
+  {
+   "inicio": "21:17",
+   "tema": "Dataset NIH, DenseNet y evaluación contra radiólogos",
+   "detalle": "Se describe el dataset de 100.000 radiografías con etiquetas extraídas de reportes por NLP y la evaluación simétrica del modelo frente a cuatro radiólogos, donde supera al promedio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1277,
+   "fin_s": 1636
+  },
+  {
+   "inicio": "27:16",
+   "tema": "Interpretabilidad con class activation maps y autos autónomos",
+   "detalle": "Se discute la necesidad de que el modelo explique sus decisiones a clínicos y se muestran mapas de calor que resaltan patologías como neumotórax o cáncer pequeño.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1636,
+   "fin_s": 1800
+  },
+  {
+   "inicio": "30:00",
+   "tema": "Demo de app para diagnóstico con radiografías",
+   "detalle": "Se muestra una aplicación local que recibe una radiografía, devuelve probabilidades para las 14 patologías y genera el mapa de activación, incluso con imágenes de fuera del dataset.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1800,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "Caso 3: resonancias de rodilla en 3D",
+   "detalle": "Se explica el problema de clasificación multi-etiqueta para ruptura de LCA y de menisco, con una CNN por cada par vista-patología combinadas con regresión logística sobre 1.400 estudios.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2029,
+   "fin_s": 2222
+  },
+  {
+   "inicio": "37:02",
+   "tema": "Validación externa y generalización a otro hospital",
+   "detalle": "Se prueba el modelo entrenado en Stanford sobre datos de Croacia con otro escáner y protocolo, y se muestra que mejora al reentrenarlo con datos locales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2222,
+   "fin_s": 2391
+  },
+  {
+   "inicio": "39:51",
+   "tema": "Radiólogo con modelo y automation bias",
+   "detalle": "Se evalúa si el trabajo conjunto humano-modelo mejora la especificidad y se discute el riesgo de que los expertos confíen ciegamente en la IA, con posibles mitigaciones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2391,
+   "fin_s": 2554
+  },
+  {
+   "inicio": "42:34",
+   "tema": "Cómo involucrarse: dataset MURA y bootcamp",
+   "detalle": "Se presenta el dataset MURA de radiografías de hueso con múltiples vistas y el bootcamp de dos trimestres del laboratorio, con fecha de postulación temprana.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2554,
+   "fin_s": 2741
+  },
+  {
+   "inicio": "45:41",
+   "tema": "Preguntas sobre compensación a expertos y límites del modelo",
+   "detalle": "Se responde sobre cómo compensar a los médicos cuyo conocimiento entrena los modelos y qué pasa si aparece una patología que el modelo no cubre.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2741,
+   "fin_s": 2930
+  },
+  {
+   "inicio": "48:50",
+   "tema": "Ejercicio: segmentación de células y splits train/dev/test",
+   "detalle": "Se plantea el problema de segmentar células en microscopía con datos de tres microscopios y se discute cómo partir el dataset para que dev y test reflejen la distribución del microscopio C.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2930,
+   "fin_s": 3307
+  },
+  {
+   "inicio": "55:07",
+   "tema": "Data augmentation y sus límites",
+   "detalle": "Se discuten transformaciones útiles para las células (rotación, zoom, blur) y casos donde la augmentation perjudica, como volteos en dígitos o caracteres, con el ejemplo del asistente de voz en autos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3307,
+   "fin_s": 3707
+  },
+  {
+   "inicio": "61:47",
+   "tema": "Dimensiones de salida, activaciones y función de pérdida",
+   "detalle": "Se relacionan nx y ny para imágenes RGB, se justifica sigmoid frente a softmax según las clases y se propone binary cross-entropy sobre todos los píxeles.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3707,
+   "fin_s": 3803
+  },
+  {
+   "inicio": "63:23",
+   "tema": "Transfer learning: hiperparámetros a ajustar",
+   "detalle": "Se identifican tres hiperparámetros al pasar de un modelo de clasificación a uno de segmentación: cuántas capas preentrenadas conservar (L), cuántas capas nuevas agregar (L0) y cuántas congelar (Lf).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3803,
+   "fin_s": 4211
+  },
+  {
+   "inicio": "70:11",
+   "tema": "Segmentación con clase de borde y pérdida ponderada",
+   "detalle": "Se propone etiquetar los bordes como una tercera clase con softmax por píxel y ajustar coeficientes en la pérdida para penalizar más los errores en el borde.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4211,
+   "fin_s": 4566
+  },
+  {
+   "inicio": "76:06",
+   "tema": "Explicar predicciones con gradientes respecto de la entrada",
+   "detalle": "Se propone calcular la derivada de la salida respecto de cada píxel para ver qué regiones influyen más en la predicción de cáncer, como método simple de interpretación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4566,
+   "fin_s": 4787
+  },
+  {
+   "inicio": "79:47",
+   "tema": "Accuracy superior a médicos y error humano",
+   "detalle": "Se discute si es posible que el modelo supere al médico (97%) con 99% de accuracy, y se concluye que depende de cómo se etiquetó el dataset y del error humano de referencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4787,
+   "fin_s": 4940
+  },
+  {
+   "inicio": "82:20",
+   "tema": "Pipeline modular frente a end-to-end para conducción",
+   "detalle": "Se comparan un pipeline con detectores de autos y peatones seguido de un planificador de trayectoria con un modelo end-to-end, incluyendo cómo depurar errores y cómo conseguir datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4940,
+   "fin_s": 5133
+  },
+  {
+   "inicio": "85:33",
+   "tema": "Logística del curso: quiz, asignaciones y midterm",
+   "detalle": "Se anuncian los quizzes y asignaciones de programación de cada módulo, la fecha del midterm, qué temas incluye y la sección de TA de este viernes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5133,
+   "fin_s": 5178
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

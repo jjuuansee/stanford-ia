@@ -1,0 +1,153 @@
+{
+ "resumen": "Es la primera clase de CS221 (Stanford, otoño 2021), en la que Dorsa Sadigh y Percy Liang presentan la logística del curso: módulos pregrabados, faculty chats, exámenes, homeworks y honor code. Después introducen el paradigma de modelado, inferencia y aprendizaje, recorren los tipos de modelos (reflex, estados, variables y lógica) y cierran con un repaso histórico de la IA simbólica y la neural.",
+ "temas": [
+  "Logística del curso",
+  "Búsqueda, planificación y lógica",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Modelado, inferencia y aprendizaje (tres pilares)",
+  "Modelos reflex (clasificadores lineales, redes profundas)",
+  "Modelos basados en estados (search, MDPs, juegos adversariales)",
+  "Problemas de satisfacción de restricciones (CSP)",
+  "Bayesian networks",
+  "Lógica y base de conocimiento del asistente virtual",
+  "Generalización en machine learning",
+  "Perceptrón y backpropagation",
+  "Test de Turing",
+  "Sistemas expertos y los inviernos de la IA",
+  "Honor code y detección de copias con MOSS",
+  "Evaluación: homeworks 55%, exámenes 40%, participación 5%"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los docentes y plan de la clase",
+   "detalle": "Dorsa Sadigh y Percy Liang se presentan, comentan sus líneas de investigación y describen el temario de la sesión.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Formato del curso: módulos, sesiones y office hours",
+   "detalle": "Se explican los módulos pregrabados, los faculty chats y problem sessions de los lunes y miércoles, los homework parties y las office hours presenciales y virtuales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 129,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Prerrequisitos de programación y matemática",
+   "detalle": "Se piden conocimientos de Python, discrete math, probabilidad y álgebra lineal, y se recomienda revisar los módulos de repaso y la primera tarea.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 602,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Evaluación: homeworks, exámenes y participación",
+   "detalle": "Se detallan los ocho homeworks con autograding y componente ética, los dos exámenes de 100 minutos en modalidad open book, y los puntos de participación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 759,
+   "fin_s": 1014
+  },
+  {
+   "inicio": "16:54",
+   "tema": "Faculty chats y proyecto opcional",
+   "detalle": "Se explica la participación obligatoria en un faculty chat y el formato del proyecto opcional en grupos de hasta cuatro personas, con hitos y check-in con el CA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1014,
+   "fin_s": 1298
+  },
+  {
+   "inicio": "21:38",
+   "tema": "Honor code, comunicación en Ed y preguntas",
+   "detalle": "Se aclara qué colaboración está permitida (ideas sí, código y write-ups no), se advierte sobre MOSS y se indica cómo usar Ed y el correo de contacto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1298,
+   "fin_s": 1637
+  },
+  {
+   "inicio": "27:17",
+   "tema": "Los tres pilares: modelado, inferencia y aprendizaje",
+   "detalle": "Se presenta el paradigma que guía el curso: modelar un problema real con un formalismo, inferir respuestas sobre el modelo y usar datos para completar sus parámetros.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1637,
+   "fin_s": 1916
+  },
+  {
+   "inicio": "31:56",
+   "tema": "Plan del curso y fundamentos de machine learning",
+   "detalle": "Se describe la progresión de modelos de baja a alta inteligencia y se introduce machine learning como pasar complejidad del código a los datos, con el problema de generalización.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1916,
+   "fin_s": 2038
+  },
+  {
+   "inicio": "33:58",
+   "tema": "Modelos reflex: intuición y ejemplos",
+   "detalle": "Se ilustra con el ejemplo del zebra que los modelos reflex son feedforward, como los clasificadores lineales y las redes profundas, con inferencia muy simple.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2038,
+   "fin_s": 2131
+  },
+  {
+   "inicio": "35:31",
+   "tema": "Modelos basados en estados: búsqueda, MDPs y juegos",
+   "detalle": "Se introducen los problemas de búsqueda, los Markov decision processes con incertidumbre y los juegos adversariales, con ejemplos como ajedrez y Pac-Man.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2131,
+   "fin_s": 2322
+  },
+  {
+   "inicio": "38:42",
+   "tema": "Modelos basados en variables: CSP y Bayesian networks",
+   "detalle": "Se contrasta Sudoku y la planificación con restricciones duras frente al seguimiento de un auto con Bayesian networks y dependencias blandas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2322,
+   "fin_s": 2508
+  },
+  {
+   "inicio": "41:48",
+   "tema": "Lógica y demo del asistente virtual",
+   "detalle": "Se muestra una demo en la que el asistente recibe hechos y reglas, detecta contradicciones y razona sobre ellos, a diferencia de entrenar una red con millones de imágenes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2508,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Recap del curso y icebreaker en grupos",
+   "detalle": "Se resume el recorrido por modelos y el paradigma de modelar, inferir y aprender, y luego los estudiantes discuten en breakout rooms los beneficios y riesgos de la IA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2791,
+   "fin_s": 2948
+  },
+  {
+   "inicio": "49:08",
+   "tema": "Turing, Dartmouth y las tres corrientes de la IA",
+   "detalle": "Se presenta el paper de Turing de 1950 y su test, la separación entre el qué y el cómo, y se anticipan las corrientes simbólica, neural y estadística.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2948,
+   "fin_s": 3136
+  },
+  {
+   "inicio": "52:16",
+   "tema": "IA simbólica: optimismo, sistemas expertos e invierno",
+   "detalle": "Se repasan los primeros logros y el optimismo de los años 50, el fracaso de la traducción automática, los sistemas expertos de los 70-80 y las limitaciones que llevaron al segundo invierno.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3136,
+   "fin_s": 3640
+  },
+  {
+   "inicio": "1:00:40",
+   "tema": "Historia de la IA neural y cierre de la clase",
+   "detalle": "Se repasan las neuronas de McCulloch y Pitts, el perceptrón, la crítica de Minsky y Papert, backpropagation, AlexNet y AlphaGo, y se cierra conectando simbólico con neural.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3640,
+   "fin_s": 4092
+  }
+ ],
+ "modelo": "haiku"
+}

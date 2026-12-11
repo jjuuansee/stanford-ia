@@ -1,0 +1,96 @@
+{
+ "resumen": "Clase del curso STATS-PY (Statistical Learning with Python) sobre árboles de regresión (CART). Explica cómo se predice con un árbol, cómo se hace la partición del espacio mediante splits secuenciales, por qué conviene crecer un árbol grande y luego podarlo, y cómo se elige el parámetro de complejidad alpha con cross-validation (cost complexity pruning) usando el dataset de baseball.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Árboles de regresión",
+  "Splits binarios y regiones",
+  "Predicción por media en nodos terminales",
+  "Función constante por partes (piecewise constant)",
+  "Overfitting en árboles grandes",
+  "Cost complexity pruning (weakest link pruning)",
+  "Parámetro de complejidad alpha",
+  "Cross-validation para elegir alpha",
+  "Trade-off bias-varianza",
+  "Suma de cuadrados residual (RSS)",
+  "Dataset de baseball"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Predicción recorriendo el árbol",
+   "detalle": "Cómo se predice una observación de test bajando por el árbol hasta un nodo terminal y usando la media de entrenamiento de esa región.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Particiones por splits sucesivos en dos variables",
+   "detalle": "Ejemplo gráfico con X1 y X2 que muestra cómo los splits secuenciales y greedy generan cinco regiones rectangulares y una función constante por partes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 31,
+   "fin_s": 187
+  },
+  {
+   "inicio": "03:07",
+   "tema": "Tamaño del árbol: crecer grande y podar",
+   "detalle": "Por qué un árbol demasiado grande hace overfitting y uno detenido temprano puede ser miope, y por qué conviene crecer un árbol grande y luego podarlo para equilibrar bias y varianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 187,
+   "fin_s": 312
+  },
+  {
+   "inicio": "05:12",
+   "tema": "Cost complexity pruning y función objetivo",
+   "detalle": "Se define la penalización por cantidad de nodos terminales con el parámetro alpha, análoga al lasso, y se elige el subárbol que minimiza el criterio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 312,
+   "fin_s": 437
+  },
+  {
+   "inicio": "07:17",
+   "tema": "Resumen del algoritmo de crecimiento y poda",
+   "detalle": "Pasos del algoritmo: árbol grande con regla de parada simple, poda, y selección de alpha por k-fold cross-validation.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 437,
+   "fin_s": 502
+  },
+  {
+   "inicio": "08:22",
+   "tema": "Ejemplo con el dataset de baseball",
+   "detalle": "Se separa el dataset en entrenamiento y test, se construye el árbol grande en train y se usa six-fold cross-validation para estimar alpha.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 502,
+   "fin_s": 568
+  },
+  {
+   "inicio": "09:28",
+   "tema": "Árbol completo antes de podar en baseball",
+   "detalle": "Se muestra el árbol grande de doce nodos terminales, donde los brazos largos corresponden a splits que reducen mucho la suma de cuadrados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 568,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Curvas de error: CV, train y test vs tamaño",
+   "detalle": "Se compara el error de entrenamiento (que siempre baja) con el de cross-validation y el de test, que se minimizan alrededor de tres nodos terminales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 631,
+   "fin_s": 697
+  },
+  {
+   "inicio": "11:37",
+   "tema": "Elección final del árbol de tres nodos",
+   "detalle": "Con base en la curva de cross-validation se elige el árbol de tres nodos mostrado al principio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 697,
+   "fin_s": 706
+  }
+ ],
+ "modelo": "haiku"
+}

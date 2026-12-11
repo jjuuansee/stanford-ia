@@ -1,0 +1,159 @@
+{
+ "resumen": "La clase introduce el aprendizaje multitarea (multi-task learning) con redes neuronales: define qué es una tarea, cómo condicionar el modelo sobre la tarea y cuánto compartir parámetros entre tareas. También cubre cómo ponderar las pérdidas, cómo optimizar, y los problemas típicos como el negative transfer y el overfitting. Cierra con un caso de estudio del sistema de recomendación multitarea de YouTube (Multi-gate Mixture of Experts).",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Aprendizaje multitarea (multi-task learning)",
+  "Definición formal de tarea: p(x), p(y|x) y loss",
+  "Task descriptor (z_i) y one-hot encoding",
+  "Compartición de parámetros (hard y soft parameter sharing)",
+  "Condicionamiento concatenativo, aditivo y multiplicativo",
+  "Ponderación de tareas (GradNorm, incertidumbre homoscedástica)",
+  "Frente de Pareto y optimización del peor caso",
+  "Negative transfer",
+  "Multi-gate Mixture of Experts (MMoE)",
+  "Mini-batches estratificados por tarea"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y objetivos de aprendizaje",
+   "detalle": "Se presenta la agenda: multi-task learning, nociones básicas de transfer learning, un caso de estudio real y los objetivos de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Notación y aprendizaje de una sola tarea",
+   "detalle": "Se define x como entrada, y como salida, theta como parámetros de la red y la función de pérdida con descenso por gradiente estocástico para el caso single-task.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 71,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Definición formal de tarea y tipos de multitarea",
+   "detalle": "Una tarea se define como p(x), p(y|x) y la función de pérdida, y se muestran ejemplos de multitask classification, multi-label learning y casos con pérdidas distintas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 198,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Preguntas sobre distribuciones y ejemplos de tareas",
+   "detalle": "Se responden dudas sobre qué significan p(x) y p(y|x), cómo tratar caracteres de distintos idiomas como tareas y si se puede ver el problema como una sola tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 513,
+   "fin_s": 933
+  },
+  {
+   "inicio": "15:33",
+   "tema": "Task descriptor z_i y cómo informa la tarea al modelo",
+   "detalle": "Se introduce z_i como descriptor de la tarea (one-hot, metadatos o descripción en lenguaje) para que el modelo sepa qué tarea debe resolver.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 933,
+   "fin_s": 1216
+  },
+  {
+   "inicio": "20:16",
+   "tema": "Objetivo vanilla y mapa de decisiones de diseño",
+   "detalle": "Se presenta la suma de pérdidas por tarea como objetivo base y se enumeran las decisiones de diseño sobre el modelo, el objetivo y la optimización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1216,
+   "fin_s": 1281
+  },
+  {
+   "inicio": "21:21",
+   "tema": "Condicionamiento sobre la tarea y compartición de parámetros",
+   "detalle": "Se analiza cómo condicionar la red con el one-hot de la tarea, desde redes totalmente separadas hasta compartir todo, usando gating multiplicativo y ramas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1281,
+   "fin_s": 1763
+  },
+  {
+   "inicio": "29:23",
+   "tema": "Gradientes con parámetros compartidos y datos desbalanceados",
+   "detalle": "Se explica cómo se actualizan los parámetros compartidos y específicos de cada tarea, y cómo estratificar los batches para evitar que una tarea domine el entrenamiento.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1763,
+   "fin_s": 2082
+  },
+  {
+   "inicio": "34:42",
+   "tema": "Condicionamiento concatenativo, aditivo y multiplicativo",
+   "detalle": "Se comparan las formas de condicionar: concatenar, sumar mediante una capa lineal (equivalentes a concatenar) y multiplicar, que es más expresivo por capa, y se discute la relación con la arquitectura multi-cabeza y con attention.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2082,
+   "fin_s": 2881
+  },
+  {
+   "inicio": "48:01",
+   "tema": "Ponderación de tareas: pesos manuales y heurísticas",
+   "detalle": "Se explica por qué conviene ponderar las tareas, las opciones manuales y la heurística de GradNorm que iguala la magnitud de los gradientes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2881,
+   "fin_s": 3010
+  },
+  {
+   "inicio": "50:10",
+   "tema": "Pesos según incertidumbre homoscedástica",
+   "detalle": "Se deriva desde máxima verosimilitud que el peso de cada tarea depende de su varianza aprendida, de modo que las tareas más inciertas pesan menos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3010,
+   "fin_s": 3422
+  },
+  {
+   "inicio": "57:02",
+   "tema": "Frente de Pareto y optimización del peor caso",
+   "detalle": "Se define optimalidad de Pareto y se propone optimizar la tarea de peor desempeño, con aplicaciones en robustez y fairness, y se discute cuándo conviene cada enfoque.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3422,
+   "fin_s": 3833
+  },
+  {
+   "inicio": "1:03:53",
+   "tema": "Optimización con mini-batches por tarea",
+   "detalle": "Se describe el procedimiento de muestrear tareas y mini-batches, calcular las pérdidas, hacer backpropagation y actualizar con Adam, cuidando la escala de las pérdidas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3833,
+   "fin_s": 3925
+  },
+  {
+   "inicio": "1:05:25",
+   "tema": "Negative transfer, sobreajuste y soft parameter sharing",
+   "detalle": "Se muestran casos donde entrenar juntas las tareas empeora el resultado, sus causas (interferencia de gradientes, capacidad) y cómo mitigarlo con menos compartición o soft parameter sharing.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3925,
+   "fin_s": 4242
+  },
+  {
+   "inicio": "1:10:42",
+   "tema": "Caso de estudio: ranking de videos en YouTube",
+   "detalle": "Se describe el pipeline de recomendación (candidatos y ranking) y las métricas de engagement y satisfacción combinadas con pesos ajustados a mano, junto con una reflexión sobre sus riesgos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4242,
+   "fin_s": 4528
+  },
+  {
+   "inicio": "1:15:28",
+   "tema": "Multi-gate Mixture of Experts y resultados",
+   "detalle": "Se presenta la arquitectura MMoE, con expertos y gating softmax por tarea, su entrenamiento en TPUs y los resultados offline y en A/B testing.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4528,
+   "fin_s": 4662
+  },
+  {
+   "inicio": "1:17:42",
+   "tema": "Cierre y recordatorios",
+   "detalle": "Se resumen las decisiones de diseño del multitask learning, se posterga el transfer learning para una clase futura y se responden preguntas finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4662,
+   "fin_s": 4705
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

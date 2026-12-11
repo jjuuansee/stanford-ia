@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase repasa optimización con gradient descent y SGD, y después se centra en word vectors: word2vec (skip-gram y negative sampling), métodos basados en conteo y GloVe. También cubre cómo evaluar los vectores, el problema de los word senses y una introducción a clasificadores neuronales de ventana para named entity recognition.",
+ "temas": [
+  "NLP y embeddings",
+  "Optimización y entrenamiento",
+  "Datos y evaluación",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Gradient descent",
+  "Stochastic gradient descent y mini-batches",
+  "Word2vec (skip-gram y CBOW)",
+  "Negative sampling",
+  "Distribución unigrama elevada a 3/4",
+  "Matriz de co-ocurrencias y SVD",
+  "GloVe y ratios de co-ocurrencia",
+  "Analogías con vectores",
+  "Evaluación intrínseca vs. extrínseca",
+  "Word senses y superposición",
+  "Clasificador de ventana para NER",
+  "Cross entropy loss"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y logística del curso",
+   "detalle": "Se presenta el plan de la clase y se dan novedades sobre la tarea 1, la sesión de repaso de Python, office hours y turnos por Calendly.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Gradient descent, SGD y mini-batches",
+   "detalle": "Se explica el descenso por gradiente con learning rate, por qué SGD con mini-batches funciona mejor en redes y la necesidad de inicializar los vectores con valores aleatorios.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 194,
+   "fin_s": 613
+  },
+  {
+   "inicio": "10:13",
+   "tema": "Word2vec como bag of words y demo de similitud",
+   "detalle": "Se describen los parámetros de word2vec y su carácter de bag of words, y se muestran en un notebook con GloVe las palabras más similares a un término dado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 613,
+   "fin_s": 940
+  },
+  {
+   "inicio": "15:40",
+   "tema": "Analogías con vectores: King - man + woman",
+   "detalle": "Se muestra cómo la aritmética de vectores resuelve analogías y se prueban ejemplos como pencil:sketching::camera:photographing y Obama:Clinton::Reagan.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 940,
+   "fin_s": 1269
+  },
+  {
+   "inicio": "21:09",
+   "tema": "Preguntas sobre analogías y dos vectores por palabra",
+   "detalle": "Se responden preguntas sobre el uso de diferencias de vectores para relaciones y por qué cada palabra tiene un vector de centro y otro de contexto, que suelen promediarse.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1269,
+   "fin_s": 1525
+  },
+  {
+   "inicio": "25:25",
+   "tema": "Word2vec: skip-gram, CBOW y naive softmax",
+   "detalle": "Se aclara por qué se usan vectores separados, se mencionan los dos métodos del paper de Mikolov y se describe la función de pérdida con softmax ingenuo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1525,
+   "fin_s": 1686
+  },
+  {
+   "inicio": "28:06",
+   "tema": "Negative sampling y muestreo con potencia 3/4",
+   "detalle": "Se explica negative sampling con la función logística como alternativa al softmax completo y por qué conviene muestrear palabras negativas con la distribución unigrama elevada a 3/4.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1686,
+   "fin_s": 2016
+  },
+  {
+   "inicio": "33:36",
+   "tema": "Métodos basados en conteo y descomposición SVD",
+   "detalle": "Se propone armar una matriz de co-ocurrencias, reducir su dimensionalidad con SVD y se revisan LSA y el algoritmo COALS de Doug Rohde.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2016,
+   "fin_s": 2461
+  },
+  {
+   "inicio": "41:01",
+   "tema": "GloVe: ratios de co-ocurrencia y linealidad",
+   "detalle": "Se explica cómo los ratios de probabilidades de co-ocurrencia codifican componentes de significado lineales, lo que motiva el modelo GloVe.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2461,
+   "fin_s": 2721
+  },
+  {
+   "inicio": "45:21",
+   "tema": "Evaluación intrínseca vs. extrínseca de vectores",
+   "detalle": "Se comparan las evaluaciones de analogías y similitud contra juicios humanos con tareas downstream como named entity recognition.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2721,
+   "fin_s": 3138
+  },
+  {
+   "inicio": "52:18",
+   "tema": "Word senses y polisemia",
+   "detalle": "Se discute que las palabras tienen varios sentidos, como pike o bank, cómo el clustering y el sparse coding permiten separarlos y la idea de superposición en un único vector.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3138,
+   "fin_s": 3774
+  },
+  {
+   "inicio": "62:54",
+   "tema": "Clasificación de entidades nombradas con ventanas",
+   "detalle": "Se plantea decidir si una palabra en contexto es una location usando una ventana de palabras y aprendizaje supervisado con ejemplos etiquetados.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3774,
+   "fin_s": 4091
+  },
+  {
+   "inicio": "68:11",
+   "tema": "Clasificadores lineales vs. clasificadores neuronales",
+   "detalle": "Se contrastan los clasificadores lineales sobre entradas fijas con los clasificadores neuronales, que además aprenden las representaciones distribuidas de las palabras.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4091,
+   "fin_s": 4221
+  },
+  {
+   "inicio": "70:21",
+   "tema": "Red de ventana: embeddings concatenados y capa oculta",
+   "detalle": "Se describe la red que concatena cinco word vectors, aplica una capa oculta con no linealidad y una salida logística para la probabilidad de location.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4221,
+   "fin_s": 4320
+  },
+  {
+   "inicio": "72:00",
+   "tema": "Cross entropy loss para PyTorch",
+   "detalle": "Se explica cross entropy desde information theory y por qué, con etiquetas 0/1, se reduce a la negative log likelihood que se usará en la assignment 2.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4320,
+   "fin_s": 4454
+  },
+  {
+   "inicio": "74:14",
+   "tema": "Neuronas biológicas y regresión logística apiladas",
+   "detalle": "Se conecta el modelo con las neuronas humanas, muestra que una neurona equivale a una regresión logística y explica que apilar capas permite aprender representaciones útiles.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4454,
+   "fin_s": 4752
+  }
+ ],
+ "modelo": "haiku"
+}

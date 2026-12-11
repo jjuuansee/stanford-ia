@@ -1,0 +1,150 @@
+{
+ "resumen": "Segunda y última clase sobre scaling laws, centrada en casos de estudio de cómo los constructores de modelos reales (Cerebras-GPT, MiniCPM, DeepSeek, Llama 3, Hunyuan, MiniMax) usan scaling laws para elegir hiperparámetros y tamaños de datos/modelo. En la segunda parte se deriva mu P a partir de condiciones sobre activaciones y actualizaciones, y se revisa evidencia empírica de qué tan bien transfiere el learning rate entre anchos.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Chinchilla",
+  "mu P (maximal update parameterization)",
+  "Learning rate por capa",
+  "Warmup-Stable-Decay (WSD)",
+  "Batch size crítico",
+  "Análisis isoFLOPs",
+  "Ratio tokens/parámetros",
+  "Inicialización 1/sqrt(fanin)",
+  "Transferencia de hiperparámetros",
+  "Escalado de width"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y motivación de la clase",
+   "detalle": "Se plantean las preguntas sobre si los scaling laws funcionan en la práctica y se anuncia el plan: casos de estudio de modelos reales y una derivación de mu P.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Cerebras-GPT y validación de mu P",
+   "detalle": "Cerebras-GPT escala modelos de 0.1 a 13B con mu P y muestra un escalado más predecible que con parametrización estándar, usando modelos proxy de 40M para el hyperparameter search.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 318,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "MiniCPM: mu P y batch size crítico",
+   "detalle": "MiniCPM usa mu P para mantener estable el learning rate óptimo al escalar y ajusta una ley para el batch size óptimo en función de la loss objetivo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 637,
+   "fin_s": 1117
+  },
+  {
+   "inicio": "18:37",
+   "tema": "Schedule WSD para Chinchilla en una corrida",
+   "detalle": "Se explica por qué el cosine schedule impide reutilizar checkpoints y cómo el schedule warmup-stable-decay permite hacer análisis de datos en casi una sola corrida.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1117,
+   "fin_s": 1534
+  },
+  {
+   "inicio": "25:34",
+   "tema": "Chinchilla en MiniCPM y ratio de tokens",
+   "detalle": "MiniCPM replica métodos 1 y 3 de Chinchilla y obtiene ratios de tokens por parámetro mucho mayores a 20, indicando que la regla de 20x no es una restricción fuerte.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1534,
+   "fin_s": 1755
+  },
+  {
+   "inicio": "29:15",
+   "tema": "Preguntas sobre mu P y la fase de decay",
+   "detalle": "Se aclara que mu P cambia la inicialización y los learning rates por capa, y se discute por qué la fase de cool down aporta la mayor parte de la ganancia en loss.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1755,
+   "fin_s": 1914
+  },
+  {
+   "inicio": "31:54",
+   "tema": "DeepSeek LLM: learning rate y batch size",
+   "detalle": "DeepSeek no usa mu P y ajusta scaling laws directamente sobre batch size y learning rate óptimos, además de usar un schedule WSD de dos fases de decay.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1914,
+   "fin_s": 2170
+  },
+  {
+   "inicio": "36:10",
+   "tema": "DeepSeek: isoFLOPs y predicción de pérdida",
+   "detalle": "El análisis de isoFLOPs de DeepSeek queda muy limpio y permite predecir la loss de los modelos de 7B y 67B desde corridas mucho más chicas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2170,
+   "fin_s": 2335
+  },
+  {
+   "inicio": "38:55",
+   "tema": "Preguntas sobre replicación en modelos frontera",
+   "detalle": "Se discute si los laboratorios rehacen estos análisis y se nota que los papers recientes publican cada vez menos detalles de escalado.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2335,
+   "fin_s": 2398
+  },
+  {
+   "inicio": "39:58",
+   "tema": "Llama 3, Hunyuan y MiniMax-01",
+   "detalle": "Se repasan los escalados recientes: ratios cercanos a 40 y 96 tokens por parámetro en Llama 3 y Hunyuan, conversión de NLL a accuracy, y justificación de arquitectura híbrida de atención lineal en MiniMax.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2398,
+   "fin_s": 2781
+  },
+  {
+   "inicio": "46:21",
+   "tema": "Recapitulación de ingredientes comunes",
+   "detalle": "Se resumen los elementos compartidos: mu P o learning rates supuestos estables, WSD, análisis isoFLOPs y escalado de batch size y learning rate.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2781,
+   "fin_s": 2907
+  },
+  {
+   "inicio": "48:27",
+   "tema": "Derivación de mu P: inicialización",
+   "detalle": "Partiendo de que las activaciones deben mantenerse de orden 1 al crecer el ancho, se deriva en una red lineal profunda la inicialización 1/sqrt(fanin).",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2907,
+   "fin_s": 3440
+  },
+  {
+   "inicio": "57:20",
+   "tema": "Derivación de mu P: learning rates",
+   "detalle": "Exigiendo que las actualizaciones de activación sean de orden 1, se obtiene el learning rate fanout/fanin para SGD y 1/fanin para Adam, y se compara con la parametrización estándar y Cerebras-GPT.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3440,
+   "fin_s": 3970
+  },
+  {
+   "inicio": "1:06:10",
+   "tema": "Preguntas sobre supuestos de mu P",
+   "detalle": "Se discuten las suposiciones de arquitectura (red lineal, no linealidades) y por qué un learning rate global como el de DeepSeek obliga a achicarlo con la escala.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3970,
+   "fin_s": 4189
+  },
+  {
+   "inicio": "1:09:49",
+   "tema": "Evidencia empírica y robustez de mu P",
+   "detalle": "Un estudio de ablations muestra que el learning rate transfiere entre anchos con distintas activaciones, batch sizes e inicializaciones, pero falla con learnable gains, optimizadores como Lion y weight decay fuerte.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4189,
+   "fin_s": 4632
+  },
+  {
+   "inicio": "1:17:12",
+   "tema": "Cierre: cómo se escala en la práctica",
+   "detalle": "Se resume que en la práctica se fijan hiperparámetros con scaling laws, se usa mu P o se asume estabilidad, y se emplean schedules como WSD para reducir costo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4632,
+   "fin_s": 4693
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,182 @@
+{
+ "resumen": "Clase sobre cómo los LLMs pasan de ser modelos que solo responden a agentes que acceden a información externa y ejecutan acciones. Cubre RAG (chunking, retrieval, re-ranking, métricas), tool calling, MCP, prompt caching, el paradigma ReAct, compaction, memoria y coding agents con skills, subagentes y agent swarms.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "RAG",
+  "chunking",
+  "bi-encoder",
+  "BM25",
+  "hybrid search",
+  "re-ranking (cross-encoder)",
+  "NDCG",
+  "tool calling",
+  "MCP",
+  "prompt caching",
+  "ReAct",
+  "harness",
+  "compaction",
+  "long-term memory",
+  "coding agents",
+  "skills",
+  "agent swarms"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "De ChatGPT a los coding agents",
+   "detalle": "Se motiva la clase con la evolución de la asistencia en código, desde prompts a agentes que resuelven tareas end-to-end.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 173
+  },
+  {
+   "inicio": "02:53",
+   "tema": "Limitaciones de los LLMs vanilla",
+   "detalle": "Los LLMs solo conocen su training data (knowledge cutoff) y no pueden ejecutar acciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 173,
+   "fin_s": 326
+  },
+  {
+   "inicio": "05:26",
+   "tema": "Por qué no meter todo en el prompt",
+   "detalle": "Se discuten el límite de contexto, la degradación con inputs largos (needle in a haystack) y el costo por token.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 326,
+   "fin_s": 553
+  },
+  {
+   "inicio": "09:13",
+   "tema": "Idea de RAG y armado de la knowledge base",
+   "detalle": "Se explica retrieve-augment-generate y cómo se dividen documentos en chunks con embeddings, tamaño y overlap.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 553,
+   "fin_s": 938
+  },
+  {
+   "inicio": "15:38",
+   "tema": "Candidate retrieval: bi-encoder, BM25 e híbrido",
+   "detalle": "Primer paso de recuperación con similitud semántica, keyword matching con BM25 y la combinación híbrida de rankings.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 938,
+   "fin_s": 1454
+  },
+  {
+   "inicio": "24:14",
+   "tema": "Mejoras: HyDE, query rewriting y contextual chunks",
+   "detalle": "Técnicas para reducir la brecha query-documento y contextualizar chunks usando prompt caching.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1454,
+   "fin_s": 1714
+  },
+  {
+   "inicio": "28:34",
+   "tema": "Re-ranking con encoder conjunto",
+   "detalle": "Segundo paso que pasa query y chunk juntos por un encoder para capturar relaciones entre tokens y puntuar relevancia.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1714,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Métricas de evaluación de retrieval",
+   "detalle": "Se presentan NDCG@k, reciprocal rank, precision y recall para evaluar el ranking.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2100,
+   "fin_s": 2459
+  },
+  {
+   "inicio": "40:59",
+   "tema": "Grep para código y preguntas sobre RAG",
+   "detalle": "En código conviene la búsqueda por coincidencia exacta con grep, y se responden dudas sobre el uso de los k chunks y vector databases.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2459,
+   "fin_s": 2683
+  },
+  {
+   "inicio": "44:43",
+   "tema": "Tool calling: motivación y flujo de tres pasos",
+   "detalle": "Para datos en tiempo real y acciones se predice la llamada a una tool, se ejecuta en el backend y se devuelve la respuesta en lenguaje natural.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2683,
+   "fin_s": 3032
+  },
+  {
+   "inicio": "50:32",
+   "tema": "Implementación y tipos de tools",
+   "detalle": "Funciones en Python con documentación e I/O interpretables, y ejemplos como web search, calculadora, code execution y acciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3032,
+   "fin_s": 3451
+  },
+  {
+   "inicio": "57:31",
+   "tema": "Cómo el modelo aprende a usar tools",
+   "detalle": "Antes se hacía con SFT; hoy es capacidad nativa y se guía con prompting y descripciones iteradas contra ejemplos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3451,
+   "fin_s": 3809
+  },
+  {
+   "inicio": "1:03:29",
+   "tema": "Conflictos entre tools y tool selection",
+   "detalle": "Muchas tools generan solapamientos y ambigüedad; se mitigan seleccionando un subconjunto según historial, perfil y preferencias, con un router liviano.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3809,
+   "fin_s": 4316
+  },
+  {
+   "inicio": "1:11:56",
+   "tema": "Context rot y protocolo MCP",
+   "detalle": "Demasiadas tools degradan el desempeño; MCP estandariza tools, prompts y resources entre servers y clients.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4316,
+   "fin_s": 4599
+  },
+  {
+   "inicio": "1:16:39",
+   "tema": "Prompt caching y orden del prompt",
+   "detalle": "Se muestra el ahorro del caching y por qué las partes fijas (tools, instrucciones) deben ir al comienzo del prompt.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4599,
+   "fin_s": 4982
+  },
+  {
+   "inicio": "1:23:02",
+   "tema": "Harness y paradigma ReAct",
+   "detalle": "Se define el harness alrededor del modelo y el loop observe-plan-act con un ejemplo de termostato.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4982,
+   "fin_s": 5307
+  },
+  {
+   "inicio": "1:28:27",
+   "tema": "Protocolo A2A, compaction y memoria",
+   "detalle": "Estrategias para manejar el contexto (borrado, sliding window, resumen) y memoria de corto y largo plazo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 5307,
+   "fin_s": 5600
+  },
+  {
+   "inicio": "1:33:20",
+   "tema": "Coding agents: seguridad, AGENTS.md y skills",
+   "detalle": "Auto-approval, preferencia por grep sobre RAG, reglas persistentes con AGENTS.md, skills y harnesses minimalistas como Pi.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 5600,
+   "fin_s": 5884
+  },
+  {
+   "inicio": "1:38:04",
+   "tema": "Computer use, subagentes y agent swarms",
+   "detalle": "Limitaciones de computer use, costo de los subagentes y colaboración multiagente con sus riesgos de seguridad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 5884,
+   "fin_s": 6044
+  }
+ ],
+ "modelo": "sonnet"
+}

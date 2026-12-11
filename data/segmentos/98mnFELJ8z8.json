@@ -1,0 +1,178 @@
+{
+ "resumen": "El video muestra cómo usar random forests y boosting en R para predecir la mediana del valor de las viviendas con el dataset Boston Housing. Compara el efecto de mtry en random forest con los árboles poco profundos y muchos de boosting con GBM, y cierra con las diferencias entre ambos métodos en overfitting y tuning.",
+ "temas": [
+  "Regresión y clasificación",
+  "Teoría del aprendizaje",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "random forests",
+  "bagging",
+  "mtry",
+  "out-of-bag error",
+  "boosting",
+  "GBM",
+  "shrinkage",
+  "interaction depth",
+  "variable importance",
+  "partial dependence plots",
+  "bias-variance",
+  "overfitting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a random forests y boosting en R",
+   "detalle": "Se presentan los dos métodos, la idea de promediar árboles para reducir varianza y los paquetes randomForest y GBM.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Partición train y test del Boston Housing",
+   "detalle": "Se carga el dataset MASS, se fija una semilla y se arma un conjunto de entrenamiento de 300 de las 506 observaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 34,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Descripción del dataset Boston Housing",
+   "detalle": "Se explican las variables de los 506 suburbios de Boston, como criminalidad, habitaciones y antigüedad, y la respuesta medv del censo de 1970.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 67,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Ajuste inicial de random forest sobre medv",
+   "detalle": "Se ajusta un random forest con 500 árboles usando todas las variables como predictores y se leen el error y la varianza explicada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 99,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Error out-of-bag y el parámetro mtry",
+   "detalle": "Se explica que el error OOB es una estimación casi insesgada del error de predicción y que mtry define cuántas variables se consideran en cada split para decorrelacionar los árboles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 162,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Bucle sobre mtry de 1 a 13",
+   "detalle": "Se ajustan 13 random forests de 400 árboles cada uno, registrando el error OOB y el error de test para cada valor de mtry.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 226,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Gráfico de error OOB y test según mtry",
+   "detalle": "Se grafican ambos errores con matplot, con leyenda, y se comparan las curvas por mtry.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 289,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Variabilidad de los errores y plateau en mtry",
+   "detalle": "Se advierte que las estimaciones de error están muy correlacionadas y tienen variabilidad, y que mtry alrededor de 4 u 8 da el mejor rendimiento en una meseta.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 383,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Árbol único frente a random forest y bagging",
+   "detalle": "Se muestra que un árbol bushy tiene error cercano a 26 y que random forest lo reduce a la mitad, mientras que bagging usa las 13 variables en cada split.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 445,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Random forest y boosting: varianza frente a sesgo",
+   "detalle": "Se contrasta que random forest reduce varianza con árboles grandes, mientras que boosting ataca el sesgo con árboles chicos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 478,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Ajuste de boosting con GBM y sus parámetros",
+   "detalle": "Se ajusta GBM con distribución gaussiana, 10000 árboles, interaction depth 4 y shrinkage 0.01, y se revisa su resumen.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 510,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Importancia de variables: rooms y lstat",
+   "detalle": "El gráfico de importancia muestra que rooms y lstat son las variables más influyentes, con el resto con un rol menor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 572,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "Gráficos de dependencia parcial de las variables top",
+   "detalle": "Se interpreta que más proporción de población de bajo estatus baja el precio y más habitaciones lo suben.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 635,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Tuning pendiente: cross-validation y shrinkage",
+   "detalle": "Se aclara que no se hace cross-validation para elegir la cantidad de árboles ni el shrinkage, y que boosting requiere más ajuste fino que random forest.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 667,
+   "fin_s": 698
+  },
+  {
+   "inicio": "11:38",
+   "tema": "Predicciones de boosting por cantidad de árboles",
+   "detalle": "Se arma una grilla de 100 a 10000 árboles en pasos de 100 y se predice el test con predict sobre el modelo boosted.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 698,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Cálculo del error de test por cantidad de árboles",
+   "detalle": "Se usa apply y el reciclado de medv para calcular el error cuadrático medio de cada columna de predicciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 761,
+   "fin_s": 793
+  },
+  {
+   "inicio": "13:13",
+   "tema": "Curva de error de boosting: sin overfitting",
+   "detalle": "El error de test baja y se estabiliza sin subir con más árboles, lo que muestra que boosting es reacio al overfitting.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 793,
+   "fin_s": 823
+  },
+  {
+   "inicio": "13:43",
+   "tema": "Comparación gráfica de boosting contra random forest",
+   "detalle": "Se intenta superponer el error de boosting con el mejor error de random forest, con un error de graficado en el medio, y se observa que boosting queda por debajo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 823,
+   "fin_s": 890
+  },
+  {
+   "inicio": "14:50",
+   "tema": "Conclusiones: random forest simple y boosting con tuning",
+   "detalle": "Se concluye que boosting suele superar a random forest si se tuneán sus parámetros, mientras que random forest es fácil, no hace overfitting con más árboles y solo tiene mtry.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 890,
+   "fin_s": 936
+  }
+ ],
+ "modelo": "haiku"
+}

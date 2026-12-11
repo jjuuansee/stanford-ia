@@ -1,0 +1,97 @@
+{
+ "resumen": "La clase introduce la clasificación, donde la variable respuesta toma dos o más valores discretos, con ejemplos como detectar spam o predecir la supervivencia de un paciente. Se usa el dataset de default de tarjetas de crédito para mostrar por qué la regresión lineal tiene problemas para estimar probabilidades y se motiva la regresión logística, con un anticipo de los casos multiclase.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "clasificación",
+  "variables categóricas",
+  "clasificador",
+  "estimación de probabilidades",
+  "spam vs ham",
+  "dataset de default de tarjetas",
+  "box plot",
+  "regresión lineal para clasificación binaria",
+  "codificación 0/1",
+  "probabilidad condicional",
+  "regresión logística",
+  "clasificación multiclase"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué importa la clasificación",
+   "detalle": "Se presenta la clasificación como problema muy frecuente, con ejemplos como detectar spam o predecir si un paciente sobrevive.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Variables categóricas y ejemplos de spam",
+   "detalle": "Se muestran variables categóricas como el color de ojos y la clasificación de emails en spam o ham.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 31,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Definición formal de un clasificador",
+   "detalle": "Se describe matemáticamente el clasificador como una función que toma x y devuelve un elemento del conjunto discreto C.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 96,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Estimar probabilidades en lugar de solo clases",
+   "detalle": "Se explica por qué en muchos casos es más útil estimar la probabilidad de pertenencia a cada categoría, como en fraudes de seguros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 128,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Dataset de default: balance e income",
+   "detalle": "Se presenta el dataset de default de tarjetas de crédito con un scatter plot de balance contra income coloreado por clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 192,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Interpretación de box plots",
+   "detalle": "Se explica cómo leer un box plot con mediana, cuartiles, hinges y outliers, y se compara la distribución de balance e income por default.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 288,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Regresión lineal sobre variable 0/1",
+   "detalle": "Se propone usar regresión lineal con respuesta codificada 0 y 1, y se justifica que la media condicional equivale a la probabilidad de la clase 1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 385,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Límites de la regresión lineal para probabilidades",
+   "detalle": "Se muestra que la regresión lineal puede predecir valores menores a 0 o mayores a 1, lo que motiva la regresión logística.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 480,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Tres categorías y codificación numérica arbitraria",
+   "detalle": "Se analiza el caso de tres categorías de emergencias médicas, se advierte que codificarlas como 1, 2 y 3 implica un orden falso y se anticipa la regresión logística multiclase y el análisis discriminante.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 543,
+   "fin_s": 626
+  }
+ ],
+ "modelo": "haiku"
+}

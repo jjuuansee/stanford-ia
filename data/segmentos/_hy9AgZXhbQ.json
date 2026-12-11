@@ -1,0 +1,170 @@
+{
+ "resumen": "Marinka Zitnik presenta aplicaciones de redes neuronales de grafos (GNNs) en biología y medicina, partiendo de la idea de que los efectos de fármacos y enfermedades se propagan por redes biológicas. Recorre tres casos: predicción de efectos adversos de combinaciones de fármacos (Decagon), clasificación de subgrafos para diagnóstico de enfermedades (SubGNN) y repurposing de fármacos para COVID-19 con meta-learning few-shot (G-Meta).",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Grafos y GNNs",
+  "Meta-learning, multitarea y transfer",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Graph neural networks (GNNs)",
+  "Hipótesis de la localidad (local hypothesis)",
+  "Redes de interacción proteína-proteína (PPI)",
+  "Polifarmacia y efectos adversos",
+  "Grafo multirelacional",
+  "Factorización tensorial para predicción de enlaces",
+  "Embeddings de subgrafos",
+  "Message passing jerárquico por canales",
+  "Few-shot learning",
+  "Meta-learning",
+  "Drug repurposing",
+  "AUROC y validación experimental"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: biología como sistema interconectado",
+   "detalle": "Se presenta el interés en GNNs para biología y se argumenta que los efectos biológicos son fenómenos de red a distintas escalas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Hipótesis de la localidad en redes de proteínas",
+   "detalle": "Se explica que proteínas asociadas a la misma enfermedad tienden a agruparse en vecindarios de la red de interacción, lo que permite encontrar nuevos candidatos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 165,
+   "fin_s": 422
+  },
+  {
+   "inicio": "07:02",
+   "tema": "Desafíos de las redes biológicas: heterogeneidad, ruido e incompletitud",
+   "detalle": "Se describen tres problemas: construir grafos a partir de datos heterogéneos, integrar fuentes diversas y tratar datos ruidosos e incompletos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 422,
+   "fin_s": 548
+  },
+  {
+   "inicio": "09:08",
+   "tema": "Polifarmacia y efectos adversos de combinaciones de fármacos",
+   "detalle": "Se define el problema de polifarmacia, su riesgo de efectos adversos no lineales y la explosión combinatoria de posibles combinaciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 548,
+   "fin_s": 835
+  },
+  {
+   "inicio": "13:55",
+   "tema": "Decagon: grafo multimodal y encoder relacional",
+   "detalle": "Se describe el grafo de fármacos y proteínas con aristas de distinto tipo y la arquitectura de message passing por tipo de arista.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 835,
+   "fin_s": 1344
+  },
+  {
+   "inicio": "22:24",
+   "tema": "Decodificador, dataset y comparación con baselines",
+   "detalle": "Se explica la decodificación por factorización tensorial, el dataset de FDA con millones de aristas y la comparación con RESCAL, factorización multirelacional y node2vec.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1344,
+   "fin_s": 1569
+  },
+  {
+   "inicio": "26:09",
+   "tema": "Diagnóstico de enfermedades a partir de fenotipos",
+   "detalle": "Se plantea el diagnóstico como clasificación de subgrafos de fenotipos dentro de una red de fenotipos humanos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1569,
+   "fin_s": 1756
+  },
+  {
+   "inicio": "29:16",
+   "tema": "SubGNN: motivación y message passing en tres canales",
+   "detalle": "Se introduce SubGNN para aprender embeddings de subgrafos de tamaño variable usando anchor patches y canales de posición, vecindario y estructura.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1756,
+   "fin_s": 2362
+  },
+  {
+   "inicio": "39:22",
+   "tema": "Experimentos sintéticos y datasets de fenotipos HPO",
+   "detalle": "Se validan los canales en datasets sintéticos con etiquetas de densidad y otras métricas, y luego se muestran resultados en HPO-METAB y HPO-NEURO.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2362,
+   "fin_s": 2561
+  },
+  {
+   "inicio": "42:41",
+   "tema": "Eficacia de fármacos y repurposing para COVID-19",
+   "detalle": "Se contrasta la seguridad con la eficacia como endpoint clave y se motiva el repurposing de fármacos ante una pandemia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2561,
+   "fin_s": 2722
+  },
+  {
+   "inicio": "45:22",
+   "tema": "Repurposing como predicción de enlaces con pocos datos",
+   "detalle": "Se formula el repurposing como predicción de enlaces entre fármacos y enfermedades, con el desafío de enfermedades nuevas que casi no tienen etiquetas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2722,
+   "fin_s": 2909
+  },
+  {
+   "inicio": "48:29",
+   "tema": "Meta-learning y few-shot learning",
+   "detalle": "Se explican los conceptos de meta-learning, tareas como datasets pequeños y la notación k-shot n-class.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2909,
+   "fin_s": 3169
+  },
+  {
+   "inicio": "52:49",
+   "tema": "G-Meta: subgrafos locales para transferir conocimiento",
+   "detalle": "Se presenta G-Meta, que usa subgrafos alrededor de nodos etiquetados para transferir conocimiento entre tareas aprovechando estructura local y propagación de etiquetas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3169,
+   "fin_s": 3455
+  },
+  {
+   "inicio": "57:35",
+   "tema": "Construcción del dataset para COVID-19",
+   "detalle": "Se describe cómo se representa COVID-19 como 332 proteínas humanas de interacción viral, junto con la red PPI humana y los módulos de fármacos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3455,
+   "fin_s": 3619
+  },
+  {
+   "inicio": "1:00:19",
+   "tema": "Ranking de fármacos, AUROC y validación de laboratorio",
+   "detalle": "Se muestran el ranking de fármacos por cercanía en el espacio de embeddings, la evaluación con AUROC y la validación experimental con virólogos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3619,
+   "fin_s": 3942
+  },
+  {
+   "inicio": "1:05:42",
+   "tema": "Resumen de la clase",
+   "detalle": "Se recapitulan las aplicaciones de GNNs en combinaciones de fármacos, diagnóstico y terapias para enfermedades emergentes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3942,
+   "fin_s": 3976
+  },
+  {
+   "inicio": "1:06:16",
+   "tema": "Preguntas: desafíos y adopción clínica de GNNs",
+   "detalle": "Se discuten problemas abiertos en biomedicina, el diagnóstico de enfermedades raras, la falta de adopción clínica de modelos de grafos y la necesidad de explicabilidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3976,
+   "fin_s": 4391
+  },
+  {
+   "inicio": "1:13:11",
+   "tema": "Preguntas técnicas: grafos, features y comparación bayesiana",
+   "detalle": "Se responde por qué los grafos son esenciales en biología, qué features se usaron para fármacos y proteínas, y cómo G-Meta podría compararse con modelos bayesianos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4391,
+   "fin_s": 4879
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

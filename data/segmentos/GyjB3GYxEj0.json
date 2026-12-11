@@ -1,0 +1,154 @@
+{
+ "resumen": "Charla de una investigadora de la Escuela de Medicina de Stanford sobre modelado multimodal para medicina de precisión en oncología y neurología. Cubre data fusion supervisado, imputación de RNA-seq desde imágenes de histopatología, generación de imágenes sintéticas con diffusion y flow matching, y modelos de base y generativos para MRI cerebral y CT de tórax en 3D.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Visión por computadora y CNNs",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "multimodal data fusion",
+  "early/late/intermediate fusion",
+  "missing modalities",
+  "vision transformer",
+  "RNA-seq desde H&E",
+  "diffusion condicionada",
+  "variational autoencoder",
+  "masked autoencoder 3D",
+  "flow matching",
+  "linear probe",
+  "GRPO post-training",
+  "datos sintéticos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la charla",
+   "detalle": "Se presenta el esquema: modelado multimodal supervisado, datos faltantes, imputación, generación sintética y trabajo en radiología.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 40
+  },
+  {
+   "inicio": "00:40",
+   "tema": "Data fusion multimodal en oncología",
+   "detalle": "Se muestran modelos que combinan multiomics, patología, imágenes y datos clínicos con embeddings por modalidad para predecir pronóstico, y la comparación entre early, late e intermediate fusion.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 40,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Desafíos: modalidades faltantes y radiología",
+   "detalle": "Se plantea que no todos los pacientes tienen todas las modalidades y que los embeddings de imágenes radiológicas recién ahora son viables.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 323,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Imputar RNA-seq desde histopatología (Sequoia)",
+   "detalle": "Un vision transformer sobre patches de whole slide images, con feature extractors como ResNet o UNI, predice la expresión de unos 20.000 genes.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 390,
+   "fin_s": 579
+  },
+  {
+   "inicio": "09:39",
+   "tema": "Preguntas sobre resolución y patches",
+   "detalle": "Se discute si hace falta trabajar con imágenes gigantes, la resolución de magnificación y la posibilidad de modelos multiescala.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 579,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Arquitectura y resultados de la predicción de genes",
+   "detalle": "Se clusterizan los features de los patches y se comparan ResNet vs UNI y tres modelos, con miles de genes predichos con alta correlación y validación externa.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 676,
+   "fin_s": 927
+  },
+  {
+   "inicio": "15:27",
+   "tema": "Predicción espacial y casos de uso",
+   "detalle": "Se visualiza la expresión génica por patch contra spatial transcriptomics y se plantea su uso para estratificar pacientes y predecir respuesta a drogas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 927,
+   "fin_s": 1025
+  },
+  {
+   "inicio": "17:05",
+   "tema": "Generar imágenes de tejido desde RNA-seq",
+   "detalle": "Un VAE reduce la expresión a 200 medias y varianzas que condicionan un cascaded diffusion model, y patólogos no distinguen imágenes reales de sintéticas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1025,
+   "fin_s": 1187
+  },
+  {
+   "inicio": "19:47",
+   "tema": "Preguntas: información complementaria y datos escasos",
+   "detalle": "Se debate si imagen y RNA-seq aportan información distinta, el rol del VAE, la heterogeneidad espacial y la escasez de cohortes multimodales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1187,
+   "fin_s": 1584
+  },
+  {
+   "inicio": "26:24",
+   "tema": "Validación y uso de datos sintéticos",
+   "detalle": "Se evalúa la distribución de células con HoVer-Net, el pretraining con datos sintéticos mejora la predicción de MSI y el modelo se extiende a 33 tejidos y 30 millones de imágenes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1584,
+   "fin_s": 1742
+  },
+  {
+   "inicio": "29:02",
+   "tema": "Autoencoders para MRI cerebral 3D",
+   "detalle": "Se comparan U-NET, VAE y autoencoder regular sobre UK Biobank y cohortes de enfermedad, y el autoencoder regular da mejores representaciones para tareas downstream.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1742,
+   "fin_s": 2124
+  },
+  {
+   "inicio": "35:24",
+   "tema": "Foundation model y generador de MRI cerebral",
+   "detalle": "Se arma un masked autoencoder 3D sobre 35.000 volúmenes armonizados y un generador condicional con flow matching y diffusion transformers.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2124,
+   "fin_s": 2451
+  },
+  {
+   "inicio": "40:51",
+   "tema": "Resultados con linear probe y simulación de Alzheimer",
+   "detalle": "Los embeddings congelados predicen IDH1, grado tumoral y edad cerebral, y el modelo simula la progresión longitudinal a Alzheimer.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2451,
+   "fin_s": 2609
+  },
+  {
+   "inicio": "43:29",
+   "tema": "Preguntas sobre interpretabilidad y validación",
+   "detalle": "Se discute cómo comparar lo que capta el modelo con lo que mira un radiólogo, con validación indirecta y tests ciegos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2609,
+   "fin_s": 2830
+  },
+  {
+   "inicio": "47:10",
+   "tema": "Generación de CT de tórax con GRPO",
+   "detalle": "Se genera CT 3D con VAE y flow matching condicionados en hallazgos y demografía, y el post-training con GRPO mejora las métricas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2830,
+   "fin_s": 3148
+  },
+  {
+   "inicio": "52:28",
+   "tema": "Resumen y preguntas finales",
+   "detalle": "Se cierra con la reward en GRPO, el uso de Marlowe, la curación de datos, el uso clínico, la transferencia adulto-pediátrico y por qué generar imágenes desde moleculares.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3148,
+   "fin_s": 3582
+  }
+ ],
+ "modelo": "sonnet"
+}

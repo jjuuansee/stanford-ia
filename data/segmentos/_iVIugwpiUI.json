@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS329Z sobre evaluación de agentes de IA y diseño de benchmarks. Recorre la historia de los benchmarks de lenguaje (exámenes, chat, seguridad), pasa por los benchmarks agénticos (web, coding, computer use, multiagente) descomponiéndolos en task formulation y evaluation protocol, y cierra con las características de un buen benchmark.",
+ "temas": [
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "benchmark",
+  "task formulation",
+  "evaluation protocol",
+  "benchmaxing",
+  "Elo y win rate",
+  "LLM-as-a-Judge",
+  "saturación",
+  "harness / scaffold",
+  "verificación binaria vs continua",
+  "contaminación",
+  "Pass@k",
+  "SWE-bench y Terminal-Bench"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: qué es un benchmark",
+   "detalle": "Se presenta el giro del curso desde datos hacia evaluación y se plantea la pregunta de contra qué medimos que un sistema 'funciona'.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "De next token prediction a tareas de lenguaje",
+   "detalle": "Se pasa del objetivo de pre-training a tareas tempranas de NLU (SQuAD, NER, spam) y a la unificación text-to-text de T5.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 163,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Benchmarks agregados: GLUE, MMLU y HELM",
+   "detalle": "Las tareas dispersas se juntan en suites grandes que sirven para probar modelos pre-entrenados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 514,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Benchmarks tipo examen y su dificultad creciente",
+   "detalle": "MMLU, MMLU-Pro, GPQA y Humanity's Last Exam, el efecto de chain of thought y la necesidad de definir cómo correr el benchmark.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 642,
+   "fin_s": 1023
+  },
+  {
+   "inicio": "17:03",
+   "tema": "Benchmarks de chat: Chatbot Arena y AlpacaEval",
+   "detalle": "Votación humana ciega, win rate y Elo como medida difícil de saturar, y uso de un LLM como juez automático.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1023,
+   "fin_s": 1366
+  },
+  {
+   "inicio": "22:46",
+   "tema": "Benchmarks de seguridad y comportamiento",
+   "detalle": "Se mide si el modelo rechaza consultas dañinas, es decir comportamiento y no capacidad, con zonas grises sobre qué es seguro.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1366,
+   "fin_s": 1525
+  },
+  {
+   "inicio": "25:25",
+   "tema": "Qué hacer si el modelo falla y por qué importan",
+   "detalle": "Respuesta a una pregunta sobre intervenir con datos, sistema o evaluación, y los roles de los benchmarks como terreno común, dirección y comunicación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1525,
+   "fin_s": 1770
+  },
+  {
+   "inicio": "29:30",
+   "tema": "Benchmaxing y reward hacking",
+   "detalle": "Riesgo de sobreoptimizar para un benchmark, con ejemplos como los try-except excesivos tras RL sobre SWE-bench.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1770,
+   "fin_s": 2022
+  },
+  {
+   "inicio": "33:42",
+   "tema": "Benchmarks agénticos: definición y componentes",
+   "detalle": "Un benchmark agéntico exige múltiples turnos y herramientas; se divide en task formulation y evaluation protocol, con el ejemplo de SWE-bench como workflow y luego agente.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2022,
+   "fin_s": 2368
+  },
+  {
+   "inicio": "39:28",
+   "tema": "Task formulation: problema, entorno y verificación",
+   "detalle": "Dimensiones de diseño: prompts prescriptivos vs abiertos, tipos de entorno y verificación binaria/continua, estática/relativa.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2368,
+   "fin_s": 2752
+  },
+  {
+   "inicio": "45:52",
+   "tema": "Evaluation protocol: harness, intentos y presupuesto",
+   "detalle": "Qué debe mantenerse constante: scaffold, número de intentos, agregación, límites de tiempo/costo y configuración del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2752,
+   "fin_s": 3101
+  },
+  {
+   "inicio": "51:41",
+   "tema": "Text games y primeros benchmarks web",
+   "detalle": "TextWorld, NetHack, ALFWorld y WebShop como entornos tempranos que simplificaban la entrada para los modelos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3101,
+   "fin_s": 3449
+  },
+  {
+   "inicio": "57:29",
+   "tema": "WebArena y tau-bench",
+   "detalle": "Entornos web más diversos y simulación de usuario, con verificación por el estado final de la base de datos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3449,
+   "fin_s": 3741
+  },
+  {
+   "inicio": "1:02:21",
+   "tema": "Terminal-Bench, OSWorld y CodeClash",
+   "detalle": "Generalización de SWE-bench a tareas de terminal, computer use completo y un benchmark competitivo con Elo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3741,
+   "fin_s": 4153
+  },
+  {
+   "inicio": "1:09:13",
+   "tema": "Benchmarks multiagente y de largo horizonte",
+   "detalle": "BrowseComp, VendingBench y benchmarks de investigación en IA como AIRS-bench, PaperBench y MLE-bench.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4153,
+   "fin_s": 4249
+  },
+  {
+   "inicio": "1:10:49",
+   "tema": "Qué hace bueno a un benchmark",
+   "detalle": "Siete cualidades: desafiante, realista, discriminativo, fácil de correr y verificar, interpretable y durable, con ejemplos de contaminación y splits privados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4249,
+   "fin_s": 4871
+  }
+ ],
+ "modelo": "sonnet"
+}

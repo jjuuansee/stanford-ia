@@ -1,0 +1,40 @@
+# Stanford CS153 Frontier Systems | Andreas Blattmann from Black Forest Labs on Visual Intelligence
+
+**Artificial Intelligence** · Clase 22 de 58 · 1 h 01 min · [Ver en YouTube](https://www.youtube.com/watch?v=CBaLU0dDEY8)
+
+## Resumen
+
+Andreas Blattmann, cofundador de Black Forest Labs y coautor de Stable Diffusion, explica cómo se construye la inteligencia visual, desde los modelos latentes de su etapa académica hasta la familia Flux. Repasa cómo el feedback de los usuarios guió el desarrollo de Flux 1 y Context, y discute los próximos frentes: multimodalidad, physical AI, computer use y la discusión entre representaciones 3D explícitas y aprendizaje desde video.
+
+**Temas:** [Modelos generativos (difusión, VAE, GAN, flujos)](../../temas/modelos-generativos-difusion-vae-gan-flujos.md) · [Visión por computadora y CNNs](../../temas/vision-por-computadora-y-cnns.md) · [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md)
+
+**Conceptos:** Modelos generativos latentes, Latent diffusion y Stable Diffusion, Representaciones naturales vs human-made, Entrenamiento multimodal (imagen, video, audio), Feedback loop con usuarios, Consistencia de personajes y LoRA, Post-training con interacción física, Verificabilidad de tareas, Open weights y personalización, Adversarial diffusion distillation, Diffusion vs modelos autorregresivos, Representaciones 3D explícitas vs implícitas
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=CBaLU0dDEY8) | **Bienvenida y marco del curso Frontier Systems** | Se presenta al speaker y se repasan el scaling recipe, los cuellos de botella (context, compute, capital, cultura) y las etapas para armar proyectos. |
+| [04:15](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=255s) | **Trayectoria de Andy: de Heidelberg a la visión** | Andy cuenta su paso de ingeniería mecánica a la computación, su PhD en Heidelberg y los primeros trabajos en generación de imágenes con recursos limitados. |
+| [07:19](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=439s) | **Modelos latentes y origen de Stable Diffusion** | Se explica por qué generar en el espacio latente, con un compresor tipo JPEG aprendido, ahorra cómputo y da origen a latent diffusion y Stable Diffusion. |
+| [08:50](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=530s) | **Impacto viral de Stable Diffusion** | Se relata cómo la publicación de Stable Diffusion se volvió accesible para públicos no técnicos y marcó un punto de inflexión en la generación visual. |
+| [10:23](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=623s) | **Crítica al dogma de que el lenguaje es todo** | Se cuestiona la idea de que el lenguaje es la base del razonamiento y se defiende que la inteligencia visual es una dimensión necesaria y complementaria. |
+| [11:26](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=686s) | **Representaciones naturales vs human-made** | Andy compara señales naturales como la luz y el sonido con el texto, que tiene mucha más información por símbolo y es una construcción humana con redundancia baja. |
+| [13:29](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=809s) | **Aprendizaje por observación e interacción** | Se argumenta que los sistemas deberían aprender como los bebés, primero observando video y audio y después interactuando con el mundo físico. |
+| [14:33](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=873s) | **Multimodalidad y correlaciones entre modalidades** | Se explica por qué entrenar modelos unificados con varias modalidades (por ejemplo, colisión y sonido) mejora la comprensión física frente a modelos unimodales. |
+| [18:40](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=1120s) | **Arranque de Black Forest Labs** | El equipo decide atacar un frente concreto, un modelo de imagen 10 veces mejor que el resto, aprovechando su experiencia previa en generación unimodal. |
+| [21:21](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=1281s) | **Pipeline de Flux 1: pre, mid y post-training** | Se describen las etapas de preentrenamiento con texto e imagen, mid-training con mayor resolución y post-training con distillation y alineación. |
+| [23:23](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=1403s) | **Feedback de usuarios y consistencia de personajes** | Se muestra cómo el uso real con LoRA llevó a crear un modelo de edición (Context) y por qué la industria consideraba imposible la consistencia de personajes. |
+| [27:02](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=1622s) | **Respuesta a la competencia y liderazgo sostenido** | Tras el lanzamiento de la imagen de ChatGPT, el equipo analizó datos, reorganizó el staff en 24 horas y lanzó Context en 60 días, con un impacto fuerte en ingresos y en la alianza con Meta. |
+| [30:37](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=1837s) | **Próximos frentes: physical AI y computer use** | Se plantea la combinación de video, audio e imagen para robótica, uso de computadoras y world modeling, además de la generación de contenido. |
+| [32:07](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=1927s) | **Action prediction y post-training con interacción física** | Se explica cómo condicionar el modelo a acciones y conectarlo a un robot para generar datos de interacción que retroalimentan el entrenamiento. |
+| [35:48](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=2148s) | **Verificabilidad: física vs preferencia estética** | Se compara la verificación automática en tareas físicas con la evaluación de estética y consistencia, que depende de juicios humanos variables. |
+| [38:23](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=2303s) | **Open weights, personalización y modelos cerrados** | Se argumenta que los pesos abiertos permiten personalizar el modelo para distintas audiencias y culturas, mientras que los modelos cerrados sirven cuando la distribución de preferencias es estrecha. |
+| [41:29](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=2489s) | **Self-Flow y razonamiento multimodal** | Se presenta Self-Flow como una forma de alinear representaciones de modelos generativos multimodales con objetivos de representation learning, superando la limitación de los enfoques unimodales. |
+| [44:06](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=2646s) | **Privacidad, filtros de contenido y AI Act** | Se explican los filtros de contenido de la API, el cumplimiento del AI Act europeo y el borrado de datos personales a pedido del usuario. |
+| [46:11](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=2771s) | **Guardrails iguales para todos los clientes** | Se aclara que las salvaguardas se aplican a todos por igual, aunque eso implique perder ingresos con clientes que pidan quitarlas. |
+| [47:44](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=2864s) | **Cultura de equipo y retención** | Se destaca una cultura que debate y disiente antes de comprometerse, con muy pocas salidas de personal desde la fundación. |
+| [48:48](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=2928s) | **Etiquetado de datos según la etapa de entrenamiento** | Se explica que en preentrenamiento se usan etiquetas automáticas sobre datos ruidosos, mientras que en las etapas finales se incorporan anotaciones humanas de alta calidad. |
+| [50:20](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=3020s) | **Diffusion vs modelos autorregresivos** | Se comparan la iteración en la dimensión temporal de difusión con la iteración token por token, sus diferencias de eficiencia en entrenamiento e inferencia, y un problema de investigación abierto. |
+| [53:56](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=3236s) | **Adversarial distillation y familia Flux** | Se explica cómo la distillation reduce los pasos de muestreo y cómo las variantes schnell, dev y pro permitieron un modelo abierto, uno de licencia comercial y otro detrás de API. |
+| [57:01](https://www.youtube.com/watch?v=CBaLU0dDEY8&t=3421s) | **Inteligencia espacial: 3D explícito vs aprendizaje desde video** | Andy y Ansh debaten si las representaciones 3D explícitas son necesarias o si basta aprender implícitamente desde video, con la experiencia fallida de Ubiquity 6 como contexto. |

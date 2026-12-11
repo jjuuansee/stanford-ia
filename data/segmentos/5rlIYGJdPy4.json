@@ -1,0 +1,149 @@
+{
+ "resumen": "La clase presenta arc consistency y el algoritmo AC-3 para podar dominios en backtracking search sobre CSPs. Muestra con ejemplos (dos variables y el mapa de Australia) cómo la propagación de restricciones reduce dominios más que forward checking. Cierra señalando que AC-3 solo detecta inconsistencias locales y no reemplaza la búsqueda exhaustiva.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Backtracking search",
+  "Arc consistency",
+  "AC-3",
+  "Forward checking",
+  "Poda de dominios (domain pruning)",
+  "Heurísticas MCV y LCV",
+  "Lookahead",
+  "Propagación de restricciones",
+  "Factores y scope",
+  "Limitaciones de consistencia local"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del algoritmo de backtracking search",
+   "detalle": "Se recuerda la estructura recursiva de backtracking con asignación parcial, caso base y orden de valores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Heurísticas MCV, LCV y forward checking",
+   "detalle": "Se repasan las heurísticas para elegir variables y ordenar valores, y el lookahead de un paso de forward checking.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 101,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Ejemplo de arc consistency con dos variables",
+   "detalle": "Con X1 y Xj relacionadas por suma igual a 4, se elimina valores de X1 que no tienen soporte en el dominio de Xj.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 133,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Definición formal de arc consistency",
+   "detalle": "Se define formalmente que Xi es arc consistent respecto de Xj si cada valor tiene algún valor de soporte en Xj según los factores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 229,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Aplicación de AC-3 en el mapa de Australia",
+   "detalle": "Se asigna WA a rojo y se aplica arc consistency a sus vecinos NT y SA, eliminando el rojo de ambos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 327,
+   "fin_s": 393
+  },
+  {
+   "inicio": "06:33",
+   "tema": "Propagación en cascada tras asignar NT",
+   "detalle": "Asignar NT a verde dispara la revisión de vecinos de SA, Q y NSW, eliminando colores en cadena.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 393,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Dominios reducidos a un solo valor",
+   "detalle": "Tras la propagación, cada dominio queda con un único valor, lo que resuelve el problema sin seguir recursionando.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 455,
+   "fin_s": 489
+  },
+  {
+   "inicio": "08:09",
+   "tema": "Cómo AC-3 generaliza forward checking",
+   "detalle": "Forward checking aplica arc consistency solo a los vecinos de la variable asignada, mientras que AC-3 propaga esa revisión iterativamente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 489,
+   "fin_s": 553
+  },
+  {
+   "inicio": "09:13",
+   "tema": "Algoritmo AC-3 con conjunto de trabajo",
+   "detalle": "Se describe el pseudocódigo con un conjunto S de variables pendientes que se actualiza cuando cambia un dominio.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 553,
+   "fin_s": 615
+  },
+  {
+   "inicio": "10:15",
+   "tema": "Revisitas de variables y complejidad polinomial",
+   "detalle": "Una variable puede procesarse varias veces por propagación, pero el algoritmo corre en tiempo polinomial.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 615,
+   "fin_s": 647
+  },
+  {
+   "inicio": "10:47",
+   "tema": "AC-3 no reemplaza la búsqueda exhaustiva",
+   "detalle": "Se aclara que resolver un CSP en general requiere tiempo exponencial, y AC-3 no hace backtracking por sí mismo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 647,
+   "fin_s": 680
+  },
+  {
+   "inicio": "11:20",
+   "tema": "Contraejemplo: tres variables con dos colores",
+   "detalle": "Un mini Australia con tres variables y dos colores no tiene solución, pero AC-3 no detecta el problema porque cada par es localmente consistente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 680,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Por qué la consistencia local tiene límites",
+   "detalle": "La arc consistency mira solo configuraciones locales, así que detecta errores obvios pero no problemas profundos del grafo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 741,
+   "fin_s": 773
+  },
+  {
+   "inicio": "12:53",
+   "tema": "Resumen: forward checking frente a AC-3",
+   "detalle": "Forward checking aplica consistencia a los vecinos directos, mientras que AC-3 la lleva hasta converger en todo el grafo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 773,
+   "fin_s": 807
+  },
+  {
+   "inicio": "13:27",
+   "tema": "Uso del lookahead en backtracking y heurísticas",
+   "detalle": "Los dominios podados permiten detectar inconsistencias temprano y alimentan heurísticas como MCV y LCV, evitando explorar combinaciones inútiles.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 807,
+   "fin_s": 838
+  },
+  {
+   "inicio": "13:58",
+   "tema": "Cierre del módulo",
+   "detalle": "El docente da por terminada la clase sobre arc consistency y AC-3.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 838,
+   "fin_s": 850
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

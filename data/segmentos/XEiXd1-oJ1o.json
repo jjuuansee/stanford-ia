@@ -1,0 +1,162 @@
+{
+ "resumen": "La charla de Daniel Brown presenta cómo aprender funciones de recompensa a partir de input humano, incluyendo demostraciones rankeadas, para que los sistemas de IA se comporten como las personas quieren. Explica cómo estimar la incertidumbre sobre esas recompensas, cómo ser robusto frente a ella con enfoques de riesgo como CVaR y BROIL, y cómo pedir ayuda de forma activa en robots reales. Cierra con direcciones futuras y una ronda de preguntas del público.",
+ "temas": [
+  "Interacción humano-IA",
+  "Aprendizaje por refuerzo y control",
+  "Seguridad, interpretabilidad y robustez",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "value alignment",
+  "inverse reinforcement learning",
+  "behavioral cloning",
+  "T-REX (trajectory-ranked reward extrapolation)",
+  "Bayesian REX",
+  "posterior sobre funciones de recompensa",
+  "reward hacking",
+  "CVaR (conditional value at risk)",
+  "BROIL (Bayesian robust optimization for imitation learning)",
+  "ThriftyDAgger",
+  "interactive imitation learning",
+  "MCMC"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: IA en el mundo real y objetivos mal definidos",
+   "detalle": "Se plantea que los sistemas de IA y robots ya interactúan con personas, y que objetivos que parecen simples como clasificar o agarrar objetos son difíciles de especificar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Robustez, value alignment y plan de la charla",
+   "detalle": "Se define robustez como comportamiento aceptable ante incertidumbre y se presentan los tres desafíos: estimar incertidumbre, ser robusto a ella y reducirla con consultas activas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 260,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Reward engineering e inverse reinforcement learning",
+   "detalle": "Se explica que escribir funciones de recompensa es difícil, que mostrar suele ser más fácil que describir, y que inverse RL busca la recompensa que explica el comportamiento humano.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 446,
+   "fin_s": 538
+  },
+  {
+   "inicio": "08:58",
+   "tema": "Behavioral cloning y sus límites en asistencia física",
+   "detalle": "Se muestra con un ejemplo de alimentación asistida que copiar movimientos falla cuando la situación cambia, mientras que aprender una recompensa permite generalizar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 538,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "T-REX: aprender recompensas desde demostraciones rankeadas",
+   "detalle": "Se presenta T-REX, que convierte el aprendizaje de recompensas en un problema de clasificación supervisada sobre pares de trayectorias y permite superar al demostrador.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 631,
+   "fin_s": 974
+  },
+  {
+   "inicio": "16:14",
+   "tema": "Reward hacking y necesidad de modelar incertidumbre",
+   "detalle": "Se muestran casos de Ms. Pac-Man y un juego espacial donde el agente explota correlaciones espurias, lo que motiva pasar de una estimación puntual a una distribución posterior sobre recompensas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 974,
+   "fin_s": 1066
+  },
+  {
+   "inicio": "17:46",
+   "tema": "Bayes para aprender recompensas: posterior y likelihood",
+   "detalle": "Se introduce el enfoque bayesiano para inferir la distribución posterior de funciones de recompensa y se explica por qué el cálculo de la likelihood basada en Q-values es intratable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1066,
+   "fin_s": 1159
+  },
+  {
+   "inicio": "19:19",
+   "tema": "Bayesian REX: embeddings latentes y likelihood por preferencias",
+   "detalle": "Se propone preentrenar un espacio latente de baja dimensión con pérdidas auxiliares y usar una likelihood basada en preferencias y productos punto para evitar correr RL en cada evaluación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1159,
+   "fin_s": 1377
+  },
+  {
+   "inicio": "22:57",
+   "tema": "Muestreo MCMC rápido y resultados en Atari",
+   "detalle": "Se muestra que se generan miles de muestras de recompensas en minutos en una laptop, y que el método supera a behavioral cloning, GAIL y T-REX en Atari.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1377,
+   "fin_s": 1594
+  },
+  {
+   "inicio": "26:34",
+   "tema": "Riesgo y robustez: CVaR y BROIL",
+   "detalle": "Se argumenta que conviene optimizar el peor caso y no sólo el valor esperado, usando conditional value at risk para optimizar el desempeño frente a una distribución de recompensas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1594,
+   "fin_s": 1875
+  },
+  {
+   "inicio": "31:15",
+   "tema": "Robustez multiobjetivo y alineación con varias personas",
+   "detalle": "En el juego Atari Boxing, BROIL supera a los demás métodos al balancear objetivos en conflicto, y se propone extenderlo a preferencias de múltiples personas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1875,
+   "fin_s": 1966
+  },
+  {
+   "inicio": "32:46",
+   "tema": "Pedir ayuda: ThriftyDAgger y estados novedosos o riesgosos",
+   "detalle": "Se describe un método que pide intervención humana cuando el estado es novedoso o de alto riesgo, y se muestra su ejecución en una tarea de inserción de arandela.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1966,
+   "fin_s": 2338
+  },
+  {
+   "inicio": "38:58",
+   "tema": "Escalado a manipulación deformable con consultas activas",
+   "detalle": "Se muestra una tarea larga de anudado de cuerda con un robot quirúrgico, donde las consultas activas logran ejecuciones autónomas que el behavioral cloning no logra.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2338,
+   "fin_s": 2401
+  },
+  {
+   "inicio": "40:01",
+   "tema": "Estudio de usuario: carga del supervisor en flotas de robots",
+   "detalle": "Se presentan resultados de un experimento con 10 personas que supervisan tres robots, donde ThriftyDAgger reduce intervenciones, frustración y demanda mental.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2401,
+   "fin_s": 2589
+  },
+  {
+   "inicio": "43:09",
+   "tema": "Direcciones futuras: incertidumbre y feedback multimodal",
+   "detalle": "Se propone modelar incertidumbre sobre dinámicas, objetos y racionalidad humana, y combinar lenguaje, correcciones, gestos y mirada como fuentes de feedback.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2589,
+   "fin_s": 2681
+  },
+  {
+   "inicio": "44:41",
+   "tema": "Interpretabilidad, machine teaching y verificación de alineación",
+   "detalle": "Se muestran técnicas para ver qué aprendió una red en Atari y se propone diseñar demostraciones informativas y tests para verificar la alineación de sistemas de IA.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2681,
+   "fin_s": 2930
+  },
+  {
+   "inicio": "48:50",
+   "tema": "Preguntas del público: demostraciones, riesgo y terceros",
+   "detalle": "Se discute cómo superar al demostrador, cómo se usan demostraciones pedagógicas y rankings, cómo calibrar la aversión al riesgo y cómo evitar daños a terceros con recompensas en conflicto.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2930,
+   "fin_s": 3642
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

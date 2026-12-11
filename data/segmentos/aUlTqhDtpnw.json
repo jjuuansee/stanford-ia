@@ -1,0 +1,146 @@
+{
+ "resumen": "El video extiende el análisis discriminante gaussiano de una variable a varias: muestra la densidad gaussiana multivariada, la función discriminante lineal, las fronteras de decisión y cómo estimarlas. Después aplica el método al dataset Iris de Fisher, convierte las funciones discriminantes en probabilidades y evalúa un clasificador de crédito con matriz de confusión, umbral y curva ROC.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Gaussiana multivariada",
+  "Matriz de covarianza",
+  "Análisis discriminante lineal (LDA)",
+  "Función discriminante lineal",
+  "Frontera de decisión de Bayes",
+  "Dataset Iris de Fisher",
+  "Centroides y subespacio discriminante",
+  "Probabilidad a posteriori",
+  "Matriz de confusión",
+  "Null rate",
+  "Falsos positivos y falsos negativos",
+  "Umbral de clasificación",
+  "Curva ROC y AUC"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Gaussianas multivariadas con dos variables",
+   "detalle": "Se presenta la densidad gaussiana con dos variables y cómo la correlación cambia la forma de la campana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Fórmula de la densidad y matriz de covarianza",
+   "detalle": "Se introduce la fórmula general de la densidad multivariada y el rol de la matriz de covarianza como generalización de la versión univariada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 63,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Función discriminante lineal en x",
+   "detalle": "Se muestra que la función discriminante, aunque parezca compleja, es lineal en x, y que se calcula una por clase eligiendo la mayor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 93,
+   "fin_s": 189
+  },
+  {
+   "inicio": "03:09",
+   "tema": "Contornos de densidad y fronteras de decisión",
+   "detalle": "Se dibujan contornos de densidad para tres clases y las fronteras de decisión de Bayes, que son las verdaderas cuando se conocen las densidades.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 189,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Estimación de parámetros y fronteras estimadas",
+   "detalle": "Se estiman medias y covarianzas a partir de los datos y se compara la frontera estimada con la real, que resulta muy parecida incluso con pocos puntos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 286,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Dataset Iris de Fisher",
+   "detalle": "Se presenta el dataset Iris con tres especies y cuatro variables morfológicas, usado por Fisher en su primera descripción del LDA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 317,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Visualización discriminante en dos dimensiones",
+   "detalle": "Se muestra cómo el LDA produce variables discriminantes que son combinaciones lineales de las originales y permiten un gráfico 2D con buena separación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 412,
+   "fin_s": 474
+  },
+  {
+   "inicio": "07:54",
+   "tema": "Centroides, distancia y subespacio de baja dimensión",
+   "detalle": "Se explica que el LDA clasifica midiendo distancia a los centroides teniendo en cuenta la covarianza, y que esos centroides viven en un subespacio de menor dimensión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 474,
+   "fin_s": 535
+  },
+  {
+   "inicio": "08:55",
+   "tema": "Límites del método con muchas variables",
+   "detalle": "Se advierte que con miles de features la matriz de covarianza se vuelve enorme y el análisis necesita modificaciones, que se verán más adelante en el curso.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 535,
+   "fin_s": 596
+  },
+  {
+   "inicio": "09:56",
+   "tema": "Probabilidades a partir de funciones discriminantes",
+   "detalle": "Se muestra que las mismas simplificaciones valen para las probabilidades, por lo que el LDA da clasificación y probabilidades, con umbral 0.5 como en regresión logística.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 596,
+   "fin_s": 661
+  },
+  {
+   "inicio": "11:01",
+   "tema": "Matriz de confusión en datos de crédito",
+   "detalle": "Se analiza un ejemplo de default de crédito con 10.000 muestras y se interpreta la matriz de confusión, con 2.75% de error, advirtiendo que es error de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 661,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Null rate y errores asimétricos",
+   "detalle": "Se compara el error con la regla naive del null rate (3.33%) y se muestra que los errores están muy desbalanceados entre las clases.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 759,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Umbral de decisión y balance entre FP y FN",
+   "detalle": "Se definen falso positivo y falso negativo, y se muestra cómo bajar el umbral de probabilidad cambia el balance de errores según el caso, como en screening.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 822,
+   "fin_s": 980
+  },
+  {
+   "inicio": "16:20",
+   "tema": "Curva ROC",
+   "detalle": "Se presenta la curva ROC como forma de resumir el comportamiento del clasificador para todos los umbrales, comparándola con la línea de no información.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 980,
+   "fin_s": 1014
+  },
+  {
+   "inicio": "16:54",
+   "tema": "Comparación de clasificadores y AUC",
+   "detalle": "Se explica que se comparan clasificadores mirando qué tan arriba a la izquierda queda su curva ROC, y que el área bajo la curva (AUC) resume ese criterio, siendo mayor mejor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1014,
+   "fin_s": 1063
+  }
+ ],
+ "modelo": "haiku"
+}

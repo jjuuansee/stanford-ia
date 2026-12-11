@@ -1,0 +1,114 @@
+{
+ "resumen": "Bill MacCartney analiza un modelo lineal de extracción de relaciones (relation extraction) con features de bag of words, abriéndolo para ver qué aprendió mediante los pesos, las predicciones sobre nuevas triples y el error analysis. Muestra patrones engañosos del corpus, como listas geográficas, casi duplicados y la ambigüedad del apóstrofe s. Cierra con ideas para mejorar las features y el tipo de modelo en la tarea y el bake off.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Relation extraction",
+  "Bag of words featurizer",
+  "Regresión logística",
+  "Pesos de features positivos y negativos",
+  "Inspección de pesos del modelo",
+  "Descubrimiento de nuevas triples",
+  "Probabilidad asignada por el modelo",
+  "Error analysis",
+  "Near duplicates en el corpus",
+  "Ambigüedad del apóstrofe s",
+  "Word embeddings (GloVe)",
+  "LSTM y BERT"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Inspección de pesos por relación",
+   "detalle": "Se abre el modelo mirando los pesos de las features y se explican ejemplos como author, film performance y adjoins, con el caso de las listas geográficas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Método para descubrir nuevas triples",
+   "detalle": "Se explica cómo find_new_relation_instances genera pares candidatos fuera de la KB y los ordena por la probabilidad del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 290,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Resultados malos para la relación adjoins",
+   "detalle": "Las predicciones de adjoins con probabilidad 1.0 son mayormente de contains, y la simetría aparente se debe al featurizador, no a que el modelo entienda la relación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 385,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Resultados para author y capital",
+   "detalle": "Author y capital dan predicciones correctas pero con el orden de los argumentos invertido, porque el bag of words ignora el orden.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 508,
+   "fin_s": 603
+  },
+  {
+   "inicio": "10:03",
+   "tema": "Resultados mixtos para worked_at",
+   "detalle": "Algunas predicciones de worked_at son razonables, como Stan Lee y Marvel Comics, pero la mayoría son absurdas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 603,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Casos Chevrolet-Durant y near duplicates",
+   "detalle": "Los 12 ejemplos del par Lewis Chevrolet y William Durant casi no difieren, y la palabra founder con peso alto empuja la predicción de worked_at.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 636,
+   "fin_s": 763
+  },
+  {
+   "inicio": "12:43",
+   "tema": "Peso de la palabra founder en worked_at",
+   "detalle": "Se inspecciona el peso 2.05 asignado a founder en el modelo de worked_at, que es una de las features más grandes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 763,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "Ambigüedad del apóstrofe s en Homer e Iliad",
+   "detalle": "El apóstrofe s domina el contexto entre Homer e Iliad (51 ocurrencias, peso 0.58) y genera confusión entre author y worked_at.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 859,
+   "fin_s": 1046
+  },
+  {
+   "inicio": "17:26",
+   "tema": "Valor del error analysis y arranque de la tarea",
+   "detalle": "Se destaca el error analysis como parte indispensable del desarrollo y se presenta la tarea y el bake off para mejorar el baseline.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1046,
+   "fin_s": 1079
+  },
+  {
+   "inicio": "17:59",
+   "tema": "Ideas para enriquecer las features",
+   "detalle": "Se proponen word embeddings como GloVe, bag of words direccional, n-gramas, POS tags, WordNet, features sintácticas, tipos de entidad y contexto izquierdo y derecho.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1079,
+   "fin_s": 1142
+  },
+  {
+   "inicio": "19:02",
+   "tema": "Alternativas al modelo lineal",
+   "detalle": "Se mencionan SVM, redes feed-forward, LSTM y BERT como reemplazos de la regresión logística, con la advertencia de que hay poco dato de entrenamiento para BERT.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1142,
+   "fin_s": 1223
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

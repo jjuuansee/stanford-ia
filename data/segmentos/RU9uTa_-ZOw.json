@@ -1,0 +1,96 @@
+{
+ "resumen": "La clase generaliza las graph neural networks (GNNs) y formaliza los deep graph encoders, mostrando el espacio de diseño de estas arquitecturas. Repasa cómo el vecindario de cada nodo define un computation graph y desglosa las cinco decisiones de diseño: capa (mensaje y agregación), conectividad entre capas, augmentation del grafo y objetivos de aprendizaje.",
+ "temas": [
+  "Grafos y GNNs",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "deep graph encoder",
+  "graph neural networks (GNNs)",
+  "computation graph",
+  "message passing",
+  "agregación de mensajes",
+  "transformación de mensajes",
+  "GCN, GraphSAGE y GAT",
+  "conectividad entre capas y skip connections",
+  "feature augmentation",
+  "manipulación de la estructura del grafo",
+  "aprendizaje supervisado vs. no supervisado",
+  "espacio de diseño de GNNs"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivo: formalizar los deep graph encoders",
+   "detalle": "Se presenta la idea de la clase, que es generalizar y formalizar matemáticamente las GNNs y mostrar la variedad de decisiones de diseño.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Del grafo de entrada a las predicciones",
+   "detalle": "Un encoder de grafos recibe el grafo, aplica transformaciones no lineales en una red profunda y produce predicciones a nivel de nodo, subgrafo o pares de nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 36,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Recap: computation graph según el vecindario",
+   "detalle": "El vecindario de red de un nodo define su computation graph, por donde viajan los mensajes de los vecinos hasta el nodo central para que haga la predicción.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 67,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Cada nodo tiene su propia red neuronal",
+   "detalle": "Como cada nodo tiene un vecindario distinto, cada uno termina con una arquitectura de red neuronal con forma diferente, con el ejemplo del nodo B que agrega info de A y C.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 164,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Mensaje y agregación dentro de una capa",
+   "detalle": "Una capa de GNN se compone de transformar los mensajes de los vecinos y agregarlos, y las arquitecturas como GCN, GraphSAGE o GAT se diferencian en cómo definen esas dos operaciones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 195,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Conectividad entre capas: stacking y skip connections",
+   "detalle": "Se analiza cómo apilar las capas de una GNN de forma secuencial o con skip connections al combinar la capa 1 con la capa 2.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 226,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Diseño del computation graph: augmentation del grafo",
+   "detalle": "Se decide si el grafo de entrada es igual al computation graph o si conviene aplicar feature augmentation o manipulación de la estructura del grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 256,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Objetivos de aprendizaje y tipos de tarea",
+   "detalle": "Se discute cómo entrenar la GNN con objetivos supervisados o no supervisados, y con tareas de predicción a nivel de nodo, arista o grafo completo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 287,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Resumen de las cinco piezas del diseño",
+   "detalle": "Se recapitulan las cinco áreas del espacio de diseño (capa, conectividad entre capas, manipulación del grafo, feature augmentation y objetivos de aprendizaje), que se desarrollarán en detalle en las próximas clases.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 318,
+   "fin_s": 351
+  }
+ ],
+ "modelo": "haiku"
+}

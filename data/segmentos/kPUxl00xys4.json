@@ -1,0 +1,161 @@
+{
+ "resumen": "Charla de Dennis Abts, arquitecto jefe de Groq, sobre el procesador Tensor Streaming (TSP) y su arquitectura de chip y sistema, pensada para unir IA y HPC. Explica el enfoque determinístico, software-defined, con compilador omnisciente, memoria SRAM explícita, redes direccionadas por software y una topología Dragonfly, junto con una sesión de preguntas sobre virtualización, precio, seguridad, consumo y compilación.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Tensor Streaming Processor (TSP)",
+  "Dataflow",
+  "Determinismo",
+  "Stream registers",
+  "SRAM explícita",
+  "Compilador de scheduling",
+  "Super lane",
+  "MXM y SXM",
+  "Topología Dragonfly",
+  "Red software-scheduled",
+  "Forward error correction",
+  "Energy proportionality"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y de la charla",
+   "detalle": "Introducción del evento, del orador Dennis Abts (arquitecto jefe de Groq) y del objetivo de repasar los papers de ISCA 2020 y el próximo sobre arquitectura de sistema.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Qué es Groq y su enfoque de producto",
+   "detalle": "Descripción de la empresa, su tamaño, sus oficinas y su cultura remota, junto con el planteo de que la arquitectura de computadoras vive un renacimiento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 229,
+   "fin_s": 324
+  },
+  {
+   "inicio": "05:24",
+   "tema": "Dataflow histórico y ideas de arquitecturas antiguas",
+   "detalle": "Repaso de las máquinas dataflow de los 80 (como la J-Machine), de la ejecución por disparo de operadores y del paralelismo a nivel de instrucción en grafos de cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 324,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Software-defined hardware y control del ISA",
+   "detalle": "Se explica por qué el ISA expone el hardware en lugar de abstraerlo, con ejecución estática y determinística, sin caches, sin out-of-order y sin arbitraje.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 637,
+   "fin_s": 987
+  },
+  {
+   "inicio": "16:27",
+   "tema": "Stream registers y pipeline bidimensional",
+   "detalle": "Se describe el modelo productor-consumidor con registros de stream que fluyen este-oeste, y la ejecución de instrucciones de sur a norte en un pipeline 2D.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 987,
+   "fin_s": 1153
+  },
+  {
+   "inicio": "19:13",
+   "tema": "Jerarquía de memoria SRAM y unidades funcionales",
+   "detalle": "Memoria SRAM plana de 220 MB gestionada explícitamente, con bancos de concurrencia, y desagregación de las unidades MXM, VXM, SXM y de memoria con sus instrucciones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1153,
+   "fin_s": 1778
+  },
+  {
+   "inicio": "29:38",
+   "tema": "Tipos de datos, energía y SIMD de 320 elementos",
+   "detalle": "Se analiza el costo energético de operar con int8, FP16 y FP32, y cómo el modelo SIMD de 320 elementos amortiza el control.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1778,
+   "fin_s": 2314
+  },
+  {
+   "inicio": "38:34",
+   "tema": "Sincronización on-chip e instrucciones de control",
+   "detalle": "Instrucciones sync y notify para alinear las 144 unidades de instrucciones, y el uso de dead reckoning para conocer la ubicación de cada dato.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2314,
+   "fin_s": 2405
+  },
+  {
+   "inicio": "40:05",
+   "tema": "Arquitectura de superlane y vector processors",
+   "detalle": "Descripción de la superlane de 320 carriles, de los 16 procesadores vectoriales por carril y del mapeo de operaciones a las unidades ALU mediante streams.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2405,
+   "fin_s": 2596
+  },
+  {
+   "inicio": "43:16",
+   "tema": "Memoria concurrente y pipeline de datos",
+   "detalle": "Organización de la memoria en hemisferios y bancos, relación con los streams y consecuencias de cargar datos que se mueven por el chip.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2596,
+   "fin_s": 2752
+  },
+  {
+   "inicio": "45:52",
+   "tema": "Packaging, topología Dragonfly y red direccionada por software",
+   "detalle": "Se explica el empaquetado de chips en cartas, nodos y racks, la topología Dragonfly con rutas no mínimas y el control de los enlaces por software en lugar de ruteo de paquetes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2752,
+   "fin_s": 3343
+  },
+  {
+   "inicio": "55:43",
+   "tema": "Comunicación sin requests y determinismo de red",
+   "detalle": "Comparación con RDMA: el compilador programa cuándo llegan los datos, eliminando tráfico de requests y locks, y se usa tiempo global para sincronizar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3343,
+   "fin_s": 3499
+  },
+  {
+   "inicio": "58:19",
+   "tema": "Compilador y programación bare metal",
+   "detalle": "Compilador autoscaling y paralelizante, interfaz bare metal, capas de abstracción (assembly, tensor API, librería de redes neuronales) y manejo de excepciones con aritmética saturante.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3499,
+   "fin_s": 3690
+  },
+  {
+   "inicio": "1:01:30",
+   "tema": "Benchmarks: Cholesky, BERT y GEMM",
+   "detalle": "Resultados de factorización Cholesky distribuida, latencia determinística en BERT y sensibilidad del GEMM a tamaños de matriz frente al A100.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3690,
+   "fin_s": 4001
+  },
+  {
+   "inicio": "1:06:41",
+   "tema": "Preguntas: virtualización, precio, seguridad y consumo",
+   "detalle": "Sesión de preguntas sobre virtualización a nivel sistema, precio comparable a GPUs de punta, consumo de 180-200 W típicos y resistencia a ataques de canal lateral.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4001,
+   "fin_s": 4624
+  },
+  {
+   "inicio": "1:17:04",
+   "tema": "Frecuencia de reloj, tecnología y desarrollo con el compilador",
+   "detalle": "Frecuencia de 900 MHz por limitaciones térmicas, nodo de 14 nm, tiempos de compilación de minutos y ciclo de iteración sin hardware real.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4624,
+   "fin_s": 5115
+  },
+  {
+   "inicio": "1:25:15",
+   "tema": "Forward error correction, lenguajes del compilador y próximos chips",
+   "detalle": "Latencia añadida por FEC, compilador escrito en Haskell y C++, y el objetivo de energy proportionality para futuras generaciones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5115,
+   "fin_s": 6353
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

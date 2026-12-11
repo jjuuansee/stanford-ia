@@ -1,0 +1,162 @@
+{
+ "resumen": "Primera clase del curso CS312 \"Deep Learning Alchemy\" de Stanford. Tatsu y Suhas argumentan que la teoría clásica de ML no explica el deep learning real y proponen enseñarlo a fuerza de quizzes de predicción sobre experimentos. Explican la logística del curso (assignments, quizzes, tutorials) y el setup experimental: pretraining de un language model chico, con experimentos de ejemplo y un quiz de muestra.",
+ "temas": [
+  "Fundamentos de ML",
+  "Logística del curso",
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "alchemy",
+  "bias-variance y double descent",
+  "prediction quizzes",
+  "world model del deep learning",
+  "pretraining",
+  "validation loss",
+  "cross-entropy",
+  "learning rate sweep",
+  "residual connections",
+  "prenorm",
+  "scaling laws",
+  "modelo organismo (small LM)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del equipo docente",
+   "detalle": "Los instructores y el staff se presentan y avisan que la clase se graba y se sube a YouTube.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Por qué el deep learning es misterioso",
+   "detalle": "Se muestra que la intuición clásica (bias-variance, double descent, gradient descent en cuadráticas) no describe cómo funciona realmente el deep learning.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 131,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Abrazar la alchemy",
+   "detalle": "Se recuerda la charla de Ali Rahimi y el paper de GLU para justificar un enfoque empírico en lugar de teoría, convergencia o proyectos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 412,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Aprender por quizzes de predicción",
+   "detalle": "Se propone construir un world model del deep learning prediciendo loss y métricas internas, con ejemplo de residual connection extendida.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 570,
+   "fin_s": 693
+  },
+  {
+   "inicio": "11:33",
+   "tema": "Por qué la predicción como pedagogía",
+   "detalle": "Se argumenta que la predicción es la forma de hacer ciencia antes de tener teoría y que el deep learning se trata como una caja negra.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 693,
+   "fin_s": 879
+  },
+  {
+   "inicio": "14:39",
+   "tema": "Assignments y rol de Claude Code",
+   "detalle": "Siete assignments sobre un modelo organismo, con peso 0% en la nota, uso libre de AI, partial credit por citar y preguntas bonus.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 879,
+   "fin_s": 1230
+  },
+  {
+   "inicio": "20:30",
+   "tema": "Estructura y calibración de los quizzes",
+   "detalle": "Quizzes cada 1,5 semanas con preguntas fáciles, medias y difíciles, diffs ejecutables, corrección automática y calibración de dificultad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1230,
+   "fin_s": 1545
+  },
+  {
+   "inicio": "25:45",
+   "tema": "Tutorials, compute y waitlist",
+   "detalle": "Tutorials en grupos chicos (15%), créditos de Modal, política contra uso para investigación y manejo de la waitlist.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1545,
+   "fin_s": 1793
+  },
+  {
+   "inicio": "29:53",
+   "tema": "Para quién es el curso: pros y contras",
+   "detalle": "Se resumen ventajas (intuición, mastery sobre un modelo chico) y desventajas (curso nuevo, preguntas injustas, prerrequisitos como backprop).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1793,
+   "fin_s": 2010
+  },
+  {
+   "inicio": "33:30",
+   "tema": "Pipeline de deep learning y alcance",
+   "detalle": "Se recorre el pipeline tarea-datos-entrenamiento-evaluación-despliegue y se acota la clase al entrenamiento, en particular pretraining.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2010,
+   "fin_s": 2290
+  },
+  {
+   "inicio": "38:10",
+   "tema": "Por qué estudiar pretraining",
+   "detalle": "Validation loss limpio, experimentos a escala chica con scaling laws y entrenamiento desde cero lo hacen ideal para la clase.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2290,
+   "fin_s": 2507
+  },
+  {
+   "inicio": "41:47",
+   "tema": "Setup experimental: objetivo, arquitectura y optimizador",
+   "detalle": "Modelo de 30M parámetros estilo Llama con cross-entropy autoregresiva, gradient descent con learning rate schedule y datos DCLM tokenizados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2507,
+   "fin_s": 2914
+  },
+  {
+   "inicio": "48:34",
+   "tema": "Primer experimento: sweep de learning rate",
+   "detalle": "Se barre el learning rate y se identifica que lo óptimo ronda 3e-3 con loss cercano a 2.93, y se discute cómo transfieren estos hallazgos a escalas mayores.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2914,
+   "fin_s": 3167
+  },
+  {
+   "inicio": "52:47",
+   "tema": "Ejemplo de assignment: ablaciones de arquitectura",
+   "detalle": "Se muestran ablaciones quitando prenorm, residuals, MLP, attention y positional embeddings, y la importancia relativa de cada componente.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3167,
+   "fin_s": 3388
+  },
+  {
+   "inicio": "56:28",
+   "tema": "Exploración de residual connections",
+   "detalle": "Se prueban escalados y ruido gaussiano en la residual con dos learning rates, y se debate cómo decidir cuántos runs hacer y cómo se darán feedback y soluciones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3388,
+   "fin_s": 3737
+  },
+  {
+   "inicio": "1:02:17",
+   "tema": "Quiz de muestra y resultados",
+   "detalle": "Se toma un quiz de práctica y se revelan respuestas: sin prenorm necesita menor learning rate, sin residuals no entrena, y la residual doble no cambia el loss.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3737,
+   "fin_s": 4068
+  },
+  {
+   "inicio": "1:07:48",
+   "tema": "Preguntas finales sobre RoPE y cierre",
+   "detalle": "Se explica que sin positional embeddings el modelo igual entrena porque el masking de attention filtra información posicional.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4068,
+   "fin_s": 4118
+  }
+ ],
+ "modelo": "sonnet"
+}

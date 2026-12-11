@@ -1,0 +1,41 @@
+# Stanford Seminar - Artificial Intelligence: Current and Future Paradigms and Implications
+
+**Videos sueltos de IA** · Clase 81 de 98 · 1 h 14 min · [Ver en YouTube](https://www.youtube.com/watch?v=wJqf17bZQsY)
+
+## Resumen
+
+Charla de Vicarious sobre las fortalezas y límites del deep learning actual, que según el autor funciona como un 'cerebro viejo' de reflejos y patrones sin causalidad ni generalización. Luego analiza las implicancias económicas, sociales y de política (precio de la predicción, filtros burbuja, empleo y automatización) y cierra con preguntas del público sobre cognición animal y datos.
+
+**Temas:** [Teoría del aprendizaje](../../temas/teoria-del-aprendizaje.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md) · [Visión por computadora y CNNs](../../temas/vision-por-computadora-y-cnns.md)
+
+**Conceptos:** deep learning como pattern matching, cerebro viejo vs neocórtex, generalización con pocos datos, datos de entrenamiento masivos, ejemplos adversarios, modelos causales, aprendizaje por refuerzo (Atari, AlphaGo), no free lunch theorem, precio de la predicción, bienes complementarios (datos y cómputo), filtros burbuja y polarización, desempleo tecnológico, robótica y automatización rígida
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=wJqf17bZQsY) | **Presentación de Vicarious y agenda de la charla** | El expositor presenta a su equipo, la financiación de la empresa y el plan de la charla: límites de la IA, implicancias sociales y predicciones. |
+| [01:12](https://www.youtube.com/watch?v=wJqf17bZQsY&t=72s) | **Analogía evolutiva entre inteligencia animal e IA** | Compara la evolución del cerebro viejo basado en estímulo-respuesta con la aparición del neocórtex, que permite razonar sobre causalidad e imaginar. |
+| [02:47](https://www.youtube.com/watch?v=wJqf17bZQsY&t=167s) | **Ejemplos animales de conductas instintivas y sus límites** | Se muestran casos como gansos, patos y ranas para explicar cómo los comportamientos instintivos dan una ilusión de inteligencia sin generalización. |
+| [05:55](https://www.youtube.com/watch?v=wJqf17bZQsY&t=355s) | **Cómo reconoce objetos un sistema de deep learning** | Se explica con dígitos manuscritos e ImageNet que el sistema hace pattern matching contra datos de entrenamiento sin aprender el concepto de objeto. |
+| [08:34](https://www.youtube.com/watch?v=wJqf17bZQsY&t=514s) | **Cajas negras, interpretabilidad y ejemplos adversarios** | Se muestra que los pesos de la red son opacos y que pequeñas perturbaciones o imágenes sin sentido engañan al modelo con alta confianza. |
+| [10:48](https://www.youtube.com/watch?v=wJqf17bZQsY&t=648s) | **Deep reinforcement learning en Atari y su fragilidad** | Se describe cómo DeepMind entrenó un agente con 50 millones de frames y cómo un cambio mínimo de brillo lo descoloca. |
+| [12:57](https://www.youtube.com/watch?v=wJqf17bZQsY&t=777s) | **AlphaGo y la cantidad de partidas necesarias** | Se explica a grandes rasgos cómo AlphaGo aprende de mil millones de tableros y busca jugadas ganadoras, y por qué no transfiere a otros juegos sin reentrenar. |
+| [13:58](https://www.youtube.com/watch?v=wJqf17bZQsY&t=838s) | **Brazos robóticos de agarre de Google X** | Se describe el experimento de 14 brazos con 800.000 intentos y 2,8 millones de imágenes, con fallas del 20 por ciento y poca generalización. |
+| [14:59](https://www.youtube.com/watch?v=wJqf17bZQsY&t=899s) | **Deep learning como regresión a gran escala** | Se argumenta que su fuerza es hacer predicciones muy precisas y estrechas cuando hay muchos datos y cómputo, lo que explica la inversión de las grandes empresas. |
+| [16:00](https://www.youtube.com/watch?v=wJqf17bZQsY&t=960s) | **Impacto económico: la caída en el precio de la predicción** | Se plantea que la IA abarata la predicción, lo que sube el uso y el valor de bienes complementarios como datos, cómputo y ciertas empresas. |
+| [18:01](https://www.youtube.com/watch?v=wJqf17bZQsY&t=1081s) | **Filtros burbuja y polarización social** | Los sistemas que muestran solo lo que gusta generan burbujas y polarización, y el experimento Red Feed Blue Feed ilustra cómo cada lado omite hechos. |
+| [20:07](https://www.youtube.com/watch?v=wJqf17bZQsY&t=1207s) | **Investigación, infraestructura e inmigración en Estados Unidos** | Se critica el gasto en investigación frente a China, la infraestructura deteriorada y la política migratoria que atrajo talento a empresas como Google o Apple. |
+| [21:43](https://www.youtube.com/watch?v=wJqf17bZQsY&t=1303s) | **Debate sobre política industrial y financiamiento de la investigación** | El público discute si la inversión pública debe ser política industrial o ciencia básica, la eficiencia de las agencias y el caso de ARPANET. |
+| [27:08](https://www.youtube.com/watch?v=wJqf17bZQsY&t=1628s) | **Generalización en mamíferos: ballenas, Koko y bebés** | Se presentan ejemplos de ballenas que aplican estrategias nuevas, la gorila Koko y un bebé de 18 meses, para mostrar generalización con pocos datos. |
+| [31:21](https://www.youtube.com/watch?v=wJqf17bZQsY&t=1881s) | **Modelos causales y supuestos físicos para robots** | Se propone que el neocórtex aprende modelos causales, y que el no free lunch theorem justifica incorporar supuestos físicos como la regularidad espacial. |
+| [35:28](https://www.youtube.com/watch?v=wJqf17bZQsY&t=2128s) | **CAPTCHAs y visión inspirada en el neocórtex** | Se muestra cómo un modelo con sesgos del neocórtex resuelve CAPTCHAs con letras superpuestas, algo que rompe a las redes tradicionales que requieren muchos ejemplos. |
+| [39:52](https://www.youtube.com/watch?v=wJqf17bZQsY&t=2392s) | **Planificación causal en Breakout y explosión combinatoria** | Se muestra que el agente de DeepMind falla al final del juego por falta de datos, mientras el modelo causal de Vicarious planifica y se adapta a muros y cambios de reglas. |
+| [45:36](https://www.youtube.com/watch?v=wJqf17bZQsY&t=2736s) | **Robots, costo del trabajo y automatización rígida** | Se compara el costo decreciente de los robots con el salario laboral y se explica por qué la automatización tradicional es frágil frente a cambios menores. |
+| [48:43](https://www.youtube.com/watch?v=wJqf17bZQsY&t=2923s) | **Desempleo tecnológico: argumentos históricos** | Se contrapone la narrativa del apocalipsis laboral con la historia de la imprenta, el teléfono y los cajeros automáticos, que generaron nuevos empleos. |
+| [52:26](https://www.youtube.com/watch?v=wJqf17bZQsY&t=3146s) | **Taxis, Uber y debate sobre el empleo** | Se discute el caso de los taxistas frente a Uber, con gráficos de gasto que el público cuestiona por la normalización y los contraejemplos regionales. |
+| [56:37](https://www.youtube.com/watch?v=wJqf17bZQsY&t=3397s) | **Corporaciones, accionistas y responsabilidad social** | Se debate si las corporaciones deben maximizar el valor para el accionista o servir a la sociedad, con referencias legales de Delaware y California. |
+| [1:02:26](https://www.youtube.com/watch?v=wJqf17bZQsY&t=3746s) | **Escasez de trabajo y tecnologías habilitantes** | Se sostiene que habrá falta de mano de obra en infraestructura y soldadura, y que el punto clave son las tecnologías que abaratan la autonomía. |
+| [1:03:27](https://www.youtube.com/watch?v=wJqf17bZQsY&t=3807s) | **Preguntas: aprendizaje innato en insectos y caballos** | Se discute si los insectos y los caballos aprenden poco o nada al nacer, y el expositor reconoce que el aprendizaje sigue siendo importante. |
+| [1:07:03](https://www.youtube.com/watch?v=wJqf17bZQsY&t=4023s) | **Mielinización, datos de entrenamiento y cognición de aves** | Se estima que un niño procesa terabytes de datos hasta los tres años, se menciona la mielinización y se compara la corteza de las aves con la de los mamíferos. |
+| [1:09:08](https://www.youtube.com/watch?v=wJqf17bZQsY&t=4148s) | **Razonamiento conceptual y revisión del gráfico de taxis** | Se distingue la conducta práctica de la explicación conceptual y luego el público cuestiona la normalización del gráfico y los datos de Nueva Gales del Sur. |

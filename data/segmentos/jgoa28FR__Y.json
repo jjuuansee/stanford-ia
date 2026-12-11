@@ -1,0 +1,88 @@
+{
+ "resumen": "Charla sobre cross-validation mal aplicada en problemas con muchos predictores. El profesor muestra que filtrar predictores antes de validar (sin incluir ese paso dentro del CV) produce errores de test falsamente bajos, y explica la forma correcta: definir los folds antes de cualquier filtrado o ajuste. Cierra con un caso real de una tesis de ingeniería en Stanford y anticipa el tema del bootstrap.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "cross-validation",
+  "error de test",
+  "sesgo por selección de predictores",
+  "filtrado por correlación",
+  "data leakage",
+  "alta dimensionalidad (p >> n)",
+  "folds",
+  "clasificación binaria",
+  "logit",
+  "genómica y SNPs",
+  "bootstrap"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al error común con cross-validation",
+   "detalle": "Se recuerda la utilidad de cross-validation para estimar el error de test y elegir la complejidad del modelo, y se anuncia que se verá una forma incorrecta de usarla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Experimento mental con 5000 predictores",
+   "detalle": "Se plantea un clasificador que filtra los 100 predictores con mayor correlación con la clase antes de ajustar un logit con 50 muestras.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 31,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Por qué ignorar el filtrado en el CV es un error",
+   "detalle": "El filtrado ya usó las etiquetas de todas las muestras, así que tratarlo como si no existiera sesga la validación y da un error casi nulo aun con predictores sin relación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 126,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Efecto de elegir los mejores entre millones",
+   "detalle": "Con 5 millones de predictores sin correlación real, la selección de los mejores produce predictores que parecen muy útiles y engañan al cross-validation.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 220,
+   "fin_s": 282
+  },
+  {
+   "inicio": "04:42",
+   "tema": "Casos reales en genómica y su sesgo",
+   "detalle": "Se menciona que el filtrado previo es común en estudios genómicos y publicaciones, y se propone simularlo en R para verificar el sesgo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 282,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Forma incorrecta vs. forma correcta de validar",
+   "detalle": "Se describe el error de filtrar con toda la muestra y luego aplicar CV, y la alternativa de definir los folds antes de cualquier filtrado o ajuste.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 344,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Anécdota de una tesis doctoral en Stanford",
+   "detalle": "Un estudiante con 100.000 predictores de SNPs reportó 35% de error por aplicar CV mal; tras rehacerlo el error real fue de 50%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 439,
+   "fin_s": 565
+  },
+  {
+   "inicio": "09:25",
+   "tema": "Advertencia final y cierre de la sección",
+   "detalle": "Se enfatiza que este error sigue apareciendo en papers y se cierra el tema anunciando el bootstrap como próxima idea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 565,
+   "fin_s": 608
+  }
+ ],
+ "modelo": "haiku"
+}

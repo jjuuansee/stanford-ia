@@ -1,0 +1,122 @@
+{
+ "resumen": "La clase presenta una introducción rápida al deep learning: el aprendizaje supervisado planteado como un problema de optimización, con funciones de pérdida como L2 y cross entropy, y el entrenamiento mediante gradient descent y SGD. Explica cómo se calculan los gradientes con backpropagation y la regla de la cadena, y por qué hacen falta las no linealidades para construir un perceptrón multicapa, como base para estudiar graph neural networks en las próximas clases.",
+ "temas": [
+  "Fundamentos de ML",
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "aprendizaje supervisado como optimización",
+  "función de pérdida (loss)",
+  "L2 loss",
+  "cross entropy",
+  "one-hot encoding",
+  "softmax",
+  "gradient descent",
+  "learning rate",
+  "stochastic gradient descent (SGD)",
+  "minibatch, iteración y epoch",
+  "backpropagation y regla de la cadena",
+  "perceptrón multicapa y no linealidades"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase: deep learning y GNNs",
+   "detalle": "Se anuncian los tres temas de la clase: bases de redes neuronales, deep learning para grafos y las arquitecturas GCN y GraphSAGE.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Aprendizaje supervisado como problema de optimización",
+   "detalle": "Se define el aprendizaje supervisado como encontrar una función f que mapee entradas x (vectores, secuencias, imágenes, grafos o nodos) a etiquetas y.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 64,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Parámetros del modelo y pérdida L2 para regresión",
+   "detalle": "Se explica que f está parametrizada por Theta, que la pérdida mide la discrepancia entre predicción y valor real, y se ejemplifica con la L2 loss en regresión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 126,
+   "fin_s": 281
+  },
+  {
+   "inicio": "04:41",
+   "tema": "Cross entropy, one-hot encoding y pérdida total",
+   "detalle": "Se muestra la clasificación multiclase con one-hot encoding, softmax y cross entropy, y cómo la pérdida total suma las pérdidas de todos los ejemplos de entrenamiento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 281,
+   "fin_s": 500
+  },
+  {
+   "inicio": "08:20",
+   "tema": "Gradient descent: gradiente y dirección de descenso",
+   "detalle": "Se explica que el gradiente indica la dirección de mayor crecimiento de la pérdida, por lo que se actualizan los parámetros en sentido opuesto, controlados por el learning rate.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 500,
+   "fin_s": 756
+  },
+  {
+   "inicio": "12:36",
+   "tema": "Criterio de parada y costo del gradiente completo",
+   "detalle": "Se discute parar el entrenamiento cuando deja de mejorar el validation set y por qué calcular el gradiente exacto exige recorrer todo el dataset, algo costoso con datos masivos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 756,
+   "fin_s": 881
+  },
+  {
+   "inicio": "14:41",
+   "tema": "SGD, minibatch, iteración y epoch",
+   "detalle": "Se introduce SGD con minibatches como estimador insesgado del gradiente completo y se definen batch size, iteración y epoch con un ejemplo numérico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 881,
+   "fin_s": 1012
+  },
+  {
+   "inicio": "16:52",
+   "tema": "Del cálculo manual de gradientes a backpropagation",
+   "detalle": "Se contrasta el cálculo de gradientes a mano con los frameworks de deep learning, que los calculan automáticamente usando backpropagation.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1012,
+   "fin_s": 1138
+  },
+  {
+   "inicio": "18:58",
+   "tema": "Gradientes de modelos lineales: vectores y matrices",
+   "detalle": "Se derivan los gradientes de f = Wx con W como vector (salida escalar) o como matriz de pesos (salida vectorial), trabajando las derivadas componente por componente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1138,
+   "fin_s": 1265
+  },
+  {
+   "inicio": "21:05",
+   "tema": "Regla de la cadena y backpropagation en dos capas",
+   "detalle": "Se aplica la regla de la cadena a una red lineal de dos capas, haciendo forward pass y luego backward pass para obtener los gradientes respecto de W1 y W2.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1265,
+   "fin_s": 1543
+  },
+  {
+   "inicio": "25:43",
+   "tema": "No linealidades y perceptrón multicapa (MLP)",
+   "detalle": "Se muestra que componer capas lineales no gana expresividad, y que al agregar ReLU o sigmoid se obtiene un MLP capaz de modelar funciones más complejas, optimizado con SGD.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1543,
+   "fin_s": 1700
+  },
+  {
+   "inicio": "28:20",
+   "tema": "Resumen del pipeline de entrenamiento y transición a GNNs",
+   "detalle": "Se resume el ciclo: minibatch, forward pass, cálculo de la pérdida, backward pass y actualización con SGD, y se anuncia que la siguiente parte trata sobre graph neural networks.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1700,
+   "fin_s": 1771
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

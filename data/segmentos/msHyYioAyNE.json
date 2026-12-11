@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase introductoria de CS336 sobre los primitivos de PyTorch y el resource accounting (memoria y cómputo) para entrenar modelos. Se recorren tensores, tipos de punto flotante, FLOPs, MFU, el costo de forward y backward (6 × parámetros × tokens), inicialización, optimizadores, training loop y mixed precision, con cálculos de servilleta.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "napkin math",
+  "FLOPs",
+  "MFU",
+  "float32 / bf16 / FP8",
+  "tensors y strides",
+  "einops / einsum",
+  "backward pass (4× params)",
+  "inicialización Xavier",
+  "AdaGrad",
+  "memoria de optimizer states",
+  "checkpointing",
+  "mixed precision"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: cuentas de servilleta y eficiencia",
+   "detalle": "Se plantean preguntas como cuánto tarda entrenar un modelo de 70B en 15T tokens y cuál es el modelo más grande en 8 H100, para mostrar por qué importa contar recursos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 300
+  },
+  {
+   "inicio": "05:00",
+   "tema": "Tensores y precisión numérica en memoria",
+   "detalle": "Se explica cuánta memoria ocupa un tensor según su dtype: float32, float16, bfloat16 y FP8, con sus rangos dinámicos y trade-offs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 300,
+   "fin_s": 803
+  },
+  {
+   "inicio": "13:23",
+   "tema": "CPU vs GPU y movimiento de datos",
+   "detalle": "Los tensores viven por defecto en CPU y hay que moverlos a la GPU explícitamente, teniendo siempre presente dónde residen.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 803,
+   "fin_s": 1056
+  },
+  {
+   "inicio": "17:36",
+   "tema": "Strides, views y tensores contiguos",
+   "detalle": "Un tensor es un puntero a memoria con metadata de strides; las views no copian pero contiguous/reshape sí pueden copiar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1056,
+   "fin_s": 1380
+  },
+  {
+   "inicio": "23:00",
+   "tema": "Operaciones elementwise y matmuls en batch",
+   "detalle": "Se repasan operaciones que crean tensores nuevos y cómo se aplican las multiplicaciones de matrices sobre dimensiones de batch y secuencia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1380,
+   "fin_s": 1500
+  },
+  {
+   "inicio": "25:00",
+   "tema": "Einops: einsum, reduce y rearrange",
+   "detalle": "Se presenta la notación con dimensiones nombradas para evitar índices negativos confusos en einsum, reduce y rearrange.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1500,
+   "fin_s": 1995
+  },
+  {
+   "inicio": "33:15",
+   "tema": "Conteo de FLOPs y hardware",
+   "detalle": "Se distingue FLOPs de FLOP/s, se dan órdenes de magnitud de modelos y se comparan A100 y H100 según dtype.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1995,
+   "fin_s": 2252
+  },
+  {
+   "inicio": "37:32",
+   "tema": "FLOPs de un matmul y MFU",
+   "detalle": "Un matmul cuesta 2 × producto de las tres dimensiones; se mide tiempo real y se calcula el model FLOPs utilization frente a lo prometido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2252,
+   "fin_s": 2970
+  },
+  {
+   "inicio": "49:30",
+   "tema": "Costo de gradientes: forward y backward",
+   "detalle": "En un modelo lineal de dos capas el forward cuesta 2 × datos × parámetros y el backward 4×, lo que da el 6× total.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2970,
+   "fin_s": 3540
+  },
+  {
+   "inicio": "59:00",
+   "tema": "Parámetros e inicialización",
+   "detalle": "Se construyen parámetros en PyTorch y se muestra por qué conviene escalar por 1/sqrt(input dim) (Xavier) para evitar inestabilidad.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3540,
+   "fin_s": 3828
+  },
+  {
+   "inicio": "1:03:48",
+   "tema": "Aleatoriedad y carga de datos",
+   "detalle": "Se recomienda fijar seeds por fuente de aleatoriedad y usar memmap para cargar datasets enormes bajo demanda.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3828,
+   "fin_s": 3992
+  },
+  {
+   "inicio": "1:06:32",
+   "tema": "Optimizadores: de SGD a AdaGrad",
+   "detalle": "Se repasan SGD, momentum, AdaGrad, RMSProp y Adam, y se implementa AdaGrad como subclase de optimizer con su estado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3992,
+   "fin_s": 4220
+  },
+  {
+   "inicio": "1:10:20",
+   "tema": "Memoria total: parámetros, activaciones, gradientes",
+   "detalle": "Se suma la memoria de parámetros, activaciones, gradientes y optimizer states y se confirma que los FLOPs son 6 × tokens × parámetros.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4220,
+   "fin_s": 4412
+  },
+  {
+   "inicio": "1:13:32",
+   "tema": "Training loop y checkpointing",
+   "detalle": "Se muestra el loop típico y por qué guardar modelo, optimizer e iteración; se menciona activation checkpointing.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4412,
+   "fin_s": 4543
+  },
+  {
+   "inicio": "1:15:43",
+   "tema": "Mixed precision y cierre",
+   "detalle": "Se discuten los trade-offs de precisión, el uso de bf16/FP8 en forward y float32 en el resto, y la cuantización en inferencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4543,
+   "fin_s": 4762
+  }
+ ],
+ "modelo": "sonnet"
+}

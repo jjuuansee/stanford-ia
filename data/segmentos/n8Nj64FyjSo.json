@@ -1,0 +1,105 @@
+{
+ "resumen": "El video presenta los modelos lineales generalizados (GLM) como un marco unificado para respuestas que no son normales ni binarias. Usa como ejemplo el dataset de alquiler de bicicletas en Washington DC, donde la respuesta es un conteo, y muestra por qué la regresión lineal no alcanza y cómo encaja la regresión de Poisson. Cierra con los links de cada GLM y un repaso de otras familias como gamma, binomial negativa e inversa gaussiana.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Modelos lineales generalizados (GLM)",
+  "Regresión de Poisson",
+  "Link function",
+  "Log link",
+  "Logit link",
+  "Máxima verosimilitud",
+  "Función de varianza",
+  "Overdispersion",
+  "Heterocedasticidad",
+  "Distribución gamma",
+  "Binomial negativa",
+  "Inversa gaussiana"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Modelos lineales generalizados como marco unificado",
+   "detalle": "Se recuerda que la regresión lineal y la logística son casos de GLM y se presenta la familia como forma de tratar distintos tipos de respuesta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Dataset bikeshare: variables y respuesta de conteo",
+   "detalle": "Se describe el dataset de alquiler de bicicletas en Washington DC, con la respuesta bikers y variables como temperatura, día laborable y clima.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 30,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Ajuste lineal inicial y patrones de uso",
+   "detalle": "Se ajusta una regresión lineal y se interpretan los efectos del mes y la hora del día sobre la cantidad de bicicletas alquiladas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 96,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Varianza creciente y límites del modelo lineal",
+   "detalle": "Se muestra que la varianza crece con la media, que el modelo lineal predice valores negativos y que tomar log no es una solución completa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 158,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Distribución de Poisson para datos de conteo",
+   "detalle": "Se presenta la función de masa de Poisson, controlada por lambda, cuya varianza es igual a la media, y se compara con la distribución binomial.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 253,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Poisson con log link y estimación por máxima verosimilitud",
+   "detalle": "Se modela el log de la media como función lineal de las covariables, lo que garantiza predicciones positivas, y el modelo se ajusta por máxima verosimilitud.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 318,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Interpretación de coeficientes y overdispersion",
+   "detalle": "Se comparan los resultados con el modelo lineal, se explica que la varianza real supera la media (overdispersion) y que eso vuelve engañosos los p-valores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 382,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Link functions y resumen de los GLM vistos",
+   "detalle": "Se repasan los GLM gaussiano, binomial y Poisson, con su link característico (identidad, logit y log) y su función de varianza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 443,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Cómo elegir la familia según la respuesta",
+   "detalle": "Se explica que la elección depende de la naturaleza de la respuesta: Bernoulli para binarias, Poisson para conteos y Gaussiana para cuantitativas simétricas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 507,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Otros GLM: gamma, binomial negativa e inversa gaussiana",
+   "detalle": "Se mencionan otras distribuciones de la familia, como la gamma para positivos con cola larga, la binomial negativa para conteos con sobredispersión y la inversa gaussiana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 540,
+   "fin_s": 575
+  }
+ ],
+ "modelo": "haiku"
+}

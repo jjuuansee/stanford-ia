@@ -1,0 +1,217 @@
+{
+ "resumen": "Geoffrey Hinton expone si el cerebro podría implementar backpropagation o algo muy parecido, respondiendo a cuatro objeciones típicas de los neurocientíficos: la falta de señal de supervisión, la comunicación de valores reales, la representación de derivadas de error y la simetría de conexiones. Propone métodos como autoencoders, derivadas temporales y feedback alignment, y cierra con una discusión sobre regularización, grandes modelos y la relación entre estadística y cerebro.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Teoría del aprendizaje",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "online stochastic gradient",
+  "autoencoders",
+  "wake-sleep algorithm",
+  "GANs",
+  "comunicación estocástica de spikes",
+  "derivadas temporales como error",
+  "spike-timing dependent plasticity",
+  "feedback alignment",
+  "dropout",
+  "big models vs big data",
+  "regularización y ensembles"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Backpropagation en el cerebro y cuatro objeciones",
+   "detalle": "Hinton explica qué es backpropagation y plantea que los neurocientíficos la descartaban como imposible en el cerebro, y anuncia que va a discutir cuatro objeciones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Objeción 1: falta de fuente de supervisión",
+   "detalle": "Se plantea que en el cerebro no hay quien inyecte la respuesta correcta, y se introduce la idea de que la supervisión puede venir de la propia red.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 167,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Supervisión sin etiquetas: reconstrucción, wake-sleep y GANs",
+   "detalle": "Se revisan formas de obtener señales de error sin etiquetas externas, como reconstruir la entrada, el algoritmo wake-sleep y las redes generativas adversarias.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 323,
+   "fin_s": 826
+  },
+  {
+   "inicio": "13:46",
+   "tema": "Objeción 2: neuronas no comunican valores reales",
+   "detalle": "Se muestra que enviar valores reales puede reemplazarse por comunicación estocástica de spikes con el mismo valor esperado, y que el ruido en realidad puede ser útil.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 826,
+   "fin_s": 950
+  },
+  {
+   "inicio": "15:50",
+   "tema": "Estadística: big models frente a big data",
+   "detalle": "Hinton argumenta que el cerebro opera en un régimen con muchísimos más parámetros que datos, donde conviene usar modelos grandes con buena regularización en vez de modelos chicos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 950,
+   "fin_s": 1296
+  },
+  {
+   "inicio": "21:36",
+   "tema": "Dropout como compartición de parámetros",
+   "detalle": "Se explica dropout como una forma eficiente de entrenar muchos modelos que comparten pesos, y cómo se aproxima el promedio de todos ellos en test, junto con variantes con ruido gaussiano y Poisson.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1296,
+   "fin_s": 1672
+  },
+  {
+   "inicio": "27:52",
+   "tema": "Objeción 3: representar derivadas de error",
+   "detalle": "Se plantea el problema de que una misma neurona no puede representar actividad y derivada a la vez, y se propone usar la tasa de cambio temporal de la salida para codificar la derivada del error.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1672,
+   "fin_s": 1950
+  },
+  {
+   "inicio": "32:30",
+   "tema": "Autoencoder con dos pasadas y STDP",
+   "detalle": "Se muestra un autoencoder de 1987 que aprende comparando la activación en dos pasadas por el mismo circuito, y se relaciona la regla de aprendizaje con spike-timing dependent plasticity.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1950,
+   "fin_s": 2140
+  },
+  {
+   "inicio": "35:40",
+   "tema": "Pasadas hacia abajo y derivadas temporales",
+   "detalle": "Se describe cómo, con autoencoders apilados, una pasada corregida hacia la respuesta correcta permite propagar derivadas hacia capas inferiores sin conocer la pendiente de la no linealidad.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2140,
+   "fin_s": 2921
+  },
+  {
+   "inicio": "48:41",
+   "tema": "Objeción 4 y feedback alignment con pesos aleatorios",
+   "detalle": "Se señala que las conexiones cerebrales no son simétricas como en backprop, y se muestra que usar pesos aleatorios para propagar el error igual funciona, en particular con feedback alignment.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2921,
+   "fin_s": 3204
+  },
+  {
+   "inicio": "53:24",
+   "tema": "Por qué funciona feedback alignment",
+   "detalle": "Hinton razona que el sistema se adapta a los pesos aleatorios y que las representaciones de una misma clase se vuelven similares, lo que hace que el aprendizaje funcione.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3204,
+   "fin_s": 3362
+  },
+  {
+   "inicio": "56:02",
+   "tema": "Experimento MNIST con conexiones aleatorias",
+   "detalle": "Se describe un experimento con capas dispersas y pesos fijos aleatorios en MNIST, y cómo congelar la última capa muestra que las capas previas aprenden representaciones por clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3362,
+   "fin_s": 3831
+  },
+  {
+   "inicio": "1:03:51",
+   "tema": "Resumen de la charla y conclusiones",
+   "detalle": "Hinton recapitula que los spikes son una ventaja con modelos grandes, que las derivadas temporales permiten backprop y que la asimetría de conexiones se puede superar.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3831,
+   "fin_s": 3923
+  },
+  {
+   "inicio": "1:05:23",
+   "tema": "Pregunta sobre bioquímica de la sinapsis",
+   "detalle": "Se pregunta si el modelo aproxima procesos bioquímicos como la calmodulina, y Hinton responde que aún no implementó esos detalles y que le interesaría leer sobre ellos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3923,
+   "fin_s": 4047
+  },
+  {
+   "inicio": "1:07:27",
+   "tema": "Régimen de muchos parámetros y MNIST",
+   "detalle": "Se discute un nuevo régimen de modelos con cómputo casi gratis, y Hinton muestra que en MNIST modelos con 100 millones de conexiones generalizan mejor que lo que predice la estadística clásica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4047,
+   "fin_s": 4140
+  },
+  {
+   "inicio": "1:09:00",
+   "tema": "¿El cerebro realmente hace backpropagation?",
+   "detalle": "Hinton aclara que no sabe si el cerebro usa backprop exacto, pero que las objeciones de los neurocientíficos no son insuperables, y que probablemente se usa algo parecido.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4140,
+   "fin_s": 4295
+  },
+  {
+   "inicio": "1:11:35",
+   "tema": "Poisson, dropout y ruido en el error",
+   "detalle": "Una pregunta compara el ruido Poisson de la liberación de neurotransmisores con dropout, y Hinton responde que aún no se comparó si los errores son distintos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4295,
+   "fin_s": 4419
+  },
+  {
+   "inicio": "1:13:39",
+   "tema": "Autoencoders corticales y 4.7 bits por peso",
+   "detalle": "Se pregunta si las capas corticales son autoencoders y sobre el estudio que estima 4.7 bits por sinapsis, y Hinton comenta implicancias para usar pesos de baja precisión.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4419,
+   "fin_s": 4482
+  },
+  {
+   "inicio": "1:14:42",
+   "tema": "Métodos de segundo orden y pseudoinversa",
+   "detalle": "Se discuten momentum, escalado por feature y la idea de que feedback alignment se acerca a la pseudoinversa, lo que podría dar algo parecido a un método de segundo orden.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4482,
+   "fin_s": 4578
+  },
+  {
+   "inicio": "1:16:18",
+   "tema": "Conexiones aleatorias y evidencia anatómica",
+   "detalle": "Se analiza si hay evidencia de conexiones aleatorias en el cerebro, y Hinton explica que las conexiones son topográficas y locales, no puntuales, pero tampoco aleatorias en sentido estricto.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4578,
+   "fin_s": 4767
+  },
+  {
+   "inicio": "1:19:27",
+   "tema": "Células de lugar y predicción de trayectorias",
+   "detalle": "Se plantea si la actividad de neuronas de lugar al entrar y salir de un sitio puede interpretarse como una señal de aprendizaje, y Hinton reflexiona sobre cómo podría generar predicción.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4767,
+   "fin_s": 4861
+  },
+  {
+   "inicio": "1:21:01",
+   "tema": "Redes convolucionales y el cerebro",
+   "detalle": "Se pregunta si el cerebro usa weight sharing como las CNN, y Hinton explica que tiene campos receptivos locales y que puede transferir información entre regiones sin copiar pesos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4861,
+   "fin_s": 4983
+  },
+  {
+   "inicio": "1:23:03",
+   "tema": "Por qué la estadística clásica no alcanza",
+   "detalle": "Hinton explica que la estadística estudió modelos con pocos parámetros, mientras que el cerebro opera con muchos más parámetros que ejemplos, y cierra con una pregunta sobre la escala temporal de las capas tempranas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4983,
+   "fin_s": 5047
+  },
+  {
+   "inicio": "1:24:07",
+   "tema": "Escala temporal de capas tempranas y cierre",
+   "detalle": "Se discute que las capas tempranas deberían adaptarse más lento para no desestabilizar las capas superiores, y la sesión termina con los agradecimientos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 5047,
+   "fin_s": 5113
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

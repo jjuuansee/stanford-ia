@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase 4 de CS229 que presenta la familia exponencial como forma unificadora de distribuciones de error (Bernoulli, Gaussiana, Poisson, etc.) y muestra cómo, al fijar η = θᵀx, se obtienen inferencia, aprendizaje y SGD de forma general (GLMs). Luego se desarrolla la clasificación multiclase con softmax, su relación con regresión logística, cross entropy y label smoothing, con la conexión a los LLMs modernos.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "exponential family",
+  "sufficient statistic T(y)",
+  "base measure b(y)",
+  "log partition function",
+  "natural parameter eta",
+  "Bernoulli y Gaussiana como exponential family",
+  "generalized linear models",
+  "maximum likelihood",
+  "softmax",
+  "one-hot vectors",
+  "cross entropy",
+  "label smoothing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Panorama de la clase y motivación",
+   "detalle": "Se presenta el plan: familia exponencial, GLMs y softmax como base de la predicción de tokens en LLMs y de attention.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Forma general de la familia exponencial",
+   "detalle": "Se define la forma p(y;η) con T(y), b(y) y la log partition function a(η) como constante de normalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 164,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Ejemplo: Bernoulli en forma exponencial",
+   "detalle": "Se reescribe la moneda con log-odds como parámetro natural y se despeja a(η) en función de η.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 412,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Ejemplo: Gaussiana y distribución del error",
+   "detalle": "Se muestra que la Gaussiana de least squares también encaja y que el modelo describe el error, no los datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 701,
+   "fin_s": 888
+  },
+  {
+   "inicio": "14:48",
+   "tema": "Propiedades de a(η): media, varianza y convexidad",
+   "detalle": "Las derivadas de la log partition dan la esperanza y la varianza, y su convexidad garantiza un problema de optimización bien portado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 888,
+   "fin_s": 1230
+  },
+  {
+   "inicio": "20:30",
+   "tema": "Por qué importa y preguntas sobre errores",
+   "detalle": "Se listan otras distribuciones de la familia (Poisson, gamma, Dirichlet) y se discute la idea de pensar en términos de error e inferencia gratis.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1230,
+   "fin_s": 1694
+  },
+  {
+   "inicio": "28:14",
+   "tema": "Generalized linear models: receta general",
+   "detalle": "Se fija η = θᵀx, se define inferencia como h(x)=E[y|x], se aprende por maximum likelihood y SGD con la misma regla de actualización.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1694,
+   "fin_s": 2008
+  },
+  {
+   "inicio": "33:28",
+   "tema": "Terminología de parámetros y supuestos IID",
+   "detalle": "Se distinguen parámetros del modelo, natural parameters y canónicos con la link function, y se aclaran los supuestos IID.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2008,
+   "fin_s": 2229
+  },
+  {
+   "inicio": "37:09",
+   "tema": "Clasificación multiclase y softmax",
+   "detalle": "Se codifican las clases como one-hot, se define la predicción como distribución y la fórmula softmax con un θ por clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2229,
+   "fin_s": 2478
+  },
+  {
+   "inicio": "41:18",
+   "tema": "Visualización geométrica con hyperplanes",
+   "detalle": "Se dibujan los hyperplanes θⱼᵀx=0 por clase, la separabilidad en altas dimensiones y las preguntas sobre sampling y multietiqueta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2478,
+   "fin_s": 3201
+  },
+  {
+   "inicio": "53:21",
+   "tema": "Scores, probabilidades y dimensiones de θ",
+   "detalle": "Ejemplo numérico de scores a probabilidades y aclaración de tipos y dimensiones de θ y x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3201,
+   "fin_s": 3481
+  },
+  {
+   "inicio": "58:01",
+   "tema": "Caso k=2: softmax colapsa a regresión logística",
+   "detalle": "Se demuestra algebraicamente que con dos clases softmax equivale a regresión logística con θ = θ₁ − θ₂.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3481,
+   "fin_s": 3612
+  },
+  {
+   "inicio": "1:00:12",
+   "tema": "Entrenamiento con cross entropy",
+   "detalle": "Maximizar la probabilidad de la clase correcta equivale a minimizar cross entropy con etiquetas one-hot.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3612,
+   "fin_s": 3801
+  },
+  {
+   "inicio": "1:03:21",
+   "tema": "Label smoothing y regularización",
+   "detalle": "Se reparte masa de probabilidad a las otras clases para evitar overfitting y ser robusto a etiquetas ruidosas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3801,
+   "fin_s": 4051
+  },
+  {
+   "inicio": "1:07:31",
+   "tema": "Por qué softmax y preguntas finales",
+   "detalle": "Se justifica softmax por maximum entropy y estabilidad numérica, y se cierra con el resumen y su rol en los LLMs actuales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4051,
+   "fin_s": 4452
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,138 @@
+{
+ "resumen": "La clase explica qué son las redes neuronales convolucionales (CNN) y por qué se usan para clasificar imágenes naturales. Describe las operaciones de convolución y max pooling, cómo se organizan las capas, y muestra con ResNet preentrenada cómo reutilizar modelos grandes en otras tareas, como imágenes médicas.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Redes neuronales y backpropagation",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "CNN",
+  "convolución",
+  "filtro (kernel)",
+  "feature map",
+  "max pooling",
+  "canales RGB",
+  "CIFAR-100",
+  "invariancia de ubicación",
+  "flattening",
+  "capa totalmente conectada",
+  "ImageNet",
+  "ResNet",
+  "transfer learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación de las CNN para imágenes naturales",
+   "detalle": "Se presenta la clasificación de imágenes naturales como el uso típico de las CNN, con una paleta de ejemplos del dataset.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Dataset CIFAR-100 y representación de imágenes",
+   "detalle": "Se describen las 100 clases, las imágenes de 32 por 32 píxeles, los 50.000 de entrenamiento y 10.000 de prueba, y la imagen como array 3D con canales RGB.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 30,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Intuición jerárquica de rasgos locales a formas complejas",
+   "detalle": "Se explica cómo la red detecta primero bordes y manchas pequeñas y luego las combina en partes y objetos completos, usando convolución y pooling.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 94,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Operación de convolución con filtro deslizante",
+   "detalle": "Se muestra con una matriz de 2 por 2 cómo el filtro se desliza sobre la imagen haciendo productos punto que resaltan donde aparece un patrón similar.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 155,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Filtros aprendidos y feature maps en color",
+   "detalle": "Los filtros se aprenden durante el entrenamiento; con ejemplos de rayas verticales y horizontales se ve cómo cada filtro produce un feature map y cómo se suman los canales RGB.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 315,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Max pooling y reducción de dimensión",
+   "detalle": "Se explica el max pooling en bloques de 2 por 2 que toma el máximo de cada bloque, lo que afina la detección y reduce la dimensión en un factor de 4.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 413,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Arquitectura de la CNN: canales y filtros",
+   "detalle": "Se muestra cómo cada filtro genera un canal nuevo, cómo el pooling achica la imagen mientras aumenta la cantidad de filtros y cómo cada filtro necesita tantos canales como la capa anterior.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 475,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "De features finas a gruesas y aplanado final",
+   "detalle": "Se discute cómo las features se vuelven más gruesas y menos locales al subir de capa, y cómo al final se aplana la salida hacia una capa totalmente conectada con las clases.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 637,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Profundidad de redes y ResNet de 50 capas",
+   "detalle": "Se menciona una red entrenada con ImageNet de 1.000 clases y 50 capas, que se usará más adelante en una demostración.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 702,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Parámetros de la CNN: pesos de los filtros",
+   "detalle": "Se explica que los parámetros son los pesos de los filtros y que su cantidad crece con los canales, por lo que se aprenden durante el entrenamiento.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 732,
+   "fin_s": 763
+  },
+  {
+   "inicio": "12:43",
+   "tema": "Redes preentrenadas y bases de imágenes masivas",
+   "detalle": "Se describen bases como ImageNet y el entrenamiento distribuido en empresas como Google y Facebook, que luego publican redes preentrenadas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 763,
+   "fin_s": 799
+  },
+  {
+   "inicio": "13:19",
+   "tema": "Demo: ResNet clasifica fotos de un álbum",
+   "detalle": "Se muestran las predicciones top 3 de una ResNet preentrenada sobre fotos reales, con aciertos como el flamenco y errores como el gato confundido con un perro pastor.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 799,
+   "fin_s": 924
+  },
+  {
+   "inicio": "15:24",
+   "tema": "Pregunta sobre qué pesos son preentrenados",
+   "detalle": "Un participante pregunta si en la demo hubo entrenamiento, y se aclara que la red se usó tal cual, sin entrenar nada nuevo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 924,
+   "fin_s": 955
+  },
+  {
+   "inicio": "15:55",
+   "tema": "Reutilizar capas preentrenadas para imágenes médicas",
+   "detalle": "Se explica que las primeras capas aprenden rasgos generales y pueden reutilizarse con pocos datos propios, como en mamografías donde el preentrenamiento usa unas 100.000 imágenes.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 955,
+   "fin_s": 1029
+  }
+ ],
+ "modelo": "haiku"
+}

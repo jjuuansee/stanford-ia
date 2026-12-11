@@ -1,0 +1,146 @@
+{
+ "resumen": "La clase presenta métodos para interpretar qué ven las redes convolucionales, tanto para explicar una predicción concreta (saliency maps, occlusion sensitivity, class activation maps) como para entender las representaciones internas de las capas (gradient ascent, dataset search, deconvolución). Cierra con una explicación intuitiva de la deconvolución, la reconstrucción por capas de Zeiler y Fergus, y Deep Dream.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Visión por computadora y CNNs",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "saliency maps",
+  "occlusion sensitivity",
+  "class activation maps",
+  "global average pooling",
+  "gradient ascent",
+  "class model visualization",
+  "dataset search",
+  "receptive field",
+  "deconvolución (transposed convolution)",
+  "sub-pixel convolution",
+  "unpooling con switches",
+  "ReLU backward / DeconvNet",
+  "Deep Dream"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se recuerda el módulo de CNNs y se plantea la necesidad de interpretar redes en lugar de depender solo de prueba y error.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Caso pet shop y saliency maps",
+   "detalle": "Se presenta el caso del clasificador de animales y se explica cómo usar el gradiente del score pre-softmax respecto de la entrada para ver qué píxeles importan.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 162,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Occlusion sensitivity con parche gris",
+   "detalle": "Se tapa la imagen con un cuadrado gris desplazado en una grilla para armar un mapa de confianza de la clase y ubicar el objeto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 445,
+   "fin_s": 797
+  },
+  {
+   "inicio": "13:17",
+   "tema": "Class activation maps y global average pooling",
+   "detalle": "Se reemplaza flatten y fully connected por global average pooling para obtener un mapa de activación por clase que localiza el objeto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 797,
+   "fin_s": 1313
+  },
+  {
+   "inicio": "21:53",
+   "tema": "Por qué GAP no pierde información espacial",
+   "detalle": "Se demuestra con la fórmula de la suma sobre posiciones que los pesos de cada feature map permiten mapear el score a cada ubicación de la imagen.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1313,
+   "fin_s": 1569
+  },
+  {
+   "inicio": "26:09",
+   "tema": "Visualizaciones para datos no imagen y atención",
+   "detalle": "Se responde qué visualizar en audio o texto y se adelanta que los modelos de atención muestran qué partes de una oración importan.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1569,
+   "fin_s": 1727
+  },
+  {
+   "inicio": "28:47",
+   "tema": "Gradient ascent: qué representa una clase para la red",
+   "detalle": "Se maximiza el score de una clase con regularización (L2, blur, clipping) para visualizar el prototipo que la red aprendió, y se generaliza a cualquier activación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1727,
+   "fin_s": 2012
+  },
+  {
+   "inicio": "33:32",
+   "tema": "Dataset search y receptive field",
+   "detalle": "Se buscan las imágenes del dataset que más activan un feature map y se explica que cada activación solo ve un subparche del input, creciendo con la profundidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2012,
+   "fin_s": 2367
+  },
+  {
+   "inicio": "39:27",
+   "tema": "Motivación de la deconvolución en visualización",
+   "detalle": "Se presentan usos de la deconvolución en generadores de GANs, segmentación y reconstrucción, y se plantea reconstruir una activación con un solo pase hacia atrás.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2367,
+   "fin_s": 2628
+  },
+  {
+   "inicio": "43:48",
+   "tema": "Convolución 1D como multiplicación matriz-vector",
+   "detalle": "Se escribe la convolución con padding y stride como una matriz W y se asume W ortogonal para que la inversa sea su transpuesta.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2628,
+   "fin_s": 3900
+  },
+  {
+   "inicio": "1:05:00",
+   "tema": "Sub-pixel convolution, upsampling y supuesto de ortogonalidad",
+   "detalle": "Se muestra que la deconvolución equivale a convolución con pesos invertidos, ceros intercalados y stride dividido por dos, y se discute cuándo usar pesos existentes o reentrenar.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3900,
+   "fin_s": 4416
+  },
+  {
+   "inicio": "1:13:36",
+   "tema": "Unpooling con switches y ReLU inversa",
+   "detalle": "Se explica que max pooling no es invertible y que los switches guardan la ubicación del máximo, y se define la ReLU backward y la variante DeconvNet.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4416,
+   "fin_s": 4830
+  },
+  {
+   "inicio": "1:20:30",
+   "tema": "Visualización por capas: Zeiler & Fergus y DeepViz",
+   "detalle": "Se muestran los patrones que activan filtros de cada capa, desde bordes hasta caras, texto y arrugas, y la herramienta DeepViz.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4830,
+   "fin_s": 5326
+  },
+  {
+   "inicio": "1:28:46",
+   "tema": "Deep Dream y alucinaciones de la red",
+   "detalle": "Se explica Deep Dream como gradient ascent que amplifica activaciones, y se muestra que la red reconstruye manos con mancuernas porque no vio mancuernas aisladas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 5326,
+   "fin_s": 5616
+  },
+  {
+   "inicio": "1:33:36",
+   "tema": "Resumen y usos de las visualizaciones",
+   "detalle": "Se repasan qué método responde cada pregunta y se mencionan usos como segmentación, GANs y detección de neuronas muertas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 5616,
+   "fin_s": 5698
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,63 @@
+{
+ "resumen": "El video introduce la regresión lineal en Python con statsmodels y el paquete ISLP. Muestra cómo construir matrices de diseño con model spec, un transformer de scikit-learn, y cómo ajustar un modelo OLS sobre el dataset Boston Housing. Cierra con predicciones e intervalos de confianza en nuevos puntos.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Regresión lineal",
+  "statsmodels",
+  "OLS (mínimos cuadrados ordinarios)",
+  "Matriz de diseño",
+  "model spec (ISLP)",
+  "Transformers fit/transform",
+  "Intercepto",
+  "Boston Housing dataset",
+  "load_data (ISLP)",
+  "Intervalos de confianza",
+  "Predicción en nuevos puntos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al capítulo y primeros imports",
+   "detalle": "Se presenta el capítulo de regresión lineal, las herramientas nuevas del paquete ISLP y se explica por qué se usa la librería statsmodels.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Carga de Boston y regresión simple con OLS",
+   "detalle": "Se carga el dataset Boston con load_data, se arma una matriz de diseño a mano con intercepto y lstat, y se ajusta un OLS mostrando el resumen del modelo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 97,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Model spec como transformer de scikit-learn",
+   "detalle": "Se explica que model spec funciona como un transformer con los métodos fit y transform, se comparan los términos matriz de diseño y model matrix y se remarca lo tedioso que es armar las matrices a mano.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 221,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Construcción de la matriz de diseño con model spec",
+   "detalle": "Se usa model spec con una sola variable pasada como lista de nombres de columnas, se llama a transform y se nota que el intercepto se agrega por defecto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 317,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Predicciones e intervalos en nuevos puntos",
+   "detalle": "Se aplica transform a un nuevo data frame con valores de lstat, y con get_prediction de statsmodels se obtienen valores ajustados e intervalos de confianza, cerrando con la regresión lineal simple y el paso a la regresión múltiple.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 412,
+   "fin_s": 550
+  }
+ ],
+ "modelo": "haiku"
+}

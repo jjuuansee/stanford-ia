@@ -1,0 +1,200 @@
+{
+ "resumen": "Primera clase de CS330 (Stanford, 2021), con la presentación del equipo y la logística del curso: formato, tareas, calificación y proyecto final. Después explica por qué importan el multi-task learning y el meta-learning, con ejemplos de robótica, la receta del deep learning y los casos con pocos datos. Cierra definiendo informalmente qué es una tarea y cómo se diferencian los dos problemas, con preguntas del público.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Logística del curso",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "multi-task learning",
+  "meta-learning",
+  "few-shot learning",
+  "transfer learning",
+  "tarea (dataset + función de pérdida)",
+  "estructura compartida entre tareas",
+  "long tail de datos",
+  "generalistas vs. especialistas",
+  "aprendizaje end-to-end",
+  "reinforcement learning en robótica",
+  "AlexNet y el salto del deep learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Presentación del equipo y bienvenida",
+   "detalle": "Los instructores Chelsea y Karol y los TAs se presentan, y se da la bienvenida al curso presencial y transmitido en vivo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Herramientas, temas del curso y formato de clases",
+   "detalle": "Se explican Ed, la lista del staff y las office hours, los temas y novedades del curso, y el formato de clases grabadas y con invitados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 190,
+   "fin_s": 474
+  },
+  {
+   "inicio": "07:54",
+   "tema": "Prerrequisitos, PyTorch y tutoriales opcionales",
+   "detalle": "Se listan los conocimientos previos de ML y reinforcement learning, se anuncia que las tareas usan PyTorch y se mencionan los tutoriales de variational inference y RL.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 474,
+   "fin_s": 569
+  },
+  {
+   "inicio": "09:29",
+   "tema": "Tareas, calificación y políticas de entrega",
+   "detalle": "Se detallan la tarea 0 opcional, las tres tareas obligatorias y la cuarta opcional, el peso en la nota (45% tareas, 55% proyecto) y los late days.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 569,
+   "fin_s": 695
+  },
+  {
+   "inicio": "11:35",
+   "tema": "Proyecto final, colaboración y reglas de código",
+   "detalle": "Se explica el proyecto de investigación en grupos de hasta tres, las reglas de colaboración, la entrega sin late days y la política de código.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 695,
+   "fin_s": 853
+  },
+  {
+   "inicio": "14:13",
+   "tema": "Motivación: robots que aprenden por prueba y error",
+   "detalle": "Chelsea muestra sus proyectos de robots que aprenden a manipular objetos por prueba y error, con percepción y control entrenados de punta a punta.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 853,
+   "fin_s": 1134
+  },
+  {
+   "inicio": "18:54",
+   "tema": "Límites: habilidades estrechas y reinicios manuales",
+   "detalle": "Se muestra que el robot aprende una sola tarea en un entorno específico y que reiniciar los entornos a mano para cada intento no escala.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1134,
+   "fin_s": 1261
+  },
+  {
+   "inicio": "21:01",
+   "tema": "Especialistas frente a generalistas",
+   "detalle": "Chelsea argumenta que los sistemas especializados en una tarea son limitados y que se necesitan generalistas que aprendan muchas tareas en mundos más ricos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1261,
+   "fin_s": 1321
+  },
+  {
+   "inicio": "22:01",
+   "tema": "Receta de deep learning aplicada a robótica",
+   "detalle": "Karol plantea que hace falta llevar a la robótica la receta de datos masivos y modelos expresivos, y sostiene que los datos deben ser diversos, multitarea y de muchos entornos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1321,
+   "fin_s": 1638
+  },
+  {
+   "inicio": "27:18",
+   "tema": "Anécdota del puck y automatizar el reinicio",
+   "detalle": "Karol cuenta que pasó noches reiniciando el disco durante sus experimentos y pide trabajar en multi-task RL para automatizar ese proceso.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1638,
+   "fin_s": 1700
+  },
+  {
+   "inicio": "28:20",
+   "tema": "Del feature engineering manual al deep learning",
+   "detalle": "Se repasa cómo los pipelines con features diseñados a mano (HOG, SVM) fueron reemplazados por redes entrenadas de punta a punta, con el salto de AlexNet y la traducción automática, y se distinguen datos estructurados y no estructurados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1700,
+   "fin_s": 1928
+  },
+  {
+   "inicio": "32:08",
+   "tema": "Motivaciones: pocos datos, long tail y aprendizaje rápido",
+   "detalle": "Se explica por qué hacen falta estos métodos cuando no hay datasets grandes, cuando la distribución tiene cola larga o cuando hay que aprender algo nuevo con muy pocos ejemplos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1928,
+   "fin_s": 2081
+  },
+  {
+   "inicio": "34:41",
+   "tema": "Ejemplo de few-shot: pinturas de Braque y Cézanne",
+   "detalle": "Chelsea hace una prueba con seis cuadros de entrenamiento para clasificar un tercer cuadro, y muestra que el conocimiento previo permite aprender con muy pocos ejemplos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2081,
+   "fin_s": 2208
+  },
+  {
+   "inicio": "36:48",
+   "tema": "Qué es una tarea y cómo se define",
+   "detalle": "Se resume la motivación y se define informalmente una tarea como un dataset más una función de pérdida, mostrando que las variaciones pueden ser de datos, objetivos o dominios.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2208,
+   "fin_s": 2302
+  },
+  {
+   "inicio": "38:22",
+   "tema": "Estructura compartida entre tareas",
+   "detalle": "Se explica que el supuesto básico es que las tareas compartan alguna estructura, y se responde a preguntas sobre cuándo no la hay, si puede cambiar con el tiempo, multimodalidad y definición de tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2302,
+   "fin_s": 2758
+  },
+  {
+   "inicio": "45:58",
+   "tema": "Definiciones: multi-task learning y meta-learning",
+   "detalle": "Se define multi-task learning como aprender un conjunto de tareas mejor que por separado, y meta-learning como usar tareas previas para aprender una nueva más rápido o mejor.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2758,
+   "fin_s": 2851
+  },
+  {
+   "inicio": "47:31",
+   "tema": "Transfer learning y su relación con meta-learning",
+   "detalle": "Se compara transfer learning con meta-learning: el problema es parecido, pero el meta-learning optimiza explícitamente la capacidad de aprender tareas nuevas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2851,
+   "fin_s": 2913
+  },
+  {
+   "inicio": "48:33",
+   "tema": "Multi-task frente a single-task y su reducción",
+   "detalle": "Se aclara que multi-task no siempre supera a single-task por problemas de optimización, y se muestra que el problema puede reducirse a una sola tarea, aunque a veces conviene explotar la estructura.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2913,
+   "fin_s": 2975
+  },
+  {
+   "inicio": "49:35",
+   "tema": "Por qué estudiar estos temas ahora",
+   "detalle": "Se comparan trabajos de los 90 con aplicaciones actuales como traducción a 100 idiomas, T5, robótica y recomendación en YouTube, y se muestra el crecimiento de interés en búsquedas y citas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2975,
+   "fin_s": 3194
+  },
+  {
+   "inicio": "53:14",
+   "tema": "Datos pequeños en salud, educación y robótica",
+   "detalle": "Se comparan datasets masivos como ImageNet con casos reales de pocos datos, como retinopatía diabética, epilepsia o robótica, y se propone aprovechar datasets grandes para transferir a esos casos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3194,
+   "fin_s": 3257
+  },
+  {
+   "inicio": "54:17",
+   "tema": "Multi-task y meta en una misma red y preguntas abiertas",
+   "detalle": "Se responde que se pueden combinar ambos enfoques en una misma red y se destaca que el campo tiene muchos problemas abiertos que pueden servir de proyecto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3257,
+   "fin_s": 3289
+  },
+  {
+   "inicio": "54:49",
+   "tema": "Cierre y recordatorios de la clase",
+   "detalle": "Se cierra la clase, se recuerda que la tarea 0 ya está publicada y se invita a formar grupos de proyecto y hacer preguntas al final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3289,
+   "fin_s": 3326
+  }
+ ],
+ "modelo": "haiku"
+}

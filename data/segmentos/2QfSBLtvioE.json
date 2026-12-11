@@ -1,0 +1,137 @@
+{
+ "resumen": "Esta clase de CS221 explica cómo elegir el feature extractor que define la clase de hipótesis de un predictor lineal, usando un ejemplo de validación de emails. Presenta los feature templates como una forma sistemática de generar muchas features a partir de una misma plantilla, y cierra con la representación de vectores sparse como diccionarios.",
+ "temas": [
+  "Fundamentos de ML",
+  "Regresión y clasificación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "clase de hipótesis",
+  "feature extractor φ(x)",
+  "predictor lineal w·φ(x)",
+  "clasificación por signo",
+  "features como votos",
+  "feature template",
+  "instanciación de templates",
+  "piecewise constant features",
+  "vectores sparse",
+  "representación con diccionarios",
+  "features perezosas",
+  "vectores densos y GPUs"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de hipótesis lineales y su rol",
+   "detalle": "Se recuerda qué es una clase de hipótesis y cómo los predictores lineales usan w·φ(x) para regresión y sign(w·φ(x)) para clasificación.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "El feature extractor como subconjunto de predictores",
+   "detalle": "Se visualiza la clase de hipótesis como un subconjunto del espacio de todos los predictores, elegido con conocimiento previo, y se discute que debe ser lo bastante grande para contener buenos predictores pero no tanto como para dificultar el aprendizaje.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 36,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Ejemplo: validar emails con un clasificador lineal",
+   "detalle": "Se plantea predecir si un string como abc@gmail.com es un email válido y se pregunta qué propiedades del input pueden ser relevantes para la predicción.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 98,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Diseño del feature extractor a partir de pares nombre-valor",
+   "detalle": "Se define el extractor como un conjunto de pares (nombre de feature, valor), con ejemplos como largo mayor que 10, fracción de caracteres alfanuméricos, presencia de @, terminación en .com o .org.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 130,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Pesos, puntaje y features como votos",
+   "detalle": "Se anotan los componentes del vector de features y de pesos con sus nombres, se calcula el producto punto como suma de wj·φj(x), y se interpreta cada feature como un voto cuyo signo y magnitud indican la dirección y la fuerza.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 194,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Limitaciones de elegir features a mano",
+   "detalle": "Se advierte que armar a mano la lista de features (@, com, org) es fácil de hacer incompleto, y que hace falta una forma sistemática de generarlas, como con sufijos o ubicación geográfica.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 319,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Feature templates: definición y ejemplo de sufijos",
+   "detalle": "Un feature template es un grupo de features calculadas de forma similar, escrito como una descripción con un blanco (por ejemplo, 'last three characters equals ___') que se completa con distintos valores.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 351,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Instanciación de templates con y sin blanco",
+   "detalle": "Se muestra cómo un template como 'length greater than ___' genera features al instanciar el blanco con 1, 2, 3, y cómo un template sin blanco equivale a una única feature con un valor particular.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 446,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Ejemplo de imágenes aéreas: intensidad de píxeles",
+   "detalle": "Se propone un template que mira la intensidad de un píxel en una fila y columna dadas, identificando el canal RGB, como ejemplo de feature sobre datos de imagen.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 479,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Piecewise constant features con latitud y longitud",
+   "detalle": "Se usa un template sobre metadatos de ubicación que se activa si latitud y longitud caen en un rango, dividiendo el mundo en regiones, lo que corresponde a piecewise constant features.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 510,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Explosión de features y vectores sparse",
+   "detalle": "Se observa que los templates pueden generar muchísimas features, como las 26 de last character equals, y que la mayoría valen 0, lo que define un vector sparse.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 545,
+   "fin_s": 577
+  },
+  {
+   "inicio": "09:37",
+   "tema": "Arrays frente a diccionarios para representar features",
+   "detalle": "Se comparan dos representaciones: arrays para vectores densos y diccionarios que mapean nombre de feature a valor solo para los no nulos, asumiendo que el resto vale 0.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 577,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Features perezosas y uso de vectores densos en deep learning",
+   "detalle": "Con diccionarios las features pueden construirse de forma perezosa a medida que llegan los datos, a diferencia de un esquema denso con features predefinidas, y en deep learning predominan los vectores densos por las operaciones matriciales rápidas en GPU.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 639,
+   "fin_s": 670
+  },
+  {
+   "inicio": "11:10",
+   "tema": "Resumen: feature templates, sparsity y cierre",
+   "detalle": "Se resume que el feature extractor define la clase de hipótesis, que los templates generan features de forma compacta y que los diccionarios son más eficientes para vectores sparse.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 670,
+   "fin_s": 712
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,104 @@
+{
+ "resumen": "Christopher Potts arranca la segunda parte de la serie sobre in-context learning fijando la terminología: qué significan few-shot y zero-shot cuando el modelo está congelado. Después repasa cómo funcionan los modelos tipo GPT, con la loss autoregresiva, teacher forcing y la generación por greedy decoding y beam search. Cierra con la idea de que buena parte del comportamiento sofisticado viene del instruction fine-tuning con supervisión humana.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "in-context learning",
+  "few-shot vs. zero-shot",
+  "modelo congelado (sin gradient updates)",
+  "loss autoregresiva",
+  "teacher forcing",
+  "score vectors sobre el vocabulario",
+  "one-hot vectors y embedding layer",
+  "greedy decoding",
+  "beam search",
+  "instruction fine-tuning",
+  "ranking humano de salidas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y terminología de la serie",
+   "detalle": "Potts presenta la clase como repaso de conceptos básicos y propone fijar un vocabulario común para hablar de in-context learning.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "In-context learning y few-shot",
+   "detalle": "Se define in-context learning como una tarea resuelta solo condicionando el prompt, sin gradient updates, y few-shot como el caso con ejemplos en el prompt.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 35,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Zero-shot y el rol de las instrucciones",
+   "detalle": "Zero-shot es el caso sin ejemplos, y Potts discute si las instrucciones y descripciones del prompt cuentan como demostración o no.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 132,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Arquitectura GPT y loss autoregresiva",
+   "detalle": "Se recuerda que la predicción depende del embedding del token objetivo y del estado oculto previo, y se muestra la arquitectura con one-hot vectors, embedding layer y atención causal.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 194,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Teacher forcing y predicción de score vectors",
+   "detalle": "Se explica que el modelo en realidad produce score vectors sobre el vocabulario, que se comparan con los one-hot vectors para calcular los gradientes, y en qué consiste el teacher forcing.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 389,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Generación: greedy decoding y beam search",
+   "detalle": "En la generación, la regla de decodificación elige el token a partir de los scores, y greedy decoding y beam search pueden dar comportamientos muy distintos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 453,
+   "fin_s": 548
+  },
+  {
+   "inicio": "09:08",
+   "tema": "Los LMs predicen scores, no tokens",
+   "detalle": "Potts sostiene que lo intrínseco al modelo es predecir score vectors, mientras que generar tokens es una regla externa que se decide aparte, y discute si basta con decir que predice el siguiente token.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 548,
+   "fin_s": 645
+  },
+  {
+   "inicio": "10:45",
+   "tema": "Mecanismo uniforme y ejemplos de continuaciones",
+   "detalle": "Con ejemplos como 'Better late than' o 'The president of the US is', se muestra que lo que parece conocimiento del mundo es una continuación de alta probabilidad del prompt.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 645,
+   "fin_s": 736
+  },
+  {
+   "inicio": "12:16",
+   "tema": "Instruction fine-tuning: el caso de ChatGPT",
+   "detalle": "Se describen los tres pasos del instruction fine-tuning de ChatGPT: supervised learning con ejemplos curados por humanos y ranking humano de las salidas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 736,
+   "fin_s": 833
+  },
+  {
+   "inicio": "13:53",
+   "tema": "Supervisión humana y el feedback loop con prompts",
+   "detalle": "Potts concluye que el comportamiento sofisticado se debe en buena parte a la supervisión humana, y que los prompts que usamos hoy influyen en el fine-tuning futuro.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 833,
+   "fin_s": 888
+  }
+ ],
+ "modelo": "haiku"
+}

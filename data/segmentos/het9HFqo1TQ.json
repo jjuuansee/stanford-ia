@@ -1,0 +1,210 @@
+{
+ "resumen": "La clase continúa el aprendizaje supervisado con locally weighted regression, un método no paramétrico para ajustar funciones no lineales sin diseñar features a mano. Luego presenta la interpretación probabilística de la regresión lineal (error gaussiano, IID y maximum likelihood estimation), que lleva a la regresión logística para clasificación binaria y a su optimización con gradient ascent y el método de Newton.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Locally weighted regression",
+  "Modelos paramétricos vs no paramétricos",
+  "Función de pesos y ancho de banda tau",
+  "Interpretación probabilística de la regresión lineal",
+  "Supuestos de error gaussiano e IID",
+  "Maximum likelihood estimation (MLE)",
+  "Regresión logística y función sigmoide",
+  "Log-likelihood y gradient ascent",
+  "Por qué no usar regresión lineal para clasificar",
+  "Método de Newton y Hessiana",
+  "Convergencia cuadrática",
+  "Costo computacional en alta dimensión"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de regresión lineal y plan de la clase",
+   "detalle": "Se recuerda la regresión lineal vista la clase anterior y se anuncian los temas de hoy: locally weighted regression, interpretación probabilística y regresión logística.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Notación de ejemplos, features y hipótesis lineal",
+   "detalle": "Se repasa la notación de los ejemplos de entrenamiento, el feature x_0 igual a 1 y la función de costo que se minimiza para ajustar los parámetros theta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 97,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Motivación: ajustar relaciones no lineales",
+   "detalle": "Se muestra que una recta no siempre alcanza y que elegir features como x², raíz de x o log x es difícil, lo que motiva un método alternativo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 294,
+   "fin_s": 358
+  },
+  {
+   "inicio": "05:58",
+   "tema": "Modelos paramétricos vs no paramétricos",
+   "detalle": "Se distingue entre algoritmos con un número fijo de parámetros y algoritmos cuya memoria crece con el tamaño del training set, como locally weighted regression.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 358,
+   "fin_s": 493
+  },
+  {
+   "inicio": "08:13",
+   "tema": "Idea intuitiva de locally weighted regression",
+   "detalle": "Para predecir en un punto, se ajusta una recta usando sobre todo los ejemplos cercanos a ese punto en el eje x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 493,
+   "fin_s": 694
+  },
+  {
+   "inicio": "11:34",
+   "tema": "Función de costo ponderada y pesos wi",
+   "detalle": "Se modifica la función de costo agregando pesos wi que valen cerca de 1 para ejemplos cercanos y cerca de 0 para ejemplos lejanos del punto de predicción.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 694,
+   "fin_s": 1017
+  },
+  {
+   "inicio": "16:57",
+   "tema": "Ancho de banda tau, overfitting y underfitting",
+   "detalle": "Se explica que tau, un hiperparámetro, controla el tamaño del vecindario: si es muy grande suaviza de más y si es muy chico produce un ajuste muy irregular.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1017,
+   "fin_s": 1240
+  },
+  {
+   "inicio": "20:40",
+   "tema": "Extrapolación, tau variable y costo computacional",
+   "detalle": "Se responden preguntas sobre extrapolar fuera del dataset, elegir tau variable y el costo de resolver el sistema lineal cuando hay muchos ejemplos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1240,
+   "fin_s": 1304
+  },
+  {
+   "inicio": "21:44",
+   "tema": "Interpretación probabilística y por qué el error cuadrático",
+   "detalle": "Se anuncia que se justificará el uso del error cuadrático suponiendo que los precios reales son lineales más un término de error aleatorio.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1304,
+   "fin_s": 1344
+  },
+  {
+   "inicio": "22:24",
+   "tema": "Supuestos: error gaussiano e IID",
+   "detalle": "Se define el término de error epsilon_i como gaussiano de media cero y varianza sigma², y se discute que la independencia entre casas es un supuesto idealizado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1344,
+   "fin_s": 1604
+  },
+  {
+   "inicio": "26:44",
+   "tema": "Densidad condicional y notación parametrizada por theta",
+   "detalle": "Se deriva que p(y|x; theta) es gaussiana con media theta transpose x, y se aclara la diferencia entre la coma y el punto y coma en la notación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1604,
+   "fin_s": 1837
+  },
+  {
+   "inicio": "30:37",
+   "tema": "Likelihood de los parámetros y su diferencia con la probabilidad",
+   "detalle": "Se define la likelihood como el producto de las probabilidades de cada ejemplo, y se aclara que los datos se toman fijos y theta varía.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1837,
+   "fin_s": 2219
+  },
+  {
+   "inicio": "36:59",
+   "tema": "Log-likelihood, MLE y equivalencia con least squares",
+   "detalle": "Se toma el logaritmo de la likelihood, se maximiza mediante MLE y se muestra que el resultado coincide con minimizar el error cuadrático, incluyendo preguntas sobre la CLT y los errores no IID.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2219,
+   "fin_s": 2565
+  },
+  {
+   "inicio": "42:45",
+   "tema": "Del regression framework a la clasificación binaria",
+   "detalle": "Se resume el procedimiento (supuesto sobre p(y|x) y luego MLE) y se muestra por qué usar regresión lineal con umbral 0.5 falla ante un outlier.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2565,
+   "fin_s": 2783
+  },
+  {
+   "inicio": "46:23",
+   "tema": "Regresión logística y función sigmoide",
+   "detalle": "Se elige la hipótesis h(x) = g(theta transpose x) con g la función sigmoide o logística, que devuelve valores entre 0 y 1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2783,
+   "fin_s": 3047
+  },
+  {
+   "inicio": "50:47",
+   "tema": "Modelo Bernoulli y forma compacta de la probabilidad",
+   "detalle": "Se asume que p(y=1|x) es h(x) y p(y=0|x) es 1 menos h(x), y se compacta en una sola ecuación usando exponentes 0 y 1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3047,
+   "fin_s": 3342
+  },
+  {
+   "inicio": "55:42",
+   "tema": "Log-likelihood logística y gradient ascent",
+   "detalle": "Se escribe la likelihood y la log-likelihood para la regresión logística y se actualiza theta con gradient ascent, con el signo más porque se maximiza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3342,
+   "fin_s": 3733
+  },
+  {
+   "inicio": "1:02:13",
+   "tema": "Concavidad, sin óptimos locales y sin forma cerrada",
+   "detalle": "Se explica que la log-likelihood es cóncava, así que hay un único máximo global, pero no existen ecuaciones normales para la regresión logística.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3733,
+   "fin_s": 3930
+  },
+  {
+   "inicio": "1:05:30",
+   "tema": "Método de Newton: idea en una dimensión",
+   "detalle": "Se presenta el método de Newton para encontrar raíces de f(theta) = 0 usando rectas tangentes, y luego se aplica a la derivada de L para maximizarla.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3930,
+   "fin_s": 4319
+  },
+  {
+   "inicio": "1:11:59",
+   "tema": "Regla de actualización y convergencia cuadrática",
+   "detalle": "Se deduce la regla theta_t+1 = theta_t menos L' sobre L'' y se explica que la convergencia es cuadrática, por lo que pocas iteraciones alcanzan buena precisión.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4319,
+   "fin_s": 4572
+  },
+  {
+   "inicio": "1:16:12",
+   "tema": "Versión vectorial de Newton y matriz Hessiana",
+   "detalle": "Se generaliza el método a theta vectorial usando la inversa de la Hessiana, que es una matriz de derivadas parciales de dimensión igual al número de parámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4572,
+   "fin_s": 4642
+  },
+  {
+   "inicio": "1:17:22",
+   "tema": "Costo en alta dimensión y cuándo usar Newton",
+   "detalle": "Se comparan Newton y gradient descent: Newton converge en pocas iteraciones con pocos parámetros, pero invertir la Hessiana es costoso cuando hay decenas de miles de parámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4642,
+   "fin_s": 4742
+  },
+  {
+   "inicio": "1:19:02",
+   "tema": "Cierre y anuncio de la próxima clase",
+   "detalle": "Se anuncia que la siguiente clase tratará modelos lineales generalizados, a cargo de Anand, y se despide la sesión.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4742,
+   "fin_s": 4774
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

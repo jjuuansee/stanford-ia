@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase explica por qué la recurrencia de las RNN limita el procesamiento de secuencias (dependencias largas y falta de paralelismo) y cómo el self-attention puede reemplazarla como bloque básico. Luego desarrolla la arquitectura Transformer: queries, keys y values, codificación posicional, multi-head attention, residual connections, layer normalization y enmascarado en el decoder. Cierra con resultados en traducción y benchmarks, y con el costo cuadrático de la atención y algunas variantes eficientes.",
+ "temas": [
+  "Transformers y atención",
+  "Optimización y entrenamiento",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "self-attention",
+  "queries, keys y values",
+  "paralelizabilidad",
+  "dependencias de largo alcance",
+  "codificación posicional",
+  "multi-head attention",
+  "residual connections",
+  "layer normalization",
+  "scaled dot product attention",
+  "enmascarado del futuro",
+  "cross-attention",
+  "costo cuadrático en T²"
+ ],
+ "secciones": [
+  {
+   "inicio": "0:00",
+   "tema": "Bienvenida y logística del curso",
+   "detalle": "Se presenta la clase 9 y se recuerdan entregas: assignment 4, encuesta de mitad de cuatrimestre y propuesta del proyecto final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "2:13",
+   "tema": "Contexto: encoder-decoder con LSTM y atención",
+   "detalle": "Se recuerda el esquema encoder-decoder con LSTM bidireccional, el cuello de botella del último vector y cómo la atención lo resolvió.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 133,
+   "fin_s": 263
+  },
+  {
+   "inicio": "4:23",
+   "tema": "Problemas de las RNN: dependencias largas y paralelismo",
+   "detalle": "Se explica que las RNN codifican localidad lineal, que las dependencias lejanas cuestan por gradientes y que el cómputo secuencial impide paralelizar en el tiempo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 263,
+   "fin_s": 588
+  },
+  {
+   "inicio": "9:48",
+   "tema": "Ventanas de palabras como alternativa a la recurrencia",
+   "detalle": "Se presentan los modelos de word window (convoluciones 1D) que eliminan la dependencia temporal, aunque siguen con problemas para dependencias largas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 588,
+   "fin_s": 812
+  },
+  {
+   "inicio": "13:32",
+   "tema": "Self-attention: intuición, ecuaciones y diferencia con fully connected",
+   "detalle": "Se define self-attention con queries, keys y values, se muestran las ecuaciones con softmax sobre afinidades y se explica por qué sus pesos dinámicos difieren de una capa fully connected.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 812,
+   "fin_s": 1345
+  },
+  {
+   "inicio": "22:25",
+   "tema": "Orden de palabras y codificación posicional",
+   "detalle": "Se muestra que self-attention es invariante al orden y se introducen las representaciones posicionales, sinusoidales y aprendidas, sumadas a los inputs.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1345,
+   "fin_s": 1786
+  },
+  {
+   "inicio": "29:46",
+   "tema": "Feed-forward por palabra y enmascarado del futuro",
+   "detalle": "Se agrega una red feed-forward compartida para introducir no linealidad y se enmascara el futuro sumando negativo infinito a las afinidades en el decoder.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1786,
+   "fin_s": 2201
+  },
+  {
+   "inicio": "36:41",
+   "tema": "Arquitectura del Transformer y componentes de atención",
+   "detalle": "Se presenta la estructura general encoder-decoder y cómo se generan keys, queries y values mediante matrices lineales aplicadas a la entrada, con implementación matricial.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2201,
+   "fin_s": 2578
+  },
+  {
+   "inicio": "42:58",
+   "tema": "Multi-head attention",
+   "detalle": "Se explica usar múltiples cabezas con matrices Q, K y V de menor dimensión, concatenarlas y mezclarlas con una matriz aprendida, manteniendo un costo similar.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2578,
+   "fin_s": 2797
+  },
+  {
+   "inicio": "46:37",
+   "tema": "Residual connections y layer normalization",
+   "detalle": "Se explican las conexiones residuales, que ayudan al flujo de gradientes y a la forma de la función de pérdida, y la normalización por capa con ganancia y sesgo opcionales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2797,
+   "fin_s": 3237
+  },
+  {
+   "inicio": "53:57",
+   "tema": "Scaled dot product y máscara en todas las capas",
+   "detalle": "Se justifica dividir las afinidades por la raíz de la dimensión para evitar softmax muy picudos y se aclara que el enmascarado debe aplicarse en todas las capas del decoder.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3237,
+   "fin_s": 3488
+  },
+  {
+   "inicio": "58:08",
+   "tema": "Bloques del encoder y decoder con cross-attention",
+   "detalle": "Se arman los bloques completos del encoder y del decoder, con masked self-attention y cross-attention hacia los estados del encoder, cada uno con residual y layer norm.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3488,
+   "fin_s": 3863
+  },
+  {
+   "inicio": "1:04:23",
+   "tema": "Resultados de Transformers en traducción y benchmarks",
+   "detalle": "Se muestran mejoras de BLEU en traducción, resultados en summarization frente a seq2seq con atención y la dominancia de Transformers en GLUE y SuperGLUE.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3863,
+   "fin_s": 4057
+  },
+  {
+   "inicio": "1:07:37",
+   "tema": "Preguntas sobre el escalado por raíz de d",
+   "detalle": "Se discute en el aula por qué dividir por la raíz de la dimensión si luego hay layer norm, y se reconoce que la justificación exacta no está clara de memoria.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4057,
+   "fin_s": 4244
+  },
+  {
+   "inicio": "1:10:44",
+   "tema": "Costo cuadrático de self-attention y variantes eficientes",
+   "detalle": "Se analiza el costo O(T²·d) de la atención para secuencias largas y se presentan alternativas como Linformer y mezclas de atención local, global y aleatoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4244,
+   "fin_s": 4533
+  },
+  {
+   "inicio": "1:15:33",
+   "tema": "Cierre: pretraining y cuándo usar RNN",
+   "detalle": "Se anuncia la clase de pretraining del jueves y se responde que las RNN solo conviene usarlas donde la recurrencia aporta algo concreto, como en reinforcement learning.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4533,
+   "fin_s": 4617
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

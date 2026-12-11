@@ -1,0 +1,171 @@
+{
+ "resumen": "La clase de Stanford CS224N (invierno 2019) presenta la resolución de correferencia: identificar qué menciones de un texto refieren a la misma entidad. Recorre la definición de la tarea, su utilidad en QA, traducción y diálogo, la distinción entre correferencia y anáfora, y la evolución de los modelos, desde el algoritmo de Hobbs y los modelos por pares hasta los sistemas neuronales end-to-end, con sus métricas de evaluación y resultados.",
+ "temas": [
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Transformers y atención",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Correferencia (coreference)",
+  "Menciones y entidades",
+  "Anáfora y cataphora",
+  "Bridging anaphora",
+  "Split antecedents",
+  "Algoritmo de Hobbs",
+  "Winograd schemas",
+  "Mention pair model",
+  "Mention ranking con softmax",
+  "Clustering aglomerativo de entidades",
+  "Span representations con attention",
+  "Métrica B-cubed",
+  "Sesgo de género en traducción automática"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Anuncios: notas de homework 5 y milestone del proyecto",
+   "detalle": "El docente avisa que las notas de la tarea 5 llegarán pronto y que el milestone del proyecto final es el martes, con feedback del equipo docente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Definición de la tarea de correferencia",
+   "detalle": "Se introducen los conceptos de entidad y mención, y se explica que la tarea es agrupar las menciones que refieren a la misma cosa del mundo real.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 99,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Ejercicio interactivo con el cuento The Star",
+   "detalle": "La clase analiza en conjunto un cuento para identificar las menciones y sus correferencias, incluyendo antecedentes divididos y entidades con partes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 230,
+   "fin_s": 710
+  },
+  {
+   "inicio": "11:50",
+   "tema": "Por qué importa la resolución de correferencia",
+   "detalle": "Se argumenta que tareas como question answering, resumen y extracción de hechos fallan si no se sabe a qué entidad refiere un pronombre.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 710,
+   "fin_s": 777
+  },
+  {
+   "inicio": "12:57",
+   "tema": "Traducción automática, pronombres y sesgo de género",
+   "detalle": "Se muestra cómo los idiomas que omiten pronombres obligan a tomar decisiones de correferencia, y cómo Google Translate reproduce estereotipos de género; también se mencionan los problemas en diálogo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 777,
+   "fin_s": 999
+  },
+  {
+   "inicio": "16:39",
+   "tema": "Las dos etapas: detectar menciones y agrupar",
+   "detalle": "Se plantea que la correferencia consta de detección de menciones y luego de clustering de menciones, que es el núcleo de la clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 999,
+   "fin_s": 1063
+  },
+  {
+   "inicio": "17:43",
+   "tema": "Detección de menciones y pipeline clásico",
+   "detalle": "Se explica qué spans cuentan como mención (pronombres, nombres propios, sintagmas nominales), cómo se usan POS tagger, NER y parsers, y por qué los casos dudosos suelen dejarse pasar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1063,
+   "fin_s": 1413
+  },
+  {
+   "inicio": "23:33",
+   "tema": "Lingüística: correferencia, anáfora y cataphora",
+   "detalle": "Se diferencian correferencia y anáfora, se muestran casos como bridging anaphora y cataphora con ejemplos de Oscar Wilde, y se critica que los sistemas ignoren la dirección de la referencia.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1413,
+   "fin_s": 1958
+  },
+  {
+   "inicio": "32:38",
+   "tema": "Algoritmo de Hobbs como baseline basado en reglas",
+   "detalle": "Se presenta el algoritmo de Hobbs (1976) sobre el árbol sintáctico como baseline clásico de resolución pronominal y sus reglas de preferencia por sujetos y proximidad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1958,
+   "fin_s": 2406
+  },
+  {
+   "inicio": "40:06",
+   "tema": "Winograd schemas y el límite del conocimiento sintáctico",
+   "detalle": "Se muestran ejemplos donde la estructura sintáctica es idéntica pero la respuesta depende del conocimiento del mundo, y se discute su papel como alternativa al Turing test.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2406,
+   "fin_s": 2792
+  },
+  {
+   "inicio": "46:32",
+   "tema": "Modelos mention pair como clasificación binaria",
+   "detalle": "Se entrena un clasificador binario sobre pares de menciones, se agrupan los enlaces positivos con cierre transitivo y se advierte del riesgo de sobreclustering.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2792,
+   "fin_s": 3108
+  },
+  {
+   "inicio": "51:48",
+   "tema": "Mention ranking con softmax y dummy NA",
+   "detalle": "Cada mención elige un único antecedente entre las previas o un token NA para indicar que es nueva, con una función de pérdida basada en la suma de probabilidades correctas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3108,
+   "fin_s": 3422
+  },
+  {
+   "inicio": "57:02",
+   "tema": "Features clásicas y modelos neuronales para correferencia",
+   "detalle": "Se revisan features de concordancia, similitud semántica, restricciones sintácticas y recencia, y cómo los sistemas neuronales combinan embeddings con esas mismas features.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3422,
+   "fin_s": 3614
+  },
+  {
+   "inicio": "1:00:14",
+   "tema": "Sistema end-to-end de Lee et al. (2017)",
+   "detalle": "Se describe el modelo que va de palabras a clusters con CNN de caracteres, BiLSTM, representaciones de spans con attention para estimar el headword y pruning por scoring de menciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3614,
+   "fin_s": 4124
+  },
+  {
+   "inicio": "1:08:44",
+   "tema": "Clustering de entidades y modelos bottom-up",
+   "detalle": "Se propone tratar las entidades como clusters que se van fusionando de forma aglomerativa, de modo que las decisiones fáciles ayuden a las difíciles, como en el trabajo de Clark y Manning.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4124,
+   "fin_s": 4447
+  },
+  {
+   "inicio": "1:14:07",
+   "tema": "Métricas de evaluación y B-cubed",
+   "detalle": "Se presenta la familia de métricas (MUC, CEAF, LEA, B-cubed, BLANC) y se calcula B-cubed con precisión y recall, notando el trade-off entre sub y sobreclustering.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4447,
+   "fin_s": 4608
+  },
+  {
+   "inicio": "1:16:48",
+   "tema": "Resultados históricos en OntoNotes",
+   "detalle": "Se comparan los resultados de sistemas basados en reglas, de machine learning clásico y neuronales sobre OntoNotes, mostrando que la tarea sigue lejos de estar resuelta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4608,
+   "fin_s": 4735
+  },
+  {
+   "inicio": "1:18:55",
+   "tema": "Cierre y anuncio de la charla invitada",
+   "detalle": "El docente cierra la clase, recuerda que el martes siguiente hay un speaker invitado y que se tomará asistencia para la charla.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4735,
+   "fin_s": 4761
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

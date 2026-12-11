@@ -1,0 +1,41 @@
+# Lecture 12 - Question Answering
+
+**CS224N — NLP with Deep Learning (2023)** · Clase 12 de 23 · 1 h 51 min · [Ver en YouTube](https://www.youtube.com/watch?v=NcqfHa0_YmU)
+
+## Resumen
+
+Clase de Danqi Chen sobre question answering, centrada en reading comprehension y en el dataset SQuAD. Repasa la evolución desde BiDAF hasta BERT y SpanBERT, señala las limitaciones de estos modelos y cierra con open-domain QA, retrieval y enfoques closed-book como T5 y DensePhrases.
+
+**Temas:** [NLP y embeddings](../../temas/nlp-y-embeddings.md) · [Transformers y atención](../../temas/transformers-y-atencion.md) · [RAG y recuperación de información](../../temas/rag-y-recuperacion-de-informacion.md) · [LLMs: preentrenamiento y escalado](../../temas/llms-preentrenamiento-y-escalado.md)
+
+**Conceptos:** Question answering, Reading comprehension, SQuAD, Exact match y F1, BiDAF, Attention bidireccional (context-to-query y query-to-context), BERT para span prediction, SpanBERT, Adversarial examples, Open-domain QA (retriever + reader), DPR (dense passage retrieval), Closed-book QA con T5, DensePhrases
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=NcqfHa0_YmU) | **Anuncios del curso y presentación de la oradora** | Se recuerdan fechas de entrega del proyecto y del assignment 5, y se presenta a Danqi Chen como invitada. |
+| [03:47](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=227s) | **Panorama de question answering y sus tipos** | Se define QA, se repasa su historia desde 1964 y se clasifican los problemas según fuente de información, tipo de pregunta y tipo de respuesta. |
+| [05:56](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=356s) | **Aplicaciones, historia de QA y deep learning** | Se muestran ejemplos de búsqueda, asistentes digitales y el sistema IBM Watson, y se explica cómo el deep learning reemplazó a los pipelines modulares. |
+| [11:45](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=705s) | **Reading comprehension: definición, ejemplos y relevancia** | Se presentan ejemplos de comprensión de texto y se argumenta por qué esta tarea sirve como banco de prueba y puede reducir otras tareas de NLP como information extraction o semantic role labeling. |
+| [17:42](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=1062s) | **Dataset SQuAD: tamaño, origen y formato span** | Se describe SQuAD como dataset supervisado de unos 100K triples pasaje-pregunta-respuesta, con respuestas que son segmentos del pasaje y sus limitaciones. |
+| [20:23](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=1223s) | **Métricas EM y F1 en SQuAD** | Se explican exact match y F1 con múltiples respuestas gold, el resultado humano de referencia y una pregunta sobre usar QA para NER. |
+| [24:07](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=1447s) | **Formulación del problema y familias de modelos** | Se formaliza la entrada como contexto y pregunta, y la salida como posiciones de inicio y fin, y se comparan los modelos LSTM con atención frente a BERT. |
+| [27:52](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=1672s) | **Paralelo entre seq2seq y reading comprehension** | Se comparan pasaje y pregunta con source y target en traducción automática, y se señala que aquí no hace falta un decoder autoregresivo. |
+| [29:54](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=1794s) | **BiDAF: embeddings de caracteres, palabras y BiLSTM** | Se explica la capa de encoding con GloVe, CNN sobre caracteres, highway network y dos BiLSTM separados para contexto y pregunta. |
+| [34:03](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=2043s) | **BiDAF: atención bidireccional y preguntas de la audiencia** | Se describe el cálculo de la matriz de similitud, la atención context-to-query y query-to-context, y se responden dudas sobre por qué no es simétrica y por qué se usa max. |
+| [46:06](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=2766s) | **BiDAF: modeling layer y capas de salida** | Se explican las dos capas BiLSTM de modelado y los clasificadores que predicen las probabilidades de start y end, incluyendo la dependencia entre ambos. |
+| [49:17](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=2957s) | **Entrenamiento end-to-end, ablaciones y visualización** | Se define la pérdida como suma de log-likelihoods negativas de start y end, se muestran ablaciones que caen con la eliminación de cada componente y una visualización de atención. |
+| [52:27](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=3147s) | **BERT para reading comprehension: input y fine-tuning** | Se arma la entrada con pregunta como segmento A y pasaje como segmento B, y se entrena Wstart y Wend sobre los vectores de BERT, con resultados de BERT-base y BERT-large. |
+| [57:16](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=3436s) | **BiDAF vs BERT: parámetros y peso del pre-training** | Se comparan la cantidad de parámetros, la paralelización con transformers frente a LSTM y el salto de rendimiento que aporta el pre-training. |
+| [58:18](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=3498s) | **Conexión conceptual entre BiDAF, BERT y QANet** | Se argumenta que BERT captura con self-attention las mismas interacciones que BiDAF modela explícitamente, y se menciona QANet como modelo basado en transformers sin pre-training. |
+| [1:01:23](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=3683s) | **SpanBERT: objetivos de pre-training para QA** | Se presenta SpanBERT, que enmascara spans contiguos y predice el contenido a partir de los extremos, y muestra mejoras sobre el BERT original en varios datasets. |
+| [1:04:59](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=3899s) | **Límites: adversarial examples y generalización entre datasets** | Se muestran ejemplos adversariales que engañan a BiDAF, la caída al cambiar de dataset y tests tipo checklist que fallan en coreference y comparaciones. |
+| [1:08:41](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=4121s) | **Open-domain QA: retriever + reader con DrQA y DPR** | Se define open-domain QA sobre Wikipedia, se describe la arquitectura retriever + reader de DrQA con TF-IDF, y se presentan ORQA y DPR como retrievers entrenables con dense embeddings, junto con una demo. |
+| [1:16:01](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=4561s) | **Closed-book QA con T5 y DensePhrases** | Se explica cómo un modelo generativo como T5 responde sin retrieval y cómo DensePhrases indexa frases de Wikipedia para buscar por nearest neighbor sin correr un reader. |
+| [1:19:13](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=4753s) | **Preguntas: pocos ejemplos y transferencia entre datasets** | Se discuten QA con muy pocos ejemplos usando modelos grandes, QA no supervisado, la falta de transferencia entre datasets y el solapamiento train/test en Natural Questions. |
+| [1:26:38](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=5198s) | **Preguntas: DensePhrases, robustez y benchmarks** | Se responde sobre el rendimiento de DensePhrases frente a DPR y BERT, la intuición de la búsqueda por vecinos, el papel de los benchmarks estáticos y el uso de in-context learning para robustez. |
+| [1:35:15](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=5715s) | **Futuro de NLP, sentido común y cuantización** | Se discute si el texto alcanza para llegar al nivel humano y si hacen falta experiencia y sentido común, y se menciona la cuantización para reducir el almacenamiento de índices. |
+| [1:39:40](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=5980s) | **Sesgos en las evaluaciones de modelos** | Se cuestiona si el caso Alex/Victoria del checklist es realmente un error, quién define las respuestas correctas y cómo se miden los sesgos aprendidos en modelos preentrenados. |
+| [1:41:48](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=6108s) | **Generalización de dominio y representaciones desenredadas** | Se pregunta si las técnicas de domain adaptation y representaciones desenredadas funcionan en QA, con la respuesta de que aún no hay pruebas claras. |
+| [1:45:35](https://www.youtube.com/watch?v=NcqfHa0_YmU&t=6335s) | **Generativos vs extractivos, memoria paramétrica y multilingüismo** | Se compara por qué T5 y RAG superan a los modelos extractivos al agregar varios pasajes, se discute la memoria en los parámetros y el alcance a otros idiomas y a la modelización de comportamiento de usuarios. |

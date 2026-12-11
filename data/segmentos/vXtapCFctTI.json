@@ -1,0 +1,153 @@
+{
+ "resumen": "Sayak Paul (Hugging Face) recorre la evolución de las arquitecturas para generación de imágenes con modelos de difusión, desde las UNet hasta los Diffusion Transformers (DiT) y variantes como PixArt-alpha, SANA y MMDiT de Stable Diffusion 3. También incluye preguntas del público sobre text encoders, GANs y datos, y cierra con líneas futuras como el control estructural y la integración de generación de imágenes en LLMs.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Transformers y atención",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "diffusion models",
+  "flow matching",
+  "latent diffusion",
+  "UNet",
+  "Diffusion Transformer (DiT)",
+  "adaptive layer norm (adaLN)",
+  "cross-attention",
+  "MMDiT",
+  "text encoders (T5, CLIP)",
+  "PixArt-alpha",
+  "SANA (atención lineal)",
+  "ControlNet y control estructural"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y alcance de la charla",
+   "detalle": "Se presenta al speaker, se aclara que la charla no es exhaustiva y se anuncia la agenda sobre diffusion y arquitecturas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Idea de la difusión iterativa y text-to-image",
+   "detalle": "Se muestran ejemplos de text-to-image, se explica el denoising iterativo frente a GANs y se describen los componentes de un sistema text-to-image con latent space.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 164,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Entrenamiento, muestreo y flow matching",
+   "detalle": "Se explica la notación, el objetivo de predicción de ruido (epsilon) durante el entrenamiento, el sampling iterativo y la diferencia de flow matching con la difusión clásica.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 448,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Requisitos de un backbone de difusión",
+   "detalle": "Se definen los inputs que debe manejar la red: latentes ruidosos, condiciones como texto o clase, time step y la forma de salida igual a la de entrada.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 636,
+   "fin_s": 824
+  },
+  {
+   "inicio": "13:44",
+   "tema": "Arquitectura UNet y sus limitaciones",
+   "detalle": "Se describe la UNet usada hasta SDXL (bloques residuales, convoluciones, bloques transformer y upsampling/downsampling) y por qué resulta compleja de escalar.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 824,
+   "fin_s": 1109
+  },
+  {
+   "inicio": "18:29",
+   "tema": "Motivación para transformers puros y DiT",
+   "detalle": "Se justifica el paso a transformers puros (escalado, reutilización de avances y backbones de LLM) y se muestra cómo DiT adapta el forward pass de ViT con embeddings de tiempo y clase.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1109,
+   "fin_s": 1718
+  },
+  {
+   "inicio": "28:38",
+   "tema": "Conditioning con adaLN y text-to-image con PixArt-alpha",
+   "detalle": "Se explica adaLN frente a cross-attention, la inicialización de los bloques y cómo PixArt-alpha suma cross-attention con text encoders y reduce cómputo con tablas de embeddings.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1718,
+   "fin_s": 2164
+  },
+  {
+   "inicio": "36:04",
+   "tema": "Preguntas sobre text encoders, GANs y datos",
+   "detalle": "El público pregunta por el uso de múltiples text encoders, la vigencia de las GANs frente a la difusión, la compatibilidad con cómputo y los requisitos de datos para entrenar.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2164,
+   "fin_s": 2548
+  },
+  {
+   "inicio": "42:28",
+   "tema": "Atención lineal y compresión latente en SANA",
+   "detalle": "Se analiza el costo cuadrático de la atención en alta resolución y cómo SANA combina latentes más comprimidos, atención lineal, Mix-FFN y sin positional embeddings.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2548,
+   "fin_s": 2895
+  },
+  {
+   "inicio": "48:15",
+   "tema": "Atención separada por modalidad: MMDiT",
+   "detalle": "Se presenta MMDiT de Stable Diffusion 3, que usa proyecciones QKV y adaLN separadas para texto e imagen antes de concatenar la atención, y se discuten sus costos y el QK-norm.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2895,
+   "fin_s": 3314
+  },
+  {
+   "inicio": "55:14",
+   "tema": "Bloques híbridos: Flux y Lumina2",
+   "detalle": "Se explican arquitecturas que combinan bloques MMDiT con bloques DiT estándar, o que procesan texto e imagen con bloques separados antes de concatenar, para usar mejor los FLOPs.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3314,
+   "fin_s": 3449
+  },
+  {
+   "inicio": "57:29",
+   "tema": "Preguntas sobre GPT-4, métricas, video y masking",
+   "detalle": "Se responden preguntas sobre arquitecturas híbridas, métricas de evaluación, desafíos de video (atención 3D y compresión temporal) y por qué es difícil el masking en MMDiT.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3449,
+   "fin_s": 3897
+  },
+  {
+   "inicio": "1:04:57",
+   "tema": "Simplificar el diseño: parameter sharing y DiT-Air",
+   "detalle": "Se propone compartir parámetros de QKVO, MLP y adaLN, concatenar tokens de imagen y texto, y se muestra que CLIP con un LLM de solo texto rinde mejor que la combinación CLIP y T5.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3897,
+   "fin_s": 4149
+  },
+  {
+   "inicio": "1:09:09",
+   "tema": "Control estructural: ControlNet, FluxControl y adapters",
+   "detalle": "Se revisan formas de agregar pose, segmentación u otras señales estructurales al modelo base, y se mencionan los casos sin correspondencia espacial como subject-driven generation.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4149,
+   "fin_s": 4310
+  },
+  {
+   "inicio": "1:11:50",
+   "tema": "Próximas arquitecturas: in-context learning y LLMs multimodales",
+   "detalle": "Se presentan líneas que parten de un LLM preentrenado y le agregan generación de imágenes con autoregresión discreta y difusión continua, como Bagel, Transfusion y FuseDiT.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4310,
+   "fin_s": 4405
+  },
+  {
+   "inicio": "1:13:25",
+   "tema": "Cierre: diffusers y temas no cubiertos",
+   "detalle": "Se recomienda la librería diffusers, se listan temas no tratados como MoE, entrenamiento, alineación y seguridad, y se agradece la asistencia.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4405,
+   "fin_s": 4472
+  }
+ ],
+ "modelo": "haiku"
+}

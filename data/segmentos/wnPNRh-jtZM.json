@@ -1,0 +1,234 @@
+{
+ "resumen": "Brian Ichter (Google DeepMind) presenta cómo combinar foundation models con robótica: primero muestra un robot controlado por un LLM que escribe código, y después explica técnicas para anclar (grounding) el lenguaje en el entorno físico. El recorrido llega hasta RT-1 y PaLM-E, modelos que aprenden acciones de robot a partir de datos heterogéneos, y cierra con una sesión de preguntas.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Prompting, razonamiento y agentes",
+  "Transformers y atención",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Foundation models en robótica",
+  "Grounding del lenguaje en el entorno",
+  "SayCan y funciones de valor (value functions)",
+  "Grounded decoding a nivel token",
+  "Inner monologue con feedback",
+  "Code as policies",
+  "RT-1 (behavioral cloning con Transformer)",
+  "Datos heterogéneos y transfer entre robots",
+  "Diversidad de datos y generación con difusión",
+  "PaLM-E y catastrophic forgetting",
+  "Teleoperación como fuente de datos",
+  "Latencia y ejecución en la nube"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Demo de robot controlado por LLM con código",
+   "detalle": "Se muestra un robot que recibe órdenes en lenguaje natural, las traduce a código y ejecuta tareas como ordenar caramelos y figuras geométricas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 143
+  },
+  {
+   "inicio": "02:23",
+   "tema": "Por qué el grounding es un problema en robótica",
+   "detalle": "Se analizan los errores de la demo y se explica que el LLM no ve el entorno, lo que genera fallas simples de razonamiento espacial.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 143,
+   "fin_s": 329
+  },
+  {
+   "inicio": "05:29",
+   "tema": "Foundation models frente a robot learning",
+   "detalle": "Se comparan los avances de los modelos de lenguaje y visión con los límites del aprendizaje robótico: pocos datos, tareas acotadas y poca interacción.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 329,
+   "fin_s": 517
+  },
+  {
+   "inicio": "08:37",
+   "tema": "Anclar el LLM al mundo y sus capacidades",
+   "detalle": "Se plantea que el modelo necesita conocer el entorno y las habilidades del robot para convertir respuestas generales en acciones ejecutables.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 517,
+   "fin_s": 611
+  },
+  {
+   "inicio": "10:11",
+   "tema": "SayCan: scoring de habilidades con value functions",
+   "detalle": "Se presenta SayCan, que combina la probabilidad de utilidad que da el LLM con la probabilidad de factibilidad que dan las funciones de valor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 611,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Demo de SayCan y escalabilidad del enfoque",
+   "detalle": "Se muestra un video de SayCan resolviendo una tarea larga, y se advierte que enumerar habilidades no escala a mundos complejos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 860,
+   "fin_s": 921
+  },
+  {
+   "inicio": "15:21",
+   "tema": "Grounded decoding: sesgo a nivel token",
+   "detalle": "Se explica cómo sesgar la predicción del siguiente token con funciones de utilidad y seguridad, sin perder la expresividad del lenguaje.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 921,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Grounding como herramienta invocada por el LLM",
+   "detalle": "Se muestra cómo el modelo decide cuándo necesita anclarse en el mundo y consulta CLIP para recordar qué objetos vio antes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1015,
+   "fin_s": 1077
+  },
+  {
+   "inicio": "17:57",
+   "tema": "Inner monologue con feedback del entorno",
+   "detalle": "Se describe cómo incorporar detección de objetos, detección de éxito y feedback humano en el prompt para que el robot corrija sus errores.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1077,
+   "fin_s": 1230
+  },
+  {
+   "inicio": "20:30",
+   "tema": "Límites del lenguaje y motivación para usar código",
+   "detalle": "Se argumenta que describir escenas o geometría en lenguaje natural es poco práctico, y que el código es una representación más adecuada para ejecutar acciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1230,
+   "fin_s": 1292
+  },
+  {
+   "inicio": "21:32",
+   "tema": "Code as policies: APIs y generación jerárquica",
+   "detalle": "Se explica cómo el LLM usa APIs de percepción, bucles y funciones propias, y genera código que se ejecuta directamente en el robot.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1292,
+   "fin_s": 1418
+  },
+  {
+   "inicio": "23:38",
+   "tema": "Resultados de code as policies en varios robots",
+   "detalle": "Se muestran ejemplos de control con distintos efectores y embodiments, y se discuten las limitaciones de escribir ciertas habilidades como código.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1418,
+   "fin_s": 1480
+  },
+  {
+   "inicio": "24:40",
+   "tema": "RT-1: política end-to-end con Transformer",
+   "detalle": "Se presenta RT-1, un Transformer que toma imágenes e instrucciones tokenizadas y predice acciones directamente, entrenado con más de 130.000 episodios de teleoperación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1480,
+   "fin_s": 1511
+  },
+  {
+   "inicio": "25:11",
+   "tema": "Resultados y generalización de RT-1",
+   "detalle": "Se reportan tasas de éxito cercanas al 97% en tareas vistas y una capacidad razonable de generalizar a objetos, tareas y fondos no vistos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1511,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Entrenamiento con datos heterogéneos y simulación",
+   "detalle": "Se muestra que sumar datos de simulación y de otro robot mejora mucho el éxito en objetos vistos solo en simulación, con transfer entre dominios.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1574,
+   "fin_s": 1667
+  },
+  {
+   "inicio": "27:47",
+   "tema": "La diversidad de datos como factor clave",
+   "detalle": "Se muestra que quitar datos de forma uniforme degrada menos el rendimiento que quitar tareas poco representadas, lo que indica que la diversidad es central.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1667,
+   "fin_s": 1760
+  },
+  {
+   "inicio": "29:20",
+   "tema": "Aumentar datos con modelos de difusión",
+   "detalle": "Se usa inpainting con modelos de difusión para imaginar escenas nuevas alrededor de las zonas relevantes de la tarea, sumando experiencia variada al entrenamiento.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1760,
+   "fin_s": 1852
+  },
+  {
+   "inicio": "30:52",
+   "tema": "PaLM-E: modelo multimodal embodied",
+   "detalle": "Se presenta PaLM-E, que combina PaLM y ViT en un único modelo entrenado end-to-end con datos de internet y de robótica, con tokens de visión y texto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1852,
+   "fin_s": 2008
+  },
+  {
+   "inicio": "33:28",
+   "tema": "Transfer positivo y olvido catastrófico",
+   "detalle": "Se muestra que entrenar con todos los datos mejora el rendimiento en cada tarea, y que en modelos más grandes casi no se pierde capacidad de lenguaje.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2008,
+   "fin_s": 2070
+  },
+  {
+   "inicio": "34:30",
+   "tema": "Ejemplos de razonamiento visual y control de robots",
+   "detalle": "Se muestran casos de razonamiento sobre imágenes y matemática, y PaLM-E comandando políticas de bajo nivel que se recuperan ante perturbaciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2070,
+   "fin_s": 2194
+  },
+  {
+   "inicio": "36:34",
+   "tema": "Conclusiones y próximos pasos en robótica",
+   "detalle": "Se plantea que el cuello de botella es la interacción física y que un modelo base embodied parece posible, dados el transfer positivo y la ingesta de datos heterogéneos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2194,
+   "fin_s": 2287
+  },
+  {
+   "inicio": "38:07",
+   "tema": "Preguntas sobre fallas y seguridad",
+   "detalle": "Se discute qué tipo de errores ocurren, cómo el stack robótico evita daños y que, con mejores LLMs, los errores se desplazan hacia la política de bajo nivel.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2287,
+   "fin_s": 2381
+  },
+  {
+   "inicio": "39:41",
+   "tema": "Preguntas sobre teleoperación y sensores",
+   "detalle": "Se responde sobre la limitación de la teleoperación con controles básicos, el valor del haptic feedback y el uso de depth y torque frente a imágenes.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2381,
+   "fin_s": 2543
+  },
+  {
+   "inicio": "42:23",
+   "tema": "Hardware de consumo, latencia y datos de teleoperación",
+   "detalle": "Se discute si los modelos pueden correr en hardware pequeño, por qué la nube con baja latencia alcanza, y cómo se convierten las demos de teleoperación en pares imagen-acción.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2543,
+   "fin_s": 2670
+  },
+  {
+   "inicio": "44:30",
+   "tema": "RT-1 frente a PaLM-E y niveles de control",
+   "detalle": "Se explica que el controlador de bajo nivel de PaLM-E es RT-1, y que la elección entre más rendimiento y más generalización depende del nivel en que se entrena cada parte.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2670,
+   "fin_s": 2795
+  },
+  {
+   "inicio": "46:35",
+   "tema": "Pedir al robot objetos que no están en escena",
+   "detalle": "Se prueba en vivo qué pasa cuando se pide algo ausente, y se observa que el LLM responde que no hay ese objeto sin generar código.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2795,
+   "fin_s": 2872
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

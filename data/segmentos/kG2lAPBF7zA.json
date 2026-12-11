@@ -1,0 +1,152 @@
+{
+ "resumen": "Clase de CS231N sobre modelado de secuencias con Recurrent Neural Networks (RNNs). Arranca con aclaraciones de dropout y LayerNorm, explica cómo funciona un RNN vanilla con un ejemplo construido a mano, backpropagation through time, language models a nivel carácter y aplicaciones en visión. Cierra con el problema de vanishing/exploding gradients, las LSTMs y el regreso de ideas de RNN en modelos como Mamba y RWKV.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "RNN y hidden state",
+  "Recurrencia con pesos compartidos",
+  "Vanilla RNN con tanh",
+  "Backpropagation through time",
+  "Truncated backpropagation",
+  "Character-level language model",
+  "Embedding layer",
+  "Sampling vs greedy decoding",
+  "Vanishing/exploding gradients",
+  "LSTM y gates",
+  "State space models (Mamba, RWKV)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Aclaraciones sobre dropout y LayerNorm",
+   "detalle": "Se corrige la confusión sobre cómo escalar las probabilidades de dropout en test time y se muestra con un experimento que LayerNorm ayuda con malas inicializaciones pero no las reemplaza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Repaso de entrenamiento y Weights & Biases",
+   "detalle": "Recap de lo visto sobre redes no recurrentes (inicialización, transfer learning, babysitting del entrenamiento) y presentación de Weights & Biases para comparar hyperparameters.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 158,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Tipos de tareas de modelado de secuencias",
+   "detalle": "Se presentan los esquemas one to many, many to one y many to many con ejemplos como image captioning y clasificación de video.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 285,
+   "fin_s": 438
+  },
+  {
+   "inicio": "07:18",
+   "tema": "Qué es un RNN y su recurrencia",
+   "detalle": "Se define el hidden state, el RNN desenrollado, la fórmula de recurrencia con pesos compartidos y la función que convierte el hidden state en output.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 438,
+   "fin_s": 786
+  },
+  {
+   "inicio": "13:06",
+   "tema": "Vanilla RNN y ejemplo construido a mano",
+   "detalle": "Con tanh como activación, se arma a mano un RNN con ReLU que detecta unos repetidos, mostrando qué hacen cada una de las matrices de pesos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 786,
+   "fin_s": 1451
+  },
+  {
+   "inicio": "24:11",
+   "tema": "Gradientes y backpropagation through time",
+   "detalle": "Se explica cómo calcular los gradientes en los casos many to many, many to one y one to many, sumando los gradientes de los pesos compartidos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1451,
+   "fin_s": 1644
+  },
+  {
+   "inicio": "27:24",
+   "tema": "Truncated backpropagation through time",
+   "detalle": "Para evitar quedarse sin memoria con secuencias largas, se procesa en ventanas fijas arrastrando el hidden state pero cortando los gradientes entre bloques.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1644,
+   "fin_s": 2179
+  },
+  {
+   "inicio": "36:19",
+   "tema": "Language model a nivel carácter",
+   "detalle": "Se plantea la predicción del siguiente carácter como clasificación con softmax, usando one hot encoding, embedding layer y sampling de a un carácter.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2179,
+   "fin_s": 2369
+  },
+  {
+   "inicio": "39:29",
+   "tema": "Resultados, tokens y estrategias de sampling",
+   "detalle": "Se muestran ejemplos con Shakespeare y código de Linux, se conecta con los LLMs actuales y se discute greedy decoding versus sampling y beam search.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2369,
+   "fin_s": 2748
+  },
+  {
+   "inicio": "45:48",
+   "tema": "Interpretando las activaciones del RNN",
+   "detalle": "Se visualizan celdas individuales que rastrean comillas, largo de línea, sentencias if y profundidad de código.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2748,
+   "fin_s": 2902
+  },
+  {
+   "inicio": "48:22",
+   "tema": "Ventajas y desventajas de los RNNs",
+   "detalle": "Se comparan el contexto ilimitado y el tamaño fijo del modelo contra la lentitud secuencial en entrenamiento y la pérdida de información de largo plazo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2902,
+   "fin_s": 3058
+  },
+  {
+   "inicio": "50:58",
+   "tema": "RNNs en visión: captioning, VQA y navegación",
+   "detalle": "Se combina una CNN preentrenada con un RNN para image captioning y se muestran errores por sesgos del dataset, además de visual question answering, dialogue y navegación.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3058,
+   "fin_s": 3400
+  },
+  {
+   "inicio": "56:40",
+   "tema": "RNNs multicapa",
+   "detalle": "Se explica cómo se apilan capas de RNN, con pesos compartidos en el tiempo dentro de cada capa y pesos distintos entre capas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3400,
+   "fin_s": 3502
+  },
+  {
+   "inicio": "58:22",
+   "tema": "Vanishing y exploding gradients",
+   "detalle": "Se analiza el gradiente entre hidden states, que involucra la derivada de tanh y la matriz Whh, y por qué lleva a gradientes que se desvanecen o explotan.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3502,
+   "fin_s": 3885
+  },
+  {
+   "inicio": "1:04:45",
+   "tema": "LSTMs y conexión con ResNets",
+   "detalle": "Se presentan los gates de las LSTMs y su camino sin activaciones para preservar información, relacionándolo con las skip connections de ResNets.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3885,
+   "fin_s": 4168
+  },
+  {
+   "inicio": "1:09:28",
+   "tema": "Resurgimiento: Mamba, RWKV y cierre",
+   "detalle": "Se explica cómo los state space models logran modelado lineal con contexto largo frente al costo cuadrático de los transformers y se resumen las conclusiones de la clase.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4168,
+   "fin_s": 4308
+  }
+ ],
+ "modelo": "sonnet"
+}

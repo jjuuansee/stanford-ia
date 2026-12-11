@@ -1,0 +1,120 @@
+{
+ "resumen": "La clase explica la arquitectura del transformer a partir de un ejemplo sencillo (\"The Rock rules\"): embeddings de tokens más embeddings posicionales, y luego el bloque básico con self-attention, suma residual, layer normalization y capas feed forward. Después muestra la versión matricial y multi-head de la atención, cómo se apilan los bloques y cómo leer el diagrama del paper original, y cierra con una inspección de BERT base usando Hugging Face.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "token embeddings",
+  "positional embeddings",
+  "self-attention",
+  "producto punto y escalado por raíz de dk",
+  "softmax sobre scores de atención",
+  "conexiones residuales",
+  "dropout",
+  "layer normalization",
+  "feed forward con ReLU",
+  "multi-head attention",
+  "masked attention en el decoder",
+  "BERT base y Hugging Face"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Ejemplo de entrada con embeddings posicionales",
+   "detalle": "Se suman el embedding de cada token y su embedding de posición para obtener las primeras representaciones contextuales del modelo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Origen de la atención y el paper Attention is All You Need",
+   "detalle": "Se explica por qué el paper propone eliminar las conexiones recurrentes y depender solo de la atención.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 98,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Atención por producto punto con escalado",
+   "detalle": "Se muestran los productos punto entre representaciones, la normalización por la raíz de dk y el softmax que genera los scores de atención.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 160,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Cálculo de la representación de atención",
+   "detalle": "Los scores ponderan las representaciones de entrada, y las conexiones densas entre posiciones son el único punto donde interactúan las columnas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 255,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Suma residual, dropout y layer normalization",
+   "detalle": "Se suman las representaciones contextuales con la atención, se aplica dropout como regularización y luego layer normalization para estabilizar los valores.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 320,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Capas feed forward del bloque transformer",
+   "detalle": "Se describen las dos capas densas con ReLU, que contienen gran parte de los parámetros, y la posibilidad de expandir la dimensión interna antes de volver a dk.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 384,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Resumen del bloque: posición, atención y feed forward",
+   "detalle": "Se recapitula el ritmo del bloque y el hecho de que estos bloques se apilan para ganar poder de representación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 477,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Forma matricial de la atención y código de verificación",
+   "detalle": "Se conecta el cálculo pieza por pieza con la versión matricial que aparece en la literatura y se propone código para comprobar que son equivalentes.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 539,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Multi-head attention con tres cabezas",
+   "detalle": "Se explica cómo cada cabeza tiene sus propias matrices de query, key y value, y cómo las salidas se reensamblan en la representación final.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 601,
+   "fin_s": 726
+  },
+  {
+   "inicio": "12:06",
+   "tema": "Apilado de bloques y diversidad de cabezas",
+   "detalle": "Se resume que los transformers apilan decenas de bloques y que la atención multi-cabeza es la capa donde interactúan todas las posiciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 726,
+   "fin_s": 820
+  },
+  {
+   "inicio": "13:40",
+   "tema": "Encoder, decoder y masked attention en el paper",
+   "detalle": "Se interpreta el diagrama original del paper, con el encoder repetido por posición y el decoder con masked attention para no mirar hacia el futuro, y las cabezas de salida según la tarea.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 820,
+   "fin_s": 945
+  },
+  {
+   "inicio": "15:45",
+   "tema": "Inspección de BERT base con Hugging Face",
+   "detalle": "Se recorre la estructura de BERT base: vocabulario de unos 30.000 tokens, embeddings de dimensión 768, 512 posiciones y feed forward que pasa de 768 a 3072.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 945,
+   "fin_s": 1061
+  }
+ ],
+ "modelo": "haiku"
+}

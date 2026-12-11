@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase introduce el aprendizaje no supervisado a partir de k-means, un algoritmo heurístico de clustering que alterna asignación y actualización de centros, y discute por qué no garantiza el óptimo global, cómo inicializarlo (k-means++) y cómo elegir k. Después presenta los Gaussian Mixture Models como generalización con asignación blanda, los formaliza como modelos con variables latentes y deriva la intuición del algoritmo EM, cerrando con convexidad y la desigualdad de Jensen como base para la clase siguiente.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "aprendizaje no supervisado",
+  "k-means",
+  "asignación dura vs. asignación blanda",
+  "inicialización y k-means++",
+  "convergencia y mínimos locales",
+  "elección de k",
+  "Gaussian Mixture Model (GMM)",
+  "variables latentes",
+  "algoritmo EM (paso E y paso M)",
+  "máxima verosimilitud (MLE)",
+  "regla de Bayes para responsabilidades",
+  "convexidad y desigualdad de Jensen"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Panorama del curso y motivación del no supervisado",
+   "detalle": "Se presenta el plan de las próximas clases (k-means, GMM, ICA, weak supervision y self-supervised learning) y por qué el aprendizaje no supervisado es más difícil que el supervisado.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Supervisado vs. no supervisado: supuestos y garantías",
+   "detalle": "Se contrasta tener etiquetas con no tenerlas, y se explica que el no supervisado exige supuestos más fuertes sobre una estructura latente y ofrece garantías más débiles.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 157,
+   "fin_s": 372
+  },
+  {
+   "inicio": "06:12",
+   "tema": "Formulación de k-means y notación de asignaciones",
+   "detalle": "Se define el problema con datos sin etiqueta y un k dado, y se introduce la asignación dura C_ij que mapea cada punto a exactamente un cluster.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 372,
+   "fin_s": 688
+  },
+  {
+   "inicio": "11:28",
+   "tema": "Algoritmo de k-means: inicializar, asignar y actualizar",
+   "detalle": "Se describe el ciclo iterativo: centros aleatorios, asignación al centro más cercano, recálculo de cada centro como media de sus puntos y repetición hasta que no cambien las asignaciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 688,
+   "fin_s": 1098
+  },
+  {
+   "inicio": "18:18",
+   "tema": "Convergencia de k-means y limitaciones",
+   "detalle": "Se explica que la distancia intra-cluster decrece monótonamente, por lo que el algoritmo termina, pero que puede quedar en un mínimo local porque encontrar el óptimo global es NP-hard.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1098,
+   "fin_s": 1347
+  },
+  {
+   "inicio": "22:27",
+   "tema": "Inicialización de centros y k-means++",
+   "detalle": "Se muestra cómo la inicialización afecta el resultado y se presenta k-means++, que elige los centros iniciales según una estimación de densidad para obtener una aproximación con garantías.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1347,
+   "fin_s": 1505
+  },
+  {
+   "inicio": "25:05",
+   "tema": "Cómo elegir k y uso práctico del clustering",
+   "detalle": "Se argumenta que no hay un k correcto único, que es una decisión de modelado guiada por el dominio, y se muestran usos como detectar estratificaciones ocultas y explorar datos, incluyendo clustering sobre embeddings.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1505,
+   "fin_s": 1949
+  },
+  {
+   "inicio": "32:29",
+   "tema": "Motivación de GMM con datos astronómicos",
+   "detalle": "Se presenta un ejemplo de fotones de estrellas y cuásares sin etiquetas, y se introduce la idea de asignar cada punto a las fuentes mediante una probabilidad (asignación blanda) en lugar de una pertenencia fija.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1949,
+   "fin_s": 2512
+  },
+  {
+   "inicio": "41:52",
+   "tema": "Mezcla de gaussianas en 1D y variables latentes",
+   "detalle": "Se modela un proceso generativo en una dimensión: primero se elige una fuente según sus probabilidades y luego se muestrea de su gaussiana, y se explica que la fuente es una variable latente no observada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2512,
+   "fin_s": 2829
+  },
+  {
+   "inicio": "47:09",
+   "tema": "Formalización del modelo GMM: z_i, phi y gaussianas",
+   "detalle": "Se escriben formalmente los parámetros: z_i como multinomial con parámetros phi, y x_i condicionada a z_i como gaussiana con media y varianza propias de cada componente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2829,
+   "fin_s": 3236
+  },
+  {
+   "inicio": "53:56",
+   "tema": "Muestreo del modelo e inversión por máxima verosimilitud",
+   "detalle": "Se ilustra el proceso de muestreo con un ejemplo numérico y se explica que el objetivo es invertirlo: encontrar los parámetros con mayor verosimilitud de haber generado los datos observados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3236,
+   "fin_s": 3798
+  },
+  {
+   "inicio": "1:03:18",
+   "tema": "Algoritmo EM: intuición y paso E",
+   "detalle": "Se presenta EM como análogo a k-means, y el paso E calcula las responsabilidades w_ij con la regla de Bayes, combinando la verosimilitud gaussiana con el peso phi de cada componente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3798,
+   "fin_s": 4452
+  },
+  {
+   "inicio": "1:14:12",
+   "tema": "Paso M y generalización de EM a variables latentes",
+   "detalle": "Se explica que el paso M estima phi, medias y varianzas con MLE usando las responsabilidades como pesos, y que EM es un patrón general para cualquier modelo con variables latentes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4452,
+   "fin_s": 4831
+  },
+  {
+   "inicio": "1:20:31",
+   "tema": "Convexidad y desigualdad de Jensen",
+   "detalle": "Se introduce la convexidad de conjuntos y funciones como preparación para la desigualdad de Jensen, que será la base para escribir EM como cotas inferiores de la verosimilitud.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4831,
+   "fin_s": 5114
+  },
+  {
+   "inicio": "1:25:14",
+   "tema": "Resumen de la clase y cierre",
+   "detalle": "Se recapitulan las diferencias entre supervisado y no supervisado, k-means, GMM como generalización con probabilidades, y se anuncia la derivación completa de EM para la clase siguiente.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 5114,
+   "fin_s": 5200
+  }
+ ],
+ "modelo": "haiku"
+}

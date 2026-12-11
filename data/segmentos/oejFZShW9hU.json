@@ -1,0 +1,120 @@
+{
+ "resumen": "Clase de Stanford CS224R que presenta los métodos actor-critic como extensión de policy gradients. Se definen value function, Q function y advantage, y se muestra cómo estimar el valor de una policy con Monte Carlo, bootstrapping (temporal difference) y n-step returns. Finalmente se arma el algoritmo completo con dos redes, el actor y el critic.",
+ "temas": [
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "policy gradients",
+  "importance weights",
+  "on-policy vs off-policy",
+  "value function",
+  "Q function",
+  "advantage function",
+  "baseline",
+  "Monte Carlo estimation",
+  "bootstrapping",
+  "temporal difference",
+  "n-step returns",
+  "discount factor",
+  "actor-critic"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de policy gradients y off-policy",
+   "detalle": "Se recapitula el policy gradient con baseline, su carácter on-policy y el uso de importance weights con sus limitaciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 202
+  },
+  {
+   "inicio": "03:22",
+   "tema": "Objetivos de la clase: actor-critic",
+   "detalle": "Se presenta el plan: métodos actor-critic, policy evaluation y su relación con algoritmos como PPO.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 202,
+   "fin_s": 267
+  },
+  {
+   "inicio": "04:27",
+   "tema": "Value function, Q function y advantage",
+   "detalle": "Se definen V, Q y A, y cómo se relacionan entre sí mediante esperanzas sobre las acciones de la policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 267,
+   "fin_s": 716
+  },
+  {
+   "inicio": "11:56",
+   "tema": "Ejemplo de la batería y preguntas",
+   "detalle": "Con el ejemplo de aprender a tocar la batería se calculan V, Q y advantage para distintas acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 716,
+   "fin_s": 935
+  },
+  {
+   "inicio": "15:35",
+   "tema": "Motivación: mejorar policy gradients con Q y advantage",
+   "detalle": "Se muestra por qué reemplazar el reward-to-go ruidoso por Q o por el advantage da un gradiente mejor y aprovecha más los datos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 935,
+   "fin_s": 1377
+  },
+  {
+   "inicio": "22:57",
+   "tema": "Estimar el advantage con solo V",
+   "detalle": "Se aproxima Q como reward más valor del próximo estado, de modo que el advantage depende solo de V.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1377,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "Ajustar V con Monte Carlo",
+   "detalle": "Se entrena una red que predice el valor de un estado por regresión supervisada sobre las sumas de rewards observadas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2029,
+   "fin_s": 2495
+  },
+  {
+   "inicio": "41:35",
+   "tema": "Bootstrapping y temporal difference",
+   "detalle": "Se usa la propia estimación del valor siguiente como target de supervisión y se discuten preguntas sobre su funcionamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2495,
+   "fin_s": 2873
+  },
+  {
+   "inicio": "47:53",
+   "tema": "Ejemplo comparando Monte Carlo y bootstrap",
+   "detalle": "Con dos trayectorias se comparan las estimaciones de Monte Carlo y de bootstrapping para dos estados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2873,
+   "fin_s": 3120
+  },
+  {
+   "inicio": "52:00",
+   "tema": "N-step returns y balance sesgo-varianza",
+   "detalle": "Se interpola entre Monte Carlo y TD de un paso usando n pasos de rewards más el valor estimado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3120,
+   "fin_s": 3374
+  },
+  {
+   "inicio": "56:14",
+   "tema": "Discount factor gamma",
+   "detalle": "Se introduce el descuento de rewards futuros y su interpretación como probabilidad de entrar a un estado terminal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3374,
+   "fin_s": 3627
+  },
+  {
+   "inicio": "1:00:27",
+   "tema": "Algoritmo actor-critic completo y repaso",
+   "detalle": "Se arma el ciclo con dos redes, actor y critic, y se resume la diferencia con policy gradients.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3627,
+   "fin_s": 3810
+  }
+ ],
+ "modelo": "sonnet"
+}

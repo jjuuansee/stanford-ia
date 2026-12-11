@@ -1,0 +1,151 @@
+{
+ "resumen": "La clase continúa el tema de policy search en aprendizaje por refuerzo, con foco en el gradiente de política. Se revisan la varianza del estimador, el uso de baselines y el enfoque actor-crítico, y luego se pasa a la mejora monótona: por qué importa y cómo se garantiza con una cota inferior sobre el valor de la nueva política. También se incluyen anuncios de logística, como el midterm y el cambio de sesiones por office hours.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Policy gradient",
+  "Varianza del estimador de gradiente",
+  "Baseline dependiente solo del estado",
+  "Función de ventaja (advantage)",
+  "Actor-crítico",
+  "Retornos n-step",
+  "Mejora monótona",
+  "Distribución de estados estacionaria",
+  "Vanilla policy gradient",
+  "Conservative policy iteration",
+  "Cota inferior del valor de la política"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso: midterm, encuesta y sesiones",
+   "detalle": "Se responden dudas sobre el midterm, se comentan los resultados de la encuesta de feedback y se decide pasar las sesiones de los jueves y viernes a office hours.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Repaso de policy search y gradientes de política",
+   "detalle": "Se recuerda que la política está parametrizada, que los métodos de gradiente convergen a óptimos locales y que el principal problema es la alta varianza de la evaluación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 317,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Mejora monótona: motivación y garantías",
+   "detalle": "Se discute por qué conviene que el valor de la política mejore de forma monótona, tanto para garantizar convergencia como por la aversión al riesgo en escenarios de alto impacto.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 507,
+   "fin_s": 894
+  },
+  {
+   "inicio": "14:54",
+   "tema": "Cambios grandes de política y distribución de estados",
+   "detalle": "Se explica por qué las mejoras grandes son más difíciles de garantizar: una política muy distinta cambia la distribución de estados visitados y deja pocos datos para estimarla.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 894,
+   "fin_s": 956
+  },
+  {
+   "inicio": "15:56",
+   "tema": "Repaso de REINFORCE y estructura temporal",
+   "detalle": "Se repasa el estimador de Monte Carlo del gradiente y cómo la estructura temporal de la propiedad de Markov reduce la varianza al eliminar términos de acciones futuras.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 956,
+   "fin_s": 1084
+  },
+  {
+   "inicio": "18:04",
+   "tema": "Baselines: prueba de que el estimador sigue siendo insesgado",
+   "detalle": "Se demuestra paso a paso que restar un baseline que depende solo del estado no sesga el gradiente, y se responde por qué un baseline que dependa de la acción no sirve.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1084,
+   "fin_s": 1660
+  },
+  {
+   "inicio": "27:40",
+   "tema": "Vanilla policy gradient y ajuste del baseline",
+   "detalle": "Se describe el algoritmo vanilla policy gradient: recolectar trayectorias, calcular retornos y ventajas, ajustar el baseline por mínimos cuadrados y actualizar la política.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1660,
+   "fin_s": 2301
+  },
+  {
+   "inicio": "38:21",
+   "tema": "Actor-crítico y estimadores de ventaja",
+   "detalle": "Se introducen los métodos actor-crítico, donde el critic estima V o Q, y se menciona A3C como una de las versiones más populares con redes neuronales.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2301,
+   "fin_s": 2646
+  },
+  {
+   "inicio": "44:06",
+   "tema": "Retornos n-step: interpolación entre TD y Monte Carlo",
+   "detalle": "Se presentan los retornos n-step como un compromiso entre el sesgo de TD(0) y la varianza de Monte Carlo, y se discuten sus implicancias según si el dominio es Markov.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2646,
+   "fin_s": 2928
+  },
+  {
+   "inicio": "48:48",
+   "tema": "Tamaño de paso y límites de la aproximación local",
+   "detalle": "Se explica que el gradiente es solo una aproximación local y que en RL el tamaño de paso es crítico, porque la política determina los datos que se recolectan después.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2928,
+   "fin_s": 3250
+  },
+  {
+   "inicio": "54:10",
+   "tema": "Objetivo: garantizar mejora monótona al elegir el paso",
+   "detalle": "Se plantea el objetivo de elegir cuánto avanzar en el gradiente para que el valor de la nueva política sea mayor o igual que el de la anterior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3250,
+   "fin_s": 3409
+  },
+  {
+   "inicio": "56:49",
+   "tema": "Valor del nuevo policy expresado con la ventaja",
+   "detalle": "Se reescribe el valor de la nueva política como el valor de la anterior más la suma, ponderada por la distribución de estados de la nueva política, de las ventajas respecto de la vieja.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3409,
+   "fin_s": 3675
+  },
+  {
+   "inicio": "61:15",
+   "tema": "Objetivo sustituto L_π y aclaraciones de notación",
+   "detalle": "Se define un objetivo L_π que usa la distribución de estados de la política vieja, computable con datos actuales, y se aclara la notación entre la política tilde y sus parámetros.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3675,
+   "fin_s": 4104
+  },
+  {
+   "inicio": "68:24",
+   "tema": "Limitación off-policy al estimar la nueva distribución",
+   "detalle": "Se explica que no se tienen datos de la nueva política, por lo que su distribución de estados no se puede estimar, y que solo se cuenta con trayectorias de la política actual.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4104,
+   "fin_s": 4296
+  },
+  {
+   "inicio": "71:36",
+   "tema": "Conservative policy iteration y cota inferior",
+   "detalle": "Se muestra que, con una mezcla de la política vieja con otra nueva, el valor de la nueva queda acotado inferiormente por el objetivo sustituto menos un término que depende de alpha y gamma.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4296,
+   "fin_s": 4457
+  },
+  {
+   "inicio": "74:17",
+   "tema": "Cierre y anuncios sobre homework y midterm",
+   "detalle": "El docente anticipa que la mejora monótona se verá en una próxima clase, que el homework de policy gradient se publica después del midterm y que se cerrará el tema con las conclusiones.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4457,
+   "fin_s": 4487
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

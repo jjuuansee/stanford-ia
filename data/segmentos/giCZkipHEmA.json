@@ -1,0 +1,130 @@
+{
+ "resumen": "El video presenta Quadratic Discriminant Analysis (QDA) y Naive Bayes como variantes de la regla de discriminante cuando las varianzas difieren entre clases o cuando se asume independencia condicional de las variables. Luego compara LDA con la regresión logística, mostrando que ambas dan fronteras lineales en log-odds pero estiman sus parámetros de forma distinta (discriminativa vs. generativa). Cierra con un adelanto de SVM, cross-validation y bootstrap.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Análisis discriminante lineal (LDA)",
+  "Quadratic Discriminant Analysis (QDA)",
+  "Naive Bayes",
+  "Independencia condicional",
+  "Densidad gaussiana",
+  "Funciones discriminantes",
+  "Frontera de decisión",
+  "Probabilidad a priori",
+  "Log-odds",
+  "Regresión logística",
+  "Aprendizaje generativo vs. discriminativo",
+  "Sesgo vs. varianza",
+  "Features mixtas",
+  "Support vector machine (SVM)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Regla de clasificación con densidades generales",
+   "detalle": "Se explica que la regla de discriminante sirve con cualquier estimación de densidad, no solo con gaussianas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "QDA: covarianzas distintas por clase",
+   "detalle": "Si las varianzas difieren entre clases, los términos cuadráticos no se cancelan y las funciones discriminantes son cuadráticas en x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 32,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Naive Bayes y el supuesto de independencia condicional",
+   "detalle": "Se asume que las variables son independientes dentro de cada clase, lo que reduce mucho la cantidad de parámetros, y se justifica por qué el sesgo resultante suele tolerarse en clasificación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 64,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Enfoque general con densidades no gaussianas",
+   "detalle": "Se puede usar cualquier estimador de densidad y enchufarlo en la regla, y muchos clasificadores se entienden desde ese punto de vista.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 160,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Funciones discriminantes cuadráticas de QDA",
+   "detalle": "Se presentan las funciones discriminantes de QDA con el término de distancia con Σk, la probabilidad a priori y el término de determinante, que dan una frontera curva.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 192,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "LDA vs. QDA según la forma de la frontera real",
+   "detalle": "Con ejemplos gráficos, se muestra que LDA funciona bien si la frontera verdadera es lineal y que QDA captura la frontera curva cuando las covarianzas difieren.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 222,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Naive Bayes con covarianzas diagonales",
+   "detalle": "Cuando hay muchas variables, Naive Bayes asume covarianzas diagonales y, tomando logaritmos, obtiene una función discriminante simple por clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 283,
+   "fin_s": 345
+  },
+  {
+   "inicio": "05:45",
+   "tema": "Naive Bayes con features mixtas",
+   "detalle": "Para variables cualitativas se reemplazan las densidades gaussianas por histogramas o funciones de masa de probabilidad sobre categorías discretas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 345,
+   "fin_s": 376
+  },
+  {
+   "inicio": "06:16",
+   "tema": "LDA y regresión logística: ambos dan log-odds lineales",
+   "detalle": "Se muestra que en LDA con dos clases el log-odds es lineal en x, igual que en regresión logística, por lo que ambos producen modelos logísticos lineales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 376,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Discriminativo vs. generativo: cómo se estiman los parámetros",
+   "detalle": "La regresión logística maximiza la verosimilitud condicional de y dado x (aprendizaje discriminativo), mientras que LDA usa la verosimilitud completa de x e y (aprendizaje generativo).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 442,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Resultados prácticos similares entre ambos métodos",
+   "detalle": "Aunque la estimación difiere, en la práctica LDA y regresión logística suelen dar resultados muy parecidos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 506,
+   "fin_s": 538
+  },
+  {
+   "inicio": "08:58",
+   "tema": "Regresión logística con términos cuadráticos",
+   "detalle": "Se aclara que la regresión logística también puede ajustar fronteras cuadráticas agregando explícitamente términos como x² y productos cruzados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 538,
+   "fin_s": 569
+  },
+  {
+   "inicio": "09:29",
+   "tema": "Adelanto: SVM, cross-validation y bootstrap",
+   "detalle": "El profesor anticipa que más adelante verá support vector machine y que la próxima sección trata cross-validation y bootstrap, con la participación de Brad Efron.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 569,
+   "fin_s": 608
+  }
+ ],
+ "modelo": "haiku"
+}

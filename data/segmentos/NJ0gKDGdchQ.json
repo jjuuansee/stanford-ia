@@ -1,0 +1,146 @@
+{
+ "resumen": "Se introduce a las redes convolucionales (CNN) aplicadas al dataset CIFAR-100, con 100 clases, donde el azar equivale a ~1%. Se construye una CNN multi-escala en PyTorch con bloques de Conv2d, ReLU y max pool, se entrena durante 30 épocas y se llega a ~41% de accuracy en test. Al final se menciona cómo usar modelos preentrenados como ResNet.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "CNN (redes convolucionales)",
+  "CIFAR-100",
+  "Conv2d",
+  "ReLU",
+  "max pooling",
+  "data loader y batch",
+  "nn.Sequential",
+  "optimizador estocástico",
+  "accuracy de validación",
+  "overfitting",
+  "ResNet preentrenada",
+  "preprocesamiento de imágenes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a CNNs y el dataset CIFAR-100",
+   "detalle": "Se presenta por qué las CNNs funcionan bien con imágenes y el CIFAR-100, con 100 clases donde el azar da ~1% de accuracy.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Plan del lab y preprocesamiento de CIFAR",
+   "detalle": "Se describe el flujo de trabajo (datos, red, pérdida, optimizador, resultados) y se escalan los valores de 0-255 a 0-1 y se reordenan los arrays.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 32,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Data module con validación del 20% y batch de 128",
+   "detalle": "Se arma el módulo de datos separando 20% del entrenamiento para validación, con batches de 128 imágenes de tensores 3×32×32 en RGB.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 63,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Inspección visual de imágenes del batch",
+   "detalle": "Se muestran imágenes de un batch como chequeo de que el data loader funciona y se reconocen objetos como un lobo o una manzana.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 126,
+   "fin_s": 189
+  },
+  {
+   "inicio": "03:09",
+   "tema": "Building block: Conv2d, ReLU y max pool",
+   "detalle": "Se define un bloque básico que aplica convolución, ReLU y max pool, para reutilizarlo con distintas escalas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 189,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Lectura previa y capas personalizadas en nn",
+   "detalle": "Se recomienda leer el capítulo de CNNs antes del lab y se explica que el bloque es una capa nueva, igual que nn.Linear o nn.ReLU.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 222,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Arquitectura multi-escala con canales crecientes",
+   "detalle": "Se fijan los canales de entrada y salida de cada bloque, y el max pool de 2×2 reduce a la mitad el tamaño espacial en cada etapa.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 286,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Construcción con nn.Sequential y desempaquetado",
+   "detalle": "Se generan las capas en un bucle con list comprehension y el operador estrella, lo que es más compacto que escribirlas una por una.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 349,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "Cabeza final: 256 a 512 y 100 clases",
+   "detalle": "Tras el último pooling queda un tensor 256×2×2, que pasa a 512 con ReLU y luego a 100 salidas, una por clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 379,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Resumen del modelo: alrededor de 1 millón de parámetros",
+   "detalle": "Se lee el summary de la red, que tiene cerca de un millón de parámetros, y se aclara que el procedimiento de entrenamiento es similar al de los labs anteriores.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 410,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Optimizador estocástico para clasificación",
+   "detalle": "Se elige una variante de gradiente estocástico de PyTorch pensada para problemas de clasificación, sin profundizar en sus detalles.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 440,
+   "fin_s": 472
+  },
+  {
+   "inicio": "07:52",
+   "tema": "Tiempo de entrenamiento y curva de validación",
+   "detalle": "Entrenar 30 épocas tardó unos 10 minutos en una M1, y como la accuracy de validación se estanca, más épocas probablemente no ayudarían mucho.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 472,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Resultados: ~40% frente al 1% del azar",
+   "detalle": "Se compara el ~40% de accuracy con el 1% del azar y con el estado del arte, y se comenta que la comunidad sigue ajustando modelos y que existe riesgo de overfitting al dataset.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 505,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Accuracy en test y aceleración por hardware",
+   "detalle": "Se reporta cerca de 41% de accuracy en test y se mencionan aceleraciones por hardware para entrenar más rápido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 539,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Modelos preentrenados: ResNet para clasificar fotos propias",
+   "detalle": "Se explica que ResNet, entrenada sobre 1000 clases, puede usarse sin entrenar desde cero, y se sugiere probar clasificación con fotos propias como en el libro.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 573,
+   "fin_s": 613
+  }
+ ],
+ "modelo": "haiku"
+}

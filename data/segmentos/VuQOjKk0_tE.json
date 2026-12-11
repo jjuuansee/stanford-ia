@@ -1,0 +1,79 @@
+{
+ "resumen": "El video es una clase de STATS-R (Statistical Learning) que muestra cómo ajustar una Support Vector Machine no lineal con kernel radial en R, usando datos simulados del libro The Elements of Statistical Learning. Se grafican fronteras de decisión no lineales con contour(), se compara con la frontera de Bayes verdadera y se cierra explicando cómo generar un documento final con R Markdown y Knit.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Support Vector Machine no lineal",
+  "Kernel radial",
+  "Parámetro cost",
+  "Frontera de decisión",
+  "Frontera de Bayes",
+  "Contour plot en R",
+  "Decision values",
+  "Grilla de predicción",
+  "R Markdown y Knit",
+  "Datos simulados (mixture data)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al SVM no lineal y el parámetro cost",
+   "detalle": "Se retoma la SVM lineal de la sesión anterior y se menciona que el parámetro cost se ajusta normalmente con validación cruzada, lo que no se hace en esta sesión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Carga de datos de The Elements of Statistical Learning",
+   "detalle": "Se cargan datos simulados desde una URL del libro y se revisa la estructura de la lista (x, y y otras variables).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 32,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Ajuste de SVM con kernel radial",
+   "detalle": "Se visualizan los datos bidimensionales, se convierte la respuesta en factor y se ajusta una SVM con kernel radial y cost = 5 sin escalar los datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 94,
+   "fin_s": 156
+  },
+  {
+   "inicio": "02:36",
+   "tema": "Grilla de predicción y frontera no lineal",
+   "detalle": "Se usa expand.grid con los puntos de grilla incluidos en los datos para predecir la clase en cada punto y colorear la región de decisión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 156,
+   "fin_s": 250
+  },
+  {
+   "inicio": "04:10",
+   "tema": "Extracción de la función de decisión",
+   "detalle": "Se usa decision.values = TRUE y el atributo \"decision\" para obtener la función continua y no solo las etiquetas de clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 250,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Dibujo de la frontera aprendida con contour",
+   "detalle": "Se traza el contorno de nivel 0 de la función de decisión sobre la grilla, y se compara con la frontera verdadera (nivel 0.5 de prob), es decir, la frontera de Bayes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 315,
+   "fin_s": 406
+  },
+  {
+   "inicio": "06:46",
+   "tema": "Cierre: R Markdown y generación del documento",
+   "detalle": "Se explica que las sesiones de SVM están escritas en R Markdown y que la función Knit produce un documento web compartible con código, figuras y resultados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 406,
+   "fin_s": 475
+  }
+ ],
+ "modelo": "haiku"
+}

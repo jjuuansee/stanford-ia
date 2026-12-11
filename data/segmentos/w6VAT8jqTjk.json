@@ -1,0 +1,111 @@
+{
+ "resumen": "El video aplica un modelo de Cox de riesgos proporcionales a un caso simulado de tiempos de espera en un call center, donde el evento es que atiendan la llamada y los clientes que cortan antes quedan censurados. Primero se simulan los datos con un hazard lineal conocido, luego se comparan curvas de Kaplan-Meier con log-rank tests y, por último, se ajusta el modelo de Cox con todas las variables.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Análisis de supervivencia",
+  "Censura a la derecha",
+  "Modelo de Cox (riesgos proporcionales)",
+  "Función hazard",
+  "Hazard ratio",
+  "Codificación one-hot y categoría de referencia",
+  "Simulación de datos de supervivencia",
+  "Curvas de Kaplan-Meier",
+  "Log-rank test",
+  "Relación señal-ruido en simulaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Planteo del problema: tiempos de espera en call center",
+   "detalle": "Se presenta el caso simulado donde el tiempo hasta que atienden la llamada es la variable respuesta y los clientes que cortan quedan censurados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Variables del diseño y codificación one-hot",
+   "detalle": "Se muestran las variables operators, center y time, y cómo las categóricas se codifican con one-hot eliminando un nivel como baseline.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 66,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Coeficientes verdaderos y función hazard simulada",
+   "detalle": "Se fijan los betas del modelo lineal que definen el hazard verdadero, con una función de escalado para generar los datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 98,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Interpretación de los coeficientes como hazard ratios",
+   "detalle": "Se explica que cada operador adicional multiplica el riesgo por 1.041 y que el centro B tiene un riesgo 0.74 veces el del centro A, es decir, esperas algo mayores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 163,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Generación de datos con simsurv y censura",
+   "detalle": "Con el paquete coxed y la función simsurv se generan los datos con un tiempo máximo de 1000 segundos, lo que produce censura a la derecha.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 195,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Calibrar la señal: prueba y error en simulaciones",
+   "detalle": "Se discute lo difícil que es saber la relación señal-ruido en datos de supervivencia y que en la práctica se ajusta el tamaño de los betas mirando los p-valores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 261,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Curvas de Kaplan-Meier por centro y tiempo",
+   "detalle": "Se grafican las curvas de Kaplan-Meier estratificadas por centro, que se ven muy distintas, y luego por franja horaria, que se ven similares.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 323,
+   "fin_s": 354
+  },
+  {
+   "inicio": "05:54",
+   "tema": "Log-rank test: center es significativo",
+   "detalle": "Se aplica el log-rank test y se concluye que center es significativo aunque en el gráfico la diferencia no parecía grande.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 354,
+   "fin_s": 388
+  },
+  {
+   "inicio": "06:28",
+   "tema": "Granularidad de las curvas y tamaño de muestra",
+   "detalle": "Se nota que las curvas son muy granulares porque hay muchos eventos, lo que indica que la muestra es suficiente para detectar diferencias sutiles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 388,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Log-rank sobre time y ajuste del modelo de Cox",
+   "detalle": "El log-rank sobre time también resulta muy significativo y luego se ajusta el Cox con todas las variables, encontrando efectos del centro B y de la franja horaria.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 419,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Cierre: resumen de los tres ejemplos",
+   "detalle": "Se resume que en los tres ejemplos el proceso de modelado con Cox es simple y muy útil para datos de supervivencia.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 450,
+   "fin_s": 478
+  }
+ ],
+ "modelo": "haiku"
+}

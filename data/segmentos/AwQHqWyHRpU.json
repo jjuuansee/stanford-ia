@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase introductoria de Deep Learning en Stanford CS230 (otoño 2018) que propone una forma sistemática de encarar proyectos: recolección y etiquetado de datos, elección de arquitectura y diseño de la función de pérdida. El docente lo ilustra con casos concretos como clasificación día/noche, verificación facial, transferencia de estilo artístico y detección de wake words, y cierra con logística del curso.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Modelo = arquitectura + parámetros",
+  "Función de pérdida y gradiente",
+  "Forward propagation y backpropagation",
+  "One-hot vs. multi-hot encoding",
+  "Sigmoid vs. softmax según la clase",
+  "Encodings/embeddings por capa",
+  "Partición train/validation/test y balance de clases",
+  "Log-likelihood (pérdida logística)",
+  "Triplet loss y margen alpha",
+  "Neural style transfer y Gram matrix",
+  "Generación sintética de datos con etiquetado automático",
+  "Pérdida de YOLO para detección de objetos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida, encuesta interactiva y objetivo de la clase",
+   "detalle": "Se presenta la herramienta de preguntas interactivas y el objetivo de dar una forma sistemática de pensar proyectos de deep learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Repaso: modelo, pérdida, gradiente y optimizadores",
+   "detalle": "Se repasa que un modelo es arquitectura más parámetros, cómo la función de pérdida y el gradiente ajustan esos parámetros, y qué hiperparámetros y optimizadores intervienen.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 36,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Clasificación multiclase: one-hot y multi-hot",
+   "detalle": "Se discute cómo modificar la regresión logística para varios animales, por qué el etiquetado define qué neurona aprende cada clase y cuándo usar softmax o sigmoid.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 321,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Notación de capas y concepto de encoding",
+   "detalle": "Se introduce la notación de activaciones por capa y se muestra cómo las capas profundas pasan de representaciones de píxeles a rasgos de alto nivel como bordes, ojos o nariz.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 583,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Caso día/noche: datos, resolución y arquitectura",
+   "detalle": "Se estima cuántas imágenes hacen falta según la complejidad de la tarea, la resolución mínima según desempeño humano (64x64) y la arquitectura adecuada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 741,
+   "fin_s": 1317
+  },
+  {
+   "inicio": "21:57",
+   "tema": "Pérdida logística y clasificación binaria",
+   "detalle": "Se justifica la pérdida de log-likelihood como función convexa y fácil de optimizar para clasificación, frente a la L1 que se usa en regresión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1317,
+   "fin_s": 1475
+  },
+  {
+   "inicio": "24:35",
+   "tema": "Verificación facial: datos, entrada y embeddings",
+   "detalle": "Se plantea validar IDs de estudiantes con cámara, se descarta comparar píxeles por iluminación y maquillaje, y se propone comparar vectores de encoding con un umbral de distancia.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1475,
+   "fin_s": 1957
+  },
+  {
+   "inicio": "32:37",
+   "tema": "Triplet loss: anchor, positive y negative",
+   "detalle": "Se define la pérdida triplet que minimiza la distancia anchor-positive y maximiza la de anchor-negative, y se explica el rol del margen alpha para evitar la solución trivial de encoding cero.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1957,
+   "fin_s": 2551
+  },
+  {
+   "inicio": "42:31",
+   "tema": "Reconocimiento facial 1-N, KNN y clustering",
+   "detalle": "Se pasa de verificación a reconocimiento comparando un vector contra toda la base con K-Nearest Neighbors, y se agrupan fotos del mismo rostro con K-Means, discutiendo cómo elegir K.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2551,
+   "fin_s": 2911
+  },
+  {
+   "inicio": "48:31",
+   "tema": "Neural style transfer: optimizar la imagen, no la red",
+   "detalle": "Se plantea generar la imagen de contenido pintada con un estilo, usando una red preentrenada congelada, pérdida de contenido y estilo vía Gram matrix, y retropropagando hasta los píxeles.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2911,
+   "fin_s": 3794
+  },
+  {
+   "inicio": "1:03:14",
+   "tema": "Trigger-word detection: planteo y etiquetado temporal",
+   "detalle": "Se analiza qué datos hacen falta para detectar la palabra activate en audios de 10 segundos y por qué etiquetar el instante posterior a la palabra funciona mejor que una etiqueta global.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3794,
+   "fin_s": 4207
+  },
+  {
+   "inicio": "1:10:07",
+   "tema": "Generación sintética de datos y adquisición estratégica",
+   "detalle": "Se describe cómo insertar palabras positivas y negativas sobre ruido de fondo para generar millones de ejemplos con etiquetas automáticas, algo que puede marcar la diferencia entre empresas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4207,
+   "fin_s": 4395
+  },
+  {
+   "inicio": "1:13:15",
+   "tema": "Búsqueda de arquitectura, hiperparámetros y consulta a expertos",
+   "detalle": "Se relata cómo un experto corrigió los hiperparámetros de la transformada de Fourier y reemplazó la RNN grande por convoluciones y batch norm, y se menciona la variante con triplet loss.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4395,
+   "fin_s": 4713
+  },
+  {
+   "inicio": "1:18:33",
+   "tema": "Pérdida de YOLO y detección de objetos",
+   "detalle": "Se desglosa la función de pérdida de YOLO en términos de centro y tamaño de la caja, objectness, penalidad por ausencia de objeto y clasificación, y por qué se usa raíz cuadrada en el ancho y alto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4713,
+   "fin_s": 4903
+  },
+  {
+   "inicio": "1:21:43",
+   "tema": "Entregas de la semana, mentorías y créditos GPU",
+   "detalle": "Se repasan los módulos y assignments de la semana siguiente, las mentorías TA obligatorias según hitos del proyecto y las secciones de viernes con neural style transfer.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4903,
+   "fin_s": 4967
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,96 @@
+{
+ "resumen": "El video introduce el clustering jerárquico en R a partir de una matriz de distancias, usando la función hclust y mostrando cómo leer el dendrograma. Compara los métodos de enlace complete, single y average, y evalúa los resultados contra las clases reales y contra K-means. Cierra con cómo visualizar las etiquetas del dendrograma y generar un informe HTML con R Markdown.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "clustering jerárquico",
+  "matriz de distancias",
+  "hclust",
+  "dendrograma",
+  "clustering aglomerativo (bottom-up)",
+  "complete linkage",
+  "single linkage",
+  "average linkage",
+  "cutree",
+  "comparación con K-means",
+  "R Markdown"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al clustering jerárquico con hclust",
+   "detalle": "Se presenta el clustering jerárquico como alternativa al clustering por particiones, calculando una matriz de distancias de 100x100 con dist() y ajustando el modelo con hclust().",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Cómo buscar ayuda sobre R y hclust",
+   "detalle": "Se indica usar help() y la búsqueda web para consultar hclust, imprimir el ajuste y resolver dudas sobre R.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 30,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Dendrograma con enlace completo y cuatro clusters",
+   "detalle": "Se grafica el dendrograma de hclust con method='complete', se explica que es un método bottom-up que une clusters hasta llegar a uno solo y que las cuatro ramas grandes corresponden a las divisiones originales de los datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 62,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Métodos de enlace: complete, single y average",
+   "detalle": "Se define la distancia entre clusters según complete (máxima), single (mínima) y average (intermedia), y se muestra que single genera clusters alargados que no reflejan bien los cuatro grupos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 99,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Cortar el árbol en cuatro clusters con cutree",
+   "detalle": "Se usa cutree() con k=4 para obtener las asignaciones de cluster y se tabulan con table() contra las etiquetas reales, encontrando tres clasificaciones erróneas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 161,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Comparación de hclust con K-means",
+   "detalle": "Se tabulan las asignaciones de K-means contra las reales, observando dos desacuerdos y coincidencias mayoritarias entre ambos métodos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 260,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Opciones avanzadas para colorear dendrogramas",
+   "detalle": "Se mencionan formas técnicas de colorear las hojas del dendrograma según la pertenencia original u otras variables, y se recomienda buscar funciones específicas si se necesitan.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 291,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Etiquetar hojas del dendrograma con el cluster original",
+   "detalle": "Se usa el argumento labels de plot() para mostrar la asignación original de cada punto, lo que permite ver visualmente que algunos puntos quedaron mal asignados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 321,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Informe reproducible con R Markdown y knit a HTML",
+   "detalle": "Se muestra que el análisis es un documento de R Markdown en RStudio que se puede knitear a HTML con resultados y figuras para compartir con colegas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 353,
+   "fin_s": 394
+  }
+ ],
+ "modelo": "haiku"
+}

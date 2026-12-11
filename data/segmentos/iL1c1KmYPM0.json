@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase introduce los modelos de variables latentes y cómo entrenarlos con inferencia variacional, con foco en el ELBO, la KL divergence y el reparameterization trick. También explica la amortized variational inference mediante una red de inferencia, que sirve de base para el meta-learning bayesiano que se verá la clase siguiente. Cierra con la derivación de los VAE como autoencoders regularizados.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Modelos de variables latentes",
+  "Inferencia variacional",
+  "ELBO (evidence lower bound)",
+  "Desigualdad de Jensen",
+  "KL divergence",
+  "Entropía",
+  "Amortized variational inference",
+  "Red de inferencia (encoder)",
+  "Reparameterization trick",
+  "Máxima verosimilitud",
+  "Mixture density networks",
+  "VAE (variational autoencoder)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación bayesiana y plan de la clase",
+   "detalle": "Se presenta la clase como base para el meta-learning bayesiano, con el plan de modelos de variables latentes, VI y amortized VI, y la relación con la homework 4.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Modelos probabilísticos y máxima verosimilitud",
+   "detalle": "Se define modelar distribuciones p(x) y condicionales p(y|x), y se muestra que la máxima verosimilitud equivale a cross-entropy y MSE.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 128,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "Por qué modelar distribuciones complejas",
+   "detalle": "Se motivan distribuciones más ricas con ejemplos de generación de video, incertidumbre multimodal sobre etiquetas e incertidumbre sobre funciones en few-shot, con aplicaciones en active learning y meta-RL.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 316,
+   "fin_s": 563
+  },
+  {
+   "inicio": "09:23",
+   "tema": "Ejemplos: Gaussian mixture y mixture density networks",
+   "detalle": "Se presentan los mixture models y las mixture density networks como primeros ejemplos de modelos con variables latentes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 563,
+   "fin_s": 752
+  },
+  {
+   "inicio": "12:32",
+   "tema": "Forma general de un modelo de variable latente",
+   "detalle": "Se explica cómo componer una distribución prior simple sobre z con una red neuronal que produce una Gaussiana condicional, y se discute la expresividad del modelo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 752,
+   "fin_s": 1064
+  },
+  {
+   "inicio": "17:44",
+   "tema": "Muestreo y evaluación de likelihood",
+   "detalle": "Se responde cómo muestrear desde el modelo y por qué evaluar p(x) exige una integral intratable sobre z, con preguntas de la clase.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1064,
+   "fin_s": 1330
+  },
+  {
+   "inicio": "22:10",
+   "tema": "Intractabilidad del entrenamiento y familias de modelos",
+   "detalle": "Se muestra que la integral vuelve costoso el entrenamiento y se repasan GAN, VAE, flujos y difusión como variantes de LVM, frente a los modelos autorregresivos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1330,
+   "fin_s": 1686
+  },
+  {
+   "inicio": "28:06",
+   "tema": "Cota inferior del likelihood con Jensen",
+   "detalle": "Se introduce el posterior aproximado q_i(z) y, aplicando la desigualdad de Jensen, se deriva el ELBO como cota inferior del log-likelihood.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1686,
+   "fin_s": 2272
+  },
+  {
+   "inicio": "37:52",
+   "tema": "Intuición de entropía y KL divergence",
+   "detalle": "Se interpreta la entropía como aleatoriedad y la KL divergence como medida de diferencia entre distribuciones, y se explica qué hace cada término del ELBO.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2272,
+   "fin_s": 2657
+  },
+  {
+   "inicio": "44:17",
+   "tema": "Cuándo la cota es ajustada",
+   "detalle": "Se demuestra que el ELBO iguala al log-likelihood cuando q coincide con el posterior, y que optimizar la cota también reduce la KL, con preguntas sobre la igualdad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2657,
+   "fin_s": 3079
+  },
+  {
+   "inicio": "51:19",
+   "tema": "Algoritmo de optimización de theta y q",
+   "detalle": "Se describe el paso a paso para estimar el gradiente respecto de theta, muestrear z desde q_i y actualizar mu_i y sigma_i, con la discusión sobre cuántos parámetros implica un q por ejemplo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3079,
+   "fin_s": 3576
+  },
+  {
+   "inicio": "59:36",
+   "tema": "Amortized VI con red de inferencia",
+   "detalle": "Se reemplaza un q_i por ejemplo por una red de inferencia q_phi(z|x) que comparte parámetros, y se discuten las pérdidas de expresividad al amortizar.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3576,
+   "fin_s": 3793
+  },
+  {
+   "inicio": "1:03:13",
+   "tema": "Reparameterization trick y alternativas para latentes discretas",
+   "detalle": "Se explica cómo reescribir el muestreo como mu + epsilon*sigma para derivar a través de phi, y se mencionan estimadores para variables discretas como straight-through y REINFORCE.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3793,
+   "fin_s": 4312
+  },
+  {
+   "inicio": "1:11:52",
+   "tema": "ELBO como reconstrucción menos KL",
+   "detalle": "Se reescribe el ELBO como error de reconstrucción más un término de regularización KL, interpretado como un autoencoder con encoder q y decoder p.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4312,
+   "fin_s": 4636
+  },
+  {
+   "inicio": "1:17:16",
+   "tema": "Muestreo en VAE, modelos condicionales y cierre",
+   "detalle": "Se resume cómo muestrear desde un VAE y cómo condicionar en una etiqueta, y se cierra la clase con un repaso y el recordatorio de la homework 3.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4636,
+   "fin_s": 4692
+  }
+ ],
+ "modelo": "haiku"
+}

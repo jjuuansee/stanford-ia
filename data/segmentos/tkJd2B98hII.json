@@ -1,0 +1,169 @@
+{
+ "resumen": "La clase presenta la complejidad de Rademacher como herramienta para acotar la diferencia entre el riesgo empírico y el poblacional, de forma más fina que el conteo de parámetros. Se demuestra la cota en esperanza con la técnica de simetrización, se estudia el caso de clasificación binaria con pérdida 0-1 y se introduce la versión empírica para obtener cotas con alta probabilidad.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "uniform convergence",
+  "excess risk",
+  "complejidad de Rademacher (Rademacher complexity)",
+  "variables de Rademacher",
+  "cota de generalización por Rademacher complexity",
+  "familia de pérdidas vs. clase de hipótesis",
+  "clasificación binaria con pérdida 0-1",
+  "simetrización (symmetrization)",
+  "Rademacher complexity empírica",
+  "cotas con alta probabilidad",
+  "invarianza por traslación",
+  "regularización por complejidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de uniform convergence y cotas previas",
+   "detalle": "Se recuerdan las cotas de excess risk por uniform convergence para clases finitas y para clases parametrizadas por p parámetros.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 238
+  },
+  {
+   "inicio": "03:58",
+   "tema": "Limitaciones de las cotas por número de parámetros",
+   "detalle": "Se explica por qué las cotas que dependen de p exigen n mucho mayor que p, algo poco realista en redes sobreparametrizadas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 238,
+   "fin_s": 401
+  },
+  {
+   "inicio": "06:41",
+   "tema": "Objetivo: complejidad más fina y regularización",
+   "detalle": "Se plantea buscar una complejidad que dependa de la norma o estructura de los parámetros y de la distribución, y que sirva para regularizar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 401,
+   "fin_s": 560
+  },
+  {
+   "inicio": "09:20",
+   "tema": "Plan: cota en esperanza y luego alta probabilidad",
+   "detalle": "Se anticipa que primero se acota la esperanza del gap uniforme y después se pasa a una cota con alta probabilidad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 560,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Definición de Rademacher complexity",
+   "detalle": "Se define la complejidad de Rademacher de una familia de funciones como la correlación máxima entre sus salidas y signos aleatorios ±1.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 666,
+   "fin_s": 986
+  },
+  {
+   "inicio": "16:26",
+   "tema": "Monotonía en n y preguntas sobre la escala de f",
+   "detalle": "Se responde que la complejidad no tiene por qué ser trivialmente decreciente en n y que depende de la escala de f.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 986,
+   "fin_s": 1081
+  },
+  {
+   "inicio": "18:01",
+   "tema": "Teorema: generalización acotada por Rademacher complexity",
+   "detalle": "Se enuncia que el gap esperado entre riesgo empírico y poblacional de la familia de pérdidas está acotado por 2 veces la complejidad de Rademacher.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1081,
+   "fin_s": 1471
+  },
+  {
+   "inicio": "24:31",
+   "tema": "Caso binario con pérdida 0-1 y reducción a hipótesis",
+   "detalle": "Se reescribe la pérdida 0-1 de forma lineal en y·h(x) y se muestra que la complejidad de la familia de pérdidas es 1/2 la de la clase de hipótesis.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1471,
+   "fin_s": 2121
+  },
+  {
+   "inicio": "35:21",
+   "tema": "Advertencia: la relación con hipótesis no siempre vale",
+   "detalle": "Se aclara que la lectura intuitiva de memorizar etiquetas aleatorias vale exactamente para 0-1, pero no necesariamente para otras pérdidas como la exponencial.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2121,
+   "fin_s": 2248
+  },
+  {
+   "inicio": "37:28",
+   "tema": "Próximas clases y preguntas sobre grados de libertad",
+   "detalle": "Se adelanta que en las próximas clases se instanciará la complejidad en modelos concretos y se responde cómo se relaciona con el número de parámetros.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2248,
+   "fin_s": 2374
+  },
+  {
+   "inicio": "39:34",
+   "tema": "Hipótesis versus familia de pérdidas, y la constante 1/2",
+   "detalle": "Se distingue el output real de los modelos de la pérdida acotada y se aclara que la constante 1/2 depende de cómo se codifican las etiquetas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2374,
+   "fin_s": 2534
+  },
+  {
+   "inicio": "42:14",
+   "tema": "Simetrización: muestra fantasma y swap de sup",
+   "detalle": "Se introduce una muestra fantasma Z' y se usa el intercambio entre sup y esperanza para volver simétrica la expresión.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2534,
+   "fin_s": 3159
+  },
+  {
+   "inicio": "52:39",
+   "tema": "Dos sumas, cota con 2R_n y qué se ganó",
+   "detalle": "Se separan los términos, se llega a 2 veces la complejidad de Rademacher y se discute que se eliminó E[f] y se agregó aleatoriedad simple.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3159,
+   "fin_s": 3548
+  },
+  {
+   "inicio": "59:08",
+   "tema": "Aleatoriedad simple de los signos y dependencia de P",
+   "detalle": "Se explica que los signos de Rademacher tienen una distribución simple, pero la complejidad sigue dependiendo de la distribución P de los datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3548,
+   "fin_s": 3980
+  },
+  {
+   "inicio": "1:06:20",
+   "tema": "Ejemplo de punto masa y preguntas sobre independencia",
+   "detalle": "Con una distribución concentrada en un punto la complejidad es del orden de 1/√n para cualquier familia acotada, y se discute si la independencia de features simplifica la cota.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3980,
+   "fin_s": 4184
+  },
+  {
+   "inicio": "1:09:44",
+   "tema": "Rademacher complexity empírica y cota con alta probabilidad",
+   "detalle": "Se define la versión empírica condicionada a la muestra y se enuncia un teorema que la relaciona con la esperanza mediante un término de orden log(2/δ)/(2n).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4184,
+   "fin_s": 4586
+  },
+  {
+   "inicio": "1:16:26",
+   "tema": "Observaciones sobre el término logarítmico y la traslación",
+   "detalle": "Se argumenta que el término extra de la cota es despreciable y que la complejidad empírica es invariante por traslación de las funciones, pero no por escala.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4586,
+   "fin_s": 4870
+  },
+  {
+   "inicio": "1:21:10",
+   "tema": "Preguntas finales sobre la tasa 1/√n",
+   "detalle": "Se explica por qué la complejidad suele decaer como 1/√n para una función fija y se cierra la clase con preguntas de los alumnos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4870,
+   "fin_s": 5039
+  }
+ ],
+ "modelo": "haiku"
+}

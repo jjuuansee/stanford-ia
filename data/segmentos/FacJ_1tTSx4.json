@@ -1,0 +1,169 @@
+{
+ "resumen": "Última clase del curso de Deep RL de Stanford. Primero se repasan problemas abiertos del campo (definición de recompensas, uso de conocimiento previo, world models, escalado, seguridad, calibración y evaluación) y después se da una guía práctica de cómo hacer investigación: elegir problemas, manejar el riesgo, depurar, comunicar los resultados y mantener la confianza.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Preference optimization",
+  "Reward shaping y verificación",
+  "Pre-training vs. inicialización del replay buffer",
+  "Action-conditioned video models",
+  "Value functions a gran escala",
+  "Batch online RL",
+  "Diffusion policies",
+  "Calibración tras RLHF",
+  "Evaluación offline de políticas",
+  "Front-loading del riesgo",
+  "Research problem-driven vs. idea-driven",
+  "Sunk cost fallacy y pivoteo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a los problemas abiertos",
+   "detalle": "Se presentan tres categorías de desafíos: definición del problema, métodos, y despliegue y evaluación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Recompensas difíciles de definir",
+   "detalle": "Se muestran los problemas de la preference optimization en chatbots, la personalización, la robótica, las recomendaciones de YouTube y el razonamiento científico, donde las recompensas son ambiguas o no existen.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 67,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Aprovechar datos y conocimiento previos",
+   "detalle": "Se discute cuándo el pre-training puede ser demasiado restrictivo y cómo ir más allá de lo que saben los humanos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 476,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "World models y video generation para robótica",
+   "detalle": "Se explican los límites de los modelos de video condicionados por acciones y la alternativa de planificar en el espacio de video con una policy goal-conditioned.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 667,
+   "fin_s": 856
+  },
+  {
+   "inicio": "14:16",
+   "tema": "Escalar RL: horizontes largos y batch online",
+   "detalle": "Se tratan los value functions a gran escala, la recolección de datos en batch o asíncrona, las diffusion policies y el offline RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 856,
+   "fin_s": 1171
+  },
+  {
+   "inicio": "19:31",
+   "tema": "Seguridad y exploración segura",
+   "detalle": "Se plantea la dificultad de garantizar seguridad en dominios críticos y la necesidad de aprender qué es inseguro sin datos dañinos ni labeling traumático.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1171,
+   "fin_s": 1458
+  },
+  {
+   "inicio": "24:18",
+   "tema": "Alucinaciones, colaboración humano-IA y calibración",
+   "detalle": "Se ve que los humanos con asistentes de IA rinden peor que la IA sola y que el RL deteriora la calibración de los modelos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1458,
+   "fin_s": 1652
+  },
+  {
+   "inicio": "27:32",
+   "tema": "Alta confiabilidad sin supervisión humana",
+   "detalle": "Se discute cómo lograr sistemas muy confiables cuando no hay una persona verificando cada decisión.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1652,
+   "fin_s": 1746
+  },
+  {
+   "inicio": "29:06",
+   "tema": "Evaluación de políticas en RL",
+   "detalle": "Se explica por qué no hay métricas offline confiables en RL, con el ejemplo del rollback del modelo adulador de ChatGPT.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1746,
+   "fin_s": 1933
+  },
+  {
+   "inicio": "32:13",
+   "tema": "Preguntas: por qué RLHF desajusta la calibración",
+   "detalle": "Se explica que el RL sharpens la distribución y fomenta la sobreconfianza porque las preferencias premian la confianza.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1933,
+   "fin_s": 2032
+  },
+  {
+   "inicio": "33:52",
+   "tema": "Cómo hacer investigación: contexto y realidades",
+   "detalle": "Se cuenta el camino personal a la investigación y se explica que pocas ideas funcionan y que la investigación es incremental.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2032,
+   "fin_s": 2318
+  },
+  {
+   "inicio": "38:38",
+   "tema": "Elegir qué problema atacar",
+   "detalle": "Se plantea que un buen proyecto necesita un problema importante y un plan, y se compara el enfoque idea-driven con el problem-driven, buscando el bottleneck.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2318,
+   "fin_s": 2699
+  },
+  {
+   "inicio": "44:59",
+   "tema": "Cruzar fronteras temáticas y no ser perfeccionista",
+   "detalle": "Se cuenta la historia del video generation model durante la pasantía y se recomienda no encasillarse en un área.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2699,
+   "fin_s": 2889
+  },
+  {
+   "inicio": "48:09",
+   "tema": "Manejar el riesgo y iterar rápido",
+   "detalle": "Se recomienda poner el riesgo al principio, testear los core unknowns con experimentos simples e iterar sobre muchas ideas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2889,
+   "fin_s": 3294
+  },
+  {
+   "inicio": "54:54",
+   "tema": "Depurar, simplificar y decidir pivotar",
+   "detalle": "Se aconseja empezar desde algo que funcione, simplificar el problema, revisar supuestos, reducir el alcance y evitar la sunk cost fallacy.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3294,
+   "fin_s": 3674
+  },
+  {
+   "inicio": "1:01:14",
+   "tema": "Preguntas sobre velocidad y rigor en evaluación",
+   "detalle": "Se discute el equilibrio entre publicar rápido por miedo a que te adelanten y ejecutar y evaluar bien.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3674,
+   "fin_s": 3832
+  },
+  {
+   "inicio": "1:03:52",
+   "tema": "Cómo compartir la investigación",
+   "detalle": "Se explica que el impacto requiere difundir el conocimiento y se dan consejos de comunicación clara, práctica y feedback.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3832,
+   "fin_s": 4051
+  },
+  {
+   "inicio": "1:07:31",
+   "tema": "Mentoría, confianza y reflexiones finales",
+   "detalle": "Se habla de apoyarse en mentores, mantener la confianza y por qué hoy es un excelente momento para investigar en deep RL.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4051,
+   "fin_s": 4249
+  }
+ ],
+ "modelo": "sonnet"
+}

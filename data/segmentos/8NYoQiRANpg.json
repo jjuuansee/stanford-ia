@@ -1,0 +1,145 @@
+{
+ "resumen": "Andrew Ng presenta las Support Vector Machines (SVM) como un algoritmo de clasificación casi \"llave en mano\". Deriva el problema de optimización del margen óptimo, justifica con el representer theorem que los pesos son combinaciones lineales de los ejemplos y muestra cómo el kernel trick permite trabajar en espacios de dimensión muy alta sin calcular explícitamente los features. Cierra con el margen blando (L1 soft margin), ejemplos de kernels y aplicaciones como MNIST y secuencias de proteínas.",
+ "temas": [
+  "Regresión y clasificación",
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Support Vector Machine (SVM)",
+  "margen geométrico",
+  "margen óptimo",
+  "problema de optimización primal",
+  "representer theorem",
+  "forma dual",
+  "kernel trick",
+  "función kernel",
+  "kernel polinomial",
+  "kernel gaussiano",
+  "teorema de Mercer",
+  "L1 soft margin SVM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: SVM, representer theorem y kernels",
+   "detalle": "Se presenta el plan de la clase y por qué las SVM son un algoritmo práctico para clasificación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Repaso del margen geométrico y el clasificador de margen óptimo",
+   "detalle": "Se recuerda qué es el margen geométrico y el objetivo de maximizar el peor margen del conjunto de entrenamiento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 65,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Derivación del problema de optimización del margen",
+   "detalle": "Se justifica la formulación como maximizar gamma con restricciones y, al fijar la escala de w, como minimizar la norma de w al cuadrado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 161,
+   "fin_s": 651
+  },
+  {
+   "inicio": "10:51",
+   "tema": "Supuesto de w como combinación lineal de los ejemplos",
+   "detalle": "Se introduce el representer theorem como justificación para expresar w como suma de los ejemplos de entrenamiento sin perder rendimiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 651,
+   "fin_s": 788
+  },
+  {
+   "inicio": "13:08",
+   "tema": "Intuiciones para el representer theorem",
+   "detalle": "Se dan dos intuiciones: las actualizaciones de gradiente descendente mantienen a theta como combinación lineal de los ejemplos, y w queda contenido en el span de los datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 788,
+   "fin_s": 1231
+  },
+  {
+   "inicio": "20:31",
+   "tema": "Reescritura del algoritmo en términos de productos internos",
+   "detalle": "Se expresan el objetivo y la predicción solo con productos internos entre features, lo que hace posible el kernel trick.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1231,
+   "fin_s": 1729
+  },
+  {
+   "inicio": "28:49",
+   "tema": "Receta del kernel trick y preguntas sobre no free lunch",
+   "detalle": "Se describen los pasos para aplicar un kernel y se responde una pregunta sobre el teorema de no free lunch y los sesgos inductivos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1729,
+   "fin_s": 2076
+  },
+  {
+   "inicio": "34:36",
+   "tema": "Ejemplo de kernel cuadrático: de n² a n operaciones",
+   "detalle": "Se demuestra que el producto interno de features de pares de monomios equivale a (x^T z)², lo que reduce el costo de cálculo de n² a n.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2076,
+   "fin_s": 2471
+  },
+  {
+   "inicio": "41:11",
+   "tema": "Kernels polinomiales con constante y de grado d",
+   "detalle": "Se muestra cómo agregar una constante c o elevar a la potencia d incorpora monomios de todos los órdenes sin crecer exponencialmente en costo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2471,
+   "fin_s": 2729
+  },
+  {
+   "inicio": "45:29",
+   "tema": "Intuición visual: SVM con kernel en espacios de alta dimensión",
+   "detalle": "Se muestra un video que ilustra cómo un clasificador lineal en un espacio alto se traduce en una frontera no lineal en el espacio original.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2729,
+   "fin_s": 2965
+  },
+  {
+   "inicio": "49:25",
+   "tema": "Cómo construir kernels válidos: similitud y Mercer",
+   "detalle": "Se discuten la idea de kernel como medida de similitud y las condiciones (matriz kernel semidefinida positiva) para que una función sea un kernel válido.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2965,
+   "fin_s": 3567
+  },
+  {
+   "inicio": "59:27",
+   "tema": "Kernel lineal, gaussiano y el kernel trick en otros algoritmos",
+   "detalle": "Se comparan el kernel lineal y el gaussiano, que corresponde a un espacio de dimensión infinita, y se aclara que el kernel trick aplica también a regresión lineal, logística y PCA.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3567,
+   "fin_s": 3847
+  },
+  {
+   "inicio": "1:04:07",
+   "tema": "SVM de margen blando (L1) y robustez ante outliers",
+   "detalle": "Se relaja la restricción de margen con variables de holgura y la constante C para tolerar errores de entrenamiento y reducir la sensibilidad a outliers.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3847,
+   "fin_s": 4424
+  },
+  {
+   "inicio": "1:13:44",
+   "tema": "Kernels aplicados al reconocimiento de dígitos MNIST",
+   "detalle": "Se explica por qué las SVM con kernels polinomial o gaussiano funcionaron bien en clasificación de dígitos escritos a mano, antes de que las CNN las superaran.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4424,
+   "fin_s": 4589
+  },
+  {
+   "inicio": "1:16:29",
+   "tema": "Diseño de kernels para secuencias de proteínas e histogramas",
+   "detalle": "Se muestra cómo definir un kernel sobre secuencias de aminoácidos con programación dinámica y se menciona un kernel para histogramas, cerrando con el anticipo de bias y variance.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4589,
+   "fin_s": 4825
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

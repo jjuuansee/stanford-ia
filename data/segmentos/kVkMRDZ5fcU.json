@@ -1,0 +1,185 @@
+{
+ "resumen": "Clase de teoría de deep learning que repasa la teoría clásica de aprendizaje (aproximación, generalización y optimización) y explica por qué las redes sobreparametrizadas desafían esos marcos. Después, la segunda mitad deriva una cota de generalización por complejidad de Rademacher para una red ReLU de dos capas, con una demostración paso a paso.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Teoría de la aproximación y expresividad",
+  "Excess risk y error de generalización",
+  "Trade-off sesgo-varianza",
+  "Overparameterization",
+  "Sesgo implícito (implicit regularization)",
+  "Regularización débil en deep learning",
+  "Neural tangent kernel (NTK)",
+  "SGD y efecto de learning rate y batch size",
+  "Complejidad de Rademacher",
+  "Lema de contracción de Talagrand",
+  "Red ReLU de dos capas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:06",
+   "tema": "Panorama de la clase y del curso",
+   "detalle": "Se anuncia que la clase trata los desafíos de la teoría de deep learning y que las próximas semanas cubrirán optimización, generalización y otros temas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Teoría clásica: aproximación y expresividad",
+   "detalle": "Se resumen los aspectos clásicos de la teoría del aprendizaje y se explica que la aproximación busca acotar el error del mejor modelo de la familia, que depende de la expresividad de la clase de hipótesis.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 68,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Error de generalización y excess risk",
+   "detalle": "Se descompone el excess risk en el término de generalización (diferencia entre pérdida poblacional y empírica del modelo aprendido) y el término del mejor modelo, y se introduce el principio de Occam.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 228,
+   "fin_s": 426
+  },
+  {
+   "inicio": "07:06",
+   "tema": "Trade-off sesgo-varianza y regularización",
+   "detalle": "Se conecta la complejidad del modelo con el trade-off entre aproximación y generalización, y se analiza cómo la regularización explícita permite acotar la complejidad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 426,
+   "fin_s": 643
+  },
+  {
+   "inicio": "10:43",
+   "tema": "Optimización como tercer aspecto del aprendizaje",
+   "detalle": "Se presenta la optimización como un problema numérico separado, medido por qué tan bien se aproxima el minimizador de la pérdida empírica, y se mencionan las interacciones con la estadística.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 643,
+   "fin_s": 894
+  },
+  {
+   "inicio": "14:54",
+   "tema": "Qué cambia en deep learning: no-convexidad y sobreparametrización",
+   "detalle": "Se explica que las redes no lineales vuelven la pérdida no convexa, y que la sobreparametrización cambia también el aspecto estadístico porque más parámetros suelen mejorar la generalización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 894,
+   "fin_s": 1020
+  },
+  {
+   "inicio": "17:00",
+   "tema": "Experimento en MNIST: más neuronas, mejor test",
+   "detalle": "Se muestra un gráfico de Neyshabur et al. (2015) donde el error de test sigue bajando con más neuronas aun con error de entrenamiento cero, lo que contradice la intuición clásica de sobreajuste.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1020,
+   "fin_s": 1178
+  },
+  {
+   "inicio": "19:38",
+   "tema": "Aproximación universal y regularización débil",
+   "detalle": "Se discute que las redes grandes son muy expresivas (teorema de aproximación universal) y que en la práctica se usa regularización débil, por lo que se pueden memorizar los datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1178,
+   "fin_s": 1492
+  },
+  {
+   "inicio": "24:52",
+   "tema": "Múltiples mínimos globales con distinto error de test",
+   "detalle": "Se muestra un experimento en CIFAR-10 donde dos optimizadores que sólo difieren en el learning rate llegan a mínimos con error de entrenamiento casi cero pero con test muy distinto.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1492,
+   "fin_s": 1721
+  },
+  {
+   "inicio": "28:41",
+   "tema": "Por qué el algoritmo importa para la generalización",
+   "detalle": "Se argumenta que no alcanza con encontrar cualquier mínimo global, porque el optimizador debe elegir uno que generalice, y se usa la analogía del estacionamiento del ski resort para ilustrarlo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1721,
+   "fin_s": 2071
+  },
+  {
+   "inicio": "34:31",
+   "tema": "Agenda: optimización, sesgo implícito y generalización",
+   "detalle": "Se propone el enfoque general de separar tres tareas: probar que el optimizador converge a un mínimo aproximado, que el mínimo encontrado tiene baja complejidad, y que esa complejidad implica generalización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2071,
+   "fin_s": 2421
+  },
+  {
+   "inicio": "40:21",
+   "tema": "Optimización sin sobreparametrización y enfoque NTK",
+   "detalle": "Se revisan resultados de convergencia en casos especiales como factorización de matrices y redes lineales, y el enfoque NTK para redes generales, con sus limitaciones de hiperparámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2421,
+   "fin_s": 2780
+  },
+  {
+   "inicio": "46:20",
+   "tests": "",
+   "tema": "Sesgo implícito en casos especiales y efecto de SGD",
+   "detalle": "Se repasan casos analizados de sesgo implícito (regresión lineal, regresión logística con margen máximo, factorización de matrices) y cómo influyen SGD, el ruido, el dropout, el learning rate y el batch size.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2780,
+   "fin_s": 2979
+  },
+  {
+   "inicio": "49:39",
+   "tema": "SGD como gradient descent con regularizador implícito",
+   "detalle": "Se presenta un resultado propio que muestra que SGD sobre la pérdida empírica es aproximadamente equivalente a gradient descent sobre la pérdida con un regularizador, con sus limitaciones y supuestos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2979,
+   "fin_s": 3071
+  },
+  {
+   "inicio": "51:11",
+   "tema": "Cotas de generalización y dependencia de la distribución",
+   "detalle": "Se plantea la tarea de las cotas de generalización, se menciona la cota de 2017 basada en normas de pesos y se discute si las cotas necesitan supuestos sobre la distribución de los datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3071,
+   "fin_s": 3423
+  },
+  {
+   "inicio": "57:03",
+   "tema": "Setup: red de dos capas con ReLU y notación",
+   "detalle": "Se define la red de dos capas con matriz de primera capa U, vector de salida w, activación ReLU elemento a elemento y la clase de hipótesis con normas acotadas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3423,
+   "fin_s": 3582
+  },
+  {
+   "inicio": "59:42",
+   "tema": "Teorema de complejidad de Rademacher para dos capas",
+   "detalle": "Se enuncia la cota de complejidad de Rademacher, de orden sqrt(m/n) con el ancho m, y se remarca que esta cota empeora al aumentar las neuronas, por lo que no explica la sobreparametrización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3582,
+   "fin_s": 3810
+  },
+  {
+   "inicio": "1:03:30",
+   "tema": "Preguntas sobre la dependencia en m y escala de pesos",
+   "detalle": "Se discute si la cota crece con el número de neuronas y por qué conviene fijar la escala de Bw y Bu como constantes, con un intercambio sobre la correlación entre pesos que queda para discutir fuera de clase.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3810,
+   "fin_s": 4179
+  },
+  {
+   "inicio": "1:09:39",
+   "tema": "Demostración: quitar el sup, norma infinito y contracción",
+   "detalle": "Se demuestra la cota quitando el supremo sobre w y u, usando la norma infinito para eliminar la dependencia en m, quitando el valor absoluto y aplicando el lema de contracción de Talagrand.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4179,
+   "fin_s": 4960
+  },
+  {
+   "inicio": "1:22:40",
+   "tema": "Cota final para clase lineal y cierre",
+   "detalle": "Se aplica el resultado de clases lineales con norma acotada para llegar a la cota final, se discute el factor 2 que aparece por la eliminación del valor absoluto y se anuncia la próxima clase con una cota sin dependencia explícita en m.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4960,
+   "fin_s": 5143
+  }
+ ],
+ "modelo": "haiku"
+}

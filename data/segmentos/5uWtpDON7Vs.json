@@ -1,0 +1,210 @@
+{
+ "resumen": "La charla presenta el trabajo de robots cuadrúpedos entre ETH Zurich, UC Berkeley y Stanford hacia modelos fundacionales embodied. Recorre el aprendizaje por refuerzo para locomoción, la diversidad de entornos y datos, la adaptación en tiempo real y el uso de modelos de visión-lenguaje y LLMs para navegación y tareas abiertas. Cierra con preguntas sobre las diferencias entre locomoción y manipulación.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "Autonomía y movilidad de robots",
+  "Locomoción con RL",
+  "Políticas de control y PD controllers",
+  "Sim-to-real transfer",
+  "Diversidad de entornos de simulación",
+  "Gaussian splats para escenas 3D",
+  "Traversability de terrenos",
+  "Adaptación online con visión",
+  "Modelos de visión-lenguaje para navegación",
+  "Fine-tuning de LLMs embodied",
+  "Control por posición vs fuerza",
+  "Simulación de fuerzas en manipulación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: movilidad y autonomía de robots",
+   "detalle": "Se presenta una categorización de robots según movilidad y autonomía, desde brazos industriales hasta robots de exploración.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Definición de autonomía y navegación hacia un objetivo",
+   "detalle": "Se define autonomía como percibir, entender y actuar, y se ejemplifica la navegación como encontrar un camino seguro a una meta.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 104,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Locomoción cuadrúpeda: de MPC a RL",
+   "detalle": "Se compara la locomoción basada en control predictivo con los sistemas actuales controlados por políticas de reinforcement learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 134,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Primer on RL para locomoción y sim-to-real",
+   "detalle": "Se explica cómo una política produce comandos de motor, controladores PD, simulación, recompensas y transferencia al robot real.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 195,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Ejemplo de seguimiento de velocidad y ejes de la charla",
+   "detalle": "Se muestra un robot en Stanford siguiendo comandos de velocidad y se introducen diversidad, abstracciones y generalización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 289,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Diversidad: fallas fuera del dominio de entrenamiento",
+   "detalle": "Se argumenta que las políticas fallan al cambiar el dominio de entrenamiento y se propone estudiar cuándo fallan los robots.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 350,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Despliegues en cuevas y montañas con dataset abierto",
+   "detalle": "Se describe la recolección de datos con sensores en Suiza, desde cuevas hasta montañas de 3000 metros, y el dataset público resultante.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 382,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Limitaciones de las simulaciones actuales",
+   "detalle": "Se critican los terrenos generados con heurísticas y las observaciones solo geométricas, que no reflejan el mundo real.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 505,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "GaussChim: locomoción visual desde RGB",
+   "detalle": "Se presenta un robot que aprende a subir escaleras usando solo imágenes RGB, con renderizado rápido, física precisa y assets diversos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 566,
+   "fin_s": 659
+  },
+  {
+   "inicio": "10:59",
+   "tema": "Generación de escenas con modelos de video",
+   "detalle": "Se explica cómo obtener assets desde escaneos, datasets y modelos de video, y reconstruirlos en 3D con splats y geometría.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 659,
+   "fin_s": 754
+  },
+  {
+   "inicio": "12:34",
+   "tema": "Escenas generadas y biblioteca de assets 3D",
+   "detalle": "Se muestran escenarios visuales generados, como robots en la Luna o Marte, y la biblioteca de miles de splats para investigación.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 754,
+   "fin_s": 818
+  },
+  {
+   "inicio": "13:38",
+   "tema": "Adaptación de políticas mediante estimación de traversability",
+   "detalle": "Se define una métrica de facilidad de tránsito a partir de la diferencia entre velocidad comandada y alcanzada.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 818,
+   "fin_s": 911
+  },
+  {
+   "inicio": "15:11",
+   "tema": "Clasificador de traversability aprendido en línea",
+   "detalle": "Una red se entrena durante la misión para predecir desde imágenes qué terrenos son transitables, pasando de incertidumbre a navegación autónoma.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 911,
+   "fin_s": 973
+  },
+  {
+   "inicio": "16:13",
+   "tema": "Adaptación rápida y uso de visión para navegar",
+   "detalle": "Se muestra que el robot aprende en pocos pasos a reconocer superficies peligrosas como un piso naranja, y que la visión detecta obstáculos que los sensores geométricos no ven, como vidrio.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 973,
+   "fin_s": 1035
+  },
+  {
+   "inicio": "17:15",
+   "tema": "Abstracciones: modelos de visión-lenguaje para trazar caminos",
+   "detalle": "Se plantea la navegación como pregunta visual, pidiendo a un modelo dibujar una traza en la imagen para cumplir una tarea.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1035,
+   "fin_s": 1129
+  },
+  {
+   "inicio": "18:49",
+   "tema": "Benchmark de humanos frente a modelos de lenguaje",
+   "detalle": "Se describe el dataset anotado con más de 3000 trazas y se muestra que los modelos fallan de forma uniforme frente a los humanos, sobre todo al identificar la meta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1129,
+   "fin_s": 1223
+  },
+  {
+   "inicio": "20:23",
+   "tema": "Proyecto TIAMAT: de LLM a modelo embodied",
+   "detalle": "Se presenta el proyecto de múltiples universidades que transfiere modelos imprecisos a tecnologías autónomas mediante abstracciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1223,
+   "fin_s": 1287
+  },
+  {
+   "inicio": "21:27",
+   "tema": "Desafío de navegación abierta con instrucciones en lenguaje",
+   "detalle": "Se describen tareas complejas en lenguaje natural sobre gemelos digitales que el robot debe cumplir sin conocer el objetivo de antemano.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1287,
+   "fin_s": 1350
+  },
+  {
+   "inicio": "22:30",
+   "tema": "Arquitectura de fine-tuning en lazo cerrado",
+   "detalle": "Se explica cómo un LLM recibe descripciones de tarea y entorno, tokens latentes de políticas de locomoción y señales del simulador para elegir comportamientos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1350,
+   "fin_s": 1411
+  },
+  {
+   "inicio": "23:31",
+   "tema": "Resumen de la charla",
+   "detalle": "Se repasan los avances en diversidad, adaptación online, uso de abstracciones y generalización hacia tareas open-world.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1411,
+   "fin_s": 1474
+  },
+  {
+   "inicio": "24:34",
+   "tema": "Pregunta sobre aplicar las ideas a manipulación",
+   "detalle": "Se plantea trasladar el enfoque sim-to-real de locomoción a manipulación con dedos y manos que tocan objetos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1474,
+   "fin_s": 1598
+  },
+  {
+   "inicio": "26:38",
+   "tema": "Diferencias de fuerzas entre locomoción y manipulación",
+   "detalle": "Se explica que en manipulación las fuerzas de contacto importan mucho más y que el espacio de soluciones es más estrecho que en locomoción.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1598,
+   "fin_s": 1692
+  },
+  {
+   "inicio": "28:12",
+   "tema": "Control por posición frente a control por fuerza en RL",
+   "detalle": "Se justifica usar control de posición para facilitar la exploración en RL, porque el control por fuerza complica compensar la gravedad y empeora el desempeño.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1692,
+   "fin_s": 1749
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

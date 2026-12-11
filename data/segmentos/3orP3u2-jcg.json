@@ -1,0 +1,154 @@
+{
+ "resumen": "Clase de Stanford CS221 que introduce qué son los language models, por qué modelar lenguaje es una buena idea y qué ideas clave los hacen funcionar a escala (arquitectura Transformer, pre-training y post-training, tokenización y sistemas). Cierra con el panorama actual de modelos cerrados, open-weight y open source.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "next token prediction",
+  "autoregresión",
+  "n-grams",
+  "scaling laws",
+  "multitask learning",
+  "few-shot in-context learning",
+  "pre-training vs post-training",
+  "RLHF y reward model",
+  "safety tuning y jailbreaks",
+  "byte-pair encoding",
+  "cuantización y paralelismo",
+  "modelos open weight vs cerrados"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Escala industrial de los LLMs",
+   "detalle": "Se muestran los números de tokens, flops, GPUs, costo y equipos necesarios para entrenar modelos como Qwen3 y Llama 3.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "Agenda y definición de language model",
+   "detalle": "Se plantean las cuatro preguntas de la clase y se define el lenguaje como secuencia estructurada con vocabulario y gramática, y el modelo como algo que asigna probabilidad a secuencias.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 293,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Vista tensorial y generación autoregresiva",
+   "detalle": "Se explican input IDs, embeddings, clasificación sobre el vocabulario, predicción en cada posición, sampling, autoregresión y batching.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 583,
+   "fin_s": 899
+  },
+  {
+   "inicio": "14:59",
+   "tema": "Perspectiva probabilística y objetivos",
+   "detalle": "Se usa la regla de la cadena para descomponer la probabilidad de una secuencia y se compara next-token prediction con masked language modeling (BERT).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 899,
+   "fin_s": 1147
+  },
+  {
+   "inicio": "19:07",
+   "tema": "Implementar LMs: conteo, n-grams y redes",
+   "detalle": "Se pasa del conteo ingenuo de secuencias a n-grams y finalmente a redes neuronales entrenadas con labels desplazados una posición.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1147,
+   "fin_s": 1462
+  },
+  {
+   "inicio": "24:22",
+   "tema": "Por qué modelar lenguaje: tareas y multitask",
+   "detalle": "Muchas tareas reales son completar secuencias, y la misma objetivo de next-token obliga al modelo a aprender hechos, matemática y razonamiento (GPT-2).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1462,
+   "fin_s": 1880
+  },
+  {
+   "inicio": "31:20",
+   "tema": "Scaling laws y modelos unificados",
+   "detalle": "Más datos, parámetros y cómputo bajan la pérdida de forma sostenida, lo que permite un único modelo general en lugar de modelos por tarea.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1880,
+   "fin_s": 2163
+  },
+  {
+   "inicio": "36:03",
+   "tema": "Qué hace que los LMs funcionen: panorama",
+   "detalle": "Se resumen los motivos por los que la idea funciona hoy y se anticipan las ideas clave: arquitectura, pre/post-training, tokenización y sistemas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2163,
+   "fin_s": 2292
+  },
+  {
+   "inicio": "38:12",
+   "tema": "Arquitectura: por qué Transformer sobre MLP",
+   "detalle": "Se muestran los problemas de un MLP (parámetros que crecen con la secuencia, pesos fijos, sin reuso de cómputo) y cómo attention los resuelve.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2292,
+   "fin_s": 2760
+  },
+  {
+   "inicio": "46:00",
+   "tema": "Pre-training: datos y few-shot learning",
+   "detalle": "Se ve cómo se curan datos de Common Crawl y cómo GPT-3 muestra rendimiento creciente y in-context learning sin entrenamiento específico.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2760,
+   "fin_s": 3272
+  },
+  {
+   "inicio": "54:32",
+   "tema": "Post-training: instruction following y RLHF",
+   "detalle": "Se explica el pipeline de supervised fine-tuning, reward model entrenado con preferencias humanas y RL con policy gradient para seguir instrucciones.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3272,
+   "fin_s": 3650
+  },
+  {
+   "inicio": "1:00:50",
+   "tema": "Safety tuning y jailbreaks",
+   "detalle": "Se muestran ejemplos de rechazo entrenado y de ataques (pasado, abuela, leetspeak, Base64) que evaden las defensas, y técnicas de mitigación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3650,
+   "fin_s": 3903
+  },
+  {
+   "inicio": "1:05:03",
+   "tema": "Tokenización y byte-pair encoding",
+   "detalle": "Se introduce el vocabulario de subwords construido por BPE para manejar palabras raras o mal escritas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3903,
+   "fin_s": 4059
+  },
+  {
+   "inicio": "1:07:39",
+   "tema": "Sistemas: memoria, cuantización y paralelismo",
+   "detalle": "Se calcula la memoria de un modelo de 70B y se presentan cuantización, data/model parallelism, sharding y kernel fusion.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4059,
+   "fin_s": 4336
+  },
+  {
+   "inicio": "1:12:16",
+   "tema": "Otras ideas: test-time scaling, distillation, tools",
+   "detalle": "Se mencionan brevemente temas no cubiertos como razonamiento en inferencia, distillation, uso de herramientas, evaluación y multimodalidad.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4336,
+   "fin_s": 4399
+  },
+  {
+   "inicio": "1:13:19",
+   "tema": "Panorama actual: modelos cerrados, abiertos y seguridad",
+   "detalle": "Se comparan frontier models cerrados, open weight y open source, y se cierra con preocupaciones sobre seguridad de la IA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4399,
+   "fin_s": 4786
+  }
+ ],
+ "modelo": "sonnet"
+}

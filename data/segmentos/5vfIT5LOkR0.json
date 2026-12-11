@@ -1,0 +1,226 @@
+{
+ "resumen": "Douwe Kiela, de Meta FAIR y Hugging Face, da una charla sobre multimodal deep learning con foco en NLP. Recorre desde los primeros embeddings alineados entre imagen y texto hasta los modelos fundacionales modernos (CLIP, Flamingo, BLIP-2), y cierra con cómo evaluar estos modelos y qué falta resolver.",
+ "temas": [
+  "Transformers y atención",
+  "Visión por computadora y CNNs",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "multimodalidad",
+  "bag of visual words",
+  "fusión temprana, media y tardía",
+  "contrastive learning (CLIP)",
+  "single-stream vs dual-stream (ViLBERT, VisualBERT)",
+  "FLAVA",
+  "LLMs congelados con proyección (Frozen, BLIP-2)",
+  "gated cross-attention (Flamingo)",
+  "chain of thought multimodal",
+  "VQA y sesgo de lenguaje",
+  "Winoground y compositionalidad",
+  "Hateful Memes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador Douwe Kiela",
+   "detalle": "Se presenta al orador invitado, su trayectoria en Facebook/Meta FAIR y Hugging Face, y el tema de la charla.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Definición, motivación y aplicaciones multimodales",
+   "detalle": "Se define qué es una modalidad, por qué importa lo multimodal (percepción humana, internet, falta de texto para escalar), el efecto McGurk, las aplicaciones típicas y el outline de la charla.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 67,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Embeddings multimodales tempranos",
+   "detalle": "Se explican los primeros modelos que alinean palabras e imágenes en un mismo espacio con pérdida de margen, y el bag of visual words de Bruni et al.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 439,
+   "fin_s": 692
+  },
+  {
+   "inicio": "11:32",
+   "tema": "Word y sentence encoders con grounding visual",
+   "detalle": "Se muestra cómo sumar features visuales a word embeddings tipo skip-gram y cómo alinear encoders de oraciones (LSTM, recursivos) con imágenes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 692,
+   "fin_s": 817
+  },
+  {
+   "inicio": "13:37",
+   "tema": "Captioning, atención y GANs tempranas",
+   "detalle": "Se repasa el encoder-decoder con CNN para generar captions, la atención como alineación palabra-región y las GAN condicionadas por texto como antecedente de la generación de imágenes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 817,
+   "fin_s": 939
+  },
+  {
+   "inicio": "15:39",
+   "tema": "Problemas del multimodal y featurización de imágenes",
+   "detalle": "Se discuten los problemas de dominancia de la modalidad texto y ruido, y cómo featurizar imágenes con region features, detectores tipo YOLO y Vision Transformers.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 939,
+   "fin_s": 1223
+  },
+  {
+   "inicio": "20:23",
+   "tema": "Fusión multimodal y FiLM",
+   "detalle": "Se revisan las formas de combinar vectores (producto interno, multiplicativas, atención) y los niveles de fusión temprana, media y tardía, con FiLM como ejemplo de modulación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1223,
+   "fin_s": 1409
+  },
+  {
+   "inicio": "23:29",
+   "tema": "Late fusion con contrastive learning y CLIP",
+   "detalle": "Se explica CLIP como modelo de late fusion entrenado con pérdida contrastiva en batch, por qué generaliza mejor que ResNet, ALIGN y la importancia de los datos (LAION).",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1409,
+   "fin_s": 1662
+  },
+  {
+   "inicio": "27:42",
+   "tema": "BERT multimodal: single-stream y dual-stream",
+   "detalle": "Se comparan VisualBERT, ViLBERT, LXMERT y MMBT, que inyectan features de imagen en un BERT preentrenado con atención simple o cruzada.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1662,
+   "fin_s": 2053
+  },
+  {
+   "inicio": "34:13",
+   "tema": "ViLT y comparación de arquitecturas multimodales",
+   "detalle": "Se presenta ViLT, que elimina el backbone de imagen y usa patches directamente, y el hallazgo de que muchos modelos rinden igual con los mismos datos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2053,
+   "fin_s": 2209
+  },
+  {
+   "inicio": "36:49",
+   "tema": "FLAVA: un modelo fundacional para visión y lenguaje",
+   "detalle": "Se describe FLAVA, entrenado conjuntamente con datos unimodales y multimodales usando MIM, MLM, image-text matching y pérdida contrastiva.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2209,
+   "fin_s": 2396
+  },
+  {
+   "inicio": "39:56",
+   "tema": "Tendencia generativa y LLMs congelados",
+   "detalle": "Se muestra el paso de modelos discriminativos a decoders generativos (SimVLM, CoCa) y cómo proyectar imágenes al espacio de tokens de un LLM congelado para obtener few-shot learning.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2396,
+   "fin_s": 2550
+  },
+  {
+   "inicio": "42:30",
+   "tema": "Flamingo, Visual Turing test y BLIP-2",
+   "detalle": "Se explica Flamingo con Perceiver Resampler y gated cross-attention sobre Chinchilla congelado, el chiste de Obama en la balanza como test visual y BLIP-2 con modelos congelados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2550,
+   "fin_s": 2800
+  },
+  {
+   "inicio": "46:40",
+   "tema": "Multimodal chain of thought prompting",
+   "detalle": "Se muestra que generar un razonamiento intermedio antes de responder mejora el desempeño en ScienceQA y en tests tipo Raven.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2800,
+   "fin_s": 2894
+  },
+  {
+   "inicio": "48:14",
+   "tema": "Preguntas: preprocesamiento, pesos congelados y fusión",
+   "detalle": "Se responde sobre el poco preprocesamiento de imágenes en modelos modernos, qué significa congelar pesos y cuándo conviene la fusión temprana.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2894,
+   "fin_s": 3112
+  },
+  {
+   "inicio": "51:52",
+   "tema": "Preguntas: sesgos, video y modalidades faltantes",
+   "detalle": "Se discuten los sesgos sociales de los modelos multimodales, cómo extender estos ideas a video y qué pasa cuando falta una de las modalidades.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3112,
+   "fin_s": 3300
+  },
+  {
+   "inicio": "55:00",
+   "tema": "Evaluación: COCO y VQA",
+   "detalle": "Se presentan COCO para captioning y recuperación, y VQA, con el problema de que el dataset original podía resolverse sin mirar la imagen.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3300,
+   "fin_s": 3520
+  },
+  {
+   "inicio": "58:40",
+   "tema": "Compositionalidad y CLEVR",
+   "detalle": "Se explica CLEVR como benchmark diseñado para medir razonamiento composicional sobre relaciones entre objetos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3520,
+   "fin_s": 3581
+  },
+  {
+   "inicio": "59:41",
+   "tema": "Hateful Memes: dataset que exige razonamiento multimodal",
+   "detalle": "Se muestra cómo se construyó el dataset con confounders benignos para que solo se resuelva bien con razonamiento multimodal, y el resultado de la competencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3581,
+   "fin_s": 3868
+  },
+  {
+   "inicio": "1:04:28",
+   "tema": "Winoground y límites de CLIP y DALL-E 2",
+   "detalle": "Se muestra que CLIP falla en la compositionalidad fina del benchmark Winoground, y que DALL-E 2 y los modelos de difusión reflejan los sesgos de sus datos, como el caso de spoons y forks.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3868,
+   "fin_s": 4117
+  },
+  {
+   "inicio": "1:08:37",
+   "tema": "Audio y Whisper como encoder-decoder",
+   "detalle": "Se explica Whisper, entrenado con 680.000 horas de audio, que usa log mel spectrogram con convoluciones y un transformer encoder-decoder, y la idea de reducir audio a visión.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4117,
+   "fin_s": 4273
+  },
+  {
+   "inicio": "1:11:13",
+   "tema": "Video y modelos trimodales (MERLOT)",
+   "detalle": "Se explica cómo extender estas ideas a video subsampleando frames, con MERLOT y MERLOT Reserve como ejemplos que suman audio.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4273,
+   "fin_s": 4367
+  },
+  {
+   "inicio": "1:12:47",
+   "tema": "Entornos simulados y generación 3D",
+   "detalle": "Se plantea el aprendizaje del lenguaje en entornos simulados con agentes que siguen instrucciones, y la generación de nubes de puntos 3D a partir de texto.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4367,
+   "fin_s": 4497
+  },
+  {
+   "inicio": "1:14:57",
+   "tema": "Embeddings olfativos a partir de compuestos químicos",
+   "detalle": "Se construyen embeddings de olor con un catálogo de compuestos químicos y se muestra que se correlacionan con juicios de similitud humanos mejor que los vectores lingüísticos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4497,
+   "fin_s": 4652
+  },
+  {
+   "inicio": "1:17:32",
+   "tema": "Predicciones: un modelo para todo y RAG",
+   "detalle": "Se anticipan tendencias como un único foundation model multimodal, el estudio de scaling laws, retrieval augmentation multimodal y la necesidad de mejor evaluación.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4652,
+   "fin_s": 4703
+  }
+ ],
+ "modelo": "haiku"
+}

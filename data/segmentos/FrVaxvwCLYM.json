@@ -1,0 +1,105 @@
+{
+ "resumen": "Clase de STATS-PY (Statistical Learning, 7.2) sobre piecewise polynomials y splines. Explica cómo pasar de polinomios globales y constantes por tramos a polinomios por tramos con restricciones de continuidad, y define los cubic splines y los natural cubic splines. Cierra con la representación mediante funciones base truncadas, la elección de knots y los grados de libertad.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "piecewise polynomials",
+  "knots",
+  "cubic spline",
+  "linear spline",
+  "continuidad de derivadas",
+  "funciones base truncadas (truncated power basis)",
+  "natural cubic spline",
+  "extrapolación lineal en los bordes",
+  "grados de libertad",
+  "ubicación de knots por cuantiles",
+  "polinomios globales vs. locales",
+  "bs() y ns() en R"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "De polinomios globales a por tramos",
+   "detalle": "Se presenta la idea de usar polinomios distintos en cada región en lugar de constantes, con un ejemplo de dos regiones y un knot en 50.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 33
+  },
+  {
+   "inicio": "00:33",
+   "tema": "Continuidad y suavidad en los knots",
+   "detalle": "Se muestra que un ajuste por tramos sin restricciones tiene un quiebre feo, y que forzar continuidad y derivadas mejora la forma del ajuste hasta llegar al cubic spline.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 33,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Splines lineales y grado de continuidad",
+   "detalle": "Se define el linear spline y se explica que el orden de continuidad es uno menos que el grado del polinomio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 132,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Compromiso entre localidad y suavidad",
+   "detalle": "Se compara la progresión global → constantes por tramos → splines, buscando algo a la vez local y suave.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 193,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Linear splines con funciones base truncadas",
+   "detalle": "Se representa el linear spline como expansión en base con x y las funciones (x − ξk)+, que permiten cambiar la pendiente en cada knot.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 224,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Cubic splines con base truncada cúbica",
+   "detalle": "Se define el cubic spline como polinomio cúbico por tramos con derivadas continuas hasta orden 2, y se muestra su base con x², x³ y potencias truncadas de grado 3.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 383,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Natural cubic spline y extrapolación lineal",
+   "detalle": "Se explica que el natural cubic spline agrega restricciones de linealidad en los bordes, lo que libera cuatro parámetros y da mejor comportamiento en las colas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 482,
+   "fin_s": 606
+  },
+  {
+   "inicio": "10:06",
+   "tema": "Splines en R: bs(), ns() y ejemplo",
+   "detalle": "Se muestra cómo ajustar splines en R con bs() y ns() (paquete splines), con un ejemplo de función de edad y regresión logística.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 606,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Ubicación de knots y grados de libertad",
+   "detalle": "Se propone ubicar los knots en cuantiles de x y se explica que un cubic spline con K knots tiene K+4 grados de libertad, mientras que el natural spline tiene K.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 637,
+   "fin_s": 730
+  },
+  {
+   "inicio": "12:10",
+   "tema": "Splines vs. polinomios de grado alto",
+   "detalle": "Se compara un polinomio de grado 14 con un natural cubic spline de 14 knots, y se concluye que los splines son más estables y locales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 730,
+   "fin_s": 794
+  }
+ ],
+ "resumen_extra": null,
+ "modelo": "haiku"
+}

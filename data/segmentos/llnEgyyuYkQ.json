@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase sobre el trade-off entre bias y variance: overfitting vs. underfitting, la descomposición matemática del error de test, y la regularización (ridge regression) como forma de reducir variance. También presenta ideas modernas (double descent, adaptive overfitting en ImageNet) y métodos de selección de modelos como cross-validation y hyperband.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "overfitting",
+  "underfitting",
+  "bias-variance decomposition",
+  "irreducible noise",
+  "regularización",
+  "ridge regression",
+  "double descent",
+  "interpolation",
+  "adaptive overfitting",
+  "dev set / holdout",
+  "k-fold cross-validation",
+  "hyperband / successive halving"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y pregunta central de generalización",
+   "detalle": "Se presenta el plan de la clase (bias-variance, regularización, double descent, selección de modelos) y la pregunta de cómo elegir un modelo que generalice con una muestra finita y ruidosa.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Underfitting y overfitting con ejemplos de polinomios",
+   "detalle": "Con datos generados por una cuadrática más ruido gaussiano, se ajustan líneas (alto bias) y polinomios de alto grado (alta variance) sobre distintas muestras del dataset.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 192,
+   "fin_s": 633
+  },
+  {
+   "inicio": "10:33",
+   "tema": "Fitting de ruido, inductive bias y curva clásica",
+   "detalle": "Se explica que el modelo ajusta ruido en vez de señal, qué significa interpolation e inductive bias, y el gráfico clásico de bias y variance contra complejidad del modelo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 633,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Overfitting en clasificación y preguntas",
+   "detalle": "Se muestra que el mismo problema aparece en clasificación, con islas en la decision boundary, y se discuten preguntas sobre cuándo esas irregularidades son una señal de overfitting.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1049,
+   "fin_s": 1208
+  },
+  {
+   "inicio": "20:08",
+   "tema": "Setup de la descomposición bias-variance",
+   "detalle": "Se define el procedimiento: fijar un punto de test, muestrear el training set, entrenar h y medir el riesgo, con dos fuentes de aleatoriedad independientes (el dataset S y el ruido epsilon).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1208,
+   "fin_s": 1930
+  },
+  {
+   "inicio": "32:10",
+   "tema": "Derivación: ruido, bias al cuadrado y variance",
+   "detalle": "Se expande el error cuadrático esperado en tres términos usando la predicción promedio h-bar, y se interpreta cada término y cómo reducirlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1930,
+   "fin_s": 2453
+  },
+  {
+   "inicio": "40:53",
+   "tema": "Dev set y motivación de la regularización",
+   "detalle": "Se introduce el holdout o dev set para medir empíricamente el error y la regularización como forma de bajar la variance a costa de un poco de bias, con la interpretación bayesiana de prior.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2453,
+   "fin_s": 2607
+  },
+  {
+   "inicio": "43:27",
+   "tema": "Ridge regression y penalización L2",
+   "detalle": "Se agrega el término rho por la norma de theta al cuadrado, se discute cómo elegir la penalización, y se conecta con weight decay y dropout.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2607,
+   "fin_s": 2856
+  },
+  {
+   "inicio": "47:36",
+   "tema": "Ridge: solución de mínima norma y eigenvalues",
+   "detalle": "Se muestra que el caso underdetermined tiene infinitas soluciones y ridge elige la de mínima norma; la solución cerrada desplaza los eigenvalues en rho, mejora el condicionamiento y reduce la variance.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2856,
+   "fin_s": 3425
+  },
+  {
+   "inicio": "57:05",
+   "tema": "Precisión numérica y otras formas de regularizar",
+   "detalle": "Se comenta la estabilidad numérica en precisión baja y otras técnicas como dropout, data augmentation y LayerNorm, y se responden dudas sobre cómo elegir rho y las normas fraccionales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3425,
+   "fin_s": 3739
+  },
+  {
+   "inicio": "1:02:19",
+   "tema": "Double descent y modelos sobreparametrizados",
+   "detalle": "Se muestra que más allá del umbral de interpolation el test error vuelve a bajar, lo que contradice la curva clásica y explica por qué los modelos enormes generalizan.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3739,
+   "fin_s": 3960
+  },
+  {
+   "inicio": "1:06:00",
+   "tema": "Adaptive overfitting: ImageNet vs ImageNet-V2",
+   "detalle": "Se discute el riesgo de overfittear al test set a lo largo de muchos papers, y cómo ImageNet-V2 mostró una caída pareja de accuracy sin cambiar el ranking de modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3960,
+   "fin_s": 4244
+  },
+  {
+   "inicio": "1:10:44",
+   "tema": "Cross-validation y selección con dev set",
+   "detalle": "Se explica por qué no se elige hiperparámetros con el train set y cómo k-fold cross-validation aprovecha mejor los datos al partirlos en pedazos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4244,
+   "fin_s": 4370
+  },
+  {
+   "inicio": "1:12:50",
+   "tema": "Hyperband y successive halving",
+   "detalle": "Se presenta el algoritmo que corre todas las configuraciones pocos pasos, descarta la peor mitad y duplica el cómputo de las sobrevivientes para tunear hiperparámetros con poco cómputo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4370,
+   "fin_s": 4586
+  },
+  {
+   "inicio": "1:16:26",
+   "tema": "Resumen final de la clase",
+   "detalle": "Se repasa overfit vs underfit, la descomposición en ruido, bias y variance, ridge regression, double descent y adaptive overfitting.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4586,
+   "fin_s": 4707
+  }
+ ],
+ "modelo": "sonnet"
+}

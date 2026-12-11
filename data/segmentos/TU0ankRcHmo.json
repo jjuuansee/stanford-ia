@@ -1,0 +1,120 @@
+{
+ "resumen": "La clase presenta cómo representar un grafo como matriz y usa esa representación para definir PageRank, el algoritmo de link analysis que sostuvo el buscador de Google. Muestra que la importancia de los nodos puede leerse como la distribución estacionaria de un random walk, que coincide con el eigenvector principal de la matriz estocástica, y anticipa el método de power iteration para calcularla.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "PageRank",
+  "Link analysis",
+  "Grafo dirigido de la web",
+  "Matriz estocástica de adyacencia (column stochastic)",
+  "Vector de importancia r",
+  "Random walk y random surfer",
+  "Distribución estacionaria",
+  "Eigenvector principal y eigenvalor 1",
+  "Eigenvector centrality",
+  "Katz centrality",
+  "Power iteration",
+  "Personalized PageRank y random walk with restarts"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase: grafos como matrices",
+   "detalle": "Se anuncia el recorrido: representar grafos como matrices, definir PageRank y random walks, y conectarlo con node embeddings como node2vec y DeepWalk.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Origen de PageRank y la web como grafo",
+   "detalle": "Se cuenta el contexto histórico de PageRank en Stanford y se modela la web como un grafo dirigido de páginas y hipervínculos, con citas y Wikipedia como ejemplos análogos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 98,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Importancia de nodos y familia de link analysis",
+   "detalle": "Se plantea el problema de rankear páginas por su estructura de enlaces y se introducen PageRank, personalized PageRank y random walk with restarts como variantes de un mismo cálculo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 259,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Links como votos y definición recursiva",
+   "detalle": "Se discute por qué los links entrantes valen más que los salientes y se llega a la idea recursiva de que la importancia de un nodo depende de la importancia de quienes lo enlazan.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 387,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Flujo de importancia y ejemplo de tres páginas",
+   "detalle": "Cada nodo reparte su importancia equitativamente entre sus links salientes, y se escriben las ecuaciones de un grafo pequeño de tres páginas con self-loop.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 448,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Matriz estocástica M y vector de rango",
+   "detalle": "Se construye la matriz M columna-estocástica con entradas 1/d_j y se define el vector r de importancias normalizado para que sume uno.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 674,
+   "fin_s": 802
+  },
+  {
+   "inicio": "13:22",
+   "tema": "Ecuación matricial r = M·r",
+   "detalle": "Se muestra que el sistema de ecuaciones de flujo es equivalente a la forma matricial r = Mr, aplicada al ejemplo de tres nodos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 802,
+   "fin_s": 900
+  },
+  {
+   "inicio": "15:00",
+   "tema": "Random surfer y distribución de probabilidad",
+   "detalle": "Se modela un navegante aleatorio que elige links uniformemente y se define p(t) como la distribución de probabilidad de su posición en cada paso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 900,
+   "fin_s": 1188
+  },
+  {
+   "inicio": "19:48",
+   "tema": "Distribución estacionaria y equivalencia con PageRank",
+   "detalle": "Se argumenta que, al converger p(t) a un estado estable, esa distribución estacionaria cumple p = Mp, es decir, que PageRank es la distribución estacionaria del random walk.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1188,
+   "fin_s": 1250
+  },
+  {
+   "inicio": "20:50",
+   "tema": "Conexión con eigenvector centrality",
+   "detalle": "Se compara la ecuación de PageRank con la de eigenvector centrality vista en la clase 2, notando que la diferencia está en el factor lambda y en usar M en lugar de la matriz de adyacencia A.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1250,
+   "fin_s": 1343
+  },
+  {
+   "inicio": "22:23",
+   "tema": "PageRank como eigenvector principal y Katz",
+   "detalle": "Se muestra que r es el eigenvector asociado al eigenvalor 1 de M, se interpreta multiplicar repetidamente por M como alargar el paseo, y se lo relaciona con Katz centrality.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1343,
+   "fin_s": 1501
+  },
+  {
+   "inicio": "25:01",
+   "tema": "Resumen y anticipo de power iteration",
+   "detalle": "Se recapitulan las tres miradas (random walk, flujo y eigenvectores) sobre el mismo objeto y se introduce power iteration como método escalable para calcular r.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1501,
+   "fin_s": 1630
+  }
+ ],
+ "modelo": "haiku"
+}

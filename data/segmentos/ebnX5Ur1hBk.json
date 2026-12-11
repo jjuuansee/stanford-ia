@@ -1,0 +1,193 @@
+{
+ "resumen": "Denny Zhou (Google DeepMind) presenta su visión del razonamiento en LLMs, definido como los tokens intermedios entre la entrada y la salida. Repasa cómo el chain-of-thought, el fine-tuning con refuerzo y la agregación de respuestas (self-consistency) mejoran el razonamiento, y cierra con preguntas del público sobre confianza, búsqueda, retrieval y el impacto de la AGI.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "Razonamiento como tokens intermedios",
+  "Chain-of-thought (CoT) prompting",
+  "Chain-of-thought decoding",
+  "Greedy decoding vs. respuesta más probable",
+  "Supervised fine-tuning (SFT)",
+  "STaR y rejection sampling",
+  "RL fine-tuning con verificadores",
+  "Policy gradient",
+  "Marginalización y self-consistency",
+  "Universal self-consistency",
+  "Escalado de la longitud del CoT",
+  "Retrieval y step-back prompting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y definición de LLM reasoning",
+   "detalle": "Se presenta al orador y se define el razonamiento de LLMs como los tokens intermedios entre input y output, dejando de lado el debate filosófico sobre si los modelos razonan.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 107
+  },
+  {
+   "inicio": "01:47",
+   "tema": "Origen de los tokens intermedios y la tarea last letter",
+   "detalle": "Se recuerda el paper de DeepMind de 2017 sobre resolver problemas matemáticos con lenguaje natural intermedio y se muestra la tarea last letter concatenation como ejemplo motivador.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 107,
+   "fin_s": 233
+  },
+  {
+   "inicio": "03:53",
+   "tema": "Por qué importan los tokens intermedios",
+   "detalle": "Se recuerda que los LLMs son modelos probabilísticos y se presenta el resultado teórico de que transformers con tokens intermedios pueden resolver lo que requeriría circuitos booleanos muy profundos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 233,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Mito del razonamiento y chain-of-thought decoding",
+   "detalle": "Se sostiene que los modelos preentrenados ya pueden razonar y que el problema está en el decoding: explorando candidatos alternativos al primer token y eligiendo el de mayor confianza en la respuesta final.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 390,
+   "fin_s": 746
+  },
+  {
+   "inicio": "12:26",
+   "tema": "Chain-of-thought prompting y let's think step by step",
+   "detalle": "Se explica por qué el prompting con ejemplos de CoT y la frase let's think step by step cambian la distribución de salida para que las respuestas con razonamiento queden primero, y sus limitaciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 746,
+   "fin_s": 949
+  },
+  {
+   "inicio": "15:49",
+   "tema": "Fine-tuning supervisado (SFT) y sus límites",
+   "detalle": "Se describe el SFT con soluciones paso a paso de humanos (GSM8K, GPT-3) y su falla de generalización en razonamiento, que no se resuelve solo escalando datos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 949,
+   "fin_s": 1178
+  },
+  {
+   "inicio": "19:38",
+   "tema": "Self-improve y STaR: datos generados por el modelo",
+   "detalle": "Se propone reemplazar las soluciones humanas por soluciones generadas por el propio modelo, filtradas por respuesta correcta mediante rejection sampling, y repetir el proceso.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1178,
+   "fin_s": 1344
+  },
+  {
+   "inicio": "22:24",
+   "tema": "RL fine-tuning y el rol de los verificadores",
+   "detalle": "Se explica el RL fine-tuning con un verificador que decide si la respuesta es correcta, y se remarca que un verificador confiable es la pieza central, citando a Rich Sutton.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1344,
+   "fin_s": 1502
+  },
+  {
+   "inicio": "25:02",
+   "tema": "Optimizar la métrica: policy gradient y datos del modelo",
+   "detalle": "Se explica que la clave es definir una métrica de recompensa, estimar el gradiente por muestreo (policy gradient) y que los datos generados por el modelo rinden más que los humanos por consistencia y optimización directa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1502,
+   "fin_s": 1789
+  },
+  {
+   "inicio": "29:49",
+   "tema": "Escalar la longitud del CoT",
+   "detalle": "Se argumenta que en RL fine-tuning hay que escalar la longitud del CoT y no solo el tamaño del modelo, ya que un CoT suficientemente largo permite resolver casi cualquier problema computable.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1789,
+   "fin_s": 1891
+  },
+  {
+   "inicio": "31:31",
+   "tema": "Razonamiento humano vs. búsqueda: ejemplo del 2025",
+   "detalle": "Se contrasta el razonamiento de LLMs con la búsqueda exhaustiva de Deep Blue, mostrando cómo Gemini resuelve con natural language el problema de formar 2025 con los números del 1 al 10 y cómo Game of 24 se resuelve sin búsqueda explícita.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1891,
+   "fin_s": 2186
+  },
+  {
+   "inicio": "36:26",
+   "tema": "Bitter lesson y límites en tareas no verificables",
+   "detalle": "Se invoca The Bitter Lesson para decir que el aprendizaje escala, pero el RL depende de tareas verificables automáticamente, y se discuten ejemplos no verificables como la escritura creativa y la programación real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2186,
+   "fin_s": 2344
+  },
+  {
+   "inicio": "39:04",
+   "tema": "Recapitulación y el problema del decoding greedy",
+   "detalle": "Se resumen las ideas previas (CoT decoding, prompting, SFT, RL) y se plantea que el greedy decoding busca el razonamiento más probable en vez de la respuesta más probable, lo que genera un desajuste.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2344,
+   "fin_s": 2536
+  },
+  {
+   "inicio": "42:16",
+   "tema": "Marginalización y self-consistency",
+   "detalle": "Se propone sumar sobre todos los caminos de razonamiento (marginalización) muestreando respuestas y eligiendo la respuesta final más frecuente, con mejoras fuertes en GSM8K con PaLM y otros modelos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2536,
+   "fin_s": 2860
+  },
+  {
+   "inicio": "47:40",
+   "tema": "Preguntas sobre self-consistency y universal self-consistency",
+   "detalle": "Se discuten la calibración de la consistencia, el costo de inferencia escalado y cómo aplicar self-consistency cuando la respuesta no es un token único, usando universal self-consistency con LLMs que eligen la respuesta más consistente.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2860,
+   "fin_s": 3079
+  },
+  {
+   "inicio": "51:19",
+   "tema": "Retrieval en el razonamiento: analogías y step-back",
+   "detalle": "Se argumenta que retrieval y razonamiento son difíciles de separar, con ejemplos de analogical reasoning y step-back prompting, y se conecta con los sistemas de deep research.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3079,
+   "fin_s": 3404
+  },
+  {
+   "inicio": "56:44",
+   "tema": "Resumen final y próximos desafíos",
+   "detalle": "Se resume que el razonamiento supera a no razonar, RL supera a SFT, agregar respuestas supera una sola y retrieval más razonamiento supera solo razonamiento, y se plantean como desafíos las tareas sin respuesta verificable y las aplicaciones reales.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3404,
+   "fin_s": 3501
+  },
+  {
+   "inicio": "58:21",
+   "tema": "Q&A: confianza por log-probs y alucinaciones",
+   "detalle": "Se responde sobre usar el promedio de log-probabilidades como medida de confianza y su posible relación con las alucinaciones, según observaciones empíricas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3501,
+   "fin_s": 3597
+  },
+  {
+   "inicio": "59:57",
+   "tema": "Q&A: search vs. scaling y aprendizaje",
+   "detalle": "Se aclara que la búsqueda puede integrarse como una herramienta (tool use) después de entrenar el modelo, pero que la investigación de razonamiento se enfoca en las capacidades fundamentales.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3597,
+   "fin_s": 3691
+  },
+  {
+   "inicio": "1:01:31",
+   "tema": "Q&A: sampling vs. logits y parsing de respuestas",
+   "detalle": "Se discute si muestrear puede diferir de mirar los logits cuando las distribuciones se reconfiguran durante el entrenamiento, y cómo extraer la respuesta final cuando es un programa, reconociendo que self-consistency no es perfecta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3691,
+   "fin_s": 3816
+  },
+  {
+   "inicio": "1:03:36",
+   "tema": "Q&A: AGI, empleo y cierre",
+   "detalle": "Se responde una pregunta sobre qué habilidades desarrollar en los chicos ante una posible AGI, con la reflexión de que el mayor riesgo es un nuevo invierno de la IA, y se cierra la charla con agradecimientos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3816,
+   "fin_s": 3967
+  }
+ ],
+ "modelo": "haiku"
+}

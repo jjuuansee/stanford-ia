@@ -1,0 +1,178 @@
+{
+ "resumen": "La clase presenta la tarea de relation extraction, que consiste en extraer triples relacionales (relación, entidad, entidad) desde texto para extender knowledge bases. Se explica la idea de distant supervision, que usa una KB existente para etiquetar automáticamente un corpus y evita la anotación manual. Después se arma el setup práctico con el corpus de Wikilinks y datos de Freebase, con formulación multi-label, evaluación con F0.5 y baselines.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Regresión y clasificación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Relation extraction",
+  "Relational triples",
+  "Distant supervision",
+  "Knowledge base (Freebase)",
+  "Entity resolution",
+  "Wiki IDs",
+  "Corpus de Wikilinks",
+  "Multi-label classification",
+  "Binary relevance",
+  "Ejemplos negativos",
+  "Macro-averaging",
+  "F0.5 score"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Resultados del bake-off 1 y representaciones distribuidas",
+   "detalle": "Se analizan los resultados de la competencia de word similarity, qué distingue a los equipos top (retrofitting en WordNet, LSA, PMI) y por qué Jaccard rindió peor que coseno.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Anuncios: Bake-off 2, sesión de NumPy y panel",
+   "detalle": "Se repasan las fechas de cierre del Bake-off 2, la sesión de NumPy y PyTorch del viernes y el panel de industria del miércoles, con las pautas para reportar resultados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 262,
+   "fin_s": 454
+  },
+  {
+   "inicio": "07:34",
+   "tema": "Relation extraction como tarea de salida discreta",
+   "detalle": "Se contrasta la salida escalar del análisis de sentimiento y vectorial de los VSM con la salida de un triple relacional, que funciona como una fila de base de datos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 454,
+   "fin_s": 548
+  },
+  {
+   "inicio": "09:08",
+   "tema": "Distant supervision: la idea y su origen en Stanford",
+   "detalle": "Se presenta distant supervision como forma de romper el cuello de botella de datos, con su origen en el trabajo de Snow (2005), la extensión de Mintz et al. y la generalización en data programming y Snorkel.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 548,
+   "fin_s": 706
+  },
+  {
+   "inicio": "11:46",
+   "tema": "Triples relacionales y aplicaciones de las knowledge bases",
+   "detalle": "Se define el triple relación-entidad-entidad y se muestran usos en Freebase, el Knowledge Graph de Google, Satori, la adquisición de Lattice por Apple, la extensión de WordNet y la biología.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 706,
+   "fin_s": 1093
+  },
+  {
+   "inicio": "18:13",
+   "tema": "Extracción por patrones manuales y sus límites",
+   "detalle": "Se muestra cómo los patrones tipo regex logran buena precisión pero recall muy bajo, porque el lenguaje admite infinitas formas de expresar una misma relación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1093,
+   "fin_s": 1318
+  },
+  {
+   "inicio": "21:58",
+   "tema": "Enfoque supervisado y costo de la anotación manual",
+   "detalle": "Se pasa a aprendizaje supervisado con pares de entidades anotados a mano, que mejora el recall pero no escala, y se mencionan los datasets de miles de ejemplos de los 90 y 2000.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1318,
+   "fin_s": 1509
+  },
+  {
+   "inicio": "25:09",
+   "tema": "Distant supervision: etiquetar el corpus con la KB",
+   "detalle": "Se usa un triple existente de la KB para etiquetar automáticamente todas las oraciones donde co-ocurren las dos entidades, asumiendo que todas expresan la relación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1509,
+   "fin_s": 1642
+  },
+  {
+   "inicio": "27:22",
+   "tema": "Bootstrapping, seeds y diferencias con distant supervision",
+   "detalle": "Se compara bootstrapping, que itera entre patrones y tuplas con seeds elegidos a mano, con distant supervision, que parte de muchas más semillas de la KB y no repite el ciclo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1642,
+   "fin_s": 1773
+  },
+  {
+   "inicio": "29:33",
+   "tema": "Ventajas y limitaciones de distant supervision",
+   "detalle": "Se explica que cada par de entidades es candidato, que el método da 100 veces más datos aunque introduce ruido en las etiquetas, y que solo sirve para extender KB o relaciones ya existentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1773,
+   "fin_s": 2031
+  },
+  {
+   "inicio": "33:51",
+   "tema": "Corpus de Wikilinks y entity resolution",
+   "detalle": "Se describe el corpus derivado de Wikilinks, con entity resolution automática sobre 10 millones de páginas, el contexto izquierdo, medio y derecho de cada mención y la información de part of speech.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2031,
+   "fin_s": 2606
+  },
+  {
+   "inicio": "43:26",
+   "tema": "Exploración del corpus: entidades, direccionalidad y duplicados",
+   "detalle": "Se muestran frecuencias de entidades, la necesidad de revisar ambas direcciones de un par, la presencia de near-duplicates y que el corpus no trae información explícita de relaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2606,
+   "fin_s": 2794
+  },
+  {
+   "inicio": "46:34",
+   "tema": "Freebase: la KB y su exploración de relaciones",
+   "detalle": "Se carga un fragmento de Freebase con unos 46 mil triples y 16 relaciones, se examinan los tamaños por relación, la simetría o asimetría de algunas y los tipos de argumentos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2794,
+   "fin_s": 3204
+  },
+  {
+   "inicio": "53:24",
+   "tema": "Incompletitud de la KB y cobertura de ejemplos por triple",
+   "detalle": "Se muestra que la KB no es completa, que ese es justamente el motivo del trabajo, y se calcula cuántos ejemplos del corpus respaldan cada triple según la relación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3204,
+   "fin_s": 3269
+  },
+  {
+   "inicio": "54:29",
+   "tema": "Formulación del problema: entrada como par de entidades",
+   "detalle": "Se decide que la unidad de predicción es un par de entidades abstraído del contexto, pero que sus features se construyen con todas las oraciones donde co-ocurren, uniendo corpus y KB por Wiki IDs.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3269,
+   "fin_s": 3595
+  },
+  {
+   "inicio": "59:55",
+   "tema": "Ejemplos negativos y clasificación multi-label",
+   "detalle": "Se generan negativos con pares que co-ocurren en el corpus pero no en la KB, y se elige multi-label porque un par puede tener varias relaciones, resolviéndolo con binary relevance.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3595,
+   "fin_s": 3890
+  },
+  {
+   "inicio": "1:04:50",
+   "tema": "Estructuras de datos, muestreo y ambigüedad de palabras",
+   "detalle": "Se explican los diccionarios por relación con triples y labels, el sampling rate de 0.1 para balancear, y la discusión sobre ambigüedad de palabras como play, que se asume resuelta por IDs no ambiguos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3890,
+   "fin_s": 4187
+  },
+  {
+   "inicio": "1:09:47",
+   "tema": "Evaluación: splits, precision, recall y F0.5",
+   "detalle": "Se propone un split tiny, train y dev, se justifica priorizar precision con F0.5 y macro-averaging, y se muestra que un clasificador aleatorio logra un F macro cercano al 10%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4187,
+   "fin_s": 4506
+  },
+  {
+   "inicio": "1:15:06",
+   "tema": "Baseline por patrones y regresión logística",
+   "detalle": "Se describe un baseline que usa las frases más frecuentes entre entidades, que mejora poco el F macro, y se anticipa que una regresión logística con bag of words alcanza unos 55%.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4506,
+   "fin_s": 4744
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

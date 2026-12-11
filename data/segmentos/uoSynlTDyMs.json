@@ -1,0 +1,193 @@
+{
+ "resumen": "Clase sobre evaluación de LLMs: por qué es difícil medir calidad, el problema del acuerdo entre raters humanos, métricas rule-based (pass@k, BLEU, METEOR) y el uso de LLM-as-a-judge con sus sesgos y buenas prácticas. Luego se diagnostican fallas en agentes (predicción de tool calls, back end, respuesta final) y se repasan benchmarks actuales, benchmaxxing, Pareto frontier, Goodhart y enfoques eval-driven.",
+ "temas": [
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "LLM-as-a-judge",
+  "Cohen's kappa",
+  "pass@k",
+  "consensus@k",
+  "BLEU y METEOR",
+  "position bias",
+  "verbosity bias",
+  "structured outputs",
+  "tool calling",
+  "benchmaxxing",
+  "Pareto frontier",
+  "Goodhart's law"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y por qué evaluar",
+   "detalle": "Se motiva la evaluación de LLMs para elegir modelos y saber qué mejorar, y se plantea que 'performar bien' puede significar calidad, confiabilidad o impacto de producto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Desafíos de evaluar calidad en LLMs",
+   "detalle": "Se enumeran los desafíos: muchas tareas distintas, múltiples dimensiones de calidad, respuestas abiertas sin única correcta y sistemas cada vez más complejos como agentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 161,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Evaluación humana y desacuerdo entre raters",
+   "detalle": "Se discute usar humanos como raters, el problema de la subjetividad y la necesidad de guidelines claras.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 385,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Cohen's kappa y agreement rate",
+   "detalle": "Se muestra por qué el agreement rate crudo es engañoso y se introduce Cohen's kappa, que compara contra el acuerdo esperado por azar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 545,
+   "fin_s": 846
+  },
+  {
+   "inicio": "14:06",
+   "tema": "Métricas rule-based con referencias",
+   "detalle": "Se propone que los humanos escriban referencias una sola vez y se usen métricas automáticas, especialmente para tareas verificables como código y matemática.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 846,
+   "fin_s": 1039
+  },
+  {
+   "inicio": "17:19",
+   "tema": "pass@k y su estimador insesgado",
+   "detalle": "Se define pass@k y se deriva en el pizarrón el estimador 1 - C(n-c,k)/C(n,k) usando coeficientes binomiales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1039,
+   "fin_s": 1528
+  },
+  {
+   "inicio": "25:28",
+   "tema": "Temperatura, pass@k y consensus@k",
+   "detalle": "Se relaciona pass@k con la temperature y se presenta consensus@k (majority voting) para casos sin verificador en inferencia.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1528,
+   "fin_s": 1752
+  },
+  {
+   "inicio": "29:12",
+   "tema": "Métricas clásicas: BLEU, METEOR y límites",
+   "detalle": "Se repasan BLEU y METEOR para traducción y sus limitaciones al no capturar paráfrasis y requerir referencias humanas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1752,
+   "fin_s": 2006
+  },
+  {
+   "inicio": "33:26",
+   "tema": "LLM-as-a-judge: idea y ventajas",
+   "detalle": "Se introduce usar un LLM como juez con score y rationale, sin necesidad de referencia, flexible entre tareas e interpretable.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2006,
+   "fin_s": 2228
+  },
+  {
+   "inicio": "37:08",
+   "tema": "Armar y optimizar el prompt del juez",
+   "detalle": "Se explica anotar ejemplos, fijar un baseline con precision/recall y hacer hillclimb sobre el prompt, incluso con coding agents.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2228,
+   "fin_s": 2516
+  },
+  {
+   "inicio": "41:56",
+   "tema": "Structured outputs y guided decoding",
+   "detalle": "Se cubre cómo garantizar el formato (JSON con rationale y score) mediante constrained decoding en lugar de solo pedirlo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2516,
+   "fin_s": 2677
+  },
+  {
+   "inicio": "44:37",
+   "tema": "Sesgos del LLM-as-a-judge",
+   "detalle": "Se describen position bias, verbosity bias y self-enhancement bias, con estrategias de mitigación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2677,
+   "fin_s": 2970
+  },
+  {
+   "inicio": "49:30",
+   "tema": "Buenas prácticas y decision models",
+   "detalle": "Se resumen recomendaciones: escala binaria, rationale antes del score, calibrar con humanos, self-consistency, y se menciona una nueva clase de decision models.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2970,
+   "fin_s": 3221
+  },
+  {
+   "inicio": "53:41",
+   "tema": "Evaluación de agentes: tool call prediction",
+   "detalle": "Shervine retoma el loop ReAct y analiza fallas al predecir tool calls: no llamar, alucinar tools, elegir mal o pasar mal los argumentos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3221,
+   "fin_s": 3849
+  },
+  {
+   "inicio": "1:04:09",
+   "tema": "Fallas en back end y respuesta final",
+   "detalle": "Se tratan errores de ejecución de tools, ausencia de respuesta y problemas al sintetizar la respuesta por outputs ruidosos o mal diseñados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3849,
+   "fin_s": 4176
+  },
+  {
+   "inicio": "1:09:36",
+   "tema": "Resumen de síntomas y time horizon",
+   "detalle": "Se resumen síntomas y remedios comunes y se presenta la métrica de 50% time horizon de METR para agentes de horizonte largo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4176,
+   "fin_s": 4339
+  },
+  {
+   "inicio": "1:12:19",
+   "tema": "Benchmarks de inteligencia: Artificial Analysis",
+   "detalle": "Se explica el índice compuesto por general, knowledge work, coding y ciencia, con ejemplos de cómo se evalúa cada categoría (LLM-as-a-judge, pairwise, terminal bench).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4339,
+   "fin_s": 5046
+  },
+  {
+   "inicio": "1:24:06",
+   "tema": "Benchmaxxing y contaminación de benchmarks",
+   "detalle": "Se discute cómo los modelos se sobreajustan a benchmarks públicos, el caso MaxxBench y remedios como benchmarks privados y propios de cada industria.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5046,
+   "fin_s": 5526
+  },
+  {
+   "inicio": "1:32:06",
+   "tema": "Reponderación de índices y Pareto frontier",
+   "detalle": "Se ve cómo cambian los índices con el tiempo y se introduce la Pareto frontier entre calidad y costo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5526,
+   "fin_s": 5742
+  },
+  {
+   "inicio": "1:35:42",
+   "tema": "Calidad de benchmarks y reward hacking",
+   "detalle": "Se tratan BenchGuard, atajos de los agentes durante evaluaciones, el caso Hugging Face y la ley de Goodhart.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 5742,
+   "fin_s": 6066
+  },
+  {
+   "inicio": "1:41:06",
+   "tema": "Arenas de preferencia y enfoque eval-driven",
+   "detalle": "Se analizan plataformas tipo Text Arena y se cierra con el mindset eval-driven, priorizando métricas heurísticas sobre jueces LLM.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 6066,
+   "fin_s": 6300
+  }
+ ],
+ "modelo": "sonnet"
+}

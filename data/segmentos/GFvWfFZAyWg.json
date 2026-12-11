@@ -1,0 +1,162 @@
+{
+ "resumen": "La charla presenta el problema de generalizar entre tareas en robots de manipulación: qué es una tarea y cómo representarla para que un robot la pueda ejecutar en entornos nuevos. El expositor recorre su línea de trabajo, que va desde el uso de LLMs para planificar en lenguaje natural hasta representaciones espaciales y temporales como mapas de valor 3D, restricciones de puntos clave y afordancias aprendidas con DINOv2. Cierra con una discusión sobre cómo combinar el conocimiento simbólico de los foundation models con modelos del mundo espaciales.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Prompting, razonamiento y agentes",
+  "Visión por computadora y CNNs",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "generalización entre tareas",
+  "representación de tareas",
+  "vision-language-action models",
+  "diffusion policies",
+  "LLM zero-shot para planificación",
+  "mapas de valor 3D",
+  "restricciones relacionales de puntos clave",
+  "constraint optimization solver",
+  "backtracking entre etapas",
+  "afordancias",
+  "DINOv2 features",
+  "imitation learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Robots generalistas en mundo abierto y motivación",
+   "detalle": "Se plantea el objetivo de un robot doméstico que generalice entre entornos y tareas, y se recuerda un video antiguo de Stanford como referencia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 72
+  },
+  {
+   "inicio": "01:12",
+   "tema": "Avances recientes: diffusion policies y VLA",
+   "detalle": "Se repasan diffusion policies y modelos vision-language-action como pi0.5, y se señala que la generalización entre tareas sigue sin resolverse.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 72,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "Qué es una tarea y por qué es difícil definirla",
+   "detalle": "Se argumenta que, en manipulación, descomponer una tarea en subtareas es complejo por dependencias geométricas y cinemáticas entre ellas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 135,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "LLMs para planificar tareas en lenguaje natural",
+   "detalle": "Se muestra el uso de LLMs en zero-shot para planificar en VirtualHome y las limitaciones de representar tareas espaciales solo con texto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 291,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Box Poster: mapas de valor 3D generados por código",
+   "detalle": "Se explica cómo un LLM con un VLM genera código que construye un mapa de valor 3D sobre el espacio de trabajo, que luego se usa con motion planning.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 479,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "ReKep: restricciones relacionales de puntos clave en el tiempo",
+   "detalle": "Se introduce la representación de tareas como secuencias de restricciones sobre keypoints que cubren espacio y tiempo, resueltas con un solver de optimización.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 572,
+   "fin_s": 728
+  },
+  {
+   "inicio": "12:08",
+   "tema": "Ejemplo de verter té con restricciones y backtracking",
+   "detalle": "Se detalla cómo las restricciones de subobjetivo y de camino permiten al robot retroceder de etapa si una restricción deja de cumplirse.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 728,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Demostraciones de tareas complejas y plegado de ropa",
+   "detalle": "Se muestran resultados autónomos en tareas como reciclaje, colocar zapatos, plegar mantas y guardar libros, sin datos específicos de la tarea.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 822,
+   "fin_s": 853
+  },
+  {
+   "inicio": "14:13",
+   "tema": "Preguntas sobre tracking con DINOv2",
+   "detalle": "Se responde cómo se hace el seguimiento de objetos proyectando features por píxel a 3D con similitud coseno y sus limitaciones ante oclusiones.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 853,
+   "fin_s": 946
+  },
+  {
+   "inicio": "15:46",
+   "tema": "Evolución de la representación: de texto a espacio y tiempo",
+   "detalle": "Se resume el recorrido desde lenguaje natural hasta mapas 3D y restricciones temporales, y se anticipa la representación por afordancias a nivel píxel.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 946,
+   "fin_s": 977
+  },
+  {
+   "inicio": "16:17",
+   "tema": "Afordancias como representación de tareas",
+   "detalle": "Se propone un pipeline autónomo que renderiza objetos, agrupa regiones con clustering y usa un VLM para asociar partes con tareas posibles.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 977,
+   "fin_s": 1135
+  },
+  {
+   "inicio": "18:55",
+   "tema": "Políticas de imitación condicionadas por afordancias",
+   "detalle": "Se muestra que una política entrenada con estas afordancias generaliza a nuevas poses, instancias, categorías e instrucciones, a unos 200 Hz.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1135,
+   "fin_s": 1199
+  },
+  {
+   "inicio": "19:59",
+   "tema": "Descomposición de demostraciones en espacio y tiempo",
+   "detalle": "Se explica cómo los foundation models segmentan demostraciones en subtareas y objetos relevantes para entrenar políticas que generalizan a horizontes más largos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1199,
+   "fin_s": 1292
+  },
+  {
+   "inicio": "21:32",
+   "tema": "Conclusiones: escalado de datos y modelos del mundo",
+   "detalle": "Se contrasta el enfoque de escalar datos de internet con la combinación de conocimiento simbólico de foundation models y un modelo del mundo espacial.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1292,
+   "fin_s": 1449
+  },
+  {
+   "inicio": "24:09",
+   "tema": "Preguntas sobre motion planning frente a predicción",
+   "detalle": "Se discute si el planning es una buena interfaz con el LLM y cómo un modelo del mundo permitiría generar acciones mediante imaginación o RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1449,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "Preguntas sobre sobresegmentación y errores del VLM",
+   "detalle": "Se explica que se sobresegmenta el objeto y luego se elige la parte útil, y se mencionan errores de segmentación y mejoras de los VLM con nuevas versiones.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1579,
+   "fin_s": 1675
+  },
+  {
+   "inicio": "27:55",
+   "tema": "Clustering mean shift en el espacio de features",
+   "detalle": "Se aclara que el agrupamiento de regiones usa mean shift con un umbral en el espacio de features, ajustado empíricamente.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1675,
+   "fin_s": 1705
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

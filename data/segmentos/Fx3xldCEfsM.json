@@ -1,0 +1,103 @@
+{
+ "resumen": "La clase continúa el análisis asintótico de estimadores de ERM: se muestra la distribución de theta_hat − theta* con Taylor y el teorema de la gaussiana, y el caso well-specified con chi-cuadrado y excess risk ~ p/2n. Después se introduce el enfoque no asintótico, la notación big O con constantes universales, la desigualdad de Hoeffding y por qué no se puede aplicar directamente a theta_hat, lo que motiva la convergencia uniforme.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "ERM (Empirical Risk Minimizer)",
+  "Análisis asintótico",
+  "Distribución asintótica de theta_hat",
+  "Caso well-specified y log-likelihood",
+  "Excess risk ~ p/2n",
+  "Análisis no asintótico",
+  "Notación big O con constantes universales",
+  "Desigualdad de Hoeffding",
+  "Dependencia entre theta_hat y los datos",
+  "Convergencia uniforme"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del análisis asintótico del ERM",
+   "detalle": "Se recuerdan la consistencia, el orden 1/√n de theta_hat − theta* y el excess risk de orden 1/n, y se justifica la idea de Taylor alrededor de theta*.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Distribución gaussiana del estimador y su covarianza",
+   "detalle": "Con CLT y el lema de transformación de gaussianas se obtiene la distribución límite de theta_hat − theta* con covarianza (Hessiana)⁻¹ Cov(∇L) (Hessiana)⁻¹.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 583,
+   "fin_s": 1013
+  },
+  {
+   "inicio": "16:53",
+   "tema": "Caso well-specified: excess risk y chi-cuadrado",
+   "detalle": "Bajo log-likelihood y modelo bien especificado, la Hessiana iguala la covarianza del gradiente, el excess risk converge a 1/2 χ²_p y su esperanza es p/(2n).",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1013,
+   "fin_s": 1528
+  },
+  {
+   "inicio": "25:28",
+   "tema": "Limitaciones del enfoque asintótico",
+   "detalle": "La notación o(1/n) oculta dependencias en p, así que dos cotas con igual n pero distinto p no se pueden comparar bien en regímenes finitos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1528,
+   "fin_s": 1919
+  },
+  {
+   "inicio": "31:59",
+   "tema": "Enfoque no asintótico y notación big O",
+   "detalle": "Se define big O como existencia de una función con constante universal, de modo que solo se ocultan constantes absolutas y no dependencias en p.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1919,
+   "fin_s": 2250
+  },
+  {
+   "inicio": "37:30",
+   "tema": "Forma de las cotas de excess risk",
+   "detalle": "Se plantea que el objetivo es acotar el excess risk por una función de p y n con constantes universales, y que la descomposición en tres términos reduce el problema a dos condiciones de cercanía.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2250,
+   "fin_s": 2728
+  },
+  {
+   "inicio": "45:28",
+   "tema": "Desigualdad de Hoeffding y concentración",
+   "detalle": "Se enuncia Hoeffding para sumas de variables independientes acotadas, se interpreta la varianza proxy y se deduce que la deviación del promedio es del orden 1/√n.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2728,
+   "fin_s": 3607
+  },
+  {
+   "inicio": "1:00:07",
+   "tema": "Aplicación de Hoeffding a la pérdida empírica",
+   "detalle": "Para un theta fijo, L̂(theta) − L(theta) es O(√(log n / n)) con alta probabilidad, pero no vale para theta_hat porque depende de los datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3607,
+   "fin_s": 4059
+  },
+  {
+   "inicio": "1:07:39",
+   "tema": "Dependencia de los datos y cuantificadores",
+   "detalle": "Mostrar que vale para todo theta a la vez con probabilidad alta es más difícil que para un theta fijo; se ilustra con un ejemplo de tres funciones aleatorias.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4059,
+   "fin_s": 4634
+  },
+  {
+   "inicio": "1:17:14",
+   "tema": "Convergencia uniforme y cierre de la clase",
+   "detalle": "Se reduce el excess risk a 2·sup_theta |L − L̂| y se explica que, para optimización, conviene que la pérdida empírica también imite la forma de la poblacional.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4634,
+   "fin_s": 4814
+  }
+ ],
+ "modelo": "haiku"
+}

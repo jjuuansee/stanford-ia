@@ -1,0 +1,163 @@
+{
+ "resumen": "Clase de Stanford CS336 que repasa, a modo de survey, las decisiones de arquitectura y los hiperparámetros de los transformers modernos comparándolos con el transformer original. Cubre normalización, activaciones gated, position embeddings (RoPE), hiperparámetros típicos, trucos de estabilidad de entrenamiento y variantes de attention (GQA, sliding window) pensadas para inferencia y contexto largo.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "prenorm vs postnorm",
+  "RMSNorm",
+  "SwiGLU / gated linear units",
+  "RoPE",
+  "ratio de feedforward (4x, 2.67x)",
+  "aspect ratio (d_model/n_layers ≈ 100)",
+  "weight decay y learning rate decay",
+  "z-loss",
+  "QK norm",
+  "logit soft-capping",
+  "KV cache",
+  "GQA / MQA",
+  "sliding window attention"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y enfoque de survey",
+   "detalle": "Se plantea la lección como un repaso de los modelos recientes (Llama, Qwen, Gemma, OLMo) para ver qué decisiones de arquitectura son consenso y cuáles varían.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Trade-offs y evolución histórica de la arquitectura",
+   "detalle": "La arquitectura equilibra generalización, eficiencia en GPUs y estabilidad, y la historia pasa de experimentar mucho a converger tras Llama 2 y luego a buscar estabilidad y contexto largo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 347,
+   "fin_s": 438
+  },
+  {
+   "inicio": "07:18",
+   "tema": "Prenorm vs postnorm y residual stream",
+   "detalle": "Todos los modelos modernos sacan el LayerNorm del residual stream porque mejora la propagación de gradientes y la estabilidad, y algunos agregan norms después del cómputo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 438,
+   "fin_s": 816
+  },
+  {
+   "inicio": "13:36",
+   "tema": "RMSNorm y eliminación de bias",
+   "detalle": "RMSNorm y quitar los bias rinden igual pero reducen movimiento de memoria, que pesa mucho más en runtime que en flops.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 816,
+   "fin_s": 1200
+  },
+  {
+   "inicio": "20:00",
+   "tema": "Activaciones y gated linear units",
+   "detalle": "Se recorren ReLU, GeLU y las variantes gated (GeGLU, SwiGLU), que mejoran consistentemente la loss con parámetros equivalentes usando el ajuste de 2/3.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1200,
+   "fin_s": 1639
+  },
+  {
+   "inicio": "27:19",
+   "tema": "Capas paralelas vs seriales",
+   "detalle": "El bloque paralelo de GPTJ y PaLM ahorra cómputo pero cayó en desuso porque se pierde profundidad efectiva.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1639,
+   "fin_s": 1862
+  },
+  {
+   "inicio": "31:02",
+   "tema": "Position embeddings y RoPE",
+   "detalle": "Se comparan sinusoidales, absolutos y relativos, y se explica RoPE como rotación de pares de coordenadas de queries y keys para obtener dependencia puramente relativa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1862,
+   "fin_s": 2359
+  },
+  {
+   "inicio": "39:19",
+   "tema": "Preguntas sobre RoPE y paralelismo",
+   "detalle": "Se discuten rotaciones en más dimensiones, cómo aprender de los papers, ablations de capas paralelas y p-RoPE.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2359,
+   "fin_s": 2610
+  },
+  {
+   "inicio": "43:30",
+   "tema": "Hiperparámetros: ratio del feedforward",
+   "detalle": "El ratio d_ff/d_model suele ser 4 (o ~2.67 con GLU) y existe una cuenca amplia y plana donde la loss es casi óptima, con T5 como excepción extrema.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2610,
+   "fin_s": 2989
+  },
+  {
+   "inicio": "49:49",
+   "tema": "Dimensión de heads y aspect ratio",
+   "detalle": "Se mantiene head_dim × n_heads = d_model y un aspect ratio de unos 100 entre ancho y capas, condicionado por paralelismo en sistemas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2989,
+   "fin_s": 3305
+  },
+  {
+   "inicio": "55:05",
+   "tema": "Tamaño de vocabulario",
+   "detalle": "Los modelos monolingües usan ~30k tokens y los multilingües o más grandes entre 100k y 200k, y se discute la comparación entre tokenizers con bits por byte.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3305,
+   "fin_s": 3567
+  },
+  {
+   "inicio": "59:27",
+   "tema": "Dropout y weight decay",
+   "detalle": "Aunque casi no hay overfitting en una sola pasada, weight decay se sigue usando porque actúa como mejora de optimización junto con el learning rate decay.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3567,
+   "fin_s": 3849
+  },
+  {
+   "inicio": "1:04:09",
+   "tema": "Preguntas sobre difusión y regularización",
+   "detalle": "Breves respuestas sobre arquitecturas de difusión y cómo interactúa la regularización con el optimizador.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3849,
+   "fin_s": 3912
+  },
+  {
+   "inicio": "1:05:12",
+   "tema": "Estabilidad: z-loss, QK norm y soft-capping",
+   "detalle": "Se atacan los softmax de salida y de attention con z-loss, QK norm y logit soft-capping para evitar spikes de entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3912,
+   "fin_s": 4446
+  },
+  {
+   "inicio": "1:14:06",
+   "tema": "Inferencia, KV cache y GQA/MQA",
+   "detalle": "La baja intensidad aritmética en la generación con KV cache motiva MQA y GQA, que reducen keys y values con poca pérdida de calidad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4446,
+   "fin_s": 5004
+  },
+  {
+   "inicio": "1:23:24",
+   "tema": "Preguntas sobre hiperparámetros durante entrenamiento",
+   "detalle": "Se comenta cuánto se busca sobre hiperparámetros y que casi solo el weight decay se cambia durante el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5004,
+   "fin_s": 5101
+  },
+  {
+   "inicio": "1:25:01",
+   "tema": "Sliding window y modelos híbridos",
+   "detalle": "Alternar full attention con sliding window, NoPE o capas tipo state space es la tendencia actual para manejar contexto largo a menor costo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5101,
+   "fin_s": 5354
+  }
+ ],
+ "modelo": "sonnet"
+}

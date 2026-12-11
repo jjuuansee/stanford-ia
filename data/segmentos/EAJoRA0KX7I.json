@@ -1,0 +1,177 @@
+{
+ "resumen": "La clase presenta las redes convolucionales (CNN) aplicadas a NLP como alternativa a las RNN: cómo funcionan las convoluciones 1D sobre secuencias de palabras, con qué variantes de pooling y dilatación se combinan, y cómo se usan en clasificación de oraciones. Se analizan dos papers, uno simple de 2014 (Yoon Kim) y otro más complejo de 2017 que usa CNN profundas a nivel de caracteres, y al final se menciona el QRNN como intento de combinar recurrencia con paralelismo.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "NLP y embeddings",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Convolución 1D sobre secuencias de word embeddings",
+  "Filtros o kernels y canales",
+  "Padding y stride",
+  "Max pooling sobre el tiempo",
+  "Convolución dilatada y campo receptivo",
+  "K-max pooling",
+  "Arquitectura de Yoon Kim (2014) para clasificación de oraciones",
+  "Dropout y restricción L2 sobre los pesos",
+  "Residual blocks y highway blocks",
+  "Batch normalization",
+  "Convolución de tamaño 1",
+  "CNN profundas a nivel de caracteres (2017) y QRNN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios logísticos: encuesta, proyectos y poster",
+   "detalle": "Se recuerda la encuesta de mitad de cuatrimestre, los planes para el proyecto final y la fecha de la sesión de posters.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Segunda mitad del curso, debugging y libro recomendado",
+   "detalle": "Se explica que la segunda mitad es más orientada a investigación, que el debugging de redes neuronales es central y se recomienda un libro de NLP con PyTorch disponible en la biblioteca de Stanford.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 159,
+   "fin_s": 472
+  },
+  {
+   "inicio": "07:52",
+   "tema": "Limitaciones de las RNN y motivación de las CNN",
+   "detalle": "Se muestra que las RNN solo dan representaciones de prefijos o sufijos y que la idea es calcular representaciones de todas las subsecuencias de una longitud fija.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 472,
+   "fin_s": 661
+  },
+  {
+   "inicio": "11:01",
+   "tema": "Convoluciones: idea general y origen en visión",
+   "detalle": "Se introduce la convolución discreta con el ejemplo de detección de patrones en imágenes mediante un filtro que se desliza sobre la entrada.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 661,
+   "fin_s": 825
+  },
+  {
+   "inicio": "13:45",
+   "tema": "Convolución 1D sobre texto con padding",
+   "detalle": "Se explica cómo un filtro de tamaño 3 se aplica sobre word vectors de un texto y cómo el zero padding preserva el largo de la secuencia.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 825,
+   "fin_s": 1055
+  },
+  {
+   "inicio": "17:35",
+   "tema": "Múltiples filtros, canales y pooling sobre el tiempo",
+   "detalle": "Se muestra que varios filtros capturan features latentes distintos y que max, average y min pooling resumen la activación de cada canal.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1055,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "Conv1d en PyTorch, stride y pooling local",
+   "detalle": "Se describen los parámetros de nn.Conv1d y se comparan el stride, el local pooling y el k-max pooling como formas de compactar la representación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1381,
+   "fin_s": 1735
+  },
+  {
+   "inicio": "28:55",
+   "tema": "Convolución dilatada y campo receptivo",
+   "detalle": "Se explica cómo las convoluciones dilatadas y la profundidad de la red amplían el rango de palabras que ve cada posición sin aumentar muchos parámetros.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1735,
+   "fin_s": 1959
+  },
+  {
+   "inicio": "32:39",
+   "tema": "Paper de Yoon Kim (2014): tareas y arquitectura",
+   "detalle": "Se presenta el modelo de clasificación de oraciones con filtros de tamaños 2, 3 y 4, max pooling sobre el tiempo y una softmax final, y se lo compara con los clasificadores de ventana de Collobert y Weston.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1959,
+   "fin_s": 2406
+  },
+  {
+   "inicio": "40:06",
+   "tema": "Regularización: dropout y restricción L2",
+   "detalle": "Se explica el uso de dropout durante el entrenamiento y el escalado en test, junto con la restricción de norma L2 sobre la matriz de la softmax.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2406,
+   "fin_s": 2563
+  },
+  {
+   "inicio": "42:43",
+   "tema": "Hiperparámetros, resultados y crítica del paper",
+   "detalle": "Se revisan los hiperparámetros finales y la tabla de resultados en varios datasets de clasificación, discutiendo si la comparación es justa al no usar dropout en los modelos anteriores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2563,
+   "fin_s": 2783
+  },
+  {
+   "inicio": "46:23",
+   "tema": "Resumen de herramientas: bag of vectors, ventanas y CNN",
+   "detalle": "Se resumen los modelos vistos hasta ahora, desde promediar word vectors hasta CNN y RNN, señalando ventajas y desventajas de cada uno.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2783,
+   "fin_s": 2945
+  },
+  {
+   "inicio": "49:05",
+   "tema": "Gating vertical: residual y highway blocks",
+   "detalle": "Se introducen los bloques residuales, con skip connections sumadas, y los highway blocks, con compuertas explícitas, como ideas para entrenar redes profundas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2945,
+   "fin_s": 3298
+  },
+  {
+   "inicio": "54:58",
+   "tema": "Batch normalization en redes convolucionales",
+   "detalle": "Se explica que batch normalization estandariza las salidas de cada mini-batch, lo que hace el entrenamiento más estable y menos sensible a la inicialización y al learning rate.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3298,
+   "fin_s": 3491
+  },
+  {
+   "inicio": "58:11",
+   "tema": "Convoluciones de tamaño 1 como red densa local",
+   "detalle": "Se muestra que una convolución de tamaño 1 actúa como una fully connected pequeña aplicada a cada posición, con muy pocos parámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3491,
+   "fin_s": 3620
+  },
+  {
+   "inicio": "60:20",
+   "tema": "CNN en traducción automática y convoluciones sobre caracteres",
+   "detalle": "Se menciona el primer modelo de NMT con encoder convolucional de Kalchbrenner y Blunsom y la idea de construir embeddings de palabras con CNN sobre caracteres, tema que se retoma en la asignación 5.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3620,
+   "fin_s": 3781
+  },
+  {
+   "inicio": "63:01",
+   "tema": "Arquitectura profunda de CNN sobre caracteres (2017)",
+   "detalle": "Se describe el modelo de Facebook AI Research que trata el texto como caracteres, con bloques convolucionales residuales, pooling local y k-max pooling final.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3781,
+   "fin_s": 4231
+  },
+  {
+   "inicio": "70:31",
+   "tema": "Experimentos: profundidad y estrategias de pooling",
+   "detalle": "Se presentan los resultados en datasets grandes, mostrando que las redes más profundas rinden mejor, que los residuales ayudan y que el max pooling simple es la mejor opción.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4231,
+   "fin_s": 4582
+  },
+  {
+   "inicio": "76:22",
+   "tema": "QRNN: recurrencia pseudo-paralela y próximos temas",
+   "detalle": "Se presenta el QRNN, que combina convoluciones con pooling para imitar la recurrencia de forma paralelizable, y se anuncia que la próxima clase trata transformers.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4582,
+   "fin_s": 4819
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

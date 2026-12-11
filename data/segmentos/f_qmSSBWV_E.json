@@ -1,0 +1,161 @@
+{
+ "resumen": "Es la clase de Chris Manning sobre análisis y explicación de modelos de NLP, con el argumento de que el accuracy sobre un test set no alcanza para entender qué aprende un modelo. Recorre pruebas fuera de dominio como HANS, minimal pairs, saliency maps, adversarial examples, probing y ablaciones, cada una con sus límites. Cierra señalando que ninguna técnica da una comprensión total, así que hay que combinar niveles de análisis.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "análisis de modelos",
+  "out-of-domain evaluation",
+  "HANS y heurísticas sintácticas en NLI",
+  "minimal pairs (concordancia sujeto-verbo)",
+  "unit tests para NLP (CheckList)",
+  "saliency maps y simple gradients",
+  "reducción de inputs (input reduction)",
+  "adversarial examples y robustez al ruido",
+  "attention heads interpretables",
+  "probing de representaciones",
+  "dependency parse y distancias en el espacio de BERT",
+  "ablación de heads y reordenamiento de arquitectura"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y entregas finales",
+   "detalle": "Se repasan las fechas de las reacciones a las charlas de invitados y la entrega del proyecto final, con su deadline duro.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Por qué analizar modelos: caja negra y sesgos",
+   "detalle": "Se motiva el análisis como forma de entender qué aprende un modelo, por qué falla y qué sesgos incorpora, con el ejemplo del analogy solver que responde homemaker.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 97,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Preguntas a largo plazo sobre los modelos de lenguaje",
+   "detalle": "Se plantea qué pueden y qué no pueden aprender los modelos preentrenados, qué modelos los reemplazarán y cómo afectan el poder entre grupos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 450,
+   "fin_s": 544
+  },
+  {
+   "inicio": "09:04",
+   "tema": "Niveles de abstracción para analizar un modelo",
+   "detalle": "Se distinguen tres niveles de análisis: el modelo como distribución de probabilidad, las capas de representaciones y los parámetros con el grafo de cómputo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 544,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "Evaluación in-domain y sus límites",
+   "detalle": "Se revisa el test set IID como análisis de comportamiento y se advierte que un solo número resume un sistema muy complejo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 669,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "Out-of-domain y heurísticas en NLI con HANS",
+   "detalle": "Con Multi-NLI y el dataset HANS se muestra que modelos con alto accuracy en dominio fallan en casos construidos con heurísticas léxicas y sintácticas (lexical overlap, subsequence, subtree).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 762,
+   "fin_s": 1208
+  },
+  {
+   "inicio": "20:08",
+   "tema": "Concordancia sujeto-verbo con minimal pairs",
+   "detalle": "Se evalúan modelos de lenguaje comparando la probabilidad de frases gramaticales y agramaticales según la cantidad de attractors, y se analizan errores concretos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1208,
+   "fin_s": 1910
+  },
+  {
+   "inicio": "31:50",
+   "tema": "Unit tests para NLP y límites de generalización",
+   "detalle": "Se propone CheckList como tests de funcionalidad mínima para modelos de sentimiento, y se concluye que el accuracy in-domain no garantiza buen desempeño fuera de dominio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1910,
+   "fin_s": 2261
+  },
+  {
+   "inicio": "37:41",
+   "tema": "Contexto largo en LSTMs con shuffle y remoción",
+   "detalle": "Mediante Khandelwal et al. se mide cuántas palabras de historia usa un LSTM midiendo el aumento de loss al alterar el contexto lejano.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2261,
+   "fin_s": 2419
+  },
+  {
+   "inicio": "40:19",
+   "tema": "Saliency maps y simple gradients",
+   "detalle": "Se explica cómo estimar la importancia de cada palabra con la norma del gradiente del score respecto del embedding y se señalan sus limitaciones, como los mínimos locales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2419,
+   "fin_s": 2764
+  },
+  {
+   "inicio": "46:04",
+   "tema": "Preguntas sobre atención y reducción de inputs",
+   "detalle": "Se discute si los pesos de atención sirven como medida de importancia y se muestra cómo en SQuAD el modelo mantiene la respuesta aunque se reduzca la pregunta a 'did'.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2764,
+   "fin_s": 3047
+  },
+  {
+   "inicio": "50:47",
+   "tema": "Adversarial examples y robustez al ruido",
+   "detalle": "Se muestran cambios inocuos en pasajes y preguntas (typos, 'what's' en vez de 'what') que alteran la predicción de un QA, y el efecto del ruido de caracteres en traducción automática.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3047,
+   "fin_s": 3359
+  },
+  {
+   "inicio": "55:59",
+   "tema": "Attention heads y neuronas interpretables",
+   "detalle": "Se analizan heads de BERT que agregan globalmente, van al siguiente token o modifican sustantivos, y neuronas de LSTM que rastrean posición en la línea, comillas o el alcance del sujeto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3359,
+   "fin_s": 3773
+  },
+  {
+   "inicio": "1:02:53",
+   "tema": "Probing y estructura de dependencias en BERT",
+   "detalle": "Se entrenan probes lineales congelando BERT para leer POS, sintaxis y NER, y se muestra que la distancia en el árbol de dependencias aparece como distancia en el espacio de embeddings.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3773,
+   "fin_s": 4372
+  },
+  {
+   "inicio": "1:12:52",
+   "tema": "Límites del probing: correlación no es causalidad",
+   "detalle": "Se advierte que los probes pueden lograr alta accuracy con etiquetas aleatorias, por lo que la accesibilidad de una propiedad no prueba que el modelo la use.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4372,
+   "fin_s": 4434
+  },
+  {
+   "inicio": "1:13:54",
+   "tema": "Ablaciones y reordenamiento de arquitectura como análisis",
+   "detalle": "Se muestra que se pueden quitar muchas attention heads en test sin reentrenar y que reordenar las capas de un Transformer mejora la perplejidad, lo que sirve para entender la arquitectura.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4434,
+   "fin_s": 4595
+  },
+  {
+   "inicio": "1:16:35",
+   "tema": "Cierre: múltiples niveles de interpretabilidad",
+   "detalle": "Se resume que ningún método da una explicación completa y se pide evaluar críticamente cualquier afirmación de interpretabilidad, antes de los consejos para los proyectos finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4595,
+   "fin_s": 4631
+  }
+ ],
+ "modelo": "haiku"
+}

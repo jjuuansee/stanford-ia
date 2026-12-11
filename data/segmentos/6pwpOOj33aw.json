@@ -1,0 +1,122 @@
+{
+ "resumen": "Cuarta clase de la serie sobre métodos de análisis de NLP, dedicada a causal abstraction y a su extensión, Interchange Intervention Training (IIT). Se explica cómo usar interchange interventions para comprobar si una variable de un modelo neuronal cumple el mismo rol causal que una variable de un modelo simbólico, se resumen hallazgos sobre BERT, MQNLI y T5/BART, y se muestra cómo IIT entrena modelos para que tengan la estructura causal deseada.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Causal abstraction",
+  "Interchange intervention",
+  "Alineación entre variables causales y neuronas",
+  "Interchange intervention accuracy (IIA)",
+  "Modelo causal como abstracción",
+  "IIT (Interchange Intervention Training)",
+  "Gradiente con copia de grafo computacional",
+  "Modularización de información",
+  "Destilación con restricciones causales",
+  "Causal proxy models",
+  "BERT y lexical entailment",
+  "MQNLI y composicionalidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Receta de causal abstraction y su idea central",
+   "detalle": "Se presentan los pasos de la receta: formular una hipótesis causal y buscar una alineación entre sus variables y conjuntos de neuronas del modelo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Ejemplo de la red que suma tres números",
+   "detalle": "Se plantea una red neuronal que suma tres entradas y una hipótesis causal con variables intermedias S1 y w para explicar su funcionamiento.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 70,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Interchange interventions sobre L3 y L1",
+   "detalle": "Se intercambian valores intermedios entre dos ejemplos en el modelo causal y en la red para comprobar si L3 cumple el rol de S1 y L1 el de w.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 132,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Pruebas sobre L2 y abstracción completa",
+   "detalle": "Se muestra que L2 no influye en la salida, y que si todas las intervenciones coinciden, el modelo causal es una abstracción del modelo neuronal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 290,
+   "fin_s": 357
+  },
+  {
+   "inicio": "05:57",
+   "tema": "Límites prácticos y métrica IIA",
+   "detalle": "Se explica que no se pueden probar todos los inputs, por lo que se usa la interchange intervention accuracy como métrica graduada, sensible al conjunto de intervenciones elegido.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 357,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Hallazgos de causal abstraction en BERT y MQNLI",
+   "detalle": "Se resumen resultados donde BERT ajustado generaliza en lexical entailment y MQNLI gracias a programas causales simples y soluciones composicionales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 483,
+   "fin_s": 547
+  },
+  {
+   "inicio": "09:07",
+   "tema": "Hallazgos en MNIST, BART, T5 y debate simbólico-neural",
+   "detalle": "Se muestran programas simples que explican una tarea de visión, representaciones de entidades en BART y T5, y una reflexión sobre la diferencia entre IA simbólica y neuronal.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 547,
+   "fin_s": 643
+  },
+  {
+   "inicio": "10:43",
+   "tema": "Recursos prácticos y familia de métodos por intervención",
+   "detalle": "Se recomienda el notebook IIT equality y se ubica causal abstraction dentro de una familia más amplia de métodos basados en intervenciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 643,
+   "fin_s": 677
+  },
+  {
+   "inicio": "11:17",
+   "tema": "Puente hacia IIT y resumen del scorecard",
+   "detalle": "Se retoma el scorecard: los métodos por intervención caracterizan representaciones y son métodos de inferencia causal, y se anticipa que IIT probará la mejora de modelos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 677,
+   "fin_s": 709
+  },
+  {
+   "inicio": "11:49",
+   "tema": "Entrenamiento con IIT y actualización de gradientes",
+   "detalle": "Cuando la intervención da un resultado incorrecto, el error se propaga a L1, L2 y L3, y L3 recibe una doble actualización por copiar el grafo de cómputo del ejemplo fuente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 709,
+   "fin_s": 805
+  },
+  {
+   "inicio": "13:25",
+   "tema": "Hallazgos de IIT: resultados, destilación y subwords",
+   "detalle": "Se reportan resultados de estado del arte en MNIST PVR y ReaSCAN, IIT como objetivo de destilación, y su uso para dar a modelos basados en subwords conocimiento de caracteres.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 805,
+   "fin_s": 932
+  },
+  {
+   "inicio": "15:32",
+   "tema": "Cierre y conclusión sobre métodos por intervención",
+   "detalle": "Se revisa el scorecard completo y se concluye que los métodos basados en intervenciones son la mejor apuesta para entender modelos de NLP.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 932,
+   "fin_s": 955
+  }
+ ],
+ "modelo": "haiku"
+}

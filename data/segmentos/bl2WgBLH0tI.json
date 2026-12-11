@@ -1,0 +1,102 @@
+{
+ "resumen": "El video explica por qué gradient descent es lento cuando el dataset es grande y presenta stochastic gradient descent (SGD), que actualiza los pesos con cada ejemplo en lugar de con el promedio de todos. Discute cómo elegir el step size, implementa SGD en Python sobre un dataset sintético de un millón de ejemplos y muestra que converge más rápido aunque cada actualización sea menos precisa.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "gradient descent",
+  "stochastic gradient descent (SGD)",
+  "training loss como promedio de pérdidas por ejemplo",
+  "costo de una actualización con dataset grande",
+  "step size (eta)",
+  "step size constante vs decreciente (1/t)",
+  "epoch",
+  "trade-off cantidad vs calidad de las actualizaciones",
+  "datos sintéticos con ground truth",
+  "gradiente de la pérdida por ejemplo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Gradient descent y su costo con datasets grandes",
+   "detalle": "Repasa la training loss como promedio de las pérdidas por ejemplo y explica que cada paso de gradient descent recorre todo el dataset, lo que lo vuelve lento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Stochastic gradient descent: actualizar por cada ejemplo",
+   "detalle": "Describe SGD como una actualización por cada ejemplo dentro de cada epoch, con más updates a cambio de cada uno menos preciso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 101,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Elección del step size (eta)",
+   "detalle": "Explica que eta debe ser mayor o igual a 0, que valores chicos dan estabilidad y valores grandes avanzan más rápido, y compara un step size constante con uno decreciente 1/t.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 164,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Preparación del código: de GD a SGD",
+   "detalle": "Copia el código de gradient descent de la clase anterior como punto de partida para implementar SGD en Python.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 261,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Dataset sintético generado desde un peso verdadero",
+   "detalle": "Genera un millón de ejemplos a partir de un trueW secreto con ruido, para poder verificar si el algoritmo recupera el ground truth.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 325,
+   "fin_s": 422
+  },
+  {
+   "inicio": "07:02",
+   "tema": "Gradient descent batch sobre el millón de ejemplos",
+   "detalle": "Corre gradient descent sobre el dataset completo y muestra que cada gradiente recorre el millón de ejemplos, por lo que avanza lento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 422,
+   "fin_s": 489
+  },
+  {
+   "inicio": "08:09",
+   "tema": "Interfaz con pérdida y gradiente por ejemplo",
+   "detalle": "Modifica la interfaz para que el objetivo exponga la pérdida y el gradiente de un ejemplo individual indexado por i.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 489,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Implementación de SGD con step size 1/√t",
+   "detalle": "Escribe el algoritmo que recorre los n ejemplos en cada epoch, actualiza los pesos por ejemplo y usa un step size que decrece con el número de updates.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 583,
+   "fin_s": 745
+  },
+  {
+   "inicio": "12:25",
+   "tema": "Ejecución de SGD y convergencia rápida",
+   "detalle": "Corre SGD tras corregir errores de sintaxis y muestra que los pesos se acercan al óptimo ya en la primera pasada de datos, más que con muchas rondas de gradient descent.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 745,
+   "fin_s": 838
+  },
+  {
+   "inicio": "13:58",
+   "tema": "Resumen: cantidad de updates por encima de la calidad",
+   "detalle": "Resume la diferencia entre GD y SGD y concluye que en este caso importa la cantidad de actualizaciones más que la calidad de cada gradiente, cerrando el módulo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 838,
+   "fin_s": 905
+  }
+ ],
+ "modelo": "haiku"
+}

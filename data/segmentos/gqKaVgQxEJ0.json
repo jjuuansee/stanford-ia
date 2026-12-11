@@ -1,0 +1,138 @@
+{
+ "resumen": "Stanford CS229 (primavera 2022), clase 2: el profesor presenta la logística de las tres primeras clases y el plan del bloque. Después arma el marco de aprendizaje supervisado y muestra la regresión lineal con notación vectorial, la función de costo de mínimos cuadrados y el gradient descent con sus variantes batch, stochastic y mini-batch.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Aprendizaje supervisado",
+  "Hipótesis h",
+  "Training set",
+  "Generalización a ejemplos nuevos",
+  "Regresión vs clasificación",
+  "Regresión lineal",
+  "Notación vectorial y matriz de diseño",
+  "Función de costo de mínimos cuadrados",
+  "Gradient descent",
+  "Learning rate",
+  "Batch vs stochastic gradient descent",
+  "Mini-batch",
+  "Overfitting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: preguntas en Ed y materiales",
+   "detalle": "El profesor explica cómo hacer preguntas por el hilo de Ed y qué materiales (notas y template) están disponibles para seguir la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Plan del bloque: de regresión a exponential family",
+   "detalle": "Presenta la hoja de ruta de las tres clases, que va de la regresión lineal a la clasificación y a la familia exponencial, con SGD como algoritmo central.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 132,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Aprendizaje supervisado: función h y ejemplos",
+   "detalle": "Define el marco de aprendizaje supervisado como una función h de X a Y, con ejemplos de imágenes, texto y precios de casas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 317,
+   "fin_s": 474
+  },
+  {
+   "inicio": "07:54",
+   "tema": "Training set y qué significa un buen h",
+   "detalle": "Introduce el training set de pares (xi, yi) y discute distintas nociones de error para medir qué es un buen modelo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 474,
+   "fin_s": 660
+  },
+  {
+   "inicio": "11:00",
+   "tema": "Generalización: predecir ejemplos nuevos",
+   "detalle": "Explica que el objetivo es predecir sobre x e y nuevos tomados de una población, no solo interpolar los datos de entrenamiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 660,
+   "fin_s": 815
+  },
+  {
+   "inicio": "13:35",
+   "tema": "Regresión vs clasificación según el tipo de y",
+   "detalle": "Distingue clasificación (y discreta, con clases enumeradas) de regresión (y continua) y anticipa que la clasificación se verá en la clase siguiente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 815,
+   "fin_s": 846
+  },
+  {
+   "inicio": "14:06",
+   "tema": "Exploración del dataset de precios de casas",
+   "detalle": "Muestra el dataset Ames de precios de casas, graficando precio contra superficie y cantidad de dormitorios, y remarca la importancia de mirar los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 846,
+   "fin_s": 1038
+  },
+  {
+   "inicio": "17:18",
+   "tema": "Modelo lineal, notación vectorial y matriz de diseño",
+   "detalle": "Escribe el modelo lineal con x0 = 1 para absorber el término independiente, arma los vectores de features y la matriz X de diseño.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1038,
+   "fin_s": 1513
+  },
+  {
+   "inicio": "25:13",
+   "tema": "Función de costo de mínimos cuadrados",
+   "detalle": "Define el costo J(theta) como suma de errores cuadrados con factor 1/2 y explica que lo que importa es el theta que lo minimiza.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1513,
+   "fin_s": 1923
+  },
+  {
+   "inicio": "32:03",
+   "tema": "Gradient descent: idea, paso y learning rate",
+   "detalle": "Describe el método de bajar por el gradiente con un learning rate, comenta los riesgos de los pasos grandes o chicos y de los mínimos locales y saddle points.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1923,
+   "fin_s": 2398
+  },
+  {
+   "inicio": "39:58",
+   "tema": "Derivada del costo y regla de actualización",
+   "detalle": "Calcula la derivada parcial del costo, obtiene el término de error por xj y escribe la regla de actualización de theta en forma vectorial.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2398,
+   "fin_s": 2811
+  },
+  {
+   "inicio": "46:51",
+   "tema": "Convergencia, inicialización y sobreajuste en la práctica",
+   "detalle": "Discute el criterio de parada en machine learning moderno, la inicialización de los parámetros y el overfitting, junto con ejemplos de modelos muy grandes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2811,
+   "fin_s": 3277
+  },
+  {
+   "inicio": "54:37",
+   "tema": "Batch vs stochastic vs mini-batch gradient descent",
+   "detalle": "Compara usar todo el dataset por paso, un solo ejemplo o un mini-batch, con sus tradeoffs de costo computacional y ruido en el gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3277,
+   "fin_s": 3500
+  },
+  {
+   "inicio": "58:20",
+   "tema": "Mini-batch: por qué funciona y cierre",
+   "detalle": "Explica por qué el mini-batch converge pese al ruido gracias a datos redundantes, y cierra con un resumen del modelo lineal, SGD y las normal equations.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3500,
+   "fin_s": 3596
+  }
+ ],
+ "modelo": "haiku"
+}

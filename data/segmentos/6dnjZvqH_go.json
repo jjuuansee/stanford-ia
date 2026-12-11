@@ -1,0 +1,170 @@
+{
+ "resumen": "Erik Brynjolfsson presenta el curso ECON295/CS323 y explica por qué el progreso de la IA, especialmente los LLMs, puede tener un impacto económico cada vez mayor, pero con una brecha creciente respecto de las instituciones. Recorre la historia de las tecnologías de propósito general, el papel del compute y los datos (The Bitter Lesson), las scaling laws, y los riesgos de desigualdad y de la 'trampa de Turing', con ejemplos como el estudio del call center asistido por LLM. Cierra con la logística del curso: lecturas, Slido, equipos y entregas.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "The Bitter Lesson",
+  "General Purpose Technology (GPT)",
+  "Scaling laws",
+  "Aprendizaje autosupervisado",
+  "Predicción del siguiente token",
+  "Transformer",
+  "Datos sintéticos",
+  "ImageNet y AlexNet",
+  "Sustitutos vs complementos",
+  "Trampa de Turing",
+  "Productividad y división del trabajo",
+  "Sistemas expertos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y percepción sobre el progreso de la IA",
+   "detalle": "Se presenta el curso como cocreación y se pregunta a los alumnos si perciben que la IA avanza más rápido y con más impacto, reuniendo sus primeras opiniones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Motores del progreso: compute, datos y The Bitter Lesson",
+   "detalle": "Se discute por qué creció la inversión en compute y se explica la tesis de Sutton de que escalar datos y cómputo supera a los avances algorítmicos hechos a mano.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 163,
+   "fin_s": 731
+  },
+  {
+   "inicio": "12:11",
+   "tema": "Brecha entre tecnología, economía y hype",
+   "detalle": "Se analiza que el impacto económico va detrás del potencial técnico, que hay mucho hype y que los ingresos reales de la IA generativa todavía son bajos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 731,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Escasez de datos y entrenamiento con datos sintéticos",
+   "detalle": "Se plantea que los datos de internet se están agotando y que el contenido generado por LLMs puede contaminar el entrenamiento, y se contrastan ejemplos como AlphaZero.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 855,
+   "fin_s": 1041
+  },
+  {
+   "inicio": "17:21",
+   "tema": "Riesgos, incertidumbre y brecha con las instituciones",
+   "detalle": "Se mencionan los riesgos sociales y económicos conocidos y desconocidos, y el argumento de que la mejora tecnológica supera la capacidad institucional de adaptación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1041,
+   "fin_s": 1264
+  },
+  {
+   "inicio": "21:04",
+   "tema": "Historia económica y la IA como GPT",
+   "detalle": "Se repasa cómo la máquina de vapor y otras tecnologías de propósito general cambiaron los niveles de vida, y se argumenta que la IA es una GPT por ser pervasiva, mejorable y generadora de innovaciones complementarias.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1264,
+   "fin_s": 1644
+  },
+  {
+   "inicio": "27:24",
+   "tema": "ImageNet, AlexNet y el salto del deep learning",
+   "detalle": "Se muestra cómo ImageNet y las redes convolucionales de 2012 impulsaron el deep learning, y se discute por qué los benchmarks se saturan rápido.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1644,
+   "fin_s": 1836
+  },
+  {
+   "inicio": "30:36",
+   "tema": "Historia de la IA y ML frente a programar reglas",
+   "detalle": "Se comparan los sistemas expertos hechos a mano y el AI winter con el machine learning, que aprende relaciones entre inputs y outputs sin reglas explícitas, con ejemplos de aplicaciones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1836,
+   "fin_s": 2059
+  },
+  {
+   "inicio": "34:19",
+   "tema": "IA generativa y aprendizaje autosupervisado",
+   "detalle": "Se explica que los LLMs se entrenan prediciendo tokens tapados en texto sin etiquetado humano, y que ese enfoque escala mejor que el supervisado.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2059,
+   "fin_s": 2313
+  },
+  {
+   "inicio": "38:33",
+   "tema": "Fortalezas, debilidades y compensación por datos",
+   "detalle": "Se contrasta cómo los humanos aprenden lenguaje con muchos menos ejemplos que los modelos y se plantea la dificultad de compensar a quienes aportan datos de entrenamiento.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2313,
+   "fin_s": 2410
+  },
+  {
+   "inicio": "40:10",
+   "tema": "Benchmarks y pruebas de capacidad: bar exam y Sparks of AGI",
+   "detalle": "Se presentan resultados de GPT-3.5 y GPT-4 en el examen de abogacía de EE.UU. y en otras tareas, y se aclara que aprobar un examen no equivale a ejercer la profesión.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2410,
+   "fin_s": 2506
+  },
+  {
+   "inicio": "41:46",
+   "tema": "Scaling laws y costo de seguir escalando",
+   "detalle": "Se muestran las leyes de potencia que relacionan compute, datos y parámetros con la mejora del modelo, y se advierte que los costos crecen 100 veces por escalón.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2506,
+   "fin_s": 2635
+  },
+  {
+   "inicio": "43:55",
+   "tema": "Predicciones de AGI y el desafío de la robótica",
+   "detalle": "Se revisan las predicciones de Metaculus sobre la llegada de la AGI, que se acercaron en el tiempo, y se discute si la embodiment irá más lenta que lo cognitivo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2635,
+   "fin_s": 2823
+  },
+  {
+   "inicio": "47:03",
+   "tema": "Valor económico sin AGI y desigualdad",
+   "detalle": "Yann LeCun y otros pueden ver valor de billones de dólares en LLMs sin AGI, pero Brynjolfsson advierte que el crecimiento no se reparte de forma pareja y que los trabajadores con menor formación ya quedaron rezagados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2823,
+   "fin_s": 2979
+  },
+  {
+   "inicio": "49:39",
+   "tema": "Test de Turing, sustitutos vs complementos y trampa de Turing",
+   "detalle": "Se critica el test de Turing como meta, se explica la diferencia entre tecnologías sustitutas y complementarias, y se describe la trampa en la que la productividad infinita sin trabajo humano concentra el ingreso y el poder.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2979,
+   "fin_s": 3480
+  },
+  {
+   "inicio": "58:00",
+   "tema": "Call center con LLM: productividad, división del trabajo y clientes",
+   "detalle": "Se presenta el estudio del call center donde un LLM asiste a los operadores, con mejoras de productividad mayores en los novatos, mejor satisfacción del cliente y menos rotación, y se discute qué consultas siguen siendo humanas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3480,
+   "fin_s": 3858
+  },
+  {
+   "inicio": "1:04:18",
+   "tema": "Niveles de autonomía y colaboración humano-máquina",
+   "detalle": "Se comparan los niveles de autonomía de los autos autónomos con la evolución del ajedrez humano-máquina, y se plantea qué problemas avanzarán rápido y cuáles lento.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3858,
+   "fin_s": 3984
+  },
+  {
+   "inicio": "1:06:24",
+   "tema": "Logística del curso y formación de equipos",
+   "detalle": "Se repasan lecturas, preguntas por Slido, entregas, la política de equipos diversos, las sesiones optativas y las preguntas de los alumnos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3984,
+   "fin_s": 4325
+  }
+ ],
+ "modelo": "haiku"
+}

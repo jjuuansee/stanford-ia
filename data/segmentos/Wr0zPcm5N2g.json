@@ -1,0 +1,170 @@
+{
+ "resumen": "Juho Kim presenta la idea de la IA centrada en la interacción (interaction-centric AI), que complementa los enfoques centrados en el modelo y en los datos. Con ejemplos de generación de imágenes, feedback en educación online, moderación de chats grupales y personalización de interfaces, muestra cuatro problemas de interacción humano-IA y propone diseñar sistemas que aprendan junto con sus usuarios.",
+ "temas": [
+  "Interacción humano-IA",
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "Interaction-centric AI",
+  "Model-centric vs data-centric AI",
+  "Brecha de ejecución y brecha de evaluación (Norman)",
+  "Accuracy gap (brecha de precisión entre grupos de usuarios)",
+  "Word error rate en ASR",
+  "Multi-armed bandits y Thompson sampling",
+  "Aprendizaje colaborativo entre aprendiz y sistema",
+  "Moderación asistida por IA en chats grupales",
+  "Sostenibilidad temporal de la interacción",
+  "Mental models de los usuarios",
+  "Alineación con RLHF (InstructGPT)",
+  "Bloques de interfaz y marcos de diseño generalizables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y motivación de la IA centrada en la interacción",
+   "detalle": "El speaker cuenta su vínculo con el seminario y presenta la idea de poner la interacción humano-IA en el centro del desarrollo de tecnología de IA.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "Paradigmas: model-centric, data-centric e interaction-centric",
+   "detalle": "Se comparan los enfoques centrados en el modelo y en los datos, y se define la IA centrada en la interacción como una mirada que incluye al usuario y a quienes son afectados por el sistema.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 103,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Caso del streamer y generación de imágenes con difusión",
+   "detalle": "Un streamer intenta generar con un modelo de difusión una escena de ramen con palillos durante dos horas, lo que muestra la dificultad de controlar el resultado con prompts.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 259,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Usabilidad de las interfaces basadas en prompts",
+   "detalle": "Se analizan las virtudes y limitaciones de los prompts, como el ensayo y error, la falta de feedback sobre el efecto de cada palabra y la dependencia de la variación aleatoria.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 507,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Problemas de comprensión: feed de Facebook y patólogos",
+   "detalle": "Se muestra que los usuarios no entienden bien los algoritmos, como el de curación del newsfeed, y que los patólogos tienen distintos conceptos de similitud que el sistema debe soportar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 570,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "Alineación, RLHF y la brecha entre usuario y sistema",
+   "detalle": "Se presenta el alineamiento con feedback humano (InstructGPT) como respuesta del campo y se relaciona con las brechas de ejecución y evaluación de Don Norman.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 699,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Ecosistema de interacción: tarea, usuarios y tiempo",
+   "detalle": "Se propone pensar el sistema como un ecosistema que incluye la tarea, la presentación de resultados, el feedback del usuario, la comunidad de usuarios y la evolución de sus modelos mentales en el tiempo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 855,
+   "fin_s": 1011
+  },
+  {
+   "inicio": "16:51",
+   "tema": "Problema 1: brecha de precisión en ASR para estudiantes",
+   "detalle": "En la startup Ringle, el ASR tiene mucho más error para estudiantes que para docentes, lo que afecta el feedback que reciben, y se plantea que el foco del modelo está en el techo y no en el piso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1011,
+   "fin_s": 1354
+  },
+  {
+   "inicio": "22:34",
+   "tema": "Problema 2: adopción y explicaciones en educación online",
+   "detalle": "En el sistema Access, las explicaciones de estudiantes se seleccionan con Thompson sampling como multi-armed bandit, equilibrando exploración y explotación, y se miden mejoras en los tests pre y post.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1354,
+   "fin_s": 1637
+  },
+  {
+   "inicio": "27:17",
+   "tema": "Aprendizaje colaborativo y extensiones a otros dominios",
+   "detalle": "Se explica el concepto de learnersourcing, en el que los aprendices obtienen beneficio mientras generan datos útiles para el sistema, y se muestran aplicaciones como resúmenes de videos y mapas conceptuales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1637,
+   "fin_s": 1730
+  },
+  {
+   "inicio": "28:50",
+   "tema": "Problema 3: moderación asistida en chats grupales",
+   "detalle": "El sistema Solution Chat recomienda mensajes de moderación en tiempo real; en un despliegue con miles de usuarios aparecen usos sociales, como usar la IA de intermediaria, y costos de carga social.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1730,
+   "fin_s": 2102
+  },
+  {
+   "inicio": "35:02",
+   "tema": "Problema 4: sostenibilidad de la interacción con Stylette",
+   "detalle": "Stylette permite cambiar estilos web con lenguaje natural y se compara con Chrome DevTools; la confianza de los usuarios baja en la segunda tarea por falta de control granular.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2102,
+   "fin_s": 2596
+  },
+  {
+   "inicio": "43:16",
+   "tema": "Dependencia, bloques de interfaz y marco de diseño",
+   "detalle": "Se discuten la dependencia de los usuarios de la IA y la necesidad de bloques de interfaz generalizables, y se presenta un marco con celdas, generadores y lentes para construir aplicaciones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2596,
+   "fin_s": 2816
+  },
+  {
+   "inicio": "46:56",
+   "tema": "Colaboración entre HCI y AI: métricas y proceso de diseño",
+   "detalle": "Se plantea que la comunidad de AI mide performance y generalización mientras HCI mide la experiencia humana, y se propone que la interacción guíe el proceso de diseño y no llegue como decoración al final.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2816,
+   "fin_s": 2972
+  },
+  {
+   "inicio": "49:32",
+   "tema": "Q&A: feedback humano y funciones objetivo",
+   "detalle": "Una pregunta sobre cómo conectar el feedback humano con las funciones de pérdida lleva a discutir proxies de personas frente a mecanismos de feedback a escala que el modelo pueda usar directamente.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2972,
+   "fin_s": 3128
+  },
+  {
+   "inicio": "52:08",
+   "tema": "Cold start: arrancar sin usuarios con explicaciones de LLM",
+   "detalle": "Se responde sobre cómo iniciar un sistema sin usuarios, usando explicaciones del instructor o generadas por LLM que compiten hasta que se priorizan las mejores para los estudiantes.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3128,
+   "fin_s": 3223
+  },
+  {
+   "inicio": "53:43",
+   "tema": "IA como proxy: mensajes más personales o más mecánicos",
+   "detalle": "Se discute cuándo los usuarios quieren que un mensaje suene a ellos y cuándo prefieren una formulación más impersonal, por ejemplo al usar la IA como intermediaria.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3223,
+   "fin_s": 3409
+  },
+  {
+   "inicio": "56:49",
+   "tema": "Analogía con buscadores y cierre de la sesión",
+   "detalle": "Se compara la curva de aprendizaje de los LLM con la de los buscadores, se destaca la opacidad de los modelos actuales y se cierra la charla agradeciendo al speaker.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3409,
+   "fin_s": 3534
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

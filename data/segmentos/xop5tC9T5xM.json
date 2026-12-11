@@ -1,0 +1,81 @@
+{
+ "resumen": "La clase presenta los knowledge graphs como grafos que guardan conocimiento factual de un dominio mediante entidades, tipos y relaciones, y muestra su uso en buscadores, asistentes y sistemas de question answering. Luego plantea el problema de que estos grafos masivos están incompletos y define la tarea de knowledge graph completion, que consiste en predecir enlaces faltantes, por ejemplo mediante embeddings.",
+ "temas": [
+  "Grafos y GNNs",
+  "Datos y evaluación",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "knowledge graph",
+  "entidades y tipos",
+  "relaciones entre entidades",
+  "grafo heterogéneo",
+  "knowledge graph completion",
+  "embeddings",
+  "enlaces faltantes",
+  "Freebase",
+  "Wikidata y DBpedia",
+  "RGCN",
+  "question answering",
+  "incompletitud de los datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a knowledge graph completion con embeddings",
+   "detalle": "Se anuncia el tema de la clase: completar knowledge graphs usando embeddings y ver algunos métodos de completado.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Qué es un knowledge graph: entidades, tipos y relaciones",
+   "detalle": "Se define el knowledge graph como un grafo que captura entidades, sus tipos y relaciones, y se dan ejemplos de esquemas bibliográfico y biomédico.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 37,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Uso de knowledge graphs en la industria",
+   "detalle": "Se repasan knowledge graphs de empresas como Google, Amazon, Facebook, IBM Watson, Microsoft y LinkedIn para mejorar búsquedas, recomendaciones y respuestas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 130,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Aplicaciones en búsqueda y agentes conversacionales",
+   "detalle": "Se muestra cómo los knowledge graphs responden consultas como películas de un director y cómo sirven para question answering y agentes de conversación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 225,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Grafos públicos masivos pero incompletos",
+   "detalle": "Se mencionan Freebase, Wikidata y DBpedia como grafos enormes que tienen muchas relaciones faltantes, lo que motiva predecir enlaces plausibles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 289,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Caso Freebase: escala y datos faltantes",
+   "detalle": "Se dan cifras de Freebase (50.000 entidades, 38.000 tipos de relación, 3.000 millones de aristas) y se muestra que gran parte de las personas no tiene lugar de nacimiento ni nacionalidad, con el problema de escalar RGCN.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 350,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Definición de knowledge graph completion",
+   "detalle": "Se plantea la pregunta de si se puede inferir automáticamente la nacionalidad o el lugar de nacimiento de una entidad, y se define esa tarea como knowledge graph completion.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 413,
+   "fin_s": 436
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

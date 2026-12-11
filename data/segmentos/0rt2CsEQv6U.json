@@ -1,0 +1,153 @@
+{
+ "resumen": "Andrew Ng presenta dos generalizaciones del MDP: recompensas que dependen de estado y acción, y horizonte finito con políticas no estacionarias. Después explica Linear Quadratic Regulation (LQR), un caso especial de sistema lineal dinámico con costo cuadrático en el que la función de valor y la política óptima se calculan exactamente, sin aproximación.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "MDP (proceso de decisión de Markov)",
+  "Recompensa por estado y acción",
+  "Horizonte finito vs. descuento",
+  "Política estacionaria vs. no estacionaria",
+  "Programación dinámica hacia atrás",
+  "Ecuación de Bellman",
+  "Sistema lineal dinámico",
+  "Función de costo cuadrática",
+  "LQR (Linear Quadratic Regulation)",
+  "Linealización de un modelo no lineal",
+  "Función de valor cuadrática exacta",
+  "Ruido gaussiano en la dinámica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta el plan de la clase: generalizaciones del MDP y luego sistemas lineales dinámicos, junto con el repaso de fitted value iteration de la clase anterior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Logística del curso y anécdota del helicóptero",
+   "detalle": "Se aclaran criterios de evaluación (pass-fail, C- como mínimo) y la carga de trabajo, y se afirma que los algoritmos vistos sirven para volar helicópteros a baja velocidad.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 130,
+   "fin_s": 263
+  },
+  {
+   "inicio": "04:23",
+   "tema": "Recompensas que dependen de estado y acción",
+   "detalle": "La función de recompensa pasa a ser R(s, a), lo que permite modelar costos distintos por acción, y se reescribe la ecuación de Bellman con el max por fuera.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 263,
+   "fin_s": 660
+  },
+  {
+   "inicio": "11:00",
+   "tema": "Definición del MDP de horizonte finito",
+   "detalle": "En lugar del factor de descuento aparece un horizonte T fijo, con una suma finita de recompensas y un final definido, con ejemplos como el combustible limitado de un helicóptero.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 660,
+   "fin_s": 913
+  },
+  {
+   "inicio": "15:13",
+   "tema": "Políticas no estacionarias y transiciones dependientes del tiempo",
+   "detalle": "La acción óptima puede depender del tiempo que queda en el reloj, y se dan ejemplos como tráfico, clima o peso de un avión que cambian las transiciones con el tiempo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 913,
+   "fin_s": 1271
+  },
+  {
+   "inicio": "21:11",
+   "tema": "Programación dinámica para horizonte finito",
+   "detalle": "Se define el valor óptimo V*_t(s) y se deriva la recursión hacia atrás desde el último paso, con la expectativa sobre el siguiente estado en el caso continuo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1271,
+   "fin_s": 1704
+  },
+  {
+   "inicio": "28:24",
+   "tema": "Preguntas: horizonte infinito y valores acotados",
+   "detalle": "Se responde si con T tendiendo a infinito se obtiene value iteration usual, señalando que el valor no está acotado y que por eso se usa el factor de descuento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1704,
+   "fin_s": 1946
+  },
+  {
+   "inicio": "32:26",
+   "tema": "LQR: modelo lineal y función de costo cuadrática",
+   "detalle": "Se presentan los supuestos de LQR: dinámica S_{t+1} = A S_t + B a_t + w_t con ruido gaussiano, y recompensa -s'Us - a'Va con U y V semidefinidas positivas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1946,
+   "fin_s": 2422
+  },
+  {
+   "inicio": "40:22",
+   "tema": "Obtener A y B: aprendizaje a partir de datos",
+   "detalle": "Se explica cómo estimar las matrices A y B minimizando la diferencia cuadrática entre el estado siguiente real y el predicho a partir de trayectorias del helicóptero.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2422,
+   "fin_s": 2592
+  },
+  {
+   "inicio": "43:12",
+   "tema": "Linealización de un modelo no lineal",
+   "detalle": "Con el ejemplo del péndulo invertido se aproxima la dinámica no lineal f por su tangente alrededor de un estado y acción típicos, y se llega a la forma lineal con A y B.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2592,
+   "fin_s": 3374
+  },
+  {
+   "inicio": "56:14",
+   "tema": "LQR: caso base y paso inductivo de la recursión",
+   "detalle": "Se parte de que la acción óptima en el último paso es cero y se supone V*_{t+1} cuadrática, para mostrar que V*_t también resulta cuadrática con matrices Phi y Psi.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3374,
+   "fin_s": 4094
+  },
+  {
+   "inicio": "1:08:14",
+   "tema": "La política óptima de LQR es lineal, sin aproximación",
+   "detalle": "Al maximizar la expresión cuadrática sobre la acción se obtiene pi*(s) = L_t s, y se aclara que esto es exacto y no un ajuste por regresión lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4094,
+   "fin_s": 4283
+  },
+  {
+   "inicio": "1:11:23",
+   "tema": "Resumen del algoritmo LQR completo",
+   "detalle": "Se resume la inicialización Phi_T = -U, Psi_T = 0, la recursión hacia atrás para Phi_t y Psi_t, el cálculo de L_t y la política final, subrayando que todo es exacto una vez fijado el modelo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4283,
+   "fin_s": 4548
+  },
+  {
+   "inicio": "1:15:48",
+   "tema": "La política no depende de Psi ni del ruido",
+   "detalle": "Se muestra que L_t depende solo de Phi, por lo que la política óptima no depende de Sigma_w, aunque el valor sí, y se advierte que esto es específico de LQR.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4548,
+   "fin_s": 4745
+  },
+  {
+   "inicio": "1:19:05",
+   "tema": "Consejos prácticos sobre el ruido en robots",
+   "detalle": "Se recomienda agregar ruido para que el algoritmo sea robusto, pero importa más estimar bien A y B que afinar la forma exacta del ruido.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4745,
+   "fin_s": 4840
+  },
+  {
+   "inicio": "1:20:40",
+   "tema": "Cierre y última pregunta de la clase",
+   "detalle": "Se corrige una notación en la pizarra, se responde una última pregunta y se anuncia que la próxima clase es la última del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4840,
+   "fin_s": 4867
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

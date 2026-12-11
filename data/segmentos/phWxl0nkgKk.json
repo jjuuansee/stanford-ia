@@ -1,0 +1,178 @@
+{
+ "resumen": "Noam Brown (CS25, Stanford) explica por qué el search en tiempo de inferencia es tan valioso en juegos estratégicos: en poker y Go equivale a escalar el modelo cientos de miles de veces. Después presenta Cicero, un agente que juega Diplomacy combinando planning y diálogo en lenguaje natural, y responde preguntas de la clase.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Aprendizaje por refuerzo y control",
+  "Interacción humano-IA",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "search en tiempo de inferencia",
+  "test-time compute",
+  "Monte Carlo tree search",
+  "equilibrio de Nash y exploitability",
+  "depth-limited search",
+  "self-play",
+  "Diplomacy",
+  "piKL (regularización KL hacia humanos)",
+  "anchor policies",
+  "modelo de diálogo condicionado en intenciones",
+  "filtros de mensajes por valor esperado",
+  "Bitter Lesson"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Search frente a cómputo en poker",
+   "detalle": "Explica que los bots de poker que actúan al instante tienen menos rendimiento que los humanos que piensan, y muestra que el search equivale a escalar el modelo unas 100.000 veces.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Victorias de poker y depth-limited search",
+   "detalle": "Repasa las competencias Brains vs AI de 2017 y Pluribus en 2019, y cómo depth-limited search permitió entrenar barato con pocas CPUs.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 261,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Search en Go y AlphaGo Zero",
+   "detalle": "Muestra que ningún bot de Go sin search alcanza nivel superhumano y que escalar solo la red haría falta unas 100.000 veces más cómputo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 292,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Search como escalado de cómputo en inferencia",
+   "detalle": "Generaliza search a cualquier forma de aumentar el cómputo al responder, y lo conecta con el costo de preentrenar LLMs y con la Bitter Lesson de Sutton.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 477,
+   "fin_s": 700
+  },
+  {
+   "inicio": "11:40",
+   "tema": "Preguntas sobre search y chain of thought",
+   "detalle": "Responde que chain of thought también es una forma de search y pregunta qué espacio se busca en cada dominio.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 700,
+   "fin_s": 763
+  },
+  {
+   "inicio": "12:43",
+   "tema": "Presentación de Cicero y el juego Diplomacy",
+   "detalle": "Presenta el equipo y la motivación de elegir Diplomacy, un juego de negociación en lenguaje natural con alianzas y traiciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 763,
+   "fin_s": 1051
+  },
+  {
+   "inicio": "17:31",
+   "tema": "Ejemplo de diálogo y mecánica de soporte",
+   "detalle": "Muestra una conversación real entre Austria (Cicero) y Rusia y explica cómo el soporte entre unidades decide las batallas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1051,
+   "fin_s": 1207
+  },
+  {
+   "inicio": "20:07",
+   "tema": "Por qué Diplomacy: confianza, multi-agente y NLP",
+   "detalle": "Argumenta que el juego trata de construir confianza, y que self-play en juegos de suma cero no alcanza cuando hay cooperación y lenguaje.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1207,
+   "fin_s": 1367
+  },
+  {
+   "inicio": "22:47",
+   "tema": "Resultados de Cicero en la liga online",
+   "detalle": "Informa que Cicero jugó 40 partidas sin ser detectado como bot, quedó en el top 10% y tuvo más del doble del puntaje promedio humano.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1367,
+   "fin_s": 1492
+  },
+  {
+   "inicio": "24:52",
+   "tema": "Arquitectura de Cicero: anchor policies y planning",
+   "detalle": "Describe el pipeline: el modelo de acción predice las jugadas de todos, el planning mejora esas predicciones y genera intenciones para el diálogo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1492,
+   "fin_s": 1619
+  },
+  {
+   "inicio": "26:59",
+   "tema": "Modelo de diálogo condicionado en intenciones",
+   "detalle": "Explica que el modelo de diálogo recibe las intenciones de acción como texto, lo que mejora la coherencia y reduce el ruido en los mensajes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1619,
+   "fin_s": 1843
+  },
+  {
+   "inicio": "30:43",
+   "tema": "piKL: planning regularizado hacia humanos",
+   "detalle": "Presenta piKL como un punto medio entre self-play puro e imitación supervisada, controlado por el parámetro lambda en la penalización KL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1843,
+   "fin_s": 2192
+  },
+  {
+   "inicio": "36:32",
+   "tema": "Filtros de mensajes por valor esperado",
+   "detalle": "Describe cómo se descartan mensajes que revelan planes de ataque o que no tienen valor estratégico, estimando la respuesta esperada de los demás.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2192,
+   "fin_s": 2349
+  },
+  {
+   "inicio": "39:09",
+   "tema": "Ejemplo de negociación y limitaciones de Cicero",
+   "detalle": "Muestra una negociación entre Francia y Turquía por Túnez y discute las limitaciones: intenciones de una sola jugada, falta de world model y value model sin diálogo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2349,
+   "fin_s": 2577
+  },
+  {
+   "inicio": "42:57",
+   "tema": "Generalidad del planning y juegos como benchmark",
+   "detalle": "Sostiene que el objetivo es un planning general y no juegos específicos, y que los juegos deberían servir como test set y no como training set.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2577,
+   "fin_s": 2701
+  },
+  {
+   "inicio": "45:01",
+   "tema": "Preguntas sobre engaño, negociación real y futuro",
+   "detalle": "Responde preguntas de la clase sobre si la IA superará a humanos en negociaciones reales, la posibilidad de engaño y el uso de MCTS frente a piKL.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2701,
+   "fin_s": 2900
+  },
+  {
+   "inicio": "48:20",
+   "tema": "Preguntas sobre texto como interfaz y modularidad",
+   "detalle": "Discute si el intercambio solo en texto limita la comunicación y si conviene un modelo fundacional único o módulos separados por juego.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2900,
+   "fin_s": 3025
+  },
+  {
+   "inicio": "50:25",
+   "tema": "Preguntas sobre fine-tuning y métodos de planning",
+   "detalle": "Comenta el fine-tuning de LLMs para tareas específicas y qué algoritmos de planning generales podrían escalar mejor que MCTS.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3025,
+   "fin_s": 3155
+  },
+  {
+   "inicio": "52:35",
+   "tema": "Cierre y despedida de la charla",
+   "detalle": "Cierra con un resumen de Cicero, aclara que la arquitectura es encoder-decoder y ofrece contacto por email para preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3155,
+   "fin_s": 3201
+  }
+ ],
+ "modelo": "haiku"
+}

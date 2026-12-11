@@ -1,0 +1,82 @@
+{
+ "resumen": "La clase presenta la clasificación de documentos con el corpus IMDb de 50.000 reseñas etiquetadas como positivas o negativas. Explica la representación bag of words con un vocabulario de 10.000 palabras y compara un lasso logístico con una red neuronal de dos capas, que rinden casi igual. Cierra con la observación de que glmnet es mucho más rápido porque aprovecha la sparsity de la matriz X.",
+ "temas": [
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Redes neuronales y backpropagation",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Clasificación de sentimiento",
+  "Corpus IMDb",
+  "Bag of words",
+  "Matriz sparse",
+  "Unigrams y bigrams",
+  "Lasso logístico",
+  "Regularización y camino de lambda",
+  "glmnet",
+  "Red neuronal de dos capas",
+  "Gradient descent y epochs",
+  "Overfitting",
+  "Sparsity"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Corpus IMDb y clasificación de sentimiento",
+   "detalle": "Se presenta el corpus IMDb de 50.000 reseñas etiquetadas como positivas o negativas y la dificultad de captar sarcasmo y matices del lenguaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Representación bag of words",
+   "detalle": "Cada reseña se convierte en un vector binario de 10.000 posiciones según las palabras más frecuentes, formando una matriz X sparse de n por p.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 126,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Unigrams y bigrams",
+   "detalle": "Se explica que el bag of words usa unigrams y que los bigrams y m-grams generan muchas más variables, aunque no se usan en la clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 220,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Resultados del lasso logístico con glmnet",
+   "detalle": "Se muestran las curvas de accuracy de entrenamiento, validación y test en función de -log(lambda), con una precisión cercana al 90%.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 284,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Entrenamiento de la red neuronal por epochs",
+   "detalle": "Se describe el entrenamiento con gradient descent a lo largo de 20 epochs, donde la validación empieza a sobreajustar y el error de entrenamiento sube como forma de regularización.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 344,
+   "fin_s": 407
+  },
+  {
+   "inicio": "06:47",
+   "tema": "Lasso vs red neuronal: interacciones y sobreajuste",
+   "detalle": "Se discute si la red supera al lasso, concluyendo que rinden prácticamente igual, y se explica que la red captura no linealidades e interacciones de palabras.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 407,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Eficiencia de glmnet por la sparsity",
+   "detalle": "Se concluye que glmnet es mucho más rápido que la red porque explota los ceros de la matriz X.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 440,
+   "fin_s": 467
+  }
+ ],
+ "modelo": "haiku"
+}

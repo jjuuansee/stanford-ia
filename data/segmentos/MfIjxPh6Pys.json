@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase presenta la regresión logística como caso particular de una red neuronal, usando como ejemplo la detección de gatos en imágenes. A partir de ahí extiende el modelo a varias clases (sigmoide por salida y softmax), introduce capas ocultas y forward propagation con notación matricial, y cierra con la función de costo y la idea de backpropagation.",
+ "temas": [
+  "Regresión y clasificación",
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Regresión logística",
+  "Función sigmoide",
+  "Pérdida logística (binary cross-entropy)",
+  "Gradient descent",
+  "Neurona: parte lineal más activación",
+  "Softmax",
+  "Softmax cross-entropy",
+  "Capas ocultas y fully connected",
+  "Forward propagation",
+  "Vectorización y broadcasting",
+  "Función de costo y batch gradient descent",
+  "Backpropagation y regla de la cadena"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y plan de la clase",
+   "detalle": "Se presenta la clase sobre deep learning y se anuncia que se partirá de regresión logística para llegar a las redes neuronales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Por qué funciona el deep learning hoy",
+   "detalle": "Se explican los tres motivos del auge: el cómputo en GPUs, la disponibilidad de grandes volúmenes de datos y los nuevos algoritmos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 69,
+   "fin_s": 168
+  },
+  {
+   "inicio": "02:48",
+   "tema": "Regresión logística para detectar gatos",
+   "detalle": "Se plantea la clasificación binaria de gatos, se aplana la imagen de 64x64x3 en un vector y se define el modelo sigmoide de w y b.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 168,
+   "fin_s": 500
+  },
+  {
+   "inicio": "08:20",
+   "tema": "Entrenamiento con pérdida logística y gradient descent",
+   "detalle": "Se explica el proceso de entrenamiento: inicializar parámetros, minimizar la pérdida logística con gradient descent y luego predecir.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 500,
+   "fin_s": 623
+  },
+  {
+   "inicio": "10:23",
+   "tema": "Conteo de parámetros, neurona y arquitectura",
+   "detalle": "Se cuentan los parámetros del modelo (pesos y sesgo), se define la neurona como lineal más activación y el modelo como arquitectura más parámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 623,
+   "fin_s": 815
+  },
+  {
+   "inicio": "13:35",
+   "tema": "Detección de varios animales con tres neuronas",
+   "detalle": "Se extiende el modelo a gato, león e iguana con tres neuronas independientes, y se discute por qué esa salida sigue siendo robusta con etiquetas múltiples.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 815,
+   "fin_s": 1439
+  },
+  {
+   "inicio": "23:59",
+   "tema": "Clases excluyentes y motivación para softmax",
+   "detalle": "Se analiza el caso en que solo puede haber un animal por imagen, con el problema del desbalance de clases, y se introduce softmax como alternativa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1439,
+   "fin_s": 1571
+  },
+  {
+   "inicio": "26:11",
+   "tema": "Softmax y su función de pérdida cross-entropy",
+   "detalle": "Se escribe la fórmula de softmax, se muestra que las salidas suman 1 y se deriva la softmax cross-entropy para entrenar las tres neuronas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1571,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Cambios de salida para predecir valores continuos",
+   "detalle": "Se discute cómo adaptar la red a regresión: reemplazar la sigmoide por una función lineal o ReLU y usar una pérdida tipo L2.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2207,
+   "fin_s": 2471
+  },
+  {
+   "inicio": "41:11",
+   "tema": "Capas ocultas y redes fully connected",
+   "detalle": "Se define capa de entrada, oculta y de salida, se explica qué aprenden las capas profundas (bordes, partes, caras) y el ejemplo de predicción de precios de casas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2471,
+   "fin_s": 3075
+  },
+  {
+   "inicio": "51:15",
+   "tema": "Forward propagation y dimensiones de las matrices",
+   "detalle": "Se escriben las ecuaciones de propagación hacia adelante capa por capa y se verifican las formas de los vectores y matrices de pesos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3075,
+   "fin_s": 3299
+  },
+  {
+   "inicio": "54:59",
+   "tema": "Batches, vectorización y broadcasting",
+   "detalle": "Se comparan SGD y batch gradient descent, se pasan las ecuaciones a batches de m ejemplos y se explica el broadcasting de los sesgos en numpy.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3299,
+   "fin_s": 3785
+  },
+  {
+   "inicio": "63:05",
+   "tema": "Preguntas sobre PCA, bordes y arquitectura",
+   "detalle": "Se responde la diferencia con PCA, por qué las primeras capas detectan bordes y cómo elegir la cantidad de neuronas y capas con un conjunto de validación.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3785,
+   "fin_s": 4077
+  },
+  {
+   "inicio": "67:57",
+   "tema": "Función de costo para la red completa",
+   "detalle": "Se define el costo J como el promedio de las pérdidas por ejemplo y se explica por qué derivar la pérdida o el costo da el mismo resultado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4077,
+   "fin_s": 4339
+  },
+  {
+   "inicio": "72:19",
+   "tema": "Backpropagation y regla de la cadena",
+   "detalle": "Se justifica el nombre backpropagation, se empieza derivando por la última capa y se reutilizan derivadas intermedias con la regla de la cadena.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4339,
+   "fin_s": 4803
+  },
+  {
+   "inicio": "80:03",
+   "tema": "Cierre y qué tocar en una red",
+   "detalle": "Se cierra avisando que la próxima clase continúa con backprop y que una red se ajusta cambiando activaciones y función de pérdida.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4803,
+   "fin_s": 4814
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

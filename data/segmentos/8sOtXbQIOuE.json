@@ -1,0 +1,136 @@
+{
+ "resumen": "La clase presenta el algoritmo de particle filtering para hacer inferencia aproximada de filtrado en Hidden Markov Models cuando el dominio de las variables es muy grande. Lo compara con beam search, explica sus tres pasos (propose, weight y resample) con ejemplos numéricos y una demo de tracking de objetos.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Hidden Markov Model (HMM)",
+  "Filtering query",
+  "Forward-backward",
+  "Particle filtering",
+  "Partículas (particles)",
+  "Beam search",
+  "Propose, weight, resample",
+  "Función de transición",
+  "Función de emisión",
+  "Remuestreo (resampling)",
+  "Diversidad de partículas",
+  "Sequential Monte Carlo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al modelo HMM de tracking de objetos",
+   "detalle": "Se presenta el objetivo del algoritmo y se describe la historia probabilística del tracking: posición oculta inicial, transiciones y emisiones ruidosas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Filtering y limitaciones de forward-backward",
+   "detalle": "Se define la consulta de filtrado condicionada a la evidencia pasada y se explica que forward-backward escala mal cuando el dominio tiene muchos valores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 98,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Repaso de beam search como base analógica",
+   "detalle": "Se recuerda beam search manteniendo K asignaciones parciales y se muestra su ejecución paso a paso sobre el ejemplo del HMM.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 198,
+   "fin_s": 391
+  },
+  {
+   "inicio": "06:31",
+   "tema": "Problemas de beam search para filtrado",
+   "detalle": "Se señalan dos fallas: el paso de extensión es costoso al enumerar todo el dominio, y tomar greedy los K mejores reduce la diversidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 391,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Los tres pasos de particle filtering",
+   "detalle": "Se introduce particle filtering como reemplazo del extend-prune de beam search mediante propose, weight y resample.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 455,
+   "fin_s": 488
+  },
+  {
+   "inicio": "08:08",
+   "tema": "Propose y weight con ejemplo numérico",
+   "detalle": "Se muestrean valores de H3 desde la transición y se pesa cada partícula con la probabilidad de la nueva evidencia, con cálculos concretos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 488,
+   "fin_s": 677
+  },
+  {
+   "inicio": "11:17",
+   "tema": "Resampling y por qué muestrear en vez de top K",
+   "detalle": "Se normalizan los pesos, se remuestrea para reasignar recursos a regiones probables y se compara con beam search en distribuciones casi uniformes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 677,
+   "fin_s": 871
+  },
+  {
+   "inicio": "14:31",
+   "tema": "Algoritmo final de particle filtering",
+   "detalle": "Se resume el algoritmo completo: por cada paso de tiempo se proponen, pesan y remuestrean partículas, a diferencia de considerar todas las extensiones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 871,
+   "fin_s": 969
+  },
+  {
+   "inicio": "16:09",
+   "tema": "Demo con 100 partículas en el HMM simple",
+   "detalle": "Se ejecuta el algoritmo con 100 partículas sobre el ejemplo de tres posiciones y se muestra cómo se redistribuyen los conteos en cada paso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 969,
+   "fin_s": 1099
+  },
+  {
+   "inicio": "18:19",
+   "tema": "Optimizaciones: guardar solo el último estado",
+   "detalle": "Para consultas de filtrado basta guardar el valor de la última variable y los conteos de partículas repetidas en lugar de asignaciones completas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1099,
+   "fin_s": 1133
+  },
+  {
+   "inicio": "18:53",
+   "tema": "Demo interactiva de tracking en grilla",
+   "detalle": "Se muestra el tracking de un objeto en una grilla con 10.000 partículas, con transiciones uniformes y emisiones de ruido en caja.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1133,
+   "fin_s": 1289
+  },
+  {
+   "inicio": "21:29",
+   "tema": "Variantes de ruido de emisión en la demo",
+   "detalle": "Se comentan emisiones gaussianas y un ruido con distribución uniforme sobre posiciones de cierta paridad, que se pueden probar en la demo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1289,
+   "fin_s": 1321
+  },
+  {
+   "inicio": "22:01",
+   "tema": "Resumen de los tres pasos del algoritmo",
+   "detalle": "Se repasan propose, weight y resample como forma de avanzar el conjunto de partículas y de mantener la diversidad frente a beam search y forward-backward.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1321,
+   "fin_s": 1424
+  },
+  {
+   "inicio": "23:44",
+   "tema": "Extensiones: sequential Monte Carlo y factor graphs",
+   "detalle": "Se menciona que particle filtering también se llama sequential Monte Carlo, que funciona en factor graphs generales y que existen extensiones más sofisticadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1424,
+   "fin_s": 1442
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

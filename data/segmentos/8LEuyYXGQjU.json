@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de Stanford CS234 sobre métodos de policy gradient en aprendizaje por refuerzo. Explica por qué parametrizar la política directamente puede ser preferible a aprender funciones de valor, cómo estimar el gradiente con el likelihood ratio sin conocer la dinámica del entorno y cómo reducir la varianza con estructura temporal hasta llegar al algoritmo REINFORCE.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Policy gradient",
+  "Políticas parametrizadas",
+  "Políticas estocásticas",
+  "Likelihood ratio",
+  "Score function",
+  "Diferencias finitas",
+  "CMA-ES",
+  "Óptimo local frente a global",
+  "Varianza y estimador insesgado",
+  "Estructura temporal (reward-to-go)",
+  "REINFORCE",
+  "Softmax y políticas Gaussianas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística inicial y anuncio del tema",
+   "detalle": "Se mencionan la homework 2, las propuestas de proyecto y el anuncio de que hoy se empieza con métodos de policy gradient.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Motivación: estructura de dominio y búsqueda de políticas",
+   "detalle": "Se conecta con la imitation learning y el function approximation como formas de incorporar conocimiento previo, y se presenta la búsqueda directa de políticas como alternativa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 36,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "Políticas parametrizadas frente a métodos basados en valor",
+   "detalle": "Se explica que en lugar de una tabla de políticas o una función Q se parametriza la política directamente con pesos Theta, y se mencionan los actor-critic como combinación de ambos enfoques.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 199,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Ventajas y limitaciones de los métodos policy-based",
+   "detalle": "Se listan ventajas como la facilidad de especificar políticas, el buen desempeño en espacios continuos y la posibilidad de políticas estocásticas, y limitaciones como la convergencia a óptimos locales y la baja eficiencia muestral.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 327,
+   "fin_s": 456
+  },
+  {
+   "inicio": "07:36",
+   "tema": "Por qué usar políticas estocásticas",
+   "detalle": "Se muestra que en MDP tabulares alcanza una política determinista óptima, pero en juegos como piedra-papel-tijera y en gridworlds con aliasing la aleatoriedad mejora el valor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 456,
+   "fin_s": 803
+  },
+  {
+   "inicio": "13:23",
+   "tema": "Objetivos episódicos y continuos de optimización",
+   "detalle": "Se define el valor de una política en escenarios episódicos y continuos, usando la distribución estacionaria o la recompensa promedio por paso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 803,
+   "fin_s": 999
+  },
+  {
+   "inicio": "16:39",
+   "tema": "Optimización sin gradiente: CMA-ES y exoesqueletos",
+   "detalle": "Se presentan métodos de optimización libres de gradiente y el caso del trabajo de Steve Collins sobre exoesqueletos que minimizan el costo metabólico usando CMA-ES.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 999,
+   "fin_s": 1281
+  },
+  {
+   "inicio": "21:21",
+   "tema": "Métodos basados en gradiente y estructura secuencial del MDP",
+   "detalle": "Se justifica enfocarse en gradient descent y en métodos que aprovechan la estructura de decisión secuencial del MDP, a diferencia de CMA-ES.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1281,
+   "fin_s": 1315
+  },
+  {
+   "inicio": "21:55",
+   "tema": "Diferencias finitas y robots AIBO en RoboCup",
+   "detalle": "Se explica el gradiente por diferencias finitas y el caso de Peter Stone optimizando la marcha de robots cuadrúpedos con 12 parámetros y pocos datos reales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1315,
+   "fin_s": 1846
+  },
+  {
+   "inicio": "30:46",
+   "tema": "Gradiente de política analítico y likelihood ratio",
+   "detalle": "Se asume una política diferenciable y se introduce el truco del likelihood ratio, que convierte el gradiente de la probabilidad de trayectorias en una expectativa con el gradiente del log.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1846,
+   "fin_s": 2445
+  },
+  {
+   "inicio": "40:45",
+   "tema": "Descomposición de trayectorias y cancelación de la dinámica",
+   "detalle": "Se descompone el log de la probabilidad de una trayectoria en sumas y se muestra que los términos de la dinámica desaparecen, por lo que no hace falta conocer el modelo de transición.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2445,
+   "fin_s": 2843
+  },
+  {
+   "inicio": "47:23",
+   "tema": "Score function y generalización del teorema del gradiente",
+   "detalle": "Se define la score function como el gradiente del log de la política y se extiende el resultado a objetivos episódicos, de recompensa promedio y de valor promedio.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2843,
+   "fin_s": 3069
+  },
+  {
+   "inicio": "51:09",
+   "tema": "Varianza del estimador y estructura temporal",
+   "detalle": "Se señala que el estimador es insesgado pero ruidoso, se discuten ideas como bootstrapping y se introduce la explotación de la estructura temporal para reducir varianza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3069,
+   "fin_s": 3584
+  },
+  {
+   "inicio": "59:44",
+   "tema": "Reducción de varianza con retorno desde cada paso",
+   "detalle": "Se reorganiza la suma de gradientes para que cada recompensa sólo multiplique los términos de score anteriores, lo que lleva a usar el retorno Gt desde cada estado-acción.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3584,
+   "fin_s": 3742
+  },
+  {
+   "inicio": "1:02:22",
+   "tema": "Algoritmo REINFORCE y preguntas sobre actualizaciones",
+   "detalle": "Se describe REINFORCE paso a paso: inicialización aleatoria, muestreo de episodios y actualización de Theta en cada paso, junto con preguntas sobre el sesgo de las actualizaciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3742,
+   "fin_s": 3874
+  },
+  {
+   "inicio": "1:04:34",
+   "tema": "Políticas diferenciables: softmax, Gaussianas y redes",
+   "detalle": "Se presentan las clases de políticas con forma analítica del gradiente: softmax para acciones discretas, Gaussiana para acciones continuas y redes neuronales.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3874,
+   "fin_s": 4191
+  },
+  {
+   "inicio": "1:09:51",
+   "tema": "Encuesta de feedback y próximos temas del curso",
+   "detalle": "Se pide completar una encuesta anónima de feedback en Piazza y se adelanta que la próxima clase verá baselines y el tercer assignment sobre policy gradients.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4191,
+   "fin_s": 4269
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

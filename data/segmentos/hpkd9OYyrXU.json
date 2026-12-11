@@ -1,0 +1,122 @@
+{
+ "resumen": "Repaso del quiz de CS312 sobre hyperparameter scaling y parametrizaciones (depth muP, CompleteP, almost muP, Hyperball), apoyado en los experimentos de la tarea. Se razona cada respuesta con reglas empíricas como la relación learning rate × weight decay, los barridos de momentum según batch size y cómo escalar hiperparámetros con batch grande.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje",
+  "LLMs: preentrenamiento y escalado",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "depth muP",
+  "CompleteP",
+  "residual stream RMS",
+  "alignment",
+  "learning rate × weight decay",
+  "cosine decay",
+  "momentum sweep",
+  "almost muP",
+  "Hyperball",
+  "transfer del learning rate",
+  "batch size grande",
+  "scaling de weight decay"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Depth muP vs CompleteP: ratio de RMS",
+   "detalle": "Se analiza qué pasa con bloques de parámetros compartidos y por qué el ratio del residual RMS es mucho menor en CompleteP, ya que su multiplicador chico hace que los embeddings dominen.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Qué parametrización gana tras 5 pasos",
+   "detalle": "Por alineación perfecta entre módulos conviene el escalado 1/r de CompleteP, que supera a depth muP y al baseline.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 192,
+   "fin_s": 300
+  },
+  {
+   "inicio": "05:00",
+   "tema": "Barrido de LR y weight decay con cosine decay",
+   "detalle": "La diagonal learning rate × weight decay es la constante clave y el heat map determina el ranking de losses entre configuraciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 300,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Penalización por desviarse del producto LR×WD",
+   "detalle": "La pérdida crece como un cuadrático en el log del producto, con una constante del orden de 0.01, lo que permite predecir el gap respecto al óptimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 383,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Extrapolación de scaling laws: Hyperball vs AdamW",
+   "detalle": "Hyperball se comporta de forma casi lineal y se puede extrapolar la recta, mientras que AdamW tiene un escalado más irregular a gran escala.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 480,
+   "fin_s": 552
+  },
+  {
+   "inicio": "09:12",
+   "tema": "Barrido de momentum con distintos batch sizes",
+   "detalle": "Con batch chico el loss es insensible al momentum, mientras que con batch grande el óptimo se acerca a 0.99 y quitar el momentum es catastrófico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 552,
+   "fin_s": 684
+  },
+  {
+   "inicio": "11:24",
+   "tema": "Almost muP: transferencia del learning rate óptimo",
+   "detalle": "Como el readout aporta poco, almost muP se comporta cerca de muP y el ratio del LR óptimo entre widths es cercano a 1.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 684,
+   "fin_s": 810
+  },
+  {
+   "inicio": "13:30",
+   "tema": "Penalización por transferir el LR en almost muP",
+   "detalle": "Transferir directamente el peak learning rate deja un gap de suboptimalidad muy chico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 810,
+   "fin_s": 871
+  },
+  {
+   "inicio": "14:31",
+   "tema": "Escalado del LR en Hyperball",
+   "detalle": "Hyperball normaliza el update y lo reescala por la norma de Frobenius, lo que da un escalado intermedio de aproximadamente 1/√width.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 871,
+   "fin_s": 995
+  },
+  {
+   "inicio": "16:35",
+   "tema": "Penalización de transferencia en Hyperball",
+   "detalle": "El penalty es algo mayor que en muP pero menor que en Adam, y cae en la banda de 0.02 a 0.08.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 995,
+   "fin_s": 1026
+  },
+  {
+   "inicio": "17:06",
+   "tema": "Recetas para entrenar con batch size 512",
+   "detalle": "Con batch grande conviene escalar el weight decay en lugar del learning rate, y mantener los hiperparámetros originales cuesta una penalización estimable con la regla cuadrática del log.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1026,
+   "fin_s": 1209
+  },
+  {
+   "inicio": "20:09",
+   "tema": "Cierre y anuncios de tutoriales",
+   "detalle": "Se avisa que arrancan los tutoriales, que hay que completar la encuesta y que las preguntas bonus de la tarea se usarán allí para dar puntos extra.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1209,
+   "fin_s": 1247
+  }
+ ],
+ "modelo": "sonnet"
+}

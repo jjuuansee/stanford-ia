@@ -1,0 +1,143 @@
+{
+ "resumen": "La clase presenta BigCLAM, un método para detectar comunidades que se superponen en redes, con ejemplos de redes sociales y de interacciones entre proteínas. Define el Affiliation Graph Model, un modelo generativo que asigna membresías de nodos a comunidades y genera las aristas, y luego ajusta ese modelo al grafo real maximizando el log-likelihood por gradiente, con un truco para acelerar el cálculo.",
+ "temas": [
+  "Grafos y GNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "BigCLAM",
+  "comunidades superpuestas",
+  "Affiliation Graph Model (AGM)",
+  "membresías de nodos a comunidades",
+  "matriz de adyacencia",
+  "maximum likelihood estimation",
+  "log-likelihood",
+  "probabilidad de arista 1 - exp(-F_u·F_v)",
+  "gradient descent",
+  "aproximación de la suma sobre no-vecinos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: comunidades que se solapan en redes",
+   "detalle": "Se muestra la red de Facebook de un estudiante y la protein-protein interaction network para ilustrar que las personas pertenecen a varios grupos sociales a la vez.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Comunidades superpuestas vistas en la matriz de adyacencia",
+   "detalle": "Se compara la estructura de clusters densos con pocas conexiones entre sí frente al caso con solapamiento, donde la zona de intersección tiene más conexiones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 197,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Plan: modelo generativo y log-likelihood",
+   "detalle": "Se plantean dos pasos: definir un modelo generativo basado en afiliaciones de nodos a comunidades y luego optimizar la log-likelihood de que el modelo genere el grafo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 289,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Affiliation Graph Model: nodos conectados a comunidades",
+   "detalle": "Se define el modelo como un grafo bipartito entre nodos y comunidades, donde un nodo se conecta a una comunidad si pertenece a ella, y algunos nodos pertenecen a varias.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 320,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Generación de aristas con parámetros por comunidad",
+   "detalle": "Cada comunidad tiene un parámetro P_C y cada par de nodos que comparte comunidad tira una moneda, de modo que basta que una salga bien para crear la arista.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 383,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Probabilidad de arista y flexibilidad del modelo",
+   "detalle": "Se deriva la fórmula de probabilidad de que al menos una moneda salga bien y se muestra que el modelo puede expresar clusters, overlaps y estructuras jerárquicas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 505,
+   "fin_s": 597
+  },
+  {
+   "inicio": "09:57",
+   "tema": "De generar un grafo a ajustar el modelo",
+   "detalle": "Se plantea el problema inverso: dado el grafo real, encontrar los parámetros F que hacen más probable que el modelo lo haya generado, usando maximum likelihood estimation.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 597,
+   "fin_s": 693
+  },
+  {
+   "inicio": "11:33",
+   "tema": "Likelihood de un grafo bajo un modelo",
+   "detalle": "La likelihood es el producto de las probabilidades de las aristas existentes y de 1 menos la probabilidad de las no existentes, y se busca maximizarla.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 693,
+   "fin_s": 854
+  },
+  {
+   "inicio": "14:14",
+   "tema": "Membresías con fuerza y parametrización de la probabilidad",
+   "detalle": "Se extiende el modelo para que cada membresía tenga una fuerza no negativa, y la probabilidad de enlace se expresa a partir del producto de las fuerzas de dos nodos en una misma comunidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 854,
+   "fin_s": 978
+  },
+  {
+   "inicio": "16:18",
+   "tema": "Probabilidad de enlace como producto escalar",
+   "detalle": "Combinando todas las comunidades en común, la probabilidad de arista queda como 1 - exp(-F_u·F_v), es decir, un producto escalar entre los vectores de membresía de los nodos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 978,
+   "fin_s": 1112
+  },
+  {
+   "inicio": "18:32",
+   "tema": "Log-likelihood por estabilidad numérica",
+   "detalle": "Se aplica logaritmo a la likelihood porque el producto de probabilidades pequeñas causa problemas numéricos, y como el log es monótono el máximo no cambia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1112,
+   "fin_s": 1178
+  },
+  {
+   "inicio": "19:38",
+   "tema": "Optimización: gradient descent sobre las membresías",
+   "detalle": "Se inicializan membresías aleatorias y se actualiza la de cada nodo fijando las demás, siguiendo el gradiente de la log-likelihood hasta converger.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1178,
+   "fin_s": 1243
+  },
+  {
+   "inicio": "20:43",
+   "tema": "Gradiente y el costo de la suma sobre no-vecinos",
+   "detalle": "El gradiente tiene una parte sobre vecinos, barata, y otra sobre todos los no-vecinos, que es costosa porque casi todos los nodos son no-vecinos en redes ralas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1243,
+   "fin_s": 1308
+  },
+  {
+   "inicio": "21:48",
+   "tema": "Truco para acelerar la suma sobre no-vecinos",
+   "detalle": "La suma sobre no-vecinos se reescribe como la suma sobre todos los nodos menos los vecinos, lo que permite cachear el término global y actualizar solo los vecinos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1308,
+   "fin_s": 1340
+  },
+  {
+   "inicio": "22:20",
+   "tema": "Resumen: detección de comunidades por ajuste de modelo",
+   "detalle": "Se recapitula que BigCLAM detecta comunidades ajustando un modelo generativo de afiliaciones mediante log-likelihood y gradient descent sobre el grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1340,
+   "fin_s": 1437
+  }
+ ],
+ "modelo": "haiku"
+}

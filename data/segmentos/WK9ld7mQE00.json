@@ -1,0 +1,226 @@
+{
+ "resumen": "Charla de Christian Skullman (change.org) y Melanie Ward y Scott, ingenieros de datos, sobre cómo la plataforma pasó de segmentar campañas por causas a usar machine learning para decidir a qué usuarios enviar cada petición por email. Explican el modelo elegido (random forest), la arquitectura en AWS y un aumento del 30% en la tasa de firma.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Segmentación manual por causas",
+  "Targeting con machine learning",
+  "Regresión lineal",
+  "Regresión logística",
+  "Support Vector Machine (SVM)",
+  "Random forest",
+  "Feature matrix (~500 features)",
+  "Desbalance de clases",
+  "Validación cruzada",
+  "Selección de features",
+  "Amazon S3 como capa de estado",
+  "Procesamiento paralelo con Simple Workflow"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de change.org y su alcance",
+   "detalle": "Christian Skullman presenta la plataforma, sus millones de usuarios y su misión de dar poder a cualquier persona para generar cambios.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 74
+  },
+  {
+   "inicio": "01:14",
+   "tema": "Casos de petitions: Malala y Boy Scouts",
+   "detalle": "Se describen campañas exitosas como la de Malala para el Nobel de la Paz y la de Jennifer Tyrell contra la discriminación en los Boy Scouts.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 74,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Caso Matt Zeller y visa para intérprete afgano",
+   "detalle": "Matt Zeller impulsa una petition para acelerar la visa de su intérprete en Afganistán, lo que genera un movimiento de casos similares.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 290,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Impacto de las petitions y rol del equipo de email",
+   "detalle": "Se presentan cifras de firmas y victorias, y se explica que el equipo de email escala las petitions enviando correos a las audiencias adecuadas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 446,
+   "fin_s": 630
+  },
+  {
+   "inicio": "10:30",
+   "tema": "Segmentación por causas y sus limitaciones",
+   "detalle": "Se explica el sistema de 12 causas, el sesgo que producía en las pruebas y cómo forzaba envíos masivos poco efectivos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 630,
+   "fin_s": 753
+  },
+  {
+   "inicio": "12:33",
+   "tema": "Campaña de Alexandra sobre agresión sexual",
+   "detalle": "Una campaña sobre agresiones sexuales en campus tiene baja respuesta con segmentación manual y mejora mucho con el modelo de ML, llegando a más de 175.000 acciones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 753,
+   "fin_s": 940
+  },
+  {
+   "inicio": "15:40",
+   "tema": "Campaña Save Michaela y audiencias de salud",
+   "detalle": "Una petition para acceder a un fármaco experimental muestra que la segmentación por causa pierde usuarios interesados, y el ML alcanza más de 5 millones de envíos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 940,
+   "fin_s": 1004
+  },
+  {
+   "inicio": "16:44",
+   "tema": "Límites del targeting manual: escala y cultura",
+   "detalle": "Se argumenta que el enfoque manual no escala cognitiva, humana, culturalmente ni en volumen de datos, y que el sistema MySQL empezaba a fallar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1004,
+   "fin_s": 1193
+  },
+  {
+   "inicio": "19:53",
+   "tema": "Reflexión final sobre el caso Jennifer Tyrell",
+   "detalle": "Christian retoma el caso de Jennifer Tyrell y señala que, sin el algoritmo más fino, la escala y la diversidad de herramientas eran insuficientes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1193,
+   "fin_s": 1285
+  },
+  {
+   "inicio": "21:25",
+   "tema": "Introducción a machine learning y regresión lineal",
+   "detalle": "Melanie Ward introduce qué es machine learning y explica la regresión lineal como punto de partida para predecir valores.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1285,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "Objetivo de optimización y elección de features",
+   "detalle": "Se define como meta la tasa de firma por email y se describen las features de demografía, afinidad y actividad del usuario.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1381,
+   "fin_s": 1475
+  },
+  {
+   "inicio": "24:35",
+   "tema": "Regresión logística, SVM y desbalance de datos",
+   "detalle": "Se comparan logistic regression, support vector machines y SVDD, y se explica el problema de un dataset con solo 2% de positivos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1475,
+   "fin_s": 1693
+  },
+  {
+   "inicio": "28:13",
+   "tema": "Árboles de decisión explicados con analogía médica",
+   "detalle": "Melanie usa la analogía de varios médicos que diagnostican y votan para explicar cómo funcionan los árboles de decisión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1693,
+   "fin_s": 1820
+  },
+  {
+   "inicio": "30:20",
+   "tema": "Por qué elegir random forest",
+   "detalle": "Se destacan su interpretabilidad, la no necesidad de validación cruzada como en otros modelos, la selección de features y el manejo de tipos mixtos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1820,
+   "fin_s": 1883
+  },
+  {
+   "inicio": "31:23",
+   "tema": "Entrenamiento y asignación de campañas por usuario",
+   "detalle": "Se describe el piloto con 10 campañas, la definición de umbrales de conversión por campaña y la asignación de cada usuario a la campaña con mayor probabilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1883,
+   "fin_s": 2007
+  },
+  {
+   "inicio": "33:27",
+   "tema": "Conductual versus demográfico y comparación de modelos",
+   "detalle": "Se concluye que los datos de comportamiento predicen mejor que los demográficos y que los tres algoritmos rinden dentro de un 5-10% de diferencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2007,
+   "fin_s": 2070
+  },
+  {
+   "inicio": "34:30",
+   "tema": "Arquitectura en AWS presentada por Scott",
+   "detalle": "Scott presenta la arquitectura basada en servicios de AWS y en S3 como capa de estado compartida entre módulos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2070,
+   "fin_s": 2192
+  },
+  {
+   "inicio": "36:32",
+   "tema": "Extracción, verificación y feature matrix",
+   "detalle": "Se explica el pipeline que extrae y limpia datos de MySQL y proveedores externos, y genera una matriz dispersa de unas 500 features binarias cada dos semanas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2192,
+   "fin_s": 2316
+  },
+  {
+   "inicio": "38:36",
+   "tema": "Predicción paralela con Simple Workflow",
+   "detalle": "Se describe cómo se levantan instancias en paralelo por campaña para calcular los random forest y luego agregar las predicciones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2316,
+   "fin_s": 2379
+  },
+  {
+   "inicio": "39:39",
+   "tema": "Redshift y procesamiento fuera de banda",
+   "detalle": "Se explica el uso de Redshift para análisis offline y por qué el sistema corre de forma asincrónica, con logging centralizado.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2379,
+   "fin_s": 2473
+  },
+  {
+   "inicio": "41:13",
+   "tema": "Resultados: aumento de 30% en tasa de firma",
+   "detalle": "Se informa un aumento del 30% en la tasa de firma sin costo adicional, junto con mayor visibilidad del volumen por campaña.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2473,
+   "fin_s": 2534
+  },
+  {
+   "inicio": "42:14",
+   "tema": "Programa Engineers for Change y cierre expositivo",
+   "detalle": "Se presenta el programa de internado para estudiantes de Stanford orientado a construir tecnología para grupos desfavorecidos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2534,
+   "fin_s": 2628
+  },
+  {
+   "inicio": "43:48",
+   "tema": "Preguntas: clasificación frente a filtrado colaborativo",
+   "detalle": "Se responde por qué se eligieron algoritmos de clasificación en lugar de sistemas recomendadores y se nota que el desempeño mejora tras cinco firmas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2628,
+   "fin_s": 2721
+  },
+  {
+   "inicio": "45:21",
+   "tema": "Preguntas: curación de petitions y uso del modelo",
+   "detalle": "Se explica cómo el staff filtra las petitions orgánicas y cómo el equipo usa la herramienta para definir el nivel de confianza y los envíos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2721,
+   "fin_s": 2784
+  },
+  {
+   "inicio": "46:24",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "Se cierra la sesión con el agradecimiento final al público y al orador.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2784,
+   "fin_s": 2820
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

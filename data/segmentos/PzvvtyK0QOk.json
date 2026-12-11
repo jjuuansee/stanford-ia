@@ -1,0 +1,138 @@
+{
+ "resumen": "Christopher Potts presenta la Tarea 1 del curso XCS224U (Stanford) y el bakeoff asociado: análisis de sentimiento multi-dominio con tres clases (positive, negative, neutral). Explica los recursos de datos (DynaSent R1 y R2, SST), las reglas de honestidad sobre los test sets, las tres subtareas de clasificadores lineales con scikit-learn, las subtareas de fine-tuning de BERT con Hugging Face, y cómo armar un sistema original y subirlo al leaderboard de Gradescope.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Logística del curso",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "análisis de sentimiento",
+  "clasificación ternaria",
+  "DynaSent",
+  "Stanford Sentiment Treebank",
+  "clasificadores lineales",
+  "bag of words",
+  "tokenización",
+  "fine-tuning de BERT",
+  "sistema original",
+  "bakeoff",
+  "test set y honor code",
+  "unit tests y autograder"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y objetivos de la tarea",
+   "detalle": "Potts presenta el overview del Assignment 1 y el bakeoff, y explica el tipo de trabajo y de preguntas que se van a encontrar.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Material de apoyo y herramientas del curso",
+   "detalle": "Se recomienda revisar los materiales del sitio (Python, PyTorch, Jupyter, scikit-learn, Hugging Face y sentiment analysis) antes de empezar.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 36,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Tarea de sentimiento y recursos de datos",
+   "detalle": "Se define el problema como clasificación ternaria y se describen DynaSent Round 1, Round 2 y el SST como recursos de entrenamiento y desarrollo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 100,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Bakeoff, test sets y honor code",
+   "detalle": "Se explica qué contiene el test del bakeoff, la regla de evaluar una sola vez sin selección de modelos sobre el test y la importancia de la integridad científica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 191,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Carga de datos y distribución de etiquetas",
+   "detalle": "Se muestra cómo cargar los datasets con load_dataset de Hugging Face, reformatear el SST a tres etiquetas y ver la distribución de labels.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 256,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Estructura de la Pregunta 1: clasificadores lineales",
+   "detalle": "Se presenta el enfoque de modelos livianos con features dispersas tipo bag of words y el esquema de background más tareas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 288,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Feature functions: unigrams_phi y tweetgrams_phi",
+   "detalle": "Se explica el feature function de ejemplo unigrams_phi y la tarea de escribir tweetgrams_phi usando el tokenizador de NLTK.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 353,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Unit tests y entrenamiento de modelos lineales",
+   "detalle": "Se insiste en usar los unit tests como guía y se describe la función train_linear_model y su uso en scikit-learn.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 417,
+   "fin_s": 544
+  },
+  {
+   "inicio": "09:04",
+   "tema": "Evaluación de modelos lineales",
+   "detalle": "Se presenta assess_linear_model como herramienta para evaluar modelos entrenados y poder iterar sobre ellos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 544,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Pregunta 2: tokenización y representaciones con BERT",
+   "detalle": "Se pasa a fine-tuning de BERT mini y se describen get_batch_token_ids y get_reps para entender tokenizers y representaciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 575,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "Módulo BERTClassifier y classifier interface",
+   "detalle": "Se explica cómo completar __init__ y forward del nn.Module de clasificación, con la background de masking, y la interfaz de clasificador opcional.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 669,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Pregunta 3: sistema original y reglas",
+   "detalle": "Se define la consigna de crear un clasificador original, la prohibición de usar los test sets y la exigencia de originalidad, evaluada por la descripción y el esfuerzo creativo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 760,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Celda del sistema original y envío al bakeoff",
+   "detalle": "Se explica cómo documentar el sistema entre los comentarios start y stop, generar la columna prediction y subir los archivos con los nombres exactos a Gradescope.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 855,
+   "fin_s": 978
+  },
+  {
+   "inicio": "16:18",
+   "tema": "Cierre: leaderboard y reporte final",
+   "detalle": "Se cuenta que los scores se revelan al final, el equipo hace un reporte de lo que funcionó y se invita a probar ideas ambiciosas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 978,
+   "fin_s": 1028
+  }
+ ],
+ "modelo": "haiku"
+}

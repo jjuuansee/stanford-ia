@@ -1,0 +1,228 @@
+{
+ "resumen": "Stevie Thomas presenta su investigación en IA centrada en humanos para predecir salud mental a partir de redes sociales, con foco en el riesgo de suicidio y los trastornos alimentarios. Analiza una revisión sistemática de la literatura y una auditoría que muestra cómo la mala validez de constructo de los datos compromete los modelos. Cierra con propuestas de intervención en plataformas como TikTok y con preguntas éticas sobre autonomía, paternalismo y responsabilidad.",
+ "temas": [
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "validez de constructo",
+  "proxies de salud mental",
+  "autodeclaración diagnóstica",
+  "regex para construcción de datasets",
+  "falsos positivos y falsos negativos",
+  "temporalidad de los datos",
+  "F1 y clasificación binaria",
+  "regresión logística regularizada",
+  "garbage in, garbage out",
+  "datos sintéticos con LLMs",
+  "paternalismo y autonomía",
+  "intervenciones escalonadas (nudges)",
+  "moderación de contenido",
+  "restricciones de APIs de plataformas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y advertencia sobre contenido sensible",
+   "detalle": "La oradora se presenta, avisa que tratará suicidio y trastornos alimentarios y da el encuadre general de su trabajo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Crisis de salud mental y riesgo de suicidio",
+   "detalle": "Se presentan cifras de salud mental en EE. UU. y la dificultad de llegar a personas que sufren en silencio.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 71,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Detección de riesgo en redes: el caso de Facebook",
+   "detalle": "Se describe un modelo de random forest de Facebook que detectaba ideación suicida y derivaba casos para intervención.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 164,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Consecuencias de modelos malos y trabajo previo",
+   "detalle": "Se analizan los riesgos de sistemas de predicción deficientes y se muestran dos sistemas multimodales y de severidad construidos en el PhD.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 260,
+   "fin_s": 354
+  },
+  {
+   "inicio": "05:54",
+   "tema": "Riesgos de LLMs y recomendaciones dañinas",
+   "detalle": "Se citan el caso de Koko con ChatGPT sin aviso y las recomendaciones de Amazon que promovían una combinación letal.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 354,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Visión de IA centrada en humanos y plan de la charla",
+   "detalle": "Se plantea cómo construir y evaluar sistemas de salud mental rigurosos, éticos y alineados con el bienestar, y se adelanta la estructura.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 507,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Presentación del grupo GroupLens y sus estudiantes",
+   "detalle": "Se presenta el grupo de investigación, su historia en HCI y recomendadores, y el trabajo de los estudiantes de doctorado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 600,
+   "fin_s": 722
+  },
+  {
+   "inicio": "12:02",
+   "tema": "Validez de constructo y revisión sistemática",
+   "detalle": "Se define la validez de constructo y se describe la revisión sistemática de más de 129 papers sobre predicción de salud mental en redes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 722,
+   "fin_s": 908
+  },
+  {
+   "inicio": "15:08",
+   "tema": "Proxies para medir salud mental en redes",
+   "detalle": "Se explica por qué se usan proxies (anotación, comunidades, hashtags, autodeclaraciones, keywords) en lugar de preguntar directamente a las personas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 908,
+   "fin_s": 1033
+  },
+  {
+   "inicio": "17:13",
+   "tema": "Qué se mide realmente: depresión y ansiedad",
+   "detalle": "Se cuestiona si los posts de comunidades de depresión o ansiedad representan el constructo clínico o cosas distintas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1033,
+   "fin_s": 1158
+  },
+  {
+   "inicio": "19:18",
+   "tema": "Falta de definiciones y prácticas de reporte",
+   "detalle": "Se muestra que casi ningún paper define qué entiende por ansiedad y que el reporte de prácticas se vuelve normativo sin resolver el problema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1158,
+   "fin_s": 1253
+  },
+  {
+   "inicio": "20:53",
+   "tema": "Objeciones: los LLM arreglan los datos",
+   "detalle": "Se discuten críticas de reviewers que sostienen que el buen rendimiento o los LLM eliminan los problemas de calidad de los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1253,
+   "fin_s": 1347
+  },
+  {
+   "inicio": "22:27",
+   "tema": "Auditoría con autodeclaraciones de trastornos alimentarios",
+   "detalle": "Se presenta la auditoría que usa autodeclaraciones diagnósticas como señal de referencia para predecir trastornos alimentarios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1347,
+   "fin_s": 1502
+  },
+  {
+   "inicio": "25:02",
+   "tema": "Regex y construcción del dataset desde Reddit",
+   "detalle": "Se explica el diseño de expresiones regulares para detectar autodeclaraciones, su validación humana y la armado del dataset de 292 usuarios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1502,
+   "fin_s": 1719
+  },
+  {
+   "inicio": "28:39",
+   "tema": "Diseño experimental y modelos interpretables",
+   "detalle": "Se describe el emparejamiento temporal de controles, el preprocesamiento sin palabras clave y los modelos probados con validación cruzada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1719,
+   "fin_s": 1937
+  },
+  {
+   "inicio": "32:17",
+   "tema": "Resultados y errores de temporalidad",
+   "detalle": "Se reportan F1 cercano a 0.91 y se muestra cómo los errores temporales hacen que el modelo sea difícil de auditar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1937,
+   "fin_s": 2245
+  },
+  {
+   "inicio": "37:25",
+   "tema": "Soluciones: triangulación y etiquetado con desacuerdo",
+   "detalle": "Se proponen triangular datasets y construir herramientas de anotación que admitan ambigüedad y desacuerdo entre expertos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2245,
+   "fin_s": 2462
+  },
+  {
+   "inicio": "41:02",
+   "tema": "Datos sintéticos y cambio de variable objetivo",
+   "detalle": "Se evalúa generar datos sintéticos con LLM y cuestionar el diagnóstico como target, usando enfoques multitarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2462,
+   "fin_s": 2617
+  },
+  {
+   "inicio": "43:37",
+   "tema": "Estudio cualitativo sobre TikTok y bienestar",
+   "detalle": "Se resumen entrevistas que muestran beneficios y daños del feed de TikTok para personas con condiciones de salud mental.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2617,
+   "fin_s": 2836
+  },
+  {
+   "inicio": "47:16",
+   "tema": "Diseño de intervenciones: pestañas y aventura",
+   "detalle": "Se presentan ideas co-diseñadas con participantes, como pestañas de control de recomendaciones y pausas tipo Choose Your Own Adventure.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2836,
+   "fin_s": 2931
+  },
+  {
+   "inicio": "48:51",
+   "tema": "Acceso limitado a APIs de plataformas",
+   "detalle": "Se describen las trabas de TikTok, Reddit y Twitter/X para investigar y hacer intervenciones experimentales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2931,
+   "fin_s": 3055
+  },
+  {
+   "inicio": "50:55",
+   "tema": "Q&A: nuevos mapeos de síntomas y diagnóstico",
+   "detalle": "Se discute si conviene usar nuevas agrupaciones de síntomas derivadas de datos conductuales y de MRI en lugar del diagnóstico clásico.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3055,
+   "fin_s": 3208
+  },
+  {
+   "inicio": "53:28",
+   "tema": "Falsos positivos y falsos negativos",
+   "detalle": "Se debate qué error es más costoso según la intervención y el impacto en el trabajo de moderación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3208,
+   "fin_s": 3335
+  },
+  {
+   "inicio": "55:35",
+   "tema": "Autonomía, paternalismo e intervención",
+   "detalle": "Se discute cuándo es legítimo intervenir sobre la autonomía de las personas y qué dice la literatura médica al respecto.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3335,
+   "fin_s": 3523
+  },
+  {
+   "inicio": "58:43",
+   "tema": "Responsabilidad, apoyo social y moderación comunitaria",
+   "detalle": "Se analizan intervenciones escalonadas, el riesgo de dejar de buscar apoyo en línea y el rol de comunidades como r/SuicideWatch.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3523,
+   "fin_s": 3815
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

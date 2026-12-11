@@ -1,0 +1,102 @@
+{
+ "resumen": "Es el repaso final del módulo de lógica de CS221. Explica los tres ingredientes de la lógica (sintaxis, semántica y reglas de inferencia), con ejemplos de modus ponens y resolution, y compara la lógica proposicional con la de primer orden. Cierra con las limitaciones de la lógica frente al machine learning y con la idea de incorporar sus ideas en sistemas modernos.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Sintaxis y semántica",
+  "Modelos (M(f))",
+  "Reglas de inferencia",
+  "Modus ponens",
+  "Resolution",
+  "Soundness y completeness",
+  "Derivación vs. entailment",
+  "Horn clauses",
+  "Lógica de primer orden",
+  "Propositionalization",
+  "Unification y substitution"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: sintaxis, semántica y modelos",
+   "detalle": "Se define la sintaxis como manipulación de símbolos y la semántica como asignación de significado mediante el conjunto de modelos de cada fórmula.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Reglas de inferencia sobre una base de conocimiento",
+   "detalle": "Se explica cómo aplicar reglas como modus ponens y resolution para derivar nuevas fórmulas a partir de una knowledge base.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 99,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Soundness, completeness y derivación frente a entailment",
+   "detalle": "Se define soundness como derivar solo lo que es verdadero y completeness como derivar toda la verdad, y se muestra que con ambas la derivación equivale al entailment.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 163,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Limitación de modus ponens en lógica proposicional",
+   "detalle": "Se señala que modus ponens es sound pero no complete en lógica proposicional general, por lo que hacen falta dos soluciones.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 257,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Horn clauses y completeness con modus ponens",
+   "detalle": "Se restringe la lógica proposicional a Horn clauses, con a lo sumo un literal positivo, lo que vuelve a modus ponens sound y complete.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 349,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Resolution: completa pero de tiempo exponencial",
+   "detalle": "Resolution logra soundness y completeness en lógica proposicional, pero su costo puede ser exponencial, a diferencia del modus ponens.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 442,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Lógica de primer orden y propositionalization",
+   "detalle": "Se introducen variables y cuantificadores, y se compara model checking con propositionalization para reducir primer orden a proposicional.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 475,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Modus ponens y resolution en primer orden",
+   "detalle": "Se muestra que modus ponens con Horn clauses y resolution siguen siendo sound y complete en primer orden, incorporando unification y substitution.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 539,
+   "fin_s": 603
+  },
+  {
+   "inicio": "10:03",
+   "tema": "Limitaciones de la lógica y su principal fortaleza",
+   "detalle": "Se repasan las limitaciones de la lógica (incertidumbre, fragilidad, dificultad para incorporar datos) y se destaca su representación compacta y manipulable de conocimiento.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 603,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Ideas de lógica en sistemas modernos de ML",
+   "detalle": "Se propone pensar cómo llevar ideas de la lógica, no necesariamente la lógica exacta, a sistemas modernos de machine learning.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 667,
+   "fin_s": 706
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,111 @@
+{
+ "resumen": "Se explica cómo tomar la decisión final en un test de hipótesis: rechazar o no rechazar la hipótesis nula según el p-value y un umbral alfa. Se presenta la tabla de errores tipo I y tipo II, por qué el error tipo I suele ser más grave y cómo controlarlo. Cierra con la diferencia entre significancia estadística y significancia práctica, sobre todo con muestras grandes.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "p-value",
+  "Hipótesis nula (H0)",
+  "Hipótesis alternativa (Ha)",
+  "Fail to reject",
+  "Nivel de significancia (alpha)",
+  "Error tipo I",
+  "Error tipo II",
+  "Potencia (power)",
+  "Trade-off entre errores",
+  "Tamaño muestral",
+  "Significancia estadística vs práctica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Decisión binaria: rechazar o no rechazar H0",
+   "detalle": "Un p-value chico da evidencia contra H0, pero hay que decidir si alcanza, y nunca se 'acepta' H0, solo se hace fail to reject.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "El umbral de 0.05 es arbitrario",
+   "detalle": "El cutoff para rechazar depende de cuánto cuesta equivocarse y no es un estándar universal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 64,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Tabla de decisiones contra la realidad",
+   "detalle": "Se presenta la matriz 2x2 que cruza la decisión tomada (rechazar o no) con la verdad (H0 o Ha), que nunca se conoce.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 97,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Escenarios correctos y error tipo II",
+   "detalle": "Se recorren los casos bien resueltos y el error tipo II, usando la analogía del jurado que absuelve a un culpable sin evidencia suficiente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 160,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Error tipo I: rechazar una H0 verdadera",
+   "detalle": "Se define el error tipo I como condenar al inocente, el error que se busca controlar en un test.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 254,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "Por qué el error tipo I pesa más",
+   "detalle": "H0 es el estado de creencia por defecto, así que rechazarla exige mucha evidencia, y en medicina preocupa sobre todo un falso beneficio de un tratamiento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 316,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Trade-off entre errores y potencia",
+   "detalle": "Reducir un tipo de error suele aumentar el otro, y la potencia es 1 menos la probabilidad del error tipo II.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 412,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Controlar el error tipo I con alpha",
+   "detalle": "Rechazar H0 solo cuando el p-value es menor que alpha garantiza que la tasa de error tipo I no supere alpha.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 443,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Tamaño muestral y p-values muy chicos",
+   "detalle": "Con muestras enormes, como las de Google o la física de partículas, cualquier diferencia pequeña produce un p-value diminuto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 506,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Significancia estadística frente a práctica",
+   "detalle": "Un resultado estadísticamente significativo no implica un efecto grande ni científicamente relevante, porque H0 casi nunca es exactamente cierta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 570,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Cierre y comentarios fuera de tema",
+   "detalle": "Se cierra el tema y el docente comenta una anécdota personal sobre la remodelación de su casa de huéspedes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 600,
+   "fin_s": 618
+  }
+ ],
+ "modelo": "haiku"
+}

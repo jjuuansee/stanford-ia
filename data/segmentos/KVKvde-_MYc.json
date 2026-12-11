@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase presenta la estructura sintáctica de las oraciones, comparando las gramáticas de constituyentes con las gramáticas de dependencias. Explica por qué la ambigüedad sintáctica complica el procesamiento del lenguaje y cómo el parsing por transiciones, primero con features simbólicas y después con redes neuronales, permite construir parsers de dependencias rápidos y precisos.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "dependency parsing",
+  "gramática de constituyentes (phrase structure)",
+  "head y dependiente",
+  "ambigüedad de attachment",
+  "parsing por transiciones (shift-reduce)",
+  "arcos left-arc y right-arc",
+  "proyectividad",
+  "treebank y Universal Dependencies",
+  "UAS y LAS",
+  "MLP con embeddings para parsing",
+  "beam search",
+  "parsing basado en grafos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del Assignment 2 y PyTorch",
+   "detalle": "Se presenta la parte neuronal del Assignment 2 en PyTorch, se recomienda el tutorial del viernes y se mencionan los proyectos finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Gramáticas de constituyentes (phrase structure)",
+   "detalle": "Se construyen reglas de context-free grammar para noun phrases y prepositional phrases, con ejemplos como the cuddly cat by the door.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 136,
+   "fin_s": 606
+  },
+  {
+   "inicio": "10:06",
+   "tema": "Estructura de dependencias y por qué importa",
+   "detalle": "Se define la estructura de dependencias con heads y modificadores, y se explica que el lenguaje llega como flujo lineal y el oyente debe reconstruir qué modifica qué.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 606,
+   "fin_s": 924
+  },
+  {
+   "inicio": "15:24",
+   "tema": "Ambigüedad sintáctica global del lenguaje humano",
+   "detalle": "Con titulares de diarios y frases con preposiciones encadenadas, se muestra que una oración puede tener muchas lecturas y que el número de parses crece con la series de Catalan.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 924,
+   "fin_s": 1342
+  },
+  {
+   "inicio": "22:22",
+   "tema": "Otras ambigüedades y uso práctico de los parses",
+   "detalle": "Se analizan ambigüedades de coordinación, apposition y infinitivos, y se muestra cómo los patrones de dependencias sirven para extraer interacciones entre proteínas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1342,
+   "fin_s": 1759
+  },
+  {
+   "inicio": "29:19",
+   "tema": "Dependencias, relaciones gramaticales e historia de la disciplina",
+   "detalle": "Se define la gramática de dependencias con arcos tipados, se repasa la historia desde Panini y Chomsky hasta Tesnière, y se aclara la convención de la raíz artificial.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1759,
+   "fin_s": 2330
+  },
+  {
+   "inicio": "38:50",
+   "tema": "Treebanks, datos anotados y evaluación",
+   "detalle": "Se explica por qué las reglas escritas a mano fracasaron, cómo los treebanks como Universal Dependencies permitieron aprender de datos y por qué la evaluación sistemática fue un avance clave.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2330,
+   "fin_s": 2777
+  },
+  {
+   "inicio": "46:17",
+   "tema": "Factores de decisión y proyectividad en el parsing",
+   "detalle": "Se enumeran las pistas que usa un parser (plausibilidad de pares de palabras, distancia, valencia) y se introducen las dependencias no proyectivas, que el curso no trata.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2777,
+   "fin_s": 3231
+  },
+  {
+   "inicio": "53:51",
+   "tema": "Parsing por transiciones: ejemplo shift-reduce con I ate fish",
+   "detalle": "Se describen el buffer, el stack y las operaciones shift, left-arc y right-arc, y se recorre paso a paso el parse de la oración I ate fish.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3231,
+   "fin_s": 3543
+  },
+  {
+   "inicio": "59:03",
+   "tema": "Nivre y las features simbólicas del parsing",
+   "detalle": "Se presenta la idea de Nivre de parsear en tiempo lineal sin búsqueda y se muestran las limitaciones de las features simbólicas: millones de features, sparsity y costo de cómputo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3543,
+   "fin_s": 3864
+  },
+  {
+   "inicio": "1:04:24",
+   "tema": "Evaluación con UAS y LAS",
+   "detalle": "Se muestra cómo calcular la precisión de un parse comparando arcos (unlabeled) y arcos con etiqueta (labeled) contra el gold parse.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3864,
+   "fin_s": 3994
+  },
+  {
+   "inicio": "1:06:34",
+   "tema": "Del parsing simbólico a redes neuronales",
+   "detalle": "Se explica que pasar a representaciones densas y compactas mejoró la velocidad y la precisión frente a los parsers basados en features simbólicas y grafos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3994,
+   "fin_s": 4157
+  },
+  {
+   "inicio": "1:09:17",
+   "tema": "Arquitectura del parser neuronal y Parsey McParseface",
+   "detalle": "Se describe una red con embeddings de palabras, POS y labels concatenados, una capa oculta con ReLU y softmax sobre las transiciones, y cómo Google la escaló con beam search.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4157,
+   "fin_s": 4507
+  },
+  {
+   "inicio": "1:15:07",
+   "tema": "Graph-based parsing y cierre de la clase",
+   "detalle": "Se explica el parsing basado en grafos que puntúa todos los arcos posibles y luego busca un árbol de costo mínimo, y se cierra mencionando Stanza y el paso a los LLMs.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4507,
+   "fin_s": 4737
+  }
+ ],
+ "modelo": "haiku"
+}

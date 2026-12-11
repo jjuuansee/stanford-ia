@@ -1,0 +1,98 @@
+{
+ "resumen": "El video introduce por qué escalar Graph Neural Networks (GNNs) a grafos de millones o miles de millones de nodos es difícil. Muestra ejemplos de recomendación, redes sociales y grafos de conocimiento, y explica por qué el mini-batch ingenuo y el full-batch fallan en memoria y en calidad del gradiente. Cierra con la hoja de ruta de tres técnicas: neighborhood sampling, Cluster-GCN y una GCN simplificada para CPU.",
+ "temas": [
+  "Grafos y GNNs",
+  "Sistemas, GPUs y eficiencia",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "GNN a gran escala",
+  "link prediction",
+  "grafo bipartito",
+  "grafos heterogéneos",
+  "knowledge graphs",
+  "mini-batch SGD",
+  "full-batch training",
+  "message passing",
+  "embeddings por capa",
+  "límite de memoria de GPU",
+  "neighborhood sampling",
+  "Cluster-GCN",
+  "GCN simplificada para CPU"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: escalar GNNs a grafos grandes",
+   "detalle": "Se presenta el objetivo de la clase: construir y entrenar GNNs sobre grafos de gran escala y qué técnicas permiten hacerlo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Grafos grandes en recomendación y redes sociales",
+   "detalle": "Se describen recomendadores como grafos bipartitos de usuarios e ítems, y redes sociales con tareas de link prediction y predicción de propiedades de usuarios.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 36,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Grafos heterogéneos y knowledge graphs",
+   "detalle": "Se muestra el Microsoft Academic Graph y los knowledge graphs de Wikipedia o Freebase, con tareas como clasificación de papers y knowledge graph completion.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 159,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Tareas a nivel de nodo y de pares",
+   "detalle": "Se resumen las tareas típicas sobre estos grafos: clasificación de nodos como usuarios o papers, y predicción sobre pares de nodos como link prediction.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 253,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Entrenamiento con mini-batches en deep learning",
+   "detalle": "Se recuerda el objetivo de minimizar la loss promedio sobre todos los datos y cómo el mini-batch aproxima esa suma con un gradiente estocástico más rápido.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 285,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Por qué el mini-batch ingenuo falla en GNNs",
+   "detalle": "Si se muestrean nodos al azar, sus vecinos casi nunca están en el batch, así que no hay message passing y el gradiente no representa al grafo completo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 439,
+   "fin_s": 534
+  },
+  {
+   "inicio": "08:54",
+   "tema": "Full-batch training y embeddings capa por capa",
+   "detalle": "Se explica el full-batch: calcular los embeddings de todos los nodos capa por capa, lo que obliga a guardar en memoria el grafo y los embeddings de la capa anterior.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 534,
+   "fin_s": 662
+  },
+  {
+   "inicio": "11:02",
+   "tema": "Límites de tiempo y memoria GPU para grafos grandes",
+   "detalle": "Se muestra que el full-batch es lento y que la memoria de GPU (10-30 GB) no alcanza para grafos de mil millones de nodos, que requieren terabytes en CPU.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 662,
+   "fin_s": 814
+  },
+  {
+   "inicio": "13:34",
+   "tema": "Hoja de ruta: sampling, Cluster-GCN y GCN simplificada",
+   "detalle": "Se anuncian tres métodos: neighborhood sampling y Cluster-GCN, que hacen message passing sobre subgrafos pequeños en cada batch, y una GCN simplificada que corre en CPU.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 814,
+   "fin_s": 891
+  }
+ ],
+ "modelo": "haiku"
+}

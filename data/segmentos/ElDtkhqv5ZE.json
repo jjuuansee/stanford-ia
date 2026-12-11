@@ -1,0 +1,73 @@
+{
+ "resumen": "El video introduce el probing, una técnica para analizar qué información está codificada en las representaciones ocultas de un modelo como BERT, usando modelos supervisados simples llamados probes. Explica el método, sus problemas (la capacidad del probe puede inventar información y los probes no prueban causalidad), la idea de tareas de control con la métrica de selectividad, y menciona los probes no supervisados como alternativa.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Probing",
+  "Probe models",
+  "Representaciones ocultas",
+  "BERTology",
+  "Representaciones congeladas (frozen)",
+  "Probe lineal",
+  "Capacidad del probe",
+  "Tareas de control (control tasks)",
+  "Selectividad",
+  "Hewitt y Liang 2019",
+  "Causalidad vs. codificación latente",
+  "Probes no supervisados"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al probing y sus advertencias",
+   "detalle": "Se presenta el probing como análisis de representaciones internas y se advierte sobre sus dos problemas principales: la capacidad del probe y la falta de causalidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Método central: probe lineal sobre BERT congelado",
+   "detalle": "Se explica cómo usar BERT como generador de features para entrenar un modelo lineal que detecte información de una tarea en una capa oculta.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 128,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Diferencia entre probing y aprendizaje supervisado",
+   "detalle": "Se discute que un probe puede aprender la información por sí mismo, por lo que un probe más potente no significa que el modelo codifique más información.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 283,
+   "fin_s": 376
+  },
+  {
+   "inicio": "06:16",
+   "tema": "Tareas de control y métrica de selectividad",
+   "detalle": "Se presentan las tareas de control de Hewitt y Liang 2019 y la selectividad como diferencia de rendimiento, mostrando que los probes más potentes pierden selectividad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 376,
+   "fin_s": 500
+  },
+  {
+   "inicio": "08:20",
+   "tema": "Limitación causal del probing con el ejemplo de la suma",
+   "detalle": "Con un modelo que suma tres enteros se muestra que un probe puede encontrar información perfectamente codificada que en realidad no tiene efecto sobre la salida.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 500,
+   "fin_s": 623
+  },
+  {
+   "inicio": "10:23",
+   "tema": "Probes no supervisados y lectura recomendada",
+   "detalle": "Se mencionan los probes no supervisados como respuesta al problema de la capacidad y se recomienda el paper de Rogers et al. sobre BERTology.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 623,
+   "fin_s": 689
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

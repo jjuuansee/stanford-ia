@@ -1,0 +1,185 @@
+{
+ "resumen": "Clase de Stanford CS330 que introduce el multi-task learning: cómo definir tareas, cómo condicionar una red neuronal sobre la tarea (parámetros compartidos, concatenación, gating y conditioning multiplicativo) y cómo optimizar el objetivo conjunto. Incluye el problema de negative transfer, un caso de estudio sobre recomendaciones de YouTube con mixture of experts, y una primera introducción al meta-learning desde una mirada probabilística (priors sobre tareas) y mecanística (aprender a aprender con train y test por tarea).",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Multi-task learning",
+  "Task descriptor (one-hot, lenguaje, metadatos)",
+  "Parameter sharing vs. task-specific parameters",
+  "Conditioning concatenativo, aditivo y multiplicativo",
+  "Negative transfer",
+  "Soft parameter sharing",
+  "Muestreo uniforme de tareas en mini-batches",
+  "Mixture of experts con gating",
+  "Meta-learning como aprendizaje de priors",
+  "Meta-entrenamiento y meta-test (support y query sets)",
+  "K-shot learning",
+  "Hyperparameter optimization y AutoML"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: tarea 1, preferencias de papers y TensorFlow",
+   "detalle": "Se anuncian la Homework 1, la fecha de entrega, la preferencia de papers y la sesión de repaso de TensorFlow, junto con dudas sobre inscripción.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Plan de la clase y notación de redes neuronales",
+   "detalle": "Se presenta el temario del día y se define la notación básica: una red con pesos theta que modela una distribución sobre salidas y dado un input.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 101,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Single-task learning y definición formal de tarea",
+   "detalle": "Se repasa el objetivo de log-likelihood en aprendizaje supervisado con backpropagation y SGD, y se define una tarea como una distribución sobre inputs, labels y una función de pérdida.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 197,
+   "fin_s": 360
+  },
+  {
+   "inicio": "06:00",
+   "tema": "Ejemplos de problemas multitarea",
+   "detalle": "Se muestran casos de clasificación multitarea (dígitos, filtros de spam personalizados), multi-label (atributos de caras) y tareas de visión como profundidad y normales, según qué distribución o pérdida cambia entre tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 360,
+   "fin_s": 647
+  },
+  {
+   "inicio": "10:47",
+   "tema": "Task descriptor y condicionamiento de la red",
+   "detalle": "Se introduce el vector Z_i que describe la tarea y se muestra cómo puede ser un índice one-hot, metadatos, una descripción en lenguaje o una especificación formal.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 647,
+   "fin_s": 865
+  },
+  {
+   "inicio": "14:25",
+   "tema": "Cómo condicionar: de redes independientes a parámetros compartidos",
+   "detalle": "Se comparan los dos extremos, redes separadas con gating y concatenación del task index, y se discute qué parámetros quedan compartidos y cuáles son específicos de cada tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 865,
+   "fin_s": 1347
+  },
+  {
+   "inicio": "22:27",
+   "tema": "Conditioning aditivo y multiplicativo",
+   "detalle": "Se muestra que la concatenación y la suma son equivalentes en una capa lineal, y se explica por qué el conditioning multiplicativo es más expresivo y sirve para activar o apagar features según la tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1347,
+   "fin_s": 1867
+  },
+  {
+   "inicio": "31:07",
+   "tema": "Arquitecturas complejas y diseño de conditioning como arte",
+   "detalle": "Se mencionan arquitecturas con módulos y atención, y se destaca que el diseño depende del problema y se apoya más en intuición que en reglas generales.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1867,
+   "fin_s": 1931
+  },
+  {
+   "inicio": "32:11",
+   "tema": "Entrenamiento: muestreo de tareas y escala de labels",
+   "detalle": "Se describe el algoritmo básico que muestrea un mini-batch de tareas y luego datos por tarea para estimar el gradiente, y se advierte sobre igualar la escala de los labels en regresión.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1931,
+   "fin_s": 2056
+  },
+  {
+   "inicio": "34:16",
+   "tema": "Negative transfer y desafíos de optimización",
+   "detalle": "Se explica que el negative transfer aparece cuando un modelo multitarea rinde peor que redes independientes, por interferencia de gradientes, tareas que aprenden a velocidades distintas y capacidad representacional limitada.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2056,
+   "fin_s": 2889
+  },
+  {
+   "inicio": "48:09",
+   "tema": "Soft parameter sharing y overfitting en tareas chicas",
+   "detalle": "Se presenta el compartir parámetros como algo gradual, mediante un término que penaliza la distancia entre parámetros de tareas, y se discute cuándo compartir más ayuda como regularización.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2889,
+   "fin_s": 2953
+  },
+  {
+   "inicio": "49:13",
+   "tema": "Caso de estudio: recomendaciones en YouTube",
+   "detalle": "Se plantea el problema de ranking de videos a partir del video actual y del usuario, con dos objetivos en conflicto: engagement y satisfacción.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2953,
+   "fin_s": 3274
+  },
+  {
+   "inicio": "54:34",
+   "tema": "Arquitectura Multi-gate Mixture of Experts",
+   "detalle": "Se describe un modelo con capa compartida, expertos y gating por tarea que decide qué expertos usar, comparado con un baseline multi-head, y se menciona el uso de dropout para evitar el colapso de expertos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3274,
+   "fin_s": 3528
+  },
+  {
+   "inicio": "58:48",
+   "tema": "Resultados online, eficiencia y pausa",
+   "detalle": "Se resumen las métricas offline y online con A/B testing, la mejora en engagement y satisfacción, y la importancia del costo computacional, seguido de una pausa de un minuto.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3528,
+   "fin_s": 3662
+  },
+  {
+   "inicio": "1:01:02",
+   "tema": "Meta-learning: visiones mecanística y probabilística",
+   "detalle": "Se introduce meta-learning como una red que lee datasets y predice nuevos datos, y se propone pensarlo como aprendizaje de priors sobre tareas que se combinan con pocos datos nuevos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3662,
+   "fin_s": 3793
+  },
+  {
+   "inicio": "1:03:13",
+   "tema": "Del maximum likelihood a priors sobre tareas",
+   "detalle": "Se reformula el aprendizaje supervisado con regularización gaussiana como un problema bayesiano y se define el meta-training data como un conjunto de datasets de tareas previas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3793,
+   "fin_s": 3926
+  },
+  {
+   "inicio": "1:05:26",
+   "tema": "Adaptación con pocos datos y meta-entrenamiento",
+   "detalle": "Se explica el ejemplo de few-shot learning, donde meta-parameters theta se optimizan para que la adaptación con el training set de una tarea prediga bien el test set, bajo el principio de que train y test deben coincidir.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3926,
+   "fin_s": 4436
+  },
+  {
+   "inicio": "1:13:56",
+   "tema": "Modelo gráfico y terminología support y query",
+   "detalle": "Se presenta el modelo gráfico donde theta es el prior compartido y phi_i son parámetros por tarea, y se define K-shot learning junto con los nombres support set y query set.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4436,
+   "fin_s": 4562
+  },
+  {
+   "inicio": "1:16:02",
+   "tema": "Relación con multitarea, hyperparameter optimization y AutoML",
+   "detalle": "Se muestra que multi-task learning es un caso particular de meta-learning y se conecta el enfoque con optimización de hiperparámetros y búsqueda de arquitecturas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4562,
+   "fin_s": 4625
+  },
+  {
+   "inicio": "1:17:05",
+   "tema": "Cierre y anuncios de la clase",
+   "detalle": "Se responden preguntas finales, se anuncia que la segunda mitad de la clase pasa a la próxima y que la fecha de entrega de la tarea 1 se va a postergar, y se recuerdan los plazos de papers y TensorFlow.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4625,
+   "fin_s": 4663
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

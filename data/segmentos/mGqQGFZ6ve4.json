@@ -1,0 +1,176 @@
+{
+ "resumen": "La charla de Stanford CS547 (Berkeley) plantea cómo hacer investigación en HCI de sistemas en la era de la generación de código con IA. Presenta dos líneas de trabajo: entornos de desarrollo aumentados (PALE, Ply) y aplicaciones alterables que generan código en tiempo de ejecución (Grommet, CARE). Cierra con una reflexión sobre si el playbook clásico de systems HCI sigue funcionando cuando todos dependen de los mismos modelos preentrenados.",
+ "temas": [
+  "Interacción humano-IA",
+  "Prompting, razonamiento y agentes",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Generación de código con LLMs",
+  "Entornos de desarrollo aumentados",
+  "Exploración del espacio de diseño",
+  "Program synthesis vs. predicción de tokens",
+  "Trigger-action programming",
+  "Programación de usuarios finales (end-user programming)",
+  "Generación de comportamiento en runtime",
+  "Código desechable vs. durable",
+  "DSL de dominio restringido",
+  "Modelos preentrenados como capa base",
+  "Metodología de systems HCI"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y mapa de la charla",
+   "detalle": "El expositor presenta los dos ejes de la charla: entornos de desarrollo aumentados y aplicaciones con generación de código integrada.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Irrupción de la IA generativa en la comunidad HCI",
+   "detalle": "Se ubica el momento en que la IA generativa entró en HCI (CHI 2023) y cómo creció desde entonces la cantidad de papers con modelos preentrenados.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 104,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Metaanálisis de papers y herramientas de código comerciales",
+   "detalle": "Se revisan encuestas sobre aplicaciones de modelos preentrenados, donde la programación aparece como un área central, junto con productos como Copilot o Cursor y sus promesas de productividad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 165,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Paralelismos con MOOCs y límites para no expertos",
+   "detalle": "Se compara la situación actual con la promesa de los MOOCs, que funcionaron bien para aprendices ya avanzados pero no para el resto, y se sugiere que las herramientas de código siguen el mismo patrón.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 291,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "De wrappers de chat a integración con el IDE",
+   "detalle": "Se contrasta una interfaz tipo chat, desconectada del flujo de trabajo, con modelos que acceden al código base y modifican directamente el editor.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 353,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Generación de código como componente oculto",
+   "detalle": "Se introduce la idea de usar la generación de código dentro de aplicaciones interactivas, donde el usuario no programa, con el ejemplo de React Genie.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 415,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Program synthesis: antecedentes y AutomaTutor",
+   "detalle": "Se explica la diferencia entre buscar en el espacio de programas (synthesis) y predecir tokens, y se muestran Sketch y AutomaTutor como antecedentes de la misma idea.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 539,
+   "fin_s": 697
+  },
+  {
+   "inicio": "11:37",
+   "tema": "PALE: programación como actividad de diseño",
+   "detalle": "Se presenta PALE, que traslada el proceso de diseño (reencuadre del problema y exploración de alternativas) al desarrollo de software antes de generar código.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 697,
+   "fin_s": 1323
+  },
+  {
+   "inicio": "22:03",
+   "tema": "Evaluación de PALE y sobrecarga de información",
+   "detalle": "Con 11 participantes, PALE aceleró los ciclos de diseño, pero los usuarios se abrumaron con la cantidad de paneles y alternativas generadas, lo que dificultó mantener el foco.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1323,
+   "fin_s": 1480
+  },
+  {
+   "inicio": "24:40",
+   "tema": "Trigger-action programming y el problema del código oculto",
+   "detalle": "Se plantea que los usuarios finales necesitan lógica más compleja que if-this-then-that, y que el dilema es cómo confiar en código que nunca ven.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1480,
+   "fin_s": 1638
+  },
+  {
+   "inicio": "27:18",
+   "tema": "Ply: capas, visualizaciones y parámetros generados",
+   "detalle": "Ply descompone el código en capas con visualizaciones automáticas y controles de parámetros generados, que sirven para verificar que el comportamiento es el esperado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1638,
+   "fin_s": 1936
+  },
+  {
+   "inicio": "32:16",
+   "tema": "Límites de Ply: la descomposición sigue siendo difícil",
+   "detalle": "En la discusión se aclara que el público de end-user programming tiene conceptos sofisticados y que Ply da el sustrato, pero no ayuda a descomponer problemas, que es la parte más difícil.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1936,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "Aplicaciones alterables y Grommet en juegos",
+   "detalle": "Se pasa al segundo eje con Grommet, que genera comportamientos de juego en runtime con LLMs cuando el desarrollador no definió una interacción.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2029,
+   "fin_s": 2313
+  },
+  {
+   "inicio": "38:33",
+   "tema": "Preocupaciones de 13 desarrolladores de juegos",
+   "detalle": "Las entrevistas muestran temor a perder el control creativo y a generar mala experiencia, pero también interés en usar la generación como herramienta de prototipado y recolección de datos en alfa.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2313,
+   "fin_s": 2435
+  },
+  {
+   "inicio": "40:35",
+   "tema": "Código desechable vs. código durable",
+   "detalle": "Siguiendo a Armando Fox, se propone usar la generación de código para producir código desechable que ayude a descubrir qué código durable conviene escribir después.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2435,
+   "fin_s": 2558
+  },
+  {
+   "inicio": "42:38",
+   "tema": "¿Sigue funcionando el playbook de systems HCI?",
+   "detalle": "Se revisa la metodología clásica de systems HCI y se cuestiona si es posible investigar con recursos limitados cuando todos usan los mismos modelos preentrenados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2558,
+   "fin_s": 2875
+  },
+  {
+   "inicio": "47:55",
+   "tema": "CARE: prescripciones de rehabilitación generadas",
+   "detalle": "Se describe CARE, donde fisioterapeutas escriben prescripciones en texto y el sistema genera programas de ejercicio para pacientes con ACV, usando una API restringida como DSL.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2875,
+   "fin_s": 3061
+  },
+  {
+   "inicio": "51:01",
+   "tema": "Preguntas: investigación y educación con code generation",
+   "detalle": "Se discute si los investigadores usan estas herramientas en su propio trabajo y qué pasará con quienes aprendan a programar con la IA en el circuito.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3061,
+   "fin_s": 3157
+  },
+  {
+   "inicio": "52:37",
+   "tema": "Patrones de interfaz y código generado repetido",
+   "detalle": "Se responde que los patrones de UI podrían recuperarse vía RAG, y se señala que la generación actual viola el principio DRY al regenerar funciones casi idénticas una y otra vez.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3157,
+   "fin_s": 3285
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

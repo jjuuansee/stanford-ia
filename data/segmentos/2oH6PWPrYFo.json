@@ -1,0 +1,131 @@
+{
+ "resumen": "Clase sobre mid/post-training para llegar de un modelo base tipo GPT-3 a algo similar a ChatGPT. Cubre SFT (datasets, formato, conocimiento, seguridad, cantidad de datos), la recolección de datos de preferencias con anotadores humanos o modelos, y los algoritmos de RLHF (PPO y DPO), además de los problemas de over-optimization y mode collapse.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "post-training",
+  "instruction following",
+  "SFT",
+  "FLAN",
+  "distillation",
+  "hallucination y tail knowledge",
+  "safety tuning",
+  "midtraining",
+  "RLHF",
+  "reward model",
+  "PPO",
+  "DPO",
+  "over-optimization",
+  "mode collapse"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Del modelo base a ChatGPT: post-training",
+   "detalle": "Se plantea por qué un modelo base como GPT-3 es limitado y cómo el post-training (SFT y RL) extrae el comportamiento de instruction following, con la salvedad de que los detalles de los labs son secretos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Evolución de los datasets de SFT",
+   "detalle": "Recorrido por FLAN, Self-Instruct, Alpaca, Vicuna, Open Assistant, WizardLM, Tulu3 y los datos agénticos y de tool use como los de Nemotron.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 451,
+   "fin_s": 1141
+  },
+  {
+   "inicio": "19:01",
+   "tema": "Estilo, longitud y cambios en los datos",
+   "detalle": "Se discute cómo el estilo y la longitud de las respuestas distorsionan las preferencias y los benchmarks sin mejorar las capacidades reales del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1141,
+   "fin_s": 1328
+  },
+  {
+   "inicio": "22:08",
+   "tema": "Conocimiento, alucinaciones y rol del RL",
+   "detalle": "Entrenar con conocimiento que el modelo no tiene lo enseña a emitir hechos inventados, y por eso el RL ayuda a que el modelo aprenda qué sabe y qué no.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1328,
+   "fin_s": 1704
+  },
+  {
+   "inicio": "28:24",
+   "tema": "Safety tuning con pocos ejemplos",
+   "detalle": "Se explica el balance entre violation rate y false refusal rate, cómo se mina WildChat para armar datos de seguridad y por qué bastan unos 500 ejemplos para mover al modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1704,
+   "fin_s": 2046
+  },
+  {
+   "inicio": "34:06",
+   "tema": "Preguntas sobre SFT y qué hay en el pretraining",
+   "detalle": "Resumen de que SFT extrae comportamientos ya presentes con pocos datos de calidad, y discusión sobre SFT versus RL.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2046,
+   "fin_s": 2142
+  },
+  {
+   "inicio": "35:42",
+   "tema": "Midtraining: mezclar instruction tuning en pretraining",
+   "detalle": "El instruction tuning se mezcla en la fase de decay del pretraining, lo que borra la frontera con el post-training, y se comenta cómo se eligen las mezclas de datos mediante ablations.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2142,
+   "fin_s": 2525
+  },
+  {
+   "inicio": "42:05",
+   "tema": "Introducción a RLHF: maximizar recompensa",
+   "detalle": "Se contrasta el generative modeling del pretraining y SFT con la lógica de RLHF, donde se optimiza una policy para maximizar un reward, y se explica por qué es más fácil juzgar que generar.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2525,
+   "fin_s": 2782
+  },
+  {
+   "inicio": "46:22",
+   "tema": "Recolección de datos de preferencias",
+   "detalle": "Cómo se arma el pipeline de RLHF con ratings por pares, las guías de annotation de InstructGPT y Bard, y la evolución hacia anotadores expertos y mejor pagos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2782,
+   "fin_s": 3177
+  },
+  {
+   "inicio": "52:57",
+   "tema": "Sesgos y calidad de los anotadores",
+   "detalle": "Los demográficos y la expertise de los anotadores influyen en las opiniones y el comportamiento del modelo, y medir su calidad es difícil.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3177,
+   "fin_s": 3529
+  },
+  {
+   "inicio": "58:49",
+   "tema": "Anotación con modelos y feedback sintético",
+   "detalle": "Los LLMs anotan bien y mucho más barato (UltraFeedback, Zephyr, Tulu3, Constitutional AI), aunque heredan sesgos como el de length.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3529,
+   "fin_s": 3938
+  },
+  {
+   "inicio": "1:05:38",
+   "tema": "De PPO a DPO",
+   "detalle": "Se plantea el objetivo de RLHF con KL, se resume la progresión policy gradient, TRPO y PPO, y se deriva DPO a partir de la solución cerrada de la policy óptima.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3938,
+   "fin_s": 4597
+  },
+  {
+   "inicio": "1:16:37",
+   "tema": "Problemas de RLHF y transición a RLVR",
+   "detalle": "Se tratan over-optimization del reward model, mode collapse, falta de calibración y se anticipa GRPO y RLVR para la próxima clase.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4597,
+   "fin_s": 4795
+  }
+ ],
+ "modelo": "sonnet"
+}

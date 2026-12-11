@@ -1,0 +1,114 @@
+{
+ "resumen": "El video explica por qué minimizar el training loss no alcanza para generalizar, ya que el objetivo real es el error en ejemplos futuros, que se aproxima con un test set. Presenta la descomposición en approximation error y estimation error, y muestra cómo controlar el tamaño de la clase de hipótesis con feature selection, regularización L2 y early stopping.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "overfitting",
+  "training loss",
+  "rote learning",
+  "test set",
+  "error de generalización",
+  "approximation error",
+  "estimation error",
+  "clase de hipótesis",
+  "feature selection",
+  "regularización L2",
+  "norma de los pesos",
+  "early stopping"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del framework de machine learning",
+   "detalle": "Recuerda los tres componentes de diseño: clase de hipótesis, función de pérdida y algoritmo de optimización (gradient descent o SGD).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Limitaciones del training loss como objetivo",
+   "detalle": "Muestra con el ejemplo de rote learning que un predictor puede tener training loss cero y aun así no servir para nada.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 37,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Overfitting ilustrado en clasificación y regresión",
+   "detalle": "Compara fronteras de decisión y curvas que pasan por todos los puntos de entrenamiento contra modelos más simples que capturan la tendencia general.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 102,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "El objetivo real: error en ejemplos futuros",
+   "detalle": "Plantea que lo que importa es el desempeño sobre datos no vistos, y que el test set es un sustituto de esos ejemplos futuros.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 164,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Marco formal: f*, clase de hipótesis y predictor aprendido",
+   "detalle": "Define f* como el predictor ideal, F como la clase de hipótesis, g como el mejor predictor dentro de F y f̂ como el que devuelve el algoritmo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 261,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tml": "",
+   "tema": "Descomposición del error en approximation y estimation",
+   "detalle": "Escribe el error como la suma de approximation error (qué tan buena es la clase) y estimation error (qué tan bien se estima g con datos limitados).",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 327,
+   "fin_s": 422
+  },
+  {
+   "inicio": "07:02",
+   "tema": "Cómo cambian los errores al crecer la clase",
+   "detalle": "Explica que el approximation error baja y el estimation error sube al agrandar la clase de hipótesis, y que el balance entre ambos define la generalización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 422,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Controlar la dimensionalidad con feature selection",
+   "detalle": "Muestra que lo que cuenta es la cantidad de features y no la cantidad de templates ni la complejidad de cada una, y menciona métodos manuales y automáticos como forward selection, boosting o L1.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 514,
+   "fin_s": 641
+  },
+  {
+   "inicio": "10:41",
+   "tema": "Controlar la norma de los pesos y regularización L2",
+   "detalle": "Introduce la penalización lambda sobre la norma al cuadrado de w y explica cómo el gradient descent empuja los pesos hacia cero en cada paso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 641,
+   "fin_s": 767
+  },
+  {
+   "inicio": "12:47",
+   "tema": "Early stopping como regularización implícita",
+   "detalle": "Describe cómo cortar gradient descent antes de tiempo limita la norma de w, porque partir de cero da la norma mínima y esta crece con las iteraciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 767,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Resumen y la idea de mantenerlo simple",
+   "detalle": "Repasa que hay que equilibrar el ajuste al training error con no dejar crecer demasiado la clase, y cierra con el mensaje de mantener los modelos simples.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 828,
+   "fin_s": 894
+  }
+ ],
+ "modelo": "haiku"
+}

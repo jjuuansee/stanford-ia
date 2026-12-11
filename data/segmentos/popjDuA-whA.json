@@ -1,0 +1,161 @@
+{
+ "resumen": "Rui Wang presenta π0-style trabajo de su lab sobre un modelo fundacional abierto para manipulación local con robots humanoides, que combina locomoción y manipulación con un modelo Vision-Language-Action. Explica el uso de datos egocéntricos de humanos a gran escala para el preentrenamiento, la tokenización de acciones, un head MMDiT, y un sistema de real-time chunking para desplegar el modelo en un Unitree G1. Cierra con resultados comparativos, demos reales, otros trabajos de teleoperación y líneas futuras.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Vision-Language-Action (VLA)",
+  "Manipulación local humanoide",
+  "Datos egocéntricos humanos",
+  "Pirámide de datos para robot learning",
+  "Sim-to-real gap",
+  "Tokenización de acciones (FAST, DCT)",
+  "Flow matching",
+  "MMDiT / joint attention",
+  "Real-time action chunking",
+  "Teleoperación con VR y guantes",
+  "Retargeting de manos",
+  "Action expert"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: avances recientes en robótica",
+   "detalle": "Se muestran ejemplos de autos autónomos, robots humanoides y manipuladores que motivan el auge de la robótica basada en aprendizaje.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Factores que impulsan el progreso robótico",
+   "detalle": "Se repasan hardware (Unitree, Shadow Hand, sensado táctil), algoritmos (VLA, world models) y datos (simulación y captura real).",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 96,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Brecha hacia humanoides útiles y objetivo del lab",
+   "detalle": "Se explica por qué todavía faltan humanoides que trabajen en fábricas o casas, y se plantea la meta de un modelo unificado que controle locomoción y manipulación.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 315,
+   "fin_s": 409
+  },
+  {
+   "inicio": "06:49",
+   "tema": "Pirámide de datos: internet, simulación y teleoperación",
+   "detalle": "Se comparan las fuentes de datos según su ruido, la brecha física con la simulación y el costo de la teleoperación real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 409,
+   "fin_s": 598
+  },
+  {
+   "inicio": "09:58",
+   "tema": "Desafíos del espacio de acción y del despliegue",
+   "detalle": "Se contrasta un brazo fijo de 18 DOF con un humanoide de unos 43 DOF y se mencionan la latencia de inferencia y el jitter en tiempo real.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 598,
+   "fin_s": 786
+  },
+  {
+   "inicio": "13:06",
+   "tema": "Datos egocéntricos humanos y preguntas de captura",
+   "detalle": "Se justifican los datos egocéntricos por escalabilidad y alineación de observaciones y acciones, y se responde sobre campos de visión, cámaras y guantes de tres dedos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 786,
+   "fin_s": 1095
+  },
+  {
+   "inicio": "18:15",
+   "tema": "Setup de teleoperación con VR y guantes",
+   "detalle": "Se describe el uso de un headset VR, trackers IMU y guantes Manus para controlar el cuerpo completo, combinando IK multiobjetivo en la parte superior y una política RL en la inferior.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1095,
+   "fin_s": 1220
+  },
+  {
+   "inicio": "20:20",
+   "tema": "Dataset HumanoidEveryday y benchmark de políticas",
+   "detalle": "Se presenta un dataset con más de 10.000 trayectorias y 260 tareas, se reduce la latencia de control y se comparan DP, DP3, Pi0.5 y GR00T 1.5.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1220,
+   "fin_s": 1536
+  },
+  {
+   "inicio": "25:36",
+   "tema": "Pipeline de dos etapas con video egocéntrico",
+   "detalle": "Se explica el preentrenamiento de un VLM con video egocéntrico y acciones discretas, seguido de un post-entrenamiento de un action expert con datos de teleoperación.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1536,
+   "fin_s": 1636
+  },
+  {
+   "inicio": "27:16",
+   "tema": "Tokenización de acciones con FAST",
+   "detalle": "Se describe cómo FAST comprime acciones continuas de 48 dimensiones en tokens discretos mediante DCT, cuantización y BPE, y el fine-tuning del tokenizer.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1636,
+   "fin_s": 1884
+  },
+  {
+   "inicio": "31:24",
+   "tema": "Post-entrenamiento con flow matching y MMDiT",
+   "detalle": "Se congela el backbone VLM, se entrena el action expert con flow matching sobre datos de teleoperación y se propone el MMDiT head con atención conjunta en lugar de cross-attention.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1884,
+   "fin_s": 2140
+  },
+  {
+   "inicio": "35:40",
+   "tema": "Real-time chunking y arquitectura cliente-servidor",
+   "detalle": "Se explica cómo evitar pausas y saltos entre chunks de acciones mediante inpainting en entrenamiento, y cómo se separan el robot cliente y el servidor GPU a 30 Hz.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2140,
+   "fin_s": 2620
+  },
+  {
+   "inicio": "43:40",
+   "tema": "Resultados frente a GR00T y pi0.5 con ablations",
+   "detalle": "Se reporta una mejora de 40% sobre GR00T 1.6 usando alrededor de 10% de los datos de preentrenamiento, junto con ablations sobre una tarea de largo horizonte.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2620,
+   "fin_s": 2713
+  },
+  {
+   "inicio": "45:13",
+   "tema": "Demos en tiempo real y preguntas sobre comparativas",
+   "detalle": "Se muestran ocho tareas domésticas de cuerpo completo controladas por el VLA sin teleoperación, y se discute por qué pi0.5 rinde mejor en tareas de mesa.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2713,
+   "fin_s": 3011
+  },
+  {
+   "inicio": "50:11",
+   "tema": "Teleoperación whole-body con IMU y manos Wuji",
+   "detalle": "Se presenta un sistema basado en trackers IMU y retargeting aprendido con un MLP, entrenado con datos recolectados mediante IK por optimización.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3011,
+   "fin_s": 3482
+  },
+  {
+   "inicio": "58:02",
+   "tema": "Direcciones futuras: escalar datos y modelos",
+   "detalle": "Se plantea escalar de 1.000 a 1 millón de horas de datos, mejorar los dispositivos de captura y desarrollar modelos más eficientes en datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3482,
+   "fin_s": 3574
+  },
+  {
+   "inicio": "59:34",
+   "tema": "Preguntas finales: contexto, estéreo y fuerza",
+   "detalle": "Se discute si los modelos aprenden comportamiento o entorno, si el estéreo es crítico, la generalización zero-shot y la necesidad de control por fuerza y torque.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3574,
+   "fin_s": 3850
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,128 @@
+{
+ "resumen": "La clase presenta la regresión por componentes principales (PCR), que primero resume las variables predictoras con componentes principales de máxima varianza y después ajusta mínimos cuadrados sobre ellos. Compara ese enfoque con partial least squares, que elige las direcciones de forma supervisada, y lo relaciona con ridge regression. Cierra con la idea de que estos métodos sirven cuando hay muchas variables y pocas observaciones.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Componentes principales (principal components)",
+  "Regresión por componentes principales (PCR)",
+  "Partial least squares (PLS)",
+  "Varianza máxima y direcciones no correlacionadas",
+  "Compromiso sesgo-varianza (bias-variance tradeoff)",
+  "Número de componentes M",
+  "Validación cruzada (cross-validation)",
+  "Error cuadrático medio de test (test MSE)",
+  "Relación entre PCR y ridge regression",
+  "Alta dimensionalidad (muchas variables, pocas observaciones)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la regresión por componentes principales",
+   "detalle": "Se presenta PCR como un procedimiento de dos pasos: obtener componentes principales y luego aplicar mínimos cuadrados sobre ellos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Definición de componentes principales",
+   "detalle": "El primer componente es la combinación lineal de variables con mayor varianza, y los siguientes son las combinaciones de máxima varianza no correlacionadas con los anteriores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 32,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Ejemplo en 2D con población y gasto publicitario",
+   "detalle": "Con dos variables de 100 ciudades se muestra que pocos componentes pueden capturar la mayor parte de la variación de los datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 64,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Geometría: dirección de máxima dispersión y distancias mínimas",
+   "detalle": "El primer componente es la recta que maximiza la dispersión de los puntos proyectados y, a la vez, minimiza la suma de distancias cuadradas a ella.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 162,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "El primer componente como predictor resumido",
+   "detalle": "Se propone usar el primer componente en lugar de las variables originales para predecir la respuesta, porque resume bien ambas variables.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 258,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Sesgo, varianza y MSE según el número de componentes",
+   "detalle": "Con más componentes baja el sesgo y sube la varianza, y el MSE muestra una forma de U con un mínimo en un número intermedio de componentes.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 353,
+   "fin_s": 449
+  },
+  {
+   "inicio": "07:29",
+   "tema": "Supuesto de que la alta varianza implica relación con y",
+   "detalle": "Se discute por qué elegir componentes solo por varianza de los predictores puede fallar, y se argumenta que en datos observacionales lo medido suele ser relevante.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 449,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Elegir M mediante validación cruzada",
+   "detalle": "Se recomienda estimar el error de test con validación cruzada para seleccionar el número de componentes M.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 573,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Resultado decepcionante en el dataset Credit",
+   "detalle": "La validación cruzada elige M cercano a p, es decir, mínimos cuadrados comunes, por lo que PCR no mejora sobre la regresión lineal clásica en ese caso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 668,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Partial least squares: componentes supervisados",
+   "detalle": "PLS construye los componentes Z1 a Zm usando también la respuesta y, a diferencia de PCR, que los obtiene sin mirar y.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 701,
+   "fin_s": 794
+  },
+  {
+   "inicio": "13:14",
+   "tema": "Cómo se calcula PLS y su ganancia práctica",
+   "detalle": "Se explica que el primer componente de PLS es proporcional a la correlación entre y y X, pero en la práctica su ventaja sobre PCR suele ser pequeña.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 794,
+   "fin_s": 856
+  },
+  {
+   "inicio": "14:16",
+   "tema": "Conexión entre PCR, PLS y ridge regression",
+   "detalle": "PCR puede verse como una versión discreta de ridge regression, que encoge las variables de forma continua en lugar de por saltos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 856,
+   "fin_s": 887
+  },
+  {
+   "inicio": "14:47",
+   "tema": "Cierre: selección de modelos con muchas variables",
+   "detalle": "Se concluye que estos métodos son útiles cuando hay muchas variables y pocas observaciones, porque mínimos cuadrados sobreajustaría en esos casos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 887,
+   "fin_s": 949
+  }
+ ],
+ "modelo": "haiku"
+}

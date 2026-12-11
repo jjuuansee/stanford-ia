@@ -1,0 +1,40 @@
+# Stanford Seminar - Recent progress in verifying neural networks, Zico Kolter
+
+**CS521 — AI Safety Seminar** · Clase 4 de 8 · 1 h 00 min · [Ver en YouTube](https://www.youtube.com/watch?v=Ma2rKDu-714)
+
+## Resumen
+
+La charla de Zico Kolter, en el seminario CS521 de seguridad en IA de Stanford, explica por qué las redes neuronales son vulnerables a ataques adversariales y qué significa verificar formalmente su robustez. Presenta cómo, mediante relajaciones, branch and bound y cómputo en GPU, los verificadores recientes son hasta mil veces más rápidos que los solvers genéricos, aunque todavía lejos de escalar a modelos modernos. Cierra cuestionando el costo de la robustez y proponiendo extender la verificación a otras propiedades y grafos de cómputo.
+
+**Temas:** [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [Búsqueda, planificación y lógica](../../temas/busqueda-planificacion-y-logica.md) · [Sistemas, GPUs y eficiencia](../../temas/sistemas-gpus-y-eficiencia.md)
+
+**Conceptos:** Ataques adversariales, Verificación formal de redes neuronales, Robustez a perturbaciones (norma L-infinito), Activación ReLU, Programación lineal entera mixta (MILP), Relajación convexa, Branch and bound, Paralelización en GPU por mini-batches, Reluplex, Trade-off entre robustez y precisión limpia, VNN-COMP, Alpha-beta-CROWN
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=Ma2rKDu-714) | **Introducción, autoría del trabajo y formato interactivo** | Zico Kolter agradece a su equipo, presenta la estructura de la charla y propone que el público interrumpa con preguntas. |
+| [01:42](https://www.youtube.com/watch?v=Ma2rKDu-714&t=102s) | **Promesa y peligros del deep learning** | Se muestran ejemplos impresionantes como AlphaFold, PaLM y DALL-E 2, junto con las fallas conocidas de estos modelos. |
+| [05:17](https://www.youtube.com/watch?v=Ma2rKDu-714&t=317s) | **Ataques adversariales y amenaza de seguridad real** | Se muestran perturbaciones imperceptibles que cambian la clasificación, parches físicos contra detectores de objetos y data poisoning, y se argumenta que son una amenaza genuina. |
+| [08:52](https://www.youtube.com/watch?v=Ma2rKDu-714&t=532s) | **Planteo de la verificación formal de robustez** | Se propone la pregunta de qué haría falta para garantizar que pequeñas perturbaciones no cambien la salida del clasificador. |
+| [10:25](https://www.youtube.com/watch?v=Ma2rKDu-714&t=625s) | **Verificación como propiedad entrada-salida** | La región alcanzable de una bola de perturbaciones tras una red no lineal es un conjunto no convexo, y verificar consiste en certificar que queda de un solo lado de la frontera de decisión. |
+| [12:57](https://www.youtube.com/watch?v=Ma2rKDu-714&t=777s) | **Enfoques: optimización combinatoria frente a verificación incompleta** | Se distinguen la optimización combinatoria exacta, que es el foco de la charla, y la verificación incompleta basada en sobrerrelajaciones, que puede dar falsos positivos. |
+| [14:33](https://www.youtube.com/watch?v=Ma2rKDu-714&t=873s) | **Elección del epsilon y limitaciones de la noción de perturbación** | Se discute que no hay una forma buena de elegir el máximo de perturbación permitido y que una bola Lp no captura todos los ataques reales. |
+| [16:09](https://www.youtube.com/watch?v=Ma2rKDu-714&t=969s) | **Formulación matemática para redes con ReLU** | Se escribe el ataque adversarial como un problema de optimización sujeto a las restricciones lineales de cada capa y a la no linealidad ReLU. |
+| [20:19](https://www.youtube.com/watch?v=Ma2rKDu-714&t=1219s) | **Codificación de la red como MILP** | La no linealidad ReLU se representa con variables enteras indicadoras, lo que convierte la verificación en un programa lineal entero mixto resoluble con solvers estándar. |
+| [21:53](https://www.youtube.com/watch?v=Ma2rKDu-714&t=1313s) | **Límites de los solvers genéricos para verificación** | Gurobi y CPLEX no escalan más allá de redes muy pequeñas, porque ignoran la estructura que tienen las redes neuronales. |
+| [23:27](https://www.youtube.com/watch?v=Ma2rKDu-714&t=1407s) | **Avances de órdenes de magnitud en velocidad de verificación** | Se explica que, en los últimos años, Reluplex y otros métodos lograron mejoras de dos o tres órdenes de magnitud sobre los solvers tradicionales. |
+| [25:01](https://www.youtube.com/watch?v=Ma2rKDu-714&t=1501s) | **Por qué estos métodos son más rápidos: estructura, GPU y paralelismo** | Las cotas de activaciones y las soluciones factibles primales y duales se calculan con pasadas forward y backward en PyTorch, aprovechando GPUs y mini-batches, y se aclara que el algoritmo está diseñado para ese hardware. |
+| [30:13](https://www.youtube.com/watch?v=Ma2rKDu-714&t=1813s) | **Resultados en VNN-COMP 2021 con alpha-beta-CROWN** | El solver del equipo ganó la competencia VNN-COMP 2021 al verificar más redes y ejemplos en menos tiempo que el resto. |
+| [32:20](https://www.youtube.com/watch?v=Ma2rKDu-714&t=1940s) | **Relajación rápida compatible con GPU** | Se describe una relajación dual, más fuerte que la LP estándar, que se puede calcular con una sola pasada backward de la red. |
+| [37:00](https://www.youtube.com/watch?v=Ma2rKDu-714&t=2220s) | **Branch and bound en batches sobre el árbol de subproblemas** | Al dividir las ReLU inestables en casos positivos y negativos, cada subproblema tiene la misma estructura y puede resolverse en paralelo en un solo batch de PyTorch. |
+| [40:36](https://www.youtube.com/watch?v=Ma2rKDu-714&t=2436s) | **Diferencias con los solvers comerciales** | Los solvers comerciales usan cutting planes y simplex, lo que destruye la estructura que permite resolver con forward y backward passes. |
+| [42:41](https://www.youtube.com/watch?v=Ma2rKDu-714&t=2561s) | **Resultados prácticos y brecha con modelos modernos** | Un gráfico muestra que el método es unas mil veces más rápido en una red de 500 mil parámetros, pero todavía no alcanza a modelos con miles de millones de parámetros. |
+| [45:20](https://www.youtube.com/watch?v=Ma2rKDu-714&t=2720s) | **Utilidad práctica de la robustez certificada** | Kolter sostiene que la robustez adversarial es un argumento de venta débil, porque certificarla es caro, tiene costo en precisión y cubre un modelo de amenaza estrecho. |
+| [49:27](https://www.youtube.com/watch?v=Ma2rKDu-714&t=2967s) | **Por qué la industria no prioriza la seguridad adversarial** | Se mencionan razones como que los ataques no parecen un problema práctico todavía, que el acceso a los modelos es limitado y que no se quiere sacrificar rendimiento. |
+| [51:30](https://www.youtube.com/watch?v=Ma2rKDu-714&t=3090s) | **Costo de la robustez en precisión y generalización** | Se discute la evidencia teórica de que robustez y precisión entran en conflicto, y que los modelos robustos pueden generalizar peor incluso con el mismo error de entrenamiento. |
+| [53:35](https://www.youtube.com/watch?v=Ma2rKDu-714&t=3215s) | **Analogía con la seguridad del software** | Kolter compara la situación con el software inseguro: en la IA ni siquiera se sabe en teoría cómo arreglar los agujeros de seguridad, y eso va a traer problemas. |
+| [55:07](https://www.youtube.com/watch?v=Ma2rKDu-714&t=3307s) | **Verificar más allá de la robustez y grafos de cómputo** | Se propone verificar propiedades como corrección, estabilidad y cobertura, y se sostiene que lo verdaderamente nuevo son los métodos para grafos de cómputo estáticos. |
+| [56:41](https://www.youtube.com/watch?v=Ma2rKDu-714&t=3401s) | **Direcciones futuras y workshop en ICML** | Se plantea aplicar estas técnicas a la verificación en machine learning y más allá, y se invita al workshop co-organizado en ICML con fecha de entrega a fines de mayo. |
+| [58:12](https://www.youtube.com/watch?v=Ma2rKDu-714&t=3492s) | **Preguntas sobre arquitecturas con mejores garantías** | Ante una pregunta sobre rediseñar arquitecturas para facilitar la verificación, Kolter reconoce que probaron variantes sin lograr avances competitivos. |

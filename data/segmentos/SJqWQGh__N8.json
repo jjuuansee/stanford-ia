@@ -1,0 +1,167 @@
+{
+ "resumen": "La clase presenta las limitaciones de las GNN clásicas en tareas sensibles a la estructura del grafo, como clasificación de nodos, link prediction y clasificación de grafos, donde nodos o grafos no isomorfos reciben el mismo embedding. Para resolverlo, introduce las Identity-Aware GNN (IDGNN), que colorean el nodo de interés y usan message passing heterogéneo, lo que les permite contar ciclos y superar el test de 1-WL. Cierra con un repaso de las anclas usadas en las position-aware GNN.",
+ "temas": [
+  "Grafos y GNNs",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "GNN clásica",
+  "tareas structure-aware",
+  "computation graph",
+  "test de Weisfeiler-Lehman (1-WL)",
+  "grafos no isomorfos",
+  "coloreo inductivo de nodos",
+  "message passing heterogéneo",
+  "Identity-Aware GNN (IDGNN)",
+  "conteo de ciclos",
+  "link prediction",
+  "anclas (position-aware GNN)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción: de tareas position-aware a structure-aware",
+   "detalle": "Se recuerda que las GNN clásicas fallan en tareas de posición y se plantea pasar a tareas que dependen de la estructura.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Tres niveles de fallo de las GNN",
+   "detalle": "Se anticipa que las GNN fallan en tareas structure-aware a nivel de nodo, de link y de grafo, en casos de simetría extrema.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 70,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Fallo en clasificación de nodos por simetría",
+   "detalle": "Dos nodos con el mismo computation graph reciben el mismo embedding, por lo que no pueden tener etiquetas distintas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 101,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Fallo en link prediction por simetría",
+   "detalle": "Dos posibles enlaces con computation graphs idénticos reciben la misma probabilidad, aunque en la realidad debería diferir.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 163,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Fallo a nivel de grafo: grafos no isomorfos",
+   "detalle": "Grafos distintos pero muy simétricos, con todos los nodos del mismo grado, obtienen el mismo embedding, lo que es un caso límite del test 1-WL.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 194,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Idea clave: coloreo del nodo de interés",
+   "detalle": "Se propone colorear el nodo que se quiere embeber para que el computation graph recuerde cuándo vuelve a ese nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 257,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Por qué el coloreo es inductivo",
+   "detalle": "El coloreo solo marca el nodo de partida, por lo que el resultado no depende de la numeración o identidad de los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 322,
+   "fin_s": 423
+  },
+  {
+   "inicio": "07:03",
+   "tema": "Coloreo aplicado a clasificación de nodos",
+   "detalle": "Se compara un nodo en un triángulo con uno en un cuadrado y se ve que, al colorear la raíz, sus computation graphs se vuelven distintos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 423,
+   "fin_s": 519
+  },
+  {
+   "inicio": "08:39",
+   "tema": "Coloreo aplicado a clasificación de grafos",
+   "detalle": "Los embeddings de nodos coloreados difieren y, al agregarlos, los embeddings de grafo también quedan separados.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 519,
+   "fin_s": 584
+  },
+  {
+   "inicio": "09:44",
+   "tema": "Coloreo de pares de nodos en link prediction",
+   "detalle": "Al colorear ambos extremos del posible enlace se distinguen los computation graphs y se asignan probabilidades diferentes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 584,
+   "fin_s": 648
+  },
+  {
+   "inicio": "10:48",
+   "tema": "Cómo construir una IDGNN: planteo general",
+   "detalle": "Se resume que el coloreo de casos simétricos permite distinguirlos y se plantea cómo diseñar una GNN que use esa información.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 648,
+   "fin_s": 680
+  },
+  {
+   "inicio": "11:20",
+   "tema": "Message passing heterogéneo según el color",
+   "detalle": "Se usan distintas funciones de agregación y transformación para nodos coloreados y no coloreados dentro de cada capa.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 680,
+   "fin_s": 777
+  },
+  {
+   "inicio": "12:57",
+   "tema": "Por qué el message passing heterogéneo distingue nodos",
+   "detalle": "Con parámetros distintos por color, dos nodos con igual estructura pero distinto coloreo generan embeddings diferentes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 777,
+   "fin_s": 839
+  },
+  {
+   "inicio": "13:59",
+   "tema": "Comparación entre GNN clásica e IDGNN",
+   "detalle": "En la GNN clásica la información de color no existe, mientras que la IDGNN la conserva desde las hojas hasta la raíz.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 839,
+   "fin_s": 905
+  },
+  {
+   "inicio": "15:05",
+   "tema": "IDGNN como contador de ciclos",
+   "detalle": "Se muestra que la IDGNN puede detectar si un nodo pertenece a ciclos de longitud 3 o 4 mediante el message passing.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 905,
+   "fin_s": 968
+  },
+  {
+   "inicio": "16:08",
+   "tema": "Versión simplificada: conteo de ciclos como features",
+   "detalle": "Se agregan como features de nodo los conteos de ciclos por capa y se usa una GNN homogénea sin colores.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 968,
+   "fin_s": 1063
+  },
+  {
+   "inicio": "17:43",
+   "tema": "Resumen de IDGNN y su expresividad",
+   "detalle": "Se explica que el coloreo puede aplicarse a cualquier arquitectura (GCN, GraphSAGE, GIN) y supera al test 1-WL.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1063,
+   "fin_s": 1156
+  },
+  {
+   "inicio": "19:16",
+   "tema": "Repaso de anclas en position-aware GNN",
+   "detalle": "Se recuerda que la posición de un nodo se caracteriza por sus distancias a anclas de distintos tamaños.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1156,
+   "fin_s": 1201
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

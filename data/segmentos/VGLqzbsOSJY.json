@@ -1,0 +1,147 @@
+{
+ "resumen": "La clase presenta offline reinforcement learning, que busca aprender políticas solo a partir de datasets recolectados previamente, sin interactuar con el entorno. Explica por qué el Q-learning offline falla (sobreestimación y distribution shift), revisa soluciones como CQL y extiende la idea a multitask y goal-conditioned RL.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "offline RL",
+  "replay buffer",
+  "on-policy vs off-policy",
+  "ecuación de Bellman",
+  "fitted Q-iteration",
+  "QT-Opt",
+  "distribution shift",
+  "CQL (conservative Q-learning)",
+  "KL-divergence y restricción de soporte",
+  "advantage-weighted regression (AWR/AWAC)",
+  "conservative data sharing",
+  "hindsight relabeling",
+  "goal chaining",
+  "actionable models"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Receta del ML y límites del loop activo de RL",
+   "detalle": "Se recuerda que el ML moderno necesita datos masivos y modelos expresivos, y se explica por qué el loop de recolección activa limita el RL frente al aprendizaje supervisado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Offline RL: off-policy, buffer y notación",
+   "detalle": "Se define offline RL como aprendizaje desde un dataset fijo, se compara on-policy con off-policy y el replay buffer, y se presenta la notación del objetivo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 195,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Aplicaciones y capacidades de offline RL",
+   "detalle": "Se dan ejemplos donde recolectar datos es costoso o peligroso, y se describen tres capacidades: elegir los mejores comportamientos, generalizar y hacer stitching de trayectorias.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 575,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Fitted Q-iteration y QT-Opt en grasping",
+   "detalle": "Se repasa fitted Q-iteration con la ecuación de Bellman y cómo QT-Opt logra 96% de éxito en grasping con datos offline más una pequeña porción online.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 811,
+   "fin_s": 1122
+  },
+  {
+   "inicio": "18:42",
+   "tema": "Por qué falla offline RL: sobreestimación del max",
+   "detalle": "Con Half Cheetah se muestra que el Q-learning offline no aprende porque el operador max sobreestima acciones nunca vistas, lo que produce distribution shift.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1122,
+   "fin_s": 1544
+  },
+  {
+   "inicio": "25:44",
+   "tema": "Soluciones explícitas: restricciones de soporte y KL",
+   "detalle": "Se plantea restringir la política a la distribución del buffer mediante KL o soporte, y se llega a métodos implícitos como AWR y AWAC con pesos por advantage.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1544,
+   "fin_s": 2032
+  },
+  {
+   "inicio": "33:52",
+   "tema": "Conservative Q-learning (CQL)",
+   "detalle": "Se explica CQL, que baja los Q-values de acciones fuera del soporte de los datos y los mantiene en las acciones vistas, superando a los baselines en tres benchmarks.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2032,
+   "fin_s": 2506
+  },
+  {
+   "inicio": "41:46",
+   "tema": "Multitask offline: sharing de datos y distribution shift",
+   "detalle": "Se analiza por qué compartir datos entre tareas a veces ayuda y a veces perjudica, y se formaliza el relabeling como forma de controlar la distribución del dataset.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2506,
+   "fin_s": 3075
+  },
+  {
+   "inicio": "51:15",
+   "tema": "Conservative data sharing (CDS)",
+   "detalle": "Se propone compartir un episodio con otra tarea solo si el Q conservador aumenta, lo que reduce la KL y supera a HIPI, a las heurísticas manuales y a compartir o no compartir datos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3075,
+   "fin_s": 3356
+  },
+  {
+   "inicio": "55:56",
+   "tema": "Offline goal-conditioned RL con hindsight relabeling",
+   "detalle": "Se plantea extender el hindsight relabeling a datasets sin rewards ni tareas, asignando una recompensa esparsa según el estado alcanzado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3356,
+   "fin_s": 3514
+  },
+  {
+   "inicio": "58:34",
+   "tema": "Actionable Models: negativos artificiales y relabeling",
+   "detalle": "Se presenta el trabajo de Chebotar que usa goals relabeleados y negativos generados con CQL para entrenar un modelo de mundo accionable sobre datos de MT-Opt.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3514,
+   "fin_s": 3920
+  },
+  {
+   "inicio": "1:05:20",
+   "tema": "Goal chaining entre episodios con goals aleatorios",
+   "detalle": "Se explica cómo encadenar objetivos entre trayectorias distintas condicionando sobre goals aleatorios, para que el robot pueda pasar de una tarea a otra.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3920,
+   "fin_s": 4244
+  },
+  {
+   "inicio": "1:10:44",
+   "tema": "Demos en robot: alcanzar imágenes objetivo",
+   "detalle": "Se muestran videos del robot alcanzando imágenes objetivo, con 92% de éxito en grasping, 74% en rearrangement y 66% en containment, incluso con objetos nunca vistos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4244,
+   "fin_s": 4555
+  },
+  {
+   "inicio": "1:15:55",
+   "tema": "Pre-entrenamiento no supervisado y fine-tuning",
+   "detalle": "Se muestra que pre-entrenar con actionable models, o usarlo como objetivo auxiliar, acelera el fine-tuning tanto en simulación como con datos reales.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4555,
+   "fin_s": 4618
+  },
+  {
+   "inicio": "1:16:58",
+   "tema": "Cierre y anticipo de la próxima clase",
+   "detalle": "Se resumen los temas vistos y se anticipa hierarchical RL con skill discovery para tareas de horizonte largo, recordando la entrega de homework 4.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4618,
+   "fin_s": 4659
+  }
+ ],
+ "modelo": "haiku"
+}

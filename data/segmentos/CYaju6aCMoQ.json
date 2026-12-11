@@ -1,0 +1,153 @@
+{
+ "resumen": "Geoffrey Hinton presenta GLOM, un sistema imaginario que combina ideas recientes de redes neuronales para representar jerarquías parte-todo sin violar los principios básicos de cómo funcionan las neuronas. Usa embeddings que actúan como punteros, islas de acuerdo entre niveles y atención entre columnas, y conecta todo con contrastive learning, parse trees perceptuales y neural fields. La charla cierra con la idea de que el sistema se entrena con backpropagation through time y que los niveles altos necesitan conexiones más largas y dispersas.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Visión por computadora y CNNs",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "GLOM",
+  "Islas de acuerdo (islands of agreement)",
+  "Parse trees dinámicos",
+  "Capsules",
+  "Embeddings como punteros",
+  "Contrastive learning y SimCLR",
+  "Atención entre columnas",
+  "Transformational random field",
+  "Transformada de Hough",
+  "Representación multimodal con log-probabilidades",
+  "Backpropagation through time",
+  "Neural fields"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: presentación de GLOM como sistema imaginario",
+   "detalle": "Hinton aclara que la charla es una repetición, que va a usar un sistema imaginario y que el objetivo es explicar cómo una red puede representar jerarquías parte-todo respetando cómo funcionan las neuronas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Parse trees dinámicos y la teoría de Capsules",
+   "detalle": "Explica que las neuronas no se asignan en tiempo de ejecución como la memoria simbólica, y que la teoría de Capsules intentó resolverlo pre-asignando grupos de neuronas y ruteándolos dinámicamente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 101,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "GLOM: columnas, niveles e islas de acuerdo",
+   "detalle": "Describe cómo cada columna contiene varios niveles de representación (nariz, cara, persona, escena) y cómo las islas de acuerdo entre embeddings capturan el parse tree y reducen la redundancia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 261,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Demo del cubo: sistemas de coordenadas y parsing perceptual",
+   "detalle": "Hinton hace un experimento mental con un cubo de alambre rotado para mostrar que las personas usan sistemas de coordenadas y que la misma figura puede percibirse como dos descripciones completamente distintas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 513,
+   "fin_s": 895
+  },
+  {
+   "inicio": "14:55",
+   "tema": "Parsing del cubo, ambigüedad e imágenes mentales",
+   "detalle": "Muestra cómo el parsing de la figura determina qué paralelas se perciben, compara la ambigüedad con la frase next weekend we should be visiting relatives y propone que una imagen mental es una descripción estructural con información de punto de vista.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 895,
+   "fin_s": 1241
+  },
+  {
+   "inicio": "20:41",
+   "tema": "Contrastive learning y SimCLR",
+   "detalle": "Introduce SimCLR: dos crops de una misma imagen con distorsión de color deben tener representaciones parecidas, con pares negativos para evitar el colapso, y luego se entrena un clasificador lineal con etiquetas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1241,
+   "fin_s": 1488
+  },
+  {
+   "inicio": "24:48",
+   "tema": "Limitaciones del contrastive y extensión tipo BERT",
+   "detalle": "Señala que contrastive learning sin atención confunde objetos con escenas y propone usar una forma de atención tipo transformer, comparando con BERT para que aparezcan islas de agreement en frases como New York.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1488,
+   "fin_s": 1678
+  },
+  {
+   "inicio": "27:58",
+   "tema": "Coherencia espacial y visión por fijaciones",
+   "detalle": "Plantea el objetivo de descubrir sin supervisión la coherencia espacial de un rostro (nariz, boca, pose) y aclara que la visión real procesa la imagen con fijaciones de alta resolución, no con resolución uniforme.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1678,
+   "fin_s": 1834
+  },
+  {
+   "inicio": "30:34",
+   "tema": "Arquitectura de una columna: tiempo y predicciones",
+   "detalle": "Describe la arquitectura de un nivel de una columna, con integración temporal, una red bottom-up que predice el nivel superior, una red top-down con coordinate transforms y un término de interacción entre ubicaciones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1834,
+   "fin_s": 2057
+  },
+  {
+   "inicio": "34:17",
+   "tema": "Atención entre columnas, consenso y campos transformacionales",
+   "detalle": "Explica que la interacción entre ubicaciones es un transformer simplificado donde query, key y value son el mismo vector, y que los campos aleatorios de Markov deben ser transformacionales porque las relaciones dependen de transformaciones de coordenadas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2057,
+   "fin_s": 2310
+  },
+  {
+   "inicio": "38:30",
+   "tema": "Transformada de Hough y predicción del todo desde las partes",
+   "detalle": "Propone que cada parte prediga el todo en lugar de interactuar directamente con otras partes, de modo que la coincidencia de predicciones desde columnas distintas confirme la hipótesis, sin necesidad de routing dinámico.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2310,
+   "fin_s": 2437
+  },
+  {
+   "inicio": "40:37",
+   "tema": "Ambigüedad y representación multimodal con log-probabilidades",
+   "detalle": "Argumenta que resolver la ambigüedad en el nivel superior requiere representar distribuciones multimodales, y que cada neurona puede codificar una log-probabilidad vaga que se suma con otras para formar conclusiones precisas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2437,
+   "fin_s": 2685
+  },
+  {
+   "inicio": "44:45",
+   "tema": "Entrenamiento con backprop through time y consenso",
+   "detalle": "Describe el entrenamiento: ocultar parches, dejar que GLOM converja y propagar el error por el tiempo y por los niveles, además de usar contrastive learning sobre el vector consenso para favorecer las islas de acuerdo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2685,
+   "fin_s": 2935
+  },
+  {
+   "inicio": "48:55",
+   "tema": "Replicación de embeddings y conexiones dispersas por nivel",
+   "detalle": "Justifica la replicación de vectores idénticos en el nivel objeto como un costo útil para segmentar gradualmente, y explica que los niveles altos pueden usar conexiones más largas y dispersas porque las islas grandes permiten inferir el todo desde pocas ubicaciones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2935,
+   "fin_s": 3028
+  },
+  {
+   "inicio": "50:28",
+   "tema": "Neural fields: mismo vector con predicciones distintas por ubicación",
+   "detalle": "Resuelve el problema de que la misma red top-down produzca flechas distintas por ubicación al pasarle también la posición del parche, lo que define el concepto de neural fields.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3028,
+   "fin_s": 3159
+  },
+  {
+   "inicio": "52:39",
+   "tema": "Cierre y referencia al paper en arXiv",
+   "detalle": "Hinton resume la charla como una invitación a leer el paper largo en arXiv, que tiene más detalle y una sección sobre la relación con BERT.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3159,
+   "fin_s": 3168
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,153 @@
+{
+ "resumen": "Repaso del quiz de Stanford CS312 sobre hyperparameter tuning y scaling predictions. Se muestran los resultados reales de experimentos sobre varianza run-to-run, jitter, batch size, warmup, decay schedules (WSD), normas de parámetros y gradientes, scaling laws y sensibilidad a perturbaciones, contrastándolos con papers conocidos. El foco es construir mental models empíricos y saber cuándo confiar en ellos.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "run-to-run standard deviation",
+  "jitter",
+  "batch size scaling (1/√B)",
+  "warmup",
+  "WSD schedule",
+  "learning rate sweep",
+  "weight decay",
+  "parameter norm / gradient norm",
+  "QKNorm",
+  "scaling laws",
+  "extrapolación",
+  "seeds de initialization y data"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: cómo leer los experimentos y papers",
+   "detalle": "Se explica que los resultados son experimentos reales, mientras que los mental model updates son opiniones, y que los papers sirven para generar hipótesis pero no siempre aplican a este setting.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Q1: Desvío estándar run-to-run entre seeds",
+   "detalle": "El desvío run-to-run al variar ambos seeds es ~0.003 en val loss, y variar solo initialization o solo data da casi la misma varianza, en línea (con matices) con papers previos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 98,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Q1b: Training jitter en train vs val loss",
+   "detalle": "El jitter es ~0.04 en train loss y mucho menor en val loss, y casi no depende del learning rate schedule sino de los datos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 260,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Mental models sobre ruido y significancia",
+   "detalle": "Diferencias de ~0.003 en val loss no son significativas mientras que ~0.02 sí, y el entrenamiento es inestable ante pequeñas perturbaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 386,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Q2: Jitter y batch size (1/√B)",
+   "detalle": "El jitter escala aproximadamente como 1/√B porque la varianza del batch domina, y no cambia con el learning rate.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 450,
+   "fin_s": 579
+  },
+  {
+   "inicio": "09:39",
+   "tema": "Q3: Efecto de saltear el warmup",
+   "detalle": "Sin warmup la loss empeora ~0.1 y el cambio se refleja sobre todo en un pico de la activation norm al inicio.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 579,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Q4: Recortar la fase de decay en WSD",
+   "detalle": "Se necesita un decay de ~20% del entrenamiento para recuperar casi todo el beneficio, aunque el valor depende mucho del setting y del learning rate tuneado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 701,
+   "fin_s": 919
+  },
+  {
+   "inicio": "15:19",
+   "tema": "Q5: Warmup y learning rate óptimo",
+   "detalle": "Más warmup aumenta la tolerancia a learning rates altos y el warmup óptimo ronda 20-30%, lo que sugiere pensarlo como número fijo de steps.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 919,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "Discusión: linear vs WSD y momentum en warmup",
+   "detalle": "Se debate por qué linear decay no siempre es óptimo y si el warmup se relaciona con el momentum buffer de AdamW.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1042,
+   "fin_s": 1202
+  },
+  {
+   "inicio": "20:02",
+   "tema": "Q6: Trayectorias de parameter norm y weight decay",
+   "detalle": "La parameter norm crece menos con learning rate bajo y weight decay, y solo la combinación de ambos la hace decrecer.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1202,
+   "fin_s": 1266
+  },
+  {
+   "inicio": "21:06",
+   "tema": "Q6b: Gradient norm y paper AdamC",
+   "detalle": "Ninguna gradient norm se duplica en este setting, a diferencia de lo observado en AdamC, ilustrando que los papers no siempre transfieren.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1266,
+   "fin_s": 1361
+  },
+  {
+   "inicio": "22:41",
+   "tema": "Por qué crece la norma: LayerNorm y schedule",
+   "detalle": "Los gradientes ortogonales hacen crecer la parameter norm en cada update, y el learning rate schedule y el weight decay interactúan con ese drift.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1361,
+   "fin_s": 1483
+  },
+  {
+   "inicio": "24:43",
+   "tema": "Q7: Extrapolación con scaling laws",
+   "detalle": "Se ajustan scaling laws con d4 a d9 para predecir hasta d16, y dropout mejora más rápido que las otras variantes aunque sea peor en modelos chicos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1483,
+   "fin_s": 1607
+  },
+  {
+   "inicio": "26:47",
+   "tema": "Q7b: QKNorm, epochs y gap en d9",
+   "detalle": "Distintas elecciones de hyperparameters cambian el scaling, y sin QKNorm d9 sufre por learning rates demasiado altos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1607,
+   "fin_s": 1703
+  },
+  {
+   "inicio": "28:23",
+   "tema": "Q8: Perturbar un token y la varianza total",
+   "detalle": "Perturbar un solo token al inicio captura buena parte de la varianza del entrenamiento, coherente con papers que perturban un bit de initialization.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1703,
+   "fin_s": 1794
+  },
+  {
+   "inicio": "29:54",
+   "tema": "Anuncios: próxima tarea y compute",
+   "detalle": "La próxima asignación cubre hyperparameters y varianza con el Noisy Quadratic model y MUP, con sweeps del instructor y aviso de lanzar experimentos temprano por la concurrencia de Modal.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1794,
+   "fin_s": 1851
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,226 @@
+{
+ "resumen": "Clase de cierre de la primera mitad de CS224N sobre final projects, con un repaso de attention en modelos seq2seq (scores, distribución de atención, variantes y su lectura como acceso a memoria). Después presenta la logística del proyecto final (default vs. custom, entregas, evaluación), cómo buscar temas de investigación y datos, el pipeline actual de fine-tuning de modelos preentrenados, y el proyecto de question answering sobre SQuAD.",
+ "temas": [
+  "Logística del curso",
+  "Transformers y atención",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "attention",
+  "attention scores y softmax",
+  "self-attention",
+  "multiplicative attention",
+  "query, keys y values",
+  "proyecto final default vs. custom",
+  "fine-tuning de modelos preentrenados",
+  "domain shift y robustez",
+  "SQuAD y extractive QA",
+  "exact match y F1",
+  "splits train/dev/test",
+  "debugging de redes neuronales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda de la clase y pausa antes de transformers",
+   "detalle": "Se anuncia que la clase cubre el cierre de attention y los final projects, y que es una pausa antes del material intenso sobre transformers.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Attention en seq2seq: scores, distribución y salida",
+   "detalle": "Se explica cómo el decoder compara su estado oculto con los del encoder mediante scores, los normaliza con softmax y arma un vector de contexto para generar la siguiente palabra.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 130,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Encoder y decoder separados y origen de self-attention",
+   "detalle": "Se justifica por qué traducción usa dos RNN distintas y por qué después surge la idea de atender dentro del mismo decoder, base de self-attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 226,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Ecuaciones de attention con dot products",
+   "detalle": "Se desarrollan las ecuaciones: producto punto entre estados, softmax, suma ponderada del encoder y concatenación con el estado del decoder antes de la salida.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 477,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Impacto de attention: cuello de botella y gradientes",
+   "detalle": "Se explica por qué attention mejoró la traducción automática: evita el cuello de botella del estado final, mitiga el vanishing gradient y da alineamientos interpretables.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 637,
+   "fin_s": 895
+  },
+  {
+   "inicio": "14:55",
+   "tema": "Variantes de scores: multiplicativa, low-rank y aditiva",
+   "detalle": "Se comparan el producto punto, la versión multiplicativa con matriz aprendible, la factorización de bajo rango y la atención aditiva de Bahdanau con tanh.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 895,
+   "fin_s": 1341
+  },
+  {
+   "inicio": "22:21",
+   "tema": "Attention como acceso a memoria tipo RAM",
+   "detalle": "Se presenta attention como una operación general donde la query selecciona valores de una memoria, en contraste con promedios o max pooling, y se comenta su origen reciente.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1341,
+   "fin_s": 1565
+  },
+  {
+   "inicio": "26:05",
+   "tema": "Evaluación del curso, honor code y mentores",
+   "detalle": "Se detallan las notas (asignaciones, proposal, milestone, informe, sitio web), las reglas de honor code, el tamaño de equipos y cómo funcionan los mentores.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1565,
+   "fin_s": 1816
+  },
+  {
+   "inicio": "30:16",
+   "tema": "Opciones de proyecto: default o custom",
+   "detalle": "Se explican las dos opciones de proyecto final, las dos subvariantes del default este año y la recomendación de usar PyTorch y de consultar a los TAs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1816,
+   "fin_s": 1941
+  },
+  {
+   "inicio": "32:21",
+   "tema": "Default project: question answering sobre SQuAD",
+   "detalle": "Se describen las dos variantes del proyecto default: construir la arquitectura QA con mejoras o usar modelos preentrenados como BERT para lograr robustez entre dominios.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1941,
+   "fin_s": 2226
+  },
+  {
+   "inicio": "37:06",
+   "tema": "Cuándo conviene el default y cuándo el custom",
+   "detalle": "Se aconseja el default a quienes tienen poca experiencia en investigación, y el custom solo con una idea clara, que debe involucrar lenguaje humano y redes neuronales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2226,
+   "fin_s": 2321
+  },
+  {
+   "inicio": "38:41",
+   "tema": "Pasos del proyecto: propuesta, resumen y milestone",
+   "detalle": "Se detalla la propuesta de tres o cuatro páginas con resumen crítico de un paper, el plan formativo, el milestone con baseline y el informe final de unas ocho páginas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2321,
+   "fin_s": 2738
+  },
+  {
+   "inicio": "45:38",
+   "tema": "Tipos de proyectos de investigación",
+   "detalle": "Se distinguen proyectos de ciencia de dominio y metodológicos, y se enumeran tipos como aplicación, arquitectura compleja, análisis y teoría.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2738,
+   "fin_s": 2927
+  },
+  {
+   "inicio": "48:47",
+   "tema": "Ejemplos de proyectos de cursos anteriores",
+   "detalle": "Se muestran proyectos pasados como generación de sonetos, implementación de DNC y tying de embeddings con softmax que llegó a una publicación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2927,
+   "fin_s": 3279
+  },
+  {
+   "inicio": "54:39",
+   "tema": "Dónde buscar ideas: arXiv, leaderboards y problemas reales",
+   "detalle": "Se recomiendan fuentes como arXiv, ACL Anthology, Papers With Code, NLPProgress y mirar problemas del mundo real, citando a Hal Varian.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3279,
+   "fin_s": 3378
+  },
+  {
+   "inicio": "56:18",
+   "tema": "Era actual: modelos preentrenados en lugar de arquitecturas propias",
+   "detalle": "Se contrasta la investigación de arquitecturas de 2010-2018 con el uso actual de modelos grandes como BERT, GPT-2 o T5 adaptados a tareas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3378,
+   "fin_s": 3575
+  },
+  {
+   "inicio": "59:35",
+   "tema": "Pipeline de fine-tuning con Huggingface",
+   "detalle": "Se muestra con código ilustrativo cómo cargar un modelo preentrenado, su tokenizer, hacer fine-tuning sobre datos de dominio (por ejemplo legales) y entrenar para una tarea.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3575,
+   "fin_s": 3699
+  },
+  {
+   "inicio": "1:01:39",
+   "tema": "Robustez ante domain shift y líneas abiertas",
+   "detalle": "Se plantea que los modelos fallan fuera de su dominio de entrenamiento y se sugieren líneas como tests de robustez, sesgos, explicabilidad, data augmentation y modelos chicos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3699,
+   "fin_s": 3917
+  },
+  {
+   "inicio": "1:05:17",
+   "tema": "Datasets existentes y creación de datos propios",
+   "detalle": "Se listan fuentes de datos como LDC, Universal Dependencies, Huggingface Datasets y Papers With Code, y se ejemplifica crear datos propios con tuits de periodistas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3917,
+   "fin_s": 4077
+  },
+  {
+   "inicio": "1:07:57",
+   "tema": "Baselines, métricas automáticas y ciclo de experimentación",
+   "detalle": "Se recomienda empezar con un baseline simple como regresión logística, luego una red neuronal, analizar errores y usar una métrica automática razonable.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4077,
+   "fin_s": 4144
+  },
+  {
+   "inicio": "1:09:04",
+   "tema": "Splits train, dev y test y evitar el overfitting al test",
+   "detalle": "Se explica por qué hay que separar train, dev y test, limitar las corridas sobre test (tres en el default) y no usarlo para decidir cambios porque se sesga el resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4144,
+   "fin_s": 4334
+  },
+  {
+   "inicio": "1:12:14",
+   "tema": "Depurar redes neuronales: bugs y tiempo de tuning",
+   "detalle": "Se advierte que las redes suelen aprender poco por bugs como gradientes mal calculados o conexiones faltantes, y que depurar y tunear lleva más tiempo que programar el modelo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4334,
+   "fin_s": 4461
+  },
+  {
+   "inicio": "1:14:21",
+   "tema": "Reading comprehension y pipeline de búsqueda más lectura",
+   "detalle": "Se presenta question answering como búsqueda de páginas seguida de un sistema de comprensión lectora que extrae la respuesta del texto, en lugar de devolver solo links.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 4461,
+   "fin_s": 4654
+  },
+  {
+   "inicio": "1:17:34",
+   "tema": "SQuAD: extractive QA, exact match y F1",
+   "detalle": "Se describe el dataset SQuAD, con respuestas como span del texto anotadas por humanos, y las métricas exact match y F1 para evaluarlas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4654,
+   "fin_s": 4784
+  },
+  {
+   "inicio": "1:19:44",
+   "tema": "SQuAD 2.0 y respuestas basadas en heurísticas",
+   "detalle": "Se muestra un caso de Genghis Khan donde el modelo responde un año por heurística sin que la pregunta tenga respuesta en el texto, lo que sirve como test de confiabilidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4784,
+   "fin_s": 4858
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,185 @@
+{
+ "resumen": "Clase introductoria de CS234 (Stanford, 2024) donde Emma Brunskill explica qué es el reinforcement learning, por qué importa y dónde ya dio resultados, desde Go y ChatGPT. Presenta los cuatro desafíos centrales (optimización, consecuencias retardadas, exploración y generalización), compara el RL con otras áreas de ML y arranca con los procesos de decisión de Markov (MDP), las cadenas de Markov con recompensa y el factor de descuento. Incluye también la logística del curso y un ejercicio en vivo para modelar un tutor de sumas y restas como MDP.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Reinforcement learning",
+  "Markov decision process (MDP)",
+  "Propiedad de Markov",
+  "Imitation learning y behavior cloning",
+  "RLHF",
+  "Reward hacking",
+  "Exploración vs explotación",
+  "Consecuencias retardadas y temporal credit assignment",
+  "Observabilidad parcial",
+  "Markov reward process",
+  "Factor de descuento (gamma)",
+  "Política determinística y estocástica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación y definición del reinforcement learning",
+   "detalle": "Se presenta el RL como aprendizaje por experiencia para tomar buenas decisiones y se explica por qué es parte de la inteligencia general.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Aplicaciones exitosas: Go, fusión y COVID",
+   "detalle": "Se repasan casos donde el RL logró resultados notables, como AlphaGo, el control de plasma en fusión y la asignación de tests de COVID en Grecia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 162,
+   "fin_s": 381
+  },
+  {
+   "inicio": "06:21",
+   "tema": "RLHF en ChatGPT: imitación, reward model y RL",
+   "detalle": "Se describe el entrenamiento de ChatGPT en tres pasos: behavior cloning, aprendizaje de un modelo de recompensa con preferencias humanas y RL sobre esa recompensa.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 381,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Crecimiento del campo y el debate con LeCun",
+   "detalle": "Se muestra el aumento de papers de RL desde los éxitos en Atari y AlphaGo, junto con la crítica de LeCun que lo ubica como la cereza del pastel de ML.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 572,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Encuesta inicial de motivación de los alumnos",
+   "detalle": "Los estudiantes responden en Poll Everywhere por qué toman el curso y la docente comenta que muchas razones se verán en las clases.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 759,
+   "fin_s": 975
+  },
+  {
+   "inicio": "16:15",
+   "tema": "Cuatro desafíos del RL: optimización, consecuencias, exploración y generalización",
+   "detalle": "Se definen los cuatro pilares del RL, incluyendo la dificultad de planear y de asignar crédito temporal, la información censurada al explorar y la necesidad de generalizar en espacios enormes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 975,
+   "fin_s": 1356
+  },
+  {
+   "inicio": "22:36",
+   "tema": "RL frente a planning, supervised y unsupervised learning",
+   "detalle": "Se compara qué comparte y qué no el RL con AI planning, el aprendizaje supervisado y el no supervisado según optimización, consecuencias retardadas, exploración y generalización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1356,
+   "fin_s": 1422
+  },
+  {
+   "inicio": "23:42",
+   "tema": "Imitation learning como reducción a supervised learning",
+   "detalle": "Se explica que el imitation learning reduce el RL a aprendizaje supervisado usando trayectorias expertas, con preguntas de los alumnos sobre la diferencia con RLHF y con la optimización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1422,
+   "fin_s": 1827
+  },
+  {
+   "inicio": "30:27",
+   "tema": "Cuándo RL supera a la imitación y caso AlphaTensor",
+   "detalle": "Se analiza en qué situaciones el RL puede superar al humano, como cuando no hay datos o se busca ir más allá del desempeño humano, y se muestra AlphaTensor como reducción de planning a RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1827,
+   "fin_s": 1983
+  },
+  {
+   "inicio": "33:03",
+   "tema": "Temario, objetivos y formato de evaluación del curso",
+   "detalle": "Se presenta el temario (MDPs, evaluación y control, policy search, offline RL y RLHF), los objetivos de aprendizaje y la estructura de homeworks, midterm, quiz y proyecto final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1983,
+   "fin_s": 2174
+  },
+  {
+   "inicio": "36:14",
+   "tema": "Estrategias de estudio y nivel teórico del curso",
+   "detalle": "La docente recomienda practicar con problemas y recuperación activa en lugar de rever videos, y aclara que el curso tiene teoría pero no requiere experiencia previa en demostraciones.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2174,
+   "fin_s": 2395
+  },
+  {
+   "inicio": "39:55",
+   "tema": "Ejercicio: formular un tutor de sumas y restas como MDP",
+   "detalle": "Se plantea a los alumnos modelar un tutor que da ejercicios de suma y resta, definiendo estados, acciones, recompensa, modelo de dinámica y política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2395,
+   "fin_s": 3014
+  },
+  {
+   "inicio": "50:14",
+   "tema": "Discusión del ejercicio y reward hacking",
+   "detalle": "Se comparten formas de definir el estado, las acciones y la dinámica, y se muestra cómo un agente que maximiza recompensa puede dar solo preguntas fáciles, lo que es reward hacking.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3014,
+   "fin_s": 3362
+  },
+  {
+   "inicio": "56:02",
+   "tema": "Decisión secuencial bajo incertidumbre e historia",
+   "detalle": "Se define el ciclo agente-mundo con acciones, observaciones y recompensas, y se introduce la historia como secuencia de experiencias pasadas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3362,
+   "fin_s": 3611
+  },
+  {
+   "inicio": "60:11",
+   "tema": "Propiedad de Markov y diferencia entre estado y observación",
+   "detalle": "Se explica que un estado es Markov si resume toda la historia relevante, con ejemplos de Atari usando cuatro frames para capturar velocidad y tradeoffs entre sesgo y varianza.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3611,
+   "fin_s": 3801
+  },
+  {
+   "inicio": "63:21",
+   "tema": "Observabilidad parcial, dinámica estocástica y bandits",
+   "detalle": "Se contrastan entornos parcialmente observables como el robot con láser, dinámicas deterministas y estocásticas, y bandits donde la acción solo afecta la recompensa inmediata.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3801,
+   "fin_s": 4057
+  },
+  {
+   "inicio": "67:37",
+   "tema": "Ejemplo del Mars rover como MDP",
+   "detalle": "Se modela un rover en siete ubicaciones con acciones de izquierda y derecha, dinámica estocástica, recompensas en sitios de interés y políticas deterministas o estocásticas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4057,
+   "fin_s": 4337
+  },
+  {
+   "inicio": "72:17",
+   "tema": "Evaluación vs control y plan del curso",
+   "detalle": "Se distingue evaluar una política fija de encontrar la mejor mediante prueba y error, y se anticipa que el curso avanza de planning a aprendizaje con funciones de aproximación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4337,
+   "fin_s": 4489
+  },
+  {
+   "inicio": "74:49",
+   "tema": "Procesos de Markov, cadenas y MRP",
+   "detalle": "Se introducen las cadenas de Markov con matriz de transición, luego los Markov reward processes con función de recompensa y muestreo de episodios.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4489,
+   "fin_s": 4621
+  },
+  {
+   "inicio": "77:01",
+   "tema": "Retorno, horizonte y factor de descuento",
+   "detalle": "Se define el retorno descontado y el valor esperado, y se justifica el factor gamma por conveniencia matemática, comportamiento humano y acotamiento en horizontes infinitos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4621,
+   "fin_s": 4748
+  }
+ ],
+ "modelo": "haiku"
+}

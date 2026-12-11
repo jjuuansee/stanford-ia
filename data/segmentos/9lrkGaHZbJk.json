@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Stanford CS312 sobre cómo propagar y mezclar información a lo largo del tiempo en modelos de secuencias. Recorre RNNs, LSTMs y GRUs, el surgimiento de attention (con el problema de los attention sinks), los state space models modernos como Mamba y Gated DeltaNet, y la capacidad de memoria de cada arquitectura. Cierra con los híbridos de attention y SSMs que se usan en la práctica.",
+ "temas": [
+  "Transformers y atención",
+  "Redes neuronales y backpropagation",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "attention residuals",
+  "vanishing/exploding gradients",
+  "LSTM y forget gate",
+  "GRU",
+  "attention sinks",
+  "linear attention",
+  "state space models",
+  "Mamba-2",
+  "Gated DeltaNet",
+  "capacidad de memoria del estado",
+  "KV cache",
+  "modelos híbridos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: attention residuals en profundidad",
+   "detalle": "Se cierra la clase anterior con attention residuals, que reemplazan el skip connection identidad por un promedio ponderado de bloques previos, con sus riesgos de dead units y costos de memoria.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Profundidad vs. tiempo: diferencias clave",
+   "detalle": "Se plantea que propagar señal en el tiempo difiere de la profundidad por la dependencia de posición y el weight sharing, y se presentan los ejes de la clase: propagación, mezcla y capacidad.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 257,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Jacobianos con múltiples entradas y salidas",
+   "detalle": "Se generaliza el end-to-end Jacobian a muchas entradas y salidas para pensar en propagación punto a punto, mezcla y cuántas cosas puede recordar el modelo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 480,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "RNNs y gradientes que explotan o se desvanecen",
+   "detalle": "Se explica por qué las RNN simples son inestables de entrenar, con el rol de los Jacobianos repetidos, el gradient clipping y los pesos compartidos que empeoran el problema.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 734,
+   "fin_s": 1048
+  },
+  {
+   "inicio": "17:28",
+   "tema": "LSTM: conexión residual en el tiempo y forget gate",
+   "detalle": "Se construye el LSTM como un residual stream temporal con input gate, y se muestra por qué hace falta el forget gate para controlar el crecimiento de la varianza con gates dependientes de los datos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1048,
+   "fin_s": 1525
+  },
+  {
+   "inicio": "25:25",
+   "tema": "GRU y búsquedas de arquitecturas recurrentes",
+   "detalle": "Se presenta el GRU como simplificación del LSTM, estudios que muestran que forget gate y output tanh son esenciales, y las limitaciones de contexto y paralelización de estas arquitecturas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1525,
+   "fin_s": 1940
+  },
+  {
+   "inicio": "32:20",
+   "tema": "Nacimiento de attention y conexiones directas",
+   "detalle": "Se explica que attention surge en traducción automática como atajo que conecta directamente entradas con salidas, evitando el procesamiento secuencial y aprovechando mejor el contexto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1940,
+   "fin_s": 2259
+  },
+  {
+   "inicio": "37:39",
+   "tema": "Mixing en attention y el problema del no-op",
+   "detalle": "Se analiza cómo softmax attention maneja retrieval y promedios pero no puede hacer un no-op, lo que lleva a que los modelos busquen soluciones alternativas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2259,
+   "fin_s": 2538
+  },
+  {
+   "inicio": "42:18",
+   "tema": "Attention sinks y massive activations",
+   "detalle": "Se muestran los sinks en BERT y LLMs actuales, las activaciones masivas en la posición 0 y su relación con la eviction del KV cache.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2538,
+   "fin_s": 2788
+  },
+  {
+   "inicio": "46:28",
+   "tema": "Soluciones a los sinks y preguntas",
+   "detalle": "Se discuten fixes como sigmoid sin normalizar, logit extra, sink token explícito y gated attention, junto con preguntas sobre por qué importan.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2788,
+   "fin_s": 3196
+  },
+  {
+   "inicio": "53:16",
+   "tema": "Linear attention y forma recurrente",
+   "detalle": "Se muestra cómo quitar el softmax permite reordenar paréntesis, pasando de costo cuadrático a una forma recurrente eficiente en inferencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3196,
+   "fin_s": 3383
+  },
+  {
+   "inicio": "56:23",
+   "tema": "Mamba-2 y Gated DeltaNet",
+   "detalle": "Se presentan dos familias de SSMs modernos: Mamba-2 con forget gate y Gated DeltaNet que proyecta fuera lo viejo al escribir nuevas claves y valores.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3383,
+   "fin_s": 3794
+  },
+  {
+   "inicio": "1:03:14",
+   "tema": "Estados matriciales y comparación de arquitecturas",
+   "detalle": "Se contrasta el estado vectorial de LSTM con el estado matricial de los SSMs y se resumen fortalezas y debilidades de attention, LSTM y SSMs en retrieval, promedio y no-op.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3794,
+   "fin_s": 4112
+  },
+  {
+   "inicio": "1:08:32",
+   "tema": "Capacidad de memoria del estado",
+   "detalle": "Se discute cuánto puede almacenar cada arquitectura, con estudios sobre LSTM, análisis de señal vs. ruido en lecturas de matrices y el benchmark MQAR con su sensibilidad al learning rate.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4112,
+   "fin_s": 4678
+  },
+  {
+   "inicio": "1:17:58",
+   "tema": "Híbridos en la práctica y cierre",
+   "detalle": "Se muestra que los modelos reales combinan capas de SSM con pocas de attention, con ratios como 3 a 1 o hasta 12 a 1, y se recapitula la clase.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4678,
+   "fin_s": 4816
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,152 @@
+{
+ "resumen": "El video presenta el clustering jerárquico aglomerativo (bottom-up), que une observaciones en pares o clusters según su distancia y resume el proceso en un dendrograma. Explica los distintos criterios de linkage y de distancia, el efecto de estandarizar variables, y por qué elegir K sigue siendo una decisión subjetiva. Cierra anticipando un caso real sobre cáncer de mama.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "clustering jerárquico aglomerativo",
+  "dendrograma",
+  "altura de unión en el dendrograma",
+  "complete linkage",
+  "single linkage",
+  "average linkage",
+  "centroid linkage",
+  "distancia euclídea",
+  "correlación como medida de disimilitud",
+  "estandarización de variables",
+  "corte del árbol para elegir K",
+  "K-means"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: clustering jerárquico frente a K-means",
+   "detalle": "Se presenta el clustering jerárquico como alternativa a K-means que no requiere elegir K y entrega todas las particiones a la vez.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 33
+  },
+  {
+   "inicio": "00:33",
+   "tema": "Clustering aglomerativo: la idea bottom-up",
+   "detalle": "Se explica que el método aglomerativo parte de cada observación como hoja y las combina sucesivamente en una jerarquía.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 33,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Ejemplo visual de uniones sucesivas",
+   "detalle": "Se muestra con cinco puntos cómo se van uniendo los pares más cercanos hasta formar un único cluster.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 66,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "El dendrograma como resumen del clustering",
+   "detalle": "Se describe el dendrograma, donde la altura de cada unión corresponde a la distancia entre los elementos unidos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 160,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Cortar el dendrograma con 45 puntos",
+   "detalle": "Se aplica el método a 45 puntos en dos dimensiones y se muestra que cortar el árbol a distintas alturas recupera las tres clases originales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 255,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Un solo árbol da todos los valores de K",
+   "detalle": "Se explica que cortar el mismo dendrograma a distintas alturas produce desde 1 hasta n clusters.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 319,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Qué es la distancia entre clusters",
+   "detalle": "Se plantea la necesidad de definir qué significa la distancia entre un punto y un cluster, o entre dos clusters, que se llama linkage.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 349,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "Complete, single y average linkage en imágenes",
+   "detalle": "Se ilustran con dibujos las tres medidas: distancia máxima, mínima y promedio entre pares de observaciones de dos clusters.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 379,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Centroid linkage: distancia entre centroides",
+   "detalle": "Se define centroid linkage como la distancia entre los centroides de dos clusters y se comenta que es común en genómica.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 442,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Ventajas y problemas de cada linkage",
+   "detalle": "Se comparan los linkages: single produce clusters alargados, complete y average dan árboles más balanceados, y centroid tiene problemas de inversiones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 505,
+   "fin_s": 536
+  },
+  {
+   "inicio": "08:56",
+   "tema": "Distancia entre observaciones: euclídea y correlación",
+   "detalle": "Se presenta la distancia euclídea como la más usada y la correlación entre perfiles como alternativa para series temporales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 536,
+   "fin_s": 629
+  },
+  {
+   "inicio": "10:29",
+   "tema": "Correlación frente a distancia euclídea con ejemplo",
+   "detalle": "Con un ejemplo se muestra que la correlación compara la forma de las curvas y no su nivel, y se discute usar correlación absoluta o cualquier distancia a medida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 629,
+   "fin_s": 693
+  },
+  {
+   "inicio": "11:33",
+   "tema": "Estandarizar variables antes de agrupar",
+   "detalle": "Se explica que variables en distintas unidades deben estandarizarse, porque de lo contrario dominan el PCA y el clustering, y que conviene probar ambas opciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 693,
+   "fin_s": 756
+  },
+  {
+   "inicio": "12:36",
+   "tema": "Decisiones prácticas: distancia, linkage y K",
+   "detalle": "Se resumen las decisiones que hay que tomar al hacer clustering jerárquico: la medida de disimilitud, el linkage y el número de clusters.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 756,
+   "fin_s": 787
+  },
+  {
+   "inicio": "13:07",
+   "tema": "Elegir K de forma subjetiva con el dendrograma",
+   "detalle": "Se explica que no hay un método estándar para elegir K y que se suele cortar el árbol donde las ramas se acortan más, citando el libro The Elements of Statistical Learning.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 787,
+   "fin_s": 852
+  },
+  {
+   "inicio": "14:12",
+   "tema": "Selección de features y cierre del segmento",
+   "detalle": "Se advierte que cambiar las features usadas cambia el clustering y se anticipa la próxima clase con un caso real de cáncer de mama.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 852,
+   "fin_s": 886
+  }
+ ],
+ "modelo": "haiku"
+}

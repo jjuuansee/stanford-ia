@@ -1,0 +1,196 @@
+{
+ "resumen": "Clase 12 del curso CS224N de Stanford (invierno 2021), dictada por Antoine Bosselut, sobre natural language generation con deep learning. Repasa cómo se entrena un modelo autorregresivo y compara estrategias de decodificación (greedy, beam search, sampling, top-k, top-p, temperature), junto con técnicas de entrenamiento como unlikelihood training y reinforcement learning. Cierra con métricas de evaluación automáticas y humanas, y con los riesgos éticos de los sistemas generativos.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Generación autorregresiva",
+  "Softmax sobre el vocabulario",
+  "Maximum likelihood y teacher forcing",
+  "Argmax y beam search",
+  "Repetición en decodificación greedy",
+  "Sampling con top-k y top-p (nucleus)",
+  "Temperature scaling",
+  "kNN language models",
+  "Re-rankers",
+  "Unlikelihood training",
+  "Exposure bias",
+  "Reinforcement learning con recompensas",
+  "Métricas de overlap (BLEU) y BERTScore",
+  "Evaluación humana y sesgos en modelos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Anuncios sobre assignment 5 y proyectos finales",
+   "detalle": "Se anuncia la nueva fecha de entrega del assignment 5 y se pide feedback sobre las propuestas de proyecto final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Presentación del orador y definición de NLG",
+   "detalle": "Se presenta a Antoine Bosselut, se define natural language generation y se repasan sus aplicaciones como traducción, diálogo, resumen y generación creativa.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 99,
+   "fin_s": 547
+  },
+  {
+   "inicio": "09:07",
+   "tema": "Repaso de generación autorregresiva y maximum likelihood",
+   "detalle": "Se recuerda cómo el modelo produce scores, softmax y tokens, y cómo se entrena minimizando la negative log likelihood con teacher forcing.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 547,
+   "fin_s": 767
+  },
+  {
+   "inicio": "12:47",
+   "tema": "Decodificación con argmax y beam search",
+   "detalle": "Se explican los algoritmos de decodificación greedy, argmax y beam search, y sus límites en tareas abiertas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 767,
+   "fin_s": 923
+  },
+  {
+   "inicio": "15:23",
+   "tema": "Repetición en generación y mitigaciones",
+   "detalle": "Se analiza por qué los modelos caen en repeticiones, comparando RNN y transformers, y se revisan formas de reducirla.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 923,
+   "fin_s": 1145
+  },
+  {
+   "inicio": "19:05",
+   "tema": "Sampling frente a decodificación determinística",
+   "detalle": "Se argumenta que el texto humano tiene más variabilidad que el greedy y se introduce el sampling junto con top-k y top-p (nucleus).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1145,
+   "fin_s": 1489
+  },
+  {
+   "inicio": "24:49",
+   "tema": "Temperature scaling de las distribuciones",
+   "detalle": "Se explica cómo la temperatura aplana o afila la distribución de probabilidad sin cambiar el ranking de tokens.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1489,
+   "fin_s": 1617
+  },
+  {
+   "inicio": "26:57",
+   "tema": "Rebalanceo en inferencia: kNN-LM y discriminadores",
+   "detalle": "Se presentan métodos que ajustan la distribución al decodificar usando una base de frases cercanas o gradientes de un clasificador externo.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1617,
+   "fin_s": 1991
+  },
+  {
+   "inicio": "33:11",
+   "tema": "Re-rankers para mejorar las secuencias generadas",
+   "detalle": "Se explica cómo generar varias secuencias y reordenarlas con perplejidad o clasificadores de atributos, con sus riesgos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1991,
+   "fin_s": 2115
+  },
+  {
+   "inicio": "35:15",
+   "tema": "Cierre de decodificación y preguntas de la audiencia",
+   "detalle": "Se resumen los desafíos de decodificación y se responden preguntas sobre evaluar re-balanceos, modelar hablantes distintos y por qué el modelo sobrestima la cola larga.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2115,
+   "fin_s": 2491
+  },
+  {
+   "inicio": "41:31",
+   "tema": "Diversidad y unlikelihood training",
+   "detalle": "Se discute que maximum likelihood favorece expresiones genéricas y se propone unlikelihood training para penalizar tokens repetidos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2491,
+   "fin_s": 2717
+  },
+  {
+   "inicio": "45:17",
+   "tema": "Exposure bias y alternativas de entrenamiento",
+   "detalle": "Se describe la diferencia entre contexto de entrenamiento y de generación, y se presentan sequence rewriting y enfoques semi-supervisados.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2717,
+   "fin_s": 2882
+  },
+  {
+   "inicio": "48:02",
+   "tema": "Reinforcement learning para generación de texto",
+   "detalle": "Se plantea la generación como un MDP, con recompensas externas que escalan la pérdida de muestras, y se advierte sobre métricas usadas como recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2882,
+   "fin_s": 3160
+  },
+  {
+   "inicio": "52:40",
+   "tema": "Inestabilidad de RL y cierre del entrenamiento",
+   "detalle": "Se explican el pre-entrenamiento con teacher forcing, las baselines de recompensa y el riesgo de explotar la función de recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3160,
+   "fin_s": 3380
+  },
+  {
+   "inicio": "56:20",
+   "tema": "Evaluación y métricas de content overlap",
+   "detalle": "Se introduce la evaluación como paso previo al diseño y se analizan métricas de n-gramas como BLEU y sus límites en tareas abiertas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3380,
+   "fin_s": 3660
+  },
+  {
+   "inicio": "1:01:00",
+   "tema": "Métricas semánticas y basadas en embeddings",
+   "detalle": "Se presentan SPICE, word mover's distance, BERTScore, sentence mover's similarity y BLEURT como alternativas más correlacionadas con el juicio humano.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3660,
+   "fin_s": 3846
+  },
+  {
+   "inicio": "1:04:06",
+   "tema": "Evaluación humana: criterios y limitaciones",
+   "detalle": "Se describen criterios como fluency, factuality y common sense, y las dificultades de estandarizar y ejecutar evaluaciones humanas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3846,
+   "fin_s": 4099
+  },
+  {
+   "inicio": "1:08:19",
+   "tema": "Conclusiones sobre evaluación en NLG",
+   "detalle": "Se resume que las métricas automáticas son un punto de partida, que los humanos siguen siendo clave y que el propio investigador debe revisar las salidas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4099,
+   "fin_s": 4193
+  },
+  {
+   "inicio": "1:09:53",
+   "tema": "Ética: toxicidad, sesgos y el caso Tay",
+   "detalle": "Se muestra cómo los modelos reproducen contenido tóxico de sus datos de entrenamiento, con el caso del chatbot Tay y ejemplos de sesgos en modelos preentrenados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4193,
+   "fin_s": 4478
+  },
+  {
+   "inicio": "1:14:38",
+   "tema": "Riesgos de desinformación y usos potencialmente dañinos",
+   "detalle": "Se analiza el riesgo de generadores de fake news y la necesidad de evaluar si una tecnología generativa justifica sus beneficios frente a sus daños.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4478,
+   "fin_s": 4576
+  },
+  {
+   "inicio": "1:16:16",
+   "tema": "Limitaciones actuales y reflexiones finales del curso",
+   "detalle": "Se remarcan las limitaciones de los sistemas NLG y la dificultad de evaluarlos, y se invita a investigar en el área.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4576,
+   "fin_s": 4647
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

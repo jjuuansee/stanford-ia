@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase 13 de CS231N que cierra el tema de self-supervised learning (contrastive learning con SimCLR, MoCo y DINO) y arranca con modelos generativos. Explica la diferencia entre aprendizaje supervisado y no supervisado, y entre modelos discriminativos, generativos y generativos condicionales. Luego presenta una taxonomía de modelos generativos y desarrolla dos de ellos: los modelos autorregresivos y los variational autoencoders (VAE) con su ELBO.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "self-supervised learning",
+  "contrastive learning",
+  "SimCLR",
+  "MoCo",
+  "DINO v2",
+  "modelo discriminativo vs generativo",
+  "modelo generativo condicional",
+  "maximum likelihood estimation",
+  "modelos autorregresivos",
+  "autoencoder",
+  "variational autoencoder (VAE)",
+  "ELBO",
+  "reparameterization trick"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de self-supervised learning y pretext tasks",
+   "detalle": "Se recuerda el esquema encoder-decoder con tareas pretexto (rotación, rearrangement, reconstrucción) y la transferencia a tareas downstream con pocas labels.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Contrastive learning: SimCLR",
+   "detalle": "Se explica cómo SimCLR acerca augmentations de la misma imagen y aleja las de imágenes distintas, con la limitación de requerir batches muy grandes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 160,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "MoCo y DINO / DINO v2",
+   "detalle": "MoCo usa una cola de batches previos y un momentum encoder (promedio móvil exponencial de pesos), y DINO v2 escala este enfoque a 142 millones de imágenes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 350,
+   "fin_s": 632
+  },
+  {
+   "inicio": "10:32",
+   "tema": "Introducción a los modelos generativos",
+   "detalle": "Se destaca cómo estos modelos pasaron de no funcionar a ser muy efectivos gracias a más cómputo, datos y recetas de entrenamiento estables.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 632,
+   "fin_s": 728
+  },
+  {
+   "inicio": "12:08",
+   "tema": "Aprendizaje supervisado vs no supervisado",
+   "detalle": "Se comparan ambos paradigmas con ejemplos como clasificación, detección, clustering, PCA y estimación de densidad.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 728,
+   "fin_s": 913
+  },
+  {
+   "inicio": "15:13",
+   "tema": "Modelos discriminativos, generativos y condicionales",
+   "detalle": "Se analiza qué compite por masa de probabilidad en cada tipo de modelo y cómo se relacionan entre sí vía la regla de Bayes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 913,
+   "fin_s": 1405
+  },
+  {
+   "inicio": "23:25",
+   "tema": "Usos de cada tipo de modelo generativo",
+   "detalle": "Se discute para qué sirve cada modelo y por qué los condicionales son los más útiles cuando hay ambigüedad en la salida (lenguaje, texto a imagen, imagen a video).",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1405,
+   "fin_s": 1812
+  },
+  {
+   "inicio": "30:12",
+   "tema": "Taxonomía de modelos generativos",
+   "detalle": "Se presenta el árbol de densidad explícita vs implícita, con autorregresivos, VAE, GAN y difusión como las cuatro hojas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1812,
+   "fin_s": 2092
+  },
+  {
+   "inicio": "34:52",
+   "tema": "Maximum likelihood y modelos autorregresivos",
+   "detalle": "Se plantea el objetivo de maximum likelihood, la descomposición por regla de la cadena y su implementación con RNNs y transformers enmascarados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2092,
+   "fin_s": 2529
+  },
+  {
+   "inicio": "42:09",
+   "tema": "Autorregresivos aplicados a imágenes",
+   "detalle": "Se muestra cómo tratar una imagen como secuencia de valores de pixel y por qué es carísimo a alta resolución.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2529,
+   "fin_s": 2718
+  },
+  {
+   "inicio": "45:18",
+   "tema": "Autoencoders y motivación del VAE",
+   "detalle": "Se introducen los autoencoders con bottleneck y la idea de imponer una distribución conocida sobre el espacio latente para poder samplear.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2718,
+   "fin_s": 3219
+  },
+  {
+   "inicio": "53:39",
+   "tema": "Formulación probabilística del VAE",
+   "detalle": "Se plantea el modelo de variable latente z, la intractabilidad de la integral y de la posterior, y la solución de agregar un encoder q aproximado.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3219,
+   "fin_s": 3528
+  },
+  {
+   "inicio": "58:48",
+   "tema": "Encoder y decoder como distribuciones gaussianas",
+   "detalle": "Se detalla cómo las redes producen media y varianza diagonal, y por qué con varianza fija la loss equivale a L2.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3528,
+   "fin_s": 3779
+  },
+  {
+   "inicio": "1:02:59",
+   "tema": "Derivación del ELBO",
+   "detalle": "Se deduce el lower bound sobre log p(x) con un término de reconstrucción, un término KL contra el prior y un KL intratable que se descarta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3779,
+   "fin_s": 4153
+  },
+  {
+   "inicio": "1:09:13",
+   "tema": "Entrenamiento del VAE, sampling y cierre",
+   "detalle": "Se explica el reparameterization trick, la tensión entre reconstrucción y prior, el sampling desde el prior y un recap con adelanto de GAN y difusión.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4153,
+   "fin_s": 4351
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,89 @@
+{
+ "resumen": "El video presenta ELECTRA, un modelo que mejora a BERT en eficiencia de datos y en la mezcla entre preentrenamiento y fine-tuning. Su idea central es un generador pequeño que reemplaza tokens y un discriminador que detecta cuáles fueron reemplazados, con aprendizaje sobre todos los tokens. El profesor repasa los estudios de diseño del paper (tamaño del generador, eficiencia de cómputo y variantes de predicción) y los resultados en GLUE.",
+ "temas": [
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "ELECTRA",
+  "BERT y límites del MLM",
+  "Masked language modeling (MLM)",
+  "Generador (small BERT-like)",
+  "Discriminador: detección de tokens reemplazados",
+  "x_corrupt",
+  "Tamaño del generador (curva en U)",
+  "Pre-train FLOPs",
+  "Adversarial ELECTRA",
+  "Eficiencia de datos",
+  "Benchmark GLUE",
+  "Modelos small, base y large"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: límites de BERT que ELECTRA busca resolver",
+   "detalle": "Se recuerdan los límites de BERT (desajuste entre preentrenamiento y fine-tuning por el token [MASK] y el uso de solo ~15% de tokens en el MLM), que ELECTRA intenta atacar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Generador y discriminador: detección de tokens reemplazados",
+   "detalle": "Se explica la arquitectura: el generador produce x_corrupt reemplazando tokens por muestreo, y el discriminador predice cuáles son originales y cuáles fueron reemplazados, entrenados en conjunto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 66,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Tamaño del generador y relación con el discriminador",
+   "detalle": "Se muestra con evidencia del paper que compartir parámetros ayuda, pero el mejor rendimiento aparece con un generador pequeño, en una curva en U para distintos tamaños del discriminador.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 164,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Eficiencia de cómputo frente a alternativas",
+   "detalle": "Se compara ELECTRA con adversarial ELECTRA y con BERT con cambio a ELECTRA a mitad de entrenamiento, mostrando que ELECTRA es el mejor para cualquier presupuesto de FLOPs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 257,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Variantes de qué tokens predecir (ablaciones)",
+   "detalle": "Se describen las variantes ELECTRA 15%, replace MLM y all-tokens MLM, que cambian sobre qué posiciones se hacen predicciones en el discriminador o en el MLM.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 321,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Resultados de las variantes en GLUE",
+   "detalle": "Se resume que all-tokens MLM y replace MLM quedan cerca de ELECTRA, que hacer más predicciones mejora el resultado incluso con arquitectura BERT, y que BERT original queda último.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 384,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Modelos liberados: small, base y large",
+   "detalle": "Se presentan los tres modelos publicados por el equipo, donde base y large son comparables a BERT y small está pensado para entrenarse en una sola GPU.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 416,
+   "fin_s": 449
+  },
+  {
+   "inicio": "07:29",
+   "tema": "Cierre: énfasis en eficiencia de cómputo",
+   "detalle": "Se cierra señalando que la eficiencia de cómputo es un ingrediente cada vez más importante en la investigación de este campo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 449,
+   "fin_s": 464
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de CS336 sobre evaluación de modelos de lenguaje. Recorre distintos tipos de benchmarks (perplexity, exámenes, chat, agentes, razonamiento puro y seguridad) y discute su validez: realismo, contaminación train-test y calidad de los datasets. Cierra con que no existe una única evaluación y hay que elegir según el objetivo.",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "perplexity",
+  "MMLU",
+  "GPQA",
+  "Humanity's Last Exam",
+  "Elo y Chatbot Arena",
+  "LLM as a judge",
+  "agent scaffold",
+  "SWE-bench",
+  "ARC-AGI",
+  "jailbreaking",
+  "contaminación train-test",
+  "validez ecológica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: qué es evaluar un modelo",
+   "detalle": "Se plantea que la evaluación define hacia dónde se desarrolla la IA y que el desafío es convertir constructos abstractos en métricas concretas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "¿Qué significa que un modelo sea bueno?",
+   "detalle": "Se contrastan distintas visiones: benchmarks agregados, costo, preferencia humana (Arena) y uso real (OpenRouter).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 162,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "Perplexity como métrica de evaluación",
+   "detalle": "Se explica la evaluación por perplexity, desde los datasets in-distribution clásicos hasta la evaluación zero-shot de GPT-2.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 316,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Perplexity is all you need y sus límites",
+   "detalle": "Se presenta el argumento de que bajar la perplexity lleva a modelar la distribución verdadera, y se discute perplexity condicional y benchmarks como LAMBADA y HellaSwag.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 574,
+   "fin_s": 925
+  },
+  {
+   "inicio": "15:25",
+   "tema": "Perplexity en leaderboards y resumen",
+   "detalle": "Se señalan los problemas de confianza al armar un leaderboard de perplexity y su utilidad en scaling laws.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 925,
+   "fin_s": 1090
+  },
+  {
+   "inicio": "18:10",
+   "tema": "Benchmarks tipo examen: MMLU y MMLU-Pro",
+   "detalle": "Se presentan MMLU y su versión más difícil, y cómo se saturan con el tiempo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1090,
+   "fin_s": 1384
+  },
+  {
+   "inicio": "23:04",
+   "tema": "GPQA y Humanity's Last Exam",
+   "detalle": "Se describen benchmarks de nivel experto, su proceso de construcción, la contaminación y las limitaciones del formato examen.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1384,
+   "fin_s": 1903
+  },
+  {
+   "inicio": "31:43",
+   "tema": "Chat benchmarks: Chatbot Arena y Elo",
+   "detalle": "Se explica cómo evaluar respuestas abiertas con comparaciones por pares, rankings Elo y sus sesgos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1903,
+   "fin_s": 2290
+  },
+  {
+   "inicio": "38:10",
+   "tema": "LLM as a judge: AlpacaEval y WildBench",
+   "detalle": "Se discuten jueces automáticos, sesgo por longitud, cómo validar una métrica y el uso de checklists.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2290,
+   "fin_s": 2711
+  },
+  {
+   "inicio": "45:11",
+   "tema": "Benchmarks de agentes y scaffolds",
+   "detalle": "Se revisan SWE-bench, Terminal-Bench, CyBench y MLE-bench, y la importancia del scaffold (planificación, delegación, memoria).",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2711,
+   "fin_s": 3236
+  },
+  {
+   "inicio": "53:56",
+   "tema": "Razonamiento puro: ARC-AGI",
+   "detalle": "Se explica el intento de aislar la inteligencia fluida del conocimiento y cómo los modelos de razonamiento resolvieron ARC-AGI-1 y 2.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3236,
+   "fin_s": 3615
+  },
+  {
+   "inicio": "1:00:15",
+   "tema": "Benchmarks de seguridad y jailbreaking",
+   "detalle": "Se presentan HarmBench, AIR-Bench y ataques GCG, y lo difícil de definir seguridad por su carácter contextual.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3615,
+   "fin_s": 3909
+  },
+  {
+   "inicio": "1:05:09",
+   "tema": "Realismo: GDPval y tareas clínicas",
+   "detalle": "Se discuten benchmarks con validez ecológica basados en tareas profesionales reales y el análisis de uso real con privacidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3909,
+   "fin_s": 4131
+  },
+  {
+   "inicio": "1:08:51",
+   "tema": "Contaminación y calidad de datasets",
+   "detalle": "Se tratan formas de abordar el train-test overlap (detección, reporte, evals frescas y privadas) y los errores en benchmarks.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4131,
+   "fin_s": 4547
+  },
+  {
+   "inicio": "1:15:47",
+   "tema": "El propósito de la evaluación y cierre",
+   "detalle": "Se concluye que no hay una evaluación única y que hay que elegir según el objetivo y los trade-offs entre dificultad, realismo y validez.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4547,
+   "fin_s": 4714
+  }
+ ],
+ "modelo": "sonnet"
+}

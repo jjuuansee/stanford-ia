@@ -1,0 +1,218 @@
+{
+ "resumen": "Christopher Potts presenta el curso CS224U sobre Natural Language Understanding y recorre la historia del campo, desde los sistemas simbólicos hasta el auge del deep learning. Después muestra con ejemplos (Watson, asistentes de voz, GPT-3, benchmarks como SQuAD y GLUE) que el progreso es grande pero los modelos siguen basándose en patrones superficiales, y cierra explicando la estructura del curso: tres assignments con bakeoffs y un proyecto final.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Natural Language Understanding (NLU)",
+  "Sistemas simbólicos y LLGs",
+  "Benchmarks y human performance",
+  "SQuAD, GLUE y SuperGLUE",
+  "Adversarial testing",
+  "Natural Language Inference (NLI)",
+  "Pattern matching superficial",
+  "Word relatedness y vectores de palabras",
+  "Cross-domain sentiment analysis",
+  "Generación de lenguaje situada (grounded NLG)",
+  "Bakeoffs",
+  "Proyecto final: literature review, protocolo experimental y paper"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Historia de NLU y sus ciclos",
+   "detalle": "Se recorren las etapas de NLU desde el Dartmouth workshop y ELIZA hasta el auge del deep learning en los 2010, pasando por los sistemas simbólicos y la revolución estadística de los 90.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 218
+  },
+  {
+   "inicio": "03:38",
+   "tema": "Watson y su victoria en Jeopardy",
+   "detalle": "Watson derrota a campeones humanos en 2011 y Jordan Boyd-Graber muestra que en 2015 un sistema equivalente cabía en una laptop.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 218,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Asistentes de voz y diálogo orientado a tareas",
+   "detalle": "Se describen Siri, Google Home y Alexa, donde el text-to-speech funciona bien pero la comprensión falla, y el ejemplo de un diálogo de cine que implica anáfora y referencias implícitas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 315,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Generación de texto con GPT-3",
+   "detalle": "Se muestran aplicaciones de GPT-3 para escribir publicidad y textos con un estilo elegido, y se plantea qué significa que el texto sea realmente nuestro.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 410,
+   "fin_s": 471
+  },
+  {
+   "inicio": "07:51",
+   "tema": "Image captioning y búsqueda como NLU",
+   "detalle": "Se muestran captions fluidos para imágenes y cómo el buscador interpreta la intención de la consulta antes de devolver resultados.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 471,
+   "fin_s": 597
+  },
+  {
+   "inicio": "09:57",
+   "tema": "Benchmarks y velocidad del progreso",
+   "detalle": "Se compara cuánto tardaron MNIST, Switchboard, ImageNet, SQuAD y GLUE en alcanzar el rendimiento humano, con la conclusión de que ahora pasa en cuestión de meses.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 597,
+   "fin_s": 693
+  },
+  {
+   "inicio": "11:33",
+   "tema": "SQuAD y NLI superan el nivel humano",
+   "detalle": "Se muestra que muchos sistemas en el leaderboard de SQuAD y en SNLI superan la baseline humana, lo que se presenta como un cambio notable.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 693,
+   "fin_s": 786
+  },
+  {
+   "inicio": "13:06",
+   "tema": "GLUE, SuperGLUE y superinteligencia",
+   "detalle": "Se explica que GLUE y SuperGLUE fueron superados en poco tiempo y se discute la visión de Bostrom sobre sistemas superinteligentes, planteada de forma optimista pero con cautela.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 786,
+   "fin_s": 912
+  },
+  {
+   "inicio": "15:12",
+   "tema": "Fallas de Watson, Siri y GPT-3",
+   "detalle": "Se muestran errores reveladores: Watson responde kosher a un Jeopardy sobre grasshoppers, Siri hace búsquedas web sin entender el pedido de Colbert y GPT-3 da respuestas peligrosas o sin sentido.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 912,
+   "fin_s": 1130
+  },
+  {
+   "inicio": "18:50",
+   "tema": "Captions absurdos y errores no humanos",
+   "detalle": "Se analizan captions de bajo ranking que describen mal las imágenes, como un refrigerador lleno de comida en lugar de un cartel con stickers, lo que muestra falta de comprensión real de la tarea.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1130,
+   "fin_s": 1193
+  },
+  {
+   "inicio": "19:53",
+   "tema": "Errores de búsqueda, noticias y sesgos",
+   "detalle": "Se muestran respuestas erróneas de Google en cajas destacadas, el caso de Anne Hathaway y Berkshire Hathaway, y el crash de United Airlines por una noticia vieja, junto con los riesgos de sesgo en los datos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1193,
+   "fin_s": 1382
+  },
+  {
+   "inicio": "23:02",
+   "tema": "Ataques adversariales en SQuAD",
+   "detalle": "Jia y Liang muestran que agregar una oración engañosa al pasaje hace fallar a los sistemas aunque los humanos no se confundan, y que reentrenar con esos datos solo mueve el problema.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1382,
+   "fin_s": 1541
+  },
+  {
+   "inicio": "25:41",
+   "tema": "Ranking de SQuAD bajo adversarios",
+   "detalle": "Con CodaLab, Percy Liang reevalúa todos los sistemas de SQuAD con datos adversariales: el rendimiento cae de 81 a unos 40 y el ranking se reordena mucho.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1541,
+   "fin_s": 1604
+  },
+  {
+   "inicio": "26:44",
+   "tema": "NLI y ataques con negación y orden",
+   "detalle": "Se presenta NLI como clasificación de tres vías y se muestra que reemplazar palabras por sinónimos o intercambiar sujeto y objeto confunde a sistemas que superan el nivel humano en SNLI.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1604,
+   "fin_s": 1767
+  },
+  {
+   "inicio": "29:27",
+   "tema": "Superinteligencia contra robots prácticos",
+   "detalle": "Se contrasta la preocupación de Bostrom por la superinteligencia con el libro de Daniel Wilson, que muestra que los robots fallan con ataques simples.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1767,
+   "fin_s": 1832
+  },
+  {
+   "inicio": "30:32",
+   "tema": "Por qué NLU es tan difícil",
+   "detalle": "Con un diálogo de cine, se muestra que incluso una interacción simple requiere conocimiento del dominio, resolución de anáforas y entender que \"one adult and two children\" se refiere a entradas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1832,
+   "fin_s": 1956
+  },
+  {
+   "inicio": "32:36",
+   "tema": "NLU lejos de estar resuelto",
+   "detalle": "Potts sostiene que el campo está en una etapa de gran interés pero que los problemas grandes siguen abiertos, y que las debilidades de los sistemas son oportunidades para avanzar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1956,
+   "fin_s": 2019
+  },
+  {
+   "inicio": "33:39",
+   "tema": "Plan del curso y temas",
+   "detalle": "Se presenta el programa general del curso, con exposición a distintos problemas y técnicas útiles para cualquier proyecto final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2019,
+   "fin_s": 2114
+  },
+  {
+   "inicio": "35:14",
+   "tema": "Assignments, bakeoffs y estructura de la nota",
+   "detalle": "Se explica que hay tres assignments, cada uno con un bakeoff, y que 9 de 10 puntos vienen del assignment y 1 del bakeoff, con posibilidad de crédito extra.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2114,
+   "fin_s": 2209
+  },
+  {
+   "inicio": "36:49",
+   "tema": "Bakeoff 1: word relatedness y vectores",
+   "detalle": "Se trabaja con matrices de co-ocurrencia y espacios vectoriales para predecir scores de relación entre pares de palabras, con reweighting, reducción de dimensionalidad y posibilidad de usar BERT.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2209,
+   "fin_s": 2275
+  },
+  {
+   "inicio": "37:55",
+   "tema": "Bakeoff 2: sentiment cross-domain",
+   "detalle": "El modelo se entrena con SST-3 (reseñas de películas) y se evalúa en un nuevo split de reseñas de restaurantes, para medir la adaptación a un dominio distinto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2275,
+   "fin_s": 2373
+  },
+  {
+   "inicio": "39:33",
+   "tema": "Bakeoff 3: descripciones de colores",
+   "detalle": "Se genera lenguaje natural para describir un color objetivo dentro de un contexto de otros colores, con una arquitectura encoder-decoder como base y variantes libres.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2373,
+   "fin_s": 2528
+  },
+  {
+   "inicio": "42:08",
+   "tema": "Criterios de evaluación de los sistemas originales",
+   "detalle": "Se explica que los sistemas originales se valoran por su desempeño, por su creatividad y motivación, y que los sistemas mínimos reciben menos crédito.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2528,
+   "fin_s": 2622
+  },
+  {
+   "inicio": "43:42",
+   "tema": "Proyecto final, recursos y cierre",
+   "detalle": "Se describe el proyecto final de la segunda mitad del curso, con literature review, protocolo experimental y paper, además de ejemplos de publicaciones previas y el objetivo de formar practicantes responsables.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2622,
+   "fin_s": 2768
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

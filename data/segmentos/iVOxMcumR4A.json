@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase repasa los supuestos de la teoría del aprendizaje y el trade-off entre sesgo y varianza, junto con la descomposición del error en error de aproximación y error de estimación. Después presenta Empirical Risk Minimization y usa union bound y la desigualdad de Hoeffding para llegar a uniform convergence, sample complexity y VC dimension.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Distribución de datos D",
+  "Muestras i.i.d.",
+  "Distribución muestral del estimador",
+  "Sesgo (bias) y varianza",
+  "Consistencia y eficiencia estadística",
+  "Error de Bayes",
+  "Error de aproximación y error de estimación",
+  "Empirical Risk Minimization (ERM)",
+  "Union bound",
+  "Desigualdad de Hoeffding",
+  "Uniform convergence",
+  "Sample complexity y VC dimension"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y supuestos básicos del aprendizaje",
+   "detalle": "Se presenta el temario de la clase y se fijan los supuestos de datos i.i.d. muestreados desde una distribución D.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Hipótesis, estimadores y distribución muestral",
+   "detalle": "El resultado del algoritmo es una variable aleatoria, mientras que el parámetro verdadero theta estrella es constante pero desconocido.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 195,
+   "fin_s": 598
+  },
+  {
+   "inicio": "09:58",
+   "tema": "Underfitting, overfitting y bias-varianza en parámetros",
+   "detalle": "Se conectan underfitting y overfitting con sesgo y varianza, visualizados en el espacio de parámetros a partir de distribuciones muestrales.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 598,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Sesgo, varianza, consistencia y eficiencia",
+   "detalle": "Se explica cómo cae la varianza al crecer m y se definen la eficiencia estadística, la consistencia y el insesgamiento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 958,
+   "fin_s": 1291
+  },
+  {
+   "inicio": "21:31",
+   "tema": "Cómo reducir la varianza: más datos y regularización",
+   "detalle": "Más datos concentran la distribución muestral, y la regularización reduce varianza a cambio de agregar algo de sesgo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1291,
+   "fin_s": 1491
+  },
+  {
+   "inicio": "24:51",
+   "tema": "Hipótesis g, h* y ĥ; riesgo y riesgo empírico",
+   "detalle": "Se distinguen la mejor hipótesis posible, la mejor dentro de la clase y la aprendida, y se definen el error de generalización y el error empírico.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1491,
+   "fin_s": 1841
+  },
+  {
+   "inicio": "30:41",
+   "tema": "Error de Bayes, aproximación y estimación",
+   "detalle": "El error total se descompone en error irreducible, error de aproximación (por la clase elegida) y error de estimación (por los datos finitos).",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1841,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Trade-off entre sesgo y varianza al elegir la clase",
+   "detalle": "Agrandar la clase baja el sesgo pero sube la varianza, y achicarla produce el efecto contrario; la regularización reduce la clase efectiva.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2200,
+   "fin_s": 2431
+  },
+  {
+   "inicio": "40:31",
+   "tema": "Clases de hipótesis, regularización y preguntas",
+   "detalle": "Se aclara que el algoritmo de entrenamiento no es el modelo aprendido y que la regularización no siempre aumenta el sesgo, con preguntas de la audiencia.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2431,
+   "fin_s": 2696
+  },
+  {
+   "inicio": "44:56",
+   "tema": "Empirical Risk Minimization (ERM)",
+   "detalle": "ERM es el algoritmo que minimiza el error de entrenamiento y permite obtener resultados teóricos sobre generalización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2696,
+   "fin_s": 2942
+  },
+  {
+   "inicio": "49:02",
+   "tema": "Preguntas centrales, union bound y Hoeffding",
+   "detalle": "Se plantean las dos preguntas sobre la generalización del ERM y se enuncian las herramientas union bound y desigualdad de Hoeffding.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2942,
+   "fin_s": 3434
+  },
+  {
+   "inicio": "57:14",
+   "tema": "Hoeffding aplicado a una hipótesis fija",
+   "detalle": "Se interpreta la desigualdad como una concentración de las curvas de error empírico alrededor del error de generalización al crecer m.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3434,
+   "fin_s": 4107
+  },
+  {
+   "inicio": "1:08:27",
+   "tema": "Por qué hace falta uniform convergence",
+   "detalle": "Elegir h con los mismos datos rompe la independencia, por lo que hay que acotar la diferencia de riesgos para todas las hipótesis a la vez.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4107,
+   "fin_s": 4236
+  },
+  {
+   "inicio": "1:10:36",
+   "tema": "Cota para clases finitas y sample complexity",
+   "detalle": "Con union bound la cota se multiplica por K y de ahí se despeja el tamaño de muestra necesario para un margen y una confianza dados.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4236,
+   "fin_s": 4670
+  },
+  {
+   "inicio": "1:17:50",
+   "tema": "Garantía del ERM frente a la mejor hipótesis en clase",
+   "detalle": "Se acota el error de generalización de ĥ contra el de h* y el término de 2 gamma resume el costo de estimación.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4670,
+   "fin_s": 5010
+  },
+  {
+   "inicio": "1:23:30",
+   "tema": "VC dimension y clases infinitas",
+   "detalle": "La VC dimension mide el tamaño efectivo de clases infinitas y la sample complexity crece con ella.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 5010,
+   "fin_s": 5163
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

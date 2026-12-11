@@ -1,0 +1,32 @@
+# Lecture 15 – Natural Language Generation
+
+**CS224N — NLP with Deep Learning (Invierno 2019)** · Clase 15 de 22 · 1 h 19 min · [Ver en YouTube](https://www.youtube.com/watch?v=4uG1NMKNWCU)
+
+## Resumen
+
+La clase de CS224N (Stanford, invierno 2019) hace un recorrido por la Natural Language Generation (NLG): repasa language modeling, los algoritmos de decoding (greedy, beam search, sampling y softmax temperature) y varias tareas como summarization, diálogo y storytelling. Cierra con la discusión sobre la evaluación, que el docente considera el mayor problema abierto del área, y con ocho lecciones prácticas para trabajar en NLG.
+
+**Temas:** [NLP y embeddings](../../temas/nlp-y-embeddings.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Interacción humano-IA](../../temas/interaccion-humano-ia.md)
+
+**Conceptos:** Natural Language Generation (NLG), Language modeling y conditional language modeling, Teacher forcing, Greedy decoding, Beam search y beam size, Top-n sampling, Softmax temperature, Summarization extractiva vs. abstractiva, Copy mechanism, ROUGE, Maximum mutual information en diálogo, Evaluación humana de NLG
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=4uG1NMKNWCU) | **Anuncios y agenda de la clase** | Se agradece el esfuerzo con el assignment 5 y el project proposal, y se presenta el plan de la clase: repaso, decoding, tareas de NLG, evaluación y tendencias. |
+| [02:47](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=167s) | **Repaso de language modeling y conditional LM** | Se define language modeling como predecir la siguiente palabra, se explica el conditional language modeling con ejemplos como traducción y resúmenes, y se recuerda que el entrenamiento usa teacher forcing. |
+| [06:29](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=389s) | **Greedy decoding y beam search** | Se repasan greedy decoding y beam search con hipótesis y beam size, y se muestra que beam size grande puede bajar el BLEU al producir traducciones demasiado cortas o respuestas genéricas. |
+| [16:03](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=963s) | **Sampling, top-n y softmax temperature** | Se explican el pure sampling y el top-n sampling como alternativas con más diversidad, y la softmax temperature como control de qué tan planas o picadas quedan las distribuciones, aplicable junto a cualquier decoding. |
+| [22:53](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=1373s) | **Summarization: definición, datasets y enfoques** | Se define summarization single y multi-document, se presentan datasets como Gigaword, CNN/Daily Mail, NYT y wikiHow, y se distingue entre extractive y abstractive summarization, con el pipeline clásico pre-neural de selección, ordenamiento y realización. |
+| [30:52](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=1852s) | **Métrica ROUGE para summarization** | Se explica ROUGE como métrica basada en recall y n-gram overlap, con ROUGE-1, ROUGE-2 y ROUGE-L, sus diferencias con BLEU y la implementación Python que reemplaza al script Perl. |
+| [35:39](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=2139s) | **Seq2seq para summarization y copy mechanism** | Se presenta el primer trabajo seq2seq de summarization (Rush et al., 2015) y las líneas de mejora como copy mechanism, con su ventaja para copiar palabras raras y su riesgo de copiar demasiado. |
+| [44:07](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=2647s) | **Bottom-up summarization y selección de contenido** | Se describe un método en dos etapas donde un tagger secuencial marca qué palabras incluir y luego un attention con máscara genera el resumen, lo que mejora la selección global y reduce la copia larga. |
+| [46:13](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=2773s) | **Reinforcement learning para maximizar ROUGE** | Se muestra que optimizar ROUGE directamente con RL sube la métrica pero empeora la legibilidad según juicios humanos, y que combinar RL con maximum likelihood da mejores resultados. |
+| [48:19](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=2899s) | **Tipos de diálogo y deficiencias de seq2seq** | Se distingue diálogo orientado a tareas y social, se contrasta con los sistemas basados en templates y se listan las fallas del seq2seq aplicado a chit-chat: genericidad, irrelevancia, repetición, falta de contexto e inconsistencia de persona. |
+| [53:07](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=3187s) | **Soluciones a respuestas genéricas, irrelevantes y repetidas** | Se revisan soluciones como maximum mutual information para evitar respuestas irrelevantes, upweighting de palabras raras, retrieve-and-refine, bloqueo de n-gramas repetidos y coverage mechanism. |
+| [59:28](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=3568s) | **Storytelling y generación de historias** | Se muestran generación de texto desde imágenes mediante un espacio de encoding compartido (skip-thought vectors) y sistemas de historias con prompts, notando que los modelos actuales tienden a describir atmósfera y no a avanzar la trama. |
+| [1:02:34](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=3754s) | **Métricas automáticas y sus límites en NLG** | Se argumenta que BLEU, perplexity y métricas basadas en word embeddings correlacionan mal con el juicio humano en diálogo, y se propone medir aspectos específicos como fluidez, estilo, diversidad, relevancia, longitud y repetición. |
+| [1:06:42](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=4002s) | **Evaluación humana y caso de chatbots controlables** | Se cuenta cómo diseñar preguntas de evaluación humana fue el punto más difícil del proyecto de chatbots controlables, y cómo desglosar la calidad en factores como engagingness, humanness, interestingness y listening. |
+| [1:11:54](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=4314s) | **Tendencias actuales: latentes discretos y generación no left-to-right** | Se mencionan tendencias como incorporar variables latentes discretas (entidades, eventos), generación no secuencial de izquierda a derecha y alternativas al maximum likelihood con teacher forcing, sin tiempo para desarrollar cada una. |
+| [1:14:29](https://www.youtube.com/watch?v=4uG1NMKNWCU&t=4469s) | **Estado del campo, lecciones prácticas y cierre** | Se compara NLG con un Lejano Oeste todavía abierto por la falta de métricas, se valora la comunidad creciente de workshops, y se listan ocho lecciones: constraints, mejoras específicas, mirar mucho el output, usar varias métricas, preguntas focalizadas, reproducibilidad y publicar generaciones. |

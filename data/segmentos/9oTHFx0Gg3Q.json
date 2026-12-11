@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase explica por qué, desde alrededor de 2015, muchos modelos de NLP dejaron de trabajar solo con palabras y pasaron a usar caracteres o piezas de palabras (subwords). Repasa la base lingüística de esa idea, ejemplos de traducción automática a nivel de caracteres e híbridos, el algoritmo Byte Pair Encoding y sus usos en Google NMT y BERT, y cierra con embeddings tipo FastText.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Subword models",
+  "Modelos a nivel de caracteres",
+  "Byte Pair Encoding (BPE)",
+  "WordPiece y SentencePiece",
+  "Vocabulario abierto y palabras desconocidas (UNK)",
+  "Morfemas y n-gramas de caracteres",
+  "Modelo híbrido palabra-caracter en NMT",
+  "Embeddings a partir de caracteres (CNN, highway, LSTM)",
+  "FastText y n-gramas de caracteres",
+  "Traducción neuronal (seq2seq con atención)",
+  "Perplejidad y modelado de lenguaje",
+  "Sistemas de escritura (fonémicos, silábicos, ideográficos)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del Assignment 5 y políticas de TAs",
+   "detalle": "Se presenta el nuevo Assignment 5, basado en el 4, con más código y sin autograder público, y se explica la política de que los TAs no depuran el código de los alumnos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 240
+  },
+  {
+   "inicio": "04:00",
+   "tema": "Motivación: modelos más allá de las palabras",
+   "detalle": "Se explica que en 2014-2015 se asumía que el NLP profundo trabajaba sobre palabras, y que en los últimos años gran parte del trabajo influyente usa piezas de palabras o caracteres.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 240,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Niveles de la lingüística: fonética y fonemas",
+   "detalle": "Se describe la percepción categórica de sonidos continuos, con el ejemplo de voice onset time y las diferencias dialectales entre caught y cot.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 387,
+   "fin_s": 745
+  },
+  {
+   "inicio": "12:25",
+   "tema": "Morfemas, n-gramas de caracteres y antecedentes",
+   "detalle": "Se explica que el morfema es la unidad mínima con significado y que los n-gramas de caracteres capturan bastante de ese significado, con el antecedente del modelo de Rumelhart y McClelland sobre el pasado de los verbos en inglés.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 745,
+   "fin_s": 933
+  },
+  {
+   "inicio": "15:33",
+   "tema": "Escritura, espacios y vocabulario abierto",
+   "detalle": "Se muestran las variaciones entre idiomas en el uso de espacios, la aglutinación de palabras y los problemas que genera un vocabulario abierto, junto con la escritura informal de redes sociales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 933,
+   "fin_s": 1288
+  },
+  {
+   "inicio": "21:28",
+   "tema": "Por qué funcionan los modelos de caracteres",
+   "detalle": "Se presentan los dos enfoques posibles (palabras con representaciones desde caracteres o modelos puramente de caracteres) y se explica que RNN y CNN pueden componer significado a partir de secuencias de letras.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1288,
+   "fin_s": 1473
+  },
+  {
+   "inicio": "24:33",
+   "tema": "Fonemas, silabarios e ideogramas en la escritura",
+   "detalle": "Se compara cómo cambia la unidad de caracter según el sistema de escritura: fonémico como el español, silábico como el coreano y el inuktitut, o ideográfico como el chino.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1473,
+   "fin_s": 1688
+  },
+  {
+   "inicio": "28:08",
+   "tema": "Traducción a nivel de caracteres (inglés-checo)",
+   "detalle": "Se describe el trabajo de Luong y Manning, un NMT puramente a nivel de caracteres que iguala levemente a los modelos de palabras y maneja mejor nombres y palabras largas en checo, aunque es muy lento de entrenar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1688,
+   "fin_s": 2103
+  },
+  {
+   "inicio": "35:03",
+   "tema": "Comparaciones de modelos de caracteres en NMT",
+   "detalle": "Se revisan los trabajos de Lee, Cho y Hofmann y de Cherry et al., que muestran que los modelos de caracteres ganan en lenguajes morfológicamente ricos pero son más costosos al escalar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2103,
+   "fin_s": 2429
+  },
+  {
+   "inicio": "40:29",
+   "tema": "Byte Pair Encoding: algoritmo y origen",
+   "detalle": "Se explica BPE como algoritmo de compresión adaptado a NLP, que fusiona iterativamente los pares más frecuentes de símbolos hasta alcanzar un tamaño de vocabulario fijo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2429,
+   "fin_s": 2845
+  },
+  {
+   "inicio": "47:25",
+   "tema": "Word pieces en Google NMT y BERT",
+   "detalle": "Se explican las variantes WordPiece de Google, que optimiza la perplejidad de un modelo de lenguaje, y SentencePiece, que no requiere tokenizar en palabras, además del uso de piezas en BERT y el promedio de sus vectores.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2845,
+   "fin_s": 3134
+  },
+  {
+   "inicio": "52:14",
+   "tema": "Embeddings de palabras construidos desde caracteres",
+   "detalle": "Se muestran modelos que generan vectores de palabra a partir de caracteres con convoluciones o BiLSTM, entrenados end-to-end mediante el gradiente del modelo de lenguaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3134,
+   "fin_s": 3299
+  },
+  {
+   "inicio": "54:59",
+   "tema": "CNN, highway y LSTM para modelado de lenguaje",
+   "detalle": "Se describe una arquitectura apilada que pasa de caracteres a convoluciones, max pooling, highway networks y LSTM a nivel de palabra, y se analiza qué vecinos semánticos aprende con y sin highway.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3299,
+   "fin_s": 3719
+  },
+  {
+   "inicio": "1:01:59",
+   "tema": "Arquitectura híbrida palabra-caracter y beam search",
+   "detalle": "Se presenta un NMT con vocabulario de 16.000 palabras que usa un LSTM de caracteres para generar palabras UNK, incluyendo cómo se calculan las pérdidas y el beam search en dos niveles.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3719,
+   "fin_s": 4041
+  },
+  {
+   "inicio": "1:07:21",
+   "tema": "Resultados WMT 2015 y ejemplos de errores",
+   "detalle": "Se comparan las traducciones del sistema híbrido, el de palabras y el de caracteres en ejemplos concretos, y se discuten fallas como copias incorrectas o nombres traducidos mal.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4041,
+   "fin_s": 4263
+  },
+  {
+   "inicio": "1:11:03",
+   "tema": "FastText: embeddings con n-gramas de caracteres",
+   "detalle": "Se explica cómo FastText extiende skip-gram sumando vectores de n-gramas de caracteres, con mejoras en lenguajes morfológicamente ricos, y cierra la clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4263,
+   "fin_s": 4530
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,129 @@
+{
+ "resumen": "Segunda clase sobre métodos de policy search de CS234: se repasa el policy gradient y se muestra cómo reducirle la varianza con baselines y actor-critic, junto con el trade-off sesgo-varianza de los estimadores n-step. Después se analizan los límites de estos métodos (sample efficiency, tamaño de paso, suavidad de la parametrización) y se llega al performance difference lemma, la cota con divergencia KL y el algoritmo PPO con clipping, la base de la tarea 2.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "policy gradient",
+  "baseline",
+  "advantage function",
+  "actor-critic",
+  "n-step estimators",
+  "trade-off sesgo-varianza",
+  "on-policy vs off-policy",
+  "importance sampling",
+  "performance difference lemma",
+  "divergencia KL",
+  "trust region",
+  "PPO clipped objective"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de preguntas sobre policy gradient",
+   "detalle": "Se revisan las afirmaciones del Refresh Your Understanding: convergencia solo a óptimos locales, el peso del gradiente por el retorno o la Q-function.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Agenda: baselines, targets alternativos y PPO",
+   "detalle": "Se presenta el plan de la clase: baselines, por qué no introducen sesgo, targets alternativos y el objetivo de cubrir PPO para la tarea 2.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 157,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Baseline y prueba de que no introduce sesgo",
+   "detalle": "Se usa el reducir la varianza con el temporal structure y se demuestra paso a paso que restar un baseline que depende solo del estado deja el gradiente insesgado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 253,
+   "fin_s": 748
+  },
+  {
+   "inicio": "12:28",
+   "tema": "Algoritmo vanilla policy gradient y ventaja",
+   "detalle": "Se describe el algoritmo con rollouts, retornos, advantage estimado (retorno menos baseline) y actualización de la política, y se discute el uso de descuento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 748,
+   "fin_s": 970
+  },
+  {
+   "inicio": "16:10",
+   "tema": "Actor-critic: actor y crítico",
+   "detalle": "Se explica cómo el crítico (V o Q) aproxima el valor para reducir la varianza, mientras el actor es la política parametrizada, y se menciona A3C como ejemplo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 970,
+   "fin_s": 1195
+  },
+  {
+   "inicio": "19:55",
+   "tema": "n-step y trade-off sesgo-varianza",
+   "detalle": "Se comparan los estimadores de TD(0), n pasos y Monte Carlo, y se discute con un ejercicio de preguntas que el de un paso tiene bajo varianza y alto sesgo, y el de Monte Carlo lo opuesto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1195,
+   "fin_s": 1868
+  },
+  {
+   "inicio": "31:08",
+   "tema": "Límites: sample efficiency, step size y suavidad",
+   "detalle": "Se señalan tres problemas de los métodos on-policy: gran cantidad de rollouts necesarios, sensibilidad al tamaño de paso y cambios bruscos de la política al mover theta, ilustrados con una función logística.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1868,
+   "fin_s": 2507
+  },
+  {
+   "inicio": "41:47",
+   "tema": "Performance difference lemma",
+   "detalle": "Se deriva el lema que relaciona el valor de dos políticas usando datos solo de la política vieja, pasando de trayectorias a distribuciones de estados y acciones y aplicando importance sampling.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2507,
+   "fin_s": 3378
+  },
+  {
+   "inicio": "56:18",
+   "tema": "Cota con divergencia KL entre políticas",
+   "detalle": "Se explica que ignorar la diferencia entre las distribuciones de estados introduce un error acotado por la divergencia KL entre políticas, que es calculable a partir de los datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3378,
+   "fin_s": 3724
+  },
+  {
+   "inicio": "62:04",
+   "tema": "PPO: penalización KL y múltiples pasos",
+   "detalle": "Se presenta la versión de PPO con optimización sin restricciones y penalización KL adaptativa, que permite reutilizar datos viejos para dar varios pasos de gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3724,
+   "fin_s": 4007
+  },
+  {
+   "inicio": "66:47",
+   "tema": "PPO: clipped objective",
+   "detalle": "Se explica el clipping del ratio entre política nueva y vieja para evitar pesos de ventaja explosivos o nulos, y se resuelve un ejercicio sobre el comportamiento del objetivo según el signo de la ventaja.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4007,
+   "fin_s": 4625
+  },
+  {
+   "inicio": "77:05",
+   "tema": "Resultados de PPO frente a TRPO",
+   "detalle": "Se muestran curvas en dominios MuJoCo donde PPO aprende con menos datos y con un algoritmo más simple que TRPO, aunque no se afirma un óptimo mejor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4625,
+   "fin_s": 4718
+  },
+  {
+   "inicio": "78:38",
+   "tema": "Detalles de implementación y cierre",
+   "detalle": "Se recomienda leer el trabajo que separa las mejoras algorítmicas de los detalles de implementación que influyen en la práctica, y se anticipa que la próxima clase cubre GAE y más teoría.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4718,
+   "fin_s": 4764
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,97 @@
+{
+ "resumen": "Jure Leskovec presenta CS224W y explica por qué modelar datos como grafos (nodos y relaciones) permite construir modelos más precisos que tratar los datos como puntos aislados. Muestra ejemplos de dominios naturalmente relacionales, las limitaciones de las redes neuronales tradicionales para grafos, la idea de representation learning y el temario y la logística del curso.",
+ "temas": [
+  "Grafos y GNNs",
+  "Fundamentos de ML",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "grafos como lenguaje de entidades y relaciones",
+  "grafos naturales (redes sociales, biológicas, computacionales)",
+  "estructura relacional",
+  "limitaciones de deep learning para grafos (sin localidad espacial ni orden fijo)",
+  "representation learning",
+  "feature engineering",
+  "embeddings de nodos, enlaces y grafos",
+  "predicción a nivel de nodo, enlace o grafo",
+  "graph neural networks (GNNs)",
+  "knowledge graphs",
+  "modelos generativos para grafos",
+  "temario de 10 semanas y 20 clases"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida e introducción al curso",
+   "detalle": "El instructor se presenta y anuncia que la primera clase busca motivar el uso de machine learning sobre datos con estructura de grafo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Grafos como lenguaje para entidades y relaciones",
+   "detalle": "Se explica que modelar un dominio como red de entidades conectadas permite capturar mejor los fenómenos subyacentes que tratar los datos como puntos aislados.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 37,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Ejemplos de dominios representables como grafos",
+   "detalle": "Se enumeran ejemplos como redes de computadoras, vías de enfermedades, redes sociales, redes neuronales del cerebro, scene graphs, código, moléculas y formas 3D.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 70,
+   "fin_s": 201
+  },
+  {
+   "inicio": "03:21",
+   "tema": "Grafos naturales frente a datos relacionales",
+   "detalle": "Se distinguen dos tipos de datos: redes que son grafos por naturaleza (sociales, biomédicas, financieras) y dominios con estructura relacional que se modelan como grafos (conocimiento, similitud entre datos, física de partículas).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 201,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Limitaciones del deep learning actual con grafos",
+   "detalle": "Se explica que las herramientas actuales están pensadas para secuencias y grillas con localidad espacial, mientras que los grafos tienen tamaño arbitrario, topología compleja y no tienen orden fijo de nodos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 328,
+   "fin_s": 454
+  },
+  {
+   "inicio": "07:34",
+   "tema": "Redes neuronales end-to-end sobre grafos",
+   "detalle": "Se plantea diseñar redes que reciban un grafo como entrada y predigan a nivel de nodo, de enlace o de grafo completo, sin ingeniería manual de features.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 454,
+   "fin_s": 518
+  },
+  {
+   "inicio": "08:38",
+   "tema": "Representation learning frente al feature engineering",
+   "detalle": "Se introduce el representation learning como aprendizaje automático de embeddings d-dimensionales donde los nodos parecidos quedan cerca en el espacio vectorial.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 518,
+   "fin_s": 582
+  },
+  {
+   "inicio": "09:42",
+   "tema": "Temario: métodos clásicos, embeddings y GNNs",
+   "detalle": "Se repasa el contenido del curso: graphlets y graph kernels, DeepWalk y Node2Vec, GNNs como GCN, GraphSAGE y GAT, expresividad, escalado, grafos heterogéneos, knowledge graphs y modelos generativos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 582,
+   "fin_s": 675
+  },
+  {
+   "inicio": "11:15",
+   "tema": "Logística: 10 semanas y 20 clases",
+   "detalle": "Se indica que el curso dura 10 semanas hasta mediados de marzo, con 20 clases, y que el foco principal son las graph neural networks y el representation learning en grafos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 675,
+   "fin_s": 715
+  }
+ ],
+ "modelo": "haiku"
+}

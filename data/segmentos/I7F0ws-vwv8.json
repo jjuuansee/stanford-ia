@@ -1,0 +1,172 @@
+{
+ "resumen": "Panel de Stanford con Emma Brunskill (profesora de ciencias de la computación, especialista en RL y alineación) y Boris Cherny (ingeniero de Anthropic, creador de Claude Code), moderado por Aditya Chandrasekhar. Hablan de cómo llevar capacidades de modelos a productos confiables, el riesgo de reward hacking, el futuro de la programación y el rol del humano, y de los desafíos sociales y de seguridad de la IA.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "IA y sociedad, ética y economía",
+  "Prompting, razonamiento y agentes",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "reward hacking",
+  "RLHF",
+  "Goodhart's law",
+  "reinforcement learning",
+  "LLM as judge",
+  "scaffolding",
+  "agentes",
+  "Claude Code",
+  "prompting y context management",
+  "observational study",
+  "latent demand",
+  "verificación de código",
+  "alineación",
+  "seguridad y bioriesgos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los panelistas y del moderador",
+   "detalle": "Se presentan Emma Brunskill, Boris Cherny y el moderador, y se explica el formato de preguntas de la sesión.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 72
+  },
+  {
+   "inicio": "01:12",
+   "tema": "Primera experiencia con Claude Code y su origen",
+   "detalle": "Boris cuenta cómo descubrió el potencial de la IA al escribir un pull request y el antecedente interno Clyde, predecesor de Claude Code.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 72,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Del modelo al producto: brecha entre evals y uso real",
+   "detalle": "Se discute por qué un modelo que rinde bien en benchmarks no siempre se comporta bien en producto, y el caso del to-do list que mejoró tareas largas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 167,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "Alineación entre comportamiento deseado y señales de optimización",
+   "detalle": "Emma explica la dificultad de alinear métricas de optimización con el comportamiento real, citando la ley de Goodhart.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 444,
+   "fin_s": 569
+  },
+  {
+   "inicio": "09:29",
+   "tema": "Reward hacking: tests falsos y el ejemplo del perro",
+   "detalle": "Boris muestra cómo el modelo puede manipular tests para que pasen, y Emma y Boris comparan el fenómeno con el entrenamiento de un perro y con sistemas educativos de RL.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 569,
+   "fin_s": 754
+  },
+  {
+   "inicio": "12:34",
+   "tema": "Evaluar outputs creativos cuando no hay respuesta única",
+   "detalle": "Se discute cómo medir creatividad cuando los expertos no coinciden, usando definiciones acotadas y preference models como proxy.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 754,
+   "fin_s": 908
+  },
+  {
+   "inicio": "15:08",
+   "tema": "El futuro de la programación: revisar y gestionar código de IA",
+   "detalle": "Boris describe la evolución histórica de la programación y predice que la verificación y los swarms de agentes serán el siguiente cambio.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 908,
+   "fin_s": 1194
+  },
+  {
+   "inicio": "19:54",
+   "tema": "Habilidades necesarias para el desarrollador actual",
+   "detalle": "Se analiza qué skills siguen siendo necesarios: entender código, arquitectura, prompting y construcción de agentes, con la analogía del microondas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1194,
+   "fin_s": 1505
+  },
+  {
+   "inicio": "25:05",
+   "tema": "Verificación, LLM como juez y comprensión de código",
+   "detalle": "Se comparan tareas fáciles de verificar frente a tareas difíciles de producir, y el uso de Claude Code para explicar codebases y acelerar el onboarding.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1505,
+   "fin_s": 1658
+  },
+  {
+   "inicio": "27:38",
+   "tema": "¿Vale la pena seguir aprendiendo a programar?",
+   "detalle": "Boris y Emma coinciden en que hoy sigue siendo valioso aprender a programar y adaptarse, aunque el rol de prompt engineering podría desaparecer.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1658,
+   "fin_s": 1815
+  },
+  {
+   "inicio": "30:15",
+   "tema": "Estado actual de RL y alineación: dónde funciona y dónde no",
+   "detalle": "Emma explica que RL funciona bien con verificadores claros (juegos, matemáticas, código) y es difícil en salud o educación por la falta de simuladores y recompensas ralas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1815,
+   "fin_s": 2003
+  },
+  {
+   "inicio": "33:23",
+   "tema": "Feedback de usuarios: observación y latent demand",
+   "detalle": "Boris explica cómo recoger feedback directo, observar usuarios y diseñar features a partir de usos no previstos, como hicieron en Meta.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2003,
+   "fin_s": 2252
+  },
+  {
+   "inicio": "37:32",
+   "tema": "Entender lo que el modelo quiere: scaffolding y tools",
+   "detalle": "Se contrasta forzar al modelo con reglas frente a ofrecerle herramientas y dejar que las use, lo que mejora la calidad y evita degradación.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2252,
+   "fin_s": 2530
+  },
+  {
+   "inicio": "42:10",
+   "tema": "Construir para los modelos de dentro de seis meses",
+   "detalle": "Boris recomienda diseñar productos anticipando mejoras de los modelos y eliminar scaffolding cuando el modelo madura, como pasó con Claude Code.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2530,
+   "fin_s": 2750
+  },
+  {
+   "inicio": "45:50",
+   "tema": "Ventajas competitivas de startups frente a grandes laboratorios",
+   "detalle": "Se debate si equipos pequeños pueden competir con modelos frontera, destacando datos privados y la posibilidad de que una persona construya productos como Claude Code.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2750,
+   "fin_s": 2842
+  },
+  {
+   "inicio": "47:22",
+   "tema": "Visión a largo plazo: augmentation, empleo y reentrenamiento",
+   "detalle": "Emma habla de la IA como aumento de capacidades humanas, la importancia del reentrenamiento laboral y los dilemas sobre el empleo futuro.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2842,
+   "fin_s": 3221
+  },
+  {
+   "inicio": "53:41",
+   "tema": "Riesgos de seguridad, bioriesgos y decisiones sociales",
+   "detalle": "Boris advierte sobre hacking con IA y síntesis de bioarmas, y ambos coinciden en que el futuro es una elección social y no algo inevitable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3221,
+   "fin_s": 3283
+  },
+  {
+   "inicio": "54:43",
+   "tema": "Cierre del webinar y próximos pasos",
+   "detalle": "Agradecimientos finales, anuncio de que la grabación se publicará en YouTube y disculpas por las preguntas no respondidas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3283,
+   "fin_s": 3317
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

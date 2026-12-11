@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase cierra el curso de reinforcement learning repasando el MDP, las funciones de valor y las ecuaciones de Bellman. Después explica el model-based RL cuando la dinámica del entorno es desconocida: primero en el caso tabular, estimando las transiciones por conteo, y luego en espacios continuos, aproximando el modelo y la función de valor con modelos paramétricos.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "MDP (estados, acciones, transiciones, descuento, recompensa)",
+  "Función de valor V pi y V star",
+  "Política óptima y política greedy",
+  "Ecuación de Bellman",
+  "Value iteration",
+  "Model-based vs model-free RL",
+  "Estimación de transiciones por conteo",
+  "Exploración vs explotación",
+  "Discretización de espacios continuos",
+  "Modelo de dinámica f(s,a) con ruido gaussiano",
+  "Aproximación de V con parámetros theta",
+  "Target de Bellman con muestras"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del MDP y las funciones de valor",
+   "detalle": "Se recuerdan los componentes del MDP, la noción de política y las funciones de valor V pi y V star.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Política óptima y ecuaciones de Bellman",
+   "detalle": "Se define la política óptima como greedy respecto de V star y se plantean las ecuaciones de Bellman para V pi (lineal) y V star (con max).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 196,
+   "fin_s": 589
+  },
+  {
+   "inicio": "09:49",
+   "tema": "Value iteration con dinámica conocida",
+   "detalle": "Se explica value iteration como actualización iterativa de Bellman y se señala que tanto ella como resolver el sistema lineal requieren conocer P(s'|s,a).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 589,
+   "fin_s": 685
+  },
+  {
+   "inicio": "11:25",
+   "tema": "Dinámica desconocida: model-based vs model-free",
+   "detalle": "Se discute por qué la dinámica suele no conocerse, se asume acceso a muestras del entorno y se distingue entre aprender el modelo explícitamente o no.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 685,
+   "fin_s": 1149
+  },
+  {
+   "inicio": "19:09",
+   "tema": "Casos tabulares y espacios continuos",
+   "detalle": "Se definen los casos tabulares y los espacios de estados o acciones grandes o continuos, con ejemplos como robots y Atari.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1149,
+   "fin_s": 1354
+  },
+  {
+   "inicio": "22:34",
+   "tema": "Model-based tabular: estimación de transiciones por conteo",
+   "detalle": "A partir de trayectorias, la estimación de máxima verosimilitud de P(s'|s,a) es la frecuencia empírica de cada transición observada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1354,
+   "fin_s": 1719
+  },
+  {
+   "inicio": "28:39",
+   "tema": "Algoritmo model-based: recolectar, estimar y planificar",
+   "detalle": "Se describe el ciclo de recolectar datos con la política actual, estimar el modelo con esos datos y resolver el MDP estimado con value iteration.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1719,
+   "fin_s": 2094
+  },
+  {
+   "inicio": "34:54",
+   "tema": "Exploración vs explotación",
+   "detalle": "Se explica por qué hace falta un loop externo, porque los datos de una política inicial mala son pobres, y se analiza el trade-off entre explorar y explotar con ejemplos del robot aspiradora y los restaurantes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2094,
+   "fin_s": 2765
+  },
+  {
+   "inicio": "46:05",
+   "tema": "Espacios continuos: límites de la discretización",
+   "detalle": "Se discretiza el espacio en celdas, lo que funciona en dimensión 2, pero el número de celdas crece como 1/epsilon elevado a d, por lo que no escala.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2765,
+   "fin_s": 3092
+  },
+  {
+   "inicio": "51:32",
+   "tema": "Aprendizaje del modelo dinámico con regresión",
+   "detalle": "Se modela s' como f(s,a) más ruido gaussiano, se parametriza f (lineal, con features o red neuronal) y se entrena con pérdida L2 como problema supervisado.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3092,
+   "fin_s": 3805
+  },
+  {
+   "inicio": "1:03:25",
+   "tema": "Value iteration con aproximación de funciones",
+   "detalle": "Se parametriza V con theta y se ajusta la ecuación de Bellman solo en los estados visitados, estimando el target con muestras y minimizando una pérdida cuadrática.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3805,
+   "fin_s": 4517
+  },
+  {
+   "inicio": "1:15:17",
+   "tema": "Algoritmo completo en espacios continuos",
+   "detalle": "Se arma el loop completo de recolectar datos, ajustar el modelo y hacer value iteration aproximado, y se compara con el caso tabular.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4517,
+   "fin_s": 4703
+  },
+  {
+   "inicio": "1:18:23",
+   "tema": "Cierre y recapitulación del curso",
+   "detalle": "El profesor resume el curso de supervised, unsupervised y reinforcement learning, y destaca la importancia de los fundamentos matemáticos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4703,
+   "fin_s": 4822
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase estudia el predictor constante, el caso más simple de regresión lineal con una única feature igual a uno, y muestra cómo la elección de la función de pérdida determina el resultado de minimizar el riesgo empírico. Introduce la convexidad y sus condiciones de optimalidad, y deriva que la pérdida cuadrática da la media, la absoluta la mediana y la absoluta inclinada los cuantiles, además de analizar la pérdida fraccional.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "predictor constante",
+  "riesgo empírico (ERM)",
+  "función de pérdida",
+  "pérdida cuadrática y media",
+  "pérdida absoluta y mediana",
+  "pérdida absoluta inclinada (tilted)",
+  "cuantiles",
+  "funciones convexas",
+  "condición de optimalidad (gradiente igual a cero)",
+  "derivadas laterales",
+  "pérdida fraccional",
+  "outliers: media vs. mediana"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Predictor constante como caso más simple",
+   "detalle": "Se define el predictor constante, que ignora x y devuelve siempre el mismo valor Theta, interpretado como regresión lineal con feature igual a uno.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Funciones de pérdida y riesgo empírico",
+   "detalle": "Se repasan las pérdidas cuadrática, absoluta y fraccional, y se plantea elegir Theta minimizando el promedio de la pérdida sobre los datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 136,
+   "fin_s": 264
+  },
+  {
+   "inicio": "04:24",
+   "tema": "Definición de función convexa",
+   "detalle": "Se explica la desigualdad de convexidad mediante combinaciones convexas y se interpreta geométricamente con segmentos sobre la gráfica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 264,
+   "fin_s": 530
+  },
+  {
+   "inicio": "08:50",
+   "tema": "Convexidad: curvatura y funciones no diferenciables",
+   "detalle": "Se relaciona la convexidad con la segunda derivada y la monotonía de la primera, y se muestra que una función puede ser convexa aunque tenga quiebres.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 530,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Condición de optimalidad y derivadas laterales",
+   "detalle": "Para funciones convexas, el gradiente igual a cero da el mínimo global, y en puntos de no diferenciabilidad se usan las derivadas laterales izquierda y derecha.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 674,
+   "fin_s": 967
+  },
+  {
+   "inicio": "16:07",
+   "tema": "Convexidad del riesgo empírico",
+   "detalle": "Se justifica que el riesgo empírico es convexo en Theta porque la suma y el escalado positivo preservan la convexidad, lo que permite caracterizar el mínimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 967,
+   "fin_s": 1061
+  },
+  {
+   "inicio": "17:41",
+   "tema": "Pérdida cuadrática: el óptimo es la media",
+   "detalle": "Derivando el error cuadrático medio se obtiene que el mejor predictor constante es el promedio de los datos y que el error resultante es la varianza.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1061,
+   "fin_s": 1197
+  },
+  {
+   "inicio": "19:57",
+   "tema": "Pérdida absoluta: el óptimo es la mediana",
+   "detalle": "Se introduce la pérdida absoluta, cuyo riesgo es lineal por tramos, y se define la mediana para casos con cantidad par e impar de datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1197,
+   "fin_s": 1561
+  },
+  {
+   "inicio": "26:01",
+   "tema": "Demostración de que la mediana minimiza el riesgo",
+   "detalle": "Se caracteriza la mediana con los conteos n1 y n2 de datos menores y mayores a Theta, y se muestra la equivalencia con el minimizador del riesgo absoluto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1561,
+   "fin_s": 1924
+  },
+  {
+   "inicio": "32:04",
+   "tema": "Pérdida absoluta inclinada y su asimetría",
+   "detalle": "Se define la función tilted absolute con parámetro tau, que penaliza distinto la sobreestimación y la subestimación según tau sea menor o mayor que un medio.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1924,
+   "fin_s": 2224
+  },
+  {
+   "inicio": "37:04",
+   "tema": "Definición de cuantiles y ejemplos numéricos",
+   "detalle": "Se define el cuantil tau con conteos de datos menores e iguales a Theta, se nombran cuartiles, deciles y percentiles, y se ilustra con un conjunto de cinco datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2224,
+   "fin_s": 2423
+  },
+  {
+   "inicio": "40:23",
+   "tema": "El cuantil minimiza el riesgo inclinado",
+   "detalle": "Se muestra que Theta minimiza el riesgo con pérdida inclinada si y solo si es un cuantil tau, usando derivadas laterales como en el caso de la mediana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2423,
+   "fin_s": 2627
+  },
+  {
+   "inicio": "43:47",
+   "tema": "Pérdida fraccional y la media fraccional",
+   "detalle": "Se presenta la pérdida fraccional como error porcentual simétrico en escala logarítmica, que es convexa, y se define el minimizador como media fraccional.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2627,
+   "fin_s": 2883
+  },
+  {
+   "inicio": "48:03",
+   "tema": "Cálculo del óptimo para la pérdida fraccional",
+   "detalle": "Como el riesgo es convexo, se busca el intervalo entre datos donde la derivada cruza cero y se despeja Theta con la fórmula correspondiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2883,
+   "fin_s": 2949
+  },
+  {
+   "inicio": "49:09",
+   "tema": "Resumen de predictores según la pérdida",
+   "detalle": "Se resume que la pérdida cuadrática da la media, la absoluta la mediana y la inclinada los cuantiles, enfatizando la interpretación por sobre la álgebra.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2949,
+   "fin_s": 3013
+  },
+  {
+   "inicio": "50:13",
+   "tema": "Sensibilidad a outliers: mediana frente a media",
+   "detalle": "Se destaca que la mediana es poco sensible a valores atípicos, a diferencia de la media, y que la pérdida inclinada sirve cuando interesa sobreestimar o subestimar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3013,
+   "fin_s": 3053
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

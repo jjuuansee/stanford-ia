@@ -1,0 +1,151 @@
+{
+ "resumen": "La clase trata el aprendizaje de los parámetros de una red bayesiana en el caso totalmente supervisado, donde cada ejemplo asigna valores a todas las variables. Muestra que estimar las distribuciones condicionales locales por conteo y normalización es sencillo, explica el concepto de parameter sharing y lo justifica con el principio de máxima verosimilitud.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Redes bayesianas",
+  "Distribuciones condicionales locales",
+  "Parámetros de una red bayesiana",
+  "Aprendizaje totalmente supervisado",
+  "Estimación por conteo y normalización",
+  "Parameter sharing",
+  "Estructura V y explaining away",
+  "Naive Bayes",
+  "HMM",
+  "Máxima verosimilitud",
+  "Multiplicadores de Lagrange"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de redes bayesianas e inferencia",
+   "detalle": "Se recuerdan el DAG, las distribuciones locales, la distribución conjunta y los algoritmos de inferencia vistos antes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Qué son los parámetros y datos de entrenamiento completos",
+   "detalle": "Se define el problema de aprender los parámetros a partir de ejemplos donde todas las variables están observadas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 130,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Estimar el rating de películas con una sola variable",
+   "detalle": "Con una red de una variable, la probabilidad de cada rating se estima contando sus apariciones y normalizando.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 222,
+   "fin_s": 345
+  },
+  {
+   "inicio": "05:45",
+   "tema": "Red de dos variables: género y rating",
+   "detalle": "Se estiman por separado P(género) y P(rating | género), contando solo el subconjunto de ejemplos relevante para cada distribución.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 345,
+   "fin_s": 500
+  },
+  {
+   "inicio": "08:20",
+   "tema": "Estructura V con género, premio y rating",
+   "detalle": "Se muestra que la estructura V, clave para la inferencia, no cambia el aprendizaje: se cuenta y normaliza por configuración de padres.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 500,
+   "fin_s": 695
+  },
+  {
+   "inicio": "11:35",
+   "tema": "Estructura invertida: género genera dos ratings",
+   "detalle": "Un género produce los ratings de dos usuarios (Jim y Martha) y la estimación se hace con conteos condicionados al género.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 695,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Compartir una distribución entre varios usuarios",
+   "detalle": "Se usa una única distribución P(r | g) para todos los usuarios, agregando los conteos de todos los nodos que la comparten.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 789,
+   "fin_s": 920
+  },
+  {
+   "inicio": "15:20",
+   "tema": "Parameter sharing: lectura, escritura y trade-offs",
+   "detalle": "Se explica que la inferencia lee los parámetros y el aprendizaje escribe en ellos, y se discute el compromiso entre más datos por parámetro y menor expresividad.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 920,
+   "fin_s": 1076
+  },
+  {
+   "inicio": "17:56",
+   "tema": "Naive Bayes y cantidad de parámetros",
+   "detalle": "En naive Bayes los parámetros no crecen con la longitud de la reseña, porque cada palabra comparte la misma distribución condicionada al género.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1076,
+   "fin_s": 1207
+  },
+  {
+   "inicio": "20:07",
+   "tema": "HMM y parámetros independientes del tiempo",
+   "detalle": "En un HMM las distribuciones de inicio, transición y emisión se comparten en todos los pasos, así que la cantidad de parámetros no depende de n.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1207,
+   "fin_s": 1270
+  },
+  {
+   "inicio": "21:10",
+   "tema": "Formalización general de parámetros compartidos",
+   "detalle": "Se escribe la distribución conjunta con una distribución d_i asociada a cada variable, donde varias variables pueden usar el mismo d.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1270,
+   "fin_s": 1396
+  },
+  {
+   "inicio": "23:16",
+   "tema": "Algoritmo general de conteo y normalización",
+   "detalle": "Se describe el algoritmo para redes generales: recorrer los ejemplos, incrementar contadores por configuración de padres y normalizar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1396,
+   "fin_s": 1458
+  },
+  {
+   "inicio": "24:18",
+   "tema": "Principio de máxima verosimilitud",
+   "detalle": "Se presenta la verosimilitud de los datos bajo los parámetros y el objetivo de maximizarla, comparado con minimizar una función de pérdida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1458,
+   "fin_s": 1616
+  },
+  {
+   "inicio": "26:56",
+   "tema": "Descomposición de la verosimilitud en subproblemas",
+   "detalle": "Se expande la verosimilitud de un ejemplo pequeño y se muestra cómo separarla en un problema independiente por distribución y configuración de padres.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1616,
+   "fin_s": 1775
+  },
+  {
+   "inicio": "29:35",
+   "tema": "Solución cerrada con multiplicadores de Lagrange",
+   "detalle": "Se indica cómo resolver cada subproblema con Lagrange para la restricción de suma 1, lo que da la estimación de máxima verosimilitud como conteo normalizado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1775,
+   "fin_s": 1841
+  },
+  {
+   "inicio": "30:41",
+   "tema": "Resumen: parameter sharing y máxima verosimilitud",
+   "detalle": "Se resume que el aprendizaje escribe en los parámetros, que el conteo y normalización equivale a máxima verosimilitud, y que esa simplicidad hace útiles a las redes bayesianas y a Naive Bayes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1841,
+   "fin_s": 1904
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

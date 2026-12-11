@@ -1,0 +1,226 @@
+{
+ "resumen": "Gary Brown, director de marketing de IA para IoT en Intel, explica por qué los chips de IA para edge computing son cada vez más importantes frente a la nube. Repasa los requisitos de latencia, potencia y privacidad, la arquitectura de chips como Movidius y ejemplos de uso en Asia y Estados Unidos.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "IA aplicada (salud, ciencia, robótica)",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "edge computing",
+  "inference vs. training",
+  "deep neural networks",
+  "TOPS por watt",
+  "latencia y privacidad en el edge",
+  "movimiento de datos en chip",
+  "VPU (Movidius)",
+  "AI boxes y edge servers",
+  "workload consolidation",
+  "ecosistema de partners y dev kits",
+  "Ley de Moore",
+  "OpenVINO"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y presentación de Gary Brown",
+   "detalle": "Richard Dasher presenta la serie sobre edge computing, a los sponsors del programa y la trayectoria profesional del speaker en Intel.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 200
+  },
+  {
+   "inicio": "03:20",
+   "tema": "Encuadre: visión humana, neurociencia y origen de la IA",
+   "detalle": "Gary plantea la importancia de la visión en el cerebro, cómo las neurociencias inspiraron los modelos de neuronas y por qué la IA se volvió viable solo recientemente.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 200,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Chips IP y definición de edge computing",
+   "detalle": "Se explica el modelo de licenciamiento de IP en semiconductores y se define el edge como la red donde están los sensores, distinguiéndolo del edge de telecom y del data center.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 386,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Volumen de datos y casos de uso en edge",
+   "detalle": "Se muestran estimaciones de datos generados en el edge y ejemplos como predicción de demanda en comida rápida, smart cities, detección de defectos industriales y autos autónomos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 668,
+   "fin_s": 946
+  },
+  {
+   "inicio": "15:46",
+   "tema": "Crecimiento económico de la IA y por qué ahora",
+   "detalle": "Se presentan proyecciones de crecimiento del mercado de IA y se explica que la potencia de cómputo accesible en dispositivos pequeños hizo viable hoy algoritmos precisos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 946,
+   "fin_s": 1009
+  },
+  {
+   "inicio": "16:49",
+   "tema": "Deep learning, entrenamiento e inferencia",
+   "detalle": "Se describe cómo funcionan las redes neuronales profundas por capas, la diferencia entre entrenar en el data center y hacer inferencia en el dispositivo, y las métricas de inferencia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1009,
+   "fin_s": 1383
+  },
+  {
+   "inicio": "23:03",
+   "tema": "Mercado de chips edge vs data center",
+   "detalle": "Gary compara el crecimiento proyectado de silicio para inferencia en endpoints y edge frente al de entrenamiento en data centers.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1383,
+   "fin_s": 1477
+  },
+  {
+   "inicio": "24:37",
+   "tema": "Requisitos del edge: cómputo, latencia, potencia y privacidad",
+   "detalle": "Se detallan las exigencias de operaciones por segundo, baja latencia, eficiencia energética para evitar calor y la ventaja de mantener los datos on premise.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1477,
+   "fin_s": 1664
+  },
+  {
+   "inicio": "27:44",
+   "tema": "Innovación en chips y Hot Chips 2019",
+   "detalle": "Se analizan los desafíos de memoria, arquitectura y Ley de Moore, y se relata la cantidad de chips de inferencia y entrenamiento anunciados en Hot Chips 2019.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1664,
+   "fin_s": 1819
+  },
+  {
+   "inicio": "30:19",
+   "tema": "Dev kits y ecosistema de socios en Asia",
+   "detalle": "Se presentan kits de desarrollo con aceleradores de IA, como el Vision Seed de Tencent, y el canal de socios de hardware, software e integradores en Taiwán, Japón, Corea e India.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1819,
+   "fin_s": 2068
+  },
+  {
+   "inicio": "34:28",
+   "tema": "Demo de 16 cámaras para seguridad y tráfico",
+   "detalle": "Se muestra un servidor de borde que procesa 16 canales de video con modelos de reconocimiento de patentes, clasificación de autos y seguimiento de personas para seguridad pública.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2068,
+   "fin_s": 2226
+  },
+  {
+   "inicio": "37:06",
+   "tema": "Productos Intel y arquitectura Movidius",
+   "detalle": "Se repasa la línea de productos de dispositivos, servidores edge y AI boxes, y se explica que el chip Movidius logra eficiencia minimizando el movimiento de datos con scratch pad memory y núcleos heterogéneos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2226,
+   "fin_s": 2598
+  },
+  {
+   "inicio": "43:18",
+   "tema": "Empresas japonesas: Leap Mind y Morpho",
+   "detalle": "Se describen Leap Mind, que comprime redes convolucionales para hardware pequeño, y Morpho, que aplica IA a fotografía computacional en celulares.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2598,
+   "fin_s": 2724
+  },
+  {
+   "inicio": "45:24",
+   "tml": "",
+   "tema": "Tendencias: software, cloud y consolidación de cargas",
+   "detalle": "Se habla de herramientas como OpenVINO, el desarrollo en la nube y la tendencia a consolidar múltiples cargas de trabajo en una sola placa o PC industrial.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2724,
+   "fin_s": 3035
+  },
+  {
+   "inicio": "50:35",
+   "tema": "Clima de la industria y geopolítica",
+   "detalle": "Se discute el renacer del financiamiento a startups de chips por la IA y cómo las tensiones comerciales entre Estados Unidos y China afectan la industria.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3035,
+   "fin_s": 3408
+  },
+  {
+   "inicio": "56:48",
+   "tema": "Privacidad, reconocimiento facial y diferencias regionales",
+   "detalle": "Se debate cómo cambian las normas de privacidad entre regiones y cómo se despliega el reconocimiento de patentes y facial según la cultura y las decisiones locales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3408,
+   "fin_s": 3438
+  },
+  {
+   "inicio": "57:18",
+   "tema": "Economía de escala: smartphones vs chips dedicados",
+   "detalle": "Se responde por qué no reutilizar los procesadores de celulares en el edge, señalando que su costo, sus funciones específicas y la necesidad de personalización los hacen poco directos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3438,
+   "fin_s": 3624
+  },
+  {
+   "inicio": "1:00:24",
+   "tema": "Aceleración real, fotónica y neuromórfico",
+   "detalle": "Se explica que la ganancia de un acelerador depende de la línea base y el algoritmo, y se mencionan la fotónica de silicio y la computación neuromórfica como líneas experimentales.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3624,
+   "fin_s": 3808
+  },
+  {
+   "inicio": "1:03:28",
+   "tema": "Fin de la Ley de Moore y arquitectura",
+   "detalle": "Gary sostiene que todavía hay mejoras por el lado de los transistores y, sobre todo, de la arquitectura, con memoria cerca de los motores de cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3808,
+   "fin_s": 3936
+  },
+  {
+   "inicio": "1:05:36",
+   "tema": "CPU vs VPU y motivos de consolidación",
+   "detalle": "Se diferencia el procesador VPU especializado en visión de las CPU y GPU generales, y se explica que la consolidación responde al costo total de propiedad, la eficiencia y la latencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3936,
+   "fin_s": 3998
+  },
+  {
+   "inicio": "1:06:38",
+   "tema": "Diferencias regionales de uso en Asia",
+   "detalle": "Se comparan casos de uso por país: cámaras de tráfico en China, automatización industrial y robótica en Japón, placas y ODMs en Taiwán, y dev kits desde India.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3998,
+   "fin_s": 4122
+  },
+  {
+   "inicio": "1:08:42",
+   "tema": "Decoupling, competencia china y fabs TSMC",
+   "detalle": "Se analiza si las restricciones a empresas chinas impulsarán más competidores locales y se aclara que los chips se fabrican en fundiciones como TSMC además de en Intel.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4122,
+   "fin_s": 4246
+  },
+  {
+   "inicio": "1:10:46",
+   "tema": "Impacto social y caso de conservación con National Geographic",
+   "detalle": "Se pregunta cómo medir que la IA mejora la vida y se presenta un proyecto de cámaras con visión computacional para detectar cazadores furtivos antes de que maten animales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4246,
+   "fin_s": 4465
+  },
+  {
+   "inicio": "1:14:25",
+   "tema": "Métricas: rendimiento por watt y benchmarks",
+   "detalle": "Se explica que no hay una única métrica y que conviene medir energía total por tarea, inferencias por segundo y benchmarks como ResNet-50, según precisión y formato numérico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4465,
+   "fin_s": 4587
+  },
+  {
+   "inicio": "1:16:27",
+   "tema": "Startups coreanas, dev kits caseros y pasantía",
+   "detalle": "Se mencionan fuentes para startups coreanas, se pregunta por un mercado hogareño de cajas edge y Gary cierra ofreciendo una pasantía de marketing en Intel.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4587,
+   "fin_s": 4726
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

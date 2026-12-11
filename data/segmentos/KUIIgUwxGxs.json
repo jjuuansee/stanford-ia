@@ -1,0 +1,153 @@
+{
+ "resumen": "El video es la última sesión del capítulo de selección de modelos en R: muestra cómo ajustar ridge regression y lasso con el paquete glmnet, cómo se leen sus rutas de coeficientes y cómo elegir lambda con validación cruzada o un validation set. Cierra con un resumen de los métodos vistos y con la forma de generar un reporte con R Markdown.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "ridge regression",
+  "lasso",
+  "regularización L2 y L1",
+  "parámetro lambda",
+  "paquete glmnet",
+  "ruta de coeficientes",
+  "validación cruzada k-fold",
+  "regla de un error estándar",
+  "selección de variables",
+  "deviance explicada",
+  "validation set",
+  "matriz dispersa (sparse matrix)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y el paquete glmnet",
+   "detalle": "Se introduce la sesión, el uso de R Markdown y el paquete glmnet para ajustar lasso, ridge y otros modelos lineales generalizados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Matriz de predictores y vector de respuesta",
+   "detalle": "Se explica que glmnet no usa fórmulas, por lo que hay que armar una matriz x de predictores y un vector y con la respuesta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 66,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Argumento alpha: ridge, lasso y elastic net",
+   "detalle": "Se muestra que alpha = 0 corresponde a ridge, alpha = 1 a lasso y valores intermedios a elastic net, y se ajusta el modelo ridge.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 97,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Ruta de coeficientes de ridge y su penalidad",
+   "detalle": "Se grafican los coeficientes contra log(lambda) y se explica que ridge penaliza la suma de cuadrados de los coeficientes, encogiéndolos hacia cero.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 133,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Elegir lambda para ridge con cv.glmnet",
+   "detalle": "Se usa cv.glmnet con 10-fold cross-validation para graficar el error cuadrático medio y comparar el mínimo con la regla de un error estándar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 291,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Teoría del lasso: penalidad por valor absoluto",
+   "detalle": "Se compara la penalidad del lasso con la de ridge y se destaca que el valor absoluto puede llevar algunos coeficientes exactamente a cero.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 351,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Ruta del lasso y selección de variables",
+   "detalle": "Se ajusta el lasso sobre la grilla de lambda y se observa cómo los coeficientes entran al modelo uno a uno, con el número de variables no nulas arriba del gráfico.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 412,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Deviance explicada y lectura alternativa de la ruta",
+   "detalle": "Se grafica la ruta contra la fracción de deviance explicada (equivalente a R²) y se interpreta que el final de la ruta puede estar sobreajustando.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 479,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Validación cruzada del lasso y elección del modelo",
+   "detalle": "Se compara el mínimo del error de validación cruzada con el modelo dentro de un error estándar, que es más parsimonioso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 540,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Extraer coeficientes del modelo elegido por CV",
+   "detalle": "Se usa la función coef sobre el objeto cv para obtener el vector de coeficientes del modelo seleccionado dentro de un error estándar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 573,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Selección del lasso con un validation set",
+   "detalle": "Se ajusta la ruta del lasso solo con los datos de entrenamiento y se revisa el resumen del ajuste: grados de libertad, deviance explicada y lambda.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 639,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "Predicciones en validación y cálculo del RMSE",
+   "detalle": "Se predicen las observaciones de validación para todos los valores de lambda, se calcula el error por reciclado de vectores y se obtiene el RMSE por columna.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 703,
+   "fin_s": 797
+  },
+  {
+   "inicio": "13:17",
+   "tema": "Curva de validación y mejor lambda",
+   "detalle": "Se grafica el RMSE contra lambda, se identifica el punto óptimo entre sobreajuste y subajuste y se extrae el lambda mínimo, de 19.98.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 797,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "Coeficientes finales en formato disperso",
+   "detalle": "Se muestran los coeficientes correspondientes al mejor lambda en formato de matriz dispersa, donde solo se registran los valores no nulos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 859,
+   "fin_s": 892
+  },
+  {
+   "inicio": "14:52",
+   "tema": "Resumen de métodos de selección de modelos",
+   "detalle": "Se repasan best subset, forward y stepwise, ridge, lasso, validation sets, Cp y k-fold cross-validation vistos en el capítulo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 892,
+   "fin_s": 922
+  },
+  {
+   "inicio": "15:22",
+   "tema": "Reporte con R Markdown y cierre del capítulo",
+   "detalle": "Se muestra cómo generar un reporte HTML con Knit, se mencionan PCR y PLS como temas no cubiertos y se deja el lab final para resolver por cuenta propia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 922,
+   "fin_s": 995
+  }
+ ],
+ "modelo": "haiku"
+}

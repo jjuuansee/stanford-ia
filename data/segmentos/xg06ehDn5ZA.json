@@ -1,0 +1,202 @@
+{
+ "resumen": "La charla presenta Guardian Agent, una herramienta para delegación segura en SSH que permite al usuario aprobar operaciones con contexto verificable (identidad del servidor y comando) sin exponer su clave privada a una máquina potencialmente comprometida. Luego extiende los mismos principios a la elevación de privilegios (sudo), con un daemon privilegiado que autoriza operaciones concretas en lugar de dar root completo, y responde preguntas sobre symlinks, TOCTOU y la comparación con UAC.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "SSH agent y agent forwarding",
+  "Delegación sin alcance (unscoped delegation)",
+  "Signing oracle",
+  "KeylessTLS",
+  "Handoff de conexión SSH",
+  "Key re-exchange",
+  "no more sessions (OpenSSH)",
+  "Relay en capa de transporte",
+  "Privilege elevation y sudo",
+  "Daemon privilegiado y biblioteca no privilegiada",
+  "Interceptación de syscalls",
+  "Aprobación firmada con clave del usuario",
+  "Symlinks y TOCTOU",
+  "Log de autorización personal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a Guardian Agent y su alcance",
+   "detalle": "Se presenta Guardian Agent como herramienta de delegación segura para SSH y se anticipa su aplicación a otros escenarios de autorización.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Escenario de clonar un repo privado desde la nube",
+   "detalle": "Un usuario necesita autenticarse desde una máquina en la nube sin subir su clave privada, que está en su laptop.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 30,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Agent forwarding y prompt que no muestra el contexto",
+   "detalle": "Se explica cómo funciona el forwarding del agente SSH y por qué el prompt solo muestra la ruta de una clave local, sin datos útiles para decidir.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 93,
+   "fin_s": 154
+  },
+  {
+   "inicio": "02:34",
+   "tema": "Causa raíz: delegación sin identidad ni comando verificables",
+   "detalle": "Si el servidor está comprometido, la firma del challenge puede usarse para otra operación, porque el protocolo no ata la firma a un destino ni a un comando.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 154,
+   "fin_s": 251
+  },
+  {
+   "inicio": "04:11",
+   "tema": "Alcance necesario para una decisión significativa",
+   "detalle": "Se plantea que el usuario debe saber a quién delega, qué puede hacer el delegado con su identidad y sobre qué servidor, y que esto es un problema de protocolo y no solo de interfaz.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 251,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Delegación de claves TLS a un CDN y KeylessTLS",
+   "detalle": "Se muestra cómo entregar la clave privada a un CDN expone al publisher, y cómo KeylessTLS funciona como un signing oracle con problemas similares a los del SSH agent.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 314,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Componentes y compatibilidad de Guardian Agent",
+   "detalle": "Se describen el agente local que guarda la clave, el cliente SSH personalizado en el delegado y la compatibilidad con servidores SSH existentes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 440,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Flujo de aprobación y control de parámetros",
+   "detalle": "El delegado pide al agente local ejecutar un comando en un servidor determinado, el usuario aprueba, y el agente verifica servidor, comando e identidad del delegado.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 503,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "Handoff de la conexión SSH al delegado",
+   "detalle": "Se explica por qué ejecutar todo en la máquina local es poco práctico y se propone transferir la conexión SSH al delegado para que la transferencia de datos sea directa con el servidor.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 566,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Key re-exchange como base del handoff",
+   "detalle": "En lugar de serializar el estado criptográfico de SSH, se usa un key re-exchange en el que delegado y servidor negocian una clave compartida y la máquina local solo retransmite mensajes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 691,
+   "fin_s": 755
+  },
+  {
+   "inicio": "12:35",
+   "tema": "Bloqueo de comandos adicionales con no more sessions",
+   "detalle": "Se usa la extensión no more sessions de OpenSSH para impedir que el delegado ejecute comandos adicionales tras el handoff.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 755,
+   "fin_s": 817
+  },
+  {
+   "inicio": "13:37",
+   "tema": "Relay de transporte y conexión transparente",
+   "detalle": "El delegado actúa como relay en la capa de transporte y luego reutiliza la misma conexión TCP, de modo que el servidor no nota el cambio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 817,
+   "fin_s": 879
+  },
+  {
+   "inicio": "14:39",
+   "tema": "Privilege elevation: problemas de sudo y procesos root",
+   "detalle": "Se critica que sudo no separa bien la cuenta sin privilegios de la privilegiada y que eleva todo el proceso a root, aumentando la superficie de ataque.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 879,
+   "fin_s": 1008
+  },
+  {
+   "inicio": "16:48",
+   "tema": "Arquitectura con daemon privilegiado y biblioteca",
+   "detalle": "El proceso corre sin privilegios con una biblioteca que intercepta operaciones denegadas, mientras un daemon privilegiado ejecuta solo lo aprobado.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1008,
+   "fin_s": 1132
+  },
+  {
+   "inicio": "18:52",
+   "tema": "Interceptación de syscalls y aprobación firmada",
+   "detalle": "La biblioteca captura la syscall denegada, el usuario aprueba la operación concreta en su agente local y se devuelve una aprobación firmada, que luego verifica el daemon antes de ejecutar la operación con file descriptor.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1132,
+   "fin_s": 1231
+  },
+  {
+   "inicio": "20:31",
+   "tema": "Log de autorización, identidad y split de claves",
+   "detalle": "Centralizar las decisiones en un agente personal permite un log forense de operaciones y abre la posibilidad de dividir la clave entre hardware token y un servidor de confianza.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1231,
+   "fin_s": 1292
+  },
+  {
+   "inicio": "21:32",
+   "tema": "Conclusión: control granular sobre el uso de la identidad",
+   "detalle": "Se resume que el objetivo es dar al usuario control fino sobre cada operación que se hace con su identidad, con Guardian Agent como primer paso.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1292,
+   "fin_s": 1325
+  },
+  {
+   "inicio": "22:05",
+   "tema": "Pregunta sobre OAuth 2 y confianza en terceros",
+   "detalle": "Se responde que OAuth 2 no usa criptografía para certificar cada operación, por lo que depende de confiar en un tercero que guarde los tokens.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1325,
+   "fin_s": 1358
+  },
+  {
+   "inicio": "22:38",
+   "tema": "Symlinks, TOCTOU y componentes escribibles",
+   "detalle": "Se explica que las rutas se resuelven en el contexto no privilegiado para que el usuario apruebe una ruta absoluta, y se propone alertar si algún componente es escribible por la cuenta sin privilegios.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1358,
+   "fin_s": 1454
+  },
+  {
+   "inicio": "24:14",
+   "tema": "Permisos por máquina e identidad del servidor en la firma",
+   "detalle": "Cada máquina guarda las claves públicas autorizadas y la identidad del servidor viaja dentro del dato firmado, para que cada máquina verifique que fue aprobada.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1454,
+   "fin_s": 1520
+  },
+  {
+   "inicio": "25:20",
+   "tema": "Comparación con UAC y decisión del usuario",
+   "detalle": "Se distingue de UAC porque el proceso completo sigue elevado, y se plantea que la política del agente puede presentar preguntas con metadatos más útiles.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1520,
+   "fin_s": 1586
+  },
+  {
+   "inicio": "26:26",
+   "tema": "Log forense y cierre de la sesión",
+   "detalle": "Se señala que el log permite reconstruir después qué se autorizó, y se cierra con agradecimientos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1586,
+   "fin_s": 1605
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

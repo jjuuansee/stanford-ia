@@ -1,0 +1,98 @@
+{
+ "resumen": "El video presenta el Assignment 3 del curso XCS224U, centrado en la generalización composicional y el benchmark ReCOGS, una tarea de semantic parsing que traduce oraciones simples a formas lógicas. Explica los splits de generalización, las preguntas de análisis de datos y evaluación, el interludio con los componentes de modelado, las ideas para un sistema original y las instrucciones para el bakeoff.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "generalización composicional",
+  "semantic parsing",
+  "formas lógicas",
+  "COGS y ReCOGS",
+  "splits de generalización",
+  "nombres propios en posiciones nuevas",
+  "equivalencia semántica de formas lógicas",
+  "in-context learning",
+  "DSP",
+  "fine-tuning de T5",
+  "tokenizer de Hugging Face",
+  "bakeoff"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Composicionalidad y la tarea ReCOGS",
+   "detalle": "Se introduce la generalización composicional, la diferencia entre COGS y ReCOGS y cómo las oraciones sintéticas se traducen a formas lógicas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Splits de generalización de ReCOGS",
+   "detalle": "Se describen el train set, el dev set IID y las 21 categorías de generalización con ejemplos como nombres propios en posiciones nuevas y recursión CP.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 158,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Pregunta 1: nombres propios y roles semánticos",
+   "detalle": "Se pide escribir funciones de análisis de datos que extraigan pares nombre-rol y descubran qué roles juegan los nombres en train frente a los splits de generalización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 283,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Interludio: componentes para entrenar ReCOGS",
+   "detalle": "Se presentan el tokenizer de Hugging Face, el dataset de PyTorch, el modelo preentrenado de Zhen, la loss, el wrapper y la interfaz ReCOGSModel.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 377,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Pregunta 2: explorar predicciones del modelo",
+   "detalle": "Se usa el modelo preentrenado tal cual para implementar category_assess y comprobar que falla con nombres en posiciones desconocidas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 503,
+   "fin_s": 564
+  },
+  {
+   "inicio": "09:24",
+   "tema": "Evaluación por equivalencia semántica",
+   "detalle": "Se explica que los nombres de variables ligadas no importan y el orden de las conjunciones tampoco, pero la consistencia de los nombres de variables sí.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 564,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Pregunta 3: in-context learning con DSP",
+   "detalle": "Se propone escribir un primer programa DSP con demostraciones para generar formas lógicas y se advierte que los LLM casi aciertan pero no son exactos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 691,
+   "fin_s": 785
+  },
+  {
+   "inicio": "13:05",
+   "tema": "Pregunta 4: sistema original y restricciones",
+   "detalle": "Se fijan las reglas de no entrenar con ejemplos de los splits de generalización y se listan opciones como DSP, más entrenamiento, T5 o entrenamiento desde cero.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 785,
+   "fin_s": 949
+  },
+  {
+   "inicio": "15:49",
+   "tema": "Bakeoff: entrega del archivo de predicciones",
+   "detalle": "Se explica cómo agregar la columna prediction al TSV de test de generalización y escribir el archivo para subirlo al autograder de Gradescope.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 949,
+   "fin_s": 984
+  }
+ ],
+ "modelo": "haiku"
+}

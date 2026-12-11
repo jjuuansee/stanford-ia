@@ -1,0 +1,162 @@
+{
+ "resumen": "Clase 2 de CS193T sobre habilidades centrales de prompting en chat interactivo: cómo escribir prompts directos y detallados, cómo promover confianza pidiendo evidencia y observabilidad, y cómo manejar el context window (context rot, primacy/recency bias). Cierra con gestión de recursos y con la importancia de mantener la propia voz y no perder habilidades por delegar todo en la IA.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Interacción humano-IA",
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "system prompt",
+  "grounding",
+  "patrón interview me",
+  "prompt post-mortem",
+  "observabilidad",
+  "chain of thought",
+  "reasoning models",
+  "context rot",
+  "primacy y recency bias",
+  "lost in the middle",
+  "evidencia vs. afirmaciones",
+  "autoevaluación del LLM sobre sus propias predicciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción, logística y metáfora del Gato Cheshire",
+   "detalle": "Se presenta el plan de la clase (chat interactivo vs. agentes más adelante), las herramientas de la semana y la idea de saber a dónde querés llegar antes de promptear.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "¿Qué estilo de escritura usar al promptear?",
+   "detalle": "No hace falta un estilo formal o computacional: la herramienta debe adaptarse al humano, aunque conviene ser directo y detallado.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 294,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "System prompt y transparencia",
+   "detalle": "Se muestra el system prompt de Claude como ejemplo de instrucciones directas y se explica que vive en el context window junto al prompt del usuario.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 451,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Asignar roles y grounding con tus textos",
+   "detalle": "Nombrar un rol cambia la voz pero no agrega conocimiento; dar ejemplos propios (grounding) captura patrones de estilo y reduce hallucinations sin eliminarlas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 674,
+   "fin_s": 1006
+  },
+  {
+   "inicio": "16:46",
+   "tema": "Delegar como un buen manager",
+   "detalle": "Se trata a la IA como un pasante inteligente y se detalla quién, qué, cuándo, dónde, cómo y por qué, con criterios de aceptación claros.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1006,
+   "fin_s": 1329
+  },
+  {
+   "inicio": "22:09",
+   "tema": "Patrón interview me y prompt post-mortem",
+   "detalle": "Dejar que la IA te entreviste, pedirle preguntas aclaratorias y destilar al final un prompt standalone para reproducir el resultado a la primera.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1329,
+   "fin_s": 1612
+  },
+  {
+   "inicio": "26:52",
+   "tema": "Impacto ambiental de los tokens",
+   "detalle": "Menos intentos significan menos tokens; se discute si el consumo individual importa y cómo la inferencia ya domina el cómputo total.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1612,
+   "fin_s": 1908
+  },
+  {
+   "inicio": "31:48",
+   "tema": "Preguntas que el LLM no puede responder",
+   "detalle": "El modelo no tiene acceso a sus activaciones previas, así que pedirle confianza o si hubo sesgo sobre su respuesta anterior genera texto plausible pero no confiable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1908,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Pedir evidencia, no afirmaciones",
+   "detalle": "Verificar citas y textos de quotes, abriendo cada fuente, porque el modelo puede inventar especificidad o alterar palabras.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2200,
+   "fin_s": 2422
+  },
+  {
+   "inicio": "40:22",
+   "tema": "Observabilidad: sacar el proceso al chat",
+   "detalle": "Se muestran ejemplos (contar estudiantes en un PDF, resumir el scope of work antes de continuar) para hacer visible lo que ocurre y poder intervenir.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2422,
+   "fin_s": 2781
+  },
+  {
+   "inicio": "46:21",
+   "tema": "Reasoning models y chain of thought",
+   "detalle": "Los modelos de razonamiento iteran internamente antes de responder; se comparan cómo Claude y Gemini muestran ese razonamiento y su costo en tokens.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2781,
+   "fin_s": 3229
+  },
+  {
+   "inicio": "53:49",
+   "tema": "Gestión del contexto: nuevo tema, nuevo chat",
+   "detalle": "Mezclar temas en un chat largo diluye el foco y gasta tokens; conviene abrir un chat nuevo por tema.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3229,
+   "fin_s": 3455
+  },
+  {
+   "inicio": "57:35",
+   "tema": "Mismo tema: context rot y sesgos de posición",
+   "detalle": "Contextos largos generan context rot y fijaciones raras, y los modelos sufren primacy bias, recency bias y lost in the middle, por lo que lo importante va al inicio o al final.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3455,
+   "fin_s": 3875
+  },
+  {
+   "inicio": "1:04:35",
+   "tema": "Gestión de recursos y herramientas adecuadas",
+   "detalle": "Elegir modelo y esfuerzo según la tarea, evitar inputs voluminosos como imágenes de texto y usar calculadora o Ctrl-F cuando no hace falta un LLM.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3875,
+   "fin_s": 4107
+  },
+  {
+   "inicio": "1:08:27",
+   "tema": "Mantener tu propia voz",
+   "detalle": "Si no imponés tu perspectiva, el modelo converge al promedio de sus datos de entrenamiento; hay que saber qué querés y no delegar tu criterio.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4107,
+   "fin_s": 4240
+  },
+  {
+   "inicio": "1:10:40",
+   "tema": "Proteger tus habilidades de la atrofia",
+   "detalle": "Se propone documentar lo que la IA hizo para poder repetirlo vos, con la cita de Andor sobre depender de tecnología ajena.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4240,
+   "fin_s": 4467
+  },
+  {
+   "inicio": "1:14:27",
+   "tema": "Preguntas de reflexión y alarmas externas",
+   "detalle": "Se plantea qué habilidad querés mantener afilada y qué mecanismo externo te avisaría cuando se esté debilitando sin que lo notes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4467,
+   "fin_s": 4577
+  }
+ ],
+ "modelo": "sonnet"
+}

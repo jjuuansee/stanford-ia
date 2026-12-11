@@ -1,0 +1,160 @@
+{
+ "resumen": "La clase retoma los Constraint Satisfaction Problems (CSPs) y su representación como factor graphs, con el seguimiento de un objeto como ejemplo central. Compara algoritmos de búsqueda exacta y aproximada (backtracking, beam search, ICM, Gibbs sampling) y luego muestra cómo modificar la estructura del grafo con condicionamiento, independencia condicional y eliminación de variables para resolverlos más rápido.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Factor graph (variables, factores y scope)",
+  "Peso de una asignación como producto de factores",
+  "Backtracking search",
+  "Forward checking y orden dinámico de variables",
+  "Beam search",
+  "Greedy search",
+  "ICM (Iterated Conditional Modes)",
+  "Gibbs sampling",
+  "Condicionamiento de variables",
+  "Independencia condicional y Markov blanket",
+  "Eliminación de variables (variable elimination)",
+  "Treewidth y orden de eliminación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de CSPs: variables, dominios y factores",
+   "detalle": "Se recuerdan los conceptos básicos de variables, dominios y factores, con el ejemplo de colorear personas según preferencias.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Peso de asignaciones y el veto de los factores",
+   "detalle": "Se explica por qué el peso es un producto de factores y cómo un factor igual a cero funciona como veto de una asignación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 194,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Backtracking search y heurísticas de poda",
+   "detalle": "Se describe backtracking como búsqueda exhaustiva en árbol, su costo exponencial, y las mejoras con forward checking y orden dinámico.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 256,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Object tracking como CSP de factor graph",
+   "detalle": "Se presenta el seguimiento de un objeto con sensores ruidosos, modelado con factores de observación y factores de transición.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 513,
+   "fin_s": 706
+  },
+  {
+   "inicio": "11:46",
+   "tema": "Demo en applet y solución óptima con backtracking",
+   "detalle": "Se recorre una demo interactiva del ejemplo de tracking y se muestra que backtracking encuentra la asignación de peso óptimo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 706,
+   "fin_s": 961
+  },
+  {
+   "inicio": "16:01",
+   "tema": "Greedy search y beam search",
+   "detalle": "Se explica la búsqueda greedy, sus límites, y beam search como punto intermedio controlado por el parámetro K, con su costo de ejecución.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 961,
+   "fin_s": 1379
+  },
+  {
+   "inicio": "22:59",
+   "tema": "Búsqueda local con ICM",
+   "detalle": "Se presenta ICM, que mejora una asignación completa variable por variable, y su ventaja de recalcular solo los factores afectados.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1379,
+   "fin_s": 1603
+  },
+  {
+   "inicio": "26:43",
+   "tema": "Gibbs sampling, óptimos locales y garantías de los algoritmos",
+   "detalle": "Se introduce el muestreo aleatorio de Gibbs para escapar de óptimos locales, se muestra un ejemplo de la cena donde falla la convergencia y se compara qué algoritmos garantizan el óptimo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1603,
+   "fin_s": 2120
+  },
+  {
+   "inicio": "35:20",
+   "tema": "Resumen de algoritmos y motivación de la independencia",
+   "detalle": "Se resumen los métodos vistos hasta ahora y se introduce la idea de cambiar la estructura del grafo, inspirada en la independencia de Tasmania.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2120,
+   "fin_s": 2313
+  },
+  {
+   "inicio": "38:33",
+   "tema": "Independencia y condicionamiento de variables",
+   "detalle": "Se define independencia como ausencia de caminos entre variables y se muestra cómo condicionar una variable elimina su nodo y precarga sus factores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2313,
+   "fin_s": 2793
+  },
+  {
+   "inicio": "46:33",
+   "tema": "Independencia condicional y Markov blanket",
+   "detalle": "Se formaliza la independencia condicional como separación tras condicionar un nodo y se define el Markov blanket de un conjunto de variables.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2793,
+   "fin_s": 2984
+  },
+  {
+   "inicio": "49:44",
+   "tema": "Resolver CSPs condicionando repetidamente",
+   "detalle": "Se aplica condicionamiento sucesivo sobre el mapa de Australia para descomponer el problema en piezas fáciles de resolver.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2984,
+   "fin_s": 3243
+  },
+  {
+   "inicio": "54:03",
+   "tema": "Comparación de costos: condicionamiento frente a backtracking",
+   "detalle": "Se discute en detalle por qué condicionar reduce el costo exponencial, con un cálculo de conteo de asignaciones sobre el ejemplo de colores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3243,
+   "fin_s": 3437
+  },
+  {
+   "inicio": "57:17",
+   "tema": "Variable elimination: definición y ejemplo",
+   "detalle": "Se explica eliminación como condicionamiento que optimiza internamente el valor de cada variable según sus vecinos, fusionando factores en uno nuevo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3437,
+   "fin_s": 3820
+  },
+  {
+   "inicio": "1:03:40",
+   "tema": "Eliminación sobre un grafo completo de tres variables",
+   "detalle": "Se ejecuta eliminación paso a paso sobre un factor de tres variables binarias y se recupera la solución óptima con backpointers.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3820,
+   "fin_s": 4279
+  },
+  {
+   "inicio": "1:11:19",
+   "tema": "Orden de eliminación, complejidad y treewidth",
+   "detalle": "Se analiza cómo el orden de eliminación afecta el costo, se define treewidth y se dan ejemplos en cadenas, árboles, ciclos y grillas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4279,
+   "fin_s": 4598
+  },
+  {
+   "inicio": "1:16:38",
+   "tema": "Cierre: ciclos y resumen de los métodos de CSP",
+   "detalle": "Se corrige una duda sobre el arity de los factores en un ciclo y se resumen los seis métodos vistos para resolver CSPs.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4598,
+   "fin_s": 4671
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

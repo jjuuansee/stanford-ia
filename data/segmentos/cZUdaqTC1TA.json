@@ -1,0 +1,153 @@
+{
+ "resumen": "Jeff Clune presenta en CS330 una visión a largo plazo de la IA, los AI-Generating Algorithms (AI-GAs), que apuestan a aprender todo: arquitecturas, algoritmos de aprendizaje y entornos. Desarrolla tres enfoques concretos: Generative Teaching Networks para acelerar la búsqueda de arquitecturas, aprendizaje con plasticidad Hebbiana y neuromodulación diferenciable, y OML/ANML para continual learning, y cierra con POET, un algoritmo open-ended que genera sus propios desafíos.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "AI-Generating Algorithms (AI-GAs)",
+  "Neural architecture search (NAS)",
+  "Generative Teaching Networks (GTN)",
+  "Dataset distillation",
+  "Weight normalization",
+  "Learning to reinforcement learn (RL²)",
+  "Differentiable Hebbian plasticity",
+  "Neuromodulación diferenciable (Backpropamine)",
+  "Catastrophic forgetting",
+  "OML y ANML",
+  "Open-ended algorithms",
+  "POET y goal switching"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Presentación del orador y trabajos previos",
+   "detalle": "Se presenta a Jeff Clune y se mencionan proyectos de ecología automatizada, AI Neuroscience y Go-Explore en RL.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Caminos hacia la IA general: manual vs. AI-GAs",
+   "detalle": "Se contrasta el enfoque manual de diseñar bloques de construcción con la idea de aprender todo desde ejemplos simples.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 166,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Los tres pilares de los AI-GAs y el debate",
+   "detalle": "Se describen arquitecturas, algoritmos de aprendizaje y entornos como pilares, junto con costos de cómputo y riesgos de seguridad.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 356,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Generative Teaching Networks para búsqueda de arquitecturas",
+   "detalle": "Se presenta la idea de meta-aprender a generar datos sintéticos que permitan estimar rápido la calidad de una arquitectura.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 702,
+   "fin_s": 924
+  },
+  {
+   "inicio": "15:24",
+   "tema": "Estructura del GTN y estabilización del meta-entrenamiento",
+   "detalle": "Se explica el bucle interno y externo del GTN y cómo weight normalization mejora la estabilidad del entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 924,
+   "fin_s": 1115
+  },
+  {
+   "inicio": "18:35",
+   "tema": "Muestras sintéticas y curriculum de códigos Z",
+   "detalle": "Se muestran imágenes generadas que parecen extrañas pero sirven para entrenar, y se incorpora un curriculum aprendido.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1115,
+   "fin_s": 1301
+  },
+  {
+   "inicio": "21:41",
+   "tema": "Comparación con datos reales y resultados en CIFAR",
+   "detalle": "Se compara la velocidad de aprendizaje con datos sintéticos frente a datos reales en MNIST y CIFAR, y su uso en NAS.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1301,
+   "fin_s": 1458
+  },
+  {
+   "inicio": "24:18",
+   "tema": "Correlación de rankings de arquitecturas y resultados en RL",
+   "detalle": "Se muestra que el GTN ordena bien las arquitecturas con mucho menos cómputo y se presenta un resultado preliminar en pole balancing.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1458,
+   "fin_s": 1677
+  },
+  {
+   "inicio": "27:57",
+   "tema": "Dos escuelas de meta-learning: MAML y RNN que aprende",
+   "detalle": "Se contrastan los métodos que meta-aprenden pesos iniciales para SGD con los que usan RNN que aprenden dentro de su activación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1677,
+   "fin_s": 1896
+  },
+  {
+   "inicio": "31:36",
+   "tema": "Differentiable Hebbian learning: aprendizaje en los pesos",
+   "detalle": "Se introduce la plasticidad Hebbiana entrenada con SGD para que la red almacene información en sus pesos durante la vida útil.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1896,
+   "fin_s": 2504
+  },
+  {
+   "inicio": "41:44",
+   "tema": "Neuromodulación diferenciable y eligibility traces",
+   "detalle": "Se explica cómo una neurona modula el aprendizaje de otras partes de la red y la variante con eligibility traces.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2504,
+   "fin_s": 2697
+  },
+  {
+   "inicio": "44:57",
+   "tema": "Catastrophic forgetting y terminología de meta-entrenamiento",
+   "detalle": "Se define el olvido catastrófico como problema central y se fijan términos de meta-training y meta-testing para el aprendizaje continuo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2697,
+   "fin_s": 3077
+  },
+  {
+   "inicio": "51:17",
+   "tema": "OML y ANML: meta-aprender a aprender sin olvidar",
+   "detalle": "Se presentan OML, que aprende representaciones dispersas, y ANML, que usa neuromodulación para gatear activaciones, con resultados en Omniglot.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3077,
+   "fin_s": 3806
+  },
+  {
+   "inicio": "1:03:26",
+   "tema": "Entornos generados automáticamente y algoritmos open-ended",
+   "detalle": "Se plantea que los algoritmos deben inventar sus propios desafíos, con la evolución y la cultura humana como ejemplos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3806,
+   "fin_s": 4123
+  },
+  {
+   "inicio": "1:08:43",
+   "tema": "POET: goal switching, curricula y resultados en robots",
+   "detalle": "Se describe POET, que co-evoluciona entornos y agentes con transferencia entre pares, y los resultados en robots caminantes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4123,
+   "fin_s": 4529
+  },
+  {
+   "inicio": "1:15:29",
+   "tema": "Conclusiones y preguntas: manual vs. AI-GAs y robótica",
+   "detalle": "Se cierra el paradigma AI-GAs y se responde sobre la relación con Uber, el cruce entre ambos caminos y la transferencia sim-to-real en robótica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4529,
+   "fin_s": 5060
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,98 @@
+{
+ "resumen": "La clase presenta el fenómeno de double descent, por el cual redes neuronales muy sobreparametrizadas que llegan a error de entrenamiento cero siguen generalizando bien, algo que contradice la curva en U del trade-off sesgo-varianza clásico. Para explicarlo, el profesor usa una simulación con datos de una curva seno, natural splines y un número creciente de grados de libertad, y vincula el resultado con el descenso de gradiente estocástico y la solución de mínima norma. Cierra con comentarios sobre software (TensorFlow, PyTorch) y los labs del libro.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "double descent",
+  "trade-off sesgo-varianza",
+  "interpolación (error de entrenamiento cero)",
+  "error de test",
+  "grados de libertad",
+  "natural splines",
+  "solución de mínima norma",
+  "descenso de gradiente estocástico (SGD)",
+  "ridge path",
+  "regularización implícita",
+  "relación señal-ruido",
+  "sobreajuste"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Double descent: el misterio de las redes sobreparametrizadas",
+   "detalle": "Se plantea que las redes con muchísimos parámetros y error de entrenamiento cero suelen generalizar bien, lo que contradice el trade-off clásico.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Simulación con curva seno y natural splines",
+   "detalle": "Se describe el experimento: datos de un seno con ruido gaussiano, un train de 20 observaciones, un test muy grande y un ajuste con d grados de libertad.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 96,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Interpolación con d=20 y solución de mínima norma",
+   "detalle": "Con d mayor que 20 hay infinitas soluciones de residuo cero, así que se elige la de menor suma de cuadrados de los betas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 192,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Curva de double descent: error de entrenamiento y de test",
+   "detalle": "Se muestra la curva en escala logarítmica: el error de test sube al sobreajustar, se dispara alrededor de d=20 y luego vuelve a bajar hasta un mínimo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 256,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Por qué baja la norma al aumentar los parámetros",
+   "detalle": "Con más coeficientes hay más formas de ajustar exacto los datos, así que los betas se reparten y la suma de sus cuadrados disminuye.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 350,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Ajustes visuales con 8, 20 y 42 grados de libertad",
+   "detalle": "Se comparan las funciones ajustadas: con 20 la curva se estira para pasar por todos los puntos, mientras que con 42 es mucho más suave.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 412,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "SGD converge a la solución de mínima norma",
+   "detalle": "En un modelo lineal ancho, SGD con paso chico y entrenamiento prolongado llega a la solución de residuo cero de mínima norma, parecida al ridge path.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 509,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Analogía con redes neuronales y regularización implícita",
+   "detalle": "Entrenar redes profundas y anchas hasta error cero da soluciones más regularizadas, sobre todo con alta relación señal-ruido como en reconocimiento de imágenes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 574,
+   "fin_s": 608
+  },
+  {
+   "inicio": "10:08",
+   "tema": "Software: TensorFlow, PyTorch y labs del libro",
+   "detalle": "Se mencionan TensorFlow y PyTorch, los labs del capítulo 10 en R con Keras y Torch, y los recursos del libro y de la web del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 608,
+   "fin_s": 672
+  }
+ ],
+ "modelo": "haiku"
+}

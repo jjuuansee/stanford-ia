@@ -1,0 +1,40 @@
+# Course Overview
+
+**CS224U — Natural Language Understanding (Primavera 2021)** · Clase 2 de 63 · 46 min · [Ver en YouTube](https://www.youtube.com/watch?v=2w_qYPxuzeA)
+
+## Resumen
+
+Christopher Potts presenta el curso CS224U sobre Natural Language Understanding y recorre la historia del campo, desde los sistemas simbólicos hasta el auge del deep learning. Después muestra con ejemplos (Watson, asistentes de voz, GPT-3, benchmarks como SQuAD y GLUE) que el progreso es grande pero los modelos siguen basándose en patrones superficiales, y cierra explicando la estructura del curso: tres assignments con bakeoffs y un proyecto final.
+
+**Temas:** [NLP y embeddings](../../temas/nlp-y-embeddings.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [Logística del curso](../../temas/logistica-del-curso.md)
+
+**Conceptos:** Natural Language Understanding (NLU), Sistemas simbólicos y LLGs, Benchmarks y human performance, SQuAD, GLUE y SuperGLUE, Adversarial testing, Natural Language Inference (NLI), Pattern matching superficial, Word relatedness y vectores de palabras, Cross-domain sentiment analysis, Generación de lenguaje situada (grounded NLG), Bakeoffs, Proyecto final: literature review, protocolo experimental y paper
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=2w_qYPxuzeA) | **Historia de NLU y sus ciclos** | Se recorren las etapas de NLU desde el Dartmouth workshop y ELIZA hasta el auge del deep learning en los 2010, pasando por los sistemas simbólicos y la revolución estadística de los 90. |
+| [03:38](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=218s) | **Watson y su victoria en Jeopardy** | Watson derrota a campeones humanos en 2011 y Jordan Boyd-Graber muestra que en 2015 un sistema equivalente cabía en una laptop. |
+| [05:15](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=315s) | **Asistentes de voz y diálogo orientado a tareas** | Se describen Siri, Google Home y Alexa, donde el text-to-speech funciona bien pero la comprensión falla, y el ejemplo de un diálogo de cine que implica anáfora y referencias implícitas. |
+| [06:50](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=410s) | **Generación de texto con GPT-3** | Se muestran aplicaciones de GPT-3 para escribir publicidad y textos con un estilo elegido, y se plantea qué significa que el texto sea realmente nuestro. |
+| [07:51](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=471s) | **Image captioning y búsqueda como NLU** | Se muestran captions fluidos para imágenes y cómo el buscador interpreta la intención de la consulta antes de devolver resultados. |
+| [09:57](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=597s) | **Benchmarks y velocidad del progreso** | Se compara cuánto tardaron MNIST, Switchboard, ImageNet, SQuAD y GLUE en alcanzar el rendimiento humano, con la conclusión de que ahora pasa en cuestión de meses. |
+| [11:33](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=693s) | **SQuAD y NLI superan el nivel humano** | Se muestra que muchos sistemas en el leaderboard de SQuAD y en SNLI superan la baseline humana, lo que se presenta como un cambio notable. |
+| [13:06](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=786s) | **GLUE, SuperGLUE y superinteligencia** | Se explica que GLUE y SuperGLUE fueron superados en poco tiempo y se discute la visión de Bostrom sobre sistemas superinteligentes, planteada de forma optimista pero con cautela. |
+| [15:12](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=912s) | **Fallas de Watson, Siri y GPT-3** | Se muestran errores reveladores: Watson responde kosher a un Jeopardy sobre grasshoppers, Siri hace búsquedas web sin entender el pedido de Colbert y GPT-3 da respuestas peligrosas o sin sentido. |
+| [18:50](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1130s) | **Captions absurdos y errores no humanos** | Se analizan captions de bajo ranking que describen mal las imágenes, como un refrigerador lleno de comida en lugar de un cartel con stickers, lo que muestra falta de comprensión real de la tarea. |
+| [19:53](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1193s) | **Errores de búsqueda, noticias y sesgos** | Se muestran respuestas erróneas de Google en cajas destacadas, el caso de Anne Hathaway y Berkshire Hathaway, y el crash de United Airlines por una noticia vieja, junto con los riesgos de sesgo en los datos. |
+| [23:02](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1382s) | **Ataques adversariales en SQuAD** | Jia y Liang muestran que agregar una oración engañosa al pasaje hace fallar a los sistemas aunque los humanos no se confundan, y que reentrenar con esos datos solo mueve el problema. |
+| [25:41](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1541s) | **Ranking de SQuAD bajo adversarios** | Con CodaLab, Percy Liang reevalúa todos los sistemas de SQuAD con datos adversariales: el rendimiento cae de 81 a unos 40 y el ranking se reordena mucho. |
+| [26:44](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1604s) | **NLI y ataques con negación y orden** | Se presenta NLI como clasificación de tres vías y se muestra que reemplazar palabras por sinónimos o intercambiar sujeto y objeto confunde a sistemas que superan el nivel humano en SNLI. |
+| [29:27](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1767s) | **Superinteligencia contra robots prácticos** | Se contrasta la preocupación de Bostrom por la superinteligencia con el libro de Daniel Wilson, que muestra que los robots fallan con ataques simples. |
+| [30:32](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1832s) | **Por qué NLU es tan difícil** | Con un diálogo de cine, se muestra que incluso una interacción simple requiere conocimiento del dominio, resolución de anáforas y entender que "one adult and two children" se refiere a entradas. |
+| [32:36](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=1956s) | **NLU lejos de estar resuelto** | Potts sostiene que el campo está en una etapa de gran interés pero que los problemas grandes siguen abiertos, y que las debilidades de los sistemas son oportunidades para avanzar. |
+| [33:39](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=2019s) | **Plan del curso y temas** | Se presenta el programa general del curso, con exposición a distintos problemas y técnicas útiles para cualquier proyecto final. |
+| [35:14](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=2114s) | **Assignments, bakeoffs y estructura de la nota** | Se explica que hay tres assignments, cada uno con un bakeoff, y que 9 de 10 puntos vienen del assignment y 1 del bakeoff, con posibilidad de crédito extra. |
+| [36:49](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=2209s) | **Bakeoff 1: word relatedness y vectores** | Se trabaja con matrices de co-ocurrencia y espacios vectoriales para predecir scores de relación entre pares de palabras, con reweighting, reducción de dimensionalidad y posibilidad de usar BERT. |
+| [37:55](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=2275s) | **Bakeoff 2: sentiment cross-domain** | El modelo se entrena con SST-3 (reseñas de películas) y se evalúa en un nuevo split de reseñas de restaurantes, para medir la adaptación a un dominio distinto. |
+| [39:33](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=2373s) | **Bakeoff 3: descripciones de colores** | Se genera lenguaje natural para describir un color objetivo dentro de un contexto de otros colores, con una arquitectura encoder-decoder como base y variantes libres. |
+| [42:08](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=2528s) | **Criterios de evaluación de los sistemas originales** | Se explica que los sistemas originales se valoran por su desempeño, por su creatividad y motivación, y que los sistemas mínimos reciben menos crédito. |
+| [43:42](https://www.youtube.com/watch?v=2w_qYPxuzeA&t=2622s) | **Proyecto final, recursos y cierre** | Se describe el proyecto final de la segunda mitad del curso, con literature review, protocolo experimental y paper, además de ejemplos de publicaciones previas y el objetivo de formar practicantes responsables. |

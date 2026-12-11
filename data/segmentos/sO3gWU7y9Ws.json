@@ -1,0 +1,113 @@
+{
+ "resumen": "Christopher Potts presenta la búsqueda de hiperparámetros para clasificadores de sentiment analysis: qué los distingue de los parámetros, por qué hay que optimizarlos sin tocar el test set y cómo hacerlo con grid search y cross-validation en la base de código. Luego explica cómo comparar dos modelos con tests estadísticos, Wilcoxon signed-rank y McNemar, y cuándo conviene usar cada uno.",
+ "temas": [
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "parámetros vs. hiperparámetros",
+  "búsqueda de hiperparámetros (grid search)",
+  "cross-validation de cinco pliegues",
+  "regularización L1 y L2",
+  "conjuntos de train, dev y test",
+  "macro F1",
+  "test de Wilcoxon signed-rank",
+  "test de McNemar",
+  "significancia estadística y hipótesis nula",
+  "comparación controlada de modelos",
+  "regresión logística vs. naive Bayes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la serie sobre sentiment analysis",
+   "detalle": "Potts anuncia que la clase cubre búsqueda de hiperparámetros y comparación de clasificadores como parte 6 de la serie.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 3
+  },
+  {
+   "inicio": "00:03",
+   "tema": "Parámetros vs. hiperparámetros: definiciones",
+   "detalle": "Se define que los parámetros se aprenden durante la optimización, mientras que los hiperparámetros quedan fuera de ella y hay que elegirlos externamente.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Ejemplos de hiperparámetros en distintos modelos",
+   "detalle": "Se dan ejemplos como la dimensionalidad de GloVe y LSA, la regularización, el tamaño de capas ocultas, la tasa de aprendizaje y la función de activación.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 66,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Por qué optimizar hiperparámetros para comparar modelos",
+   "detalle": "Potts argumenta que cada modelo debe compararse en su mejor configuración posible, porque de lo contrario la comparación no es persuasiva.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 128,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Regla: tuning solo con train y development",
+   "detalle": "Los hiperparámetros se ajustan únicamente con datos de train y dev, se fijan después y nunca se optimizan sobre el test set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 193,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Grid search con cross-validation en el código",
+   "detalle": "Se muestra cómo un wrapper de regresión logística explora una grilla de bias, regularización L1 o L2 con cinco pliegues, sin cambiar la interfaz de sst.experiment.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 224,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Cuándo hace falta una comparación estadística",
+   "detalle": "Si la diferencia entre el baseline y el modelo favorito es chica o podría deberse a la suerte, conviene hacer un test de comparación de clasificadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 317,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Wilcoxon signed-rank vs. McNemar",
+   "detalle": "Wilcoxon, recomendado por Demšar 2006, requiere muchas corridas en distintos splits, mientras que McNemar sirve con una sola corrida y usa las matrices de confusión, aunque es un argumento más débil.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 380,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Comparar con una sola variable a la vez",
+   "detalle": "Potts recomienda fijar datos y feature function para comparar solo arquitecturas de modelo, así se sabe qué causó la diferencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 445,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Comparación con Wilcoxon en la base de código",
+   "detalle": "La función sst_compare_models corre diez trials por modelo con 70% de train y macro F1, y el test evalúa si las medias de los puntajes difieren significativamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 505,
+   "fin_s": 568
+  },
+  {
+   "inicio": "09:28",
+   "tema": "McNemar como alternativa cuando Wilcoxon es costoso",
+   "detalle": "Se explica que McNemar (utils.mcnemar) necesita solo las etiquetas gold y las predicciones de cada modelo, y se usa cuando los experimentos son muy caros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 568,
+   "fin_s": 612
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

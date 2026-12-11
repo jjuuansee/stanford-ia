@@ -1,0 +1,89 @@
+{
+ "resumen": "Christopher Potts presenta la sexta parte de la serie sobre Grounded Language Understanding, dedicada a neural RSA, la combinación del Rational Speech Acts model con modelos de machine learning. Explica cómo entrenar un literal speaker y un literal listener neurales y usarlos como base para construir speakers y listeners pragmáticos en la tarea colors in context, y cierra con variantes y trabajos relacionados.",
+ "temas": [
+  "NLP y embeddings",
+  "Interacción humano-IA",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Rational Speech Acts (RSA)",
+  "Neural RSA",
+  "Colors in context",
+  "Literal speaker neural",
+  "Literal listener neural",
+  "Speaker pragmático",
+  "Listener pragmático",
+  "Normalización por muestreo",
+  "Regla de Bayes",
+  "Racionalidad acotada",
+  "RSA a nivel palabra y carácter",
+  "Aprendizaje end-to-end de RSA"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y alcance de neural RSA",
+   "detalle": "Potts ubica la clase dentro de la serie sobre Grounded Language Understanding y anuncia que combinará RSA con modelos de machine learning.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Motivación y limitaciones de RSA clásico",
+   "detalle": "Se repasan las tareas que se beneficiarían del razonamiento RSA y los obstáculos de escalabilidad, variación en los datos y falta de racionalidad acotada.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 36,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "La tarea colors in context",
+   "detalle": "Se describen los roles de speaker y listener en el juego de tres parches de color, donde el speaker describe un target y el listener debe identificarlo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 130,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Literal speaker y listener neurales",
+   "detalle": "Los agentes base se entrenan como cajas negras encoder-decoder en lugar de definir a mano una gramática semántica o un lexicón.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 193,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Speaker pragmático y normalización por muestreo",
+   "detalle": "El speaker pragmático usa el literal listener, y la suma sobre todos los mensajes se aproxima muestreando utterances del literal speaker.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 258,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Listener pragmático y combinaciones ponderadas",
+   "detalle": "Aplicando la regla de Bayes al speaker pragmático se obtiene el listener pragmático, y las mezclas ponderadas con el literal listener dieron los mejores resultados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 353,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Trabajos relacionados sobre pragmática y semántica",
+   "detalle": "Se mencionan extensiones que van desde la composición semántica y el parsing en línea hasta la interacción humano-robot y la traducción.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 384,
+   "fin_s": 449
+  },
+  {
+   "inicio": "07:29",
+   "tema": "RSA por timestep y aprendizaje end-to-end",
+   "detalle": "Se presenta RSA aplicado en cada paso de decodificación a nivel palabra o carácter, y luego el aprendizaje end-to-end de RSA como alternativa más ambiciosa al preentrenamiento de agentes base.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 449,
+   "fin_s": 491
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

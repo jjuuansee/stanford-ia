@@ -1,0 +1,146 @@
+{
+ "resumen": "La clase cubre la evaluación de traducción automática con la métrica BLEU, junto con sus límites, y la historia de la traducción neuronal. Después explica el mecanismo de attention: por qué surgió, cómo se calculan los scores y sus variantes. Cierra con la logística de los proyectos finales, incluidos el proyecto por defecto con BERT, las opciones de cómputo y los requisitos de la propuesta.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Traducción automática neuronal (NMT)",
+  "Attention",
+  "BLEU",
+  "N-gramas",
+  "Penalización por brevedad",
+  "Softmax de attention",
+  "Dot-product attention",
+  "Bilinear (multiplicative) attention",
+  "Additive attention",
+  "Vanishing gradient",
+  "Proyecto final por defecto (BERT)",
+  "Parameter-efficient fine-tuning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y repaso del modelo seq2seq",
+   "detalle": "Se presenta el plan del día y se recuerda el sistema encoder-decoder con LSTM que traduce una oración palabra por palabra.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Evaluación con BLEU: cálculo y limitaciones",
+   "detalle": "Se explica por qué hace falta una métrica automática, cómo BLEU compara n-gramas contra traducciones de referencia y qué problemas tiene, como la penalización por brevedad y la falta de una única respuesta correcta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 99,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "Historia de la traducción automática: de estadística a neuronal",
+   "detalle": "Se repasa el estancamiento de la traducción estadística basada en frases, el intento con enfoques sintácticos y el salto rápido que dio la NMT entre 2014 y 2016.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 512,
+   "fin_s": 708
+  },
+  {
+   "inicio": "11:48",
+   "tema": "Origen de attention y el cuello de botella del encoder",
+   "detalle": "Se explica que attention se inventó en 2014 para la traducción neuronal, porque comprimir toda la oración en un único vector limita el modelo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 708,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Cómo funciona attention paso a paso",
+   "detalle": "Se describe cómo el decoder usa su estado oculto como query, calcula scores contra cada estado del encoder, aplica softmax y arma un contexto como promedio ponderado para generar la siguiente palabra.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 866,
+   "fin_s": 1309
+  },
+  {
+   "inicio": "21:49",
+   "tema": "Impacto de attention: gradientes e interpretabilidad",
+   "detalle": "Se muestra por qué attention mejoró la NMT, cómo ayuda a mitigar el vanishing gradient con conexiones directas y cómo permite ver qué palabras se están traduciendo en cada paso.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1309,
+   "fin_s": 1498
+  },
+  {
+   "inicio": "24:58",
+   "tema": "Variantes de scoring: dot product, bilinear, low-rank y aditiva",
+   "detalle": "Se comparan las formas de calcular scores de attention: el producto punto simple, la versión bilineal con una matriz aprendida, su factorización de bajo rango y la atención aditiva con una pequeña red neuronal.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1498,
+   "fin_s": 2000
+  },
+  {
+   "inicio": "33:20",
+   "tema": "Attention general y el rol de la posición",
+   "detalle": "Se generaliza attention como búsqueda de información relevante sobre un conjunto de valores y se explica por qué las RNN no necesitan información posicional explícita, a diferencia de los transformers.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2000,
+   "fin_s": 2215
+  },
+  {
+   "inicio": "36:55",
+   "tema": "Notas del curso, honor code y expectativas de equipo",
+   "detalle": "Se detalla la ponderación de assignments y proyecto final, las reglas de colaboración y uso de código ajeno, el criterio de value add y las expectativas según el tamaño del equipo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2215,
+   "fin_s": 2597
+  },
+  {
+   "inicio": "43:17",
+   "tema": "Proyecto por defecto con BERT frente a proyecto propio",
+   "detalle": "Se comparan las dos opciones de proyecto final, con sus restricciones de temas (lenguaje humano y redes neuronales), los criterios de evaluación y la advertencia de que el custom project tiene más varianza.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2597,
+   "fin_s": 2914
+  },
+  {
+   "inicio": "48:34",
+   "tema": "Escasez de GPU y alternativas de cómputo gratuito",
+   "detalle": "Se explica que hay menos créditos de nube disponibles que antes y se listan opciones como Google Colab, Kaggle Notebooks, Modal, SageMaker Studio Lab y los créditos de Together AI.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2914,
+   "fin_s": 3206
+  },
+  {
+   "inicio": "53:26",
+   "tema": "Propuesta del proyecto: paper review, plan y ética",
+   "detalle": "Se detallan los entregables de la propuesta: un resumen crítico de dos páginas de un paper, el plan con datos, evaluación y baselines, y un párrafo de consideraciones éticas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3206,
+   "fin_s": 3654
+  },
+  {
+   "inicio": "60:54",
+   "tema": "Tipos de proyecto y ejemplos de trabajos anteriores",
+   "detalle": "Se describen los tipos de proyecto posibles (sistemas aplicados, arquitecturas nuevas, análisis e interpretabilidad, teóricos) y se dan ejemplos como reimplementaciones y proyectos de generación de código y catalogación con modelos visuales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3654,
+   "fin_s": 4191
+  },
+  {
+   "inicio": "69:51",
+   "tema": "Dónde buscar ideas y el cambio hacia modelos preentrenados",
+   "detalle": "Se indican fuentes para encontrar temas (ACL Anthology, NeurIPS, ICLR, arXiv, leaderboards) y se explica que hoy la mayoría de los proyectos usan modelos preentrenados con Hugging Face en lugar de diseñar arquitecturas propias.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4191,
+   "fin_s": 4445
+  },
+  {
+   "inicio": "74:05",
+   "tema": "Escala realista y uso de APIs de LLM",
+   "detalle": "Se advierte que hay que ajustar el proyecto al cómputo disponible, que no se pueden entrenar modelos grandes y que usar APIs como GPT-4 o Claude es válido siempre que el proyecto tenga un aporte de investigación propio.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4445,
+   "fin_s": 4664
+  }
+ ],
+ "modelo": "haiku"
+}

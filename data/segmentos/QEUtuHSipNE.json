@@ -1,0 +1,104 @@
+{
+ "resumen": "El video muestra cómo ajustar un modelo de regresión logística en R con la función glm y family = binomial, usando el dataset Smarket para predecir si el mercado sube o baja. Se compara el desempeño en entrenamiento y en test, se detecta overfitting y se prueba un modelo más chico con menos predictores, que mejora la predicción.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "regresión logística",
+  "glm con family = binomial",
+  "dataset Smarket",
+  "predict con type = response",
+  "umbral de 0.5",
+  "matriz de confusión",
+  "deviance (nula y residual)",
+  "p-values de los coeficientes",
+  "partición train/test por año",
+  "tasa nula",
+  "overfitting",
+  "selección de predictores"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Carga de ISLR y exploración del dataset Smarket",
+   "detalle": "Se carga el paquete ISLR con require, se revisan las variables con names y summary, y se grafican las relaciones con pairs coloreadas por la respuesta Direction.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Ajuste de regresión logística con glm",
+   "detalle": "Se ajusta glm con Direction como respuesta, los lags y Volume como predictores, y family = binomial para obtener un modelo logístico.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 162,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Lectura del summary: coeficientes y deviance",
+   "detalle": "Se interpretan los coeficientes, sus errores estándar, z-scores y p-values, que no resultan significativos, junto con la null deviance y la residual deviance.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 192,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Probabilidades predichas con predict",
+   "detalle": "Se usa predict con type = response sobre los datos de entrenamiento para obtener probabilidades ajustadas, que quedan cerca de 50%.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 257,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Conversión de probabilidades a clases con ifelse",
+   "detalle": "Se aplica un umbral de 0.5 con ifelse para pasar las probabilidades a predicciones Up o Down, elemento por elemento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 319,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Matriz de confusión y tasa de aciertos en entrenamiento",
+   "detalle": "Se cruzan las predicciones con la dirección real en una tabla y se calcula la proporción de aciertos, cercana a 0.52.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Partición train/test por año anterior a 2005",
+   "detalle": "Se crea un vector lógico train con year menor a 2005, se reajusta el modelo solo con esos datos y se prepara el conjunto de test con los años 2005 o posteriores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 415,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Predicción en test y overfitting frente a tasa nula",
+   "detalle": "Se predicen las probabilidades del conjunto de test, con una tasa de aciertos de 0.48, peor que la tasa nula de 50%, lo que sugiere overfitting.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 479,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Modelo reducido con lag1 y lag2",
+   "detalle": "Se ajusta un modelo más chico que usa solo lag1 y lag2, cuya tasa de aciertos en test mejora a cerca de 56%.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 543,
+   "fin_s": 577
+  },
+  {
+   "inicio": "09:37",
+   "tema": "Summary del modelo reducido y cierre",
+   "detalle": "Se revisa el summary del modelo chico, donde ningún coeficiente resulta significativo aunque la predicción mejora, y se cierra el tema de glm con family = binomial en R.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 577,
+   "fin_s": 615
+  }
+ ],
+ "modelo": "haiku"
+}

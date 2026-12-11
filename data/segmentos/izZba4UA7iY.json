@@ -1,0 +1,195 @@
+{
+ "resumen": "Clase de CS336 sobre cómo funcionan las GPUs y cómo hacer que los workloads de machine learning corran rápido. Se explica el modelo de hardware y programación (SMs, memory hierarchy, SIMT), se compara con las TPUs y se presentan seis trucos clave (control divergence, low precision, operator fusion, recomputation, memory coalescing y tiling). Todo se integra al final con FlashAttention y se explica el patrón de throughput de los matmuls.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "streaming multiprocessor (SM)",
+  "memory hierarchy",
+  "SIMT y warps",
+  "tensor cores",
+  "TPU vs GPU",
+  "roofline model",
+  "low precision (FP8/FP4, MXFP8)",
+  "operator fusion",
+  "recomputation",
+  "memory coalescing",
+  "tiling",
+  "wave quantization",
+  "FlashAttention",
+  "online softmax"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta la parte de sistemas del curso, el misterioso plot de throughput de matmuls que se va a explicar al final, los recursos recomendados y la estructura en tres partes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Por qué GPUs: del clock speed al paralelismo",
+   "detalle": "Fin del Dennard scaling y cómo el escalado paralelo de las GPUs impulsó el crecimiento exponencial de flops disponibles para entrenar LLMs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 255,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "GPU vs CPU: latencia contra throughput",
+   "detalle": "Se contrasta la filosofía de la CPU (pocos cores, baja latencia) con la de la GPU (miles de cores livianos, alto throughput) y se describe el streaming multiprocessor.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 451,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Jerarquía de memoria de la GPU",
+   "detalle": "Registros, L1/shared memory, L2 y global memory (HBM): sus latencias, ubicación física y por qué no se construye todo con SRAM.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 639,
+   "fin_s": 798
+  },
+  {
+   "inicio": "13:18",
+   "tema": "Modelo de ejecución: threads, blocks y warps",
+   "detalle": "El modelo SIMT, los bloques que corren en un SM con shared memory, los warps de 32 threads y los tipos de memoria accesibles desde el código.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 798,
+   "fin_s": 1046
+  },
+  {
+   "inicio": "17:26",
+   "tema": "TPUs como evolución convergente",
+   "detalle": "Similitudes y diferencias entre TPUs y GPUs: matrix multiply units, memoria, cantidad de unidades y el nombre confuso de tensor core.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1046,
+   "fin_s": 1359
+  },
+  {
+   "inicio": "22:39",
+   "tema": "Por qué funcionan las GPUs y el auge del matmul",
+   "detalle": "Escalabilidad y programación simple de las GPUs, aparición de los tensor cores en V100 y la brecha creciente entre compute y ancho de banda de memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1359,
+   "fin_s": 1641
+  },
+  {
+   "inicio": "27:21",
+   "tema": "Preguntas sobre hardware e inferencia",
+   "detalle": "Respuestas sobre tensor cores previos a V100, L1 vs shared memory y chips especializados para prefill y decode en inferencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1641,
+   "fin_s": 1797
+  },
+  {
+   "inicio": "29:57",
+   "tema": "Roofline model y objetivo de la parte 2",
+   "detalle": "Se introduce el roofline model (zona memory-bound y compute-bound) y la necesidad de aumentar la intensidad aritmética con seis trucos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1797,
+   "fin_s": 1956
+  },
+  {
+   "inicio": "32:36",
+   "tema": "Control divergence con condicionales",
+   "detalle": "En el modelo SIMT los threads ejecutan ambas ramas de un If, enmascarando los que no corresponden, lo que desperdicia cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1956,
+   "fin_s": 2084
+  },
+  {
+   "inicio": "34:44",
+   "tema": "Low precision: FP8, MXFP8 y FP4",
+   "detalle": "Reducir bits baja el movimiento de memoria; se explican mixed precision en matmuls, formatos FP8, scaling factors por bloques en MXFP8 y la necesidad de guardar copias transpuestas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2084,
+   "fin_s": 2658
+  },
+  {
+   "inicio": "44:18",
+   "tema": "Preguntas sobre cuantización",
+   "detalle": "Qué operaciones conviene cuantizar, scaling factors, structured sparsity y enfoques actuales de quantization-aware training y post-training.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2658,
+   "fin_s": 2847
+  },
+  {
+   "inicio": "47:27",
+   "tema": "Operator fusion",
+   "detalle": "Fusionar operaciones en un solo kernel evita leer y escribir de global memory en cada paso; los compiladores como torch.compile lo hacen automáticamente en casos simples.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2847,
+   "fin_s": 3001
+  },
+  {
+   "inicio": "50:01",
+   "tema": "Recomputation en el backward pass",
+   "detalle": "Descartar activaciones y recomputarlas durante backpropagation reduce accesos a memoria (de 8 a 5 en el ejemplo) a cambio de más cómputo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3001,
+   "fin_s": 3159
+  },
+  {
+   "inicio": "52:39",
+   "tema": "Memory coalescing y DRAM bursts",
+   "detalle": "La DRAM entrega datos en ráfagas contiguas, por lo que conviene que los threads de un warp lean posiciones contiguas, lo que depende del orden row-major.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3159,
+   "fin_s": 3477
+  },
+  {
+   "inicio": "57:57",
+   "tema": "Tiling de matrix multiply",
+   "detalle": "Cortar las matrices en tiles que se cargan a shared memory y se reutilizan reduce los accesos a global memory por un factor T.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3477,
+   "fin_s": 3727
+  },
+  {
+   "inicio": "1:02:07",
+   "tema": "Tamaños de tile, padding y alineación",
+   "detalle": "Los tiles interactúan con coalescing y el tamaño de las matrices; se explica max-autotune y el caso de nanoGPT con vocab padded a 50304.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3727,
+   "fin_s": 3980
+  },
+  {
+   "inicio": "1:06:20",
+   "tema": "Explicando el plot misterioso de matmuls",
+   "detalle": "Divisibilidad por 16/32, y la caída periódica por wave quantization cuando los tiles no entran en los 108 SMs de la A100; resumen de los trucos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3980,
+   "fin_s": 4205
+  },
+  {
+   "inicio": "1:10:05",
+   "tema": "Preguntas sobre SRAM, tiles y wafer-scale",
+   "detalle": "Por qué no se reemplaza DRAM por SRAM, límites de la divisibilidad de tamaños y comentarios sobre chips wafer-scale.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4205,
+   "fin_s": 4332
+  },
+  {
+   "inicio": "1:12:12",
+   "tema": "FlashAttention: tiling y online softmax",
+   "detalle": "Se reconstruye FlashAttention combinando matmuls con tiling, un softmax calculado en forma online por tiles, fusión de kernels y recomputation en el backward.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4332,
+   "fin_s": 4648
+  },
+  {
+   "inicio": "1:17:28",
+   "tema": "Conclusiones",
+   "detalle": "Hay que entender el hardware hasta el detalle, priorizar matmuls, pensar en el movimiento de datos y diseñar arquitecturas conscientes del hardware.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4648,
+   "fin_s": 4719
+  }
+ ],
+ "modelo": "sonnet"
+}

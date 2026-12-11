@@ -1,0 +1,178 @@
+{
+ "resumen": "Vivek presenta co-scientist, un sistema multiagente basado en Gemini que genera y rankea hipótesis científicas mediante debates internos y un bucle de mejora continua. Muestra validaciones en laboratorio en resistencia antimicrobiana, reposicionamiento de fármacos, fibrosis hepática, senescencia y Alzheimer, y discute límites, evaluación y seguridad.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Prompting, razonamiento y agentes",
+  "Aprendizaje por refuerzo y control",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "co-scientist",
+  "sistema multiagente",
+  "Med-PaLM",
+  "pensamiento sistema 1 vs sistema 2",
+  "self-play",
+  "debates científicos",
+  "ranking por Elo",
+  "biblioteca de estrategias",
+  "epistemic humility",
+  "AlphaFold en el bucle",
+  "reposicionamiento de fármacos",
+  "validación en laboratorio"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del speaker y objetivo del trabajo",
+   "detalle": "Vivek presenta su trayectoria en Med-PaLM y AMIE y plantea la meta de construir sistemas agénticos que sean colaboradores de científicos y médicos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Origen de co-scientist: de Med-PaLM a hipótesis",
+   "detalle": "Cuenta cómo la sugerencia de Gary Peltz de usar LLMs para generar hipótesis dio lugar al proyecto, con una primera validación en laboratorio.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 132,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Limitaciones de los LLMs y pensamiento tipo sistema 2",
+   "detalle": "Explica que los LLMs actuales razonan de forma rápida e intuitiva, mientras que la ciencia requiere un pensamiento lento, deliberado y riguroso.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 319,
+   "fin_s": 537
+  },
+  {
+   "inicio": "08:57",
+   "tema": "Progreso científico medido por complejidad y tiempo",
+   "detalle": "Presenta un gráfico que ubica tareas científicas según complejidad y tiempo humano, y critica a AlphaFold por su falta de generalidad.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 537,
+   "fin_s": 795
+  },
+  {
+   "inicio": "13:15",
+   "tema": "Generalidad, lenguaje natural y el espacio vacío",
+   "detalle": "Usa la anécdota de Kasparov y Deep Blue para defender la generalidad y el lenguaje natural como interfaz clave, y señala que hay poca evidencia de tareas científicas complejas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 795,
+   "fin_s": 1048
+  },
+  {
+   "inicio": "17:28",
+   "tema": "Self-play y debates científicos inspirados en AlphaGo",
+   "detalle": "Traslada la idea de self-play con refuerzo de AlphaGo a un entorno donde agentes debaten hipótesis y se mejoran con señales de recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1048,
+   "fin_s": 1333
+  },
+  {
+   "inicio": "22:13",
+   "tema": "Arquitectura multiagente: entradas, bucle y cuatro funciones",
+   "detalle": "Describe la interfaz de research goal y reporte, y el bucle asíncrono de generación, revisión, ranking y evolución de hipótesis.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1333,
+   "fin_s": 1610
+  },
+  {
+   "inicio": "26:50",
+   "tema": "Biblioteca de estrategias, ranking por Elo y humildad epistémica",
+   "detalle": "Explica cómo se seleccionan estrategias de agentes, cómo los debates producen rankings Elo y por qué el sistema debe comunicar su incertidumbre.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1610,
+   "fin_s": 2048
+  },
+  {
+   "inicio": "34:08",
+   "tema": "Preguntas sobre evaluación y escalado con cómputo",
+   "detalle": "Responde sobre cómo evaluar hipótesis y cuándo el cómputo adicional sigue mejorando resultados, según el tipo de problema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2048,
+   "fin_s": 2236
+  },
+  {
+   "inicio": "37:16",
+   "tema": "Preguntas sobre el humano en el bucle y la ciencia",
+   "detalle": "Discute si el sistema puede producir avances reales y no solo muchas tesis, y cómo mantener al experto informado y decidiendo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2236,
+   "fin_s": 2396
+  },
+  {
+   "inicio": "39:56",
+   "tema": "Validación en resistencia antimicrobiana con Imperial",
+   "detalle": "Relata cómo el sistema recapituló un descubrimiento inédito sobre transferencia horizontal de genes en bacterias, antes de publicarse.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2396,
+   "fin_s": 2620
+  },
+  {
+   "inicio": "43:40",
+   "tema": "Reposicionamiento de fármacos y fibrosis hepática",
+   "detalle": "Muestra curvas IC50 de fármacos sugeridos para AML y resultados antifibróticos en organoides hepáticos, incluyendo vorinostat.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2620,
+   "fin_s": 2929
+  },
+  {
+   "inicio": "48:49",
+   "tema": "Inmunidad vegetal, Oct4 y senescencia celular",
+   "detalle": "Presenta un análisis de estructuras AlphaFold que revela inmunoproteínas vegetales inéditas, el diseño de Oct4 más seguros y candidatos contra la senescencia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2929,
+   "fin_s": 3211
+  },
+  {
+   "inicio": "53:31",
+   "tema": "Alzheimer e inhibidores de ACE frente a otros modelos",
+   "detalle": "Muestra cómo el sistema recapituló una cascada de nueve pasos y predijo un eslabón faltante, algo que Claude y GPT-5 no lograron completar.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3211,
+   "fin_s": 3402
+  },
+  {
+   "inicio": "56:42",
+   "tema": "Relación entre neurodegeneración y cáncer",
+   "detalle": "Relata una consulta propia que llevó a los genes DHX9 y SRRM4 en cáncer de pulmón de células pequeñas, con validación posterior por CRISPR.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3402,
+   "fin_s": 3558
+  },
+  {
+   "inicio": "59:18",
+   "tema": "Knowledge cutoff, leakage y predicción de ensayos",
+   "detalle": "Discute la dificultad de aislar corpus sin filtración de información y propone predecir resultados de ensayos clínicos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3558,
+   "fin_s": 3685
+  },
+  {
+   "inicio": "1:01:25",
+   "tema": "Peer review, papers y la inundación de publicaciones",
+   "detalle": "Reflexiona sobre el uso de IA en papers y peer review, y propone protocolos y bases de conocimiento para que agentes compartan descubrimientos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3685,
+   "fin_s": 3749
+  },
+  {
+   "inicio": "1:02:29",
+   "tema": "Lectura de reportes de 100 páginas y revisión humana",
+   "detalle": "Explica cómo el sistema prioriza hipótesis en sus reportes y cómo el humano puede reformular el problema cuando la IA no encuentra caminos viables.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3749,
+   "fin_s": 3874
+  },
+  {
+   "inicio": "1:04:34",
+   "tema": "Seguridad multicapa: chequeo de metas e ideas",
+   "detalle": "Describe las capas de seguridad: revisión del prompt, monitoreo de ideas con un umbral del 10 por ciento de ideas inseguras y salvaguardas del modelo base.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3874,
+   "fin_s": 3993
+  }
+ ],
+ "modelo": "haiku"
+}

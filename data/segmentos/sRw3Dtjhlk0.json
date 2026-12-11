@@ -1,0 +1,106 @@
+{
+ "resumen": "Es la primera clase de una serie sobre análisis de sentimiento supervisado en el curso de Stanford CS224U. Presenta el problema, sus dificultades lingüísticas (ironía, lenguaje no literal, sentimiento frente a hechos) y su relevancia industrial, y anticipa los datasets SST-3 y DynaSent y el plan de trabajo de la unidad.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "análisis de sentimiento",
+  "clasificación ternaria (positivo, negativo, neutral)",
+  "sentimiento vs. hechos objetivos",
+  "perspectiva del hablante",
+  "lenguaje no literal (ironía, sarcasmo)",
+  "dependencia del contexto",
+  "Stanford Sentiment Treebank (SST-3)",
+  "DynaSent",
+  "sst.py",
+  "bake-off",
+  "affective computing",
+  "transferencia entre dominios"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la unidad de análisis de sentimiento",
+   "detalle": "Se introduce la serie de screencasts sobre sentiment analysis supervisado y se plantea que es un problema profundo e importante para NLU, tanto científica como industrialmente.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 38
+  },
+  {
+   "inicio": "00:38",
+   "tema": "Plan general de la unidad y objetivos",
+   "detalle": "Se describe la secuencia de screencasts: consejos prácticos, datasets SST y DynaSent, el código sst.py, metodología (tuning de hiperparámetros y comparación de clasificadores) y representaciones de features.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 38,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "Materiales, notebooks, tarea y lecturas recomendadas",
+   "detalle": "Se enumeran el código, los notebooks sobre SST, features construidas a mano y redes neuronales, la tarea del bake-off y las lecturas obligatorias y complementarias (Pang y Lee, Goldberg 2015).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 135,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Ejemplos ambiguos: sentimiento frente a hechos",
+   "detalle": "A partir de frases como el terremoto en California o el equipo que perdió, se discute cuándo una oración expresa sentimiento y cómo importa la perspectiva del hablante.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 197,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Lenguaje no literal y dependencia del contexto",
+   "detalle": "Se analizan casos de ironía, sarcasmo, insultos amistosos y reseñas mixtas como la de 2001, que muestran la dificultad lingüística real del problema.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 321,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Sentiment analysis en la industria y sus límites",
+   "detalle": "Se señala que las herramientas comerciales siguen quedándose cortas, citando un artículo de 2013 que cuestiona la precisión de alrededor del 70 % y titulares sobre affective computing.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 414,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "De la clasificación a la toma de decisiones",
+   "detalle": "Se argumenta que los gráficos de positivo y negativo no alcanzan para decidir, y que hace falta entender por qué cambia el sentimiento y qué dicen los clientes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 508,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Affective computing y espacio emocional de alta dimensión",
+   "detalle": "Se presenta un diagrama de emociones y estados de ánimo con transiciones sistemáticas, y se propone ir más allá de la polaridad simple hacia dimensiones emocionales más ricas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 572,
+   "fin_s": 634
+  },
+  {
+   "inicio": "10:34",
+   "tema": "Tareas adyacentes al análisis de sentimiento",
+   "detalle": "Se enumeran problemas como subjetividad, sesgo, sarcasmo, discurso de odio, trolls, polarización y cortesía, con papers y datasets públicos sugeridos para proyectos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 634,
+   "fin_s": 665
+  },
+  {
+   "inicio": "11:05",
+   "tema": "Datasets principales SST-3 y DynaSent para el bake-off",
+   "detalle": "Se describen SST-3 (reseñas de películas) y DynaSent (reseñas de productos y servicios, sobre todo restaurantes de Yelp), que comparten formulación ternaria y servirán para el nuevo split de dev/test y para estudiar transferencia entre dominios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 665,
+   "fin_s": 720
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

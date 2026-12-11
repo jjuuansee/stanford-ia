@@ -1,0 +1,137 @@
+{
+ "resumen": "Christopher Potts presenta el assignment 2 y su bakeoff, centrados en Few-shot OpenQA: responder preguntas sin passages de referencia, usando solo modelos congelados (LLM y retriever) y el framework DSP. Explica las variantes de QA, cómo funcionan las llamadas al LM, los templates, ColBERT y la estructura de un programa DSP mínimo, y cierra con las preguntas de la tarea y el notebook intro de Omar.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Few-shot OpenQA",
+  "Retrieve-then-read",
+  "In-context learning",
+  "Modelos congelados (frozen LMs)",
+  "DSP (Demonstrate-Search-Predict)",
+  "ColBERT",
+  "dsp.transformation",
+  "Templates de prompts",
+  "dsp.generate",
+  "inspect_history",
+  "Demonstraciones desde SQuAD",
+  "Primitiva annotate"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del assignment 2 y el bakeoff",
+   "detalle": "Se introduce la tarea de Few-shot OpenQA con DSP y el objetivo de desarmar su título complejo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Tipos de QA: estándar y OpenQA",
+   "detalle": "Se comparan QA estándar con passage de referencia y OpenQA, donde hay que recuperar los passages con un retriever.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 36,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Few-shot QA frente a Few-shot OpenQA",
+   "detalle": "Se explica Few-shot QA como la tarea de GPT-3 sin entrenamiento específico y cómo Few-shot OpenQA combina sus dificultades con las de OpenQA.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 100,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Restricciones del bakeoff: solo preguntas y modelos congelados",
+   "detalle": "Se aclara que en test solo hay preguntas, no se pueden entrenar LLMs y todo debe resolverse con in-context learning.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 164,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Ejemplo de GPT-3 y baseline retrieve-then-read",
+   "detalle": "Se muestra el ejemplo de SQuAD del paper de GPT-3, se prueba text-davinci-2 y se presenta retrieve-then-read como baseline con demostraciones.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 196,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Fuentes de demostraciones y filosofía de DSP",
+   "detalle": "Se discute de dónde obtener demostraciones realistas y por qué DSP trata el prompt engineering como programación de software.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 288,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Setup: API keys, LMs y servidor ColBERT",
+   "detalle": "Se describe cómo configurar las API de OpenAI y Cohere con claves propias, el servidor ColBERT y los objetos LM y RM de DSP.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 382,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "Rol de SQuAD y costos de evaluación",
+   "detalle": "Se explica que SQuAD train aporta demostraciones y SQuAD dev simula el test, con una muestra de 200 ejemplos para evaluar con moderación por el costo de las API.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 444,
+   "fin_s": 537
+  },
+  {
+   "inicio": "08:57",
+   "tema": "Llamadas directas al LM e inspect_history",
+   "detalle": "Se muestra cómo llamar al modelo con temperature, obtener varias respuestas y revisar los prompts previos con lm.inspect_history.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 537,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Templates de QA y dsp.generate",
+   "detalle": "Se arma un template con pregunta, respuesta e instrucciones, se combina con demostraciones muestreadas y se genera la respuesta con dsp.generate.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 601,
+   "fin_s": 697
+  },
+  {
+   "inicio": "11:37",
+   "tema": "Retrieval con ColBERT: dsp.retrieve y RM",
+   "detalle": "Se explica cómo recuperar passages con dsp.retrieve y cómo acceder al retriever directamente para obtener scores y otra información.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 697,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Programa DSP de Few-shot OpenQA y decorador",
+   "detalle": "Se recorre un programa DSP completo que muestrea demostraciones, aplica el template y devuelve la respuesta, usando dsp.transformation para no modificar los ejemplos originales.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 760,
+   "fin_s": 856
+  },
+  {
+   "inicio": "14:16",
+   "tema": "Preguntas del assignment: con contexto y annotate",
+   "detalle": "Se describen la pregunta 1, que suma passages recuperados con ColBERT, y la pregunta 2, que usa la primitiva annotate para construir demostraciones efectivas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 856,
+   "fin_s": 921
+  },
+  {
+   "inicio": "15:21",
+   "tema": "Sistema original libre y notebook intro de Omar",
+   "detalle": "Se invita a diseñar un sistema original con cualquier técnica y se recomienda el intro notebook con programas avanzados de DSP para QA difícil.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 921,
+   "fin_s": 964
+  }
+ ],
+ "modelo": "haiku"
+}

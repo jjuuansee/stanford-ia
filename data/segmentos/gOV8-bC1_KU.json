@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase introduce el aprendizaje profundo de forma breve y se concentra en Deep Q-Learning (DQN). Explica por qué la aproximación de funciones con redes neuronales es necesaria cuando los espacios de estado son enormes, cómo funcionan las CNN para imágenes y cómo DQN usa experience replay y target networks para estabilizar el entrenamiento en Atari, junto con mejoras posteriores como Double DQN, prioritized replay y dueling networks.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Redes neuronales y backpropagation",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Aproximación de funciones con pesos W",
+  "Aproximación lineal de la función de valor",
+  "Averagers y contracción en Bellman",
+  "Redes neuronales profundas y regla de la cadena",
+  "Funciones de activación ReLU y sigmoide",
+  "Aproximación universal de funciones",
+  "Convolución, filtros, stride y weight sharing",
+  "Tríada letal: function approximation, bootstrapping y off-policy",
+  "Deep Q-Learning (DQN)",
+  "Experience replay",
+  "Fixed Q-targets (target network)",
+  "Double DQN, prioritized replay y dueling DQN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso: homework 2 y proyectos",
+   "detalle": "Se anuncian la tarea 2, el uso de TensorFlow, las sesiones de repaso de deep learning y la entrega de propuestas de proyecto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Repaso de aproximación lineal de la función de valor",
+   "detalle": "Se ubica la clase dentro del curso y se recuerda la aproximación lineal de valor con features, la función de pérdida y el descenso por gradiente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 129,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Aproximadores no paramétricos y averagers",
+   "detalle": "Se discuten métodos tipo kernel y k-vecinos, su escalado exponencial con la dimensión y sus garantías de convergencia como averagers.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 450,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Redes neuronales profundas y backpropagation",
+   "detalle": "Se presenta una red profunda como composición de funciones y se explica cómo la regla de la cadena permite propagar gradientes y actualizar los pesos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 701,
+   "fin_s": 960
+  },
+  {
+   "inicio": "16:00",
+   "tema": "Funciones de activación y aproximación universal",
+   "detalle": "Se comparan transformaciones lineales y no lineales como sigmoide y ReLU, y se señala que una red con una capa oculta suficientemente grande puede representar cualquier función.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 960,
+   "fin_s": 1210
+  },
+  {
+   "inicio": "20:10",
+   "tema": "Motivación de las redes convolucionales para visión",
+   "detalle": "Se argumenta que las imágenes tienen mucha dimensionalidad y estructura espacial, y que las CNN reducen parámetros compartiendo pesos entre regiones.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1210,
+   "fin_s": 1400
+  },
+  {
+   "inicio": "23:20",
+   "tema": "Filtros, stride, padding y pooling en CNN",
+   "detalle": "Se explica cómo un filtro recorre la imagen con stride y padding, cómo se extraen features como bordes y cómo el pooling reduce la resolución.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1400,
+   "fin_s": 1775
+  },
+  {
+   "inicio": "29:35",
+   "tema": "Historia del deep RL y la tríada letal",
+   "detalle": "Se repasan TD-Backgammon, los resultados de los 90 que mostraron divergencia al combinar function approximation, bootstrapping y off-policy, y el resurgimiento con DeepMind.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1775,
+   "fin_s": 2152
+  },
+  {
+   "inicio": "35:52",
+   "tema": "Q-learning con redes profundas y sus problemas",
+   "detalle": "Se plantea usar una red para estimar Q(s,a) y se identifican la correlación entre muestras y los targets no estacionarios como fuentes de inestabilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2152,
+   "fin_s": 2470
+  },
+  {
+   "inicio": "41:10",
+   "tema": "Experience replay y fixed Q-targets en DQN",
+   "detalle": "Se describe cómo DQN guarda transiciones en un buffer, muestrea minibatches y congela los pesos usados para el target, con explicaciones de por qué esto estabiliza el entrenamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2470,
+   "fin_s": 3373
+  },
+  {
+   "inicio": "56:13",
+   "tema": "Resumen de DQN y demo en Breakout",
+   "detalle": "Se resume el algoritmo completo (replay, target network, epsilon-greedy) y se muestra la evolución de un agente que aprende a jugar Breakout desde píxeles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3373,
+   "fin_s": 3600
+  },
+  {
+   "inicio": "1:00:00",
+   "tema": "Resultados en Atari y ablation de componentes",
+   "detalle": "Se comparan los resultados de DQN con humanos en unos 50 juegos y se muestra que experience replay es el componente que más mejora el desempeño.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3600,
+   "fin_s": 3820
+  },
+  {
+   "inicio": "1:03:40",
+   "tema": "Double DQN y el sesgo de maximización",
+   "detalle": "Se explica que el máximo de valores estimados sesga al alza y cómo Double DQN separa la selección de la acción de la evaluación usando dos conjuntos de pesos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3820,
+   "fin_s": 3950
+  },
+  {
+   "inicio": "1:05:50",
+   "tema": "Prioritized replay y el orden de muestreo",
+   "detalle": "Con el ejemplo del Mars Rover se muestra que el orden de las actualizaciones importa, y se propone priorizar transiciones según su error TD.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3950,
+   "fin_s": 4575
+  },
+  {
+   "inicio": "1:16:15",
+   "tema": "Dueling DQN y la función de ventaja",
+   "detalle": "Se presenta la arquitectura que separa la estimación del valor del estado y la ventaja de cada acción, y se comentan sus beneficios y la falta de identificabilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4575,
+   "fin_s": 4703
+  },
+  {
+   "inicio": "1:18:23",
+   "tema": "Consejos prácticos antes de correr en Atari",
+   "detalle": "Se recomienda validar primero Q-learning con el caso lineal antes de entrenar en Atari, porque cada corrida puede tardar horas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4703,
+   "fin_s": 4771
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

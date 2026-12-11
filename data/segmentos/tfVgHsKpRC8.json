@@ -1,0 +1,146 @@
+{
+ "resumen": "Chaofei Fan, del Stanford NPTL Lab, presenta las brain-computer interfaces (BCI) como herramienta para restaurar la comunicación y el movimiento en personas con parálisis. Explica cómo se registran las señales neuronales, cómo se decodifican con machine learning y cómo su laboratorio logró un sistema de habla decodificada en tiempo real para una participante con ELA. Cierra con el futuro de la habla interna y los dilemas éticos que plantea.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Interacción humano-IA",
+  "Redes neuronales y backpropagation",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Brain-computer interface (BCI)",
+  "EEG y su baja resolución",
+  "Spikes y tuning curves",
+  "Microelectrode arrays",
+  "Decodificación neural con ML",
+  "Fonemas como tokens intermedios",
+  "CTC loss",
+  "GRU vs. transformer en datos chicos",
+  "Beam search con language model",
+  "Word error rate (WER)",
+  "Habla interna (inner speech)",
+  "Privacidad mental y ética"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y motivación: pacientes sin habla",
+   "detalle": "Chaofei presenta su laboratorio y el caso de Howard, con ELA o stroke, para mostrar por qué la BCI puede devolver comunicación y movimiento.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Historia de la BCI: de Caton a Berger",
+   "detalle": "Repasa cómo Caton midió la actividad eléctrica del cerebro en animales, cómo Berger inventó el EEG en 1924 y los primeros experimentos de control cerebral con música.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 323,
+   "fin_s": 608
+  },
+  {
+   "inicio": "10:08",
+   "tema": "Neuronas, spikes y decodificación en monos",
+   "detalle": "Explica por qué el EEG tiene señal débil, describe los spikes de una neurona en la corteza motora y muestra con tuning curves y clasificación ML cómo decodificar la dirección de movimiento a partir de varias neuronas ruidosas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 608,
+   "fin_s": 1346
+  },
+  {
+   "inicio": "22:26",
+   "tema": "Técnicas de grabación: resolución espacial y temporal",
+   "detalle": "Compara las técnicas de registro cerebral según su resolución espacial y temporal y justifica el uso de multi-electrode arrays en la corteza.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1346,
+   "fin_s": 1568
+  },
+  {
+   "inicio": "26:08",
+   "tema": "Arrays intracorticales y teclado virtual con la mente",
+   "detalle": "Describe cómo se implantan microelectrodos en un paciente con lesión medular y muestra el demo de 2017 donde una participante escribe en un teclado virtual solo con pensamiento, con preguntas de la audiencia.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1568,
+   "fin_s": 1949
+  },
+  {
+   "inicio": "32:29",
+   "tema": "Brazo robótico, escritura a mano y velocidades",
+   "detalle": "Muestra el control de un brazo robótico con la mente en Caltech y la BCI de escritura a mano de 2021, y compara sus velocidades con el habla natural.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1949,
+   "fin_s": 2183
+  },
+  {
+   "inicio": "36:23",
+   "tema": "Barreras para restaurar el habla y estudio ECoG",
+   "detalle": "Explica la complejidad del procesamiento del lenguaje en el cerebro, por qué conviene decodificar fonemas en lugar de articuladores y el estudio de ECoG de UCSF con vocabulario chico.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2183,
+   "fin_s": 2467
+  },
+  {
+   "inicio": "41:07",
+   "tema": "Caso T12: arrays, resultados y demo de habla",
+   "detalle": "Presenta a la participante T12 con ELA, los cuatro arrays en corteza motora y Broca, los resultados de clasificación de fonemas y palabras, y el demo de decodificación de habla en tiempo real, incluido el habla silenciosa.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2467,
+   "fin_s": 2884
+  },
+  {
+   "inicio": "48:04",
+   "tema": "Recolección de datos y decodificar fonemas",
+   "detalle": "Describe cómo se recolectan los pares neuronales y oraciones en bloques durante varias sesiones, y por qué el problema se plantea como neural features a fonemas y luego a palabras.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2884,
+   "fin_s": 3107
+  },
+  {
+   "inicio": "51:47",
+   "tema": "CTC y GRU para alinear señales y fonemas",
+   "detalle": "Explica la alineación monótona entre señal y fonemas, la CTC loss con blank token y por qué usa GRU en lugar de LSTM o transformers con un dataset chico.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3107,
+   "fin_s": 3489
+  },
+  {
+   "inicio": "58:09",
+   "tema": "Beam search, language models y evaluación",
+   "detalle": "Muestra cómo el beam search combina las probabilidades de fonemas con un n-gram en tiempo real y un transformer para reranking, y cierra con la evaluación por word error rate (cerca del 25%) y los datos abiertos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3489,
+   "fin_s": 3870
+  },
+  {
+   "inicio": "1:04:30",
+   "tema": "Impacto en la participante y futuro de la BCI",
+   "detalle": "Muestra la reacción de T12 al poder hablar y repasa BCI multimodales de UCSF y el sistema de UC Davis con cuatro arrays, que llegó a un word error rate cercano a cero.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3870,
+   "fin_s": 4034
+  },
+  {
+   "inicio": "1:07:14",
+   "tema": "Habla interna: resultados preliminares",
+   "detalle": "Presenta el trabajo de su laboratorio para decodificar el habla interna, con precisión alta en habla intentada y resultados todavía por encima del azar en imaginada.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4034,
+   "fin_s": 4164
+  },
+  {
+   "inicio": "1:09:24",
+   "tema": "Dilemas éticos: privacidad mental y mejora",
+   "detalle": "Plantea las preguntas éticas sobre decodificar pensamientos privados, memorias o miedos, y sobre la mejora cognitiva con BCI, sin dar respuestas cerradas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4164,
+   "fin_s": 4289
+  },
+  {
+   "inicio": "1:11:29",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "Resume que la BCI combina AI, neurociencia y neuroingeniería, y que su aporte principal es dar esperanza a personas como Howard y T12, y agradece a su laboratorio.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4289,
+   "fin_s": 4369
+  }
+ ],
+ "modelo": "haiku"
+}

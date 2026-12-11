@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de CS231n sobre entrenamiento distribuido a gran escala: cómo es el hardware (GPUs, tensor cores, clusters y TPUs) y cómo se reparte el cómputo entre miles de dispositivos. Se recorren data parallelism, FSDP/HSDP, activation checkpointing, context, pipeline y tensor parallelism, usando Llama3-405B como ejemplo y MFU como métrica guía.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "GPU H100 y tensor cores",
+  "jerarquía de memoria",
+  "clusters de GPUs",
+  "TPUs",
+  "data parallelism",
+  "FSDP / HSDP",
+  "activation checkpointing",
+  "pipeline parallelism",
+  "tensor parallelism",
+  "context parallelism",
+  "Model Flops Utilization (MFU)",
+  "Llama3-405B"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y Llama3 como ejemplo",
+   "detalle": "Se presenta el entrenamiento a gran escala como la nueva norma y por qué se usa Llama3-405B como caso, dado que los modelos cerrados ya no publican detalles.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Qué es una GPU y cómo está hecha por dentro",
+   "detalle": "Origen de las GPUs, el H100, la memoria HBM/L2/L1, los streaming multiprocessors y el binning.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 161,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Tensor cores y precisión mixta",
+   "detalle": "Los tensor cores hacen multiplicaciones de matrices en 16-bit con acumulación en 32-bit y concentran casi todo el throughput del dispositivo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 539,
+   "fin_s": 697
+  },
+  {
+   "inicio": "11:37",
+   "tema": "Crecimiento de 1000x en cómputo por GPU",
+   "detalle": "Evolución de teraflops desde la K40 hasta la B200 y por qué explica gran parte del avance del deep learning.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 697,
+   "fin_s": 884
+  },
+  {
+   "inicio": "14:44",
+   "tema": "De una GPU a un cluster: servers, racks y pods",
+   "detalle": "Jerarquía de ancho de banda desde la GPU hasta el cluster de 24.576 GPUs de Llama3, con preguntas sobre espacio, tiempos y refrigeración.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 884,
+   "fin_s": 1325
+  },
+  {
+   "inicio": "22:05",
+   "tema": "El data center como una supercomputadora y TPUs",
+   "detalle": "Se plantea pensar el cluster como una sola máquina y se comparan alternativas a NVIDIA: TPUs de Google, AMD y Trainium.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1325,
+   "fin_s": 1578
+  },
+  {
+   "inicio": "26:18",
+   "tema": "Cinco ejes de paralelismo en transformers",
+   "detalle": "Se introduce la estrategia de dividir cómputo y solapar comunicación con cálculo, y los ejes de batch, layers, secuencia y dimensión.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1578,
+   "fin_s": 1734
+  },
+  {
+   "inicio": "28:54",
+   "tema": "Data parallelism y all-reduce de gradientes",
+   "detalle": "Cada GPU procesa un minibatch distinto, se promedian los gradientes con all-reduce y se solapa la comunicación con el backward pass.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1734,
+   "fin_s": 2356
+  },
+  {
+   "inicio": "39:16",
+   "tema": "Límite de memoria y FSDP",
+   "detalle": "Como cada GPU replica pesos y optimizer state, Fully Sharded Data Parallelism reparte los pesos entre GPUs con broadcast y prefetch por capa.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2356,
+   "fin_s": 2920
+  },
+  {
+   "inicio": "48:40",
+   "tema": "Hybrid Sharded Data Parallelism (HSDP)",
+   "detalle": "Se combinan grupos FSDP con data parallelism entre grupos para aprovechar la topología de red y reducir comunicación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2920,
+   "fin_s": 3171
+  },
+  {
+   "inicio": "52:51",
+   "tema": "Activation checkpointing",
+   "detalle": "Se recalculan activaciones en el backward para ahorrar memoria, con el trade-off de cómputo y memoria según el número de checkpoints.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3171,
+   "fin_s": 3330
+  },
+  {
+   "inicio": "55:30",
+   "tema": "Receta de escalado y MFU",
+   "detalle": "Qué estrategia usar según tamaño de modelo y cantidad de GPUs, y cómo MFU guía la optimización frente a HFU, con valores de Llama3.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3330,
+   "fin_s": 3795
+  },
+  {
+   "inicio": "1:03:15",
+   "tema": "Context parallelism: ring y Ulysses attention",
+   "detalle": "División por la dimensión de secuencia, con el problema de attention resuelto por ring attention o paralelismo sobre heads.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3795,
+   "fin_s": 3922
+  },
+  {
+   "inicio": "1:05:22",
+   "tema": "Pipeline parallelism y el bubble",
+   "detalle": "Dividir capas entre GPUs genera tiempos muertos que se reducen con microbatches intercalados.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3922,
+   "fin_s": 4140
+  },
+  {
+   "inicio": "1:09:00",
+   "tema": "Tensor parallelism en el MLP",
+   "detalle": "Se parten las matrices de pesos en columnas y filas para evitar comunicación entre dos capas consecutivas del MLP.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4140,
+   "fin_s": 4261
+  },
+  {
+   "inicio": "1:11:01",
+   "tema": "Paralelismo ND y conclusiones",
+   "detalle": "Se combinan los cuatro tipos de paralelismo como en Llama3 y se resumen los puntos clave con MFU como métrica guía.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4261,
+   "fin_s": 4373
+  }
+ ],
+ "modelo": "sonnet"
+}

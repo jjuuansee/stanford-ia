@@ -1,0 +1,128 @@
+{
+ "resumen": "Clase 10 de CS229 que cierra el bloque de unsupervised learning. Primero se deriva formalmente el algoritmo EM para Gaussian mixture models (ELBO, Jensen, E-step y M-step) y después se presenta PCA como workhorse de reducción de dimensionalidad, con su vínculo con la descomposición en autovalores de la matriz de covarianza.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "GMM",
+  "algoritmo EM",
+  "soft assignment",
+  "variables latentes",
+  "desigualdad de Jensen",
+  "ELBO",
+  "E-step y M-step",
+  "multiplicadores de Lagrange",
+  "PCA",
+  "centrado y reescalado de datos",
+  "descomposición en autovalores",
+  "varianza explicada"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y repaso de GMM",
+   "detalle": "Se presenta el plan de la clase y se repasa el GMM con soft assignment frente a k-means, con sus parámetros mu, sigma y phi.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Repaso de Jensen y la idea de EM",
+   "detalle": "Se recuerda la desigualdad de Jensen para funciones cóncavas y se dibuja la intuición de EM como surrogates que suben por la likelihood.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 256,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Construcción del lower bound con Q(z)",
+   "detalle": "Se introduce Q(z) como distribución, se aplica Jensen para obtener el lower bound por punto y se discute por qué este enfoque frente a gradient descent.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 761,
+   "fin_s": 1231
+  },
+  {
+   "inicio": "20:31",
+   "tema": "Tightness y el ELBO",
+   "detalle": "Se elige Q(z) como la posterior P(z|x; theta) para que el bound sea tight, mostrando el evidence lower bound y el rol de las variables latentes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1231,
+   "fin_s": 1830
+  },
+  {
+   "inicio": "30:30",
+   "tema": "E-step, M-step y convergencia de EM",
+   "detalle": "Se resume el algoritmo, su monotonicidad, que converge a un óptimo local y la analogía con k-means.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1830,
+   "fin_s": 1985
+  },
+  {
+   "inicio": "33:05",
+   "tema": "E-step para GMM con regla de Bayes",
+   "detalle": "Se calculan los soft assignments con la regla de Bayes usando densidades gaussianas ponderadas por las proporciones phi.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1985,
+   "fin_s": 2428
+  },
+  {
+   "inicio": "40:28",
+   "tema": "M-step: derivadas y Lagrange multipliers",
+   "detalle": "Se derivan las actualizaciones de mu, sigma y phi, usando multiplicadores de Lagrange para la restricción de phi y recuperando el algoritmo ad hoc.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2428,
+   "fin_s": 2888
+  },
+  {
+   "inicio": "48:08",
+   "tema": "Cierre de EM y motivación de PCA",
+   "detalle": "Se resume el panorama de EM y se presenta PCA como técnica de reducción de dimensionalidad ampliamente usada.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2888,
+   "fin_s": 2982
+  },
+  {
+   "inicio": "49:42",
+   "tema": "Ejemplo de autos y preprocesamiento",
+   "detalle": "Con datos de millas por galón en ciudad y autopista se explican la dirección de máxima varianza, el centrado de los datos y el reescalado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2982,
+   "fin_s": 3393
+  },
+  {
+   "inicio": "56:33",
+   "tema": "Proyección sobre una recta y residuales",
+   "detalle": "Se calcula el punto más cercano a una recta o subespacio, y se muestra que maximizar la varianza proyectada equivale a minimizar los residuales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3393,
+   "fin_s": 3807
+  },
+  {
+   "inicio": "1:03:27",
+   "tema": "Autovalores y principal component",
+   "detalle": "Se repasa la descomposición en autovalores de matrices simétricas y se muestra que el principal component es el autovector principal de la covarianza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3807,
+   "fin_s": 4275
+  },
+  {
+   "inicio": "1:11:15",
+   "tema": "Eigengap, estabilidad y caveats de PCA",
+   "detalle": "Se discute qué pasa cuando los autovalores son cercanos o iguales, la inestabilidad de las direcciones y la advertencia sobre usar PCA para reducir dimensiones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4275,
+   "fin_s": 4523
+  },
+  {
+   "inicio": "1:15:23",
+   "tema": "Varianza explicada y por qué reducir dimensiones",
+   "detalle": "Se mide la varianza capturada con la traza, se justifica la reducción de dimensionalidad y se cierra la clase con un resumen de EM y PCA.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4523,
+   "fin_s": 4806
+  }
+ ],
+ "modelo": "sonnet"
+}

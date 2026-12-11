@@ -1,0 +1,162 @@
+{
+ "resumen": "Presentación de la tarea 2 del curso CS224U: análisis de sentimiento supervisado ternario (positivo, negativo, neutral) con un enfoque cross-domain, entrenando con SST y evaluando también con reseñas de restaurantes. Se recorre el notebook con baselines de regresión logística y RNN, análisis de errores, las preguntas de la tarea y las reglas del bakeoff, incluida la prohibición de usar las etiquetas del test de SST durante el desarrollo.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "análisis de sentimiento ternario",
+  "cross-domain transfer",
+  "Stanford Sentiment Treebank (SST)",
+  "reseñas de restaurantes",
+  "baseline softmax / regresión logística",
+  "RNN classifier",
+  "análisis de errores",
+  "macro F1",
+  "bakeoff y pick score",
+  "predict_one",
+  "distribución de etiquetas desbalanceada",
+  "BERT y token [CLS]"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la tarea y al experimento cross-domain",
+   "detalle": "Se presenta la tarea de análisis de sentimiento supervisado como experimento de transferencia entre dominios y el plan del notebook.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Datasets, clasificación ternaria y bakeoff",
+   "detalle": "Se explican las dos fuentes de datos (SST y reseñas de restaurantes) y que el bakeoff evalúa sobre ambos con una métrica combinada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 35,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Reglas de uso del test set de SST",
+   "detalle": "Se remarca que los datos de test de SST son públicos pero no pueden usarse en desarrollo, por integridad científica.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 65,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Objetivos formativos y error analysis",
+   "detalle": "Se describe el ciclo de desarrollo de sistemas (feature functions, arquitecturas, hiperparámetros, tests estadísticos) y la utilidad del análisis de errores.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 126,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Módulo sst.py y contrato predict_one",
+   "detalle": "Se explica el módulo sst.py del código del curso, que es opcional, y que el único requisito es un método predict_one que mapee texto a predicción.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 157,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Dataset de entrenamiento SST y opciones del lector",
+   "detalle": "Se carga el train set de SST (unos 8.500 ejemplos) y se discuten opciones como eliminar duplicados y entrenar con todos los subárboles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 190,
+   "fin_s": 252
+  },
+  {
+   "inicio": "04:12",
+   "tema": "Datos externos de restaurantes y cambio de etiquetas",
+   "detalle": "Se propone incorporar el dataset de reseñas de restaurantes para entrenamiento, dado que sus protocolos de etiquetado difieren de los de SST.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 252,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Dev sets y distribución desbalanceada de etiquetas",
+   "detalle": "Se muestran los dev sets, sus campos y la distribución sesgada: muchos neutros, más positivos que negativos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 286,
+   "fin_s": 348
+  },
+  {
+   "inicio": "05:48",
+   "tema": "Baseline softmax con conteo de tokens",
+   "detalle": "Se arma un baseline de regresión logística sobre conteos de tokens separados por espacios y se muestra el reporte de clasificación por dataset.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 348,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Baseline RNN y la opción vectorized=False",
+   "detalle": "Se introduce un RNNClassifier que recibe secuencias de tokens y se explica por qué hay que poner vectorized=False; el entrenamiento tarda por el CPU y corta tras 49 epochs.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 410,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Análisis de errores del RNN frente al softmax",
+   "detalle": "Se usan las funciones de find_errors para filtrar casos donde el softmax acierta y el RNN falla, como ejemplo de análisis comparativo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 504,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Pregunta 1: diferencias de tokenización entre datasets",
+   "detalle": "Se pide implementar get_token_counts para hacer visibles las diferencias de tokenización entre SST y las reseñas de restaurantes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 540,
+   "fin_s": 597
+  },
+  {
+   "inicio": "09:57",
+   "tema": "Pregunta 2: sumar datos de restaurantes al entrenamiento",
+   "detalle": "Se plantea agregar una parte del dev de reseñas de restaurantes al entrenamiento para medir su efecto en el problema cross-domain.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 597,
+   "fin_s": 657
+  },
+  {
+   "inicio": "10:57",
+   "tema": "Pregunta 3: promedio de vectores con clasificador neuronal",
+   "detalle": "Se propone reemplazar la regresión logística del baseline de promedio de embeddings por una red neuronal shallow y explorar hiperparámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 657,
+   "fin_s": 689
+  },
+  {
+   "inicio": "11:29",
+   "tema": "Pregunta 4: encoding con BERT",
+   "detalle": "Se pide implementar una feature function que use la representación del token [CLS] de BERT como resumen del ejemplo, para luego usarla con un clasificador o fine-tuning.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 689,
+   "fin_s": 750
+  },
+  {
+   "inicio": "12:30",
+   "tema": "Sistema original y reporte del pick score",
+   "detalle": "Se explica que el sistema propio es libre salvo por no usar las etiquetas del test de SST, y que hay que documentar el pick score en dev.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 750,
+   "fin_s": 783
+  },
+  {
+   "inicio": "13:03",
+   "tema": "Bakeoff: predict_one, archivo de salida y Gradescope",
+   "detalle": "Se muestra cómo aplicar predict_one a los test sets sin etiquetas, generar el archivo de salida y subirlo al autograder de Gradescope.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 783,
+   "fin_s": 837
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

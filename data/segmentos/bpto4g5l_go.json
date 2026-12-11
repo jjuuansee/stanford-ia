@@ -1,0 +1,79 @@
+{
+ "resumen": "El video presenta la reducción de dimensión como una tercera familia de métodos para regresión lineal, junto a subset selection y ridge/lasso. La idea es construir m combinaciones lineales de los p predictores originales (con m < p) y ajustar un modelo por mínimos cuadrados sobre esos nuevos predictores. Luego explica que el modelo resultante sigue siendo lineal en los X originales, pero con coeficientes restringidos, lo que permite equilibrar sesgo y varianza.",
+ "temas": [
+  "Regresión y clasificación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "reducción de dimensión",
+  "combinaciones lineales de predictores",
+  "predictores Z",
+  "coeficientes phi",
+  "mínimos cuadrados",
+  "subset selection",
+  "ridge regression",
+  "lasso",
+  "restricción sobre los coeficientes beta",
+  "compromiso sesgo-varianza",
+  "condición m < p"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:02",
+   "tema": "Repaso de subset selection, ridge y lasso",
+   "detalle": "Se recuerda que subset selection usa un subconjunto de predictores y ridge/lasso usa todos con shrinkage, y se introduce la reducción de dimensión como el último método de la clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2,
+   "fin_s": 33
+  },
+  {
+   "inicio": "00:33",
+   "tema": "Idea de la reducción de dimensión",
+   "detalle": "En lugar de usar los p predictores originales, se construyen m nuevos predictores como combinaciones lineales, con m menor que p, y se ajusta el modelo con mínimos cuadrados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 33,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Definición formal de los Z como combinaciones lineales",
+   "detalle": "Cada Z_m se define como la suma de los p predictores multiplicados por constantes phi_mj, que se verán más adelante de dónde salen.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 65,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Reescritura del modelo en términos de los X",
+   "detalle": "Al reemplazar la definición de los Z y reordenar las sumas, el modelo termina siendo una combinación lineal de los X originales con coeficientes beta_j de una forma particular.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 129,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Coeficientes beta con forma restringida",
+   "detalle": "El método da un modelo lineal en los X, pero los beta_j deben cumplir una forma muy específica, así que es una restricción distinta a la de ridge.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 192,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Comparación con ridge y lasso",
+   "detalle": "Se explica que, como en ridge y lasso, hay una restricción sobre los coeficientes, pero aquí la restricción no es sobre la suma de los betas al cuadrado sino sobre su forma, con una interpretación de mínimos cuadrados sobre nuevas features.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 224,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Sesgo-varianza y la condición m < p",
+   "detalle": "La ganancia viene del compromiso sesgo-varianza, con bajo sesgo y baja varianza frente a mínimos cuadrados comunes, y si m es igual a p el método se reduce a mínimos cuadrados sobre los datos originales.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 256,
+   "fin_s": 286
+  }
+ ],
+ "modelo": "haiku"
+}

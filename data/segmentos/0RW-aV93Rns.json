@@ -1,0 +1,112 @@
+{
+ "resumen": "Christopher Potts explica las métricas de clasificación más usadas (accuracy, precision, recall, F-scores y sus promedios macro, weighted y micro) a partir de la matriz de confusión. Enfatiza que cada métrica codifica valores y supuestos distintos, con sus debilidades, y cierra con las curvas precision-recall y el average precision, que no dependen de un único umbral.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Matriz de confusión",
+  "Umbral de decisión",
+  "Support",
+  "Accuracy",
+  "Precision",
+  "Recall",
+  "F1 score",
+  "Macro-averaging",
+  "Weighted averaging",
+  "Micro-averaging",
+  "Curva precision-recall",
+  "Average precision"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Métricas como codificación de valores y objetivos",
+   "detalle": "Potts plantea que elegir una métrica es un paso central para operacionalizar hipótesis y que a veces las métricas aceptadas distorsionan el progreso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Matriz de confusión, umbral y support",
+   "detalle": "Se presenta la matriz de confusión, cómo el umbral convierte probabilidades en predicciones categóricas y la columna de support con el desbalance de clases.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 98,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Accuracy: definición, valor y debilidades",
+   "detalle": "Se define accuracy como la proporción de aciertos, se señala que ignora el tamaño de las clases y se relaciona con la cross-entropy loss.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 192,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Precision por clase y su debilidad",
+   "detalle": "Se explica precision como aciertos sobre predicciones de cada clase, el caso de división por cero y el riesgo de predecir poco una clase para inflarla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 319,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Recall por clase y su debilidad",
+   "detalle": "Se explica recall como aciertos sobre casos verdaderos de cada clase y cómo se puede maximizar prediciendo siempre esa clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 413,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "F-scores y sus limitaciones",
+   "detalle": "Se presenta el F1 como media armónica de precision y recall, con el parámetro beta, y se señala que ignora gran parte de la matriz y no normaliza por tamaño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 507,
+   "fin_s": 599
+  },
+  {
+   "inicio": "09:59",
+   "tema": "Macro-averaging de F1 y sus supuestos",
+   "detalle": "Se introduce la necesidad de un resumen único y se describe el macro-averaging como promedio aritmético de F1, asumiendo que todas las clases pesan igual.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 599,
+   "fin_s": 721
+  },
+  {
+   "inicio": "12:01",
+   "tema": "Weighted averaging de F1 ponderado por support",
+   "detalle": "Se describe el promedio de F1 ponderado por el support de cada clase, donde las clases grandes dominan el resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 721,
+   "fin_s": 783
+  },
+  {
+   "inicio": "13:03",
+   "tema": "Micro-averaging y su relación con accuracy",
+   "detalle": "Se descompone la matriz en tres matrices binarias, se suman y se muestra que el F1 micro equivale numéricamente a accuracy, por lo que se concluye que la elección práctica está entre macro y weighted.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 783,
+   "fin_s": 908
+  },
+  {
+   "inicio": "15:08",
+   "tema": "Curvas precision-recall sin umbral fijo",
+   "detalle": "Se explica cómo recorrer todos los umbrales posibles para trazar la curva precision-recall y visualizar el compromiso entre ambas métricas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 908,
+   "fin_s": 970
+  },
+  {
+   "inicio": "16:10",
+   "tema": "Average precision como resumen de la curva",
+   "detalle": "Se presenta average precision, implementada en Scikit-learn, como una forma de resumir la curva precision-recall en un único número sin fijar un umbral.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 970,
+   "fin_s": 998
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,153 @@
+{
+ "resumen": "Primera clase del curso CS229 de Stanford (primavera 2026). Cubre la logística, los prerrequisitos y la política de uso de herramientas de AI, y presenta una visión general del machine learning: definiciones clásicas y la taxonomía en supervised learning, unsupervised learning y reinforcement learning, con ejemplos y un adelanto de los temas del curso.",
+ "temas": [
+  "Fundamentos de ML",
+  "Logística del curso",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "supervised learning",
+  "unsupervised learning",
+  "reinforcement learning",
+  "regresión vs. clasificación",
+  "ImageNet y AlexNet",
+  "backpropagation",
+  "clustering",
+  "word embeddings",
+  "LLMs y next-token prediction",
+  "diffusion models",
+  "policy gradient",
+  "RLHF / RLVR"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del curso y equipo docente",
+   "detalle": "El profesor presenta la clase como una introducción liviana, al equipo docente y su propio trabajo en AI for science y entrenamiento de LLMs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Prerrequisitos y enfoque matemático",
+   "detalle": "Se piden probabilidad y álgebra lineal, hay sesiones de repaso los viernes y el curso se centra en derivaciones y modelado más que en programación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 67,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Política de uso de herramientas de AI",
+   "detalle": "Se permite usar AI como colaborador, pero no copiar sus resultados a las entregas, porque el objetivo es entrenar el propio cerebro y no un agente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 161,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Enfoque tradicional frente a la era de los LLMs",
+   "detalle": "Aunque hoy se usan los modelos con prompts, el curso se enfoca en la tecnología fundamental para entrenarlos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 257,
+   "fin_s": 326
+  },
+  {
+   "inicio": "05:26",
+   "tema": "Definiciones de Arthur Samuel y Tom Mitchell",
+   "detalle": "Se comentan las definiciones de 1959 y 1998 de machine learning, con experiencia, tareas y medida de desempeño.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 326,
+   "fin_s": 484
+  },
+  {
+   "inicio": "08:04",
+   "tema": "Taxonomía: supervised, unsupervised y RL",
+   "detalle": "Se propone una clasificación razonable del campo en tres paradigmas que se superponen, vistos más como métodos que como objetivos finales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 484,
+   "fin_s": 580
+  },
+  {
+   "inicio": "09:40",
+   "tema": "Supervised learning: predicción de precios de casas",
+   "detalle": "Con el ejemplo de precio según metros cuadrados se introducen notación, features, labels, ajuste lineal o cuadrático y entradas multidimensionales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 580,
+   "fin_s": 743
+  },
+  {
+   "inicio": "12:23",
+   "tema": "Regresión versus clasificación",
+   "detalle": "Se distingue salida continua de salida discreta y se conecta la clasificación con la predicción del próximo token en los LLMs.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 743,
+   "fin_s": 904
+  },
+  {
+   "inicio": "15:04",
+   "tema": "ImageNet, AlexNet y otras tareas supervisadas",
+   "detalle": "Se cuenta el origen de la era actual de AI con ImageNet y AlexNet, y se mencionan bounding boxes y traducción automática.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 904,
+   "fin_s": 1093
+  },
+  {
+   "inicio": "18:13",
+   "tema": "Deep learning y backpropagation",
+   "detalle": "Se introduce la idea de redes neuronales con millones de parámetros y cómo se entrenan calculando gradientes con backpropagation.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1093,
+   "fin_s": 1187
+  },
+  {
+   "inicio": "19:47",
+   "tema": "Unsupervised learning y clustering",
+   "detalle": "Se explica el aprendizaje sin labels, la búsqueda de estructura en los datos y ejemplos de clustering de genes y de documentos con LSA.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1187,
+   "fin_s": 1437
+  },
+  {
+   "inicio": "23:57",
+   "tema": "Word embeddings y relaciones semánticas",
+   "detalle": "Se muestra cómo las palabras se representan como vectores donde las direcciones capturan relaciones, como país y capital.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1437,
+   "fin_s": 1531
+  },
+  {
+   "inicio": "25:31",
+   "tema": "LLMs, prompting y modelos de difusión",
+   "detalle": "Se presentan los LLMs como modelos de propósito general entrenados con datos sin labels, su capacidad de seguir instrucciones y la generación de imágenes con diffusion.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1531,
+   "fin_s": 1718
+  },
+  {
+   "inicio": "28:38",
+   "tema": "Reinforcement learning y decisiones secuenciales",
+   "detalle": "Se explican las decisiones secuenciales, ejemplos como AlphaGo y robots, y el uso de RL para la generación estocástica de tokens en LLMs.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1718,
+   "fin_s": 1911
+  },
+  {
+   "inicio": "31:51",
+   "tema": "RL: recolección interactiva de datos y policy gradient",
+   "detalle": "Se destaca que RL alterna entre juntar datos y entrenar, con ejemplos de demostración de teoremas, robótica y RLHF/RLVR.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1911,
+   "fin_s": 2127
+  },
+  {
+   "inicio": "35:27",
+   "tema": "Syllabus y clases de sistemas e impacto social",
+   "detalle": "Se cierra con un resumen del syllabus, una clase de ML systems sobre eficiencia y una posible clase invitada sobre el impacto social de la AI.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2127,
+   "fin_s": 2219
+  }
+ ],
+ "modelo": "sonnet"
+}

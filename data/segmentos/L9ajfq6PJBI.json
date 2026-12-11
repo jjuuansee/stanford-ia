@@ -1,0 +1,105 @@
+{
+ "resumen": "Christopher Potts presenta la séptima parte de su serie sobre análisis de sentimiento supervisado, centrada en la representación de features. Explica feature functions basadas en conteo (bag-of-words y n-gramas), cómo se relacionan con los pesos del modelo en scikit-learn, y qué limitaciones tienen. Después propone features hechas a mano y un enfoque con embeddings como features, que cierra con una implementación con GloVe.",
+ "temas": [
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "feature function vs features",
+  "bag-of-words",
+  "n-gramas",
+  "sparsity de la representación",
+  "marcado de negación (_NEG)",
+  "DictVectorizer",
+  "pesos por clase (coef_) en regresión logística",
+  "features de longitud y ratio de palabras positivas/negativas",
+  "selección de features y chi-square",
+  "evaluación holística por perturbación de features",
+  "embeddings como features (GloVe)",
+  "promedio de vectores como representación del ejemplo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: objetivos de la representación de features",
+   "detalle": "Se presentan los dos objetivos de la clase: explorar ideas de features para sentimiento y repasar conceptos técnicos centrales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Bag-of-words, n-gramas y marcado de negación",
+   "detalle": "Se generaliza el modelo de unigramas a bigramas y trigramas, se explica el dependencia del tokenizador y el marcado _NEG, y se señalan la alta dimensionalidad y dispersión de estas representaciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 35,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Feature functions vs features con scikit-learn",
+   "detalle": "Con un ejemplo en notebook (CountVectorizer-like, DictVectorizer, regresión logística) se muestra que la feature function es una fábrica y que el modelo aprende pesos por par clase-feature.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 160,
+   "fin_s": 381
+  },
+  {
+   "inicio": "06:21",
+   "tema": "Features hechas a mano: léxicos, scope, longitud y ratios",
+   "detalle": "Se proponen features con lexicones, marcado de scope para adverbios modales, features de longitud y un ratio de palabras positivas y negativas, que el modelo debe interpretar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 381,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Lenguaje no literal: ironía, hipérbole y sarcasmo",
+   "detalle": "Se discuten ejemplos como 'Not exactly a masterpiece' o 'Like 50 hours long' y por qué capturar estas sutilezas es difícil aunque ciertas features ad hoc puedan ayudar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 505,
+   "fin_s": 567
+  },
+  {
+   "inicio": "09:27",
+   "tema": "Selección de features y sus trampas con chi-square",
+   "detalle": "Se advierte que evaluar features de forma individual, por ejemplo con chi-square, puede engañar por las correlaciones entre ellas, y se muestra un caso idealizado donde eso ocurre.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 567,
+   "fin_s": 693
+  },
+  {
+   "inicio": "11:33",
+   "tema": "Evaluación holística de features",
+   "detalle": "Se propone comparar modelos completos con features quitadas o perturbadas, más confiable aunque costoso, y se aclara que los métodos simples pueden no ser óptimos para el problema planteado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 693,
+   "fin_s": 754
+  },
+  {
+   "inicio": "12:34",
+   "tema": "Representaciones distribuidas: embeddings como features",
+   "detalle": "Cada token se reemplaza por su vector de embedding (GloVe, BERT estático u otros), y se combinan con promedio o suma para obtener un vector de largo fijo que alimenta al clasificador.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 754,
+   "fin_s": 849
+  },
+  {
+   "inicio": "14:09",
+   "tema": "Implementación con GloVe y sst_experiment",
+   "detalle": "Se usa GloVe de 300 dimensiones con regresión logística, se configura vectorized=False porque los ejemplos ya son vectores, y se comenta que estos modelos compactos rinden bien.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 849,
+   "fin_s": 912
+  },
+  {
+   "inicio": "15:12",
+   "tema": "Cierre y transición hacia redes recurrentes",
+   "detalle": "Se plantea que este enfoque es un paso previo a las RNN, que generalizan el promedio aprendiendo una función de combinación para los vectores de tokens.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 912,
+   "fin_s": 944
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

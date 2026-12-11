@@ -1,0 +1,119 @@
+{
+ "resumen": "El video explica cómo escalar Graph Neural Networks simplificando la GCN: se elimina la no-linealidad, lo que permite precalcular los features agregados sobre la vecindad del grafo y entrenar solo una matriz de pesos con mini-batches de nodos aleatorios. Se analiza el costo en expresividad y por qué el modelo igual funciona bien en muchos benchmarks gracias a la homofilia.",
+ "temas": [
+  "Grafos y GNNs",
+  "Sistemas, GPUs y eficiencia",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Graph Convolutional Network (GCN)",
+  "Simplified GCN (SGC)",
+  "Matriz de adyacencia con self-loops",
+  "Normalización con matriz de grado D^-1",
+  "Precómputo de A~^k X",
+  "Mini-batch de nodos aleatorios",
+  "Expresividad y no-linealidad",
+  "Test de Weisfeiler-Lehman",
+  "Homofilia en grafos",
+  "Cluster-GCN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: simplificar GNNs para escalar",
+   "detalle": "Se presenta la idea de escalar GNNs reduciendo su arquitectura como un enfoque ortogonal a los anteriores, y el trade-off con el espíritu del deep learning.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Quitar la no-linealidad y su costo en expresividad",
+   "detalle": "Se plantea que eliminar el ReLU de la GCN mantiene buen rendimiento en benchmarks, a costa de menor poder expresivo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 37,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Repaso de la GCN por capas",
+   "detalle": "Se describe la actualización de embeddings por capas: promedio de vecinos con self-loop, transformación lineal y no-linealidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 100,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Forma matricial de la GCN con matriz de grado",
+   "detalle": "Se escribe la agregación de vecinos como producto matricial usando la matriz de adyacencia, la matriz de grado y su inversa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 131,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Simplificación: quitar ReLU y desplegar la recursión",
+   "detalle": "Se elimina la no-linealidad de la ecuación matricial y se desenrolla la recursión de K capas hasta obtener A~^K X W.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 325,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Interpretación de A^k como caminos y vecindades",
+   "detalle": "Se explica que potenciar la matriz de adyacencia cuenta caminos y conecta el nodo con vecinos de k saltos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 450,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Precómputo de features y embeddings lineales por nodo",
+   "detalle": "Se muestra que A~^k X no tiene parámetros, puede calcularse en CPU antes del entrenamiento, y que el embedding de cada nodo depende solo de su fila.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 482,
+   "fin_s": 643
+  },
+  {
+   "inicio": "10:43",
+   "tema": "Resumen del SGC en dos pasos",
+   "detalle": "Se resume el método: un preprocesamiento único de la matriz X~ y un entrenamiento con mini-batches donde solo se aprende W.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 643,
+   "fin_s": 767
+  },
+  {
+   "inicio": "12:47",
+   "tema": "Ventajas frente a Cluster-GCN: muestreo aleatorio",
+   "detalle": "Se comparan la simplicidad y estabilidad del muestreo aleatorio de nodos y la menor varianza de los gradientes frente a Cluster-GCN.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 767,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "Pérdida de expresividad y teoría de WL",
+   "detalle": "Se explica que sin no-linealidad se pierden los resultados de computation graphs, el test de Weisfeiler-Lehman y el mapeo inyectivo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 829,
+   "fin_s": 862
+  },
+  {
+   "inicio": "14:22",
+   "tema": "Homofilia: por qué el SGC funciona igual",
+   "detalle": "Se define la homofilia como la tendencia de nodos conectados a compartir etiquetas y features, y cómo eso favorece el promedio de features.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 862,
+   "fin_s": 1019
+  },
+  {
+   "inicio": "16:59",
+   "tema": "Cuándo falla el SGC y cierre",
+   "detalle": "Se explica que el modelo falla sin homofilia, que no se sabe de antemano, y que los benchmarks actuales son fáciles para este método.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1019,
+   "fin_s": 1120
+  }
+ ],
+ "modelo": "haiku"
+}

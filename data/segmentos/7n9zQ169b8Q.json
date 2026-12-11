@@ -1,0 +1,97 @@
+{
+ "resumen": "Christopher Potts presenta los RNN classifiers como el primer paso hacia el deep learning en análisis de sentimientos. Explica la estructura del modelo (embeddings, matrices de pesos recurrentes y clasificador softmax sobre el estado final), compara la idea con las representaciones distribuidas, menciona las limitaciones de las RNN simples frente a las LSTM y muestra cómo entrenarlas con el código del curso.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "RNN classifier",
+  "Estado oculto (hidden state)",
+  "Matrices de pesos wxh y whh",
+  "Clasificador softmax sobre el estado final",
+  "Embeddings y GloVe",
+  "Representaciones distribuidas (suma o promedio)",
+  "Backpropagation a través del tiempo",
+  "LSTM",
+  "Early stopping",
+  "Fine-tuning de modelos contextuales como BERT",
+  "vectorize=False",
+  "sst.experiment"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a los RNN classifiers en la serie",
+   "detalle": "Potts ubica el video como la última parte de la serie sobre análisis de sentimientos supervisado y presenta el modelo como el primer paso al deep learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Embeddings, pesos recurrentes y estado oculto",
+   "detalle": "Se describe cómo cada token se busca en el espacio de embeddings y cómo las matrices wxh y whh combinan la entrada con el estado oculto en cada paso temporal.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 35,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Clasificador softmax sobre el estado final",
+   "detalle": "El estado oculto final se usa como entrada de un clasificador softmax estándar, y se mencionan extensiones como la ejecución bidireccional.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 98,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Recursos de implementación y ruta de estudio",
+   "detalle": "Potts recomienda estudiar la implementación de referencia en NumPy incluida en el código del curso para entender el cómputo secuencial y la propagación del error.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 129,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Relación con representaciones distribuidas",
+   "detalle": "Se compara la suma o el promedio de embeddings con la RNN, que aprende una forma de combinación mucho más general y ajustada al problema.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 194,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Preparación de datos y entrada como listas de vectores",
+   "detalle": "Se explica que la entrada de la RNN es una lista de vectores obtenidos de un espacio de embeddings fijo, y que con modelos contextuales como BERT esos vectores podrían obtenerse directamente de los tokens.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 256,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Limitaciones de las RNN simples y LSTM",
+   "detalle": "Las RNN vanilla rinden mal en secuencias largas porque la señal de error se pierde o distorsiona, y las celdas LSTM controlan el flujo de información para mitigar ese problema.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 349,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Código con sst: GloVe y configuración del modelo",
+   "detalle": "Se muestra cómo definir la función de features con secuencias de tokens en minúscula, cargar embeddings GloVe de 50 dimensiones y configurar el Torch RNN classifier.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 411,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Early stopping y experimentos con vectorize=False",
+   "detalle": "Se explica el uso de early stopping para optimizar el entrenamiento y que, en deep learning, hay que desactivar vectorize porque el modelo procesa las secuencias directamente en lugar de usar un DictVectorizer.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 505,
+   "fin_s": 559
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

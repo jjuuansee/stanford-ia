@@ -1,0 +1,153 @@
+{
+ "resumen": "Garry Tan y Diana Hu, de Y Combinator, presentan en CS153 (Stanford) cómo construir una empresa AI native, con agentes de código, skills en markdown y memoria persistente. Explican que los equipos pequeños pueden lograr crecimientos antes imposibles si rediseñan la operación como un sistema de loop cerrado con evals y criterio humano.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "Agentes de código",
+  "Skills en markdown como runbooks",
+  "Resolver (enrutamiento de instrucciones)",
+  "Skillify y pruebas de skills",
+  "Evals con LLM as judge",
+  "Memoria en tres capas (G brain)",
+  "Sistemas de loop cerrado vs. abierto",
+  "Rol del DRI y del AI founder",
+  "Taste como ventaja durable",
+  "Forward deployed engineer",
+  "Estandarización (SAFE de YC)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y contexto histórico de CS153",
+   "detalle": "Los anfitriones repasan el linaje de clases de startups en Stanford y por qué el regreso de Garry Tan es significativo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Estandarización: del SAFE al estándar de compute",
+   "detalle": "Se compara la estandarización de la electricidad y del capital de riesgo con la futura estandarización del compute, a partir del SAFE de YC.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 132,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Garry Tan y la nueva capa cognitiva",
+   "detalle": "Tan presenta su trayectoria y sostiene que la nueva generación construirá la capa cognitiva de la sociedad, con los agentes como base.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 443,
+   "fin_s": 629
+  },
+  {
+   "inicio": "10:29",
+   "tema": "Gstack y productividad con agentes de código",
+   "detalle": "Tan cuenta cómo pasó de un equipo de 10 personas a un flujo con Claude Code, y discute por qué las líneas de código son una métrica engañosa si hay tests.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 629,
+   "fin_s": 1001
+  },
+  {
+   "inicio": "16:41",
+   "tema": "Boil the ocean y las expectativas sobre agentes",
+   "detalle": "Se argumenta que un operador con agentes puede hacer el trabajo de cientos de personas, y que los modelos subestiman los plazos reales.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1001,
+   "fin_s": 1096
+  },
+  {
+   "inicio": "18:16",
+   "tema": "Código determinístico vs. espacio latente",
+   "detalle": "Se explica cuándo conviene resolver algo con código tradicional y cuándo delegarlo al LLM, usando el ejemplo de armar mesas en eventos grandes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1096,
+   "fin_s": 1192
+  },
+  {
+   "inicio": "19:52",
+   "tema": "Skills como runbooks y resolvers",
+   "detalle": "Una skill se define como un runbook que puede invocar código, y el resolver carga instrucciones solo cuando hacen falta para no saturar el contexto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1192,
+   "fin_s": 1473
+  },
+  {
+   "inicio": "24:33",
+   "tema": "Skillify: pruebas completas de una skill",
+   "detalle": "Se detalla el proceso para convertir un flujo en skill: unit tests, evals de LLM, integration tests y verificación de triggers.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1473,
+   "fin_s": 1628
+  },
+  {
+   "inicio": "27:08",
+   "tema": "G brain: sistema de memoria de tres capas",
+   "detalle": "Tan describe una base de conocimiento que combina grep, búsqueda vectorial con RRF, backlinks y un grafo, con planes de agregar epistemología.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1628,
+   "fin_s": 1817
+  },
+  {
+   "inicio": "30:17",
+   "tema": "Analogía entre skills, resolvers y organizaciones",
+   "detalle": "Las skills se comparan con empleados, el resolver con el organigrama y los checks de compliance con las evaluaciones de desempeño.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1817,
+   "fin_s": 1912
+  },
+  {
+   "inicio": "31:52",
+   "tema": "Empresa AI native como sistema de loop cerrado",
+   "detalle": "Diana Hu contrasta la toma de decisiones en loop abierto con un sistema cerrado donde agentes leen todos los artefactos de la empresa y corrigen errores.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1912,
+   "fin_s": 2131
+  },
+  {
+   "inicio": "35:31",
+   "tema": "Roles en la empresa: IC, DRI y AI founder",
+   "detalle": "La organización se aplana: todos construyen, el DRI orquesta resultados y el AI founder se mantiene en la frontera de las herramientas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2131,
+   "fin_s": 2258
+  },
+  {
+   "inicio": "37:38",
+   "tema": "Taste y evaluación con humano en el loop",
+   "detalle": "Se sostiene que el gusto para distinguir lo bueno de lo malo no se delega, y que los benchmarks genéricos no alcanzan para evaluar productos reales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2258,
+   "fin_s": 2412
+  },
+  {
+   "inicio": "40:12",
+   "tema": "Evals cross-modal y captura de trazas",
+   "detalle": "Se describe un flujo donde varios modelos evalúan entradas y salidas, las fallas se convierten en evals y se reproducen para mejorar los prompts.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2412,
+   "fin_s": 2537
+  },
+  {
+   "inicio": "42:17",
+   "tema": "Startups con forward deployed engineers y wedge",
+   "detalle": "Se muestran ejemplos de empresas que crecieron rápido al elegir un flujo doloroso, integrarse con el cliente y automatizarlo con agentes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2537,
+   "fin_s": 2783
+  },
+  {
+   "inicio": "46:23",
+   "tema": "Crecimiento de YC y cierre de la charla",
+   "detalle": "Se comparten métricas de crecimiento semanal de las últimas cohortes y se cierra con la idea de un laboratorio de una sola persona.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2783,
+   "fin_s": 2835
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

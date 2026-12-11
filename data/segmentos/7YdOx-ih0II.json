@@ -1,0 +1,138 @@
+{
+ "resumen": "Cierre de la unidad de control adaptativo (MRAC vs MIAC) y arranque del bloque de aprendizaje basado en datos: se presentan imitation learning (behavior cloning e inverse RL) y reinforcement learning, con su notación, MDPs, value functions y una taxonomía de algoritmos. La idea central es que IL y RL no son alternativas sino etapas complementarias de los pipelines modernos de autonomía y LLMs.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Fundamentos de ML",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "model reference adaptive control (MRAC)",
+  "model identification adaptive control (MIAC)",
+  "certainty equivalence",
+  "behavior cloning",
+  "inverse reinforcement learning",
+  "covariate shift",
+  "Markov decision process",
+  "value function y Q function",
+  "model-free vs model-based",
+  "policy optimization vs value-based",
+  "sample efficiency y estabilidad",
+  "pipeline pre-training, SFT y RL"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap: system ID y MRAC",
+   "detalle": "Se repasa la motivación del control basado en aprendizaje, system identification como regresión y MRAC con análisis de estabilidad de Lyapunov, incluyendo el tema de identifiabilidad y persistent excitation.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "MIAC y comparación con MRAC",
+   "detalle": "Se presenta el control adaptativo por identificación de modelo, la distinción entre certainty equivalent y enfoque cautious, y los trade-offs de flexibilidad versus garantías de estabilidad frente a MRAC.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 322,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Por qué IL y RL importan hoy",
+   "detalle": "Se motiva el pasaje a métodos end-to-end en robótica, conducción autónoma (Alpamayo) y alineación de LLMs y VLMs, todos entrenados con imitation learning o RL.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 543,
+   "fin_s": 672
+  },
+  {
+   "inicio": "11:12",
+   "tema": "Aprender de demostraciones vs prueba y error",
+   "detalle": "Se contrasta el enfoque clásico basado en modelos con el planteo de aprender el mapeo estado-acción, ya sea con un teacher (IL) o con una señal de reward (RL), y se discute la limitación de IL por la calidad del experto.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 672,
+   "fin_s": 1086
+  },
+  {
+   "inicio": "18:06",
+   "tema": "Supervised learning y maximum likelihood",
+   "detalle": "Se fija la notación de aprendizaje supervisado, el ajuste por mínimos cuadrados y su equivalente como maximum likelihood y negative log likelihood.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1086,
+   "fin_s": 1401
+  },
+  {
+   "inicio": "23:21",
+   "tema": "Imitation learning: BC e inverse RL",
+   "detalle": "Se define imitation learning como transferencia de habilidades de un experto, con dos familias: behavior cloning (aprender la policy) e inverse RL (aprender el reward), con ejemplos de navegación y manejo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1401,
+   "fin_s": 1751
+  },
+  {
+   "inicio": "29:11",
+   "tema": "Behavior cloning y sus problemas",
+   "detalle": "Se muestra el ejemplo histórico del vehículo de CMU y por qué BC difiere del supervised learning: errores que se acumulan, constraints físicos, covariate shift y costo de los datos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1751,
+   "fin_s": 2170
+  },
+  {
+   "inicio": "36:10",
+   "tema": "Inverse RL y generalización",
+   "detalle": "Con el ejemplo del robot de almacén se explica que recuperar el reward puede generalizar mejor que copiar trayectorias cuando cambia el entorno.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2170,
+   "fin_s": 2296
+  },
+  {
+   "inicio": "38:16",
+   "tema": "El lazo de RL y su terminología",
+   "detalle": "Se introduce la interacción agente-entorno, las trayectorias, y los conceptos de policy, environment, reward, value function y modelo, junto con la distinción model-free vs model-based.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2296,
+   "fin_s": 2748
+  },
+  {
+   "inicio": "45:48",
+   "tema": "Por qué usar RL y en qué difiere",
+   "detalle": "Se destaca que RL descubre soluciones nuevas (Atari, AlphaGo move 37) y domina la locomoción de robots, y se lo diferencia del supervised learning por falta de supervisión, rewards demorados, credit assignment y datos no IID.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2748,
+   "fin_s": 3174
+  },
+  {
+   "inicio": "52:54",
+   "tema": "Formalismo MDP y objetivo de RL",
+   "detalle": "Se define el MDP (estados, acciones, dinámica, reward, discount factor), la distribución de trayectorias y el objetivo de maximizar el reward descontado esperado, con ejemplos de ajedrez y cuadrúpedo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3174,
+   "fin_s": 3556
+  },
+  {
+   "inicio": "59:16",
+   "tema": "Value functions, Q function y óptimos",
+   "detalle": "Se presentan la state value function y la Q function, por qué Q es práctica para elegir acciones mediante argmax, y el concepto de value functions óptimas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3556,
+   "fin_s": 3932
+  },
+  {
+   "inicio": "1:05:32",
+   "tema": "Taxonomía de algoritmos de RL y trade-offs",
+   "detalle": "Se clasifican los algoritmos en model-free (policy optimization, value-based) y model-based, y se discuten sample efficiency, estabilidad, on/off policy y qué es más fácil de representar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3932,
+   "fin_s": 4285
+  },
+  {
+   "inicio": "1:11:25",
+   "tema": "IL y RL como etapas complementarias",
+   "detalle": "Se concluye que los pipelines de frontera combinan pre-training, SFT (imitation) y RL, tomando como ejemplo Alpamayo R1 de NVIDIA.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4285,
+   "fin_s": 4422
+  }
+ ],
+ "modelo": "sonnet"
+}

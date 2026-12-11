@@ -1,0 +1,160 @@
+{
+ "resumen": "Charla de Stanford sobre el diseño de un procesador de deep learning de escala petaflop en un solo chip, con 8 y 16 bits y un TDP cercano a 300 W. El expositor explica que el cuello de botella no es el cómputo sino el movimiento de datos, y presenta soluciones como arquitectura dataflow, memoria embebida, apilado 3D inalámbrico, lógica asíncrona y gestión térmica. Cierra con comparaciones contra GPUs, TPU y aceleradores con HBM, y con preguntas del público.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "petaflop en 8 y 16 bits",
+  "movimiento de datos vs. cómputo",
+  "Dennard scaling",
+  "ley de Moore",
+  "arquitectura dataflow",
+  "memoria tensor-nativa",
+  "red de flyover entre unidades",
+  "lógica asíncrona (QDI)",
+  "apilado 3D con enlace inalámbrico",
+  "gestión térmica de hotspots",
+  "HBM y memoria off-die",
+  "compilador de grafos computacionales (ONNX)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del chip y cargas de deep learning",
+   "detalle": "Se aclara que el petaflop es de 8 y 16 bits y no de doble precisión, y se describe el tipo de carga (mucho movimiento de datos para CNN y LSTM) que se quiere acelerar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Objetivo de un petaflop en 300 W",
+   "detalle": "Se plantea la meta de llevar un petaflop real, medible en redes reales y no solo en el pico teórico, dentro de un TDP similar al de una Volta.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 136,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Ley de Moore y fin del Dennard scaling",
+   "detalle": "Se discute si Moore sigue vigente y cómo el Dennard scaling dejó de cumplirse desde el nodo de 28 nm, lo que limita la potencia disponible por transistor.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 198,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Costo energético del acceso a memoria",
+   "detalle": "Se comparan los costos de energía del cómputo, del acceso a memoria de alto ancho de banda y del movimiento de datos dentro del chip, señalando que mover datos cuesta más que operar sobre ellos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 322,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Arquitectura dataflow y memoria tensor-nativa",
+   "detalle": "Se explica por qué el modelo de computational graph encaja con arquitecturas dataflow, cómo se reutilizan datos en convoluciones y por qué el acceso por tensores reduce ancho de banda y potencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 574,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Unidad DLE, mapeo de capas y redes flyover",
+   "detalle": "Se describe la unidad DLE con su memoria local, el mapeo de una capa por unidad, la grilla de interconexión con redes flyover para skip connections y la programación estática tipo CGRA.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 760,
+   "fin_s": 1073
+  },
+  {
+   "inicio": "17:53",
+   "tema": "Lógica asíncrona frente al reloj global",
+   "detalle": "Se presenta la lógica asíncrona como alternativa a un clock global, con su overhead histórico de 2x y el diseño QDI usado, con un costo estimado de 10% en la ALU de 4 bits.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1073,
+   "fin_s": 1355
+  },
+  {
+   "inicio": "22:35",
+   "tema": "Memoria embebida de nueva tecnología sin cambios de proceso",
+   "detalle": "Se explica la celda de memoria que reemplaza al SRAM, con densidad de 5x a 10x y menos fuga, y las restricciones de no usar materiales nuevos ni modificar el proceso de fabricación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1355,
+   "fin_s": 1509
+  },
+  {
+   "inicio": "25:09",
+   "tema": "Apilado 3D con enlace inalámbrico frente a TSV",
+   "detalle": "Se compara el enlace inalámbrico inductivo con los TSV en ancho de banda por área, consumo por bit y necesidad de protección ESD, y se discuten el crosstalk y las limitaciones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1509,
+   "fin_s": 1831
+  },
+  {
+   "inicio": "30:31",
+   "tema": "Gestión térmica del apilado 3D",
+   "detalle": "Se analiza el problema de hotspots en las regiones de cómputo y se propone apilar solo memoria sobre memoria y activar regiones por multiplexado térmico, programado por el compilador.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1831,
+   "fin_s": 2144
+  },
+  {
+   "inicio": "35:44",
+   "tema": "Comparación con aceleradores con HBM fuera del chip",
+   "detalle": "Se critica el uso de memoria off-die con HBM por costo energético, la interconexión all-to-all y el límite de unos 300 a 600 MB en chip, comparado con los 0,5 GB a 8 GB propuestos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2144,
+   "fin_s": 2397
+  },
+  {
+   "inicio": "39:57",
+   "tema": "Comparación con TPU v1 y v2",
+   "detalle": "Se analiza la memoria unificada de la TPU v1, su ancho de banda agregado y los arreglos sistólicos fijos, que tienen poca programabilidad frente al enfoque propuesto.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2397,
+   "fin_s": 2550
+  },
+  {
+   "inicio": "42:30",
+   "tema": "Enfoques analógicos y sus problemas",
+   "detalle": "Se explican los límites de la computación analógica: sensibilidad a baja precisión, problemas de endurance y escalado en flash, y la necesidad de volver a digital para mover datos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2550,
+   "fin_s": 2738
+  },
+  {
+   "inicio": "45:38",
+   "tema": "Compilador y grafos computacionales (ONNX)",
+   "detalle": "Se describe la integración con frameworks mediante ONNX y un compilador de grafos, con la idea de que el usuario no note cambios en su código TensorFlow o PyTorch.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2738,
+   "fin_s": 2956
+  },
+  {
+   "inicio": "49:16",
+   "tema": "Control flow y operaciones personalizadas",
+   "detalle": "Se explica que el control flow complejo y las capas personalizadas o llamadas a librerías dificultan la compilación y reducen el rendimiento, mientras que CNN, RNN y transformers encajan bien.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2956,
+   "fin_s": 3018
+  },
+  {
+   "inicio": "50:18",
+   "tema": "Rendimiento según tamaño de capa y matrices",
+   "detalle": "Se responde sobre la caída de rendimiento al usar matrix-vector frente a matrix-matrix y cómo el rendimiento depende más de los sistemas de memoria que del cómputo en sí.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3018,
+   "fin_s": 3300
+  },
+  {
+   "inicio": "55:00",
+   "tema": "Debate sobre el término tensor y cierre con cronograma",
+   "detalle": "Se discute con el público si los tensores son realmente tensores y se cierra con el plan de fabricación: MPW, muestras de ingeniería y los nodos de 28 nm y FinFET.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3300,
+   "fin_s": 3404
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

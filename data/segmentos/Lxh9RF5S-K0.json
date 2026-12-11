@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS329A sobre cómo los agentes de IA aprenden de feedback mediante tools y código. Se cubren tres papers: ReAct (combinar razonamiento y acciones con tool calls), RLEF (RL con execution feedback para generar código) y Constitutional AI (feedback generado por el propio modelo a partir de principios escritos por humanos). Incluye discusiones en clase sobre ruido en el entorno, límites del feedback binario y escalado a codebases grandes.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "ReAct",
+  "tool calling",
+  "grounding",
+  "hallucination",
+  "execution feedback",
+  "RLEF",
+  "PPO",
+  "public vs private tests",
+  "Constitutional AI",
+  "RLAIF",
+  "preference model",
+  "Pareto frontier helpfulness/harmlessness"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y mapa de los tres papers",
+   "detalle": "Se presenta la clase: ReAct, RLEF y Constitutional AI como tres formas de autoaprendizaje que difieren en la fuente del feedback.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "ReAct: motivación y combinación razonar-actuar",
+   "detalle": "El loop humano de pensar, actuar y observar se traslada a los LLMs, que sin grounding alucinan y no conocen el entorno.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 101,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Chain of thought vs acciones: cómo funciona ReAct",
+   "detalle": "ReAct combina razonamiento y tool calls mediante prompting, con trazas interpretables y acciones válidas restringidas como en una clasificación.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 229,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Ejemplo HotpotQA y thinking modes actuales",
+   "detalle": "Se recorre el ejemplo del Apple remote con pensamiento, búsqueda y observación intercalados, y se nota que los modelos modernos ya lo internalizan.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 545,
+   "fin_s": 735
+  },
+  {
+   "inicio": "12:15",
+   "tema": "Preguntas: cuándo buscar y resultados contradictorios",
+   "detalle": "Se discute si el modelo sabe lo que sabe (calibración), el intercalado thought/act y cómo manejar búsquedas inconsistentes con majority voting.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 735,
+   "fin_s": 1048
+  },
+  {
+   "inicio": "17:28",
+   "tema": "Resultados de ReAct en QA, fact-checking y WebShop",
+   "detalle": "ReAct reduce hallucinations y mejora en FEVER y WebShop frente a imitation learning, aunque queda lejos de expertos humanos y tiene limitaciones de costo y contexto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1048,
+   "fin_s": 1360
+  },
+  {
+   "inicio": "22:40",
+   "tema": "Discusión: feedback ruidoso y otros mecanismos cognitivos",
+   "detalle": "Los alumnos proponen reflexión, backtracking, confianza por repetición, descomposición de tareas, memoria, overthinking y delegar subtareas entre modelos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1360,
+   "fin_s": 1643
+  },
+  {
+   "inicio": "27:23",
+   "tema": "RLEF: execution feedback para coding agents",
+   "detalle": "Se presenta el framework de RL con PPO donde las acciones son código y la recompensa binaria viene de pasar o no los tests.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1643,
+   "fin_s": 1831
+  },
+  {
+   "inicio": "30:31",
+   "tema": "Tests públicos y privados, token vs turn level",
+   "detalle": "Los tests públicos dan feedback durante la iteración y los privados definen el reward, con policy a nivel token y valor a nivel turno.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1831,
+   "fin_s": 2112
+  },
+  {
+   "inicio": "35:12",
+   "tema": "Resultados de RLEF y preguntas",
+   "detalle": "RLEF mejora el solve rate en CodeContests y las ediciones se vuelven más dirigidas; se debate el reward binario, process vs outcome reward y SFT.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2112,
+   "fin_s": 2621
+  },
+  {
+   "inicio": "43:41",
+   "tema": "Discusión: codebases que no entran en contexto",
+   "detalle": "Se plantean búsqueda iterativa, resúmenes y representaciones tipo grafo, como en Claude Code y SWE-bench.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2621,
+   "fin_s": 2781
+  },
+  {
+   "inicio": "46:21",
+   "tema": "Constitutional AI: principios y etapa supervisada",
+   "detalle": "Se reemplaza el feedback humano por una Constitution de principios con ciclo de crítica y revisión usado para fine-tuning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2781,
+   "fin_s": 3098
+  },
+  {
+   "inicio": "51:38",
+   "tema": "Etapa de RL con AI feedback y preguntas",
+   "detalle": "Un preference model entrenado con la Constitution reemplaza el RLHF humano; se discute actualizar la constitución y continual learning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3098,
+   "fin_s": 3222
+  },
+  {
+   "inicio": "53:42",
+   "tema": "Resultados: frontera helpfulness vs harmlessness",
+   "detalle": "Constitutional RL con Chain of Thought logra la mejor Pareto frontier, y se mencionan trabajos posteriores como RLAIF, self-refine y self-correction.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3222,
+   "fin_s": 3633
+  },
+  {
+   "inicio": "1:00:33",
+   "tema": "Recap de los tres enfoques",
+   "detalle": "Se resume cómo cada paper construye un feedback loop (entorno, tests, principios) para mejorar al modelo más allá de sus datos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3633,
+   "fin_s": 3796
+  },
+  {
+   "inicio": "1:03:16",
+   "tema": "Preguntas finales: agentes, workflows y harmlessness",
+   "detalle": "Se conversa sobre ciencia cognitiva y LLMs, si RL vuelve obsoletos los frameworks tipo ReAct, el formalismo de contexto/acción y restricciones de harmlessness.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3796,
+   "fin_s": 4273
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,136 @@
+{
+ "resumen": "Clase de Stanford CS224R que cierra offline RL (IQL y Conservative Q-learning) y arranca con reward learning. Se explica por qué especificar recompensas es difícil y se ven dos enfoques: clasificadores de ejemplos de objetivo (con entrenamiento adversarial, tipo GAN) y aprendizaje desde preferencias humanas o de IA, base del RLHF para language models.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "offline RL",
+  "distribution shift",
+  "IQL",
+  "asymmetric loss",
+  "Conservative Q-learning (CQL)",
+  "log-sum-exp",
+  "goal classifier",
+  "GAN",
+  "preferencias por pares",
+  "Bradley-Terry / sigmoid",
+  "reward model",
+  "RLAIF"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de offline RL y distribution shift",
+   "detalle": "Se retoma el problema de aprender una política desde datos fijos y la sobreestimación de Q en acciones fuera del soporte de los datos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "IQL: pérdida asimétrica para V y Q",
+   "detalle": "Se explica por qué IQL usa una pérdida asimétrica para la value function (apuntar a mejores acciones) y L2 para Q (no optimizar por suerte del entorno).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 132,
+   "fin_s": 454
+  },
+  {
+   "inicio": "07:34",
+   "tema": "Conservative Q-learning: penalizar Q fuera de distribución",
+   "detalle": "Se agrega al critic un término que baja los Q values de acciones de una distribución mu y sube los de acciones del dataset, obteniendo un lower bound.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 454,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Preguntas sobre alpha, mu y comparación con BC",
+   "detalle": "Se discuten el rol del hiperparámetro alpha, qué representa mu y por qué CQL puede superar a behavior cloning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 811,
+   "fin_s": 1096
+  },
+  {
+   "inicio": "18:16",
+   "tema": "CQL con log-sum-exp y aplicación en LinkedIn",
+   "detalle": "Con regularización por entropía, mu queda en forma cerrada y el término se vuelve un log-sum-exp; se muestra el caso de notificaciones en LinkedIn.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1096,
+   "fin_s": 1417
+  },
+  {
+   "inicio": "23:37",
+   "tema": "Por qué ser conservador y resumen de offline RL",
+   "detalle": "Se justifica la pesimismo fuera del soporte de datos y se resumen los enfoques que mejoran sobre imitation learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1417,
+   "fin_s": 1479
+  },
+  {
+   "inicio": "24:39",
+   "tema": "Reward learning: por qué las recompensas son difíciles",
+   "detalle": "Se motivan los casos (pouring, chatbots, manejo autónomo) donde no hay reward directo y los proxies o la imitación tienen límites.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1479,
+   "fin_s": 1698
+  },
+  {
+   "inicio": "28:18",
+   "tema": "Clasificadores de éxito y su explotación",
+   "detalle": "Se propone entrenar un clasificador de estados exitosos como reward y se analiza cómo la política puede explotar sus debilidades.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1698,
+   "fin_s": 1887
+  },
+  {
+   "inicio": "31:27",
+   "tema": "Agregar negativos de la política al clasificador",
+   "detalle": "Se presenta el algoritmo iterativo que etiqueta los estados visitados como negativos, con balanceo de datos y regularización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1887,
+   "fin_s": 2400
+  },
+  {
+   "inicio": "40:00",
+   "tema": "Conexión con GANs y resultados en robótica",
+   "detalle": "Se muestra que el esquema es un GAN (clasificador como discriminador, política como generador) y un ejemplo robótico que sube el éxito del 26% al 62%.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2400,
+   "fin_s": 2718
+  },
+  {
+   "inicio": "45:18",
+   "tema": "Aprender rewards desde preferencias por pares",
+   "detalle": "Se plantea que comparar trayectorias es más fácil que puntuarlas y se define la probabilidad de preferencia con una sigmoid sobre la diferencia de rewards.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2718,
+   "fin_s": 3238
+  },
+  {
+   "inicio": "53:58",
+   "tema": "Algoritmo de ranking y ejemplos de aplicación",
+   "detalle": "Se describe el muestreo de k trayectorias rankeadas, el entrenamiento por gradiente y ejemplos como el backflip simulado y manejo autónomo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3238,
+   "fin_s": 3460
+  },
+  {
+   "inicio": "57:40",
+   "tema": "Pipeline de LLMs: SFT, reward model y PPO",
+   "detalle": "Se explica el pipeline de pretraining, supervised fine-tuning y RL con un reward model entrenado con preferencias humanas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3460,
+   "fin_s": 3741
+  },
+  {
+   "inicio": "1:02:21",
+   "tema": "RL con feedback de IA y cierre",
+   "detalle": "Se introduce RLAIF, se resumen los enfoques de reward learning y se mencionan otras formas de supervisión y unsupervised RL con goal setting.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3741,
+   "fin_s": 3959
+  }
+ ],
+ "modelo": "sonnet"
+}

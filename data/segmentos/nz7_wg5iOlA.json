@@ -1,0 +1,162 @@
+{
+ "resumen": "Vivek Natarajan, investigador de Health AI en Google, explica por qué los transformers y los modelos de lenguaje encajan con los datos biomédicos, que son secuencias. Repasa el trabajo con Med-PaLM en preguntas médicas y la evaluación humana de sus respuestas, y después recorre aplicaciones en proteínas y genómica como Performer, ProtNLM, DeepConsensus y Enformer.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Transformers y atención",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Transformers en datos biomédicos",
+  "MultiMedQA",
+  "Flan-PaLM y prompting (few-shot, chain of thought)",
+  "Self-consistency para medir incertidumbre",
+  "Instruction prompt tuning",
+  "Med-PaLM",
+  "Evaluación humana de respuestas largas",
+  "Performer: atención lineal con random features",
+  "ProtNLM y anotación de proteínas con T5",
+  "DeepConsensus y pérdida basada en alineamiento",
+  "Enformer y relative position encoding",
+  "Privacidad y federated learning en datos clínicos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del speaker y agenda de la charla",
+   "detalle": "Vivek Natarajan se presenta, cuenta su recorrido desde la informática hasta la medicina con AI y anticipa el plan de la charla.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Por qué los transformers sirven para datos biomédicos",
+   "detalle": "Se muestran ejemplos de secuencias biomédicas como notas clínicas, historias clínicas, proteínas y el genoma humano, y se argumenta que los transformers modelan bien datos multimodales, interacciones de largo alcance y datasets grandes.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 131,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Motivación y el benchmark MultiMedQA",
+   "detalle": "Se justifica usar preguntas y respuestas médicas como tarea y se describe MultiMedQA, que unifica siete datasets de exámenes profesionales, investigación y consultas de consumidores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 387,
+   "fin_s": 793
+  },
+  {
+   "inicio": "13:13",
+   "tema": "Marco de evaluación humana para respuestas largas",
+   "detalle": "Se explica cómo clínicos evalúan las respuestas en 12 ejes como factualidad, razonamiento, daño y sesgo, y cómo usuarios legos evalúan utilidad y accionabilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 793,
+   "fin_s": 856
+  },
+  {
+   "inicio": "14:16",
+   "tema": "Flan-PaLM, prompting y resultados en preguntas de opción múltiple",
+   "detalle": "Se presenta la familia PaLM y Flan-PaLM de 540B parámetros, y se muestra que few-shot, chain of thought y self-consistency mejoran la precisión en MedQA y otros datasets de MCQ.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 856,
+   "fin_s": 1072
+  },
+  {
+   "inicio": "17:52",
+   "tema": "Medir incertidumbre con self-consistency",
+   "detalle": "Se usa el consenso entre varias decodificaciones para que el modelo se abstenga cuando no sabe, y se discuten los umbrales y las limitaciones de ese método.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1072,
+   "fin_s": 1354
+  },
+  {
+   "inicio": "22:34",
+   "tema": "Instruction prompt tuning para alinear el modelo",
+   "detalle": "Se explica que los errores de Flan-PaLM en respuestas largas llevaron a usar instruction prompt tuning, que congela el LLM y aprende pocos vectores de prompt con datos de clínicos, y así se construye Med-PaLM.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1354,
+   "fin_s": 1573
+  },
+  {
+   "inicio": "26:13",
+   "tema": "Comparación de Med-PaLM con Flan-PaLM y clínicos",
+   "detalle": "Se muestran los resultados de evaluación de clínicos en consenso científico, razonamiento, daño y sesgo, donde Med-PaLM mejora mucho y se acerca a los expertos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1573,
+   "fin_s": 1863
+  },
+  {
+   "inicio": "31:03",
+   "tema": "Utilidad para usuarios legos y papel de los LMs clínicos",
+   "detalle": "Se reportan los resultados de utilidad percibida por usuarios legos, se propone traducir el lenguaje médico a un formato entendible y se comparan los modelos clínicos pequeños con los LLM generales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1863,
+   "fin_s": 2112
+  },
+  {
+   "inicio": "35:12",
+   "tema": "Datos clínicos, privacidad y federated learning",
+   "detalle": "En la sesión de preguntas se discute por qué los datasets médicos son chicos, cómo se protege la información personal y si el entrenamiento federado en hospitales es viable.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2112,
+   "fin_s": 2567
+  },
+  {
+   "inicio": "42:47",
+   "tema": "Próximos pasos: retrieval, incertidumbre y alucinaciones",
+   "detalle": "Se plantean como líneas futuras citar fuentes con retrieval, comunicar la incertidumbre mejor y reducir las alucinaciones, y se menciona el interés en la interacción entre modelos pequeños de dominio y LLM generales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2567,
+   "fin_s": 2880
+  },
+  {
+   "inicio": "48:00",
+   "tema": "Performer: atención lineal para secuencias de proteínas",
+   "detalle": "Se explica cómo Performer aproxima el softmax attention con random features para escalar linealmente con la longitud de la secuencia, y se muestra que mantiene la precisión en masked language modeling de proteínas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2880,
+   "fin_s": 3039
+  },
+  {
+   "inicio": "50:39",
+   "tema": "ProtNLM: anotación de proteínas en lenguaje natural",
+   "detalle": "Se describe un T5 entrenado para generar descripciones en texto de proteínas a partir de su secuencia de aminoácidos, con datos de UniProt, lo que permitió anotar 49 millones de proteínas antes sin descripción.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3039,
+   "fin_s": 3197
+  },
+  {
+   "inicio": "53:17",
+   "tema": "DeepConsensus: corrección de lecturas de secuenciación",
+   "detalle": "Se presenta un transformer que corrige errores de las lecturas de PacBio usando los subreads y una pérdida basada en alineamiento, y se menciona su uso en un récord de secuenciación genómica rápida.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3197,
+   "fin_s": 3511
+  },
+  {
+   "inicio": "58:31",
+   "tema": "Enformer: predicción de expresión génica a larga distancia",
+   "detalle": "Se explica cómo Enformer combina CNN con bloques de transformer y relative position encoding para capturar interacciones de hasta 100 kb entre enhancers y promotores, y se muestra que supera a la CNN base.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3511,
+   "fin_s": 3854
+  },
+  {
+   "inicio": "64:14",
+   "tema": "Conclusiones sobre transformers en biomedicina",
+   "detalle": "Se resumen las oportunidades de innovar en datos y evaluación en clínica y en arquitectura en proteínas y genómica, y se destaca que el modelado de interacciones de largo alcance sirve más allá de la biología.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3854,
+   "fin_s": 3915
+  },
+  {
+   "inicio": "65:15",
+   "tema": "Futuro de la IA biomédica y cierre",
+   "detalle": "Se propone unir la ciencia y la medicina en modelos fundacionales biomédicos y se cierra con una discusión sobre qué campo de la IA ganará un Nobel.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3915,
+   "fin_s": 4090
+  }
+ ],
+ "modelo": "haiku"
+}

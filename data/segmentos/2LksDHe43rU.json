@@ -1,0 +1,170 @@
+{
+ "resumen": "Charla de AMD sobre cómo los desafíos del deep learning, desde el fin de la ley de Moore hasta el consumo de memoria y cómputo, se conectan con sus productos de hardware y software. Recorre la evolución de las CNN, técnicas de compresión y precisión reducida, y las arquitecturas Zen (CPU x86) y Vega/Radeon Instinct (GPU), junto con el stack de software abierto ROCm. Cierra con preguntas del público sobre sesgos en reconocimiento facial, diseño de chips y competencia de mercado.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Visión por computadora y CNNs",
+  "Redes neuronales y backpropagation",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Ley de Moore y sus límites",
+  "Costo de tape-out",
+  "HBM (High Bandwidth Memory)",
+  "Empaquetado 3D de memoria",
+  "Redes convolucionales (CNN)",
+  "ImageNet y AlexNet",
+  "Precisión reducida (16 y 8 bits)",
+  "Compresión de redes",
+  "Stochastic gradient descent",
+  "Roofline model",
+  "ROCm y MIOpen",
+  "HIP (portabilidad desde CUDA)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y agenda de la charla",
+   "detalle": "Se presenta el orador de AMD y se explica que la charla será una visión general de los desafíos del deep learning y los productos de la empresa.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Experiencia de usuario y demanda de cómputo",
+   "detalle": "Se plantea que la experiencia de usuario en VR, imagen y video depende de un enorme cómputo, y que el volumen de datos crece muy rápido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 137,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Fin de la ley de Moore y costo de los chips",
+   "detalle": "Se explica que la frecuencia y la densidad de transistores ya no escalan como antes, y que el costo de un tape-out creció a decenas de millones de dólares, lo que da lugar a Moore's Law Plus.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 419,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Memoria HBM y empaquetado tridimensional",
+   "detalle": "Se describe la memoria HBM como una forma de acercar la memoria al procesador para ganar ancho de banda, junto con la discusión sobre apilar chips y su refrigeración.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 636,
+   "fin_s": 891
+  },
+  {
+   "inicio": "14:51",
+   "tema": "Inmersión visual y auge del deep learning",
+   "detalle": "Se muestra cómo crece el número de operaciones por píxel en la visión y se hace un repaso histórico desde las redes de Hinton y LeCun hasta el aprendizaje de los sistemas en la práctica.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 891,
+   "fin_s": 1367
+  },
+  {
+   "inicio": "22:47",
+   "tema": "Por qué funcionan las CNN: jerarquía de features",
+   "detalle": "Se compara la extracción manual de features con redes que aprenden de bordes simples a conceptos de alto nivel, y se muestra el salto de precisión en ImageNet hasta niveles humanos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1367,
+   "fin_s": 1776
+  },
+  {
+   "inicio": "29:36",
+   "tema": "Arquitecturas avanzadas y redes de baja precisión",
+   "detalle": "Se revisan redes cada vez más profundas como ResNet e Inception, técnicas de compresión, redes sparse y la tendencia a usar precisión reducida en los parámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1776,
+   "fin_s": 2030
+  },
+  {
+   "inicio": "33:50",
+   "tema": "Reconocimiento facial y sesgos en los datos",
+   "detalle": "Se discute que el reconocimiento facial falla con personas de piel oscura y con variaciones de pose o iluminación, y que el problema depende de los datasets de entrenamiento.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2030,
+   "fin_s": 2221
+  },
+  {
+   "inicio": "37:01",
+   "tema": "Sistemas híbridos entre el datacenter y el edge",
+   "detalle": "Se describe un modelo en el que la nube entrena y el edge hace inferencia o aprendizaje híbrido, y se presenta la línea Radeon Instinct y el rol de RTG.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2221,
+   "fin_s": 2787
+  },
+  {
+   "inicio": "46:27",
+   "tema": "Stack de software abierto: ROCm y MIOpen",
+   "detalle": "Se presenta ROCm como plataforma abierta de compiladores y herramientas, y MIOpen como capa para frameworks como TensorFlow, Caffe y PyTorch, con bibliotecas matemáticas como BLAS y FFT.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2787,
+   "fin_s": 3006
+  },
+  {
+   "inicio": "50:06",
+   "tema": "HIP: portar código de CUDA a un entorno abierto",
+   "detalle": "Se explica la herramienta HIP, que traduce código CUDA y cuDNN a HCC, y se comentan resultados donde el código convertido llega a correr más rápido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3006,
+   "fin_s": 3380
+  },
+  {
+   "inicio": "56:20",
+   "tema": "Zen: nueva arquitectura x86 con mejora de IPC",
+   "detalle": "Se describe Zen como un diseño x86 nuevo pensado para los límites de Moore, con 40% más IPC, SMT, caché rediseñada y posibilidad de agrupar núcleos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3380,
+   "fin_s": 3604
+  },
+  {
+   "inicio": "60:04",
+   "tema": "Radeon Instinct y hoja de ruta de GPUs",
+   "detalle": "Se presentan las generaciones Polaris, Vega y Navi, la línea MI para machine intelligence y las mejoras de la unidad de cómputo, con HBM2 en Vega.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3604,
+   "fin_s": 3697
+  },
+  {
+   "inicio": "61:37",
+   "tema": "Roofline model y combinación CPU con GPU",
+   "detalle": "Se explica el roofline model, que relaciona el throughput con la intensidad aritmética, y cómo combinar CPUs Zen con una o más GPUs para cargas generales y de deep learning.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3697,
+   "fin_s": 3852
+  },
+  {
+   "inicio": "64:12",
+   "tema": "Entrenamiento frente a inferencia y precisión numérica",
+   "detalle": "Se explica que el entrenamiento con SGD necesita precisión de punto flotante mientras la inferencia tolera menos bits, y se compara el aprendizaje con neuronas biológicas y las LSTM.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3852,
+   "fin_s": 3945
+  },
+  {
+   "inicio": "65:45",
+   "tema": "GPUs de servidor y redes de mil capas",
+   "detalle": "Se aclara que las GPUs de servidor eliminan funciones multimedia, y se estima en alrededor de mil millones los parámetros de las redes más grandes de Google.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3945,
+   "fin_s": 4040
+  },
+  {
+   "inicio": "67:20",
+   "tema": "Diseño de chips, HLS, Vega y costo de fabricación",
+   "detalle": "Se analiza cómo la síntesis de alto nivel y el deep learning ayudan a validar diseños con miles de millones de transistores, y se mencionan el proceso de fabricación de Polaris y Vega.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4040,
+   "fin_s": 4298
+  },
+  {
+   "inicio": "71:38",
+   "tema": "Cuota de mercado y estrategia frente a la competencia",
+   "detalle": "Se responde sobre la cuota de AMD frente a Intel en x86 y sobre el liderazgo de la competencia en deep learning, señalando que el mercado de IA está en sus primeras etapas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4298,
+   "fin_s": 4421
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

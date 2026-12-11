@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CME296 sobre las arquitecturas detrás de los modelos de generación de imágenes. Se recorre la evolución desde la U-Net convolucional hasta el Diffusion Transformer (DiT) y sus variantes multimodales (MM-DiT), cómo se inyectan el timestep y la condición (adaptive layer norm), y finalmente cómo se representan las posiciones (embeddings sinusoidales, RoPE y sus versiones 2D).",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Transformers y atención",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "U-Net",
+  "convolución y receptive field",
+  "skip connections",
+  "sinusoidal timestep embedding",
+  "Diffusion Transformer (DiT)",
+  "adaptive layer norm (adaLN)",
+  "patchify",
+  "cross-attention vs joint attention",
+  "MM-DiT single/double stream",
+  "position embeddings",
+  "RoPE",
+  "axial vs mixed RoPE"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de las clases 1 a 4",
+   "detalle": "Se repasan las losses de DDPM, score matching y flow matching, la representación en latent space con VAE y el classifier free guidance.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Qué debe cumplir el modelo de generación",
+   "detalle": "Se definen inputs (xt, t, condición) y output (velocidad), y la lista de deseos: estructura global, detalles locales, condicionamiento y escalabilidad.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 327,
+   "fin_s": 578
+  },
+  {
+   "inicio": "09:38",
+   "tema": "Convoluciones, receptive field y down-sampling",
+   "detalle": "Se motiva la convolución como inductive bias, se explica el receptive field y la necesidad de pooling y transpose convolution.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 578,
+   "fin_s": 1156
+  },
+  {
+   "inicio": "19:16",
+   "tema": "Arquitectura U-Net y skip connections",
+   "detalle": "Se detalla el encoder de down-sampling, el decoder de up-sampling y las conexiones que copian detalles locales, con preguntas de la audiencia.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1156,
+   "fin_s": 1636
+  },
+  {
+   "inicio": "27:16",
+   "tema": "Representar y inyectar timestep y condición",
+   "detalle": "El timestep se codifica con funciones sinusoidales a distintas frecuencias, la condición con embeddings, y se mencionan métodos de inyección y la línea de tiempo de la U-Net.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1636,
+   "fin_s": 2087
+  },
+  {
+   "inicio": "34:47",
+   "tema": "Limitaciones de la U-Net y self-attention",
+   "detalle": "Se motiva el paso a transformers: la U-Net no captura bien interacciones entre patches lejanos, y se repasa queries, keys y values.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2087,
+   "fin_s": 2439
+  },
+  {
+   "inicio": "40:39",
+   "tema": "Del ViT al Diffusion Transformer",
+   "detalle": "Se toma solo el encoder del transformer, se divide el latent en patches y se discute el trade-off entre tamaño de patch y longitud de secuencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2439,
+   "fin_s": 2640
+  },
+  {
+   "inicio": "44:00",
+   "tema": "Métodos de condicionamiento en DiT y adaLN",
+   "detalle": "Se comparan adaptive layer norm, cross-attention y concatenación, y se muestra con FID que adaLN rinde mejor.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2640,
+   "fin_s": 2867
+  },
+  {
+   "inicio": "47:47",
+   "tema": "Intuición y fórmula de adaptive layer norm",
+   "detalle": "Con el ejemplo del osito marrón se explica cómo scale (gamma), shift (beta) y gate (alpha) modulan las dimensiones según condición y nivel de ruido, y qué es adaLN-Zero.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2867,
+   "fin_s": 3518
+  },
+  {
+   "inicio": "58:38",
+   "tema": "Escalado de DiT: parámetros y FLOPs",
+   "detalle": "Se cierra el bloque DiT y se ve que escalar a la vez el tamaño del transformer y la granularidad de los patches da los mejores resultados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3518,
+   "fin_s": 3743
+  },
+  {
+   "inicio": "1:02:23",
+   "tema": "Ejemplo end-to-end de generación con DiT",
+   "detalle": "Recorrido completo desde z0 en el latent space, patchify, embeddings, bloque DiT, velocidad predicha, pasos de Euler y decodificación con el VAE.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3743,
+   "fin_s": 4357
+  },
+  {
+   "inicio": "1:12:37",
+   "tema": "Limitaciones de adaLN para el texto",
+   "detalle": "Modular todos los tokens igual no permite tratar distinto regiones de la imagen, lo que motiva cross-attention y joint attention.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4357,
+   "fin_s": 4582
+  },
+  {
+   "inicio": "1:16:22",
+   "tema": "Cross-attention vs joint attention y MM-DiT",
+   "detalle": "Con la analogía del pintor y el poeta se explican ambos enfoques y se presenta MM-DiT, con variantes single stream, double stream e híbridas y ejemplos de modelos actuales.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4582,
+   "fin_s": 5137
+  },
+  {
+   "inicio": "1:25:37",
+   "tema": "Position embeddings sinusoidales absolutos",
+   "detalle": "Se analiza la fórmula del transformer original, sus frecuencias altas y bajas, la interpretación del dot product y sus limitaciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5137,
+   "fin_s": 5920
+  },
+  {
+   "inicio": "1:38:40",
+   "tema": "RoPE y su extensión a 2D",
+   "detalle": "Se rotan queries y keys según posición, y se comparan axial RoPE y mixed RoPE para imágenes.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5920,
+   "fin_s": 6180
+  },
+  {
+   "inicio": "1:43:00",
+   "tema": "Posiciones con distintas resoluciones y texto",
+   "detalle": "Se ven coordenadas centradas para resoluciones variables y la posición diagonal para tokens de texto en MM-DiT, además de un cierre sobre el problema abierto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 6180,
+   "fin_s": 6386
+  }
+ ],
+ "modelo": "sonnet"
+}

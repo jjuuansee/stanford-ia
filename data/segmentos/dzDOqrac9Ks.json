@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase presenta los métodos kernel como una forma de manejar la no linealidad en los datos sin perder la simplicidad de la regresión lineal. Muestra cómo un modelo lineal en parámetros sobre features transformadas puede volverse costoso cuando la dimensión crece, y cómo el kernel trick evita calcular esas features explícitamente. Cierra con las condiciones para que un kernel sea válido y con las limitaciones del enfoque frente a las redes neuronales.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "kernel trick",
+  "feature map (phi)",
+  "función kernel",
+  "regresión lineal sobre features",
+  "representación de theta como combinación de features",
+  "complejidad O(np) vs O(n²)",
+  "kernel polinomial",
+  "kernel gaussiano",
+  "matriz kernel",
+  "positive semidefinite (PSD)",
+  "kernelización de algoritmos",
+  "features aprendidas vs handcrafted"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a kernels y no linealidad en datos",
+   "detalle": "Se presenta el problema de ajustar datos no lineales en x con un modelo cúbico que sigue siendo lineal en los parámetros.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Feature map polinomial y regresión lineal sobre features",
+   "detalle": "Se reescribe el modelo cúbico como theta transpuesta por phi(x), de modo que el algoritmo de regresión lineal se aplica sobre el nuevo input.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 133,
+   "fin_s": 459
+  },
+  {
+   "inicio": "07:39",
+   "tema": "Cómo elegir la transformación y terminología de features",
+   "detalle": "Se responden preguntas sobre cómo decidir si conviene usar un feature map y se aclaran los distintos significados de feature, attribute y feature map.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 459,
+   "fin_s": 931
+  },
+  {
+   "inicio": "15:31",
+   "tema": "Costo computacional de features de alta dimensión",
+   "detalle": "Se muestra que el número de monomios crece como d³ y que cada iteración del gradient descent cuesta O(np), lo que vuelve el método lento; se plantea como objetivo acelerar el algoritmo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 931,
+   "fin_s": 1516
+  },
+  {
+   "inicio": "25:16",
+   "tema": "Observación clave: theta como combinación de features",
+   "detalle": "Se demuestra por inducción que, si theta se inicializa en cero, en cada paso theta sigue siendo una combinación lineal de los phi(x_i).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1516,
+   "fin_s": 2107
+  },
+  {
+   "inicio": "35:07",
+   "tema": "Reescritura del algoritmo en términos de beta",
+   "detalle": "Se eliminan los theta del update y se obtiene una regla que actualiza los beta usando solo productos internos entre features, que pueden precalcularse.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2107,
+   "fin_s": 2527
+  },
+  {
+   "inicio": "42:07",
+   "tema": "Grados de libertad e inicialización en cero",
+   "detalle": "Se discute por qué la representación no pierde precisión aunque p sea grande y por qué la equivalencia con beta solo vale si beta se inicializa en cero.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2527,
+   "fin_s": 2846
+  },
+  {
+   "inicio": "47:26",
+   "tema": "Producto interno del kernel polinomial en tiempo O(d)",
+   "detalle": "Se factoriza la suma sobre índices para mostrar que el producto interno de features de grado 3 se calcula como (x·z + ...) sin construir phi explícitamente.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2846,
+   "fin_s": 3292
+  },
+  {
+   "inicio": "54:52",
+   "tema": "Definición de kernel y algoritmo kernelizado",
+   "detalle": "Se define la función kernel como producto interno de features, se escribe el algoritmo completo que usa solo k(x_i, x_j) y se calcula su costo por iteración.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3292,
+   "fin_s": 3848
+  },
+  {
+   "inicio": "64:08",
+   "tema": "Partir del kernel y predicción sin usar phi",
+   "detalle": "Se explica que basta definir k sin conocer phi, y que en test time la predicción usa sum de beta_i k(x_i, x), por lo que también se evita phi.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3848,
+   "fin_s": 4309
+  },
+  {
+   "inicio": "71:49",
+   "tema": "Condición de validez de un kernel: matriz PSD",
+   "detalle": "Se enuncia el teorema que dice que k es válido si y solo si toda matriz kernel construida con puntos de entrenamiento es positive semidefinite.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4309,
+   "fin_s": 4597
+  },
+  {
+   "inicio": "76:37",
+   "tema": "Flujo de trabajo y qué algoritmos son kernelizables",
+   "detalle": "Se describe cómo diseñar y verificar un kernel y se aclara que el kernel trick funciona cuando el algoritmo solo usa productos internos, como en regresión y logística, pero no en todos los casos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4597,
+   "fin_s": 4889
+  },
+  {
+   "inicio": "81:29",
+   "tema": "Otros kernels: polinomial, gaussiano y similitud",
+   "detalle": "Se presentan ejemplos de kernels como (x·z + c)^k y el gaussiano, cuyo feature map puede ser de dimensión infinita, y se interpreta el kernel como una medida de similitud.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4889,
+   "fin_s": 5108
+  },
+  {
+   "inicio": "85:08",
+   "tema": "Limitaciones del kernel method y features aprendidas",
+   "detalle": "Se señalan el costo O(n²) para datasets grandes y la necesidad de diseñar kernels a mano, y se presenta a las redes neuronales como una forma de aprender phi a partir de los datos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5108,
+   "fin_s": 5304
+  }
+ ],
+ "modelo": "haiku"
+}

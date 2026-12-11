@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase de Stanford CME295 sobre cómo se construyen los modelos de razonamiento (reasoning models). Se repasa RLHF/PPO, se define razonamiento y chain of thought, se explican benchmarks y la métrica pass@k, y se presenta el entrenamiento con RL con recompensas verificables usando GRPO y sus variantes (DAPO, Dr. GRPO). Cierra con el pipeline de DeepSeek R1-Zero y R1 y la distillation a modelos más chicos.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Reasoning models",
+  "Chain of thought",
+  "Reasoning tokens y compute budget",
+  "pass@k",
+  "Recompensas verificables",
+  "GRPO",
+  "PPO vs GRPO (value function)",
+  "Sesgo de longitud en GRPO (DAPO, Dr. GRPO)",
+  "DeepSeek R1-Zero y R1",
+  "Rejection sampling",
+  "Distillation de modelos de razonamiento",
+  "Budget forcing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: pre-training, SFT y RLHF",
+   "detalle": "Se recuerdan los tres pasos de entrenamiento, el setup de RL aplicado a LLMs y las variantes PPO-Clip y PPO-KL penalty.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Limitaciones de los LLMs vainilla",
+   "detalle": "Se señalan debilidades como razonamiento limitado, conocimiento estático, falta de acción y dificultad de evaluación, y se plantean los objetivos de la clase.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 513,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Qué es razonar y chain of thought",
+   "detalle": "Se define razonamiento como resolver problemas en múltiples pasos y se explica por qué generar una cadena de pensamiento ayuda al modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 800,
+   "fin_s": 1344
+  },
+  {
+   "inicio": "22:24",
+   "tema": "Línea de tiempo y costo de los reasoning models",
+   "detalle": "Desde o1-preview hasta DeepSeek R1, cómo se reconoce un modelo que piensa en las UIs y por qué se cobran los reasoning tokens.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1344,
+   "fin_s": 1696
+  },
+  {
+   "inicio": "28:16",
+   "tema": "Benchmarks de código y matemática",
+   "detalle": "Se presentan HumanEval, Codeforces, SWE-bench, AIME y GSM8K y cómo se verifica automáticamente la respuesta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1696,
+   "fin_s": 1920
+  },
+  {
+   "inicio": "32:00",
+   "tema": "Métrica pass@k y su derivación",
+   "detalle": "Se deriva el estimador insesgado de pass@k mediante muestreo sin reemplazo y se explica el caso pass@1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1920,
+   "fin_s": 2728
+  },
+  {
+   "inicio": "45:28",
+   "tema": "Temperatura y otras métricas",
+   "detalle": "Se discute cómo la temperatura afecta la diversidad y el pass@k, y se mencionan consensus@k, accuracy y exact match.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2728,
+   "fin_s": 2919
+  },
+  {
+   "inicio": "48:39",
+   "tema": "Entrenar razonamiento con RL y recompensas verificables",
+   "detalle": "Se argumenta por qué SFT no alcanza sin cadenas de razonamiento y cómo usar RL con recompensas de formato y corrección.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2919,
+   "fin_s": 3246
+  },
+  {
+   "inicio": "54:06",
+   "tema": "Controlar el tiempo de pensamiento",
+   "detalle": "Dynamic budget, budget forcing (paper S1), conciencia de context window y pensamiento en espacio continuo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3246,
+   "fin_s": 3499
+  },
+  {
+   "inicio": "58:19",
+   "tema": "GRPO frente a PPO",
+   "detalle": "GRPO calcula la ventaja comparando recompensas dentro de un grupo de completions, sin entrenar una value function.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3499,
+   "fin_s": 4217
+  },
+  {
+   "inicio": "1:10:17",
+   "tema": "Comparación de las funciones de pérdida",
+   "detalle": "Se contrastan los modelos entrenados, el clipping, el término KL y el cálculo de ventajas en GRPO y PPO.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4217,
+   "fin_s": 4580
+  },
+  {
+   "inicio": "1:16:20",
+   "tema": "Crecimiento de longitud y mejoras a GRPO",
+   "detalle": "La normalización por longitud incentiva respuestas malas largas; DAPO y Dr. GRPO la corrigen, y se mencionan ajustes al desvío estándar y epsilons asimétricos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4580,
+   "fin_s": 5358
+  },
+  {
+   "inicio": "1:29:18",
+   "tema": "DeepSeek R1-Zero: solo RL",
+   "detalle": "Se parte de un modelo base sin SFT, con recompensas verificables y de formato, y se observan problemas de legibilidad y mezcla de idiomas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5358,
+   "fin_s": 5743
+  },
+  {
+   "inicio": "1:35:43",
+   "tema": "Pipeline completo de DeepSeek R1",
+   "detalle": "Cold start SFT, RL con recompensa de consistencia de idioma, rejection sampling, SFT mixto y RL final con helpfulness y harmlessness, más resultados.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5743,
+   "fin_s": 6216
+  },
+  {
+   "inicio": "1:43:36",
+   "tema": "Distillation a modelos más chicos",
+   "detalle": "Se distillan las trazas de razonamiento generadas por R1 a modelos pequeños mediante SFT, que resulta más eficiente que aplicar RL directamente.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 6216,
+   "fin_s": 6430
+  }
+ ],
+ "modelo": "sonnet"
+}

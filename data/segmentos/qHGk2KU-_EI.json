@@ -1,0 +1,111 @@
+{
+ "resumen": "La clase explica cómo entrenar un clasificador probabilístico mediante ERM (regularized ERM), usando la cross entropy loss como pérdida y la average negative log-likelihood sobre datos de test como métrica de desempeño. Muestra cómo las funciones softmax y sigmoide convierten las salidas de un predictor lineal en distribuciones de probabilidad, y que la regresión logística ya era, en el fondo, un clasificador probabilístico. Cierra con ejemplos en dos y tres clases (dataset Iris) sobre la incertidumbre de las predicciones.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "ERM probabilístico",
+  "Cross entropy loss",
+  "Negative log-likelihood promedio",
+  "Logistic unembedding (softmax)",
+  "Función sigmoide",
+  "Regresión logística",
+  "Logistic loss",
+  "Regularized ERM",
+  "Incertidumbre de predicción",
+  "Norma de Theta y pendiente de la probabilidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "ERM para clasificación probabilística",
+   "detalle": "Se presenta el clasificador probabilístico G_Theta, que devuelve una distribución sobre el conjunto de targets, y la idea de elegir Theta por ERM o regularized ERM.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Predicciones distribucionales y función de pérdida",
+   "detalle": "Se analiza cómo comparar una distribución predicha p-hat con un target v, lo que exige una pérdida que opere sobre objetos de tipos distintos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 69,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Cross entropy como negative log-likelihood",
+   "detalle": "Se define l_ce como el negative log de la probabilidad que p-hat asigna al target observado, y se muestra que su promedio coincide con la métrica de desempeño que interesa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 167,
+   "fin_s": 534
+  },
+  {
+   "inicio": "08:54",
+   "tema": "Interpretación de la cross entropy como sorpresa",
+   "detalle": "La pérdida es grande cuando el target es poco plausible bajo p-hat y pequeña cuando es probable, lo que se relaciona con conceptos como surprise y perplexity.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 534,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Unembedding de vectores a distribuciones con softmax",
+   "detalle": "Como un predictor lineal produce vectores que no son distribuciones, se introduce el logistic map o soft-argmax, que los convierte en probabilidades válidas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 602,
+   "fin_s": 959
+  },
+  {
+   "inicio": "15:59",
+   "tema": "ERM con unembedding logístico frente al caso determinístico",
+   "detalle": "Se compara el procedimiento ERM de clasificación determinística con el probabilístico, donde el unembedding pasa a estar dentro de la función de pérdida.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 959,
+   "fin_s": 1125
+  },
+  {
+   "inicio": "18:45",
+   "tema": "Cross entropy con softmax equivale a logistic loss",
+   "detalle": "Al simplificar la cross entropy con el unembedding logístico se obtiene la logistic loss, por lo que la regresión logística ya estaba computando probabilidades.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1125,
+   "fin_s": 1417
+  },
+  {
+   "inicio": "23:37",
+   "tema": "Clasificación booleana con función sigmoide",
+   "detalle": "Se usa una sola probabilidad y la función sigmoide para el caso de dos clases, y se verifica que la cross entropy se reduce a la Boolean logistic loss.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1417,
+   "fin_s": 1814
+  },
+  {
+   "inicio": "30:14",
+   "tema": "Ejemplos de incertidumbre y norma de Theta",
+   "detalle": "Se muestran problemas de dos clases con distintos grados de solapamiento, y cómo la norma de Theta controla qué tan rápido cambia la probabilidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1814,
+   "fin_s": 2042
+  },
+  {
+   "inicio": "34:02",
+   "tema": "Clasificación de tres clases en el dataset Iris",
+   "detalle": "Se compara la clasificación determinística con la probabilística en Iris, donde se ve una zona de alta incertidumbre entre las clases que se solapan.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2042,
+   "fin_s": 2139
+  },
+  {
+   "inicio": "35:39",
+   "tema": "Resumen: métrica, ERM y unembedding probabilístico",
+   "detalle": "Se recapitula que la average log-likelihood es la métrica de desempeño, que el ERM con cross entropy es el mismo que el de los métodos deterministas y que la diferencia está en usar sigma para predecir probabilidades en lugar del vecino más cercano.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2139,
+   "fin_s": 2220
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

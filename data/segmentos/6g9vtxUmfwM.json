@@ -1,0 +1,96 @@
+{
+ "resumen": "La clase presenta la clasificación de nodos semi-supervisada, donde algunos nodos de un grafo tienen etiqueta y otros no, y el objetivo es inferir las etiquetas faltantes. Explica por qué las correlaciones de la red (homofilia e influencia social) justifican propagar información por las aristas, y introduce la clasificación colectiva como puerta de entrada a las GNNs.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "clasificación de nodos semi-supervisada",
+  "message passing",
+  "clasificación colectiva",
+  "homofilia",
+  "influencia social",
+  "guilt by association",
+  "supuesto de Markov de primer orden",
+  "clasificador local",
+  "clasificador relacional",
+  "inferencia colectiva iterativa",
+  "belief propagation",
+  "matriz de adyacencia"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Planteo del problema de clasificación de nodos",
+   "detalle": "Se presenta la tarea de asignar etiquetas a nodos de una red parcialmente etiquetada, con el ejemplo de cuentas fraudulentas y confiables.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Clasificación colectiva y correlaciones en redes",
+   "detalle": "Se plantea que los nodos cercanos tienden a compartir etiqueta y que cada nodo puede actualizar su creencia según los vecinos, en analogía con PageRank.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 133,
+   "fin_s": 231
+  },
+  {
+   "inicio": "03:51",
+   "tema": "Homofilia e influencia social",
+   "detalle": "Se explican los dos mecanismos que generan correlación en redes sociales: la homofilia (similares se conectan) y la influencia (las conexiones cambian las características), con ejemplos de una red de secundaria.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 231,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Guilt by association y ejemplo de páginas maliciosas",
+   "detalle": "Se introduce el principio de guilt by association, ilustrado con páginas web maliciosas que se enlazan entre sí para mejorar su ranking.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 453,
+   "fin_s": 578
+  },
+  {
+   "inicio": "09:38",
+   "tema": "Formulación con features, vecinos y matriz A",
+   "detalle": "Se define que la etiqueta de un nodo depende de sus features y de las etiquetas de sus vecinos, y se formaliza el problema con la matriz de adyacencia A y el vector Y.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 578,
+   "fin_s": 706
+  },
+  {
+   "inicio": "11:46",
+   "tema": "Ejemplos de predicción con dependencias relacionales",
+   "detalle": "Se muestran aplicaciones como clasificación de documentos, link prediction, OCR y part-of-speech tagging, donde la etiqueta de un objeto depende de sus vecinos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 706,
+   "fin_s": 770
+  },
+  {
+   "inicio": "12:50",
+   "tema": "Modelo probabilístico y supuesto de Markov",
+   "detalle": "Se establece que la etiqueta de un nodo depende solo de sus vecinos directos (Markov de primer orden) y que la clasificación se hace de forma conjunta e iterativa hasta converger.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 770,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Los tres componentes: local, relacional e inferencia colectiva",
+   "detalle": "Se describen el clasificador local para la etiqueta inicial, el clasificador relacional que usa la información de la red y la inferencia colectiva que propaga creencias hasta estabilizar las predicciones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 866,
+   "fin_s": 1023
+  },
+  {
+   "inicio": "17:03",
+   "tema": "Problema formal y hoja de ruta de las técnicas",
+   "detalle": "Se resume el objetivo de estimar la probabilidad de cada nodo no etiquetado y se anticipan las tres técnicas a ver: relational classification, iterative classification y belief propagation.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1023,
+   "fin_s": 1114
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

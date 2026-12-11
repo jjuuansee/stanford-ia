@@ -1,0 +1,186 @@
+{
+ "resumen": "La clase introduce el aprendizaje supervisado con el ejemplo de predicción de precios de casas y define la hipótesis lineal, la función de costo de mínimos cuadrados y el algoritmo de gradient descent, en sus variantes batch y stochastic. Luego deriva la ecuación normal como solución cerrada de la regresión lineal, usando notación matricial.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Aprendizaje supervisado",
+  "Regresión lineal",
+  "Hipótesis h_theta(x)",
+  "Parámetros theta",
+  "Función de costo J(theta)",
+  "Mínimos cuadrados",
+  "Gradient descent",
+  "Learning rate",
+  "Batch gradient descent",
+  "Stochastic gradient descent",
+  "Ecuación normal",
+  "Matriz de diseño"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al aprendizaje supervisado y regresión",
+   "detalle": "Se presenta el plan de la clase y se explica la diferencia entre regresión y clasificación con el ejemplo de ALVINN.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Ejemplo de precios de casas y flujo de entrenamiento",
+   "detalle": "Se usa un dataset de casas de Portland para mostrar cómo un algoritmo de aprendizaje toma un training set y devuelve una hipótesis.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 132,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Hipótesis lineal con varias features",
+   "detalle": "Se define la hipótesis como función lineal (affine) de las features, incluyendo el término x0 = 1 y el vector de parámetros theta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 261,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Notación de ejemplos, features y parámetros",
+   "detalle": "Se fijan los símbolos m, n, x^(i), y^(i) y la terminología de features, target variable y parámetros.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 514,
+   "fin_s": 771
+  },
+  {
+   "inicio": "12:51",
+   "tema": "Elección de parámetros y función de costo",
+   "detalle": "Se plantea elegir theta para que h(x) se acerque a y, definiendo J(theta) como la suma de errores cuadráticos con el factor 1/2.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 771,
+   "fin_s": 1061
+  },
+  {
+   "inicio": "17:41",
+   "tema": "Intuición visual de gradient descent",
+   "detalle": "Se explica con una superficie de costo y una analogía de bajar una colina dando pasos en la dirección de máxima pendiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1061,
+   "fin_s": 1356
+  },
+  {
+   "inicio": "22:36",
+   "tema": "Regla de actualización y learning rate",
+   "detalle": "Se escribe la actualización theta_j := theta_j - alpha * derivada parcial de J y se introduce el learning rate alpha.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1356,
+   "fin_s": 1611
+  },
+  {
+   "inicio": "26:51",
+   "tema": "Cálculo de la derivada parcial del costo",
+   "detalle": "Se deriva la derivada parcial de J respecto de theta_j para un ejemplo, usando la regla de la cadena, y luego se extiende a todos los ejemplos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1611,
+   "fin_s": 1903
+  },
+  {
+   "inicio": "31:43",
+   "tema": "Batch gradient descent y convexidad del costo",
+   "detalle": "Se presenta el algoritmo batch con la suma sobre los m ejemplos y se explica que J es cuadrática, sin óptimos locales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1903,
+   "fin_s": 2190
+  },
+  {
+   "inicio": "36:30",
+   "tema": "Ajuste del learning rate y visualización de la recta",
+   "detalle": "Se explica cómo probar valores de alpha en escala exponencial y se muestra cómo la recta se ajusta a los datos en cada iteración.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2190,
+   "fin_s": 2348
+  },
+  {
+   "inicio": "39:08",
+   "tema": "Por qué se resta el gradiente",
+   "detalle": "Se responde a una pregunta con el ejemplo de una función cuadrática para mostrar que hay que restar el gradiente para bajar el costo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2348,
+   "fin_s": 2441
+  },
+  {
+   "inicio": "40:41",
+   "tema": "Limitaciones de batch gradient descent con big data",
+   "detalle": "Se explica que batch recorre todo el dataset en cada paso, lo que lo vuelve muy costoso con datasets grandes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2441,
+   "fin_s": 2661
+  },
+  {
+   "inicio": "44:21",
+   "tema": "Stochastic gradient descent: actualización por ejemplo",
+   "detalle": "Se describe SGD, que actualiza theta con el gradiente de un solo ejemplo, y se ilustra su trayectoria ruidosa hacia el mínimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2661,
+   "fin_s": 2855
+  },
+  {
+   "inicio": "47:35",
+   "tema": "SGD en la práctica: learning rate y criterio de parada",
+   "detalle": "Se discuten las oscilaciones de SGD, la conveniencia de bajar el learning rate, mini-batch y cómo monitorear J para detener el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2855,
+   "fin_s": 3149
+  },
+  {
+   "inicio": "52:29",
+   "tema": "Motivación de la ecuación normal",
+   "detalle": "Se presenta la ecuación normal como solución directa, en un solo paso, válida solo para regresión lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3149,
+   "fin_s": 3314
+  },
+  {
+   "inicio": "55:14",
+   "tema": "Notación de derivadas respecto de vectores y matrices",
+   "detalle": "Se define la derivada de una función de vector o de matriz como una matriz con las derivadas parciales de cada elemento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3314,
+   "fin_s": 3709
+  },
+  {
+   "inicio": "1:01:49",
+   "tema": "Traza de matrices y sus propiedades",
+   "detalle": "Se define la traza como suma de la diagonal y se enuncian propiedades como traza(AB)=traza(BA) y la derivada de traza(AB).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3709,
+   "fin_s": 4064
+  },
+  {
+   "inicio": "1:07:44",
+   "tema": "Función de costo en forma matricial",
+   "detalle": "Se construyen la matriz de diseño X y el vector y para expresar J(theta) como un producto matricial de errores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4064,
+   "fin_s": 4397
+  },
+  {
+   "inicio": "1:13:17",
+   "tema": "Derivación de la ecuación normal",
+   "detalle": "Se deriva el gradiente de J, se iguala a cero y se obtiene X^T X theta = X^T y, con theta = (X^T X)^-1 X^T y.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4397,
+   "fin_s": 4631
+  },
+  {
+   "inicio": "1:17:11",
+   "tema": "Preguntas finales sobre inversibilidad y learning rate",
+   "detalle": "Se responde qué pasa si X^T X no es invertible (features redundantes, uso de pseudo-inversa) y cómo elegir el learning rate, y se cierra la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4631,
+   "fin_s": 4697
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

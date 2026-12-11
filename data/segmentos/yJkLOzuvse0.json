@@ -1,0 +1,163 @@
+{
+ "resumen": "Lydia Chilton presenta su línea de trabajo en HCI sobre sistemas humano-IA basados en control y confianza. Explica cómo las representaciones compartidas, como los schemas o abstract design patterns, permiten combinar las habilidades complementarias de personas e IA en creatividad, animación y tareas de coordinación. Cierra con ejemplos de sistemas como SchemaMap, LogoMotion y Double Agents, y con una discusión sobre transparencia, confianza y el impacto social de la IA generativa en el arte.",
+ "temas": [
+  "Interacción humano-IA",
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Habilidades complementarias humano-IA",
+  "Abstract design patterns",
+  "Schemas / representaciones de problemas",
+  "Clustering con modelos de razonamiento",
+  "Refinamiento contrastivo",
+  "Animaciones semánticas",
+  "Program repair (autocorrección de código)",
+  "Widgets de edición como control",
+  "Políticas escritas por el usuario",
+  "Simulaciones multiagente",
+  "Transparencia y confianza",
+  "Proactive AI",
+  "Slop y gatekeeping en el arte"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Vibe coding, el cubo de Rubik y la necesidad de personas",
+   "detalle": "Se muestra cómo una IA resuelve un cubo de Rubik solo revirtiendo el mezclado, lo que motiva que la IA necesita personas y que hay que construir confianza en tres ejes.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Complementariedad humano-IA y metáforas visuales",
+   "detalle": "Se argumenta que la IA es buena para generar ideas pero poco original, y se analizan anuncios con metáforas visuales como ejemplo de creatividad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 137,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Abstract design patterns y workflow humano-IA",
+   "detalle": "Se define el patrón de diseño abstracto como restricción profunda que hace creativo un diseño, y se describe un flujo de trabajo donde personas e IA lo aplican juntos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 292,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Sistema de descubrimiento de schemas por clustering e hipótesis",
+   "detalle": "Se explica el loop de clustering, generación de schemas por IA, prueba contra ejemplos y refinamiento, siempre con un humano en el ciclo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 478,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Demo de SchemaMap con abstracts de papers HCI",
+   "detalle": "Se muestra cómo el sistema agrupa abstracts en clusters, infiere dimensiones como motivación, método y hallazgos, y permite al usuario validarlas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 573,
+   "fin_s": 792
+  },
+  {
+   "inicio": "13:12",
+   "tema": "Aplicación de schemas, refinamiento contrastivo y comparación con o1 Pro",
+   "detalle": "Se describe cómo se generan abstracts desde el schema y se comparan con los reales, y se muestra que el enfoque iterativo supera a un modelo de razonamiento usado sin intervención humana.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 792,
+   "fin_s": 980
+  },
+  {
+   "inicio": "16:20",
+   "tema": "Adaptación de anuncios con schemas en Adobe",
+   "detalle": "Se toma un anuncio de Burger King, se extrae su estructura y estilo, y se adapta a una campaña ambiental generando prompts de video.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 980,
+   "fin_s": 1103
+  },
+  {
+   "inicio": "18:23",
+   "tema": "LogoMotion: animaciones semánticas generadas como código",
+   "detalle": "Se presenta un sistema que genera animaciones a partir de imágenes, las implementa en código con autodepuración y ofrece control editorial sobre el resultado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1103,
+   "fin_s": 1450
+  },
+  {
+   "inicio": "24:10",
+   "tema": "Widgets de edición y program repair",
+   "detalle": "Se muestran los widgets de línea de tiempo y acciones rápidas que modifican el código de fondo sin alterar lo demás, con un 95% de tasa de reparación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1450,
+   "fin_s": 1701
+  },
+  {
+   "inicio": "28:21",
+   "tema": "Double Agents: agentes para organizar seminarios",
+   "detalle": "Se presenta el problema de coordinar oradores, correos y horarios, y se propone un sistema de agentes que actúa según políticas definidas por el usuario.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1701,
+   "fin_s": 1828
+  },
+  {
+   "inicio": "30:28",
+   "tema": "Políticas de usuario probadas con simulaciones multiagente",
+   "detalle": "Se explica cómo las políticas se escriben, se prueban con personas simuladas (profesor ocupado, estudiante ansioso) y se ajustan antes de usarse con personas reales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1828,
+   "fin_s": 2047
+  },
+  {
+   "inicio": "34:07",
+   "tema": "Demo end to end: casos borde e inferencia de políticas",
+   "detalle": "Se muestra el sistema detectando una pregunta sin política previa (dar la charla por Zoom), pidiendo ayuda humana y aprendiendo una política a partir de las acciones repetidas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2047,
+   "fin_s": 2267
+  },
+  {
+   "inicio": "37:47",
+   "tema": "Confianza, exposición y transparencia en agentes",
+   "detalle": "Se discute cómo la confianza crece con la exposición y la transparencia del razonamiento, y se debate si importa más el proceso o el resultado final.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2267,
+   "fin_s": 2581
+  },
+  {
+   "inicio": "43:01",
+   "tema": "Próxima versión para equipos de producto y cierre",
+   "detalle": "Se propone extender el sistema a managers que desbloquean empleados para cumplir lanzamientos, y se resumen colaboración, control y confianza mediante representaciones compartidas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2581,
+   "fin_s": 2737
+  },
+  {
+   "inicio": "45:37",
+   "tema": "Preguntas: agentes del otro lado y lenguaje natural",
+   "detalle": "Se responde si los profesores también pueden tener agentes y por qué el lenguaje natural y la vaguedad siguen siendo centrales, aunque la comunicación sea ambigua.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2737,
+   "fin_s": 3020
+  },
+  {
+   "inicio": "50:20",
+   "tema": "Novatos, expertos y transmisión de conocimiento tácito",
+   "detalle": "Se discute si los novatos pueden crear schemas, y se plantea que el sistema sirve sobre todo para que los expertos externalicen conocimiento que no pueden escribir.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3020,
+   "fin_s": 3175
+  },
+  {
+   "inicio": "52:55",
+   "tema": "Creatividad, arte y el riesgo del slop",
+   "detalle": "Se analiza si el uso de IA lleva a productos homogéneos, se comparan los schemas con géneros artísticos y se plantea el rol de la monetización y el gatekeeping en la calidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3175,
+   "fin_s": 3423
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

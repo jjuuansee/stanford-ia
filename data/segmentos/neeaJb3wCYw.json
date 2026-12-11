@@ -1,0 +1,89 @@
+{
+ "resumen": "La clase introduce las Markov networks (o Markov random fields) como un modelo basado en variables que extiende los factor graphs con probabilidad, normalizando los pesos de las asignaciones para obtener una distribución conjunta. Explica cómo calcular probabilidades marginales, por qué no coinciden con la asignación de máximo peso, y muestra ejemplos como el modelo de Ising y la eliminación de ruido en imágenes. Cierra comparando Markov networks con los CSP.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Markov network / Markov random field",
+  "Factor graph",
+  "Distribución conjunta",
+  "Normalización de pesos",
+  "Función de partición (partition function)",
+  "Probabilidad marginal",
+  "Asignación de máximo peso (MAP)",
+  "Modelo de Ising",
+  "Observation potential",
+  "Factores de transición",
+  "Seguimiento de objetos",
+  "CSP vs Markov networks"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Markov networks como modelo basado en variables",
+   "detalle": "Se presenta a las Markov networks como el segundo tipo de modelo basado en variables, después de los CSP, y como puente entre factor graphs y probabilidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Factor graphs y seguimiento de objetos",
+   "detalle": "Se recuerda qué es un factor graph (variables y factores con pesos no negativos) y se modela con un ejemplo de tracking de la trayectoria de un objeto a partir de lecturas ruidosas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 36,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "De pesos a probabilidades: normalización y partition function",
+   "detalle": "Se explica cómo convertir los pesos de las asignaciones en una distribución conjunta dividiendo por la constante de normalización Z, con el ejemplo numérico donde Z es 26.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 133,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Probabilidades marginales sobre variables",
+   "detalle": "Se define la probabilidad marginal como la suma de probabilidades de todas las asignaciones consistentes con una variable igual a un valor, y se calcula para x2 en el ejemplo de tracking.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 262,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Asignación de máximo peso vs marginal",
+   "detalle": "Se muestra que la asignación más probable para x2 según la marginal (1) difiere de la del máximo peso global (2), porque depende del tipo de pregunta que se haga.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 418,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Modelo de Ising y transiciones de fase",
+   "detalle": "Se describe el modelo de Ising como modelo de ferromagnetismo con espines ±1 y factores que favorecen vecinos con el mismo signo, y cómo el parámetro beta cambia el grado de coherencia del sistema.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 480,
+   "fin_s": 646
+  },
+  {
+   "inicio": "10:46",
+   "tema": "Eliminación de ruido en imágenes con Markov networks",
+   "detalle": "Se presenta un ejemplo simplificado de denoising en una imagen de 3x5 usando observation potentials como restricciones duras y factores de transición entre píxeles vecinos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 646,
+   "fin_s": 747
+  },
+  {
+   "inicio": "12:27",
+   "tema": "Resumen y comparación con CSP",
+   "detalle": "Se resume que las Markov networks son factor graphs con normalización, y se contrasta con los CSP: en CSP se busca el máximo peso, mientras que en Markov networks se analiza la distribución completa y sus marginales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 747,
+   "fin_s": 852
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

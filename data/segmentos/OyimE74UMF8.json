@@ -1,0 +1,178 @@
+{
+ "resumen": "Albert Gu presenta en CS25 las diferencias entre los state-space models (Mamba, Gated DeltaNet, etc.) y los transformers, analizando su comportamiento en generación autorregresiva a partir del tamaño y tipo de su estado. Sostiene que los trade-offs se explican por la compresión del estado frente al caché completo de tokens, y muestra H-Net, un modelo con chunking dinámico que aprende a tokenizar dentro del modelo. El video cierra con dos patrocinios de MongoDB sobre Vision RAG y programas para startups.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "NLP y embeddings",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "State-space models (SSM)",
+  "Modelado autorregresivo",
+  "KV cache",
+  "Estado fijo vs. caché de tokens",
+  "Selectividad",
+  "Arquitecturas híbridas (SSM + atención)",
+  "Tokenización (BPE)",
+  "H-Net y chunking dinámico",
+  "Compresión como sesgo inductivo",
+  "Escalado en ADN",
+  "Retrieval vs. compresión",
+  "Vision RAG"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y auge de alternativas a transformers",
+   "detalle": "Se presenta al orador y se describe la popularidad reciente de Mamba, xLSTM, DeltaNet y los modelos híbridos en producción.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 264
+  },
+  {
+   "inicio": "04:24",
+   "tema": "Nomenclatura y modelado autorregresivo",
+   "detalle": "Se unifican los nombres de estos modelos (linear attention, linear RNNs, modern RNNs) y se explica la generación token a token.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 264,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "KV cache frente a estado de tamaño fijo",
+   "detalle": "Se compara el costo de inferencia del transformer, que guarda todos los tokens en el KV cache, con el estado comprimido de un SSM que escala linealmente.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 389,
+   "fin_s": 516
+  },
+  {
+   "inicio": "08:36",
+   "tema": "Ingredientes de los SSM: estado, selectividad y cómputo",
+   "detalle": "Se describen la recurrencia lineal, el estado grande, los parámetros dependientes del input y los métodos de scan paralelo que hacen viable el entrenamiento.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 516,
+   "fin_s": 830
+  },
+  {
+   "inicio": "13:50",
+   "tema": "Historia de los ingredientes y variantes actuales",
+   "detalle": "Se explica que los componentes ya existían por separado, que Mamba fue el primero en combinarlos y que Mamba 2 y Gated DeltaNet son las variantes más usadas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 830,
+   "fin_s": 954
+  },
+  {
+   "inicio": "15:54",
+   "tema": "Trade-offs: transformer como base de datos, SSM como cerebro",
+   "detalle": "Se propone la analogía del transformer como base de datos que recuerda con precisión y del SSM como memoria comprimida, con sus fortalezas y debilidades en retrieval.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 954,
+   "fin_s": 1174
+  },
+  {
+   "inicio": "19:34",
+   "tema": "Modelos híbridos y proporción óptima de capas",
+   "detalle": "Se muestra que los híbridos SSM + atención rinden mejor con más capas lineales que de atención, con proporciones de 3:1 o 4:1 en la práctica.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1174,
+   "fin_s": 1369
+  },
+  {
+   "inicio": "22:49",
+   "tema": "Transformers, encoding y críticas a la tokenización",
+   "detalle": "Se argumenta que los transformers funcionan mejor cuando los datos ya están codificados, y que la tokenización BPE causa problemas conocidos en los modelos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1369,
+   "fin_s": 1590
+  },
+  {
+   "inicio": "26:30",
+   "tema": "Modelado sin tokenizar: bytes y ADN",
+   "detalle": "Se comparan SSM y transformers entrenados sobre bytes y ADN, donde los SSM superan a la atención por márgenes grandes incluso con más cómputo para la atención.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1590,
+   "fin_s": 1778
+  },
+  {
+   "inicio": "29:38",
+   "tema": "Cuándo conviene cachear cada token",
+   "detalle": "Se plantean heurísticas: la atención rinde mejor en datos con significado semántico claro como palabras, y peor en caracteres o bases de ADN.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1778,
+   "fin_s": 2041
+  },
+  {
+   "inicio": "34:01",
+   "tema": "H-Net: chunking dinámico sin tokenizador",
+   "detalle": "Se presenta H-Net, una red jerárquica que aprende a agrupar bytes en chunks dentro del modelo, con encoder y decoder en SSM y un módulo de ruteo para los límites.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2041,
+   "fin_s": 2416
+  },
+  {
+   "inicio": "40:16",
+   "tema": "Resultados de H-Net y capas SSM en el encoder",
+   "detalle": "Se muestran curvas de entrenamiento donde H-Net supera al transformer tras suficientes datos, y que poner Mamba en encoder y decoder mejora el resultado incluso sobre tokens BPE.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2416,
+   "fin_s": 2736
+  },
+  {
+   "inicio": "45:36",
+   "tema": "Compresión, abstracciones y escalado en ADN",
+   "detalle": "Se argumenta que la compresión es clave para crear abstracciones, y que en ADN H-Net muestra leyes de escala lineales distintas a las de lenguaje.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2736,
+   "fin_s": 2955
+  },
+  {
+   "inicio": "49:15",
+   "tema": "Eficiencia como distracción y arquitectura como caja negra",
+   "detalle": "Se concluye que los transformers son potentes pero dependen de datos ya codificados, y que la pregunta central es si cada FLOP se usa bien.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2955,
+   "fin_s": 3275
+  },
+  {
+   "inicio": "54:35",
+   "tema": "Preguntas: backprop, aprendizaje biológico y óptimos locales",
+   "detalle": "Se discute si el cerebro hace backprop through time, las limitaciones de memoria de backprop para dependencias largas y la necesidad de salir de óptimos locales arquitectónicos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3275,
+   "fin_s": 3466
+  },
+  {
+   "inicio": "57:46",
+   "tema": "Preguntas: chunking, memoria y uso en contexto largo",
+   "detalle": "Se responde sobre el aprendizaje de chunks, cómo se manejan embeddings con vocabulario infinito y la posibilidad de usar H-Net para comprimir contexto largo en memorias.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3466,
+   "fin_s": 3818
+  },
+  {
+   "inicio": "1:03:38",
+   "tema": "Preguntas: modelos chicos e interpretabilidad de SSM",
+   "detalle": "Se comenta que incluir algo de atención ayuda en modelos muy chicos y que los mapas tipo atención de los SSM son más difusos que los de los transformers.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3818,
+   "fin_s": 3976
+  },
+  {
+   "inicio": "1:06:16",
+   "tema": "Patrocinio MongoDB: Vision RAG con Voyage AI",
+   "detalle": "Se presenta Vision RAG como alternativa al OCR, embebiendo páginas completas con un encoder multimodal único, y se ejemplifica con reclamos de seguros en MongoDB Atlas.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3976,
+   "fin_s": 4481
+  },
+  {
+   "inicio": "1:14:41",
+   "tema": "Patrocinio MongoDB for Startups y eventos",
+   "detalle": "Se describen el programa MongoDB for Startups, los créditos de Atlas, la comunidad Frontier Lunch Club con AGI House y una competencia con premio de USD 1.000.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4481,
+   "fin_s": 4628
+  }
+ ],
+ "modelo": "haiku"
+}

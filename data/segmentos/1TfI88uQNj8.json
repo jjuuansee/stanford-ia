@@ -1,0 +1,220 @@
+{
+ "resumen": "Jeremy Howard presenta fast.ai, un laboratorio sin fines de lucro que busca acercar el deep learning a expertos de otros dominios mediante software, cursos y una comunidad activa. Explica el diseño en capas de su librería, construida sobre PyTorch, con tensores tipados, un bucle de entrenamiento basado en callbacks y bloques de datos reutilizables.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Optimización y entrenamiento",
+  "Meta-learning, multitarea y transfer",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "transfer learning",
+  "fine-tuning",
+  "callbacks",
+  "bloque de datos (data block)",
+  "tensores tipados",
+  "dispatch por tipos",
+  "pipelines reversibles",
+  "activaciones muertas",
+  "super-convergence",
+  "redimensionado progresivo de imágenes",
+  "mixup",
+  "optimizadores desacoplados (AdamW, LAMB)",
+  "hiperparámetros por defecto",
+  "PyTorch"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Misión de fast.ai: democratizar el deep learning",
+   "detalle": "Howard cuenta por qué fundó el laboratorio, qué hace (software, investigación, enseñanza y comunidad) y que todo es gratuito y open source.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 264
+  },
+  {
+   "inicio": "04:24",
+   "tema": "Curso práctico y comunidad de alumnos",
+   "detalle": "Describe el curso online de 14 lecciones, sus prerrequisitos y ejemplos de alumnos sin formación matemática que construyeron proyectos reales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 264,
+   "fin_s": 392
+  },
+  {
+   "inicio": "06:32",
+   "tema": "Casos de expertos de otros dominios",
+   "detalle": "Muestra aplicaciones de alumnos en clasificación de edificios, sonido ambiental, genómica y colorización de imágenes, con resultados competitivos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 392,
+   "fin_s": 706
+  },
+  {
+   "inicio": "11:46",
+   "tema": "Transfer learning de visión a NLP",
+   "detalle": "Relata cómo una técnica de visión mejoró el estado del arte en IMDB y derivó en ULMFiT, GPT y BERT.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 706,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Hiperparámetros por defecto frente a AutoML",
+   "detalle": "Explica cómo encontraron con experimentos un conjunto de hiperparámetros que funciona bien sin búsqueda costosa y lo incorporaron como defaults de la librería.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 800,
+   "fin_s": 928
+  },
+  {
+   "inicio": "15:28",
+   "tema": "Acceso a recursos: competir sin cómputo masivo",
+   "detalle": "Argumenta que mucha gente descarta el deep learning por no tener los recursos de Google u OpenAI, y que un laboratorio pequeño puede obtener buenos resultados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 928,
+   "fin_s": 990
+  },
+  {
+   "inicio": "16:30",
+   "tema": "DAWNBench y super-convergence",
+   "detalle": "Cuenta cómo ganaron DAWNBench entrenando con imágenes pequeñas y redimensionado progresivo, y cómo el trabajo de Leslie Smith sobre learning rates altos aceleró el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 990,
+   "fin_s": 1239
+  },
+  {
+   "inicio": "20:39",
+   "tema": "Refactoring y diseño de una API en capas",
+   "detalle": "Expone cómo llevar prácticas de ingeniería de software al deep learning y presenta la arquitectura de aplicaciones, capa intermedia y fundamentos, incluido el tensor tipado.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1239,
+   "fin_s": 1521
+  },
+  {
+   "inicio": "25:21",
+   "tema": "Transfer learning integrado y diagnóstico de activaciones",
+   "detalle": "Muestra el método fine-tune y los gráficos de activaciones que revelaron que ReLU producía activaciones casi todas en cero, y cómo corregirlo centrando la función.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1521,
+   "fin_s": 1839
+  },
+  {
+   "inicio": "30:39",
+   "tema": "API de alto nivel para visión, texto y tablas",
+   "detalle": "Muestra pocas líneas de código para clasificación, segmentación, NLP, datos tabulares y filtrado colaborativo, con show_batch adaptado a cada tipo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1839,
+   "fin_s": 1933
+  },
+  {
+   "inicio": "32:13",
+   "tema": "Compatibilidad con PyTorch y bucle de entrenamiento",
+   "detalle": "Explica que la librería se apoya en PyTorch, cómo migrar código existente y cómo el bucle de entrenamiento clásico se vuelve complejo sin callbacks.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1933,
+   "fin_s": 2185
+  },
+  {
+   "inicio": "36:25",
+   "tema": "Callbacks, notebooks y código legible",
+   "detalle": "Describe cómo los callbacks permiten early stopping, gradient clipping y nuevos papers sin tocar el bucle, y cómo se escribe la librería en notebooks con literate programming.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2185,
+   "fin_s": 2310
+  },
+  {
+   "inicio": "38:30",
+   "tema": "Mixup implementado como callback",
+   "detalle": "Compara la versión de fast.ai de mixup, más corta y acelerada por GPU, con el código del paper y muestra por qué los callbacks lo hacen modular.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2310,
+   "fin_s": 2405
+  },
+  {
+   "inicio": "40:05",
+   "tema": "Optimizadores modulares: AdamW y LAMB",
+   "detalle": "Muestra cómo factorizaron los optimizadores en dos ideas (llevar estado y actualizar parámetros) y cómo implementaron AdamW y LAMB rápidamente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2405,
+   "fin_s": 2594
+  },
+  {
+   "inicio": "43:14",
+   "tema": "Data block: tipos de entrada y salida",
+   "detalle": "Presenta el data block, donde se declaran tipos de entrada y salida, función de obtención de archivos, splitter y labeler, en lugar de decenas de clases.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2594,
+   "fin_s": 2811
+  },
+  {
+   "inicio": "46:51",
+   "tema": "Dispatch por tipos y pipelines reversibles",
+   "detalle": "Explica el sistema de dispatch que aplica transformaciones según el tipo de cada componente de una tupla y los pipelines que pueden invertirse para mostrar predicciones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2811,
+   "fin_s": 3154
+  },
+  {
+   "inicio": "52:34",
+   "tema": "Data loader para language modeling",
+   "detalle": "Cuenta por qué el data loader de language modeling era difícil de escribir en v1 y cómo los pipelines y callbacks lo simplificaron en v2.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3154,
+   "fin_s": 3249
+  },
+  {
+   "inicio": "54:09",
+   "tema": "Rendimiento y paralelización de tokenización",
+   "detalle": "Describe cómo la librería paraleliza la tokenización con generadores perezosos y por qué las partes críticas en C esquivan el GIL de Python.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3249,
+   "fin_s": 3343
+  },
+  {
+   "inicio": "55:43",
+   "tema": "Biblioteca de visión por computadora en GPU",
+   "detalle": "Explica una biblioteca de transformaciones geométricas que corre en GPU usando flow fields, operaciones perezosas y grid sample, escrita enteramente en Python.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3343,
+   "fin_s": 3406
+  },
+  {
+   "inicio": "56:46",
+   "tema": "Limitaciones: Python y GPUs NVIDIA",
+   "detalle": "Aclara que el código está casi todo en Python y que, por ahora, el buen rendimiento requiere GPUs NVIDIA, dependiendo de que otros fabricantes sumen librerías.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3406,
+   "fin_s": 3479
+  },
+  {
+   "inicio": "57:59",
+   "tema": "Versión 3 y decisiones de rediseño",
+   "detalle": "Explica por qué reescribieron todo para v2 tras 18 meses sin deadlines y qué esperan de v3, quizás con poco código o una interfaz gráfica.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3479,
+   "fin_s": 3636
+  },
+  {
+   "inicio": "1:00:36",
+   "tema": "Activaciones centradas, batch norm y publicación",
+   "detalle": "Responde preguntas sobre cómo batch norm no resuelve la media distinta de cero y menciona la publicación revisada por pares y el trabajo abierto en el foro.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3636,
+   "fin_s": 3841
+  },
+  {
+   "inicio": "1:04:01",
+   "tema": "Comunidad avanzada y grupos de estudio",
+   "detalle": "Describe la comunidad hardcore de alumnos, los grupos de estudio de audio y series temporales, y el cambio de TensorFlow a PyTorch en la investigación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3841,
+   "fin_s": 3940
+  },
+  {
+   "inicio": "1:05:40",
+   "tema": "Usos en biotecnología e industria",
+   "detalle": "Menciona un paper de biotecnología con fast.ai para análisis de proteínas y la integración de la librería en clusters HPC de una empresa farmacéutica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3940,
+   "fin_s": 4064
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

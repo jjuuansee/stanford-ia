@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Stanford CS231N que repasa funciones de pérdida y optimización, y luego introduce las redes neuronales fully connected con funciones de activación. Explica en detalle backpropagation mediante grafos computacionales, gradientes locales y upstream, y su extensión a vectores, matrices y Jacobianos.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "grafo computacional",
+  "chain rule",
+  "gradiente local y upstream",
+  "funciones de activación",
+  "ReLU",
+  "redes fully connected (MLP)",
+  "regularización",
+  "hinge loss",
+  "Jacobiano",
+  "gradient descent",
+  "compuertas add/mul/max"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y por qué importa backpropagation",
+   "detalle": "Se presenta la clase como la base de todos los algoritmos que se verán durante el curso.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Repaso: funciones de pérdida y hinge loss",
+   "detalle": "Se repasa el scoring lineal con softmax y regularización, y se introduce la hinge loss como alternativa que no convierte scores en probabilidades.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 66,
+   "fin_s": 302
+  },
+  {
+   "inicio": "05:02",
+   "tema": "Repaso de optimización y gradient descent",
+   "detalle": "Se recuerdan el loss landscape, gradientes numéricos y analíticos, mini batches, SGD con Momentum, RMSProp, Adam y learning rate scheduling.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 302,
+   "fin_s": 587
+  },
+  {
+   "inicio": "09:47",
+   "tema": "De clasificadores lineales a redes de dos capas",
+   "detalle": "Se define la red de dos capas con capa oculta y la no linealidad max entre transformaciones lineales, con ejemplos de separabilidad no lineal y templates.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 587,
+   "fin_s": 1039
+  },
+  {
+   "inicio": "17:19",
+   "tema": "Funciones de activación y sus variantes",
+   "detalle": "Se explica por qué hace falta la no linealidad y se comparan ReLU, Leaky ReLU, ELU, GeLU, SiLU, sigmoid y Tanh, con sus problemas de dead neurons y vanishing gradients.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1039,
+   "fin_s": 1324
+  },
+  {
+   "inicio": "22:04",
+   "tema": "Preguntas sobre elección de activaciones",
+   "detalle": "Se discute que la elección de la activación es mayormente empírica y qué propiedades comparten estas funciones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1324,
+   "fin_s": 1583
+  },
+  {
+   "inicio": "26:23",
+   "tema": "Implementación en Python y capacidad de la red",
+   "detalle": "Se muestra una red de dos capas en menos de 20 líneas y cómo más neuronas aumentan la capacidad y el riesgo de overfitting.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1583,
+   "fin_s": 1839
+  },
+  {
+   "inicio": "30:39",
+   "tema": "Regularización vs. tamaño de la red",
+   "detalle": "En preguntas se aclara el efecto de lambda y por qué conviene usar una red más grande y ajustar la regularización en lugar del tamaño.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1839,
+   "fin_s": 2133
+  },
+  {
+   "inicio": "35:33",
+   "tema": "Inspiración biológica de las neuronas",
+   "detalle": "Se compara de forma laxa la neurona biológica con la neurona artificial y se advierte sobre las analogías con el cerebro.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2133,
+   "fin_s": 2329
+  },
+  {
+   "inicio": "38:49",
+   "tema": "Motivación de los grafos computacionales",
+   "detalle": "Se arma el esquema completo de scoring, loss y regularizador, y se muestra por qué derivar a mano es tedioso e inviable para funciones complejas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2329,
+   "fin_s": 2624
+  },
+  {
+   "inicio": "43:44",
+   "tema": "Ejemplo simple de backpropagation con chain rule",
+   "detalle": "Se resuelve f(x,y,z)=(x+y)z con forward y backward pass, introduciendo gradientes local, upstream y downstream.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2624,
+   "fin_s": 3178
+  },
+  {
+   "inicio": "52:58",
+   "tema": "Intuición del backprop y ejemplo con sigmoid",
+   "detalle": "Se explica para qué se propagan los gradientes y se calcula un ejemplo más complejo, que luego se agrupa en un nodo sigmoid.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3178,
+   "fin_s": 3655
+  },
+  {
+   "inicio": "1:00:55",
+   "tema": "Patrones de compuertas e implementación modular",
+   "detalle": "Se resumen los comportamientos de add, multiply, copy y max, y cómo se implementan con APIs forward/backward como en PyTorch.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3655,
+   "fin_s": 3880
+  },
+  {
+   "inicio": "1:04:40",
+   "tema": "Backprop con vectores y Jacobianos",
+   "detalle": "Se extiende el cálculo a vectores, Jacobianos y el caso de ReLU como matriz diagonal dispersa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3880,
+   "fin_s": 4278
+  },
+  {
+   "inicio": "1:11:18",
+   "tema": "Matrices, multiplicación y cierre",
+   "detalle": "Se muestra por qué el Jacobiano completo es inviable en memoria, se derivan los gradientes de la multiplicación de matrices y se anticipan las CNNs.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4278,
+   "fin_s": 4607
+  }
+ ],
+ "modelo": "sonnet"
+}

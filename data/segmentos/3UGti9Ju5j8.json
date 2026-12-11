@@ -1,0 +1,210 @@
+{
+ "resumen": "La clase arranca con el reporte del Bake-off 4 de inferencia léxica a nivel de palabras, donde se comentan los resultados, las métricas y las soluciones ganadoras. Después presenta el nuevo Experimental Protocol del proyecto y recorre buenas prácticas de evaluación: splits de datos, cross-validation, baselines, búsqueda de hiperparámetros y tests estadísticos para comparar clasificadores.",
+ "temas": [
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "NLP y embeddings",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Macro F1 con datos desbalanceados",
+  "Transfer learning con BERT",
+  "Oversampling y weighted loss",
+  "Train/dev/test split",
+  "Cross-validation (random splits y K-fold)",
+  "Stratified splits",
+  "Baselines y dummy classifier",
+  "Búsqueda de hiperparámetros (grid, random y guided search)",
+  "Intervalos de confianza y bootstrapping",
+  "Test de Wilcoxon signed-rank",
+  "Test de McNemar",
+  "Experimental Protocol"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bake-off 4: tarea de inferencia léxica y métrica",
+   "detalle": "Se presenta la tarea de word-level NLI con clasificación binaria, el split disjunto y el desbalance del test, que justifica usar Macro F1.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Soluciones ganadoras del Bake-off y errores comunes",
+   "detalle": "Se describen los dos mejores modelos (BERT con oversampling e InferSent con weighted loss) y se comentan los enfoques que peor funcionaron.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 131,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Comentarios sobre el equipo ganador y anticipo de BERT",
+   "detalle": "Se destaca que el mismo equipo ganó dos Bake-offs y se anticipa que la próxima clase verá BERT, ELMo y el Transformer.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 260,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Experimental Protocol: propósito y formato",
+   "detalle": "Se explica que el protocolo reemplaza al milestone y funciona como rúbrica, con el objetivo de que el equipo trabaje de forma incremental y con evaluación cuantitativa.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 323,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Hipótesis y descripción de datos en el protocolo",
+   "detalle": "Se piden hipótesis explícitas, con ejemplos funcionales y sociales, y una descripción detallada de los datasets según su tamaño y estructura.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 417,
+   "fin_s": 580
+  },
+  {
+   "inicio": "09:40",
+   "tema": "Métricas y modelos en el protocolo",
+   "detalle": "Se discute cómo justificar la elección de métricas (Macro F1, perplexity) y se pide describir los modelos propios y los baselines.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 580,
+   "fin_s": 706
+  },
+  {
+   "inicio": "11:46",
+   "tema": "Baselines, contexto de números y razonamiento general",
+   "detalle": "Se argumenta que ningún número tiene sentido aislado, se proponen baselines de complejidad creciente y se pide explicar cómo los datos y modelos sostienen la hipótesis.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 706,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Progreso, obstáculos, referencias y longitud del protocolo",
+   "detalle": "Se pide informar avances, bloqueos y bibliografía, y se aclara que la longitud del documento no es un criterio de evaluación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 866,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Plan de la semana y notebooks de métodos y métricas",
+   "detalle": "Se presentan los dos notebooks de la semana y la charla del miércoles sobre cómo ir más allá de las métricas tradicionales en NLP.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 958,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Criterios de evaluación de proyectos",
+   "detalle": "Se aclara que los proyectos se evalúan por la adecuación de métricas, la solidez de métodos y la honestidad sobre limitaciones, no por qué tan buenos son los resultados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1049,
+   "fin_s": 1208
+  },
+  {
+   "inicio": "20:08",
+   "tema": "Train/dev/test split y su supuesto de distribución",
+   "detalle": "Se cuestiona la práctica del split estándar por suponer que el test viene de la misma distribución, y se menciona MultiNLI con géneros no vistos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1208,
+   "fin_s": 1433
+  },
+  {
+   "inicio": "23:53",
+   "tema": "Uso del test set y honor system",
+   "detalle": "Se explica por qué no conviene mirar el test durante el desarrollo, se propone hacer el análisis de errores en dev y se mencionan test sets held-out como Kaggle.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1433,
+   "fin_s": 1626
+  },
+  {
+   "inicio": "27:06",
+   "tema": "Splits fijos y comparaciones con splits distintos",
+   "detalle": "Se discuten los beneficios de los splits fijos y cómo reportar comparaciones informales cuando no se pueden reproducir los mismos splits.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1626,
+   "fin_s": 1919
+  },
+  {
+   "inicio": "31:59",
+   "tema": "Cross-validation: random splits y K-fold",
+   "detalle": "Se comparan random splits y K-fold, sus ventajas y desventajas en cuanto a garantías de uso de los datos y tamaño de train/test, y cómo implementarlos con scikit-learn.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1919,
+   "fin_s": 2420
+  },
+  {
+   "inicio": "40:20",
+   "tema": "Cross-validation en desarrollo y evaluación final en test",
+   "detalle": "Se aclara que la cross-validation sirve sobre todo para desarrollo, mientras que el test final se usa una sola vez, y se discute la proporción train/test habitual.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2420,
+   "fin_s": 2545
+  },
+  {
+   "inicio": "42:25",
+   "tema": "Evaluación en academia frente a industria",
+   "detalle": "Se comparan los incentivos de academia e industria al evaluar un sistema y por qué la industria suele hacer pruebas más conservadoras.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2545,
+   "fin_s": 2772
+  },
+  {
+   "inicio": "46:12",
+   "tema": "Baselines: contexto y baselines específicos de la tarea",
+   "detalle": "Se explica por qué un número aislado no dice nada, se muestran usos de baselines para ilustrar propiedades del problema y se discuten baselines de tarea como el hypothesis-only en NLI.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2772,
+   "fin_s": 3225
+  },
+  {
+   "inicio": "53:45",
+   "tema": "Hiperparámetros: definición y búsqueda ideal",
+   "detalle": "Se distinguen parámetros de hiperparámetros, se justifica la búsqueda justa para cada modelo y se muestra el costo del grid completo con cross-validation.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3225,
+   "fin_s": 3541
+  },
+  {
+   "inicio": "59:01",
+   "tema": "Costos del grid search y estrategias pragmáticas",
+   "detalle": "Se presentan alternativas como random y guided sampling, búsqueda con pocas épocas, sobre subconjuntos, heurística, o usar hiperparámetros de otros papers.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3541,
+   "fin_s": 4122
+  },
+  {
+   "inicio": "1:08:42",
+   "tema": "¿Hace falta justificar la búsqueda de hiperparámetros?",
+   "detalle": "Se discute si alcanza con reportar que el modelo gana y por qué la sensibilidad a hiperparámetros aporta conocimiento sobre el modelo y su transferencia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4122,
+   "fin_s": 4276
+  },
+  {
+   "inicio": "1:11:16",
+   "tema": "Comparación de clasificadores: diferencias prácticas y varianza",
+   "detalle": "Se distingue significancia práctica de estadística, se presentan intervalos de confianza y bootstrapping para medir la variación entre corridas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4276,
+   "fin_s": 4498
+  },
+  {
+   "inicio": "1:14:58",
+   "tema": "Tests estadísticos: Wilcoxon y McNemar",
+   "detalle": "Se explica el test de Wilcoxon signed-rank como opción preferida y McNemar como alternativa cuando no hay suficientes corridas, con sus advertencias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4498,
+   "fin_s": 4688
+  },
+  {
+   "inicio": "1:18:08",
+   "tema": "Cierre y anticipo de la próxima clase",
+   "detalle": "Se anticipa que la próxima clase tratará temas de la era del deep learning, como métricas más allá de las tradicionales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4688,
+   "fin_s": 4713
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,171 @@
+{
+ "resumen": "La clase arranca con las instrucciones del Bake-off 1 y luego introduce el análisis de sentimiento como problema de NLU, con sus ambigüedades y decisiones de preprocesamiento (tokenización, stemming, POS tagging y marcado de negación). Después presenta el Stanford Sentiment Treebank y el framework sst.py para correr experimentos con feature functions, model wrappers y evaluación con macro F1.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "análisis de sentimiento",
+  "Stanford Sentiment Treebank",
+  "tokenización sensible a sentimiento",
+  "stemming (Porter, Lancaster, WordNet)",
+  "part-of-speech tagging",
+  "marcado de negación con _NEG",
+  "clasificación ternaria",
+  "macro F1",
+  "feature functions",
+  "model wrappers",
+  "SST.experiment",
+  "DictVectorizer",
+  "léxicos de sentimiento",
+  "Bake-off (honor code)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Procedimiento para el Bake-off 1",
+   "detalle": "Se explican los pasos para descargar los datos de test, cargar los lectores nuevos en el notebook y correr la evaluación una sola vez respetando el honor code.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Plan de la unidad de sentiment y materiales",
+   "detalle": "Se presenta la organización de la unidad, los notebooks, el código del repo y las lecturas recomendadas como Socher et al., Pang y Lee y Goldberg.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 255,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Sentiment como problema conceptual ambiguo",
+   "detalle": "A partir de ejemplos con perspectiva, ironía y frases neutrales, se muestra que definir polaridad es más difícil de lo que parece y que depende del contexto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 510,
+   "fin_s": 824
+  },
+  {
+   "inicio": "13:44",
+   "tema": "Dimensiones afectivas y usos del análisis",
+   "detalle": "Se discuten las emociones como espacio de muchas dimensiones y se plantea que el análisis de negocio debería responder el por qué, no solo medir positivo o negativo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 824,
+   "fin_s": 988
+  },
+  {
+   "inicio": "16:28",
+   "tema": "Tareas adyacentes a sentiment y preguntas",
+   "detalle": "Se listan problemas cercanos como hate speech, con papers y datasets asociados, y se responde una pregunta sobre análisis por aspectos en reseñas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 988,
+   "fin_s": 1114
+  },
+  {
+   "inicio": "18:34",
+   "tema": "Datasets y lexicones de sentimiento",
+   "detalle": "Se repasan datasets grandes de reseñas y redes sociales, y lexicones como Opinion Lexicon, SentiWordNet, MPQA, Harvard General Inquirer y LIWC.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1114,
+   "fin_s": 1434
+  },
+  {
+   "inicio": "23:54",
+   "tema": "Tokenización sensible a sentimiento",
+   "detalle": "Se compara whitespace, Treebank y un tokenizador pensado para redes sociales, mostrando que preservar emoticones, hashtags y URLs mejora el desempeño de un clasificador.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1434,
+   "fin_s": 1786
+  },
+  {
+   "inicio": "29:46",
+   "tema": "Stemming y pérdida de distinciones de sentimiento",
+   "detalle": "Se muestra que Porter y Lancaster colapsan palabras con polaridad distinta, mientras que el stemmer de WordNet es más preciso, y se concluye que stemming suele perjudicar en sentiment.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1786,
+   "fin_s": 2000
+  },
+  {
+   "inicio": "33:20",
+   "tema": "Part-of-speech tagging y ambigüedad léxica",
+   "detalle": "Se argumenta que el POS tag ayuda a distinguir algunas palabras, pero que muchas diferencias de sentimiento no se resuelven solo con la categoría gramatical.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2000,
+   "fin_s": 2285
+  },
+  {
+   "inicio": "38:05",
+   "tema": "Marcado de negación con _NEG",
+   "detalle": "Se explica el heurístico que marca con _NEG los tokens después de una negación hasta un signo de puntuación, y se muestra con resultados que mejora el clasificador en todos los tamaños de entrenamiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2285,
+   "fin_s": 2507
+  },
+  {
+   "inicio": "41:47",
+   "tema": "Stanford Sentiment Treebank: construcción del corpus",
+   "detalle": "Se presenta el SST como corpus de oraciones de reseñas con etiquetas crowdsourced para cada subárbol, y se muestran predicciones del modelo sobre frases de ejemplo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2507,
+   "fin_s": 2793
+  },
+  {
+   "inicio": "46:33",
+   "tema": "Formulaciones del problema: 5 clases, ternaria y binaria",
+   "detalle": "Se comparan las versiones de cinco clases, ternaria y binaria del SST, y se justifica usar la ternaria para el homework y el bake-off, además de discutir etiquetas multidimensionales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2793,
+   "fin_s": 3078
+  },
+  {
+   "inicio": "51:18",
+   "tema": "sst.py: lectores y objetos Tree",
+   "detalle": "Se muestran los lectores con el argumento class_func y cómo manipular árboles NLTK con label, subtrees y hijos izquierdo y derecho.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3078,
+   "fin_s": 3279
+  },
+  {
+   "inicio": "54:39",
+   "tema": "Feature functions y model wrappers",
+   "detalle": "Se define una feature function de bag of words sobre las hojas del árbol y un wrapper de regresión logística que ajusta el modelo sobre pares X, y.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3279,
+   "fin_s": 3471
+  },
+  {
+   "inicio": "57:51",
+   "tema": "SST.experiment y el uso de macro F1",
+   "detalle": "Se muestra cómo SST.experiment entrena y evalúa con pocas líneas de código, y por qué se prioriza el macro F1 frente a accuracy o micro F1 dado el desbalance de clases.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3471,
+   "fin_s": 3635
+  },
+  {
+   "inicio": "1:00:35",
+   "tema": "Información guardada por el experimento",
+   "detalle": "Se explica que el objeto devuelto conserva modelo, feature function, datos de entrenamiento y evaluación, predicciones y métricas, para facilitar el análisis de errores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3635,
+   "fin_s": 3762
+  },
+  {
+   "inicio": "1:02:42",
+   "tema": "DictVectorizer: de diccionarios a matrices",
+   "detalle": "Se ilustra cómo DictVectorizer convierte diccionarios de features en matrices alineadas, y por qué transform en test descarta features no vistas en entrenamiento en lugar de crear columnas nuevas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3762,
+   "fin_s": 4054
+  },
+  {
+   "inicio": "1:07:34",
+   "tema": "Cierre: homework 2 y reglas del bake-off 2",
+   "detalle": "Se resumen las tres preguntas del homework 2, la estructura de la tarea con baselines y las reglas del bake-off 2 sobre sistemas originales y evaluación en el set de dev.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4054,
+   "fin_s": 4245
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

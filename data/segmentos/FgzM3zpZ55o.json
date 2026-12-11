@@ -1,0 +1,145 @@
+{
+ "resumen": "Emma Brunskill presenta CS234 y arranca con una introducción al aprendizaje por refuerzo (RL): cómo un agente aprende a tomar secuencias de decisiones buenas a partir de la experiencia, bajo incertidumbre. Repasa la logística del curso, compara RL con otros paradigmas de ML y presenta los marcos formales (MDP, estado, política, valor) y los problemas de evaluación y control.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Logística del curso",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Aprendizaje por refuerzo",
+  "Toma de decisiones secuenciales",
+  "Exploración vs explotación",
+  "Credit assignment",
+  "Reward hacking",
+  "Supuesto de Markov",
+  "MDP y POMDP",
+  "Bandits",
+  "Política (determinística y estocástica)",
+  "Función de valor y factor de descuento",
+  "Modelo-based vs model-free",
+  "Evaluación vs control"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y agenda de la clase",
+   "detalle": "Se presenta el curso CS234, su nivel de entrada y el plan general de la clase, con una breve introducción a qué es el RL.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Qué es el RL y motivación biológica",
+   "detalle": "Se define el RL como aprender a tomar buenas secuencias de decisiones por experiencia, con el ejemplo del animal que digiere su cerebro y paralelos con la neurociencia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 96,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Aplicaciones de RL: juegos, robótica y salud",
+   "detalle": "Se repasan casos como Atari desde píxeles, robótica en Berkeley, educación y salud, y el uso de RL como técnica de optimización.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 287,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Los cuatro desafíos del RL",
+   "detalle": "Se explican optimización, consecuencias retardadas, exploración y generalización, junto con el problema de credit assignment y los datos censurados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 445,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "RL frente a planificación, supervisado, no supervisado e imitación",
+   "detalle": "Se compara RL con planificación, aprendizaje supervisado, no supervisado e imitation learning según qué problemas comparten (optimización, generalización, exploración, consecuencias retardadas).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 666,
+   "fin_s": 949
+  },
+  {
+   "inicio": "15:49",
+   "tema": "Requisitos, objetivos y evaluación del curso",
+   "detalle": "Se detallan prerequisitos (Python, probabilidad, cálculo), objetivos de aprendizaje, tareas, midterm, quiz grupal, proyecto final, Piazza y late days.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 949,
+   "fin_s": 1368
+  },
+  {
+   "inicio": "22:48",
+   "tema": "Decisiones secuenciales bajo incertidumbre con ejemplos",
+   "detalle": "Se formaliza el bucle agente-mundo con acciones, observaciones y recompensas, y se ilustra con publicidad web, un robot de lavavajillas y control de presión arterial.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1368,
+   "fin_s": 1789
+  },
+  {
+   "inicio": "29:49",
+   "tema": "Reward hacking y machine teaching",
+   "detalle": "Con el ejemplo del tutor artificial que sólo da problemas fáciles se ilustra el reward hacking, y se introduce machine teaching como interacción cooperativa entre agentes.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1789,
+   "fin_s": 1917
+  },
+  {
+   "inicio": "31:57",
+   "tema": "Historia, estado y supuesto de Markov",
+   "detalle": "Se distinguen historia y estado con el ejemplo del robot en el pasillo, y se define el supuesto de Markov como suficiencia estadística del estado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1917,
+   "fin_s": 2386
+  },
+  {
+   "inicio": "39:46",
+   "tema": "MDP, POMDP y bandits",
+   "detalle": "Se comparan procesos con acciones que afectan el estado (MDP/POMDP) y bandits donde las acciones no influyen en la siguiente observación, con ejemplos de publicidad y poker.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2386,
+   "fin_s": 2699
+  },
+  {
+   "inicio": "44:59",
+   "tema": "Dinámica estocástica, Mars rover y componentes del agente",
+   "detalle": "Con el Mars rover de siete estados se presentan modelo de transición y de recompensa, políticas deterministas y estocásticas, y la función de valor con factor de descuento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2699,
+   "fin_s": 3049
+  },
+  {
+   "inicio": "50:49",
+   "tema": "Taxonomía de algoritmos y planificación frente a aprendizaje",
+   "detalle": "Se clasifican los algoritmos en model-based, model-free y actor-critic, y se contrasta la planificación con modelo conocido con el RL como aprendizaje por prueba y error.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3049,
+   "fin_s": 3299
+  },
+  {
+   "inicio": "54:59",
+   "tema": "Exploración vs explotación y horizonte finito",
+   "detalle": "Se ilustra el dilema con películas, publicidad y rutas, y se muestra que con horizonte finito la política es no estacionaria y la exploración pierde valor al final.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3299,
+   "fin_s": 3635
+  },
+  {
+   "inicio": "60:35",
+   "tema": "Evaluación de políticas vs control y off-policy",
+   "detalle": "Se distingue evaluar una política dada de encontrar la óptima, y se introduce la evaluación off-policy para razonar contrafácticamente con datos de otras políticas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3635,
+   "fin_s": 3881
+  },
+  {
+   "inicio": "64:41",
+   "tema": "Cierre, próximos temas y entrega de slides",
+   "detalle": "Se anticipa el plan de las próximas clases (MDP, evaluación, deep RL, policy search, exploración) y se informa que las slides se publicarán dos días antes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3881,
+   "fin_s": 3954
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

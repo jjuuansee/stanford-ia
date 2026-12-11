@@ -1,0 +1,146 @@
+{
+ "resumen": "Primera de dos clases de Stanford CS229 sobre deep learning en el contexto de aprendizaje supervisado. Se plantea el marco general para modelos no lineales (loss, cross entropy, SGD) y luego se definen las redes neuronales: neuronas con ReLU, capas, activaciones, MLP, residual connections, layer norm/RMS norm y una breve mención a las CNNs. La backpropagation queda para la próxima clase.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Modelos no lineales en los parámetros",
+  "Cross entropy loss y softmax",
+  "Logits",
+  "Stochastic gradient descent",
+  "Mini-batch",
+  "Mínimos locales en alta dimensión",
+  "ReLU y funciones de activación",
+  "Capas y matrices de pesos",
+  "MLP",
+  "Residual connections",
+  "Layer norm y RMS norm",
+  "Convolutional networks"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de las dos clases",
+   "detalle": "Se presenta el objetivo de introducir deep learning en supervised learning, el uso del pizarrón y el temario: framework, redes neuronales y backpropagation.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Qué es un modelo no lineal",
+   "detalle": "Se repasa la notación del modelo lineal y se explica por qué la no linealidad que importa es la de los parámetros, no la de los datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 131,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Framework de supervised learning: regresión",
+   "detalle": "Se define el dataset, el modelo h theta y la loss de mean squared error promediada sobre los ejemplos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 476,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Clasificación multiclase, softmax y cross entropy",
+   "detalle": "Se definen los logits, la probabilidad con softmax y la negative log likelihood como cross entropy loss, con preguntas sobre su nombre y el vínculo con la loss gaussiana.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 637,
+   "fin_s": 1218
+  },
+  {
+   "inicio": "20:18",
+   "tema": "Gradient descent y stochastic gradient descent",
+   "detalle": "Se comparan gradient descent y SGD, mostrando que el gradiente de un ejemplo es en promedio el gradiente total y por qué conviene por costo computacional.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1218,
+   "fin_s": 1669
+  },
+  {
+   "inicio": "27:49",
+   "tema": "Mínimos locales en funciones no convexas",
+   "detalle": "Discusión sobre si SGD ayuda a escapar de mínimos locales y por qué en alta dimensión hay pocos mínimos locales malos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1669,
+   "fin_s": 1956
+  },
+  {
+   "inicio": "32:36",
+   "tema": "Mini-batches y preguntas pendientes",
+   "detalle": "Se introduce el SGD con batches por la utilización de GPU y se plantean las dos preguntas: cómo definir h theta y cómo calcular gradientes (backpropagation).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1956,
+   "fin_s": 2178
+  },
+  {
+   "inicio": "36:18",
+   "tema": "Motivación: ReLU y modelo 1D",
+   "detalle": "Con el ejemplo de precios de casas se motiva un modelo no lineal basado en max(wx+b, 0), la ReLU, como primera red neuronal de una dimensión.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2178,
+   "fin_s": 2530
+  },
+  {
+   "inicio": "42:10",
+   "tema": "Neuronas y red de dos capas",
+   "detalle": "Se generaliza a entradas de alta dimensión, se arman varias neuronas con features intermedias y se define una red de dos capas con pesos y biases.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2530,
+   "fin_s": 3057
+  },
+  {
+   "inicio": "50:57",
+   "tema": "Notación matricial y conteo de parámetros",
+   "detalle": "Se reescribe la capa como ReLU(Wx+b) con matrices y se cuenta el número de parámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3057,
+   "fin_s": 3293
+  },
+  {
+   "inicio": "54:53",
+   "tema": "Funciones de activación",
+   "detalle": "Se presentan sigmoid, tanh, leaky ReLU y GELU como alternativas a la ReLU.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3293,
+   "fin_s": 3492
+  },
+  {
+   "inicio": "58:12",
+   "tema": "Composición de capas, dimensiones y MLP",
+   "detalle": "Se compone la red capa por capa, se explica la compatibilidad de dimensiones y el concepto de MLP.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3492,
+   "fin_s": 3908
+  },
+  {
+   "inicio": "1:05:08",
+   "tema": "Residual connections y ResNet",
+   "detalle": "Se define el residual block, la intuición de modelar solo la diferencia y las explicaciones desde la optimización.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3908,
+   "fin_s": 4319
+  },
+  {
+   "inicio": "1:11:59",
+   "tema": "Layer norm y RMS norm",
+   "detalle": "Se explican la normalización con parámetros entrenables beta y gamma, la variante RMS norm y la invariancia a escala que estabiliza el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4319,
+   "fin_s": 4755
+  },
+  {
+   "inicio": "1:19:15",
+   "tema": "Convolutional networks (breve)",
+   "detalle": "Se menciona que una convolución equivale a una matriz Toeplitz con parámetros compartidos y que hoy se usa menos que los transformers.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4755,
+   "fin_s": 4828
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,143 @@
+{
+ "resumen": "Christopher Potts explica cómo organizar datasets para evaluar sistemas de NLP. Repasa el split clásico train/dev/test y sus riesgos, como el sobreajuste implícito a los mismos conjuntos de test a lo largo del tiempo. Luego compara dos variantes de cross-validation, random splits y K-folds, con sus ventajas, desventajas y herramientas de scikit-learn.",
+ "temas": [
+  "Datos y evaluación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "train/dev/test split",
+  "test set como honor system",
+  "sobreajuste a benchmarks",
+  "comparación justa (apples-to-apples)",
+  "hyperparameter optimization",
+  "cross-validation",
+  "random splits",
+  "stratified splits",
+  "K-folds cross-validation",
+  "trade-off tamaño de train/test",
+  "scikit-learn model_selection"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y objetivo de la clase",
+   "detalle": "Potts presenta la parte 4 de la serie sobre métodos y métricas, centrada en cómo organizar datasets para evaluar en NLP.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Split clásico train/dev/test y sus límites",
+   "detalle": "Se explica el formato train/dev/test, que requiere datasets grandes porque los splits de dev y test no sirven para entrenar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 36,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Reglas del test set y honor system",
+   "detalle": "El test set se usa una sola vez al final del desarrollo, con reporte único, lo que permite estimar la generalización real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 68,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Sobreajuste implícito a dev y test sets",
+   "detalle": "Al reutilizar los mismos conjuntos a lo largo de los años, el progreso en benchmarks puede deberse a lecciones implícitas sobre el test set y no al progreso real de la tarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 101,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Datasets sin split y comparaciones justas",
+   "detalle": "Cuando un dataset no trae split predefinido, hay que usar el mismo régimen de evaluación para comparar modelos de forma válida, sobre todo en datasets chicos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 132,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Imponer un split al inicio del proyecto",
+   "detalle": "Fijar un split desde el comienzo simplifica el setup experimental y reduce la necesidad de hyperparameter optimization, siempre que el dataset sea grande.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 195,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Cuándo pasar a cross-validation",
+   "detalle": "En datasets chicos, un split fijo deja poco dato y el rendimiento varía mucho, por lo que conviene usar cross-validation y promediar los resultados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 226,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Dos variantes de cross-validation",
+   "detalle": "Se introduce la idea de particionar el dataset varias veces y promediar las métricas para obtener un resumen confiable del desempeño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 258,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Random splits y estratificación",
+   "detalle": "Se describe repetir k veces mezclar y dividir el dataset en train y test, y en general estratificar para mantener la distribución de clases.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 289,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Splits no estratificados para stress test",
+   "detalle": "Puede tener sentido usar distribuciones distintas entre train y test, por ejemplo balanceadas o sesgadas, para forzar al sistema en una hipótesis concreta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 322,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Ventajas y desventajas de random splits",
+   "detalle": "La proporción train/test es independiente del número de splits, pero no hay garantía de que cada ejemplo se use la misma cantidad de veces, lo que puede afectar datasets chicos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 352,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Herramientas de scikit-learn para random splits",
+   "detalle": "Se mencionan ShuffleSplit, StratifiedShuffleSplit y train_test_split del paquete model_selection para generar splits de forma flexible.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 416,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "K-folds cross-validation: procedimiento",
+   "detalle": "Con tres folds se hacen tres experimentos, usando cada fold como test una vez y los otros dos como train.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 447,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Ventajas y límites de K-folds",
+   "detalle": "Cada ejemplo aparece exactamente k-1 veces en train y una vez en test, pero el valor de K fija la proporción train/test, algo que puede ser inflexible.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 479,
+   "fin_s": 541
+  },
+  {
+   "inicio": "09:01",
+   "tema": "Comparación final y herramientas de K-folds",
+   "detalle": "Se contrasta la independencia de los random splits con la rigidez de K-folds y se listan KFold, StratifiedKFold y cross_val_score en scikit-learn.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 541,
+   "fin_s": 582
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,121 @@
+{
+ "resumen": "La clase explica cómo hacer más escalable GraphRNN, un modelo generativo de grafos, usando un orden de nodos por búsqueda en anchura (BFS) que reduce las dependencias de largo alcance al generar aristas. Después muestra cómo evaluar la calidad de los grafos generados con estadísticas de grafos, earth mover distance y maximum mean discrepancy, porque comparar grafos directamente es intratable.",
+ "temas": [
+  "Grafos y GNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "GraphRNN",
+  "Orden de nodos BFS",
+  "Matriz de adyacencia",
+  "Dependencias de largo alcance",
+  "Generación autorregresiva de aristas",
+  "Isomorfismo de grafos",
+  "Distribución de grados",
+  "Coeficiente de clustering",
+  "Earth mover distance",
+  "Maximum mean discrepancy",
+  "Modelos de grafos clásicos (Kronecker, Barabási-Albert, MMSB)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Escalar GraphRNN y el problema de las aristas",
+   "detalle": "Se plantea que en un grafo cualquier nodo puede conectarse con cualquier nodo previo, lo que obliga al modelo a recordar demasiado al generar aristas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Orden de nodos BFS como solución",
+   "detalle": "Se propone numerar los nodos con un recorrido en anchura para que el modelo aprenda con dependencias más simples.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 128,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Por qué el orden BFS reduce la memoria",
+   "detalle": "Con ese orden, un nodo nuevo nunca se conecta con nodos viejos ya cerrados, así que el modelo solo necesita memoria de unos pocos pasos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 193,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Generar solo una banda de la matriz",
+   "detalle": "Como los grafos reales son dispersos, el modelo solo debe generar una franja pequeña de la matriz de adyacencia en lugar de toda la triangular superior.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 286,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "Evaluar generación de grafos: visual vs estadística",
+   "detalle": "Se explica que la inspección visual sirve de intuición, pero hace falta una medida estadística de similitud entre grafos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 379,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "GraphRNN frente a modelos clásicos generativos",
+   "detalle": "Se muestran ejemplos donde GraphRNN genera grillas y estructuras de comunidades que los modelos Kronecker, Barabási-Albert y MMSB no logran reproducir.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 448,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Generalidad: aprender la estructura sin etiquetas",
+   "detalle": "GraphRNN aprende por sí solo el tipo de estructura de los grafos de entrenamiento sin que se le indique si son grillas o comunidades.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 511,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Por qué no comparar grafos por alineación directa",
+   "detalle": "Alinear dos grafos es costoso y el problema de isomorfismo es difícil, así que se opta por comparar estadísticas de los grafos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 545,
+   "fin_s": 608
+  },
+  {
+   "inicio": "10:08",
+   "tema": "Estadísticas de grafos y enfoque en dos pasos",
+   "detalle": "Cada grafo se describe con distribuciones como grados, clustering u orbit counts, y luego se comparan los conjuntos de grafos reales y generados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 608,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Earth mover distance para comparar distribuciones",
+   "detalle": "Se define la earth mover distance como el mínimo esfuerzo para transformar una distribución en otra, calculable con un problema de programación lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 701,
+   "fin_s": 799
+  },
+  {
+   "inicio": "13:19",
+   "tema": "Maximum mean discrepancy para agregar similitudes",
+   "detalle": "La maximum mean discrepancy agrega las distancias entre estadísticas usando embeddings medios de las distribuciones y un kernel L2.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 799,
+   "fin_s": 862
+  },
+  {
+   "inicio": "14:22",
+   "tema": "Pipeline completo de evaluación de grafos",
+   "detalle": "Se resume el proceso: calcular estadísticas por grafo, medir diferencias con earth mover distance y agregarlas con maximum mean discrepancy para evaluar train y test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 862,
+   "fin_s": 929
+  }
+ ],
+ "modelo": "haiku"
+}

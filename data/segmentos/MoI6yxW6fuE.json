@@ -1,0 +1,194 @@
+{
+ "resumen": "Charla de Stanford en la que Jan (de Togi) propone que la física debe ser parte central de los modelos de physical AI para robots, en vez de confiar solo en grandes volúmenes de datos. Muestra un enfoque basado en grafos de cinemática, arquitecturas agénticas y ejecución en tiempo real sobre GPU, con casos de logística, construcción, agricultura y aeropuertos.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Grafos y GNNs",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "physical AI",
+  "física como base del modelo",
+  "cinemática del robot",
+  "grafo de nodos y aristas",
+  "embeddings multimodales",
+  "VLA (vision-language-action)",
+  "transferencia entre embodiments",
+  "out-of-distribution",
+  "physics-informed loss",
+  "agentes y orquestación",
+  "inferencia en tiempo real en GPU",
+  "flywheel de datos en producción",
+  "edge cases"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y tesis: física como base de physical AI",
+   "detalle": "El speaker presenta su trayectoria y plantea que el próximo salto en robótica requiere integrar física en los modelos, no solo datos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Robots empresariales y valor económico de la distribución",
+   "detalle": "Se describen los casos de uso prioritarios (ensamblado, materiales, construcción, agricultura, distribución) y el impacto económico de automatizarlos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 133,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Del modelo específico al modelo único",
+   "detalle": "Se compara la era de detectores separados con los modelos generales actuales que sirven para muchas aplicaciones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 292,
+   "fin_s": 354
+  },
+  {
+   "inicio": "05:54",
+   "tema": "Formulación de ML: input, output, datos y loss",
+   "detalle": "Se explica que para resolver un problema con ML hay que definir la entrada, la salida, los datos disponibles y la función de pérdida a optimizar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 354,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Caso de profundidad desde una imagen con CRF",
+   "detalle": "Se muestra cómo, con Andrew Ng en 2004, se planteó la estimación de profundidad como problema de aprendizaje usando campos aleatorios condicionales sobre un grafo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 416,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "CNNs, OCR y monitoreo de salud con radar",
+   "detalle": "Se revisan las redes convolucionales como base de la percepción y un caso de radar que estima respiración y pulso con aprobación de la FDA.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 508,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "El problema de los datos y los edge cases",
+   "detalle": "Se argumenta que recolectar datos del mundo físico no alcanza, porque los casos raros (polvo, situaciones largas) hacen inviable escalar solo con datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 666,
+   "fin_s": 826
+  },
+  {
+   "inicio": "13:46",
+   "tema": "Robot que corta comida y embeddings desde YouTube",
+   "detalle": "Se cuenta el experimento de cortar alimentos y el aprendizaje de embeddings conjuntos entre lenguaje, visión y acción a partir de videos de recetas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 826,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Transferencia entre modalidades y dominios desplazados",
+   "detalle": "Se explica que los conceptos aprendidos en una modalidad se transfieren a otra, pero los videos humanos no encajan perfectamente con la forma del robot.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1015,
+   "fin_s": 1144
+  },
+  {
+   "inicio": "19:04",
+   "tema": "Codificar física: cinemática como grafo",
+   "detalle": "Se representa el cuerpo del robot o humano como grafo de nodos y aristas, donde cada parte se modela con dependencia cinemática local.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1144,
+   "fin_s": 1396
+  },
+  {
+   "inicio": "23:16",
+   "tema": "Arquitectura VLAM agéntica con física integrada",
+   "detalle": "Se describe el pipeline con encoders, un modelo grande que minimiza una pérdida y agentes como interfaz, donde la cinemática y la física blanda se incorporan en cada etapa.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1396,
+   "fin_s": 1487
+  },
+  {
+   "inicio": "24:47",
+   "tema": "Tiempo real: modelo y datos en GPU con Nvidia",
+   "detalle": "Se explica cómo mantener el modelo y los datos en memoria de GPU para responder en menos de 100 milisegundos y así operar en el borde.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1487,
+   "fin_s": 1549
+  },
+  {
+   "inicio": "25:49",
+   "tema": "Demos de manipulación y rol del grafo",
+   "detalle": "Se muestran ejemplos como plegar cajas con pocos ejemplos y cortar alimentos, y se responde qué es el grafo y cómo se incorpora la cinemática de la escena.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1549,
+   "fin_s": 1825
+  },
+  {
+   "inicio": "30:25",
+   "tema": "Agentes como memoria y orquestación de habilidades",
+   "detalle": "Se argumenta que los agentes permiten retener memoria de largo plazo que las VLA actuales no tienen, y se los compara con HMM y LSTM.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1825,
+   "fin_s": 2017
+  },
+  {
+   "inicio": "33:37",
+   "tema": "Flywheel de datos y despliegues en producción",
+   "detalle": "Se explica cómo recolectar datos sin costo adicional al operar robots en producción y cómo iterar el producto cada pocas semanas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2017,
+   "fin_s": 2202
+  },
+  {
+   "inicio": "36:42",
+   "tema": "Despliegues en logística, construcción, agricultura y aeropuertos",
+   "detalle": "Se presentan casos concretos como paletizado de cajas, paredes de construcción, maquinaria agrícola y operaciones de aeropuerto.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2202,
+   "fin_s": 2735
+  },
+  {
+   "inicio": "45:35",
+   "tema": "Preguntas sobre diseño de robots, carreras y regulación",
+   "detalle": "Se responde sobre cómo el método puede guiar el diseño de morfologías, qué estudiar y cómo navegar regulaciones como las de la FAA y la FDA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2735,
+   "fin_s": 2986
+  },
+  {
+   "inicio": "49:46",
+   "tema": "Control de motores y modularidad frente a end-to-end",
+   "detalle": "Se explica que los clientes no quieren modelos end-to-end que controlen torques directamente, y que el framework agéntico permite usar la salida a distintos niveles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2986,
+   "fin_s": 3181
+  },
+  {
+   "inicio": "53:01",
+   "tema": "Entrenamiento con pocos ejemplos y eventos sensoriales",
+   "detalle": "Se describe cómo se carga el archivo del robot, cómo se entrena con cientos de ejemplos y por qué eventos salientes en sensores táctiles y de audio importan.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3181,
+   "fin_s": 3492
+  },
+  {
+   "inicio": "58:12",
+   "tema": "Integración con stacks existentes y el cambio de software",
+   "detalle": "Se explica cómo sumar agentes a frameworks de software como el de Dexterity y cómo la IA pasa a ser el marco de la arquitectura en lugar de una pieza dentro de él.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3492,
+   "fin_s": 3616
+  },
+  {
+   "inicio": "60:16",
+   "tema": "Tendencias: estratificación de la robótica y oportunidades de investigación",
+   "detalle": "Se analiza la especialización en empresas de modelos, testing y despliegue, y se proponen líneas de investigación sobre datos espacio-temporales, causalidad y sensores.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3616,
+   "fin_s": 3848
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

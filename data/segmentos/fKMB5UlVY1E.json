@@ -1,0 +1,163 @@
+{
+ "resumen": "Bienvenida a la cuarta edición de CS25 sobre Transformers, con una línea de tiempo desde RNN y LSTM hasta la atención y los LLM actuales. Se explica el mecanismo de atención (queries, keys y values), el escalado y las habilidades emergentes, RLHF, la aplicación en agentes y los desafíos abiertos como memoria, interpretabilidad, alucinaciones y seguridad.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "Self-attention",
+  "Queries, keys y values",
+  "Multi-head attention",
+  "Encoder-decoder vs. decoder-only",
+  "Next-token prediction",
+  "Habilidades emergentes",
+  "RLHF y DPO",
+  "Mixture of Experts (MoE)",
+  "Chain of thought",
+  "Agentes autónomos (niveles L0 a L5)",
+  "RAG y memoria externa",
+  "Model editing (ROME)",
+  "Alucinaciones",
+  "Datos sintéticos (Phi)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida, ponentes y objetivos del curso",
+   "detalle": "Los organizadores presentan a los estudiantes y al equipo, y explican que el curso busca cubrir cómo funcionan los Transformers, sus aplicaciones y los desafíos abiertos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Línea de tiempo: de RNN a la atención y Transformers",
+   "detalle": "Se recorre cómo la atención empezó en visión, explotó con el paper Attention Is All You Need en 2017 y llevó a modelos como BERT, GPT-3, AlphaFold y Sora.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 227,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Desafíos de NLP y evolución de los embeddings",
+   "detalle": "Se explican las dificultades propias del texto, desde los métodos basados en reglas como ELIZA hasta word2vec, GloVe, ELMo y las arquitecturas RNN y LSTM.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 380,
+   "fin_s": 571
+  },
+  {
+   "inicio": "09:31",
+   "tema": "Mecanismo de atención: queries, keys y values",
+   "detalle": "Se explica la atención como un soft match en la analogía de una biblioteca, la fórmula de atención y cómo multi-head attention aprende representaciones distintas en paralelo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 571,
+   "fin_s": 886
+  },
+  {
+   "inicio": "14:46",
+   "tema": "Encoder-decoder, cross-attention y comparación con RNN",
+   "detalle": "Se diferencian los modelos encoder-decoder de los decoder-only como GPT y se comparan los Transformers con las RNN en dependencias de largo alcance, gradientes y paralelización.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 886,
+   "fin_s": 982
+  },
+  {
+   "inicio": "16:22",
+   "tema": "LLMs, next-token prediction y habilidades emergentes",
+   "detalle": "Se describe el entrenamiento de LLM con predicción del siguiente token y sus costos, y se analizan las habilidades emergentes que aparecen de forma abrupta al escalar el modelo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 982,
+   "fin_s": 1299
+  },
+  {
+   "inicio": "21:39",
+   "tema": "RLHF, DPO y arquitecturas GPT y Gemini",
+   "detalle": "Se presenta RLHF con feedback humano como técnica de alineación, DPO como alternativa más simple, y la evolución de GPT y Gemini con mixture of experts.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1299,
+   "fin_s": 1463
+  },
+  {
+   "inicio": "24:23",
+   "tema": "Estado actual de los LLM y su expansión",
+   "detalle": "Se repasa la adopción masiva de ChatGPT, los modelos de diffusion transformer como Sora y las preocupaciones de toxicidad y sesgo, junto con las expectativas futuras y lo que falta para llegar a AGI.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1463,
+   "fin_s": 1873
+  },
+  {
+   "inicio": "31:13",
+   "tema": "Aprendizaje humano vs. LLM, BabyLM y datos sintéticos",
+   "detalle": "Se contrasta el aprendizaje estadístico de los LLM con el aprendizaje humano, estructurado y multimodal, y se muestra cómo modelos como Phi logran rendimiento alto con datos sintéticos de calidad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1873,
+   "fin_s": 2276
+  },
+  {
+   "inicio": "37:56",
+   "tema": "Memorización, contaminación de benchmarks y aprendizaje continuo",
+   "detalle": "Se discute si los LLM realmente aprenden o memorizan, cómo la contaminación distorsiona los benchmarks, el caso de la demanda del New York Times y la necesidad de aprendizaje continuo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2276,
+   "fin_s": 2404
+  },
+  {
+   "inicio": "40:04",
+   "tema": "Interpretabilidad, model editing y alucinaciones",
+   "detalle": "Se presentan la interpretabilidad mecanicista, la edición de hechos con ROME, las ideas de auto-reflexión y calibración, y el problema de las alucinaciones con su posible mitigación vía RAG.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2404,
+   "fin_s": 2689
+  },
+  {
+   "inicio": "44:49",
+   "tema": "Chain of thought, tree of thoughts y Socratic questioning",
+   "detalle": "Se explica el razonamiento paso a paso como habilidad emergente, sus errores frecuentes en modelos chicos, y variantes más flexibles como tree of thoughts y el cuestionamiento socrático.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2689,
+   "fin_s": 2998
+  },
+  {
+   "inicio": "49:58",
+   "tema": "Agentes: motivación, demo del examen de manejo y autonomía",
+   "detalle": "Se argumenta por qué conviene construir agentes que usen interfaces humanas, se muestra una demo que aprobó el examen de manejo de California y se definen los niveles de autonomía L0 a L5.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2998,
+   "fin_s": 3590
+  },
+  {
+   "inicio": "59:50",
+   "tema": "Memoria y personalización de agentes",
+   "detalle": "Se compara el LLM con una CPU cuya ventana de contexto funciona como RAM, se propone la memoria con embeddings y bases vectoriales y se discuten la personalización y la privacidad del usuario.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3590,
+   "fin_s": 3965
+  },
+  {
+   "inicio": "1:06:05",
+   "tema": "Sistemas multiagente y comunicación entre agentes",
+   "detalle": "Se plantean las ventajas del paralelismo y la especialización de múltiples agentes, con un esquema de manager y workers, y los desafíos de comunicar información en lenguaje natural.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3965,
+   "fin_s": 4436
+  },
+  {
+   "inicio": "1:13:56",
+   "tema": "LLM como sistema operativo y seguridad de agentes",
+   "detalle": "Se presenta la analogía del LLM OS de Karpathy, con contexto como RAM, herramientas y periféricos, y se abordan los riesgos de seguridad, permisos y sandboxing de los agentes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4436,
+   "fin_s": 4597
+  },
+  {
+   "inicio": "1:16:37",
+   "tema": "Próxima clase, inscripción y cierre",
+   "detalle": "Se anuncia la charla de Jason Wei y Hyung Won Chung de OpenAI la semana siguiente, se indica cómo inscribirse y seguir por Zoom y se informan los canales de comunicación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4597,
+   "fin_s": 4649
+  }
+ ],
+ "modelo": "haiku"
+}

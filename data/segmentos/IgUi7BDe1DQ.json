@@ -1,0 +1,208 @@
+{
+ "resumen": "La clase compara los enfoques frecuentistas y bayesianos, mostrando cómo la regla de Bayes permite calcular una distribución posterior y hacer predicciones con incertidumbre. Luego aplica la idea a la regresión lineal bayesiana y a los procesos gaussianos, un método no paramétrico basado en kernels.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Inferencia bayesiana",
+  "Prior y posterior",
+  "Posterior predictiva",
+  "Regresión lineal bayesiana",
+  "Procesos gaussianos",
+  "Kernel y teorema de Mercer",
+  "Condicionamiento gaussiano",
+  "Métodos paramétricos vs no paramétricos",
+  "Incertidumbre en predicciones",
+  "Estimación por máxima verosimilitud"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: enfoques paramétrico y no paramétrico",
+   "detalle": "Se presenta el plan de la clase: métodos bayesianos con regresión lineal bayesiana como ejemplo paramétrico y procesos gaussianos como ejemplo no paramétrico.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Repaso de kernels, Mercer y SVM",
+   "detalle": "Se recuerda qué es un kernel, sus propiedades de simetría y semidefinición positiva, y por qué los métodos con kernel escalan según la cantidad de ejemplos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 36,
+   "fin_s": 395
+  },
+  {
+   "inicio": "06:35",
+   "tema": "Frecuentistas vs bayesianos: parámetro fijo o aleatorio",
+   "detalle": "Se contrasta tratar θ como constante desconocida con tratarlo como variable aleatoria con distribución a priori, y cómo cambia el estimador.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 395,
+   "fin_s": 561
+  },
+  {
+   "inicio": "09:21",
+   "tema": "Prior, verosimilitud y regla de Bayes",
+   "detalle": "Se deriva la posterior p(θ|x) = p(x|θ)p(θ)/p(x), explicando cómo se obtiene p(x) por marginalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 561,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Receta bayesiana y posterior predictiva en supervisado",
+   "detalle": "Se aplica el procedimiento a aprendizaje supervisado: prior sobre θ, posterior con datos (x, y) y predicción integrando sobre θ.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 789,
+   "fin_s": 1379
+  },
+  {
+   "inicio": "22:59",
+   "tema": "Predicción como promedio ponderado y subjetividad del prior",
+   "detalle": "Se interpreta la predicción como promedio ponderado de modelos según la posterior, y se discuten las críticas por la subjetividad de la elección del prior.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1379,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Limitaciones de los modelos paramétricos",
+   "detalle": "La forma funcional fija limita la flexibilidad aunque haya muchos datos, lo que motiva los métodos no paramétricos que consideran un espacio amplio de funciones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1574,
+   "fin_s": 1849
+  },
+  {
+   "inicio": "30:49",
+   "tema": "Regresión lineal bayesiana: modelo y prior gaussiano",
+   "detalle": "Se plantea y_i = θᵀx_i + ε_i con ruido gaussiano y prior normal sobre θ, comparándolo con la regresión lineal estándar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1849,
+   "fin_s": 2083
+  },
+  {
+   "inicio": "34:43",
+   "tema": "Posterior de θ y relación con ecuaciones normales",
+   "detalle": "Se obtiene la posterior gaussiana de θ y se muestra que se parece a las ecuaciones normales con un término diagonal que agrega regularización.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2083,
+   "fin_s": 2476
+  },
+  {
+   "inicio": "41:16",
+   "tema": "Posterior predictiva e incertidumbre en las predicciones",
+   "detalle": "Se explica que la posterior predictiva da una distribución y no un punto, y que la varianza crece lejos de los datos de entrenamiento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2476,
+   "fin_s": 2821
+  },
+  {
+   "inicio": "47:01",
+   "tema": "Intervalos de confianza frecuentistas vs intervalos bayesianos",
+   "detalle": "Se diferencia la interpretación de un intervalo de confianza frecuentista de la de un intervalo de probabilidad sobre el parámetro verdadero.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2821,
+   "fin_s": 3011
+  },
+  {
+   "inicio": "50:11",
+   "tema": "Predictiva posterior en regresión bayesiana con gaussianas",
+   "detalle": "Se usa que una combinación lineal de una gaussiana es gaussiana para obtener la media y varianza de la predicción de y*.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3011,
+   "fin_s": 3430
+  },
+  {
+   "inicio": "57:10",
+   "tema": "Analogía entre gaussianas multivariadas y procesos gaussianos",
+   "detalle": "Se traslada la intuición de vectores a funciones: el proceso gaussiano es una distribución sobre funciones definida por media y kernel.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3430,
+   "fin_s": 3852
+  },
+  {
+   "inicio": "1:04:12",
+   "tema": "Propiedades de la gaussiana: marginalización y condicionamiento",
+   "detalle": "Se revisan marginalización, condicionamiento y suma de gaussianas, con el caso escalar para interpretar la correlación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3852,
+   "fin_s": 4494
+  },
+  {
+   "inicio": "1:14:54",
+   "tema": "Definición de procesos gaussianos con media y kernel",
+   "detalle": "Se define f ~ GP(m, k) y se establece la correspondencia uno a uno entre kernels y matrices de covarianza positivas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4494,
+   "fin_s": 4663
+  },
+  {
+   "inicio": "1:17:43",
+   "tema": "Marginalización a puntos de entrenamiento y test",
+   "detalle": "Se reduce el proceso infinito a un vector gaussiano finito con las matrices de kernel de los puntos de train y test.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4663,
+   "fin_s": 5270
+  },
+  {
+   "inicio": "1:27:50",
+   "tema": "Ruido gaussiano y distribución conjunta de y y y*",
+   "detalle": "Se suma el ruido gaussiano σ²I a la matriz de kernel para obtener la distribución conjunta de las observaciones y las predicciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5270,
+   "fin_s": 5598
+  },
+  {
+   "inicio": "1:33:18",
+   "tema": "Posterior predictiva de GP y el kernel como decisión clave",
+   "detalle": "Se obtienen la media y la covarianza posteriores, y se destaca que elegir el kernel es la única decisión de diseño, con necesidad de guardar el conjunto de entrenamiento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5598,
+   "fin_s": 5730
+  },
+  {
+   "inicio": "1:35:30",
+   "tema": "Límites de las propiedades gaussianas y otros procesos",
+   "detalle": "Se discute por qué las propiedades cerradas solo valen para gaussianas, con ruido no gaussiano o familias exponenciales, y se menciona el proceso de Wiener.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5730,
+   "fin_s": 6156
+  },
+  {
+   "inicio": "1:42:36",
+   "tema": "Visualización de GP con distintos kernels en distill.pub",
+   "detalle": "Se muestran priors y posteriors con kernels RBF, periódico y lineal, y cómo la varianza baja cerca de los datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 6156,
+   "fin_s": 6345
+  },
+  {
+   "inicio": "1:45:45",
+   "tema": "Overfitting y trade-off de modelos no paramétricos",
+   "detalle": "Se debate si la flexibilidad del GP es overfitting, señalando que el concepto es impreciso y que con datos suficientes el método funciona bien.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 6345,
+   "fin_s": 6440
+  },
+  {
+   "inicio": "1:47:20",
+   "tema": "Composición de kernels y su efecto en el prior",
+   "detalle": "Se explica que pueden combinarse kernels existentes con reglas que preserven la validez, y cómo cambia el prior y el posterior.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 6440,
+   "fin_s": 6567
+  },
+  {
+   "inicio": "1:49:27",
+   "tema": "Cuándo usar GP: validación cruzada y aprendizaje de kernels",
+   "detalle": "Se responde que la elección del método y del kernel se decide por desempeño en validación cruzada, y se menciona que existen técnicas para aprender kernels.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 6567,
+   "fin_s": 6672
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

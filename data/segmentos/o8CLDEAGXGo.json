@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase final del curso CS330 de Stanford analiza los límites actuales del meta-learning y el multi-task learning. Se revisan problemas como la memorización de etiquetas, la construcción de tareas a partir de datos sin estructura (series temporales o imágenes sin etiquetar) y el aprendizaje por refuerzo con familias de tareas muy distintas. Al final se presentan el benchmark Meta-World, el método PCGrad para gradientes en conflicto y una lista de problemas abiertos.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "meta-learning",
+  "few-shot learning",
+  "memorization problem",
+  "mutual information",
+  "meta-regularization",
+  "Bayesian Online Changepoint Detection",
+  "clustering para construir tareas (CACTUs)",
+  "DIAYN (diversity is all you need)",
+  "one-shot imitation learning",
+  "Meta-World",
+  "gradientes en conflicto",
+  "PCGrad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y presentación de la clase final",
+   "detalle": "Se anuncian la poster session, la fecha límite del reporte final, la evaluación del curso y la agenda de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 105
+  },
+  {
+   "inicio": "01:45",
+   "tema": "Cómo construir tareas para meta-learning",
+   "detalle": "Se repasa cómo se arman las tareas de few-shot classification y se plantea que en escenarios realistas no está claro cómo obtenerlas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 105,
+   "fin_s": 235
+  },
+  {
+   "inicio": "03:55",
+   "tema": "Shuffle de etiquetas y el problema de memorización",
+   "detalle": "Si las etiquetas no se mezclan entre tareas, el modelo puede memorizar la asignación y no usar los datos de entrenamiento, con el ejemplo del pose predictor.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 235,
+   "fin_s": 646
+  },
+  {
+   "inicio": "10:46",
+   "tema": "Flujo de información y meta-regularización",
+   "detalle": "Se formaliza la memorización con mutual information y se propone un information bottleneck sobre los parámetros theta, con resultados en MAML y CNPs.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 646,
+   "fin_s": 1277
+  },
+  {
+   "inicio": "21:17",
+   "tema": "Segmentar series temporales en tareas con MOCA",
+   "detalle": "Se presenta MOCA, que combina Bayesian Online Changepoint Detection con meta-learning para aprender sin límites de tarea explícitos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1277,
+   "fin_s": 1624
+  },
+  {
+   "inicio": "27:04",
+   "tema": "Generar tareas no supervisadas con clustering (CACTUs)",
+   "detalle": "Se agrupan embeddings de imágenes sin etiquetar con clustering para crear tareas few-shot y entrenar MAML o ProtoNets sobre ellas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1624,
+   "fin_s": 2132
+  },
+  {
+   "inicio": "35:32",
+   "tema": "Meta-RL no supervisado y propuesta de tareas con DIAYN",
+   "detalle": "Se comparan tareas aleatorias con skills diversas aprendidas con DIAYN como forma de preparar al agente antes de conocer la recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2132,
+   "fin_s": 2575
+  },
+  {
+   "inicio": "42:55",
+   "tema": "Conclusiones de la primera parte",
+   "detalle": "Se resumen las formas de aprender priors para few-shot adaptation con tareas no excluyentes, series temporales y datos no etiquetados.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2575,
+   "fin_s": 2641
+  },
+  {
+   "inicio": "44:01",
+   "tema": "Meta-learning entre familias de tareas distintas",
+   "detalle": "Se presenta el método watch, try, learn: una demostración para indicar la tarea y unos pocos trials para resolverla, comparado con otras variantes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2641,
+   "fin_s": 3183
+  },
+  {
+   "inicio": "53:03",
+   "tema": "Meta-World y el bajo rendimiento de meta-RL",
+   "detalle": "Se introduce Meta-World con 50 tareas de manipulación y se muestra que los algoritmos fallan incluso en el set de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3183,
+   "fin_s": 3410
+  },
+  {
+   "inicio": "56:50",
+   "tema": "Diagnóstico: el problema es de optimización",
+   "detalle": "Se descartan exploración, datos y capacidad del modelo, y se plantea que los gradientes de tareas distintas entran en conflicto y que la curvatura agrava el daño.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3410,
+   "fin_s": 3752
+  },
+  {
+   "inicio": "62:32",
+   "tema": "PCGrad: proyección de gradientes en conflicto",
+   "detalle": "Se explica el método que proyecta cada gradiente sobre el plano normal del otro cuando tienen producto interno negativo, con resultados y ablations.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3752,
+   "fin_s": 4035
+  },
+  {
+   "inicio": "67:15",
+   "tema": "Conclusiones sobre escalar a distribuciones amplias",
+   "detalle": "Se resume que escalar a distribuciones amplias de tareas es difícil y que conviene transmitir información de la tarea más allá de la recompensa.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4035,
+   "fin_s": 4065
+  },
+  {
+   "inicio": "67:45",
+   "tema": "Problemas abiertos: supuestos, distribution shift y multimodalidad",
+   "detalle": "Se discuten las suposiciones de que train y test comparten distribución, la necesidad de priors multimodales y cuándo conviene usar multitarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4065,
+   "fin_s": 4255
+  },
+  {
+   "inicio": "70:55",
+   "tema": "Benchmarks, eficiencia de algoritmos y tareas secuenciales",
+   "detalle": "Se plantea la necesidad de mejores benchmarks, de reducir el costo computacional de bi-level optimization, de entender teóricamente los métodos y de tratar tareas en secuencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4255,
+   "fin_s": 4410
+  },
+  {
+   "inicio": "73:30",
+   "tema": "Hacia sistemas generalistas y cierre del curso",
+   "detalle": "Se conecta el contenido del curso con la meta de construir sistemas más generales y se recuerdan las fechas de entrega y la evaluación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4410,
+   "fin_s": 4497
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

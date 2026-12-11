@@ -1,0 +1,187 @@
+{
+ "resumen": "Clase sobre Retrieval Augmented Generation (RAG): arranca con la guía para los proyectos del curso, explica la motivación y la arquitectura retriever-generator, y recorre en detalle indexing (chunking, contextual retrieval, RAPTOR, GraphRAG, HNSW) y retrieval (BM25, DPR, ColBERT, métricas, búsqueda híbrida). Cierra con agentic RAG (Self-RAG, CRAG, Search-R1) y los modos de falla del pipeline.",
+ "temas": [
+  "RAG y recuperación de información",
+  "NLP y embeddings",
+  "Prompting, razonamiento y agentes",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "RAG",
+  "retriever-generator",
+  "Dense Passage Retrieval (DPR)",
+  "chunking",
+  "contextual retrieval",
+  "RAPTOR",
+  "GraphRAG",
+  "HNSW",
+  "BM25",
+  "ColBERT",
+  "reciprocal rank fusion",
+  "Self-RAG",
+  "Search-R1"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Guía y criterios para el proyecto",
+   "detalle": "Se explican las expectativas del proyecto del curso: elegir un tema motivador, evaluar con rigor, ejemplos de temas y recomendaciones de datos y compute.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "Motivación de RAG y objetivos",
+   "detalle": "Con el ejemplo de los office hours se muestra que recuperar evidencia en el momento permite respuestas verificables y actualizables sin tocar los pesos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 359,
+   "fin_s": 521
+  },
+  {
+   "inicio": "08:41",
+   "tema": "Marco retriever-reader y arquitectura RAG",
+   "detalle": "Se presenta el esquema clásico de open-domain QA con retriever y reader y luego la arquitectura RAG con query encoder, MIPS y generador entrenado end-to-end.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 521,
+   "fin_s": 775
+  },
+  {
+   "inicio": "12:55",
+   "tema": "Retriever, generator y entrenamiento conjunto",
+   "detalle": "Se detallan RAG sequence vs RAG token, el entrenamiento con negative log-likelihood, el DPR con dos encoders BERT y el generador seq2seq, junto con los resultados.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 775,
+   "fin_s": 1122
+  },
+  {
+   "inicio": "18:42",
+   "tema": "Evolución a RAG modular y preguntas",
+   "detalle": "Se muestra el paso de naive RAG a variantes con pre-retrieval, post-retrieval y módulos, con preguntas sobre costo, modelos frontier y vigencia de BERT.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1122,
+   "fin_s": 1413
+  },
+  {
+   "inicio": "23:33",
+   "tema": "Indexing: embeddings y unidades de recuperación",
+   "detalle": "Se repasan embeddings estáticos, contextuales, de pasaje, multimodales y de grafos, y la métrica de similitud usada para recuperar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1413,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Estrategias de chunking",
+   "detalle": "Se comparan segmentación de tamaño fijo, con overlap, semántica, enriquecida con contexto y dinámica guiada por LLMs, con un ejemplo concreto.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1574,
+   "fin_s": 1762
+  },
+  {
+   "inicio": "29:22",
+   "tema": "Contextual retrieval y búsqueda híbrida",
+   "detalle": "Se explica la técnica de anteponer contexto generado por un LLM a cada segmento e indexarlo con embeddings y BM25, y cómo reduce los fallos de recuperación.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1762,
+   "fin_s": 2080
+  },
+  {
+   "inicio": "34:40",
+   "tema": "Late chunking",
+   "detalle": "Se embebe el documento completo antes de segmentar para que cada chunk conserve información global, con mayor mejora en chunks chicos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2080,
+   "fin_s": 2206
+  },
+  {
+   "inicio": "36:46",
+   "tema": "Índices jerárquicos y GraphRAG",
+   "detalle": "Se presentan RAPTOR, que arma un árbol de resúmenes, y GraphRAG, que usa un grafo de conocimiento con comunidades para responder preguntas globales.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2206,
+   "fin_s": 2430
+  },
+  {
+   "inicio": "40:30",
+   "tema": "Preguntas sobre estructuras de indexing",
+   "detalle": "Se discuten las ventajas y costos de estructuras complejas, la elección de comunidades, la calidad del LLM usado y los errores en cascada.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2430,
+   "fin_s": 2712
+  },
+  {
+   "inicio": "45:12",
+   "tema": "Búsqueda vectorial aproximada y HNSW",
+   "detalle": "Se contrasta la búsqueda exacta con ANN, IVF y cuantización, y se explica el grafo jerárquico HNSW.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2712,
+   "fin_s": 2932
+  },
+  {
+   "inicio": "48:52",
+   "tema": "BM25 y su intuición",
+   "detalle": "Se desglosa el score BM25 con IDF y saturación de term frequency como baseline clásico sin entrenamiento.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2932,
+   "fin_s": 3197
+  },
+  {
+   "inicio": "53:17",
+   "tema": "DPR y loss contrastiva",
+   "detalle": "Se explica el costo offline/online del DPR y su entrenamiento con negativos in-batch y hard negatives de BM25.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3197,
+   "fin_s": 3325
+  },
+  {
+   "inicio": "55:25",
+   "tema": "Métricas de evaluación de retrieval",
+   "detalle": "Se definen hit@k, failed@k, NDCG@k, MRR y recall@k.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3325,
+   "fin_s": 3509
+  },
+  {
+   "inicio": "58:29",
+   "tema": "Resultados de DPR y búsqueda híbrida",
+   "detalle": "Se comparan DPR y BM25 con pocos datos de entrenamiento y se propone fusionar ambos con reciprocal rank fusion.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3509,
+   "fin_s": 3735
+  },
+  {
+   "inicio": "1:02:15",
+   "tema": "Bi-encoder, cross-encoder y ColBERT",
+   "detalle": "Se comparan bi-encoders, cross-encoders y late interaction con MaxSim, discutiendo el tradeoff entre precómputo y calidad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3735,
+   "fin_s": 4086
+  },
+  {
+   "inicio": "1:08:06",
+   "tema": "Agentic RAG: Self-RAG y CRAG",
+   "detalle": "Se plantea la recuperación como acción del agente y se presentan Self-RAG con tokens de reflexión y CRAG con un evaluador entre retriever y generator.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4086,
+   "fin_s": 4311
+  },
+  {
+   "inicio": "1:11:51",
+   "tema": "Search-R1: aprender a buscar con RL",
+   "detalle": "Se entrena con RL al modelo para alternar razonamiento y búsquedas, con recompensa solo por la respuesta final.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4311,
+   "fin_s": 4470
+  },
+  {
+   "inicio": "1:14:30",
+   "tema": "Modos de falla de RAG",
+   "detalle": "Se resumen las fallas en retrieval, en el reader y en el loop, incluyendo lost in the middle, evidencia conflictiva, errores compuestos y prompt injection.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4470,
+   "fin_s": 4591
+  }
+ ],
+ "modelo": "sonnet"
+}

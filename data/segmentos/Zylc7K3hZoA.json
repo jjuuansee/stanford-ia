@@ -1,0 +1,70 @@
+{
+ "resumen": "El video explica cómo usar remuestreo por permutación para construir la distribución nula de un t-statistic de dos muestras y calcular un p-value, sin depender de la distribución teórica. Se muestra con datos de expresión génica cuándo el resultado coincide con la teoría y cuándo difiere, y se discuten las ventajas y costos del método.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "permutation test",
+  "hipótesis nula",
+  "two-sample t-statistic",
+  "distribución nula simulada",
+  "p-value bilateral",
+  "número de remuestreos B",
+  "distribución nula teórica",
+  "trade-off cómputo vs. supuestos",
+  "control de FDR",
+  "expresión génica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Idea del remuestreo bajo hipótesis nula",
+   "detalle": "Bajo la hipótesis nula se mezclan (shuffle) las observaciones de X e Y, se recalcula el t-statistic muchas veces (B grande) y así se simula la distribución nula.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 91
+  },
+  {
+   "inicio": "01:31",
+   "tema": "Cálculo del p-value bilateral por remuestreo",
+   "detalle": "El p-value es la fracción de estadísticos de datos reordenados que superan en valor absoluto al t-statistic observado, y el valor absoluto hace que la prueba sea bilateral.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 91,
+   "fin_s": 186
+  },
+  {
+   "inicio": "03:06",
+   "tema": "Ejemplo con expresión génica: remuestreo vs. teoría",
+   "detalle": "Se comparan la distribución nula simulada y la teórica para dos genes, observando p-values casi iguales en uno y diferencias en el otro.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 186,
+   "fin_s": 311
+  },
+  {
+   "inicio": "05:11",
+   "tema": "Cuándo conviene usar remuestreo",
+   "detalle": "Se discute el trade-off entre tiempo de cómputo y supuestos más débiles, y se señala que conviene remuestrear cuando la muestra es chica o la distribución nula teórica no está disponible.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 311,
+   "fin_s": 375
+  },
+  {
+   "inicio": "06:15",
+   "tema": "Extensiones: control de FDR y otros estadísticos",
+   "detalle": "Se menciona que el remuestreo también sirve para controlar el FDR y para otros estadísticos de prueba, aunque requiere diseñar el método según la hipótesis nula, lo cual no siempre es simple.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 375,
+   "fin_s": 436
+  },
+  {
+   "inicio": "07:16",
+   "tema": "Cierre y anuncio del lab en R",
+   "detalle": "Los docentes anuncian que la siguiente parte será el lab en R y bromean sobre la computadora usada en la grabación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 436,
+   "fin_s": 464
+  }
+ ],
+ "modelo": "haiku"
+}

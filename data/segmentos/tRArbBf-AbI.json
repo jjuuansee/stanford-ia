@@ -1,0 +1,130 @@
+{
+ "resumen": "La clase presenta los modelos autoregresivos como una familia de modelos generativos basada en la regla de la cadena, que factoriza una distribución conjunta en condicionales. Muestra cómo aproximar esos condicionales con regresión logística, NADE, autoencoders enmascarados y RNNs, y cómo cada variante cambia el número de parámetros, el costo de evaluar y muestrear, y la calidad de las muestras.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Regla de la cadena (chain rule)",
+  "Modelo autoregresivo",
+  "Ordenamiento de variables",
+  "Maximum likelihood",
+  "Regresión logística por píxel",
+  "FVSBN",
+  "NADE y weight sharing",
+  "Softmax y mezcla de Gaussianas",
+  "Autoencoder enmascarado (masking)",
+  "Muestreo secuencial",
+  "RNN y estado oculto",
+  "Modelado a nivel carácter"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del marco de modelos generativos",
+   "detalle": "Se recuerdan los datos IID, la familia de modelos, la divergencia con la distribución real y los usos: muestreo, likelihood, detección de anomalías y representaciones.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Regla de la cadena y factorización de distribuciones",
+   "detalle": "Cualquier distribución se factoriza como producto de condicionales en cualquier orden; las Bayes nets simplifican con independencias y las redes neuronales aproximan esos condicionales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 286,
+   "fin_s": 670
+  },
+  {
+   "inicio": "11:10",
+   "tema": "MNIST binarizado como caso de estudio",
+   "detalle": "Se plantea modelar 784 variables binarias de MNIST binarizado para aprender una distribución que genere imágenes parecidas a las del entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 670,
+   "fin_s": 825
+  },
+  {
+   "inicio": "13:45",
+   "tema": "Ordenamiento de píxeles y regresión logística",
+   "detalle": "Se elige un orden raster y cada píxel se predice con regresión logística sobre los anteriores, mientras se explica por qué las tablas condicionales no escalan.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 825,
+   "fin_s": 1274
+  },
+  {
+   "inicio": "21:14",
+   "tema": "Evaluación de likelihood y muestreo secuencial",
+   "detalle": "Se muestra cómo calcular la probabilidad de un dato multiplicando condicionales, cómo muestrear píxel a píxel y cómo crece la cantidad de parámetros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1274,
+   "fin_s": 1631
+  },
+  {
+   "inicio": "27:11",
+   "tema": "Limitaciones de FVSBN y paso a redes profundas",
+   "detalle": "Los resultados con regresión logística en Caltech 101 son pobres porque el modelo no captura dependencias complejas, lo que motiva usar redes más profundas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1631,
+   "fin_s": 1697
+  },
+  {
+   "inicio": "28:17",
+   "tema": "NADE: pesos compartidos entre condicionales",
+   "detalle": "Una capa oculta por condicional con matrices atadas reduce los parámetros de cuadráticos a lineales en n y permite reutilizar cálculos al evaluar.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1697,
+   "fin_s": 2178
+  },
+  {
+   "inicio": "36:18",
+   "tema": "Muestras de NADE y preguntas sobre etiquetas",
+   "detalle": "Se muestran muestras de NADE en MNIST y se discute si conviene usar las etiquetas, si la estructura impuesta sesga el modelo y cómo verificar la proporción de dígitos generados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2178,
+   "fin_s": 2688
+  },
+  {
+   "inicio": "44:48",
+   "tema": "Variables discretas y continuas: softmax y mezclas",
+   "detalle": "Para K valores discretos la salida usa softmax y, para datos continuos, la salida parametriza una mezcla de K Gaussianas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2688,
+   "fin_s": 2982
+  },
+  {
+   "inicio": "49:42",
+   "tema": "Autoencoders y por qué no son generativos",
+   "detalle": "Se compara la estructura encoder-decoder con el modelo autoregresivo y se explica que, sin una forma de generar la entrada del decoder, el autoencoder no samplea.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2982,
+   "fin_s": 3418
+  },
+  {
+   "inicio": "56:58",
+   "tema": "Masking: autoregresión en una sola pasada",
+   "detalle": "Enmascarar conexiones de una red tipo autoencoder impone un orden y permite predecir todos los condicionales en un forward pass durante el entrenamiento, aunque el muestreo sigue siendo secuencial.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3418,
+   "fin_s": 4240
+  },
+  {
+   "inicio": "70:40",
+   "tema": "RNNs como modelos autoregresivos",
+   "detalle": "Un estado oculto que se actualiza recursivamente resume todo el pasado con un número fijo de parámetros, independiente de la longitud de la secuencia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4240,
+   "fin_s": 4694
+  },
+  {
+   "inicio": "78:14",
+   "tema": "Texto a nivel carácter y límites de las RNNs",
+   "detalle": "Se muestran ejemplos de texto generado con RNNs entrenadas en Shakespeare, Wikipedia y nombres, y se señalan sus límites: el cuello de botella de un solo vector y la evaluación secuencial que no aprovecha bien las GPUs.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4694,
+   "fin_s": 4884
+  }
+ ],
+ "modelo": "haiku"
+}

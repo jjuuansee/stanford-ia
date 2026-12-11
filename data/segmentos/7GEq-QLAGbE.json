@@ -1,0 +1,217 @@
+{
+ "resumen": "Charla de Karthik Raghunathan y Sarah Shi (equipo WebEx Intelligence de Cisco) sobre cómo construir asistentes conversacionales de nivel productivo para entornos empresariales. Recorre el contexto del producto WebEx Assistant y después el pipeline de NLU (dominio, intent, entidades, resolución de entidades), las particularidades del ASR, la recolección de datos con crowdsourcing y la mejora continua con active learning.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Interacción humano-IA",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Asistente conversacional empresarial (WebEx Assistant)",
+  "Pipeline de NLU por componentes",
+  "Clasificación de dominio e intent",
+  "Reconocimiento de entidades (NER)",
+  "Resolución de entidades y robustez a errores de ASR",
+  "Features fonéticas (Double Metaphone, Graphemes-to-phoneme)",
+  "N-best list de ASR",
+  "Crowdsourcing y validación de etiquetas",
+  "Active learning",
+  "Dialog manager y question answering",
+  "Mejora continua con logs de usuarios"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del equipo y estructura de la charla",
+   "detalle": "Los ponentes se presentan, ubican a WebEx Intelligence dentro de Cisco y anticipan que la charla tendrá una parte de contexto y otra técnica sobre NLU.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 173
+  },
+  {
+   "inicio": "02:53",
+   "tema": "WebEx y el negocio de colaboración de Cisco",
+   "detalle": "Se describe el portfolio de productos de colaboración de Cisco y cómo la IA puede mejorar reuniones antes, durante y después de las mismas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 173,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Visión por computadora en salas de reunión",
+   "detalle": "Se muestran casos de detección y reconocimiento facial, encuadre inteligente y triangulación de audio para identificar al hablante activo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 390,
+   "fin_s": 555
+  },
+  {
+   "inicio": "09:15",
+   "tema": "Supresión de ruido con redes neuronales supervisadas",
+   "detalle": "Un clasificador entrenado con deep neural networks distingue voz humana de ruidos como teclados o ladridos para silenciar o alertar al usuario.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 555,
+   "fin_s": 617
+  },
+  {
+   "inicio": "10:17",
+   "tema": "Auge de las interfaces conversacionales en el trabajo",
+   "detalle": "Se argumenta que la voz crece en búsquedas y dispositivos del hogar, pero el ámbito laboral quedó afuera, motivando el WebEx Assistant.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 617,
+   "fin_s": 809
+  },
+  {
+   "inicio": "13:29",
+   "tema": "Demo del flujo de uso del WebEx Assistant",
+   "detalle": "Se recorre un ejemplo de llamada a un colega con wake phrase, resultados paginados y selección por nombre u opción, con ranking personalizado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 809,
+   "fin_s": 997
+  },
+  {
+   "inicio": "16:37",
+   "tema": "Desafíos de los asistentes conversacionales actuales",
+   "detalle": "Se explican las limitaciones de los chatbots frente a jerga, salidas del guion y acentos, y la decisión de enfocarse en inglés por ahora.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 997,
+   "fin_s": 1155
+  },
+  {
+   "inicio": "19:15",
+   "tema": "Brecha entre papers académicos y producción",
+   "detalle": "Se explica por qué los avances académicos no alcanzan directamente: resuelven componentes aislados, usan datasets grandes y estandarizados, y sufren errores en cadena.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1155,
+   "fin_s": 1278
+  },
+  {
+   "inicio": "21:18",
+   "tema": "Metodología, selección de caso de uso y metadatos",
+   "detalle": "Se propone una metodología en tres etapas y se detalla qué datos de dominio reunir: vocabulario específico, bases de conocimiento y APIs en vivo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1278,
+   "fin_s": 1497
+  },
+  {
+   "inicio": "24:57",
+   "tema": "Datos conversacionales y etiquetado con crowdsourcing",
+   "detalle": "Se describe cómo obtener frases de usuarios y sus etiquetas vía Mechanical Turk, controlando la calidad con acuerdo entre anotadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1497,
+   "fin_s": 1663
+  },
+  {
+   "inicio": "27:43",
+   "tema": "Arquitectura por componentes del asistente",
+   "detalle": "Se presenta el pipeline completo: ASR, NLU (dominio, intent, entidades), question answering, dialog manager y text-to-speech.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1663,
+   "fin_s": 1761
+  },
+  {
+   "inicio": "29:21",
+   "tema": "ASR: modelos acústicos, fonéticos y de lenguaje",
+   "detalle": "Se explica la cadena de reconocimiento de voz, la decisión de usar ASR de terceros y el aumento del word error rate en acentos y nombres propios.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1761,
+   "fin_s": 1855
+  },
+  {
+   "inicio": "30:55",
+   "tema": "Clasificación de dominio e intent",
+   "detalle": "Se muestra cómo clasificar la consulta en dominio y luego en intent con modelos clásicos o redes neuronales, con un ejemplo de agendar reunión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1855,
+   "fin_s": 2072
+  },
+  {
+   "inicio": "34:32",
+   "tema": "Reconocimiento de entidades como sequence tagging",
+   "detalle": "Se describe la extracción de entidades (personas, departamentos, horarios, salas) con modelos como MEMM, CRF o LSTM y sus features.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2072,
+   "fin_s": 2165
+  },
+  {
+   "inicio": "36:05",
+   "tema": "Diseño de dominios, intents y dominios no soportados",
+   "detalle": "Se discute quién define la taxonomía, cómo detectar lo que falta con logs y cómo tratar errores de dominio y consultas fuera de alcance.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2165,
+   "fin_s": 2411
+  },
+  {
+   "inicio": "40:11",
+   "tema": "Vocabulario controlado y supervisión humana",
+   "detalle": "Se comenta cómo acotar el vocabulario según el caso de uso, la personalización del reconocimiento y por qué todavía hay revisión humana en producción.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2411,
+   "fin_s": 2696
+  },
+  {
+   "inicio": "44:56",
+   "tema": "Clasificación de roles y semantic parsing superficial",
+   "detalle": "Se asignan roles a entidades según el contexto (hora de inicio o fin, origen o destino) como un parseo semántico simplificado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2696,
+   "fin_s": 2828
+  },
+  {
+   "inicio": "47:08",
+   "tema": "Corrección de errores y precisión por dominio",
+   "detalle": "Se explica cómo el usuario corrige malinterpretaciones vía el dialog manager y qué precisiones se alcanzan según el tipo de intent.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2828,
+   "fin_s": 2955
+  },
+  {
+   "inicio": "49:15",
+   "tema": "Resolución de entidades: concepto y objetivo",
+   "detalle": "Se define la resolución como mapear la mención del usuario a su forma canónica (por ejemplo, SF a San Francisco o un nombre a un ID).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2955,
+   "fin_s": 3088
+  },
+  {
+   "inicio": "51:28",
+   "tema": "Features textuales y fonéticas para resolver entidades",
+   "detalle": "Se usan fuzzy matching con n-gramas, sinónimos semánticos, Double Metaphone y modelos grapheme-to-phoneme para tolerar errores de ASR.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3088,
+   "fin_s": 3364
+  },
+  {
+   "inicio": "56:04",
+   "tema": "Personalización y resultados de la resolución",
+   "detalle": "Se muestra cómo el historial y la jerarquía organizacional mejoran el recall de la resolución en un dataset muy ruidoso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3364,
+   "fin_s": 3491
+  },
+  {
+   "inicio": "58:11",
+   "tema": "Language parser: agrupación de entidades relacionadas",
+   "detalle": "Se agrupan entidades con su modificador (como 'extra cheese' con la pizza o 'two' con 'muffins') y se combina con el role classifier.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3491,
+   "fin_s": 3616
+  },
+  {
+   "inicio": "1:00:16",
+   "tema": "Question answering, dialog manager y capa de aplicación",
+   "detalle": "Se describe cómo se consulta la base de conocimiento, se construye la llamada a la API, se genera la respuesta y cómo se conecta todo con la capa de aplicación y el TTS.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3616,
+   "fin_s": 3715
+  },
+  {
+   "inicio": "1:01:55",
+   "tema": "Mejora continua: active learning y pipeline semi-automatizado",
+   "detalle": "Se explica cómo elegir qué logs anotar por incertidumbre del modelo, validar etiquetas con crowdsourcing y actualizar el conjunto de test con muestras aleatorias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3715,
+   "fin_s": 4020
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

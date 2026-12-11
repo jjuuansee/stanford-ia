@@ -1,0 +1,135 @@
+{
+ "resumen": "La clase es la continuación de la lección sobre MDPs tabulares, centrada en evaluar una política fija a partir de la experiencia directa, sin modelo de dinámica ni de recompensa. Se comparan Monte Carlo, TD(0) y certainty equivalence según consistencia, sesgo, varianza y eficiencia de datos, y se muestra con un ejemplo de batch que cada método puede converger a cosas distintas con datos finitos.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Policy evaluation",
+  "Monte Carlo policy evaluation",
+  "TD(0) y TD target",
+  "Bootstrapping",
+  "Sesgo, varianza y consistencia",
+  "First-visit vs every-visit MC",
+  "Incremental MC y learning rate",
+  "Certainty equivalence (MLE MDP)",
+  "Batch policy evaluation",
+  "Mars Rover (ejemplo)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de convergencia en value y policy iteration",
+   "detalle": "Se discuten las preguntas de la encuesta sobre MDPs y se muestra con un ejemplo de un solo estado que value iteration puede necesitar muchas más iteraciones que policy iteration.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 515
+  },
+  {
+   "inicio": "08:35",
+   "tema": "Introducción sin modelos y logística de proyectos",
+   "detalle": "Se presenta el objetivo de aprender por experiencia sin dinámica ni recompensa conocidas, y después se dan anuncios de office hours y pautas para los proyectos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 515,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Policy evaluation: retorno, valor y bootstrapping",
+   "detalle": "Se recuerdan las definiciones de G, V y Q para una política fija y se repasa la evaluación con modelo, donde se usa el valor estimado del siguiente estado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 640,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Monte Carlo policy evaluation y sus supuestos",
+   "detalle": "Se estima el valor promediando retornos de episodios simulados, sin asumir que el sistema es Markov, y se aclara que solo aplica a tareas episódicas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 860,
+   "fin_s": 1054
+  },
+  {
+   "inicio": "17:34",
+   "tema": "Monte Carlo: first-visit, every-visit e incremental",
+   "detalle": "Se comparan las variantes que actualizan con la primera visita, con todas las visitas o de forma incremental con learning rate, y se discute el efecto de los estados raros.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1054,
+   "fin_s": 1527
+  },
+  {
+   "inicio": "25:27",
+   "tema": "Árboles de expectativa y Monte Carlo tree search",
+   "detalle": "Se representa la evaluación como un árbol de expectimax que Monte Carlo aproxima por muestreo, y se conecta con Monte Carlo tree search y AlphaGo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1527,
+   "fin_s": 1777
+  },
+  {
+   "inicio": "29:37",
+   "tema": "Consistencia, sesgo y varianza de los estimadores",
+   "detalle": "Se definen sesgo, varianza, error cuadrático medio y consistencia, y se evalúa si first-visit, every-visit e incremental MC cumplen cada propiedad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1777,
+   "fin_s": 2209
+  },
+  {
+   "inicio": "36:49",
+   "tema": "Temporal difference learning: idea y TD target",
+   "detalle": "Se introduce TD(0) como una combinación de muestreo y bootstrapping que actualiza el valor después de cada transición, sin esperar al final del episodio.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2209,
+   "fin_s": 2496
+  },
+  {
+   "inicio": "41:36",
+   "tema": "Ejemplo de TD(0) en el Mars Rover",
+   "detalle": "Se recorre paso a paso una trayectoria fija con inicialización en cero para ver cómo se propagan los valores, comparando con el resultado de Monte Carlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2496,
+   "fin_s": 2845
+  },
+  {
+   "inicio": "47:25",
+   "tema": "Learning rate, estocasticidad y TD(n)",
+   "detalle": "Se discute cómo alpha afecta la convergencia en MDPs estocásticos y deterministas, y se mencionan métodos intermedios que mezclan retornos parciales y bootstrapping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2845,
+   "fin_s": 3704
+  },
+  {
+   "inicio": "61:44",
+   "tema": "Certainty equivalence con modelos de máxima verosimilitud",
+   "detalle": "Se estiman el modelo de dinámica y de recompensa por conteos sobre los datos y se resuelve con programación dinámica, lo que es muy eficiente en datos pero costoso computacionalmente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3704,
+   "fin_s": 3930
+  },
+  {
+   "inicio": "65:30",
+   "tema": "Batch policy evaluation: el ejemplo de Sutton y Barto",
+   "detalle": "Se presentan ocho episodios fijos y se plantea qué valores de A y B convergen TD y Monte Carlo al repetir las actualizaciones sobre el mismo batch.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3930,
+   "fin_s": 4286
+  },
+  {
+   "inicio": "71:26",
+   "tema": "Qué converge MC y TD con datos finitos",
+   "detalle": "Se muestra que Monte Carlo minimiza el error cuadrático sobre los retornos observados, mientras TD converge al resultado del MDP de máxima verosimilitud al aprovechar la propiedad de Markov.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4286,
+   "fin_s": 4762
+  },
+  {
+   "inicio": "79:22",
+   "tema": "Cierre y adelanto: control y function approximation",
+   "detalle": "Se resume la evaluación tabular y se anuncia que la próxima clase verá control y aproximación de funciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4762,
+   "fin_s": 4807
+  }
+ ],
+ "modelo": "haiku"
+}

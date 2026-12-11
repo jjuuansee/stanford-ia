@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase introductoria de aprendizaje por refuerzo (RL) donde se plantea el problema de decisión secuencial, con el Markov decision process como marco formal. Se deriva el gradiente de política y el algoritmo REINFORCE, se discuten sus limitaciones de varianza y on-policy, y se introducen las funciones Q, V y advantage junto con el aprendizaje de valor y actor-critic.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Sequential decision making",
+  "Markov decision process (MDP)",
+  "Propiedad de Markov",
+  "Política (policy) parametrizada",
+  "Imitation learning / behavior cloning",
+  "Gradiente de política",
+  "Log trick",
+  "REINFORCE",
+  "Reward-to-go",
+  "On-policy vs. off-policy",
+  "Funciones Q, V y advantage",
+  "Bootstrapping y actor-critic"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística y plan de la clase",
+   "detalle": "Recordatorios de la entrega del proyecto y de los homeworks 2 y 3, y el plan general de la clase sobre RL, políticas y Q-learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 39
+  },
+  {
+   "inicio": "00:39",
+   "tema": "Por qué estudiar RL: consecuencias a largo plazo",
+   "detalle": "Se define RL como predicción de consecuencias a largo plazo de las acciones, se ilustra con el péndulo doble y el efecto mariposa, y se muestra que supervised learning ignora esas consecuencias.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 39,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Decisión secuencial frente a supervised learning",
+   "detalle": "Los datos dejan de ser iid porque cada acción cambia la distribución de lo que se observa después, y además no hay datasets curados ni una noción clara de éxito o de qué son las etiquetas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 385,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Terminología: observación, estado y política",
+   "detalle": "Se distinguen observación y estado usando la alegoría de la cueva de Platón, y se fijan la notación de la política pi-theta y el mapeo de observaciones a acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 514,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Imitation learning en conducción y sus problemas",
+   "detalle": "Se analiza el caso de NVIDIA 2016 que entrena una política con supervised learning sobre datos de conductores humanos, y se discuten sus fallas: falta de datos de errores, sin memoria temporal y sin garantía de mejora.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 800,
+   "fin_s": 988
+  },
+  {
+   "inicio": "16:28",
+   "tema": "Recompensas, MDP y propiedad de Markov",
+   "detalle": "Se define la función de recompensa, las dinámicas de transición y el MDP completo, junto con la propiedad de Markov y la simplificación a un mundo totalmente observable.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 988,
+   "fin_s": 1364
+  },
+  {
+   "inicio": "22:44",
+   "tema": "La tarea en RL como MDP completo",
+   "detalle": "En RL una tarea es el MDP entero (espacio de estados y acciones, distribución inicial, dinámicas y recompensa), con ejemplos de animación de personajes y de multi-robot.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1364,
+   "fin_s": 1521
+  },
+  {
+   "inicio": "25:21",
+   "tema": "Anatomía de RL y estimación Monte Carlo del objetivo",
+   "detalle": "Se presentan las tres etapas de un algoritmo de RL (generar muestras, ajustar el estimador de retorno y mejorar la política) y se estima el objetivo promediando retornos de trayectorias.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1521,
+   "fin_s": 1838
+  },
+  {
+   "inicio": "30:38",
+   "tema": "Derivación del gradiente de política y log trick",
+   "detalle": "Se pasa el gradiente de la integral a una expectativa usando la identidad del logaritmo, y se descompone la log-probabilidad de la trayectoria para que solo queden los términos que dependen de la política.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1838,
+   "fin_s": 2318
+  },
+  {
+   "inicio": "38:38",
+   "tema": "Gradiente final, REINFORCE y comparación con imitation learning",
+   "detalle": "Se obtiene la forma final del gradiente, se describe el algoritmo REINFORCE y se muestra que con una recompensa constante sobre las acciones humanas equivale a maximum likelihood.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2318,
+   "fin_s": 2733
+  },
+  {
+   "inicio": "45:33",
+   "tema": "Limitaciones: varianza y on-policy frente a off-policy",
+   "detalle": "Se explica que el estimador de gradiente tiene alta varianza y requiere datos on-policy, lo que vuelve ineficiente reutilizar experiencia pasada, y se discuten importance weights y trucos como los baselines.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2733,
+   "fin_s": 3108
+  },
+  {
+   "inicio": "51:48",
+   "tema": "Reward-to-go para reducir la varianza",
+   "detalle": "Se corrige el gradiente para que cada acción solo use las recompensas posteriores a ella, ya que las acciones no pueden afectar el pasado, lo que baja la varianza sin cambiar el valor esperado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3108,
+   "fin_s": 3299
+  },
+  {
+   "inicio": "54:59",
+   "tema": "Q-learning: funciones Q, V y advantage con ejemplo de Tim",
+   "detalle": "Se introduce la idea de estimar retornos sin esperar al final de la trayectoria, y se definen las funciones Q, V y advantage usando la analogía del personaje Tim de la película About Time.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3299,
+   "fin_s": 3900
+  },
+  {
+   "inicio": "1:05:00",
+   "tema": "Ejercicio del baterista: Q, V y advantage",
+   "detalle": "Se resuelve un ejercicio con una política que siempre elige no hacer nada, para calcular V, Q y advantage en un escenario determinístico donde solo se recompensa tocar la batería.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3900,
+   "fin_s": 4316
+  },
+  {
+   "inicio": "1:11:56",
+   "tema": "Bootstrapping y actor-critic online",
+   "detalle": "Se motiva actualizar predicciones sin esperar al final del juego usando el ejemplo del ajedrez, se aprende la función de valor por regresión con targets bootstrapped (como en backgammon y AlphaGo) y se arma un actor-critic online que usa el advantage para el gradiente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4316,
+   "fin_s": 4913
+  }
+ ],
+ "modelo": "haiku"
+}

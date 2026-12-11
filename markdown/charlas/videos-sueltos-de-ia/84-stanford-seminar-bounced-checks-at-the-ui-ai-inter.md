@@ -1,0 +1,41 @@
+# Stanford Seminar - Bounced Checks at the UI/AI Intersection
+
+**Videos sueltos de IA** · Clase 84 de 98 · 56 min · [Ver en YouTube](https://www.youtube.com/watch?v=11UKXaELg8M)
+
+## Resumen
+
+Charla de Jevin West... no, de un investigador de HCI de la Universidad de Washington sobre cómo diseñar interfaces que integran sistemas de IA con incertidumbre y fallas. Plantea que muchas veces se recurre a engaños benevolentes para ocultar esas limitaciones, analiza patrones de diseño para mostrar o controlar la incertidumbre y cierra con desafíos abiertos y preguntas del público.
+
+**Temas:** [Interacción humano-IA](../../temas/interaccion-humano-ia.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md)
+
+**Conceptos:** Caja negra en el diseño de interfaces, Incertidumbre vs. fallas, Engaño benevolente, Dark patterns, Sistema imagen vs. modelo mental, Principio de veracidad, Suspensión de la incredulidad, Mixed initiative, Teoría de la utilidad y decisiones, Entity resolution, AI chaining, Explicabilidad para usuarios no expertos
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=11UKXaELg8M) | **Introducción y objetivo de la charla** | El expositor presenta su trabajo en la intersección de IA y HCI y anuncia que hablará de qué funciona y qué no al integrar IA en interfaces. |
+| [00:41](https://www.youtube.com/watch?v=11UKXaELg8M&t=41s) | **Ejemplo de la caja negra mágica en Word** | Se ilustra con un clipart de animales en Word cómo el diseñador y el ingeniero de IA chocan entre una interfaz limpia y un modelo que necesita controles, probabilidades y reentrenamiento. |
+| [04:30](https://www.youtube.com/watch?v=11UKXaELg8M&t=270s) | **Explicaciones falsas y estado actual del campo** | Se critica la idea de explicar decisiones con árboles de decisión inventados y se evalúa qué tan resuelto está hoy el problema de integrar IA y HCI. |
+| [07:14](https://www.youtube.com/watch?v=11UKXaELg8M&t=434s) | **Patrones de diseño y la incertidumbre como premisa** | Se define el lenguaje de diseño como patrones reutilizables y se señala que incertidumbre y tolerancia a fallas guían las soluciones. |
+| [09:22](https://www.youtube.com/watch?v=11UKXaELg8M&t=562s) | **Engaño benevolente: ejemplos de rehabilitación y telefonía** | Se presentan casos donde el sistema miente por el bien del usuario, como el robot de rehabilitación que informa grados falsos y la central telefónica que no cobra llamadas mal conectadas. |
+| [13:24](https://www.youtube.com/watch?v=11UKXaELg8M&t=804s) | **Espectro entre engaño benevolente y malevolente** | Se propone juzgar cada engaño según quién se beneficia, desde salvar una vida hasta los dark patterns del carrito de compras. |
+| [15:04](https://www.youtube.com/watch?v=11UKXaELg8M&t=904s) | **Sistema imagen, modelo mental y tensiones de diseño** | Se explica que el engaño surge de la diferencia entre cómo funciona realmente el sistema y cómo lo imagina el usuario, y se muestra por qué el diseño suele tratarlo como teatro o magia. |
+| [17:10](https://www.youtube.com/watch?v=11UKXaELg8M&t=1030s) | **Ejemplos de engaño: IA demasiado segura y progress bars** | Se analizan casos como el jugador de billar artificialmente torpe, las barras de progreso que no reflejan el avance real y el ruido falso de los autos eléctricos. |
+| [19:48](https://www.youtube.com/watch?v=11UKXaELg8M&t=1188s) | **Psicofísica y el reconocimiento de voz antropomórfico** | Se describen engaños basados en límites perceptivos y el sistema de voz que se presenta como humano para que el usuario formule mejor sus preguntas. |
+| [21:57](https://www.youtube.com/watch?v=11UKXaELg8M&t=1317s) | **Metáforas, actores y suspensión de la incredulidad** | Se muestran metáforas de interfaz como el calendario de papel y el juego con un falso policía, donde los usuarios aceptan la mentira si la experiencia es valiosa. |
+| [24:36](https://www.youtube.com/watch?v=11UKXaELg8M&t=1476s) | **Principio de veracidad: el engaño como último recurso** | Se propone que el engaño sea la última opción y que antes se consideren alternativas razonables de diseño transparente. |
+| [25:08](https://www.youtube.com/watch?v=11UKXaELg8M&t=1508s) | **Mostrar o controlar la incertidumbre en la interfaz** | Se presenta la idea de ocultar o mostrar la incertidumbre y se distinguen tres niveles: cambiar toda la interfaz, cambiar una parte o cambiar un widget. |
+| [27:17](https://www.youtube.com/watch?v=11UKXaELg8M&t=1637s) | **Búsqueda, entity resolution y niveles de confianza** | Se analizan la búsqueda web que cambia dinámicamente y la recomendación de Facebook que muestra distintas interfaces según la confianza en la resolución de entidades. |
+| [29:26](https://www.youtube.com/watch?v=11UKXaELg8M&t=1766s) | **Interfaces divididas entre partes estables e inestables** | Se muestran ejemplos como las recomendaciones en Emacs y las barras de herramientas adaptativas, donde una zona fija convive con otra que cambia según la IA. |
+| [31:34](https://www.youtube.com/watch?v=11UKXaELg8M&t=1894s) | **Widgets con incertidumbre: el caso DataTone** | Se describe cómo cada widget de una interfaz de lenguaje natural muestra la incertidumbre de la cadena de subsistemas de IA y permite al usuario corregirla. |
+| [34:13](https://www.youtube.com/watch?v=11UKXaELg8M&t=2053s) | **Desafío 1: mixed initiative y teoría de la decisión** | Se explica el marco de mixed initiative basado en utilidad y costo de errores, y por qué es difícil traducirlo a decisiones concretas de interfaz. |
+| [38:09](https://www.youtube.com/watch?v=11UKXaELg8M&t=2289s) | **Desafío 2: muchas funciones de IA en un mismo producto** | Se usa el ejemplo de la herramienta de Photoshop con múltiples controles de IA para mostrar el conflicto entre la mejor interfaz para cada función y la consistencia general. |
+| [40:20](https://www.youtube.com/watch?v=11UKXaELg8M&t=2420s) | **Desafío 3: encadenamiento de subsistemas de IA** | Se señala que la salida de un modelo alimenta al siguiente, de modo que la incertidumbre y las fallas se acumulan y es difícil reflejarlas en la interfaz. |
+| [41:24](https://www.youtube.com/watch?v=11UKXaELg8M&t=2484s) | **Explicabilidad: entre lo demasiado técnico y lo crudo** | Se critican las explicaciones muy técnicas, como las de visión por computadora, y las explicaciones excesivas en sistemas clínicos, y se propone explicar decisiones cotidianas a no expertos. |
+| [43:08](https://www.youtube.com/watch?v=11UKXaELg8M&t=2588s) | **Dispositivos sin pantalla, modelos cambiantes y conclusiones** | Se plantean desafíos de diseño para dispositivos con poca pantalla y modelos que cambian constantemente, y se concluye que HCI e IA van atrasados respecto de los cambios del campo. |
+| [46:30](https://www.youtube.com/watch?v=11UKXaELg8M&t=2790s) | **Preguntas: teatro de seguridad y trabajo humano oculto** | El público pregunta por Expensify y Mechanical Turk, y el expositor compara el ruido de las máquinas de monedas con ocultar que hay personas revisando recibos. |
+| [48:04](https://www.youtube.com/watch?v=11UKXaELg8M&t=2884s) | **Preguntas: engaño en salud y decisiones por la vida** | Se discute si mentir a pacientes con obesidad o tabaquismo puede justificarse, y el expositor propone preguntar primero qué quiere el paciente y luego decidir. |
+| [50:16](https://www.youtube.com/watch?v=11UKXaELg8M&t=3016s) | **Preguntas: active learning y experiencia del usuario** | Se debate que las consultas de active learning pueden frustrar al usuario y que conviene presentarlas de forma que sean tolerables, incluyendo preguntas fáciles. |
+| [54:07](https://www.youtube.com/watch?v=11UKXaELg8M&t=3247s) | **Preguntas: autocompletado, mixed initiative y mostrar vs. ocultar** | Se analiza si funciones como el autocompletado de Google encajan en el marco de mixed initiative y se aclara que mostrar y ocultar no son excluyentes. |
+| [56:17](https://www.youtube.com/watch?v=11UKXaELg8M&t=3377s) | **Cierre y preguntas sobre educación y metacognición** | Se responde una consulta sobre aprendizaje y metacognición, reconociendo que depende de la audiencia y de la motivación, y se cierra la charla. |

@@ -1,0 +1,171 @@
+{
+ "resumen": "Claire Tomlin presenta su enfoque para diseñar sistemas de control seguros que interactúan con otros agentes, sean personas o sistemas autónomos, con aplicaciones en control de tráfico aéreo, drones y robótica. Recorre el análisis de alcanzabilidad (reachability) con ecuaciones de Hamilton-Jacobi, la relajación de supuestos del peor caso mediante juegos con retroalimentación, y el uso de aprendizaje para inferir parámetros de comportamiento de otros agentes.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Aprendizaje por refuerzo y control",
+  "Interacción humano-IA",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "reachability",
+  "conjuntos alcanzables",
+  "ecuación de Hamilton-Jacobi-Isaacs",
+  "juegos diferenciales",
+  "reach-avoid",
+  "level set methods",
+  "feedback Nash equilibrium",
+  "Deep Reach",
+  "redes SIREN",
+  "modelo Boltzmann de racionalidad",
+  "parámetro beta",
+  "aprendizaje bayesiano",
+  "control de tráfico aéreo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: interacción con otros agentes en sistemas críticos",
+   "detalle": "Se plantea la necesidad de pensar el control considerando personas y agentes autónomos, con foco en seguridad y garantías formales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Control de tráfico aéreo con controladores humanos",
+   "detalle": "Se describe un proyecto con NASA Ames para observar a controladores humanos y construir sistemas de apoyo a la decisión que respeten la confianza construida.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 137,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Drones de entrega, taxis aéreos e interdicción marítima",
+   "detalle": "Se presentan nuevas aplicaciones multiagente como entrega de medicamentos con drones, taxis aéreos eVTOL y vigilancia marítima.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 291,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Reachability como juego diferencial entre agentes",
+   "detalle": "Se formaliza el problema como un juego en el que el control busca llevar el sistema a un conjunto objetivo frente a una perturbación del peor caso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 478,
+   "fin_s": 758
+  },
+  {
+   "inicio": "12:38",
+   "tema": "Ecuación de Hamilton-Jacobi y conjuntos implícitos",
+   "detalle": "Se explica cómo representar el conjunto alcanzable como el nivel cero de una función de valor en una dimensión superior, resuelta con una PDE y una desigualdad variacional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 758,
+   "fin_s": 1258
+  },
+  {
+   "inicio": "20:58",
+   "tema": "Reach-avoid y supuestos de información en colisiones",
+   "detalle": "Se muestran conjuntos alcanzables para evasión de colisiones entre aviones según distintos supuestos sobre el comportamiento del otro agente.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1258,
+   "fin_s": 1566
+  },
+  {
+   "inicio": "26:06",
+   "tema": "Experimento con quadrotores y toolboxes de level sets",
+   "detalle": "Se muestra un experimento con quadrotores controlados por personas con automatización de evasión, y se repasan las herramientas Helper OC y hj reachability.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1566,
+   "fin_s": 1881
+  },
+  {
+   "inicio": "31:21",
+   "tema": "Aplicación en captura de carbono y cómputo en GPUs",
+   "detalle": "Se usan caminos de energía mínima aprovechando corrientes oceánicas para llevar vehículos de algas a zonas de nutrientes, con cómputo acelerado en GPUs.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1881,
+   "fin_s": 1943
+  },
+  {
+   "inicio": "32:23",
+   "tema": "Deep Reach: redes neuronales que resuelven la PDE",
+   "detalle": "Se propone entrenar una red para aproximar la función de valor usando como supervisión la violación de la PDE, con activaciones sinusoidales para derivadas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1943,
+   "fin_s": 2378
+  },
+  {
+   "inicio": "39:38",
+   "tema": "Validación de Deep Reach en sistemas de tres aviones",
+   "detalle": "Se comparan los conjuntos aproximados por la red con cálculos en grilla y se muestra que la descomposición por pares no captura el conjunto real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2378,
+   "fin_s": 2411
+  },
+  {
+   "inicio": "40:11",
+   "tema": "Feedback Nash y el caso de fusión en autopista",
+   "detalle": "Se muestra que el equilibrio de Nash de lazo abierto no captura la reacción del otro auto, motivando un equilibrio con retroalimentación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2411,
+   "fin_s": 2567
+  },
+  {
+   "inicio": "42:47",
+   "tema": "Hipótesis múltiples y equilibrio Nash generalizado",
+   "detalle": "Se modelan hipótesis sobre las intenciones del otro agente con una variable de propiedad de restricciones que interpola entre comportamientos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2567,
+   "fin_s": 2851
+  },
+  {
+   "inicio": "47:31",
+   "tema": "Modelo Boltzmann para inferir comportamiento humano",
+   "detalle": "Se presenta un modelo de racionalidad con probabilidad de acciones proporcional a su eficiencia hacia metas, usado para predecir peatones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2851,
+   "fin_s": 3009
+  },
+  {
+   "inicio": "50:09",
+   "tema": "Parámetro beta y demo con quadrotores observando personas",
+   "detalle": "Se actualiza en tiempo real el parámetro beta de racionalidad mediante una actualización bayesiana y se muestra una demostración en el laboratorio.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3009,
+   "fin_s": 3227
+  },
+  {
+   "inicio": "53:47",
+   "tema": "Reachability sobre el propio algoritmo de aprendizaje",
+   "detalle": "Se define el aprendizaje del parámetro como dinámica del sistema, para calcular el peor y mejor tiempo necesario para aprender el comportamiento del otro agente.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3227,
+   "fin_s": 3382
+  },
+  {
+   "inicio": "56:22",
+   "tema": "Giro a la izquierda con plan de contingencia",
+   "detalle": "Se aplica el análisis a un auto que debe decidir si girar a la izquierda, usando reachability para planear el tiempo de observación necesario antes de actuar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3382,
+   "fin_s": 3506
+  },
+  {
+   "inicio": "58:26",
+   "tema": "Resumen de la charla y percepción integrada al control",
+   "detalle": "Se resumen los tres proyectos y se introduce el trabajo para verificar seguridad de sistemas que integran percepción, planificación y control.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3506,
+   "fin_s": 3691
+  },
+  {
+   "inicio": "61:31",
+   "tema": "Navegación social y agradecimientos finales",
+   "detalle": "Se menciona el trabajo de navegación social entre personas con funciones de seguridad y aprendizaje, y se cierra con agradecimientos a estudiantes y proyectos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3691,
+   "fin_s": 3743
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,97 @@
+{
+ "resumen": "El video introduce cross-validation y bootstrap como métodos de remuestreo para estimar el test error de un modelo y la variabilidad de un estimador, sin contar con datos nuevos. Explica por qué el training error es optimista, cómo se relaciona con el overfitting y el bias-variance trade-off, y muestra el enfoque de validación simple (holdout) con su ejemplo en el dataset Auto, junto con sus limitaciones.",
+ "temas": [
+  "Datos y evaluación",
+  "Teoría del aprendizaje",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "cross-validation",
+  "bootstrap",
+  "remuestreo",
+  "training error",
+  "test error",
+  "overfitting",
+  "bias-variance trade-off",
+  "validation set (holdout)",
+  "CP, AIC y BIC",
+  "error de validación",
+  "grado del polinomio",
+  "varianza del estimador"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de cross-validation y bootstrap",
+   "detalle": "Trevor y Rob anticipan que cross-validation sirve para estimar el error de predicción y el bootstrap para estimar desvíos estándar usando una sola muestra.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Qué es el remuestreo y para qué se usa",
+   "detalle": "Se define el remuestreo como muestrear de los datos para aprender sobre la cantidad de interés: cross-validation busca el test error y el bootstrap la variabilidad y el bias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 93,
+   "fin_s": 154
+  },
+  {
+   "inicio": "02:34",
+   "tema": "Training error frente a test error",
+   "detalle": "Se compara el error sobre los datos de entrenamiento, que es optimista, con el error sobre datos nuevos que el modelo nunca vio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 154,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Complejidad del modelo y overfitting",
+   "detalle": "Con la curva de error según la complejidad se muestra que el training error baja siempre, mientras que el test error sube después de cierto punto por overfitting.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 253,
+   "fin_s": 348
+  },
+  {
+   "inicio": "05:48",
+   "tema": "Bias-variance trade-off",
+   "detalle": "El error de predicción se descompone en bias y varianza: al aumentar la complejidad baja el bias pero sube la varianza, y el mínimo del test error está en un punto intermedio.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 348,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Ajustar el training error: CP, AIC y BIC",
+   "detalle": "Se mencionan métodos que corrigen el training error por la cantidad de ajuste para estimar el test error, que se verán más adelante en el curso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 410,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Enfoque de validación: partir los datos en dos",
+   "detalle": "Se divide la muestra al azar en training set y validation set, se ajusta el modelo en la mitad de entrenamiento y se mide el error en la mitad de validación, y se señala que esto desperdicia datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 475,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Ejemplo en Auto: error según el grado del polinomio",
+   "detalle": "Con los datos Auto se comparan polinomios de distinto grado en un único split, y el mínimo aparece alrededor del grado 2.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 602,
+   "fin_s": 730
+  },
+  {
+   "inicio": "12:10",
+   "tema": "Limitaciones de validación: varianza y menos datos",
+   "detalle": "Repetir el split muestra mucha variabilidad en el error, y como el training set queda a la mitad, el error estimado resulta mayor que el del modelo con todos los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 730,
+   "fin_s": 842
+  }
+ ],
+ "modelo": "haiku"
+}

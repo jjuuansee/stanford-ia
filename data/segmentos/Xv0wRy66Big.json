@@ -1,0 +1,201 @@
+{
+ "resumen": "La clase explica cómo aprender embeddings de nodos usando random walks: se busca que nodos que co-ocurren en caminatas aleatorias queden cerca en el espacio vectorial. Se detalla el objetivo de máxima verosimilitud, el costo del softmax y su aproximación con negative sampling, y el optimizador SGD. Por último presenta node2vec, con random walks sesgados por los parámetros p y q para balancear exploración local y global.",
+ "temas": [
+  "Grafos y GNNs",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "node embeddings",
+  "random walk",
+  "softmax",
+  "sigmoid",
+  "producto punto como similitud",
+  "máxima verosimilitud",
+  "negative sampling",
+  "gradient descent",
+  "stochastic gradient descent",
+  "DeepWalk",
+  "node2vec",
+  "parámetros p y q"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Embeddings de nodos y similitud por random walks",
+   "detalle": "Se presenta la idea de aprender un vector por nodo y una probabilidad predicha de que un nodo v aparezca en un random walk que parte de u.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Funciones softmax y sigmoid",
+   "detalle": "Softmax normaliza exponenciales para obtener una distribución de probabilidad, funcionando como un máximo suave; sigmoid lleva reales al rango (0,1).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 34,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Definición de random walk en el grafo",
+   "detalle": "Un random walk avanza eligiendo al azar un vecino en cada paso, generando una secuencia de nodos visitados que puede repetir aristas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 128,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Similitud como co-ocurrencia en random walks",
+   "detalle": "El objetivo es que el producto punto entre embeddings se aproxime a la probabilidad de que dos nodos co-ocurran en un mismo random walk.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 194,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Por qué usar random walks",
+   "detalle": "Los random walks son expresivos y flexibles: capturan vecindad local y de orden superior, y evitan considerar todos los pares de nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 262,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Vecindario de un nodo y objetivo de verosimilitud",
+   "detalle": "Se define el vecindario N_R(u) como los nodos visitados desde u y se plantea maximizar la suma de log-probabilidades de esos vecinos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 325,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Vecindario como multiconjunto y pasos del método",
+   "detalle": "Se simulan random walks cortos desde cada nodo, se arma un multiconjunto de nodos visitados y se optimizan los embeddings para predecir ese vecindario.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 419,
+   "fin_s": 517
+  },
+  {
+   "inicio": "08:37",
+   "tema": "Softmax sobre productos punto",
+   "detalle": "La probabilidad de que v esté en el vecindario de u se modela con softmax sobre el producto punto entre sus embeddings, normalizado sobre todos los nodos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 517,
+   "fin_s": 614
+  },
+  {
+   "inicio": "10:14",
+   "tema": "Costo cuadrático del softmax",
+   "detalle": "La doble sumatoria sobre todos los nodos hace que el cálculo sea O(|V|²), lo que lo vuelve prohibitivo en redes grandes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 614,
+   "fin_s": 677
+  },
+  {
+   "inicio": "11:17",
+   "tema": "Negative sampling como aproximación",
+   "detalle": "En lugar de normalizar sobre todos los nodos, se usa una función log-sigmoid con k ejemplos negativos muestreados.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 677,
+   "fin_s": 772
+  },
+  {
+   "inicio": "12:52",
+   "tema": "Muestreo de negativos por grado y valor de k",
+   "detalle": "Los negativos se eligen con probabilidad proporcional al grado del nodo, y en la práctica se usan entre 5 y 20 muestras.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 772,
+   "fin_s": 836
+  },
+  {
+   "inicio": "13:56",
+   "tema": "Gradient descent: idea general",
+   "detalle": "Se inicializan los embeddings al azar y se da un paso en dirección opuesta al gradiente de la función, controlado por el learning rate.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 836,
+   "fin_s": 900
+  },
+  {
+   "inicio": "15:00",
+   "tema": "Stochastic gradient descent",
+   "detalle": "SGD estima el gradiente con un solo nodo o un pequeño lote en lugar de todo el conjunto, logrando actualizaciones mucho más rápidas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 900,
+   "fin_s": 963
+  },
+  {
+   "inicio": "16:03",
+   "tema": "Resumen del método DeepWalk",
+   "detalle": "Se recapitulan los pasos: random walks desde cada nodo, armado de vecindarios y optimización con SGD y negative sampling.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 963,
+   "fin_s": 1024
+  },
+  {
+   "inicio": "17:04",
+   "tema": "Limitaciones del random walk uniforme y motivación de node2vec",
+   "detalle": "El random walk uniforme puede ser restrictivo, por lo que se propone un random walk más expresivo que define vecindarios con más flexibilidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1024,
+   "fin_s": 1087
+  },
+  {
+   "inicio": "18:07",
+   "tema": "Exploración BFS vs DFS en la red",
+   "detalle": "Se compara explorar en profundidad, que da una vista global, con explorar en anchura, que da una vista local, y cómo node2vec permite combinarlas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1087,
+   "fin_s": 1216
+  },
+  {
+   "inicio": "20:16",
+   "tema": "Parámetros p y q del random walk sesgado",
+   "detalle": "El parámetro p controla la probabilidad de volver al nodo previo y q controla si el recorrido se aleja o se queda cerca; es un random walk de segundo orden.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1216,
+   "fin_s": 1311
+  },
+  {
+   "inicio": "21:51",
+   "tema": "Probabilidades no normalizadas de transición",
+   "detalle": "Desde el nodo actual se asignan pesos 1/p para volver, 1 para la misma distancia y 1/q para alejarse, que luego se normalizan para elegir el siguiente paso.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1311,
+   "fin_s": 1406
+  },
+  {
+   "inicio": "23:26",
+   "tema": "Algoritmo de node2vec y complejidad",
+   "detalle": "Se generan random walks sesgados de largo fijo y se optimiza el mismo objetivo con negative sampling; la complejidad es lineal y los pasos son paralelizables.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1406,
+   "fin_s": 1497
+  },
+  {
+   "inicio": "24:57",
+   "tema": "Limitaciones y trabajos posteriores",
+   "detalle": "El método necesita un embedding separado por nodo, lo que escala mal con redes grandes; se mencionan variantes de random walks y de optimización.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1497,
+   "fin_s": 1527
+  },
+  {
+   "inicio": "25:27",
+   "tema": "Resumen de nociones de similitud en grafos",
+   "detalle": "Se contrasta la similitud directa por aristas o vecindad con la similitud dada por nodos visitados en random walks desde un nodo inicial.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1527,
+   "fin_s": 1590
+  },
+  {
+   "inicio": "26:30",
+   "tema": "Qué método elegir y escalabilidad",
+   "detalle": "Ningún método gana en todos los casos: node2vec va mejor en clasificación de nodos y otros en link prediction, y los random walks escalan a redes medianas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1590,
+   "fin_s": 1627
+  }
+ ],
+ "modelo": "haiku"
+}

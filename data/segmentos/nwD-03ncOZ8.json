@@ -1,0 +1,104 @@
+{
+ "resumen": "El video presenta los métodos de validación en R, empezando por leave-one-out cross validation (LOOCV) con CV.GLM y con una fórmula de atajo para modelos lineales basada en los residuos y el apalancamiento. Después usa el error de validación para elegir el grado de un polinomio sobre el dataset Auto y compara LOOCV con 10-fold cross validation, que recomienda por ser más estable y más barato de calcular.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "cross validation",
+  "leave-one-out cross validation (LOOCV)",
+  "10-fold cross validation",
+  "CV.GLM",
+  "error de predicción",
+  "fórmula de atajo para LOOCV",
+  "residuos ajustados",
+  "apalancamiento (h_ii) y matriz hat",
+  "corrección de sesgo en CV",
+  "regresión polinómica",
+  "selección del grado del polinomio",
+  "dataset Auto"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Carga de paquetes y del dataset Auto",
+   "detalle": "Se cargan ISLR y boot con require, y se recuerda revisar la ayuda de CV.GLM antes de usarla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Gráfico de millas por galón contra caballos de fuerza",
+   "detalle": "Se grafica mpg contra horsepower con plot y una fórmula, y se observa que el consumo baja al aumentar la potencia.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 64,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "LOOCV con CV.GLM y su salida",
+   "detalle": "CV.GLM ajusta el modelo lineal n veces por fuerza bruta, y su salida trae el error sin corregir y otro corregido por sesgo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 126,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Fórmula de atajo para LOOCV con residuos",
+   "detalle": "Se presenta la fórmula que obtiene el error leave-one-out a partir de los residuos del ajuste completo dividiéndolos por 1 menos h_ii.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 220,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Apalancamiento h_ii y su interpretación",
+   "detalle": "Se explica que h_ii es la self influence de cada observación y que valores cercanos a 1 inflan su residuo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 318,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Implementación propia de LOOCV en R",
+   "detalle": "Se escribe la función LOOCV usando lm.influence para extraer h, y se verifica que da 24.23, igual que CV.GLM.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 382,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Selección del grado polinomial con LOOCV",
+   "detalle": "Se ajustan polinomios de grado 1 a 5 en un loop y el error baja fuerte al pasar al grado 2, sin mejoras grandes después.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 476,
+   "fin_s": 571
+  },
+  {
+   "inicio": "09:31",
+   "tema": "Concepto de 10-fold CV y su costo",
+   "detalle": "Se explica que el dataset se divide en 10 partes y el modelo se ajusta solo 10 veces, y por qué CV.GLM no usa el atajo para LOOCV.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 571,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "10-fold CV con CV.GLM sobre el gráfico",
+   "detalle": "Se calcula el error con k = 10 y se superpone en rojo sobre el gráfico de LOOCV, mostrando conclusiones parecidas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 635,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Recomendación de preferir 10-fold CV",
+   "detalle": "Se concluye que 10-fold es una medida más estable que LOOCV y, en general, más barata de calcular.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 666,
+   "fin_s": 682
+  }
+ ],
+ "modelo": "haiku"
+}

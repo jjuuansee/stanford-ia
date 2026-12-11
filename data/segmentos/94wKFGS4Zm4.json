@@ -1,0 +1,112 @@
+{
+ "resumen": "Lab del capítulo 9 de Statistical Learning con Python sobre Support Vector Machines. Se usa el SVC de scikit-learn con kernel lineal y RBF, y se muestra cómo afectan los parámetros cost y gamma a los vectores de soporte, la frontera de decisión y el sobreajuste. Se ajustan los parámetros con GridSearchCV y se evalúa el modelo final con una matriz de confusión.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Support Vector Classifier (SVC)",
+  "Parámetro cost (C)",
+  "Vectores de soporte",
+  "Margen y frontera de decisión",
+  "Kernel lineal",
+  "Kernel RBF (gaussiano)",
+  "Parámetro gamma",
+  "Regularización",
+  "Sobreajuste (overfitting)",
+  "GridSearchCV y validación cruzada",
+  "Matriz de confusión"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al lab del capítulo 9",
+   "detalle": "Se presentan los imports, el SVC de scikit-learn, la curva ROC y la función auxiliar plot_svm para visualizar fronteras.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Datos no separables y primer ajuste lineal",
+   "detalle": "Se genera un dataset de juguete con clases que no son separables y se ajusta un SVC con kernel lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 62,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "Efecto del parámetro cost sobre los vectores de soporte",
+   "detalle": "Se explica que un cost menor permite más puntos mal ubicados dentro del margen, lo que da más vectores de soporte y una solución más regularizada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 188,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Selección de C con GridSearchCV",
+   "detalle": "Se usa validación cruzada con GridSearchCV sobre valores de C entre 0.01 y 100 para elegir el mejor estimador.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 349,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Análisis de resultados de la búsqueda y evaluación",
+   "detalle": "Se observa que varios valores de C dan la misma clasificación, se evalúa el mejor estimador con datos nuevos mediante matriz de confusión y se compara con un C muy pequeño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 445,
+   "fin_s": 544
+  },
+  {
+   "inicio": "09:04",
+   "tema": "Caso linealmente separable y estabilidad de la frontera",
+   "detalle": "Se separan más las medias de las clases, se obtienen muy pocos vectores de soporte y se discute que la frontera puede variar mucho con cambios en los datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 544,
+   "fin_s": 700
+  },
+  {
+   "inicio": "11:40",
+   "tema": "Kernel RBF para fronteras no lineales",
+   "detalle": "Se introduce el kernel radial basis function, que combina funciones gaussianas centradas en los puntos para formar fronteras no lineales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 700,
+   "fin_s": 763
+  },
+  {
+   "inicio": "12:43",
+   "tema": "Ajuste RBF y efecto de gamma en el ancho",
+   "detalle": "Se crea un dataset más complejo con una nube roja entre dos azules, se hace train/test split y se ajusta el SVM con RBF, donde gamma controla el ancho de las funciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 763,
+   "fin_s": 926
+  },
+  {
+   "inicio": "15:26",
+   "tema": "Interpretación de la frontera RBF y cost alto",
+   "detalle": "Se interpreta la frontera como la curva de nivel cero de una combinación de funciones gaussianas y se muestra que un cost alto genera fronteras más onduladas y sobreajuste.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 926,
+   "fin_s": 1022
+  },
+  {
+   "inicio": "17:02",
+   "tema": "Búsqueda conjunta de cost y gamma",
+   "detalle": "Se usa GridSearchCV con una grilla de dos parámetros, cost y gamma, y se discute el costo computacional de grillas grandes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1022,
+   "fin_s": 1084
+  },
+  {
+   "inicio": "18:04",
+   "tema": "Evaluación final del SVM con kernel RBF",
+   "detalle": "Se evalúa el mejor modelo RBF en el conjunto de test, con alrededor de 88% de accuracy, y se observa que la frontera resulta más suave.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1084,
+   "fin_s": 1138
+  }
+ ],
+ "modelo": "haiku"
+}

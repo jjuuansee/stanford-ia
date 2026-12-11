@@ -1,0 +1,227 @@
+{
+ "resumen": "Clase de Danqi Chen sobre question answering, centrada en reading comprehension y en el dataset SQuAD. Repasa la evolución desde BiDAF hasta BERT y SpanBERT, señala las limitaciones de estos modelos y cierra con open-domain QA, retrieval y enfoques closed-book como T5 y DensePhrases.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "RAG y recuperación de información",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Question answering",
+  "Reading comprehension",
+  "SQuAD",
+  "Exact match y F1",
+  "BiDAF",
+  "Attention bidireccional (context-to-query y query-to-context)",
+  "BERT para span prediction",
+  "SpanBERT",
+  "Adversarial examples",
+  "Open-domain QA (retriever + reader)",
+  "DPR (dense passage retrieval)",
+  "Closed-book QA con T5",
+  "DensePhrases"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios del curso y presentación de la oradora",
+   "detalle": "Se recuerdan fechas de entrega del proyecto y del assignment 5, y se presenta a Danqi Chen como invitada.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Panorama de question answering y sus tipos",
+   "detalle": "Se define QA, se repasa su historia desde 1964 y se clasifican los problemas según fuente de información, tipo de pregunta y tipo de respuesta.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 227,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Aplicaciones, historia de QA y deep learning",
+   "detalle": "Se muestran ejemplos de búsqueda, asistentes digitales y el sistema IBM Watson, y se explica cómo el deep learning reemplazó a los pipelines modulares.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 356,
+   "fin_s": 705
+  },
+  {
+   "inicio": "11:45",
+   "tema": "Reading comprehension: definición, ejemplos y relevancia",
+   "detalle": "Se presentan ejemplos de comprensión de texto y se argumenta por qué esta tarea sirve como banco de prueba y puede reducir otras tareas de NLP como information extraction o semantic role labeling.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 705,
+   "fin_s": 1062
+  },
+  {
+   "inicio": "17:42",
+   "tema": "Dataset SQuAD: tamaño, origen y formato span",
+   "detalle": "Se describe SQuAD como dataset supervisado de unos 100K triples pasaje-pregunta-respuesta, con respuestas que son segmentos del pasaje y sus limitaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1062,
+   "fin_s": 1223
+  },
+  {
+   "inicio": "20:23",
+   "tema": "Métricas EM y F1 en SQuAD",
+   "detalle": "Se explican exact match y F1 con múltiples respuestas gold, el resultado humano de referencia y una pregunta sobre usar QA para NER.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1223,
+   "fin_s": 1447
+  },
+  {
+   "inicio": "24:07",
+   "tema": "Formulación del problema y familias de modelos",
+   "detalle": "Se formaliza la entrada como contexto y pregunta, y la salida como posiciones de inicio y fin, y se comparan los modelos LSTM con atención frente a BERT.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1447,
+   "fin_s": 1672
+  },
+  {
+   "inicio": "27:52",
+   "tema": "Paralelo entre seq2seq y reading comprehension",
+   "detalle": "Se comparan pasaje y pregunta con source y target en traducción automática, y se señala que aquí no hace falta un decoder autoregresivo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1672,
+   "fin_s": 1794
+  },
+  {
+   "inicio": "29:54",
+   "tema": "BiDAF: embeddings de caracteres, palabras y BiLSTM",
+   "detalle": "Se explica la capa de encoding con GloVe, CNN sobre caracteres, highway network y dos BiLSTM separados para contexto y pregunta.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1794,
+   "fin_s": 2043
+  },
+  {
+   "inicio": "34:03",
+   "tema": "BiDAF: atención bidireccional y preguntas de la audiencia",
+   "detalle": "Se describe el cálculo de la matriz de similitud, la atención context-to-query y query-to-context, y se responden dudas sobre por qué no es simétrica y por qué se usa max.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2043,
+   "fin_s": 2766
+  },
+  {
+   "inicio": "46:06",
+   "tema": "BiDAF: modeling layer y capas de salida",
+   "detalle": "Se explican las dos capas BiLSTM de modelado y los clasificadores que predicen las probabilidades de start y end, incluyendo la dependencia entre ambos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2766,
+   "fin_s": 2957
+  },
+  {
+   "inicio": "49:17",
+   "tema": "Entrenamiento end-to-end, ablaciones y visualización",
+   "detalle": "Se define la pérdida como suma de log-likelihoods negativas de start y end, se muestran ablaciones que caen con la eliminación de cada componente y una visualización de atención.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2957,
+   "fin_s": 3147
+  },
+  {
+   "inicio": "52:27",
+   "tema": "BERT para reading comprehension: input y fine-tuning",
+   "detalle": "Se arma la entrada con pregunta como segmento A y pasaje como segmento B, y se entrena Wstart y Wend sobre los vectores de BERT, con resultados de BERT-base y BERT-large.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3147,
+   "fin_s": 3436
+  },
+  {
+   "inicio": "57:16",
+   "tema": "BiDAF vs BERT: parámetros y peso del pre-training",
+   "detalle": "Se comparan la cantidad de parámetros, la paralelización con transformers frente a LSTM y el salto de rendimiento que aporta el pre-training.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3436,
+   "fin_s": 3498
+  },
+  {
+   "inicio": "58:18",
+   "tema": "Conexión conceptual entre BiDAF, BERT y QANet",
+   "detalle": "Se argumenta que BERT captura con self-attention las mismas interacciones que BiDAF modela explícitamente, y se menciona QANet como modelo basado en transformers sin pre-training.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3498,
+   "fin_s": 3683
+  },
+  {
+   "inicio": "1:01:23",
+   "tema": "SpanBERT: objetivos de pre-training para QA",
+   "detalle": "Se presenta SpanBERT, que enmascara spans contiguos y predice el contenido a partir de los extremos, y muestra mejoras sobre el BERT original en varios datasets.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3683,
+   "fin_s": 3899
+  },
+  {
+   "inicio": "1:04:59",
+   "tema": "Límites: adversarial examples y generalización entre datasets",
+   "detalle": "Se muestran ejemplos adversariales que engañan a BiDAF, la caída al cambiar de dataset y tests tipo checklist que fallan en coreference y comparaciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3899,
+   "fin_s": 4121
+  },
+  {
+   "inicio": "1:08:41",
+   "tema": "Open-domain QA: retriever + reader con DrQA y DPR",
+   "detalle": "Se define open-domain QA sobre Wikipedia, se describe la arquitectura retriever + reader de DrQA con TF-IDF, y se presentan ORQA y DPR como retrievers entrenables con dense embeddings, junto con una demo.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 4121,
+   "fin_s": 4561
+  },
+  {
+   "inicio": "1:16:01",
+   "tema": "Closed-book QA con T5 y DensePhrases",
+   "detalle": "Se explica cómo un modelo generativo como T5 responde sin retrieval y cómo DensePhrases indexa frases de Wikipedia para buscar por nearest neighbor sin correr un reader.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4561,
+   "fin_s": 4753
+  },
+  {
+   "inicio": "1:19:13",
+   "tema": "Preguntas: pocos ejemplos y transferencia entre datasets",
+   "detalle": "Se discuten QA con muy pocos ejemplos usando modelos grandes, QA no supervisado, la falta de transferencia entre datasets y el solapamiento train/test en Natural Questions.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4753,
+   "fin_s": 5198
+  },
+  {
+   "inicio": "1:26:38",
+   "tema": "Preguntas: DensePhrases, robustez y benchmarks",
+   "detalle": "Se responde sobre el rendimiento de DensePhrases frente a DPR y BERT, la intuición de la búsqueda por vecinos, el papel de los benchmarks estáticos y el uso de in-context learning para robustez.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5198,
+   "fin_s": 5715
+  },
+  {
+   "inicio": "1:35:15",
+   "tema": "Futuro de NLP, sentido común y cuantización",
+   "detalle": "Se discute si el texto alcanza para llegar al nivel humano y si hacen falta experiencia y sentido común, y se menciona la cuantización para reducir el almacenamiento de índices.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5715,
+   "fin_s": 5980
+  },
+  {
+   "inicio": "1:39:40",
+   "tema": "Sesgos en las evaluaciones de modelos",
+   "detalle": "Se cuestiona si el caso Alex/Victoria del checklist es realmente un error, quién define las respuestas correctas y cómo se miden los sesgos aprendidos en modelos preentrenados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5980,
+   "fin_s": 6108
+  },
+  {
+   "inicio": "1:41:48",
+   "tema": "Generalización de dominio y representaciones desenredadas",
+   "detalle": "Se pregunta si las técnicas de domain adaptation y representaciones desenredadas funcionan en QA, con la respuesta de que aún no hay pruebas claras.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 6108,
+   "fin_s": 6335
+  },
+  {
+   "inicio": "1:45:35",
+   "tema": "Generativos vs extractivos, memoria paramétrica y multilingüismo",
+   "detalle": "Se compara por qué T5 y RAG superan a los modelos extractivos al agregar varios pasajes, se discute la memoria en los parámetros y el alcance a otros idiomas y a la modelización de comportamiento de usuarios.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 6335,
+   "fin_s": 6713
+  }
+ ],
+ "modelo": "haiku"
+}

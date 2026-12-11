@@ -1,0 +1,130 @@
+{
+ "resumen": "El video explica cómo minimizar el error promedio en el entrenamiento puede generar diferencias de rendimiento entre grupos, usando como ejemplo el caso Gender Shades y una regresión lineal con dos grupos. Después presenta group DRO, que minimiza la pérdida del grupo peor tratado, y menciona limitaciones como la interseccionalidad, los grupos desconocidos y el overfitting.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "disparidades entre grupos",
+  "caso Gender Shades",
+  "pérdida promedio (average loss)",
+  "pérdida por grupo (per-group loss)",
+  "pérdida máxima por grupo (maximum group loss)",
+  "Group DRO",
+  "tradeoff entre promedio y equidad",
+  "gradiente del máximo y grupo peor (g estrella)",
+  "descenso de gradiente vs. SGD",
+  "interseccionalidad",
+  "grupos desconocidos",
+  "overfitting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y caso Gender Shades",
+   "detalle": "Se presenta el problema de las disparidades entre grupos y el estudio Gender Shades, que mostró peor precisión de clasificadores de género para mujeres de piel oscura.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Consecuencias reales y dilema ético",
+   "detalle": "Se explica por qué minimizar la pérdida promedio genera desigualdades, con el caso de un arresto injusto por reconocimiento facial, y se plantea el debate ético sobre el uso de esta tecnología.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 68,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Regresión lineal con grupos A y B",
+   "detalle": "Se define el setup de regresión lineal con ejemplos anotados por grupo, con hipótesis de rectas que pasan por el origen y un único peso w.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 164,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Pérdida de entrenamiento promedio",
+   "detalle": "Se repasa la función de pérdida cuadrática y la pérdida de entrenamiento promedio, y se evalúa un ejemplo con w igual a 1.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 290,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Pérdida por grupo y comparación entre grupos",
+   "detalle": "Se define la pérdida por grupo, promediando solo los ejemplos de cada grupo, y se muestra que con el mismo w el grupo A tiene pérdida 22.5 y el grupo B tiene 0.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 385,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Máxima pérdida por grupo",
+   "detalle": "Se define la pérdida máxima por grupo como el máximo punto a punto de las pérdidas de los grupos, que resume cuánto sufre el grupo peor tratado.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 511,
+   "fin_s": 610
+  },
+  {
+   "inicio": "10:10",
+   "tema": "Promedio vs. máxima pérdida por grupo",
+   "detalle": "Se compara la pérdida promedio con la máxima pérdida por grupo, mostrando que la máxima siempre es mayor o igual y que ambas funciones son distintas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 610,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Tradeoff entre minimizar promedio o máximo",
+   "detalle": "Se comparan los resultados de minimizar la pérdida promedio (w ≈ 1.09, con un grupo por encima de 20) y minimizar la máxima pérdida (w ≈ 1.58), y se muestra el compromiso entre ambos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 676,
+   "fin_s": 769
+  },
+  {
+   "inicio": "12:49",
+   "tema": "Cómo calcular el gradiente del máximo",
+   "detalle": "Se explica que el gradiente del máximo es el gradiente del grupo peor (g estrella), por lo que en cada paso se actualiza solo con los ejemplos de ese grupo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 769,
+   "fin_s": 899
+  },
+  {
+   "inicio": "14:59",
+   "tema": "Por qué usar descenso de gradiente completo",
+   "detalle": "Se aclara que SGD no funciona directamente con el máximo de sumas, por lo que hay que usar gradiente descendente completo, y que los métodos para hacerlo funcionar quedan fuera del alcance.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 899,
+   "fin_s": 930
+  },
+  {
+   "inicio": "15:30",
+   "tema": "Resumen de la idea central de group DRO",
+   "detalle": "Se resume que lo que es bueno en promedio no necesariamente es bueno para todos los grupos, y que group DRO minimiza la pérdida del grupo peor para equilibrar el rendimiento.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 930,
+   "fin_s": 964
+  },
+  {
+   "inicio": "16:04",
+   "tema": "Limitaciones: interseccionalidad, grupos desconocidos y overfitting",
+   "detalle": "Se mencionan las simplificaciones del módulo: la interseccionalidad de atributos, los casos con grupos no conocidos y el overfitting al evaluar solo el error de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 964,
+   "fin_s": 1026
+  },
+  {
+   "inicio": "17:06",
+   "tema": "Cierre y referencias",
+   "detalle": "Se remarca que las inequidades deben considerarse un eje central en los métodos de machine learning, y se remite a las notas del curso para ampliar.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1026,
+   "fin_s": 1060
+  }
+ ],
+ "modelo": "haiku"
+}

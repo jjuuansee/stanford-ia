@@ -1,0 +1,113 @@
+{
+ "resumen": "Clase de STATS-PY (Statistical Learning with Python) sobre ridge regression y lasso usando ElasticNet de scikit-learn. Se muestra cómo calcular paths de regularización, combinar escalado y modelo con Pipeline, ajustar lambda con GridSearchCV y ElasticNetCV, y comparar ridge con lasso, que además de encoger coeficientes puede anularlos y hacer selección de variables.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Ridge regression",
+  "Lasso",
+  "ElasticNet (l1_ratio)",
+  "Solution path",
+  "Regularización (lambda / alpha)",
+  "Escalado de datos",
+  "Pipeline",
+  "Validación cruzada (KFold y ShuffleSplit)",
+  "GridSearchCV",
+  "ElasticNetCV",
+  "Selección de variables",
+  "Error de test"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a ridge regression y lasso",
+   "detalle": "Se presentan ridge y lasso como alternativas a la selección forward stepwise, y se explica que lasso además selecciona modelo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "ElasticNet, escalado de datos y l1_ratio",
+   "detalle": "Se usa ElasticNet de scikit-learn porque interpola entre ridge (l1_ratio=0) y lasso (l1_ratio=1), y se justifica escalar las variables antes de penalizar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 30,
+   "fin_s": 121
+  },
+  {
+   "inicio": "02:01",
+   "tema": "Solution path del ridge en función de lambda",
+   "detalle": "Se calcula el path de coeficientes con ElasticNet.path sobre 100 valores de lambda y se grafica cómo se encogen los coeficientes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 121,
+   "fin_s": 311
+  },
+  {
+   "inicio": "05:11",
+   "tema": "Pipeline para escalar dentro de cada fold",
+   "detalle": "Se combinan escalado y estimador en un Pipeline para que la estandarización se haga solo con los datos de entrenamiento de cada fold, evitando fuga de información.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 311,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Validación con test-train split y ridge",
+   "detalle": "Se evalúa ridge con ShuffleSplit al 50% y se compara el error contra el modelo nulo (≈230.000 vs ≈134.000).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 442,
+   "fin_s": 565
+  },
+  {
+   "inicio": "09:25",
+   "tema": "Búsqueda de lambda con GridSearchCV",
+   "detalle": "Se usa GridSearchCV sobre el pipeline para barrer alpha, obtener best_params y best_estimator, y graficar el error de validación contra la regularización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 565,
+   "fin_s": 727
+  },
+  {
+   "inicio": "12:07",
+   "tema": "Métricas: MSE vs R cuadrado y sobreajuste",
+   "detalle": "Se explica por qué neg_mean_squared_error es la métrica a maximizar, cómo cambia el resultado con R cuadrado y que en estos datos casi no hay sobreajuste visible.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 727,
+   "fin_s": 823
+  },
+  {
+   "inicio": "13:43",
+   "tema": "ElasticNetCV y evaluación honesta en test",
+   "detalle": "Se presenta ElasticNetCV como método rápido de validación cruzada y se separa train y test para obtener un error final sin sesgo por la selección de lambda.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 823,
+   "fin_s": 918
+  },
+  {
+   "inicio": "15:18",
+   "tema": "Lasso: solution path y coeficientes en cero",
+   "detalle": "Con l1_ratio=1 se obtiene el path del lasso, donde algunos coeficientes son exactamente cero para lambdas grandes y entran o salen del modelo de a uno.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 918,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Comparación de error: ridge contra lasso",
+   "detalle": "Ambos métodos dan un error de test muy parecido (≈115.000), pero el lasso anula cinco o seis coeficientes mientras ridge deja todos distintos de cero.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1049,
+   "fin_s": 1112
+  },
+  {
+   "inicio": "18:32",
+   "tema": "Cierre y tarea de principal components",
+   "detalle": "Se muestra el MSE por validación cruzada con el lambda elegido por 5-fold y se deja como tarea offline principal components regression y partial least squares.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1112,
+   "fin_s": 1149
+  }
+ ],
+ "modelo": "haiku"
+}

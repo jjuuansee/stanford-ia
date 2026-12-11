@@ -1,0 +1,96 @@
+{
+ "resumen": "El video explica cómo hacer inferencia probabilística en redes bayesianas, mostrando que se pueden convertir en redes de Markov (Markov networks) para responder consultas condicionadas por evidencia. Además, presenta simplificaciones como eliminar hojas no observadas y componentes desconectados antes de ejecutar algoritmos como Gibbs sampling.",
+ "temas": [
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "red bayesiana",
+  "grafo acíclico dirigido",
+  "distribución conjunta",
+  "distribuciones condicionales locales",
+  "variables de consulta",
+  "evidencia",
+  "factor graph",
+  "Markov network",
+  "constante de normalización Z",
+  "Gibbs sampling",
+  "marginalización",
+  "hojas no observadas",
+  "componentes desconectados"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Redes bayesianas: variables, grafo y dependencias",
+   "detalle": "Se presenta una red bayesiana con variables como cold, allergies, cough e itchy eyes, definida por un grafo dirigido acíclico que captura dependencias cualitativas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Factorización de la distribución conjunta",
+   "detalle": "Se explica que la red especifica distribuciones condicionales locales y que su producto da la distribución conjunta, interpretable como una base de datos probabilística.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 37,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Consultas de inferencia: query y evidencia",
+   "detalle": "Se define qué variables son de evidencia y cuáles son de consulta, y se plantea calcular la probabilidad de la consulta condicionada a la evidencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 99,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Conversión de red bayesiana a Markov network",
+   "detalle": "Los factores locales se interpretan como factores de un factor graph, y se muestra que la constante de normalización es 1, por lo que la red bayesiana es una Markov network.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 132,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Condicionamiento sobre evidencia en el factor graph",
+   "detalle": "Se sustituyen los valores de la evidencia en los factores, se elimina de las variables y se normaliza con Z igual a la probabilidad de la evidencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 294,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Ejemplo de diagnóstico médico con Gibbs sampling",
+   "detalle": "Se ejecuta Gibbs sampling sobre la red reducida para estimar la probabilidad marginal de C dada la evidencia H e I, con conteos que convergen a alrededor de 0.13.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 418,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "Eliminación de hojas no observadas por marginalización",
+   "detalle": "Se demuestra algebraicamente que marginalizar una hoja no observada equivale a eliminarla del grafo, porque su distribución condicional suma 1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 512,
+   "fin_s": 712
+  },
+  {
+   "inicio": "11:52",
+   "tema": "Eliminación de componentes desconectados",
+   "detalle": "Se muestra que, si una parte del grafo no está conectada a la consulta, su factor es una constante igual a 1 y puede descartarse antes de la inferencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 712,
+   "fin_s": 871
+  },
+  {
+   "inicio": "14:31",
+   "tema": "Resumen del procedimiento de inferencia",
+   "detalle": "Se resumen los pasos: condicionar en la evidencia, descartar hojas y componentes desconectados como optimizaciones, armar la Markov network y aplicar un algoritmo de inferencia como Gibbs sampling.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 871,
+   "fin_s": 916
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

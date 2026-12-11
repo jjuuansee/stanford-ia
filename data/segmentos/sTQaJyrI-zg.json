@@ -1,0 +1,201 @@
+{
+ "resumen": "Nathan Lambert... no, la charla es de Yejin Choi (Stanford CS25) y trata sobre razonamiento de sentido común con modelos de lenguaje. Presenta tres trabajos: Maieutic prompting para mejorar la consistencia lógica de GPT-3, symbolic knowledge distillation para construir grafos de conocimiento de sentido común con GPT-3 y un crítico, y Delphi, un modelo de juicios morales con sus riesgos y polémicas.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Sentido común (commonsense reasoning)",
+  "Maieutic prompting",
+  "Consistencia lógica",
+  "Max-SAT",
+  "Symbolic knowledge distillation",
+  "ATOMIC y COMET",
+  "Crítico con RoBERTa",
+  "Commonsense Norm Bank",
+  "Delphi (juicios morales)",
+  "Ética descriptiva",
+  "Sesgos: racismo y sexismo",
+  "Generalización sistemática"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: ¿los LLM ya resolvieron el sentido común?",
+   "detalle": "Se plantea la pregunta frecuente de si ChatGPT resolvió el sentido común, se muestran ejemplos frágiles de Winograd y se anuncian los tres trabajos de la charla.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Maieutic prompting para mejorar la consistencia de GPT-3",
+   "detalle": "Se construye un árbol de explicaciones por el método socrático y se resuelven las inconsistencias lógicas con inferencia tipo max-SAT, mejorando el desempeño sin supervisión.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 134,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "Por qué fallan los transformers en sentido común",
+   "detalle": "Se define el sentido común como conocimiento práctico compartido por la mayoría y se explica que los transformers aprenden patrones superficiales y no comprensión conceptual del mundo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 635,
+   "fin_s": 889
+  },
+  {
+   "inicio": "14:49",
+   "tema": "ATOMIC y COMET: grafos de sentido común crowdsourced",
+   "detalle": "Se presenta ATOMIC, un grafo de conocimiento causal y de sentido común construido con crowdsourcing, y COMET, el modelo entrenado sobre él que supera a GPT-3 en calidad humana.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 889,
+   "fin_s": 1244
+  },
+  {
+   "inicio": "20:44",
+   "tema": "Symbolic knowledge distillation: grafos generados por GPT-3",
+   "detalle": "Se generan millones de inferencias con GPT-3, un crítico RoBERTa filtra las de baja calidad y el resultado supera en escala, precisión y diversidad al grafo escrito por humanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1244,
+   "fin_s": 1749
+  },
+  {
+   "inicio": "29:09",
+   "tema": "Moralidad de sentido común y demo de Delphi",
+   "detalle": "Se motiva la necesidad de que los modelos razonen sobre valores morales y se muestra la demo de Delphi con ejemplos de juicios sobre acciones cotidianas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1749,
+   "fin_s": 2194
+  },
+  {
+   "inicio": "36:34",
+   "tema": "Commonsense Norm Bank: datos de juicios morales",
+   "detalle": "Se describe el dataset de 1,7 millones de juicios éticos armado a partir de cinco fuentes, con 300.000 reglas de dedo anotadas con atributos sociales y culturales como Social Chemistry.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2194,
+   "fin_s": 2507
+  },
+  {
+   "inicio": "41:47",
+   "tema": "Delphi sobre Unicorn y riesgos de seguridad de la IA",
+   "detalle": "Se explica que Delphi se entrena sobre Unicorn (T5-11B) y se argumenta con ejemplos como paperclip maximizer que la seguridad de la IA requiere sentido común y valores humanos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2507,
+   "fin_s": 2730
+  },
+  {
+   "inicio": "45:30",
+   "tema": "Polémica pública tras el lanzamiento de Delphi",
+   "detalle": "Se cuentan los abusos masivos de la demo, la retirada del modo relativo por sesgos raciales y de género, y la discusión sobre si el modelo se toma como autoridad moral.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2730,
+   "fin_s": 2949
+  },
+  {
+   "inicio": "49:09",
+   "tema": "Delphi hybrid: razonamiento neurosimbólico con max-SAT",
+   "detalle": "Se descompone la consulta en eventos, se evalúan con COMET y se combinan con max-SAT para corregir errores graves sin perder rendimiento.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2949,
+   "fin_s": 3171
+  },
+  {
+   "inicio": "52:51",
+   "tema": "Pluralismo, valores y colaboración interdisciplinaria",
+   "detalle": "Se cierra la charla proponiendo un enfoque pluralista y la colaboración entre IA, humanidades, filosofía y políticas públicas para definir valores.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3171,
+   "fin_s": 3206
+  },
+  {
+   "inicio": "53:26",
+   "tema": "Preguntas: derecho, comprensión y generación",
+   "detalle": "Se responde si el derecho penal puede servir como datos de juicios descriptivos y se señala que hoy los modelos generan mejor de lo que comprenden.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3206,
+   "fin_s": 3329
+  },
+  {
+   "inicio": "55:29",
+   "tema": "Preguntas: escala, datos y algoritmos de decodificación",
+   "detalle": "Se discute cuándo alcanzan modelos chicos con mejores datos e instruction tuning y por qué los algoritmos de decodificación cierran la brecha con modelos grandes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3329,
+   "fin_s": 3490
+  },
+  {
+   "inicio": "58:10",
+   "tema": "Preguntas: benchmarks de ética y falta de datos abiertos",
+   "detalle": "Se comentan los benchmarks de ética existentes, sus desacuerdos de anotación y la necesidad de compartir datos de anotación humana porque las empresas no los publican.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3490,
+   "fin_s": 3647
+  },
+  {
+   "inicio": "1:00:47",
+   "tema": "Preguntas: Delphi como filtro de seguridad",
+   "detalle": "Se propone usar Delphi como filtro para otros modelos, ya que los chatbots que validan contenido dañino son peligrosos, y se menciona la desinformación como problema abierto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3647,
+   "fin_s": 3837
+  },
+  {
+   "inicio": "1:03:57",
+   "tema": "Preguntas: costo computacional de Maieutic prompting",
+   "detalle": "Se aclara que el método es lento por las muchas consultas recursivas al modelo, mientras que el solver max-SAT es rápido.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3837,
+   "fin_s": 3903
+  },
+  {
+   "inicio": "1:05:03",
+   "tema": "Preguntas: tamaño vs complejidad de la información",
+   "detalle": "Se compara COMET con GPT-3 ajustado y se sostiene que la calidad y complejidad de los datos importan más que su cantidad o el tamaño del modelo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3903,
+   "fin_s": 3999
+  },
+  {
+   "inicio": "1:06:39",
+   "tema": "Preguntas: modelos críticos para filtrar generaciones",
+   "detalle": "Se propone invertir más en modelos críticos que evalúen la salida de los generativos, como el pensar antes de hablar humano.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3999,
+   "fin_s": 4062
+  },
+  {
+   "inicio": "1:07:42",
+   "tema": "Preguntas: ¿deben los modelos evitar temas morales?",
+   "detalle": "Se opina que la IA puede evitar preguntas morales o al menos reconocer contenido inadecuado, y que Delphi busca hacer explícitos los juicios implícitos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4062,
+   "fin_s": 4124
+  },
+  {
+   "inicio": "1:08:44",
+   "tema": "Preguntas: sentido común emergente y límites de los LLM",
+   "detalle": "Se considera que el sentido común emerge en modelos grandes, pero que el objetivo de predecir la siguiente palabra no equivale a construir modelos de conocimiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4124,
+   "fin_s": 4252
+  },
+  {
+   "inicio": "1:10:52",
+   "tema": "Preguntas: valores, universales y particulares",
+   "detalle": "Se discute si conviene incluir todos los sistemas de valores y se propone definir universales básicos y respetar particularidades culturales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4252,
+   "fin_s": 4442
+  },
+  {
+   "inicio": "1:14:02",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "La oradora cierra la sesión de preguntas y agradece al público.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4442,
+   "fin_s": 4506
+  }
+ ],
+ "modelo": "haiku"
+}

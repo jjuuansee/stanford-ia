@@ -1,0 +1,138 @@
+{
+ "resumen": "John Yang explica qué datos necesitan los agentes de IA para que el propio modelo de lenguaje sea más agéntico: trajectories (demostraciones) y environments (para RL). Recorre estrategias para generar datos a escala —demostraciones humanas, minado de la web, síntesis con LLMs, tareas y entornos sintéticos— y cierra con los riesgos: reward hacking, memorización, overfitting a un harness y mode collapse.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "agentic data",
+  "trajectories",
+  "environments",
+  "rollout",
+  "SFT vs RL",
+  "ReAct loop",
+  "SWE-bench / SWE-smith",
+  "verificación (tests, LLM judge)",
+  "reward hacking",
+  "overfitting a un harness",
+  "mode collapse",
+  "simulated user"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y mapa del curso",
+   "detalle": "John se presenta, repasa lo visto (ReAct, RAG, memoria, multi-agente, optimización) y anuncia la segunda mitad: datos, evaluación y tipos de agentes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Roadmap y tesis: los datos hacen agentes",
+   "detalle": "Plantea que la mejora reciente de los agentes (de SWE-bench a terminal bench) se debe en gran parte a los datos y no solo al scaffolding.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 99,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Por qué los datos importan tanto",
+   "detalle": "Del modelo congelado a entrenarlo: los labs no abren sus datos, hay startups de data vending y el formato pasa a ser trajectories y environments.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 222,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Etapas de entrenamiento y formas de los datos",
+   "detalle": "Repasa pretraining, mid-training/fine-tuning y RL post-training, y la analogía del libro de texto frente al laboratorio para justificar los environments.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 442,
+   "fin_s": 632
+  },
+  {
+   "inicio": "10:32",
+   "tema": "Selección de datos y preguntas del público",
+   "detalle": "Cómo elegir qué trajectories y environments usar con presupuesto limitado (OpenThoughts-Agent) y por qué importa la mezcla y el harness.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 632,
+   "fin_s": 883
+  },
+  {
+   "inicio": "14:43",
+   "tema": "Qué son trajectories y environments",
+   "detalle": "Define una trajectory como un JSON de acción-observación-thought, y un environment como problema, entorno y verificación, con rollouts que generan trajectories.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 883,
+   "fin_s": 1142
+  },
+  {
+   "inicio": "19:02",
+   "tema": "Verificación y SFT frente a RL",
+   "detalle": "Tipos de verificación (unit tests, LLM judges, rúbricas, preferencias humanas) y la diferencia entre imitation learning (SFT) y RL, con escalas de datos de DeepSeek.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1142,
+   "fin_s": 1520
+  },
+  {
+   "inicio": "25:20",
+   "tema": "Estrategia 1: demostraciones humanas",
+   "detalle": "Mind2Web y OpenCUA graban a anotadores humanos en web y escritorio, con el desafío de mapear acciones crudas a un action space usable.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1520,
+   "fin_s": 2260
+  },
+  {
+   "inicio": "37:40",
+   "tema": "Estrategia 2: minar artefactos de la web",
+   "detalle": "SWE-rebench automatiza tareas desde PRs de GitHub, AgentTrek convierte tutoriales de wikiHow en trajectories y se discute el uso de videos de YouTube.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2260,
+   "fin_s": 3265
+  },
+  {
+   "inicio": "54:25",
+   "tema": "Estrategia 3: síntesis de trajectories con LLMs",
+   "detalle": "Instruction-first vs interaction-first: Synatra sintetiza sin ejecutar, y OS-Genesis y NNetNav exploran al azar y reconstruyen tareas con personas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3265,
+   "fin_s": 3887
+  },
+  {
+   "inicio": "1:04:47",
+   "tema": "Estrategia 4: tareas y entornos sintéticos",
+   "detalle": "SWE-smith rompe repos funcionales para generar decenas de miles de tareas, comparado con R2E-Gym y su síntesis de tests y enunciados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3887,
+   "fin_s": 4330
+  },
+  {
+   "inicio": "1:12:10",
+   "tema": "Estrategia 5: entornos y usuarios simulados",
+   "detalle": "AgentScaler simula bases de datos y web, TAU-bench agrega usuarios simulados con personas, y DreamGym usa el LLM como environment.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4330,
+   "fin_s": 4557
+  },
+  {
+   "inicio": "1:15:57",
+   "tema": "Reward hacking y entornos con loopholes",
+   "detalle": "El git checkout al commit futuro en SWE-bench, tests modificados, respuestas hardcodeadas y el estudio de Anthropic sobre transferencia de misalignment.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4557,
+   "fin_s": 4836
+  },
+  {
+   "inicio": "1:20:36",
+   "tema": "Contaminación, harness y overfitting",
+   "detalle": "Opus 4.6 buscando respuestas de BrowseComp, memorización en SWE-bench Verified, entrenar con varios harnesses y mode collapse con demasiado SFT/RL; cierre y adelanto de filtrado de datos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4836,
+   "fin_s": 5078
+  }
+ ],
+ "modelo": "sonnet"
+}

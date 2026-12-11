@@ -1,0 +1,171 @@
+{
+ "resumen": "La clase de Yoonho Lee (TA de CS330) explica por qué los métodos de meta-learning como MAML dejan de escalar cuando el grafo de cómputo interno es muy grande, y muestra qué se puede meta-optimizar (learning rates, optimizers, losses, datasets, arquitecturas). Después presenta dos familias de soluciones para escalar: truncated backpropagation y optimización sin gradientes con evolution strategies, además de algunos métodos alternativos como implicit differentiation y forward-mode differentiation.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Meta-learning a gran escala",
+  "MAML",
+  "Backpropagation directo sobre el grafo de cómputo",
+  "Costo de memoria del grafo interno",
+  "Meta-parámetros (learning rates, initialización, optimizers)",
+  "Learned loss functions",
+  "Dataset distillation",
+  "Learned optimizers",
+  "Neural architecture search",
+  "Truncated backpropagation",
+  "Evolution strategies",
+  "Gradient checkpointing",
+  "Implicit differentiation",
+  "Forward-mode differentiation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: priors data-driven y escalado del meta-learning",
+   "detalle": "Se ubican los métodos de aprendizaje entre priors diseñados a mano y priors aprendidos de datos, y se plantea si el meta-learning realmente escala con más datos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Plan de la clase y objetivos",
+   "detalle": "Se presenta la agenda: motivar la meta-optimización a gran escala, ver aplicaciones y dos enfoques para escenarios grandes.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 228,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Backprop directo y costo de memoria del grafo",
+   "detalle": "Se explica que MAML, las redes black-box y los métodos no paramétricos construyen un grafo completo y hacen backprop a través de él, con memoria proporcional al tamaño del grafo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 260,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Cuándo el grafo interno es demasiado grande",
+   "detalle": "Se identifican como problemas el tamaño de la red, la cantidad de pasos de gradiente y los casos con optimización de segundo orden, como meta-meta-learning.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 455,
+   "fin_s": 617
+  },
+  {
+   "inicio": "10:17",
+   "tema": "Meta-parámetros: learning rates, optimizers, losses y datasets",
+   "detalle": "Se muestra que casi cualquier componente del loop interno puede ser un meta-parámetro, incluyendo la función de pérdida, el optimizador y el dataset sintético, con una discusión sobre accuracy como proxy de la cross entropy.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 617,
+   "fin_s": 1162
+  },
+  {
+   "inicio": "19:22",
+   "tema": "Aplicaciones: hyperparams, distillation, optimizers y NAS",
+   "detalle": "Se repasan hyperparameter optimization, dataset distillation con matching de gradientes, learned optimizers que se entrenan a sí mismos y neural architecture search con RNN.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1162,
+   "fin_s": 1504
+  },
+  {
+   "inicio": "25:04",
+   "tema": "Preguntas sobre optimizadores aprendidos y generalización",
+   "detalle": "Se aclara que el optimizador se aprende junto con el entrenamiento, se resetea el loop interno y la generalización surge de optimizar el loss del outer loop después de varios pasos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1504,
+   "fin_s": 1729
+  },
+  {
+   "inicio": "28:49",
+   "tema": "Grafos desenrollados y backprop truncado",
+   "detalle": "Se visualiza el grafo desenrollado de parámetros, se muestra que los meta-parámetros comparten el mismo problema de cadena larga y se introduce el truncated backpropagation con un horizonte T.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1729,
+   "fin_s": 1958
+  },
+  {
+   "inicio": "32:38",
+   "tema": "Trade-off de T: sesgo, dependencias largas y memoria",
+   "detalle": "Se discute que T chico ignora dependencias de largo plazo y es sesgado, mientras T grande da gradientes correctos pero consume más memoria.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1958,
+   "fin_s": 2055
+  },
+  {
+   "inicio": "34:15",
+   "tema": "Implementación de detach y dependencias de largo plazo",
+   "detalle": "Se explica cómo aplicar detach a los parámetros viejos en un RNN o en el inner loop de MAML, y qué significa una dependencia de largo plazo entre el primer y el último paso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2055,
+   "fin_s": 2289
+  },
+  {
+   "inicio": "38:09",
+   "tema": "Evolution strategies: idea y ejemplo con learning rates",
+   "detalle": "Se describe la búsqueda sin gradientes por muestreo de poblaciones, selección de los mejores y actualización de la media y la varianza, con un ejemplo optimizando learning rates.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2289,
+   "fin_s": 2676
+  },
+  {
+   "inicio": "44:36",
+   "tema": "ES en alta dimensión, mínimos locales y loops anidados",
+   "detalle": "Se explica por qué ES no sirve para millones de parámetros, cómo mitigar mínimos locales con un término de exploración y si se puede usar en el inner o en el outer loop.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2676,
+   "fin_s": 2903
+  },
+  {
+   "inicio": "48:23",
+   "tema": "Costo de memoria: ES frente a backprop y checkpointing",
+   "detalle": "Se compara que ES necesita una sola copia de los parámetros mientras backprop guarda todo el grafo, y se menciona gradient checkpointing como compromiso entre memoria y tiempo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2903,
+   "fin_s": 3096
+  },
+  {
+   "inicio": "51:36",
+   "tema": "Tamaño de población, Gaussian processes y ventajas de ES",
+   "detalle": "Se discute la relación entre el tamaño de la población y la dimensión, se compara con Gaussian processes y se destaca la paralelización y la compatibilidad con operaciones no diferenciables.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3096,
+   "fin_s": 3417
+  },
+  {
+   "inicio": "56:57",
+   "tema": "Implicit differentiation y forward-mode differentiation",
+   "detalle": "Se presentan dos alternativas: diferenciar la condición de optimalidad sin guardar el grafo, y forward-mode differentiation, que no requiere almacenar todo pero tiene costo cuadrático.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3417,
+   "fin_s": 3546
+  },
+  {
+   "inicio": "59:06",
+   "tema": "Resumen de la clase y objetivos alcanzados",
+   "detalle": "Se recapitulan la motivación, las aplicaciones, truncated backprop y ES, y se abre la ronda de preguntas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3546,
+   "fin_s": 3608
+  },
+  {
+   "inicio": "60:08",
+   "tema": "Preguntas: enfoques greedy y soluciones degeneradas",
+   "detalle": "Se discute si fijar los primeros pasos y optimizar los siguientes equivale a truncated backprop, y el riesgo de soluciones degeneradas donde los pasos posteriores no hacen nada.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3608,
+   "fin_s": 3839
+  },
+  {
+   "inicio": "63:59",
+   "tema": "Preguntas: reutilizar learning rates al cambiar el modelo",
+   "detalle": "Se responde que conviene reutilizar los hiperparámetros optimizados como punto de partida si el cambio del modelo es chico, y empezar de cero si el cambio es grande.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3839,
+   "fin_s": 3914
+  }
+ ],
+ "modelo": "haiku"
+}

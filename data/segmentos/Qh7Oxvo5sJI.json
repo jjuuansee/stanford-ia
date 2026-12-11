@@ -1,0 +1,170 @@
+{
+ "resumen": "Tuhin, CEO de Baseten, conversa sobre su empresa de infraestructura de inferencia para IA: por qué clientes como Whisper Flow o Abridge eligen modelos open source post-entrenados en lugar de modelos frontier, y cómo se enfrenta la escasez de cómputo y la gestión de GPUs. También discuten el futuro del open source en EE.UU. frente a China, la estrategia de rentar vs. poseer data centers y el hardware heterogéneo.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "IA y sociedad, ética y economía",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Inferencia (inference)",
+  "Post-training de modelos open source",
+  "Modelos frontier vs. open source",
+  "Escasez de cómputo (GPUs)",
+  "Rentar vs. poseer infraestructura",
+  "Multicloud y fungibilidad de GPUs",
+  "Prefill y decode",
+  "CUDA y ecosistema Nvidia",
+  "Función de utilidad en post-training",
+  "Costo por token vs. costo por hora de GPU",
+  "Data centers modulares",
+  "Hardware heterogéneo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de Tuhin y Baseten",
+   "detalle": "Se presenta al CEO de Baseten, su trayectoria desde finanzas hasta machine learning y early stage tech, y la fundación de la empresa.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 204
+  },
+  {
+   "inicio": "03:24",
+   "tema": "Clientes de Baseten y casos de uso",
+   "detalle": "Se describen clientes como Whisper Flow y Abridge, qué modelos corren en la plataforma y qué optimizaciones de latencia y confiabilidad aportan.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 204,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Por qué elegir Baseten frente a los clouds",
+   "detalle": "Se argumenta que los clientes prefieren Baseten por performance, confiabilidad multicloud y la plataforma de desarrollo, frente a AWS, GCP o Azure.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 389,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Frontier vs. modelos open source post-entrenados",
+   "detalle": "Se explica por qué las empresas quieren ser dueñas de su inteligencia: el open source va unos 90 días atrás y es 70-90% más barato, con la defensa de sus flujos de datos propios.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 514,
+   "fin_s": 733
+  },
+  {
+   "inicio": "12:13",
+   "tema": "Escala, costos y márgenes de empresas de IA",
+   "detalle": "Se analiza cómo el volumen de tokens vuelve existencial el paso a modelos propios para lograr rentabilidad y márgenes brutos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 733,
+   "fin_s": 858
+  },
+  {
+   "inicio": "14:18",
+   "tema": "Modelo de negocio y pricing de Baseten",
+   "detalle": "Se explica que hoy se vende cómputo por hora y que se avanza hacia precios basados en tokens o en flujos de post-training.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 858,
+   "fin_s": 951
+  },
+  {
+   "inicio": "15:51",
+   "tema": "Flujo de post-training de punta a punta",
+   "detalle": "Se describe cómo el cliente define la función de utilidad, aporta datos, elige un modelo base como Kimi K2.5 y recibe un modelo especializado servido en inferencia.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 951,
+   "fin_s": 1108
+  },
+  {
+   "inicio": "18:28",
+   "tema": "Seguridad de datos y confianza del cliente",
+   "detalle": "Se discute cómo los clientes confían sus datos a la plataforma y las medidas internas para evitar fugas entre competidores.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1108,
+   "fin_s": 1169
+  },
+  {
+   "inicio": "19:29",
+   "tema": "Open source: China vs. EE.UU. y seguridad nacional",
+   "detalle": "Se debate por qué los mejores modelos open source vienen de China, el rol de Meta y Google, y la necesidad estratégica de que EE.UU. tenga modelos abiertos competitivos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1169,
+   "fin_s": 1388
+  },
+  {
+   "inicio": "23:08",
+   "tema": "Lectura del post de Anthropic sobre China",
+   "detalle": "Se comenta el post de Anthropic sobre la relación con China, sus escenarios de liderazgo o carrera pareja, y sus posibles sesgos de incentivo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1388,
+   "fin_s": 1547
+  },
+  {
+   "inicio": "25:47",
+   "tema": "Hardware heterogéneo: Nvidia, TPU, Trainium",
+   "detalle": "Se repasa el ecosistema de chips alternativos y por qué Nvidia domina por su cadena de suministro y el ecosistema CUDA.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1547,
+   "fin_s": 1797
+  },
+  {
+   "inicio": "29:57",
+   "tema": "Abstracción de GPUs entre clouds",
+   "detalle": "Se explica cómo Baseten combina GPUs de 18-20 clouds en 87 clusters para hacerlas intercambiables, y cómo eso sostiene la estrategia de acceso al cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1797,
+   "fin_s": 1951
+  },
+  {
+   "inicio": "32:31",
+   "tema": "Rentar vs. poseer data centers",
+   "detalle": "Se analiza por qué Baseten hoy renta, cuáles son los costos de la escasez, la proyección de 150.000 B200 y el ahorro de unos 30% al poseer infraestructura.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1951,
+   "fin_s": 2228
+  },
+  {
+   "inicio": "37:08",
+   "tema": "Escasez de cómputo y demanda de inferencia",
+   "detalle": "Se discute cuándo se normalizará la escasez de GPUs, comparándola con una fila en JFK, y cómo la demanda global de inferencia sigue creciendo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2228,
+   "fin_s": 2480
+  },
+  {
+   "inicio": "41:20",
+   "tema": "Oportunidades de negocio y consejos para estudiantes",
+   "detalle": "Se mencionan ideas como data centers modulares y energía, y se da consejo a estudiantes sobre qué estudiar en un escenario cambiante.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2480,
+   "fin_s": 2602
+  },
+  {
+   "inicio": "43:22",
+   "tema": "Preguntas del público: mercado de cómputo y open source",
+   "detalle": "Se debate el mercado de compra de cómputo, el riesgo de que la inferencia sea el último mercado y la falta de financiamiento público al open source.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2602,
+   "fin_s": 2788
+  },
+  {
+   "inicio": "46:28",
+   "tema": "Motivación de OpenAI y data centers modulares",
+   "detalle": "Se analiza por qué OpenAI no libera modelos rezagados y se compara un data center modular con una máquina virtual como capas distintas de abstracción.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2788,
+   "fin_s": 2914
+  },
+  {
+   "inicio": "48:34",
+   "tema": "Cambios rápidos en la pila de software y arquitectura",
+   "detalle": "Se comenta cómo kernels, disaggregación y nuevas arquitecturas vuelven todo cambiante, y se cierra la sesión.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2914,
+   "fin_s": 2956
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,145 @@
+{
+ "resumen": "Chris Potts presenta COGS y reCOGS, dos benchmarks para medir la generalización composicional de modelos de NLU a partir de oraciones en inglés y sus logical forms. Explica por qué los splits estructurales daban resultados casi nulos en la literatura y muestra que la causa estaba en artefactos de la representación (longitud, numeración de variables y distribuciones de posiciones), no en la recursión que se quería medir. Cierra con preguntas abiertas sobre qué significa realmente probar significado y qué es un test de generalización justo.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "COGS",
+  "reCOGS",
+  "generalización composicional",
+  "logical forms (semántica de eventos)",
+  "splits de generalización estructural",
+  "numeración de variables por posición",
+  "tokens redundantes",
+  "probabilidades condicionales (bigramas)",
+  "longitud de secuencia y generalización",
+  "recursión (CP y PP)",
+  "augmentación de datos que preserva significado",
+  "nombres arbitrarios de variables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Tarea de COGS y diferencias con reCOGS",
+   "detalle": "Se presenta la tarea de pasar oraciones en inglés a logical forms de estilo event semantics y cómo reCOGS simplifica esas representaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Motivación: composicionalidad y preguntas de investigación",
+   "detalle": "Se explica por qué estos benchmarks se apoyan en la composicionalidad y qué preguntas buscan responder sobre si los modelos encuentran soluciones composicionales.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 162,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Eventos, roles y numeración de variables en COGS",
+   "detalle": "Se muestra cómo los verbos definen eventos con roles agente y tema, y cómo la numeración de variables depende de la posición lineal en la oración.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 255,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Variables ligadas y estructura de los splits",
+   "detalle": "Se aclara que todas las variables están existencialmente ligadas y que los definite descriptions usan el operador estrella, y se describe el conjunto de entrenamiento, dev, test y los 21 splits de generalización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 349,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Categorías de los splits de generalización",
+   "detalle": "Se repasan las categorías de splits: frases familiares en posiciones nuevas, primitivos, combinaciones de modificadores, recursión profunda, alternancias sintácticas y clases verbales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 413,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Leaderboard sintético y columnas en cero",
+   "detalle": "Se comparan resultados de la literatura y se muestra que los modelos llegan a los 80 en overall y en lexical, pero dan cero en los splits estructurales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 539,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "Tokens redundantes y probabilidades condicionales",
+   "detalle": "Se explica que reemplazar los nombres de variable por un 1 no cambia la semántica pero sí cambia las probabilidades locales de bigramas, lo que ayuda sobre todo en la generalización léxica.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 635,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Hipótesis de longitud: recursión frente a generalización de longitud",
+   "detalle": "Se muestra que los ejemplos de test son mucho más largos que los de entrenamiento y que esto confunde el efecto de la recursión, por lo que se desacoplan concatenando ejemplos y reindexando variables.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 761,
+   "fin_s": 950
+  },
+  {
+   "inicio": "15:50",
+   "tema": "Hipótesis sobre los ceros en modificadores PP",
+   "detalle": "Se propone que el entrenamiento enseña que los PP aparecen solo en ciertas posiciones y variables, así que los modelos fallan cuando la generalización contradice esa distribución.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 950,
+   "fin_s": 1014
+  },
+  {
+   "inicio": "16:54",
+   "tema": "Augmentación con topicalización, interjecciones y participios",
+   "detalle": "Se describen transformaciones que preservan el significado (topicalización, ums y participios) para cubrir más posiciones y nombres de variables, y se muestra una gran mejora en LSTMs y transformers.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1014,
+   "fin_s": 1107
+  },
+  {
+   "inicio": "18:27",
+   "tema": "Cambios de reCOGS: nombres arbitrarios de variables",
+   "detalle": "Se resume cómo se construye reCOGS a partir de COGS: remoción de tokens redundantes, augmentación y nombres de variables asignados de forma arbitraria pero consistente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1107,
+   "fin_s": 1171
+  },
+  {
+   "inicio": "19:31",
+   "tema": "Resultados: mejora en splits estructurales",
+   "detalle": "Se muestra que la augmentación y el renombrado mejoran mucho los splits estructurales y equilibran el rendimiento, aunque reCOGS no es necesariamente más fácil.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1171,
+   "fin_s": 1239
+  },
+  {
+   "inicio": "20:39",
+   "tema": "Limitaciones de predecir logical forms para medir significado",
+   "detalle": "Se plantea que los logical forms son expresiones sintácticas con arbitrariedades propias, lo que complica evaluar si el modelo entiende realmente el significado.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1239,
+   "fin_s": 1272
+  },
+  {
+   "inicio": "21:12",
+   "tema": "Qué cuenta como generalización composicional justa",
+   "detalle": "Se discute cuándo un test es justo, porque los splits retienen ejemplos de entrenamiento y a veces el modelo debe aprender una restricción y otras veces no.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1272,
+   "fin_s": 1365
+  },
+  {
+   "inicio": "22:45",
+   "tema": "Límites de la composicionalidad humana y preguntas abiertas",
+   "detalle": "Se propone usar el comportamiento humano como ground truth para diseñar tests, se reconocen límites a la composicionalidad y se cierra con preguntas sin respuesta definitiva.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1365,
+   "fin_s": 1414
+  }
+ ],
+ "modelo": "haiku"
+}

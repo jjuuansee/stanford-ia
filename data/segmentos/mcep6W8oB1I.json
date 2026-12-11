@@ -1,0 +1,169 @@
+{
+ "resumen": "La charla presenta H4, el proyecto de Hugging Face para replicar la receta de InstructGPT (SFT, reward model y RLHF) con modelos open source. Repasa cómo se diseñaron los datasets humanos y sintéticos, el modelo Zephyr-7B entrenado con DPO, y cómo evaluar chatbots, incluido el uso de GPT-4 como evaluador y sus sesgos.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Supervised fine-tuning (SFT)",
+  "RLHF",
+  "Reward model",
+  "DPO (Direct Preference Optimization)",
+  "Instruction demonstration data",
+  "Datos sintéticos (UltraChat, UltraFeedback)",
+  "Zephyr-7B",
+  "Benchmarks: MT-bench, AlpacaEval, Elo",
+  "Sesgo posicional de GPT-4",
+  "Red-teaming",
+  "Model collapse",
+  "Doping entre entrenamiento y evaluación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del proyecto H4 y pipeline de InstructGPT",
+   "detalle": "Se presenta el objetivo de H4 de replicar la receta de alineación de InstructGPT sobre un modelo open source, con sus tres pasos: SFT, reward model y RL.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Datasets sintéticos para SFT: Self-Instruct, UltraChat y CAMEL",
+   "detalle": "Se comparan formas de generar datos de instrucciones con modelos, desde el bootstrapping hasta el roleplaying, frente a los datos escritos por humanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 227,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Decisión de usar datos humanos y distribución de tareas",
+   "detalle": "Se justifica el uso de anotadores humanos, el tamaño del dataset SFT y cómo se replicó la distribución de tareas de InstructGPT reemplazando la categoría other por código.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 511,
+   "fin_s": 826
+  },
+  {
+   "inicio": "13:46",
+   "tema": "Ejemplos del dataset SFT y elección del proveedor",
+   "detalle": "Se comparan Surge, Scale AI y AWS Ground Truth en el piloto, se elige Surge por la menor varianza en la longitud de los prompts y se describe el perfil de los anotadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 826,
+   "fin_s": 954
+  },
+  {
+   "inicio": "15:54",
+   "tema": "Dataset de preferencias humanas para RLHF: diseño inicial",
+   "detalle": "Se define el formato de comparación de respuestas, el piloto con vendors y la dificultad de acuerdo entre anotadores, incluido el propio equipo interno.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 954,
+   "fin_s": 1208
+  },
+  {
+   "inicio": "20:08",
+   "tema": "Multi-turn, guías de OpenAI y escala de ranking",
+   "detalle": "Se decide un dataset multi-turn de 20.000 diálogos, se priorizan tareas factuales y helpfulness sobre honestidad, y se pasa a una escala de 1 a 4 tras el lanzamiento de LLaMA2.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1208,
+   "fin_s": 1588
+  },
+  {
+   "inicio": "26:28",
+   "tema": "Zephyr-7B: destilación de alineación con datos sintéticos",
+   "detalle": "Se recrean los pasos de InstructGPT con UltraChat para SFT, UltraFeedback rankeado por GPT-4 y DPO como alternativa a RLHF.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1588,
+   "fin_s": 1744
+  },
+  {
+   "inicio": "29:04",
+   "tema": "Taxonomía de entrenamiento y benchmarks de chatbots",
+   "detalle": "Se revisan los cuatro tipos de aprendizaje de los LLM y los leaderboards existentes (Elo, AlpacaEval, Chatbot Arena, MT-bench), junto con los vacíos en reward models y red-teaming.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1744,
+   "fin_s": 2249
+  },
+  {
+   "inicio": "37:29",
+   "tema": "Resultados de SFT: benchmarks, longitud y escalado de datos",
+   "detalle": "Se comparan los resultados de LLaMA2 13B entrenado con el dataset de Surge frente a LIMA y Open Assistant, y se observa la saturación con pocos miles de ejemplos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2249,
+   "fin_s": 2564
+  },
+  {
+   "inicio": "42:44",
+   "tema": "Ablations de Zephyr: SFT, DPO y combinación",
+   "detalle": "Se muestra que aplicar DPO sin SFT falla, que SFT solo logra gran parte del rendimiento y que la mejor receta es SFT seguido de DPO con datos sintéticos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2564,
+   "fin_s": 2721
+  },
+  {
+   "inicio": "45:21",
+   "tema": "GPT-4 como evaluador: sesgos y limitaciones",
+   "detalle": "Se describen el sesgo posicional hacia la primera respuesta, la preferencia por modelos entrenados con datos de GPT-4 y la baja correlación con humanos en tareas de razonamiento y código.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2721,
+   "fin_s": 2973
+  },
+  {
+   "inicio": "49:33",
+   "tema": "Conclusiones y trabajo del equipo H4",
+   "detalle": "Se resumen los hallazgos sobre datos, SFT, RLHF y evaluación, y se mencionan publicaciones del equipo y la participación de la speaker en un board de la ONU.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2973,
+   "fin_s": 3104
+  },
+  {
+   "inicio": "51:44",
+   "tema": "Preguntas: temperatura, sampling y red-teaming a escala",
+   "detalle": "Se responde que conviene variar top-p y top-k en lugar de la temperatura, y se proponen métodos como GPTFUZZER para hacer red-teaming automático con LLM.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3104,
+   "fin_s": 3335
+  },
+  {
+   "inicio": "55:35",
+   "tema": "Amenazas emergentes y publicación de datasets de daño",
+   "detalle": "Se habla de capacidades emergentes como chain of thought y la manipulación, y de cómo publicar datasets de red-teaming solo después de asegurar los modelos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3335,
+   "fin_s": 3464
+  },
+  {
+   "inicio": "57:44",
+   "tema": "Model collapse y contaminación por datos sintéticos",
+   "detalle": "Se discute el riesgo de colapso al entrenar con datos generados por LLM y cómo el doping entre entrenamiento y evaluación puede inflar los benchmarks.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3464,
+   "fin_s": 3558
+  },
+  {
+   "inicio": "59:18",
+   "tema": "Licencias, caso Daxter y costo del proyecto",
+   "detalle": "Se aclara que el modelo tiene licencia restrictiva, se menciona el caso de Daxter que migró de GPT-4 a Mistral y se estima en medio millón de dólares el costo de comprar los datos humanos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3558,
+   "fin_s": 3722
+  },
+  {
+   "inicio": "1:02:02",
+   "tema": "Sesgo posicional de GPT-4 y mitigación con shuffling",
+   "detalle": "Se discute la escala de evaluación usada y se explica que el sesgo posicional se mitiga mostrando cada modelo de forma equitativa a izquierda y derecha.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3722,
+   "fin_s": 4037
+  },
+  {
+   "inicio": "1:07:17",
+   "tema": "Preguntas sobre el reward model y el volumen de datos RLHF",
+   "detalle": "Se aclara cómo se entrena el reward model con los scores humanos y por qué RLHF requiere unos 100.000 ejemplos de preferencias frente a los 10.000 de SFT.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4037,
+   "fin_s": 4129
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,34 @@
+# Label Propagation on Graphs
+
+**CS224W — Machine Learning with Graphs (2021 (Leskovec))** · Clase 23 de 47 · 1 h 18 min · [Ver en YouTube](https://www.youtube.com/watch?v=1E8fie5KSl0)
+
+## Resumen
+
+La clase introduce label propagation, un método sin parámetros entrenables que propaga etiquetas por la red según el supuesto de homofilia, para clasificación semi-supervisada de nodos. Después presenta Correct and Smooth, que combina un predictor base (MLP o GNN) con propagación de errores y suavizado, y cierra con masked label prediction, un enfoque simple inspirado en BERT.
+
+**Temas:** [Grafos y GNNs](../../temas/grafos-y-gnns.md) · [Probabilidad, estadística y matemática](../../temas/probabilidad-estadistica-y-matematica.md)
+
+**Conceptos:** label propagation, clasificación transductiva de nodos, aprendizaje semi-supervisado, homofilia, influencia en redes, matriz de adyacencia normalizada, propagación de errores, Correct and Smooth, masked label prediction, convergencia por epsilon, limitaciones de GNN con etiquetas, Open Graph Benchmark (OGB)
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=1E8fie5KSl0) | **Introducción y temario de la clase** | Se presenta el tema de hoy, un enfoque alternativo a las GNN para clasificar nodos, y el temario con label propagation, Correct and Smooth y masked label prediction. |
+| [01:07](https://www.youtube.com/watch?v=1E8fie5KSl0&t=67s) | **Clasificación transductiva semi-supervisada de nodos** | Se plantea el problema de asignar etiquetas a los nodos no etiquetados de una red conociendo solo unos pocos, y se explica por qué se llama transductivo y semi-supervisado. |
+| [03:49](https://www.youtube.com/watch?v=1E8fie5KSl0&t=229s) | **Homofilia e influencia como base del supuesto** | Se justifica que nodos conectados tienden a compartir etiquetas por homofilia (similitud previa) e influencia (las conexiones hacen converger características), con ejemplos de redes sociales y académicas. |
+| [10:11](https://www.youtube.com/watch?v=1E8fie5KSl0&t=611s) | **Formalización del problema y notación** | Se define el grafo con matriz de adyacencia A, el vector de etiquetas Y en clasificación binaria y la distribución de probabilidad P(Yv) que hay que estimar para los nodos sin etiqueta. |
+| [12:55](https://www.youtube.com/watch?v=1E8fie5KSl0&t=775s) | **Label propagation: idea y regla de actualización** | Se explica que la probabilidad de un nodo es el promedio ponderado de la de sus vecinos, con inicialización en 0, 1 o 0.5 y actualización en paralelo o por nodos hasta converger, sin parámetros entrenables. |
+| [16:44](https://www.youtube.com/watch?v=1E8fie5KSl0&t=1004s) | **Ejemplo corrido y criterio de convergencia** | Se recorre a mano una iteración de label propagation sobre una red pequeña, se discute la diferencia entre actualizar en paralelo o con valores actuales, y se fija el criterio de parar con epsilon = 0.01. |
+| [23:09](https://www.youtube.com/watch?v=1E8fie5KSl0&t=1389s) | **Aplicaciones y limitaciones de label propagation** | Se muestran usos en clasificación de documentos, redes sociales y detección de fraude, y se señalan sus límites: no siempre converge, puede tardar cientos o miles de iteraciones y no usa atributos de los nodos. |
+| [26:53](https://www.youtube.com/watch?v=1E8fie5KSl0&t=1613s) | **Motivación: límites de LP y GNN** | Se compara label propagation, que aprovecha las etiquetas pero ignora features, con GNN, que usa features pero predice de forma independiente, y se muestra con una línea de nodos un caso en que la GNN no puede distinguir dos nodos con etiquetas distintas. |
+| [38:36](https://www.youtube.com/watch?v=1E8fie5KSl0&t=2316s) | **Correct and Smooth: visión general de los tres pasos** | Se presenta C&S como combinación en tres pasos: entrenar un predictor base (MLP o GNN), corregir sus errores propagándolos por el grafo y luego suavizar las predicciones con las etiquetas conocidas. |
+| [42:16](https://www.youtube.com/watch?v=1E8fie5KSl0&t=2536s) | **Paso Correct: propagar errores con matriz normalizada** | Se calcula el error del predictor base en los nodos etiquetados y se difunde por el grafo asumiendo que los errores también son homofílicos, usando la matriz de difusión normalizada con autovalor máximo 1. |
+| [47:34](https://www.youtube.com/watch?v=1E8fie5KSl0&t=2854s) | **Matriz de difusión normalizada y sus propiedades** | Se define la matriz D^(-1/2) A D^(-1/2) con self-loops, se demuestra que D^(1/2)·1 es autovector con autovalor 1 y se interpreta el peso de cada arista como función de los grados de sus nodos. |
+| [52:59](https://www.youtube.com/watch?v=1E8fie5KSl0&t=3179s) | **Ejemplo de propagación de errores y su combinación** | Se muestra la propagación de errores durante tres iteraciones sobre el ejemplo y cómo se suma el error difundido, escalado por un hiperparámetro s, a la predicción soft del modelo base. |
+| [55:02](https://www.youtube.com/watch?v=1E8fie5KSl0&t=3302s) | **Preguntas sobre transductivo, inductivo y el hiperparámetro** | Se responde si el método sirve para inferencia en grafos nuevos (no, porque necesita ground truth), se sugiere usar propagación de predicciones y se explica que el hiperparámetro mide cuánta homofilia se asume. |
+| [59:49](https://www.youtube.com/watch?v=1E8fie5KSl0&t=3589s) | **Paso Smooth: suavizado con etiquetas fijas** | Se fijan las etiquetas reales en los nodos de entrenamiento, se propagan las predicciones con A·D como en label propagation, se combinan con un peso y se elige la clase de mayor score aunque las sumas no den 1. |
+| [1:03:09](https://www.youtube.com/watch?v=1E8fie5KSl0&t=3789s) | **Resultados de C&S en OGB Products** | Se muestra que C&S corrige errores del predictor base y que, en OGB Products, un MLP pasa de 63% a 80% con smoothing y a 84% con el pipeline completo, casi al nivel del estado del arte. |
+| [1:06:55](https://www.youtube.com/watch?v=1E8fie5KSl0&t=4015s) | **Masked label prediction: inspiración en BERT** | Se toma la idea de masked word prediction de BERT: algunas etiquetas se enmascaran a cero, se concatenan como features y el modelo predice las ocultas, lo que sirve tanto en entrenamiento como en validación y test. |
+| [1:12:14](https://www.youtube.com/watch?v=1E8fie5KSl0&t=4334s) | **Preguntas sobre masked labels: propagación y transductividad** | Se aclara que la propagación de etiquetas en este método es implícita y depende de que el modelo haga message passing (un MLP no propaga), y que el enfoque funciona también en el setting inductivo. |
+| [1:15:34](https://www.youtube.com/watch?v=1E8fie5KSl0&t=4534s) | **Cierre: comparación de los tres paradigmas** | Se resumen los tres paradigmas de ML en grafos, embeddings con random walks, GNN y label propagation, con sus supuestos, y se destaca que combinarlos, como en C&S, es una opción práctica. |

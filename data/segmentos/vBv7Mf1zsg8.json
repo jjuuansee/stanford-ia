@@ -1,0 +1,128 @@
+{
+ "resumen": "La clase retoma los modelos de difusión: muestra cómo los DDPM se interpretan como VAEs con decoders gaussianos y cómo, en el límite continuo, el proceso se describe con SDEs y ODEs. Luego explica el muestreo rápido (DDIM, solvers, distillation), los latent diffusion models y cómo condicionar la generación con scores, clasificadores y classifier-free guidance.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Optimización y entrenamiento",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "DDPM (denoising diffusion probabilistic models)",
+  "Score matching y denoising score matching",
+  "ELBO",
+  "SDE y ODE en modelos de difusión",
+  "Flujos normalizantes continuos (neural ODE)",
+  "DDIM y muestreo acelerado",
+  "Distillation (progressive distillation, consistency models)",
+  "Latent diffusion models",
+  "Guía por clasificador y classifier-free guidance",
+  "Langevin dynamics",
+  "Probabilidad exacta vía change of variables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de diffusion y score-based models",
+   "detalle": "Se retoma la clase anterior y se recuerda la conexión entre score-based models y DDPM.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 74
+  },
+  {
+   "inicio": "01:14",
+   "tema": "DDPM como VAE con denoisers gaussianos",
+   "detalle": "Se interpreta el proceso de agregar ruido como encoder y el de quitarlo como decoder, y se muestra que el ELBO equivale a denoising score matching.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 74,
+   "fin_s": 366
+  },
+  {
+   "inicio": "06:06",
+   "tema": "Versión continua: procesos estocásticos y SDE",
+   "detalle": "Se pasa de infinitos niveles de ruido a un proceso continuo descrito por una SDE, con drift y ruido infinitesimal.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 366,
+   "fin_s": 819
+  },
+  {
+   "inicio": "13:39",
+   "tema": "Revertir el tiempo y condicionar con el score",
+   "detalle": "Se muestra que la SDE inversa usa el score como drift y cómo cambiarlo con Bayes para generar muestras condicionales.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 819,
+   "fin_s": 1136
+  },
+  {
+   "inicio": "18:56",
+   "tema": "Discretización y relación entre DDPM y Langevin",
+   "detalle": "Se discretiza el tiempo, se compara con Langevin dynamics y se explican los errores de discretización y la no tightness del ELBO.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1136,
+   "fin_s": 1711
+  },
+  {
+   "inicio": "28:31",
+   "tema": "De SDE a ODE: modelo de flujo determinista",
+   "detalle": "Se define un proceso determinista con las mismas marginales, convirtiendo el VAE en un flujo normalizante continuo (neural ODE).",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1711,
+   "fin_s": 2257
+  },
+  {
+   "inicio": "37:37",
+   "tema": "Verosimilitud exacta y solvers de ODE",
+   "detalle": "Se calcula la likelihood con la fórmula de cambio de variables y se destaca el uso de solvers numéricos clásicos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2257,
+   "fin_s": 2633
+  },
+  {
+   "inicio": "43:53",
+   "tema": "Muestreo rápido: DDIM, solvers y paralelismo",
+   "detalle": "Se comparan SDE y ODE para muestrear, se usa DDIM con menos pasos y se propone paralelizar en el tiempo con varias GPUs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2633,
+   "fin_s": 3145
+  },
+  {
+   "inicio": "52:25",
+   "tema": "Distillation y consistency models",
+   "detalle": "Se reduce progresivamente la cantidad de pasos de muestreo con progressive distillation y se menciona consistency models.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3145,
+   "fin_s": 3370
+  },
+  {
+   "inicio": "56:10",
+   "tema": "Latent diffusion models y Stable Diffusion",
+   "detalle": "Se explica entrenar la difusión sobre el espacio latente de un autoencoder preentrenado, lo que habilita datos discretos como texto.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3370,
+   "fin_s": 3686
+  },
+  {
+   "inicio": "1:01:26",
+   "tema": "Condicionamiento con texto y etiquetas",
+   "detalle": "Se modela el score condicional p(x|y) y se incorpora el texto mediante un modelo de lenguaje y cross-attention.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3686,
+   "fin_s": 3905
+  },
+  {
+   "inicio": "1:05:05",
+   "tema": "Generación controlada con clasificadores y Bayes",
+   "detalle": "Se combina el prior con un clasificador usando Bayes a nivel de scores para generar, por ejemplo, solo perros.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3905,
+   "fin_s": 4324
+  },
+  {
+   "inicio": "1:12:04",
+   "tema": "Classifier-free guidance",
+   "detalle": "Se explica cómo obtener el gradiente del clasificador como diferencia entre un modelo condicional y uno no condicional.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4324,
+   "fin_s": 4415
+  }
+ ],
+ "modelo": "haiku"
+}

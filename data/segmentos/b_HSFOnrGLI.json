@@ -1,0 +1,104 @@
+{
+ "resumen": "El video explica los smoothing splines, una forma de ajustar splines sin tener que elegir nudos: se minimiza el error cuadrático más una penalidad de rugosidad controlada por lambda. Se muestra que la solución es un spline cúbico con un nudo en cada valor único de x, que el ajuste es un suavizador lineal con grados de libertad efectivos, y cómo elegir lambda con validación cruzada leave-one-out, usando smooth.spline en R.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "smoothing spline",
+  "penalidad de rugosidad (roughness penalty)",
+  "parámetro de suavizado lambda",
+  "segunda derivada e integral de no linealidad",
+  "spline cúbico con nudo en cada x único",
+  "suavizador lineal y matriz S",
+  "grados de libertad efectivos (traza de S)",
+  "validación cruzada leave-one-out",
+  "fórmula de CV con elementos diagonales de S",
+  "smooth.spline en R",
+  "interpolación vs. recta como casos límite"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: smoothing splines sin elegir nudos",
+   "detalle": "Se presenta la idea central: ajustar splines suavizados sin preocuparse por los nudos, con un enfoque matemáticamente más exigente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Criterio: error cuadrático más penalidad de rugosidad",
+   "detalle": "Se define el criterio que combina la suma de residuos cuadrados con la integral del cuadrado de la segunda derivada, que penaliza las no linealidades de la función.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 31,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Efecto de lambda: de interpolación a recta",
+   "detalle": "Se analiza cómo lambda controla la ondulación: con lambda cero la función interpola todos los datos y con lambda infinito se vuelve lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 127,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "La solución: spline cúbico con nudo en cada x",
+   "detalle": "Se explica que la solución es un spline cúbico natural con un nudo en cada valor único de x, y se menciona la familia de splines de orden superior y la demostración matemática.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 188,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Ventajas del método y uso de smooth.spline en R",
+   "detalle": "Se destaca que hay un único lambda que elegir en lugar de muchos nudos, y que la función smooth.spline de R ajusta el modelo automáticamente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 285,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Suavizador lineal: el ajuste como matriz S por y",
+   "detalle": "Se muestra que los valores ajustados son g-hat igual a S por y, donde S es una matriz n por n que depende de las x y de lambda, lo que la hace un suavizador lineal como la regresión lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 323,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Grados de libertad efectivos como traza de S",
+   "detalle": "Se define la cantidad de grados de libertad efectivos como la suma de los elementos diagonales de S, que es mucho menor que n gracias a la penalidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 386,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Fijar grados de libertad en R: ejemplo con wage",
+   "detalle": "Se muestra cómo especificar df igual a 10 en smooth.spline para la relación entre age y wage, y cómo esto equivale a un polinomio de complejidad similar pero más suave.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 450,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Elegir lambda por validación cruzada leave-one-out",
+   "detalle": "Se presenta la fórmula de leave-one-out que evita reajustar el modelo n veces: se divide cada residuo por uno menos el elemento diagonal de S, y smooth.spline lo usa por defecto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 483,
+   "fin_s": 577
+  },
+  {
+   "inicio": "09:37",
+   "tema": "Ejemplo: 16 df fijos vs. 6.8 df por CV",
+   "detalle": "Se comparan dos ajustes casi idénticos, uno con 16 grados de libertad fijos y otro con 6.8 elegidos por validación cruzada, y se aclara que los grados de libertad efectivos pueden no ser enteros.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 577,
+   "fin_s": 611
+  }
+ ],
+ "modelo": "haiku"
+}

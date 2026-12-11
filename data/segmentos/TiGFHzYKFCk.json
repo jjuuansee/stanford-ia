@@ -1,0 +1,151 @@
+{
+ "resumen": "La clase presenta los métodos de few-shot learning no paramétricos (Siamese networks, matching networks y prototypical networks), que usan un meta-aprendiz paramétrico para construir un clasificador por vecinos en un espacio de embeddings, sin optimización de segundo orden en meta-test. Después muestra un caso de estudio real de feedback automático en código Python y compara las familias de meta-learning por expresividad, consistencia y casos de uso, con aplicaciones en robótica, moléculas, imitation learning y GPT-3.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Teoría del aprendizaje",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Few-shot learning no paramétrico",
+  "Nearest neighbors en espacio de embeddings",
+  "Distancia L2 en espacio de píxeles",
+  "Siamese networks",
+  "Matching networks y clasificación n-way",
+  "Prototypical networks",
+  "Consistencia y expresividad",
+  "Second-order optimization",
+  "Feedback automático en código Python",
+  "D_train y D_test flexibles (noisy labels, domain shift)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: entregas, proyecto y tutoriales",
+   "detalle": "Se repasan las fechas de homework 1 y 2, la encuesta del proyecto, la propuesta final y los tutoriales de variational inference y value-based RL.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Plan de la clase y objetivos de aprendizaje",
+   "detalle": "Se presentan los temas del día: métodos nonparamétricos, un caso de estudio, un resumen comparativo y ejemplos de aplicaciones, con la implementación en homework 2.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 134,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Repaso: black-box y optimization-based meta-learning",
+   "detalle": "Se recuerda que los métodos black-box usan una red que recibe el training set, mientras que los optimization-based meta-aprenden los parámetros de un proceso de gradient descent, que requiere second-order optimization.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 196,
+   "fin_s": 329
+  },
+  {
+   "inicio": "05:29",
+   "tema": "Motivación de los métodos nonparamétricos",
+   "detalle": "Se plantea la idea de incorporar la estructura de un procedimiento de aprendizaje sin second-order optimization, aprovechando que en meta-test hay pocos datos y los métodos por vecinos funcionan bien.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 329,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Distancias en embeddings y redes siamesas",
+   "detalle": "Se muestra que la distancia L2 en píxeles es una mala métrica, se propone aprender una distancia con redes siamesas que clasifican pares como misma clase o no, y se discuten el número de shots, el label space y el costo al crecer el soporte.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 453,
+   "fin_s": 1084
+  },
+  {
+   "inicio": "18:04",
+   "tema": "Matching networks y algoritmo de meta-entrenamiento",
+   "detalle": "Se pasa de clasificación binaria a n-way classification con nearest neighbors diferenciable sobre embeddings, con un encoder convolucional y un bidirectional LSTM, y se explica la relación con attention y el uso de argmax.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1084,
+   "fin_s": 1691
+  },
+  {
+   "inicio": "28:11",
+   "tema": "Prototypical networks: prototipos por clase",
+   "detalle": "Se promedian los embeddings de cada clase para obtener un prototipo y se clasifica según la distancia a cada prototipo, con una discusión sobre clases heterogéneas y el aprendizaje de representaciones invariantes.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1691,
+   "fin_s": 1946
+  },
+  {
+   "inicio": "32:26",
+   "tema": "Resumen de nonparamétricos y extensiones",
+   "detalle": "Se resume la evolución Siamese, matching y prototypical networks, y se mencionan extensiones como aprender la función de distancia, usar mixturas de prototipos o aplicar message passing.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1946,
+   "fin_s": 2039
+  },
+  {
+   "inicio": "33:59",
+   "tema": "Caso de estudio: feedback automático en código Python",
+   "detalle": "Se describe cómo se usó prototypical networks con un transformer sobre código de estudiantes para dar feedback por rúbrica, con pretrenado, side information y resultados cercanos a los de un TA humano.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2039,
+   "fin_s": 2894
+  },
+  {
+   "inicio": "48:14",
+   "tema": "Comparación de familias por computation graph",
+   "detalle": "Se ven las tres familias como grafos computacionales distintos (black-box, optimization-based y nonparamétricos) y se aclara que los métodos híbridos difuminan esas fronteras.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2894,
+   "fin_s": 3369
+  },
+  {
+   "inicio": "56:09",
+   "tema": "Pros, contras e incertidumbre en meta-learning",
+   "detalle": "Se comparan las ventajas y límites de cada enfoque (expresividad, escalabilidad en k, regresión), se introduce la noción de uncertainty awareness y se responde por qué los métodos nonparamétricos rinden peor con k variable.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3369,
+   "fin_s": 3627
+  },
+  {
+   "inicio": "1:00:27",
+   "tema": "Consistencia y robustez ante domain shift",
+   "detalle": "Se explica que la consistencia depende de que la representación no descarte información y se discute si los métodos nonparamétricos son más robustos al domain shift que los black-box.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3627,
+   "fin_s": 3756
+  },
+  {
+   "inicio": "1:02:36",
+   "tema": "Aplicaciones: robótica, moléculas, movimiento e imitation learning",
+   "detalle": "Se presentan casos de MAML en robots que aprenden a colocar objetos, predicción de propiedades de moléculas y predicción de movimiento humano, y se explica un imitation learning con loss function aprendida.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3756,
+   "fin_s": 4080
+  },
+  {
+   "inicio": "1:08:00",
+   "tema": "GPT-3 como meta-learner black-box",
+   "detalle": "Se interpreta a GPT-3 como un few-shot learner black-box donde el prompt funciona como D_train y se muestran ejemplos de corrección de español y uso de palabras nuevas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4080,
+   "fin_s": 4264
+  },
+  {
+   "inicio": "1:11:04",
+   "tema": "Flexibilidad de D_train y D_test",
+   "detalle": "Se argumenta que D_train y D_test no tienen que muestrearse igual, lo que permite meta-entrenar con noisy labels, supervisión débil o domain shift, siempre que D_test represente el comportamiento deseado.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4264,
+   "fin_s": 4390
+  },
+  {
+   "inicio": "1:13:10",
+   "tema": "Recapitulación y recordatorios de entregas",
+   "detalle": "Se resumen los métodos nonparamétricos, las propiedades comparadas y las aplicaciones, y se recuerda entregar homework 1 y la encuesta del proyecto el miércoles y la propuesta la semana siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4390,
+   "fin_s": 4417
+  }
+ ],
+ "modelo": "haiku"
+}

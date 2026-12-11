@@ -1,0 +1,217 @@
+{
+ "resumen": "La charla presenta el trabajo de investigación del orador sobre cómo usar teorías sociales para mejorar la interacción humano-IA, con ejemplos de colaboración entre personas y sistemas en visual question answering. Luego muestra un estudio con data scientists que demuestra que las herramientas de interpretabilidad suelen usarse mal y generar sobreconfianza, y propone diseños inspirados en organizaciones de alta confiabilidad, como introducir ineficiencias deliberadas.",
+ "temas": [
+  "Interacción humano-IA",
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Partnership efectiva humano-IA",
+  "Visual question answering",
+  "Ofuscación de imágenes con crowd workers",
+  "Interpretabilidad y explicabilidad",
+  "Modelos glassbox y blackbox",
+  "Sobreconfianza en herramientas de interpretabilidad",
+  "Racionalidad acotada",
+  "Heurísticas cognitivas (disponibilidad, imitar a la mayoría)",
+  "SHAP",
+  "Cuadrantes de racionalidad acotada",
+  "Organizaciones de alta confiabilidad",
+  "Inefficient AI y adversarial interaction"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y preguntas de la charla",
+   "detalle": "El orador se presenta como nuevo profesor asistente y anticipa las tres preguntas que guiarán la charla.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 43
+  },
+  {
+   "inicio": "00:43",
+   "tema": "Qué significa una partnership efectiva humano-IA",
+   "detalle": "Se define la efectividad como combinar personas y IA aprovechando lo que cada una hace mejor.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 43,
+   "fin_s": 74
+  },
+  {
+   "inicio": "01:14",
+   "tema": "Visual question answering y riesgos de privacidad",
+   "detalle": "Usuarios con discapacidad visual comparten imágenes en línea, lo que puede filtrar información sensible como recetas o rostros.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 74,
+   "fin_s": 200
+  },
+  {
+   "inicio": "03:20",
+   "tema": "Ofuscación de imágenes con crowd workers e IA",
+   "detalle": "Se divide la imagen en segmentos que trabajadores ven de a uno, y la IA optimiza presupuesto y decisiones de sensibilidad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 200,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Despliegue en el mundo real y actores maliciosos",
+   "detalle": "Llevar sistemas de investigación a usuarios reales implica considerar ataques adversariales, sesgos y daños no anticipados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 262,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Glassbox, blackbox y tipos de explicaciones",
+   "detalle": "Se comparan modelos interpretables por diseño con explicadores post hoc y se muestran explicaciones locales, por feature y globales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 386,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Estudio con data scientists y uso de interpretabilidad",
+   "detalle": "Se describe el proceso de entrevistas, contextual inquiries y encuesta a casi 200 data scientists, con resultados de mal uso y sobreconfianza.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 511,
+   "fin_s": 604
+  },
+  {
+   "inicio": "10:04",
+   "tema": "Capacidades sobreestimadas y modelo con errores",
+   "detalle": "Los participantes sobreestimaron lo que las herramientas podían hacer y aprobaron un modelo con errores sintéticos inventando narrativas para justificarlos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 604,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Racionalidad acotada y sistemas 1 y 2",
+   "detalle": "Se propone la racionalidad acotada como explicación: la cognición es costosa y las personas usan heurísticas como atajos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 760,
+   "fin_s": 882
+  },
+  {
+   "inicio": "14:42",
+   "tema": "Ejercicio con el dataset del Titanic y SHAP",
+   "detalle": "Se muestra un notebook con SHAP y se propone adivinar qué cambios alterarían la predicción de supervivencia de un pasajero.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 882,
+   "fin_s": 1166
+  },
+  {
+   "inicio": "19:26",
+   "tema": "Cuadrantes de racionalidad acotada: tiempo y esfuerzo",
+   "detalle": "Se plantean cuatro modos cognitivos según tiempo y esfuerzo: maximizing, satisficing, surviving y optimizing.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1166,
+   "fin_s": 1259
+  },
+  {
+   "inicio": "20:59",
+   "tema": "Herramientas interactivas como el What-If Tool",
+   "detalle": "Se presenta la hipótesis de que herramientas interactivas, como WIT de Google, podrían favorecer un modo más deliberado de análisis.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1259,
+   "fin_s": 1356
+  },
+  {
+   "inicio": "22:36",
+   "tema": "Diseño del experimento preregistrado con 119 participantes",
+   "detalle": "Se describen las condiciones de control, estática e interactiva, y el entorno de notebook con preguntas de Qualtrics.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1356,
+   "fin_s": 1511
+  },
+  {
+   "inicio": "25:11",
+   "tema": "Métricas de tiempo, precisión y tipos de respuesta",
+   "detalle": "Se presentan ANOVA, Tukey y chi-cuadrado, y se muestra que el grupo de control tardó más y fue más preciso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1511,
+   "fin_s": 1666
+  },
+  {
+   "inicio": "27:46",
+   "tema": "Hipótesis sobre resultados de herramientas estáticas e interactivas",
+   "detalle": "Las herramientas estáticas inducen satisficing y las interactivas resultan tan abrumadoras que caen en el modo surviving.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1666,
+   "fin_s": 1792
+  },
+  {
+   "inicio": "29:52",
+   "tema": "Preguntas sobre el grupo de control y experiencia previa",
+   "detalle": "El público consulta qué herramientas usaban los participantes, cuántos escribieron código y si tenían experiencia previa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1792,
+   "fin_s": 1948
+  },
+  {
+   "inicio": "32:28",
+   "tema": "Preguntas sobre público general y validez del estudio",
+   "detalle": "Se discute cómo cambiarían los resultados con usuarios sin experiencia técnica y el efecto de estar siendo evaluados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1948,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Generalización de la racionalidad acotada y el diseño de herramientas",
+   "detalle": "Se aclara que el foco de generalización está en el diseño de las herramientas visuales, no en la teoría cognitiva en sí.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2200,
+   "fin_s": 2324
+  },
+  {
+   "inicio": "38:44",
+   "tema": "Lecciones de organizaciones de alta confiabilidad",
+   "detalle": "Se proponen como inspiración las teorías organizacionales y organizaciones como hospitales, control de tránsito aéreo y portaaviones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2324,
+   "fin_s": 2419
+  },
+  {
+   "inicio": "40:19",
+   "tema": "Inefficient AI: redundancia, escepticismo y contestación",
+   "detalle": "Se proponen ideas como interacciones seamful, mostrar features no importantes, banderas de alerta y dinámicas de red teaming.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2419,
+   "fin_s": 2638
+  },
+  {
+   "inicio": "43:58",
+   "tema": "Ejemplo de colaboración en Slack y balance con usabilidad",
+   "detalle": "Se ilustra cómo equipos multidisciplinarios podrían discutir resultados de modelos y se advierte que la ineficiencia no debe anular la usabilidad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2638,
+   "fin_s": 2761
+  },
+  {
+   "inicio": "46:01",
+   "tema": "Confianza, novatos y contexto laboral real",
+   "detalle": "Se comenta que los novatos con menos confianza rindieron mejor y se discute cómo incentivar a los participantes a tomar la tarea en serio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2761,
+   "fin_s": 3104
+  },
+  {
+   "inicio": "51:44",
+   "tema": "Incompatibilidad humano-IA y aprendizaje con la IA",
+   "detalle": "Se debate si el uso de IA vuelve a las personas perezosas y se reflexiona sobre cómo cambiar la presentación de la información y no solo su contenido.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3104,
+   "fin_s": 3258
+  },
+  {
+   "inicio": "54:18",
+   "tema": "Cierre y agradecimiento",
+   "detalle": "El orador cierra la sesión y responde brevemente una última pregunta sobre cómo se perciben estas herramientas por los usuarios reales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3258,
+   "fin_s": 3295
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

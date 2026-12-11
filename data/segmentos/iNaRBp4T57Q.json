@@ -1,0 +1,162 @@
+{
+ "resumen": "Clase sobre cómo evaluar la calidad de modelos text-to-image, según dos ejes: estética y prompt adherence. Recorre evaluación humana (ratings, pass rate, win rate, Elo), métricas automáticas (FID, CLIP score, PickScore, MSE, PSNR, SSIM, LPIPS) y evaluación con MLLM-as-a-Judge (TIFA, VQA score, VIEScore), cerrando con benchmarks como GenEval y DPG-Bench.",
+ "temas": [
+  "Datos y evaluación",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Visión por computadora y CNNs",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "Aesthetics vs prompt adherence",
+  "Win rate y Elo rating",
+  "Fréchet Inception Distance (FID)",
+  "CLIP score y PickScore",
+  "MSE y PSNR",
+  "SSIM",
+  "LPIPS",
+  "MLLM-as-a-Judge",
+  "TIFA",
+  "VQA score",
+  "VIEScore",
+  "GenEval y DPG-Bench"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del ciclo de entrenamiento",
+   "detalle": "Se recapitula la clase anterior: distribución de time steps, timestep shift, pre-training, post-training, personalización con DreamBooth y distillation.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 302
+  },
+  {
+   "inicio": "05:02",
+   "tema": "Por qué es difícil evaluar imágenes",
+   "detalle": "Con ejemplos de un teddy bear leyendo un libro se separan los dos ejes principales, estética y prompt adherence, y se mencionan safety, diversidad y bias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 302,
+   "fin_s": 683
+  },
+  {
+   "inicio": "11:23",
+   "tema": "Evaluación humana: ratings y pass rate",
+   "detalle": "Se comparan la escala de 1 a 5 y el rating binario, con sus ventajas y el ruido que introducen.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 683,
+   "fin_s": 903
+  },
+  {
+   "inicio": "15:03",
+   "tema": "Comparaciones por pares y win rate",
+   "detalle": "La comparación pairwise reduce el ruido, pero el win rate no considera la fuerza del oponente ni escala bien en un leaderboard.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 903,
+   "fin_s": 1188
+  },
+  {
+   "inicio": "19:48",
+   "tema": "Elo rating y límites de los humanos",
+   "detalle": "Se calcula el expected score y el delta para actualizar el rating, y se discuten el costo, la lentitud y la subjetividad de evaluar con personas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1188,
+   "fin_s": 1608
+  },
+  {
+   "inicio": "26:48",
+   "tema": "Métricas reference-free: FID",
+   "detalle": "Se compara la distribución de imágenes reales y generadas en el espacio de un encoder Inception usando media y covarianza, con la derivación desde la distancia de Wasserstein.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1608,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "Preguntas y limitaciones de FID",
+   "detalle": "Se discuten el tamaño de muestra (FID-50k), los datasets de referencia, el supuesto gaussiano y por qué la comunidad sigue usando FID.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2029,
+   "fin_s": 2568
+  },
+  {
+   "inicio": "42:48",
+   "tema": "CLIP score y PickScore",
+   "detalle": "Se miden la prompt adherence con un modelo CLIP y la preferencia humana global con un CLIP entrenado sobre datos de preferencias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2568,
+   "fin_s": 2726
+  },
+  {
+   "inicio": "45:26",
+   "tema": "Métricas reference-based: MSE y PSNR",
+   "detalle": "Para VAEs y edición de imágenes se comparan píxeles con MSE y PSNR, y se explica la analogía de la bombilla para el logaritmo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2726,
+   "fin_s": 3123
+  },
+  {
+   "inicio": "52:03",
+   "tema": "SSIM y coeficiente de Dice",
+   "detalle": "Se deriva la similitud estructural a partir de luminancia, contraste y estructura por patches, junto con la intuición del coeficiente de Dice.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3123,
+   "fin_s": 3669
+  },
+  {
+   "inicio": "1:01:09",
+   "tema": "LPIPS y preguntas",
+   "detalle": "LPIPS compara features de un encoder preentrenado (VGG o AlexNet) con pesos alineados a la percepción humana.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3669,
+   "fin_s": 3900
+  },
+  {
+   "inicio": "1:05:00",
+   "tema": "LLMs multimodales como base para evaluar",
+   "detalle": "Se contrastan las arquitecturas con cross-attention como Flamingo y las de tokens de imagen y texto en un decoder como LLaVA.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3900,
+   "fin_s": 4409
+  },
+  {
+   "inicio": "1:13:29",
+   "tema": "TIFA y descomposición en preguntas",
+   "detalle": "Se descompone el prompt en preguntas atómicas de sí o no que un MLLM responde, para poder depurar qué falla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4409,
+   "fin_s": 4660
+  },
+  {
+   "inicio": "1:17:40",
+   "tema": "Límites de CLIP score y VQA score",
+   "detalle": "CLIP no capta sutilezas semánticas, y el VQA score usa la probabilidad del token yes de un MLLM, aunque requiere acceso a las probabilidades y es costoso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4660,
+   "fin_s": 5049
+  },
+  {
+   "inicio": "1:24:09",
+   "tema": "VIEScore y MLLM-as-a-Judge",
+   "detalle": "Se evalúa con rúbricas genéricas de semantic consistency y perceptual quality, y se calibra el juez contra ratings humanos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 5049,
+   "fin_s": 5372
+  },
+  {
+   "inicio": "1:29:32",
+   "tema": "Modos de juicio y buenas prácticas",
+   "detalle": "Se comparan pointwise, pairwise y ranking, y se recomienda razonar antes de puntuar, usar temperatura cero, intercambiar posiciones y alinear con humanos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 5372,
+   "fin_s": 5652
+  },
+  {
+   "inicio": "1:34:12",
+   "tema": "Benchmarks de generación de imágenes",
+   "detalle": "Se presentan GenEval, DPG-Bench, LongText-Bench y un benchmark de ediciones, y se advierte sobre el sesgo al elegir imágenes de muestra.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5652,
+   "fin_s": 6072
+  }
+ ],
+ "modelo": "sonnet"
+}

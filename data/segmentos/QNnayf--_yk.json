@@ -1,0 +1,102 @@
+{
+ "resumen": "La clase presenta los métodos basados en árboles de decisión para regresión y clasificación, desde CART (años 80) hasta su uso como bloques de ensambles. Explica cómo un árbol divide el espacio de predictores con un ejemplo de salarios de beisbolistas, y cómo el algoritmo greedy top-down elige los cortes minimizando la suma de cuadrados.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Árboles de decisión",
+  "CART",
+  "Estratificación del espacio de predictores",
+  "Nodos terminales e internos",
+  "Suma de cuadrados residual (RSS)",
+  "Algoritmo greedy top-down",
+  "Predicción como promedio por región",
+  "Poda del árbol",
+  "Interpretabilidad vs. poder predictivo",
+  "Ensambles: bagging, random forest y boosting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del capítulo y origen de CART",
+   "detalle": "Se introduce el tema de árboles para regresión y clasificación y se cuenta el origen de CART con Breiman y Friedman en los años 80.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Ventajas y limitaciones de los árboles",
+   "detalle": "Los árboles son simples e interpretables, pero como predictores solos no son competitivos, y mejoran al combinarse en ensambles.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 98,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Idea de estratificar el espacio de predictores",
+   "detalle": "Con el dataset de beisbolistas se busca separar salarios altos y bajos cortando el espacio de años en la liga y cantidad de hits.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 130,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Interpretación del árbol de salarios",
+   "detalle": "Se lee el árbol de salarios: primero corta por años en la liga (4.5) y luego por hits (117.5) en el ramo derecho, con predicciones como promedio del log-salario.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 257,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Construcción automática, poda y terminología",
+   "detalle": "El algoritmo crece un árbol grande y luego lo poda, y se definen los términos de nodos terminales (hojas) e internos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 415,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Árbol asimétrico y simplicidad frente al error",
+   "detalle": "Se muestra que el árbol no es simétrico porque los hits importan solo para quienes tienen más experiencia, y que su simplicidad lo hace fácil de explicar pero con error de predicción alto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 511,
+   "fin_s": 604
+  },
+  {
+   "inicio": "10:04",
+   "tema": "Problema formal: particiones en cajas por RSS",
+   "detalle": "Se plantea encontrar regiones rectangulares que minimicen la variación de las observaciones alrededor de la media de cada caja.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 604,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Inviabilidad computacional y enfoque greedy",
+   "detalle": "Encontrar las mejores cajas es computacionalmente inviable, por lo que los árboles usan una aproximación top-down y greedy que elige el mejor corte local en cada paso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 732,
+   "fin_s": 764
+  },
+  {
+   "inicio": "12:44",
+   "tema": "Crecimiento recursivo del árbol paso a paso",
+   "detalle": "Desde el nodo raíz con todos los datos se busca el predictor y el punto de corte que más reduce la suma de cuadrados, y el proceso se repite en cada rama.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 764,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Criterio de parada y tamaño del árbol",
+   "detalle": "Se plantea la pregunta de cuándo detener el crecimiento: si conviene un árbol pequeño de pocos nodos o uno más grande que luego se pode.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 860,
+   "fin_s": 878
+  }
+ ],
+ "modelo": "haiku"
+}

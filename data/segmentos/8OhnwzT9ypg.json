@@ -1,0 +1,96 @@
+{
+ "resumen": "Jiaxuan presenta su investigación sobre el espacio de diseño de las Graph Neural Networks (GNNs) y el espacio de tareas, con el objetivo de encontrar buenas arquitecturas para una tarea sin recorrer todas las combinaciones posibles. Explica cómo medir la similitud entre tareas usando modelos ancla y cómo evaluar decisiones de diseño como BatchNorm, y resume las recomendaciones que surgen de los experimentos. Cierra con la transferencia de los mejores modelos a tareas nuevas de OGB y con la presentación de la plataforma GraphGym.",
+ "temas": [
+  "Grafos y GNNs",
+  "Datos y evaluación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Espacio de diseño de GNNs",
+  "Espacio de tareas",
+  "Dimensiones y opciones de diseño",
+  "Diseño intra-capa (BatchNorm, dropout, activación, agregación)",
+  "Diseño inter-capa y skip connections",
+  "Configuración de aprendizaje (batch size, learning rate, optimizador)",
+  "Modelos ancla y similitud entre tareas",
+  "Controlled random search",
+  "Recomendaciones de diseño (BatchNorm, PReLU, sum aggregation)",
+  "Transferencia del mejor modelo a OGB",
+  "GraphGym"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Planteo del problema de diseño de GNNs",
+   "detalle": "Se explica por qué elegir una buena arquitectura de GNN para una tarea específica es difícil, ya que el mejor diseño en una tarea puede fallar en otra y el grid search es inviable.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Terminología: diseño, dimensiones, opciones y tareas",
+   "detalle": "Se definen los términos de la charla: un diseño es una instancia concreta, las dimensiones de diseño y sus opciones, el espacio de diseño como producto cartesiano y la tarea.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 99,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Componentes del espacio de diseño de GNNs",
+   "detalle": "Se describen las decisiones intra-capa (BatchNorm, dropout, activación y agregación), las de inter-capa (pre y post-procesamiento, skip connections) y las de configuración de aprendizaje, que suman unas 315.000 combinaciones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 163,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Espacio de tareas y limitaciones de la taxonomía clásica",
+   "detalle": "Se argumenta que dividir las tareas en nodos, aristas y grafos es impreciso, porque tareas de clasificación de nodos pueden ser semánticamente muy distintas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 351,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Similitud cuantitativa entre tareas con modelos ancla",
+   "detalle": "Se caracteriza cada tarea por el ranking de desempeño de un conjunto de modelos ancla, elegidos entre 100 modelos aleatorios ordenados por rendimiento, y se considera similares a las tareas con rankings parecidos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 453,
+   "fin_s": 612
+  },
+  {
+   "inicio": "10:12",
+   "tema": "Evaluación de decisiones de diseño con controlled random search",
+   "detalle": "Se presenta un método para evaluar una dimensión, como BatchNorm, comparando modelos que solo difieren en ese parámetro bajo el mismo presupuesto computacional y rankeando los resultados sobre millones de combinaciones modelo-tarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 612,
+   "fin_s": 768
+  },
+  {
+   "inicio": "12:48",
+   "tema": "Recomendaciones de diseño intra-capa e inter-capa",
+   "detalle": "Se resumen los hallazgos: BatchNorm suele ayudar, dropout no mucho, PReLU destaca frente a ReLU, sum es el mejor agregador, la cantidad óptima de capas depende de la tarea y Adam con más épocas suele ser mejor.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 768,
+   "fin_s": 893
+  },
+  {
+   "inicio": "14:53",
+   "tema": "Diferencias entre tareas y agrupamiento con PCA",
+   "detalle": "Se muestra que el diseño óptimo varía según la tarea, se separan las tareas basadas en features de las basadas en estructura, y se visualiza la similitud con PCA en 2D.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 893,
+   "fin_s": 993
+  },
+  {
+   "inicio": "16:33",
+   "tema": "Transferencia a tareas nuevas de OGB y cierre",
+   "detalle": "Se aplica el método a la tarea de moléculas de OGB, recomendando el mejor modelo de la tarea más similar, con buenos resultados, y se cierra presentando GraphGym como plataforma.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 993,
+   "fin_s": 1090
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase de CS231N que repasa los Vision Transformers y sus optimizaciones (pre-norm, RMSNorm, SwiGLU, mixture of experts) y luego recorre las tareas centrales de visión: segmentación semántica, detección de objetos e instance segmentation. Cierra con técnicas de visualización y comprensión de redes como saliency maps, CAM y Grad-CAM.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Transformers y atención",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Vision Transformer (ViT)",
+  "class token",
+  "positional embedding",
+  "mixture of experts",
+  "fully convolutional networks",
+  "U-Net",
+  "transposed convolution",
+  "R-CNN y region proposals",
+  "YOLO",
+  "DETR (object queries)",
+  "Mask R-CNN",
+  "saliency maps",
+  "Grad-CAM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de transformers y vision transformers",
+   "detalle": "Se recuerda la arquitectura encoder-decoder, la comparación con RNNs y convoluciones, y cómo un ViT divide la imagen en patches con positional embedding.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 332
+  },
+  {
+   "inicio": "05:32",
+   "tema": "Clasificación con ViT: class token y pooling",
+   "detalle": "Se explican las dos formas de obtener probabilidades de clase: un class token aprendible o un pooling sobre los tokens de salida, entrenado con cross-entropy.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 332,
+   "fin_s": 526
+  },
+  {
+   "inicio": "08:46",
+   "tema": "Optimizaciones: pre-norm, RMSNorm, SwiGLU, MoE",
+   "detalle": "Se presentan los ajustes que estabilizan el entrenamiento y mejoran los transformers modernos, incluyendo layer norm antes de attention y mixture of experts con routing.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 526,
+   "fin_s": 825
+  },
+  {
+   "inicio": "13:45",
+   "tema": "Preguntas sobre MoE y layer norm",
+   "detalle": "Se responde sobre qué aprenden los expertos, si su número es un hyperparameter y por qué mover el layer norm preserva la función identidad.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 825,
+   "fin_s": 948
+  },
+  {
+   "inicio": "15:48",
+   "tema": "Tareas centrales de visión y por qué importan",
+   "detalle": "Se presenta el panorama de clasificación, segmentación y detección, y la importancia de la visualización en aplicaciones como la médica.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 948,
+   "fin_s": 1043
+  },
+  {
+   "inicio": "17:23",
+   "tema": "Segmentación semántica y redes fully convolutional",
+   "detalle": "Se pasa de clasificar pixel por pixel con patches a redes fully convolutional con downsampling y upsampling, entrenadas con softmax loss por pixel.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1043,
+   "fin_s": 1517
+  },
+  {
+   "inicio": "25:17",
+   "tema": "Upsampling, transposed convolution y U-Net",
+   "detalle": "Se explican nearest neighbor, bed of nails, max unpooling y la convolución transpuesta aprendible, y la U-Net con skip connections del encoder al decoder.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1517,
+   "fin_s": 1971
+  },
+  {
+   "inicio": "32:51",
+   "tema": "Detección de objetos: de un objeto a muchos",
+   "detalle": "Se plantea la detección con multi-task loss para un objeto y por qué no escala con múltiples objetos ni con sliding window.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1971,
+   "fin_s": 2263
+  },
+  {
+   "inicio": "37:43",
+   "tema": "R-CNN, Fast R-CNN y region proposal networks",
+   "detalle": "Se muestra cómo los region proposals y el cómputo compartido de features sobre la imagen completa aceleran la detección, con una RPN que propone cajas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2263,
+   "fin_s": 2659
+  },
+  {
+   "inicio": "44:19",
+   "tema": "Detectores de una etapa: YOLO",
+   "detalle": "Se explica YOLO, que divide la imagen en una grilla y predice cajas y probabilidades de clase en una sola pasada, con non-maximum suppression.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2659,
+   "fin_s": 2945
+  },
+  {
+   "inicio": "49:05",
+   "tema": "DETR: detección con transformers y object queries",
+   "detalle": "Se describe DETR con encoder, decoder y queries aprendibles que producen clase y caja, más preguntas sobre queries, clases nuevas y cantidad de objetos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2945,
+   "fin_s": 3484
+  },
+  {
+   "inicio": "58:04",
+   "tema": "Instance segmentation con Mask R-CNN",
+   "detalle": "Se extiende R-CNN con una rama adicional que predice la máscara a nivel pixel de cada objeto detectado y se mencionan usos industriales.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3484,
+   "fin_s": 3706
+  },
+  {
+   "inicio": "1:01:46",
+   "tema": "Visualización de filtros y saliency maps",
+   "detalle": "Se visualizan los filtros de las primeras capas y se calcula el gradiente del score de clase respecto de los pixeles para ver cuáles importan.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3706,
+   "fin_s": 4027
+  },
+  {
+   "inicio": "1:07:07",
+   "tema": "CAM, Grad-CAM y atención en ViTs",
+   "detalle": "Se explican los class activation maps sobre la última capa convolucional, su extensión Grad-CAM con gradientes, y que los ViTs ya traen mapas de atención.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4027,
+   "fin_s": 4424
+  }
+ ],
+ "modelo": "sonnet"
+}

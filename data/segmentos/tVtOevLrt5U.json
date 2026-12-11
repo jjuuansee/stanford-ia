@@ -1,0 +1,194 @@
+{
+ "resumen": "La charla presenta el concepto de habilidades emergentes en LLMs: capacidades que aparecen de forma abrupta solo en modelos grandes y no se pueden predecir mirando modelos chicos. Muestra ejemplos como MMLU, BIG-bench y tareas de inverse scaling, y se centra en chain-of-thought prompting y self-consistency como técnicas que funcionan recién a cierta escala.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "habilidades emergentes",
+  "scaling laws",
+  "training FLOPS",
+  "few-shot prompting",
+  "inverse scaling",
+  "chain-of-thought",
+  "self-consistency",
+  "RLHF",
+  "perplexity",
+  "BIG-bench",
+  "MMLU",
+  "calidad de datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Scaling predecible y origen de la emergencia",
+   "detalle": "Se recuerdan las scaling laws de Kaplan et al. y se introduce la idea de emergencia tomada de la física, con los ejemplos del uranio y el ADN.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Definición operativa de emergencia y ejes de escala",
+   "detalle": "Se define una habilidad como emergente si está ausente en modelos chicos y presente en grandes, y se explican FLOPS, parámetros y tamaño de datos como medidas de escala.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 162,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Ejemplos de emergencia en MMLU y BIG-bench",
+   "detalle": "Se muestran curvas de accuracy casi aleatorias en modelos chicos que saltan por encima del azar al superar cierto umbral de cómputo, con los casos de MMLU y la transliteración IPA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 322,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Inverse scaling: tareas que empeoran con la escala",
+   "detalle": "Se analiza el caso del premio de Anthropic donde un modelo mediano repite la frase conocida en lugar de la pedida, y cómo el modelo más grande vuelve a resolverla bien.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 543,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "RLHF y técnicas que solo ayudan en modelos grandes",
+   "detalle": "Se muestra que RLHF empeora el rendimiento zero-shot en modelos chicos pero lo mejora en los grandes, lo que vuelve difícil sacar conclusiones con modelos pequeños.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 859,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Marco conceptual de emergencia y calidad de datos",
+   "detalle": "Se presenta el diagrama de habilidades por escala, se comparan PaLM, LaMDA y GPT-3 en BIG-bench y se muestra con un ablation de verbos que más datos in-domain mejoran la tarea.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 958,
+   "fin_s": 1309
+  },
+  {
+   "inicio": "21:49",
+   "tema": "Destilación de comportamientos y perplexity como eje",
+   "detalle": "Se explica cómo inducir instruction following en modelos chicos con RLHF y se propone usar la perplexity de WikiText-103 como eje alternativo a FLOPS para medir emergencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1309,
+   "fin_s": 1500
+  },
+  {
+   "inicio": "25:00",
+   "tema": "Cambio de mentalidad: few-shot frente a fine-tuning",
+   "detalle": "Se muestra que el few-shot prompting de modelos enormes puede igualar o superar el estado del arte logrado con fine-tuning, y se discute cuándo conviene cada uno.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1500,
+   "fin_s": 1658
+  },
+  {
+   "inicio": "27:38",
+   "tema": "Emergencia frente a tareas de producción",
+   "detalle": "Se contrasta la emergencia, útil para modelos generales pero costosa, con tareas de producción concretas donde conviene un modelo chico entrenado con datos específicos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1658,
+   "fin_s": 1782
+  },
+  {
+   "inicio": "29:42",
+   "tema": "Predicción de emergencia y escalado de arquitecturas",
+   "detalle": "Se plantea la predicción de habilidades futuras como línea de investigación abierta y se discute que no hay métodos principiados para escalar la arquitectura, más allá de la experiencia de ingeniería.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1782,
+   "fin_s": 1975
+  },
+  {
+   "inicio": "32:55",
+   "tema": "Modelos accesibles para estudiar emergencia",
+   "detalle": "Se mencionan la API de OpenAI, UL2, BLOOM y OPT como opciones para investigar emergencia, y se aclara que hay habilidades que aparecen ya en modelos de 8B a 60B.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1975,
+   "fin_s": 2073
+  },
+  {
+   "inicio": "34:33",
+   "tema": "Enfoques de empresas y foco en seguridad",
+   "detalle": "Se comenta que Anthropic adopta un enfoque centrado en seguridad para anticipar habilidades no deseadas, mientras que el ponente solo habla de lo que sucede en Google.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2073,
+   "fin_s": 2269
+  },
+  {
+   "inicio": "37:49",
+   "tema": "Chain-of-thought: motivación y ejemplos básicos",
+   "detalle": "Se presenta chain-of-thought prompting como forma de guiar el razonamiento multi-paso con ejemplos que muestran los pasos intermedios, como el caso de las manzanas y las letras de nombres.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2269,
+   "fin_s": 2486
+  },
+  {
+   "inicio": "41:26",
+   "tema": "Resultados de chain-of-thought en GSM8K y StrategyQA",
+   "detalle": "Se muestran curvas por escala donde chain-of-thought supera al prompting estándar y al estado del arte fine-tuneado en matemática escolar y razonamiento de sentido común.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2486,
+   "fin_s": 2712
+  },
+  {
+   "inicio": "45:12",
+   "tema": "BIG-bench Hard y diferencias con RLHF",
+   "detalle": "Se describe el subconjunto BIG-bench Hard, donde chain-of-thought lleva a PaLM por encima del humano promedio en la mayoría de las tareas, y se aclara que no es lo mismo que RLHF.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2712,
+   "fin_s": 2904
+  },
+  {
+   "inicio": "48:24",
+   "tema": "Por qué funciona chain-of-thought",
+   "detalle": "Se discute si el efecto depende de haber visto datos similares en el preentrenamiento, la analogía con el pensamiento humano en lenguaje y la pregunta abierta de por qué funciona.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2904,
+   "fin_s": 3165
+  },
+  {
+   "inicio": "52:45",
+   "tema": "Emergencia de chain-of-thought en aritmética multi-paso",
+   "detalle": "Se muestra que tareas de aritmética multi-paso que no emergen con prompting estándar alcanzan cerca de 50% de accuracy con pasos intermedios, y se discuten los límites de los tokens y la arquitectura.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3165,
+   "fin_s": 3417
+  },
+  {
+   "inicio": "56:57",
+   "tema": "Interpretabilidad de CoT y razonamiento multilingüe",
+   "detalle": "Se aclara que el chain-of-thought no garantiza ser el razonamiento real del modelo, y se muestra que el prompting en idiomas poco representados como bengalí o swahili funciona sorprendentemente bien.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3417,
+   "fin_s": 3636
+  },
+  {
+   "inicio": "1:00:36",
+   "tema": "Por qué la escala mejora chain-of-thought",
+   "detalle": "Se analizan los errores corregidos al escalar de 62B a 540B parámetros y se concluye que el lenguaje guía el razonamiento, no solo el cómputo extra de prompts más largos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3636,
+   "fin_s": 3825
+  },
+  {
+   "inicio": "1:03:45",
+   "tema": "Self-consistency: muestreo y voto mayoritario",
+   "detalle": "Se explica cómo muestrear varias cadenas de razonamiento con temperatura y tomar la respuesta por mayoría, lo que sube la accuracy en GSM8K de 56 a 74 con unas 40 muestras.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3825,
+   "fin_s": 3952
+  },
+  {
+   "inicio": "1:05:52",
+   "tema": "Direcciones futuras: prompting, benchmarks y eficiencia",
+   "detalle": "Se cierra señalando como líneas de trabajo abiertas la caracterización del prompting, la necesidad de benchmarks nuevos porque los actuales se saturan rápido y los métodos eficientes para usar LLMs.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3952,
+   "fin_s": 4069
+  }
+ ],
+ "modelo": "haiku"
+}

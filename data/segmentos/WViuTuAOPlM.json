@@ -1,0 +1,169 @@
+{
+ "resumen": "La clase repasa la regresión lineal (costo, descenso por gradiente, ecuaciones normales y su interpretación como máxima verosimilitud) y luego pasa a clasificación. Cubre el perceptrón, la regresión logística con la función sigmoide y el método de Newton, y cierra con una introducción opcional al análisis funcional.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Regresión lineal",
+  "Función de costo de error cuadrático",
+  "Descenso por gradiente y SGD",
+  "Ecuaciones normales",
+  "Máxima verosimilitud",
+  "Perceptrón",
+  "Función escalón y hiperplano separador",
+  "Regresión logística",
+  "Función sigmoide",
+  "Log-verosimilitud Bernoulli",
+  "Método de Newton-Raphson",
+  "Hessiana"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de regresión lineal y optimización",
+   "detalle": "Se recuerdan la hipótesis theta transpose x, la función de costo cuadrático, el descenso por gradiente y SGD, y las ecuaciones normales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Regresión lineal como máxima verosimilitud",
+   "detalle": "Se interpreta la regresión lineal con ruido gaussiano y se muestra que maximizar la verosimilitud equivale a minimizar el error cuadrático.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 323,
+   "fin_s": 549
+  },
+  {
+   "inicio": "09:09",
+   "tema": "Interpretación por proyección y preguntas sobre supuestos",
+   "detalle": "Se explica la solución como proyección de Y sobre el espacio columna de X, y se discuten la invertibilidad de X y la independencia de los datos (IID).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 549,
+   "fin_s": 803
+  },
+  {
+   "inicio": "13:23",
+   "tema": "Plan de la clase y temas de las notas",
+   "detalle": "Se presenta el temario del día: perceptrón, regresión logística, método de Newton y un repaso opcional de análisis funcional.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 803,
+   "fin_s": 904
+  },
+  {
+   "inicio": "15:04",
+   "tema": "Perceptrón: hipótesis con función escalón",
+   "detalle": "Se define el perceptrón como clasificador binario que aplica una función escalón a theta transpose x y se describe su uso en modo streaming.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 904,
+   "fin_s": 1167
+  },
+  {
+   "inicio": "19:27",
+   "tema": "Regla de actualización e hiperplano separador",
+   "detalle": "Se compara la regla del perceptrón con la de regresión lineal y se muestra que theta transpose x igual a cero define una frontera de decisión perpendicular a theta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1167,
+   "fin_s": 1457
+  },
+  {
+   "inicio": "24:17",
+   "tema": "Intuición geométrica del producto punto",
+   "detalle": "Con vectores a y b se muestra que sumar o restar una fracción de un vector al otro modifica el producto punto en la dirección deseada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1457,
+   "fin_s": 1901
+  },
+  {
+   "inicio": "31:41",
+   "tema": "Preguntas sobre el perceptrón y su uso práctico",
+   "detalle": "Se responde por qué el hiperplano es ortogonal a theta, si hay infinitas soluciones, cómo influye el orden de los datos y por qué el algoritmo casi no se usa en la práctica.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1901,
+   "fin_s": 2260
+  },
+  {
+   "inicio": "37:40",
+   "tema": "Regresión logística: motivación y sigmoide",
+   "detalle": "Se presenta la regresión logística como herramienta muy usada en la industria y se define la hipótesis con la función sigmoide, interpretada como probabilidad.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2260,
+   "fin_s": 2792
+  },
+  {
+   "inicio": "46:32",
+   "tema": "Umbral de decisión y verosimilitud Bernoulli",
+   "detalle": "Se explica que la regresión logística produce probabilidades y que un umbral, típicamente 0.5, la convierte en clasificador, y se escribe la verosimilitud Bernoulli en forma compacta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2792,
+   "fin_s": 3342
+  },
+  {
+   "inicio": "55:42",
+   "tema": "Log-verosimilitud y derivada de la sigmoide",
+   "detalle": "Se obtiene la log-verosimilitud a maximizar y se demuestra que la derivada de la sigmoide es g(z) por (1 menos g(z)).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3342,
+   "fin_s": 3955
+  },
+  {
+   "inicio": "1:05:55",
+   "tema": "Gradiente de la regresión logística y GD vs SGD",
+   "detalle": "Se llega a una regla de actualización con la forma y menos h de x, multiplicada por x, y se compara con el perceptrón como versión suave de él.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3955,
+   "fin_s": 4231
+  },
+  {
+   "inicio": "1:10:31",
+   "tema": "Predicción en test y peso de cada ejemplo",
+   "detalle": "Se explica cómo clasificar un nuevo ejemplo con el umbral, por qué el resultado es determinista y cómo cada ejemplo aporta según su error.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4231,
+   "fin_s": 4418
+  },
+  {
+   "inicio": "1:13:38",
+   "tema": "Método de Newton como alternativa al gradiente",
+   "detalle": "Se presenta el método de Newton como búsqueda de raíces de la derivada, aproximada por rectas tangentes en cada iteración.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4418,
+   "fin_s": 4976
+  },
+  {
+   "inicio": "1:22:56",
+   "tema": "Newton-Raphson en vectores y costo con Hessiana",
+   "detalle": "Se extiende el método a parámetros vectoriales usando la inversa de la Hessiana y se discute su costo computacional de orden d al cubo frente al gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4976,
+   "fin_s": 5294
+  },
+  {
+   "inicio": "1:28:14",
+   "tema": "Puntos estacionarios, convexidad y límites de Newton",
+   "detalle": "Se explica que Newton converge al punto estacionario más cercano, lo que funciona bien en funciones convexas, y por qué no combina bien con SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5294,
+   "fin_s": 5608
+  },
+  {
+   "inicio": "1:33:28",
+   "tema": "Introducción al análisis funcional",
+   "detalle": "Se presenta el análisis funcional como álgebra lineal en dimensión infinita, con la idea de que las funciones son puntos de un espacio vectorial.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5608,
+   "fin_s": 6070
+  },
+  {
+   "inicio": "1:41:10",
+   "tema": "Operadores lineales, transformadas y autofunciones",
+   "detalle": "Se comparan producto interno, matrices y autovectores con sus equivalentes funcionales, incluyendo la derivada, las transformadas de Laplace y Fourier, y la exponencial como autofunción.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6070,
+   "fin_s": 6767
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

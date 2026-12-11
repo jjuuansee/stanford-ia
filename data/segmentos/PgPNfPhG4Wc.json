@@ -1,0 +1,114 @@
+{
+ "resumen": "La clase explica cómo estimar el gradiente de la utilidad de una política parametrizada, usando un ejemplo de control de temperatura en un edificio. Se presentan tres métodos: diferencias finitas, gradiente por regresión lineal y el método de razón de verosimilitud (likelihood ratio), con su derivación paso a paso. Al final se anticipa que Kiana continuará con qué hacer con esos estimadores.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Política parametrizada π_θ",
+  "Utilidad U(θ)",
+  "Gradiente de la utilidad",
+  "Diferencias finitas",
+  "Regresión lineal para estimar el gradiente",
+  "Perturbaciones muestreadas de una normal",
+  "Pseudo-inversa",
+  "Rollouts de Monte Carlo",
+  "Método de razón de verosimilitud (likelihood ratio)",
+  "Log-derivative trick",
+  "Políticas estocásticas vs. determinísticas",
+  "Probabilidad de trayectoria"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recordatorios sobre la propuesta del proyecto",
+   "detalle": "Se repasan los requisitos de la propuesta, que el proyecto debe ser un problema de decisión secuencial, y se invita a consultar en office hours o en Ed.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Política parametrizada para controlar temperatura",
+   "detalle": "Se introduce la política que decide entre calefacción y AC según la temperatura, y por qué conviene parametrizarla con umbrales θ en vez de una tabla.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 68,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Gradiente de la utilidad y diferencias finitas",
+   "detalle": "Se define el gradiente de U(θ) como vector de derivadas parciales y se aproxima con diferencias finitas usando vectores base y un paso Delta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 227,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Estimación del gradiente con regresión lineal",
+   "detalle": "Se generan perturbaciones aleatorias alrededor de θ, normalizadas y muestreadas de una normal, y se ajusta una recta que aproxima el gradiente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 540,
+   "fin_s": 921
+  },
+  {
+   "inicio": "15:21",
+   "tema": "Cálculo de ΔU y uso de la pseudo-inversa",
+   "detalle": "Se calculan las diferencias de utilidad con rollouts de Monte Carlo y se resuelve el ajuste con la pseudo-inversa, dado que la matriz no es cuadrada.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 921,
+   "fin_s": 1143
+  },
+  {
+   "inicio": "19:03",
+   "tema": "Método de razón de verosimilitud: planteo de la utilidad",
+   "detalle": "Se escribe U(θ) como integral sobre trayectorias ponderada por P_θ(τ) y R(τ), y se explica qué representa la probabilidad de una trayectoria según la política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1143,
+   "fin_s": 1464
+  },
+  {
+   "inicio": "24:24",
+   "tema": "Log-derivative trick y forma de esperanza",
+   "detalle": "Se multiplica por uno para convertir la integral en una esperanza y se aplica el log-derivative trick para obtener el gradiente como esperanza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1464,
+   "fin_s": 1708
+  },
+  {
+   "inicio": "28:28",
+   "tema": "Políticas estocásticas frente a determinísticas",
+   "detalle": "Se comparan políticas deterministas, que devuelven siempre la misma acción, con estocásticas, que dan una distribución sobre acciones, y se justifica trabajar con el caso estocástico.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1708,
+   "fin_s": 1906
+  },
+  {
+   "inicio": "31:46",
+   "tema": "Gradiente del log de la probabilidad de trayectoria",
+   "detalle": "Se descompone la probabilidad de la trayectoria en distribución inicial, transiciones y acciones de la política, se pasa a suma con el log y se eliminan los términos que no dependen de θ.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1906,
+   "fin_s": 2363
+  },
+  {
+   "inicio": "39:23",
+   "tema": "Dudas sobre los límites de la sumatoria",
+   "detalle": "Se discute si la sumatoria va hasta D o D-1 por la dependencia de la transición del estado siguiente, y cómo se muestrean trayectorias en la práctica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2363,
+   "fin_s": 2591
+  },
+  {
+   "inicio": "43:11",
+   "tema": "Cierre del método y transición a Kiana",
+   "detalle": "Se resume que los tres métodos son formas de estimar el gradiente para optimizar θ, y se pasa la palabra a Kiana para lo que sigue con esos estimadores.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2591,
+   "fin_s": 2747
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

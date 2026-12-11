@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase sobre aprendizaje por refuerzo e imitación jerárquicos para tareas de largo horizonte. Se explica por qué la jerarquía ayuda, las decisiones de diseño clave (representación de goals, supervisión de cada nivel, cuándo pasar al siguiente goal) y se muestran ejemplos reales en robótica con subgoals en lenguaje e imágenes, además de hierarchical RL y descubrimiento de skills.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "tareas de largo horizonte",
+  "política de alto y bajo nivel",
+  "subgoals",
+  "goal-conditioned policy",
+  "representación de goals",
+  "supervisión intermedia",
+  "cuándo re-consultar el goal",
+  "DAgger jerárquico",
+  "chain of thought",
+  "goals en imágenes con difusión",
+  "hindsight relabeling",
+  "descubrimiento de skills"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y objetivo de la clase",
+   "detalle": "Se repasa multi-task y meta-RL y se presenta el plan de la clase sobre jerarquía para tareas de largo horizonte.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 120
+  },
+  {
+   "inicio": "02:00",
+   "tema": "Tareas de largo horizonte y por qué son difíciles",
+   "detalle": "Se describen ejemplos de tareas largas y las dificultades: distribución de estados amplia, errores acumulados y quedar atascado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 120,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Idea de jerarquía: políticas de alto y bajo nivel",
+   "detalle": "Una política de alto nivel propone goals que una política de bajo nivel condicionada en goals ejecuta, ilustrado con el ejemplo del cheesecake.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 255,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Cómo se ejecuta la política jerárquica",
+   "detalle": "Se detalla el loop de rollout: planear un goal, muestrear acciones del bajo nivel y volver a planear.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 600,
+   "fin_s": 755
+  },
+  {
+   "inicio": "12:35",
+   "tema": "Beneficios de la jerarquía",
+   "detalle": "Supervisión intermedia, compartir conocimiento entre subtareas, exploración estructurada y ahorro de cómputo, con preguntas del público.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 755,
+   "fin_s": 990
+  },
+  {
+   "inicio": "16:30",
+   "tema": "Alternativa: chain of thought como política plana",
+   "detalle": "Predecir primero el goal y después la acción en una sola política conserva varios beneficios pero no el ahorro de cómputo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 990,
+   "fin_s": 1170
+  },
+  {
+   "inicio": "19:30",
+   "tema": "Ejercicio: representar goals intermedios",
+   "detalle": "Se discuten representaciones de goals según el dominio (GPS, lenguaje, imágenes) y criterios de expresividad, estructura y nivel de abstracción.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1170,
+   "fin_s": 1545
+  },
+  {
+   "inicio": "25:45",
+   "tema": "Supervisión de cada nivel y ejemplo de la pasta",
+   "detalle": "Se analiza cómo entrenar cada nivel, el riesgo de desajuste entre skills y la necesidad de overlap de estados y adaptación conjunta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1545,
+   "fin_s": 2235
+  },
+  {
+   "inicio": "37:15",
+   "tema": "LLMs como política de alto nivel",
+   "detalle": "Los LLMs razonan bien sobre pasos de alto nivel pero necesitan adaptarse a las capacidades del bajo nivel.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2235,
+   "fin_s": 2325
+  },
+  {
+   "inicio": "38:45",
+   "tema": "Cuándo pasar al siguiente goal",
+   "detalle": "Se comparan re-consultar al completar el goal contra hacerlo cada n pasos fijos, y por qué lo segundo es lo más usado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2325,
+   "fin_s": 2710
+  },
+  {
+   "inicio": "45:10",
+   "tema": "Sistemas jerárquicos recientes",
+   "detalle": "Ejemplos actuales en robótica y en LLMs que usan modelos de alto y bajo nivel.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2710,
+   "fin_s": 2780
+  },
+  {
+   "inicio": "46:20",
+   "tema": "Imitación jerárquica con subgoals en lenguaje",
+   "detalle": "Datos segmentados con etiquetas de lenguaje, entrenamiento por imitación de ambos niveles y DAgger con correcciones en lenguaje.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2780,
+   "fin_s": 3250
+  },
+  {
+   "inicio": "54:10",
+   "tema": "Resultados y tareas largas con robots",
+   "detalle": "Comparación contra políticas planas y demostraciones como poner objetos en una bolsa o limpiar un cuarto.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3250,
+   "fin_s": 3350
+  },
+  {
+   "inicio": "55:50",
+   "tema": "Subgoals en imágenes con modelos generativos",
+   "detalle": "El alto nivel genera imágenes de goal con difusión, el bajo nivel es condicionado en imágenes, y se aprovecha video sin etiquetas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3350,
+   "fin_s": 3565
+  },
+  {
+   "inicio": "59:25",
+   "tema": "Chain of thought en robótica y preguntas",
+   "detalle": "Variantes con razonamiento intermedio, la limitación de usar solo imitación y preguntas sobre generación de imágenes, sketches y lenguaje impreciso.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3565,
+   "fin_s": 3910
+  },
+  {
+   "inicio": "1:05:10",
+   "tema": "Hierarchical RL con goals de estado y lenguaje",
+   "detalle": "Ejemplos de RL jerárquico con el ant agent, hindsight relabeling y goals en lenguaje.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3910,
+   "fin_s": 4105
+  },
+  {
+   "inicio": "1:08:25",
+   "tema": "Descubrimiento de skills sin supervisión",
+   "detalle": "Línea de investigación sobre descubrir skills útiles sin supervisión, aún difícil de escalar, y adelanto de la próxima clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4105,
+   "fin_s": 4173
+  }
+ ],
+ "modelo": "sonnet"
+}

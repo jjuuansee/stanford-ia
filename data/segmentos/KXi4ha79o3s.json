@@ -1,0 +1,128 @@
+{
+ "resumen": "La clase introduce el problema de community detection, que consiste en agrupar nodos de un grafo según su estructura. Para justificarlo, repasa el trabajo de Granovetter sobre vínculos fuertes y débiles, el triadic closure y la validación empírica con datos de llamadas telefónicas, y cierra con la idea de usar los puentes entre comunidades para identificarlas.",
+ "temas": [
+  "Grafos y GNNs",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "community detection",
+  "clustering de nodos",
+  "vínculos fuertes y débiles",
+  "Granovetter",
+  "redundancia de información",
+  "triadic closure",
+  "clustering coefficient",
+  "homofilia",
+  "edge overlap",
+  "modelo nulo",
+  "puentes entre comunidades",
+  "componente conexa más grande"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Qué es community detection y por qué existen clusters",
+   "detalle": "Se define community detection como clustering de nodos según la estructura de la red y se explica la intuición de que las aristas internas de un cluster son más densas que las que cruzan entre clusters.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Flujo de información y vínculos fuertes frente a débiles",
+   "detalle": "Se plantea cómo fluye la información en una red distinguiendo vínculos locales y fuertes de vínculos largos y débiles con conocidos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 101,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Estudio de Granovetter sobre búsqueda de empleo",
+   "detalle": "Se presenta el trabajo clásico de Granovetter de los años 60, que muestra que la mayoría de las personas consiguió trabajo a través de conocidos y no de amigos cercanos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 162,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Perspectiva estructural frente a interpersonal del vínculo",
+   "detalle": "Se distinguen dos formas de mirar una arista, según su rol estructural en la red o según la fuerza interpersonal de la relación, y se explica que ambas están relacionadas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 287,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Aristas embebidas redundantes y puentes débiles",
+   "detalle": "Granovetter muestra que las aristas dentro de zonas densas son socialmente fuertes pero informacionalmente redundantes, mientras que los vínculos largos dan acceso a partes distantes de la red.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 382,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Triadic closure y homofilia en la evolución de redes",
+   "detalle": "Se explica cómo las redes forman clusters densos a través del triadic closure, porque dos amigos en común tienden a conocerse, y por la tendencia a conectar con personas similares.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 572,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Clustering coefficient y razones del cierre triádico",
+   "detalle": "Se relaciona el triadic closure con el clustering coefficient y se dan tres razones para que se forme (encuentro, confianza e incentivo del nodo en común), junto con el efecto social de estar bien embebido.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 666,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Predicción de Granovetter validada con datos de llamadas",
+   "detalle": "Se enuncia la predicción de Granovetter de que las aristas embebidas son fuertes y las que cruzan la red son débiles, que quedó sin probar más de 40 años y se validó en 2007 con datos de llamadas telefónicas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 822,
+   "fin_s": 917
+  },
+  {
+   "inicio": "15:17",
+   "tema": "Edge overlap como métrica de fuerza estructural",
+   "detalle": "Se define edge overlap como la fracción de vecinos en común de los extremos de una arista, y se usa como medida de qué tan embebida está.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 917,
+   "fin_s": 982
+  },
+  {
+   "inicio": "16:22",
+   "tema": "Resultados empíricos: overlap, llamadas y modelo nulo",
+   "detalle": "Se muestra que a mayor cantidad de llamadas mayor overlap, y que un modelo nulo que reasigna aleatoriamente las fuerzas no muestra relación, lo que sirve como control.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 982,
+   "fin_s": 1075
+  },
+  {
+   "inicio": "17:55",
+   "tema": "Visualización de la red con fuerzas reales y barajadas",
+   "detalle": "Se compara la red de llamadas con las fuerzas reales, donde los vínculos fuertes forman clumps y los largos son débiles, contra una versión con fuerzas barajadas donde aparecen muchos vínculos largos fuertes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1075,
+   "fin_s": 1136
+  },
+  {
+   "inicio": "18:56",
+   "tema": "Remoción de aristas y fragmentación de componentes conexas",
+   "detalle": "Se remueven aristas según su cantidad de llamadas o su overlap, y se observa que quitar primero los vínculos débiles o de bajo overlap fragmenta la red mucho más rápido.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1136,
+   "fin_s": 1266
+  },
+  {
+   "inicio": "21:06",
+   "tema": "Conclusión: puentes como clave para detectar comunidades",
+   "detalle": "Se resume que la imagen conceptual de clusters conectados por pocos puentes tiene respaldo sociológico, y que el overlap sirve para identificar esos puentes y así separar las comunidades.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1266,
+   "fin_s": 1334
+  }
+ ],
+ "modelo": "haiku"
+}

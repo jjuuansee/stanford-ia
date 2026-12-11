@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de Stanford AA203 sobre métodos indirectos para control óptimo. Se repasa el teorema fundamental del cálculo de variaciones y la ecuación de Euler, se resuelven ejemplos (camino más corto), se extiende a condiciones de borde libres y restricciones, y se derivan las condiciones necesarias de optimalidad con el Hamiltoniano y el costate para control sin cotas.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "cálculo de variaciones",
+  "ecuación de Euler",
+  "condiciones de borde",
+  "funcional",
+  "Hamiltoniano",
+  "costate",
+  "multiplicadores de Lagrange",
+  "métodos indirectos",
+  "control sin cotas",
+  "tiempo final libre",
+  "optimize-then-discretize",
+  "sistema de primer orden"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Roadmap y repaso de métodos indirectos",
+   "detalle": "Se ubica la clase en el roadmap del curso y se recapitula el teorema fundamental del cálculo de variaciones como análogo infinito-dimensional de gradiente igual a cero.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Ecuación de Euler y condiciones de borde partidas",
+   "detalle": "Se recuerda el problema simplificado con extremos fijos y se destaca que la ecuación de Euler es una ODE de segundo orden con split boundary conditions.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 196,
+   "fin_s": 391
+  },
+  {
+   "inicio": "06:31",
+   "tema": "Ejemplo: camino más corto entre dos puntos",
+   "detalle": "Se define el funcional de longitud de arco, se aplica Euler y se concluye que x'' = 0, es decir, la solución es una recta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 391,
+   "fin_s": 1022
+  },
+  {
+   "inicio": "17:02",
+   "tema": "Extensión: estado y tiempo final libres",
+   "detalle": "Se relajan las condiciones de borde fijas y se muestra cómo obtener las condiciones faltantes a partir de la ecuación general y sus tablas de casos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1022,
+   "fin_s": 1434
+  },
+  {
+   "inicio": "23:54",
+   "tema": "Ejemplo con punto final libre en t=5",
+   "detalle": "Se resuelve la curva de menor longitud hacia la línea t=5 usando la condición de borde extra, obteniendo x(t)=1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1434,
+   "fin_s": 1897
+  },
+  {
+   "inicio": "31:37",
+   "tema": "Restricciones diferenciales y costate",
+   "detalle": "Se introducen restricciones que ligan la función con su derivada, tratadas con un costo aumentado y los costates como análogo de los multiplicadores de Lagrange.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1897,
+   "fin_s": 2284
+  },
+  {
+   "inicio": "38:04",
+   "tema": "Plan hacia control óptimo y métodos numéricos",
+   "detalle": "Se presenta la hoja de ruta: control sin cotas hoy, Pontryagin y bang-bang la próxima, y solvers numéricos (optimize then discretize).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2284,
+   "fin_s": 2408
+  },
+  {
+   "inicio": "40:08",
+   "tema": "Condiciones de optimalidad con Hamiltoniano",
+   "detalle": "Se plantea el problema de control óptimo con costo de etapa y terminal y se enuncian las ecuaciones de estado, costate y estacionariedad del Hamiltoniano.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2408,
+   "fin_s": 2794
+  },
+  {
+   "inicio": "46:34",
+   "tema": "Preguntas sobre notación y Hamiltoniano",
+   "detalle": "Se aclara la relación entre el Hamiltoniano, el costo aumentado y el Lagrangiano, y cómo cambia la notación al pasar a control.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2794,
+   "fin_s": 3201
+  },
+  {
+   "inicio": "53:21",
+   "tema": "Ejemplo: partícula con doble integrador",
+   "detalle": "Se plantea llevar una partícula de x=10 al origen minimizando esfuerzo de control y tiempo final libre, pasando a un sistema de primer orden.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3201,
+   "fin_s": 3657
+  },
+  {
+   "inicio": "1:00:57",
+   "tema": "Derivación de las ecuaciones del ejemplo",
+   "detalle": "Se calculan Hamiltoniano, costates y control óptimo u = -p2/b, e integrando se obtienen las constantes de integración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3657,
+   "fin_s": 4207
+  },
+  {
+   "inicio": "1:10:07",
+   "tema": "Condiciones de borde y tiempo final óptimo",
+   "detalle": "Se reúnen cinco condiciones de borde, incluida la del Hamiltoniano en tf, y se obtiene el tiempo final en función de alpha y b.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4207,
+   "fin_s": 4624
+  },
+  {
+   "inicio": "1:17:04",
+   "tema": "Bosquejo de la demostración",
+   "detalle": "Se da la intuición de cómo se derivan las condiciones: costo aumentado con costates elegidos para anular las variaciones acopladas, dejando solo la variación en u.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4624,
+   "fin_s": 5089
+  }
+ ],
+ "modelo": "sonnet"
+}

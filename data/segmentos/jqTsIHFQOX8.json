@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase explica cómo ajustar clasificadores mediante minimización del riesgo empírico (ERM). Se muestra cómo embeber la variable objetivo categórica en R^m, cómo desembeberla con el vecino más cercano y qué funciones de pérdida usar. Cierra con el caso de least squares y la ponderación de errores tipo Neyman-Pearson mediante κ.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Embedding de variables categóricas",
+  "Representantes y constelación de representantes",
+  "One-hot embedding",
+  "Reduced one-hot embedding",
+  "Unembedding por vecino más cercano",
+  "Regiones de decisión y argmax",
+  "Predictor paramétrico (árbol, red neuronal, lineal)",
+  "Pérdida cuadrática por clase",
+  "ERM regularizado",
+  "Least squares classifier",
+  "Criterio Neyman-Pearson y pesos κ",
+  "Matriz de confusión"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a ERM para clasificadores",
+   "detalle": "Se presenta la sección como paralela a la de regresión por ERM y se anticipan los dos problemas a resolver para clasificar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Embedding de categorías y representantes",
+   "detalle": "Se define la variable objetivo categórica, su embedding en R^m y el conjunto de representantes, con ejemplos binarios y tipo Word2vec.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 35,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Embeddings one-hot y reduced one-hot",
+   "detalle": "Se explican el one-hot embedding con vectores unitarios y su versión reducida con K−1 dimensiones, usando el caso booleano y el de yes/maybe/no.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 196,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Pipeline del predictor y necesidad de unembedding",
+   "detalle": "Se describe el flujo embed, predecir y desembeber, y se explica que la predicción debe volver a una categoría válida.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 294,
+   "fin_s": 491
+  },
+  {
+   "inicio": "08:11",
+   "tema": "Unembedding por vecino más cercano",
+   "detalle": "Se define Psi dagger como la elección de la categoría cuyo representante está más cerca de y hat, con ejemplo booleano de signo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 491,
+   "fin_s": 623
+  },
+  {
+   "inicio": "10:23",
+   "tema": "Regiones de decisión y argmax en one-hot",
+   "detalle": "En el plano de one-hot se muestra cómo las regiones se separan por componentes, y se demuestra algebraicamente que el unembedding equivale a tomar el argmax.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 623,
+   "fin_s": 874
+  },
+  {
+   "inicio": "14:34",
+   "tema": "Reduced one-hot y regiones en el plano",
+   "detalle": "Se aplica el reduced one-hot a yes/maybe/no y se generaliza a diagramas de Voronoi para embeddings en dimensiones mayores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 874,
+   "fin_s": 1007
+  },
+  {
+   "inicio": "16:47",
+   "tema": "Predictores paramétricos: árboles, redes y lineal",
+   "detalle": "Se presenta g_θ como árbol de clasificación, red neuronal o predictor lineal, y cómo θ se elige por ERM con los datos de entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1007,
+   "fin_s": 1173
+  },
+  {
+   "inicio": "19:33",
+   "tema": "Funciones de pérdida para clasificadores",
+   "detalle": "Se explica que la pérdida depende de y hat y de la categoría verdadera, y que puede pensarse como K funciones de pérdida distintas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1173,
+   "fin_s": 1368
+  },
+  {
+   "inicio": "22:48",
+   "tema": "Pérdida cuadrática y ERM regularizado",
+   "detalle": "Se muestra la pérdida cuadrática en el caso booleano, se define ERM y ERM regularizado con hiperparámetro λ y se advierte que suele requerirse optimización numérica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1368,
+   "fin_s": 1468
+  },
+  {
+   "inicio": "24:28",
+   "tema": "Least squares classifier en casos booleano y 2D",
+   "detalle": "Se ajusta una recta a etiquetas ±1 por mínimos cuadrados, y se muestra en 2D cómo el borde de decisión es donde y hat es cero.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1468,
+   "fin_s": 1768
+  },
+  {
+   "inicio": "29:28",
+   "tema": "Criterio Neyman-Pearson con pérdida ponderada",
+   "detalle": "Se define el criterio ponderado κ por tipo de error y cómo escalar la pérdida cuadrática para penalizar más los falsos negativos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1768,
+   "fin_s": 1990
+  },
+  {
+   "inicio": "33:10",
+   "tema": "Efecto de κ sobre el borde y los errores",
+   "detalle": "Con curvas ROC y ejemplos de κ = 0.4 y κ = 4 se muestra cómo el borde se mueve según la preferencia por tipo de error.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1990,
+   "fin_s": 2056
+  },
+  {
+   "inicio": "34:16",
+   "tema": "Resumen del clasificador y ERM",
+   "detalle": "Se resumen las definiciones de clasificador binario y multiclase, la matriz de confusión, el embedding, el unembedding y se anticipa la siguiente sección sobre pérdidas especiales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2056,
+   "fin_s": 2121
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

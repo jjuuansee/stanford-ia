@@ -1,0 +1,170 @@
+{
+ "resumen": "La clase explica cómo convertir datos crudos (campos de distintos tipos, como texto, imágenes o categorías) en vectores mediante feature maps, para que los algoritmos puedan usarlos. Recorre técnicas como estandarización, transformaciones log, one-hot embeddings, word2vec y VGG16, y cierra con feature engineering, donde la validación es el único criterio para decidir qué features conviene usar.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación",
+  "NLP y embeddings",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "feature map (phi y psi)",
+  "embedding fiel por similitud",
+  "estandarización (z-score)",
+  "transformación log",
+  "one-hot embedding",
+  "reduced one-hot embedding",
+  "word2vec",
+  "VGG16 y transfer learning",
+  "winsorization / saturación",
+  "interacciones entre features",
+  "cuantización (binning)",
+  "feature engineering validado por datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: del dato crudo al vector",
+   "detalle": "Se retoma el tema de predictores y evaluación y se plantea que el primer paso para construir un predictor es embeber los datos en vectores.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 38
+  },
+  {
+   "inicio": "00:38",
+   "tema": "Registros, campos y tipos de datos",
+   "detalle": "Se define formalmente un record con sus campos y tipos, usando como ejemplo la descripción de una casa para predecir su precio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 38,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Feature maps phi y psi y embeddings fieles",
+   "detalle": "Se introducen los feature maps que llevan entradas y salidas a vectores, y el criterio de que la distancia en el espacio refleje la similitud real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 285,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Embeddings de tipos simples: booleanos, color, geo y tiempo",
+   "detalle": "Se muestran formas de codificar números, booleanos, colores, posiciones en el globo y días de la semana de manera que preserven la similitud.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 413,
+   "fin_s": 887
+  },
+  {
+   "inicio": "14:47",
+   "tema": "Word2vec: embeddings automáticos de palabras",
+   "detalle": "Se presenta word2vec, un embedding de 300 dimensiones entrenado con texto, y se muestran agrupamientos semánticos y analogías como king - man + woman ≈ queen.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 887,
+   "fin_s": 1173
+  },
+  {
+   "inicio": "19:33",
+   "tema": "VGG16: embedding de imágenes y transfer learning",
+   "detalle": "Se describe VGG16, una red entrenada con ImageNet que mapea imágenes a vectores de 4096 dimensiones, y se muestra que las distancias agrupan caras y vehículos, reutilizándola en otra tarea.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1173,
+   "fin_s": 1643
+  },
+  {
+   "inicio": "27:23",
+   "tema": "Estandarización z-score y transformación log",
+   "detalle": "Se explica por qué conviene centrar y escalar los valores a varianza unitaria y aplicar log cuando los valores abarcan muchos órdenes de magnitud.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1643,
+   "fin_s": 2078
+  },
+  {
+   "inicio": "34:38",
+   "tema": "Ejemplo: predicción del precio de casas",
+   "detalle": "Se aplica log y estandarización al precio y a las features de área y dormitorios, se construye un predictor lineal y se interpreta el coeficiente en términos de multiplicación del precio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2078,
+   "fin_s": 2433
+  },
+  {
+   "inicio": "40:33",
+   "tema": "Polinomios y funciones lineales por tramos",
+   "detalle": "Se usan embeddings polinómicos y pares u+ y u- para que un predictor lineal en las features produzca funciones no lineales o lineales por tramos, con sus nudos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2433,
+   "fin_s": 2827
+  },
+  {
+   "inicio": "47:07",
+   "tema": "Variables categóricas y one-hot embedding",
+   "detalle": "Se define el dato categórico, se presenta el one-hot embedding con vectores base canónicos y su variante reducida, con el booleano como ejemplo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2827,
+   "fin_s": 3238
+  },
+  {
+   "inicio": "53:58",
+   "tema": "Categorías ordinales y escala Likert",
+   "detalle": "Se distingue el dato ordinal del categórico, se muestra la escala Likert y se compara embeberla en reales o como one-hot.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3238,
+   "fin_s": 3341
+  },
+  {
+   "inicio": "55:41",
+   "tema": "Feature engineering: la validación decide",
+   "detalle": "Se plantea que no hay una respuesta teórica sobre qué features usar, y que solo la validación con datos no vistos permite comparar alternativas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3341,
+   "fin_s": 3576
+  },
+  {
+   "inicio": "59:36",
+   "tema": "Transformaciones de features individuales",
+   "detalle": "Se presentan estandarización, potencias, transformación gamma, winsorization o saturación y la función sat(x) como transformaciones de una sola feature.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3576,
+   "fin_s": 3895
+  },
+  {
+   "inicio": "64:55",
+   "tema": "Interacciones entre features mediante productos",
+   "detalle": "Se crean productos y máximos de pares de features para modelar interacciones, con un ejemplo de síntomas booleanos y su interpretación en la regresión lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3895,
+   "fin_s": 4065
+  },
+  {
+   "inicio": "67:45",
+   "tema": "Cuantización o binning de valores reales",
+   "detalle": "Se parte la recta real en intervalos definidos por bordes b1 a bk y se embebe cada valor como one-hot de su bin, siempre validando si mejora el predictor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4065,
+   "fin_s": 4204
+  },
+  {
+   "inicio": "70:04",
+   "tema": "Pipelines de feature engineering",
+   "detalle": "Se explica cómo componer varias transformaciones (embedding, estandarización, polinomios, binning, winsorization) en un pipeline que produce el embedding final.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4204,
+   "fin_s": 4269
+  },
+  {
+   "inicio": "71:09",
+   "tema": "Generación automática de features desde los datos",
+   "detalle": "Se contrasta el diseño manual, basado en experiencia y prueba y error, con features aprendidas como word2vec, VGG16, PCA y redes neuronales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4269,
+   "fin_s": 4408
+  },
+  {
+   "inicio": "73:28",
+   "tema": "Resumen: features, validación y mapas aprendidos",
+   "detalle": "Se resume que todos los features se mapean a vectores, que el feature engineering se elige por validación y que los mapas pueden derivarse de los datos en vez de diseñarse a mano.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4408,
+   "fin_s": 4420
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

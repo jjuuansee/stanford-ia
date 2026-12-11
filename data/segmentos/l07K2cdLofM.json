@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase sobre los costos reales de usar LLMs: cómo leer el reporte de uso de tokens en Claude Code (input, output, cache, skills), el impacto en electricidad y agua, y cómo elegir el modelo adecuado para cada agente según latencia y costo. También explica cómo funcionan las API keys, el riesgo de filtrarlas en código público y cierra con el rechazo político a los data centers de IA en las elecciones recientes.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Prompting, razonamiento y agentes",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Tokens de input y output",
+  "Prompt cache",
+  "Wall clock time vs API duration",
+  "Costo de skills en el context window",
+  "Latencia",
+  "Multi-agent workflow con guardrail agents",
+  "Selección de modelo por agente",
+  "API key",
+  "Fuga de API key en el código",
+  "Consumo de agua y electricidad por prompt",
+  "Multiplicadores de costo (imagen, video, reasoning)",
+  "Data centers y votaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Panorama de la clase y herramientas",
+   "detalle": "Se presenta el plan: reporte de tokens, impacto en recursos, elección de modelos, API keys, y las herramientas de la semana (Claude Code, Codex, Hopscotch, OpenRouter).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Reporte /usage: duración y tokens",
+   "detalle": "Se recorre el comando /usage de Claude Code: costo total, duración API versus wall clock, y tokens de input y output (incluyendo el razonamiento).",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 137,
+   "fin_s": 394
+  },
+  {
+   "inicio": "06:34",
+   "tema": "Cache e input tokens más baratos",
+   "detalle": "El cache guarda el cálculo de attention ya hecho sobre el contexto repetido, lo que da descuentos de hasta 90% en input tokens.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 394,
+   "fin_s": 589
+  },
+  {
+   "inicio": "09:49",
+   "tema": "Costo de skills y consejos de Claude",
+   "detalle": "Los skills habilitados suman tokens al context window en cada prompt aunque no se usen, y el reporte sugiere /clear, curar el contexto y usar modelos más baratos en subagentes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 589,
+   "fin_s": 817
+  },
+  {
+   "inicio": "13:37",
+   "tema": "Impacto ambiental: agua y electricidad",
+   "detalle": "Estimaciones de Google y de investigadores sobre agua y energía por prompt, con multiplicadores para imagen, video, modo reasoning y contexto largo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 817,
+   "fin_s": 1108
+  },
+  {
+   "inicio": "18:28",
+   "tema": "Latencia y elección de modelo",
+   "detalle": "Un modelo más grande no siempre es mejor: la latencia crece con el tamaño y se multiplica en workflows con varios agentes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1108,
+   "fin_s": 1268
+  },
+  {
+   "inicio": "21:08",
+   "tema": "Caso: tutor de IA con guardrails",
+   "detalle": "Arquitectura del tutor Wayfinder con input guardrail agent, response generation agent y output guardrail agent que puede iterar varias veces.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1268,
+   "fin_s": 1461
+  },
+  {
+   "inicio": "24:21",
+   "tema": "Ejercicio: qué modelo para cada agente",
+   "detalle": "Se plantea elegir entre modelos de distinto tamaño y generación para cada agente y se da un tiempo de discusión.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1461,
+   "fin_s": 1593
+  },
+  {
+   "inicio": "26:33",
+   "tema": "Caso: Q&A de políticas con RAG",
+   "detalle": "Un guardrail de salida que verifica citas y alucinaciones exige un modelo más capaz que el que solo chequea reglas objetivas.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1593,
+   "fin_s": 1789
+  },
+  {
+   "inicio": "29:49",
+   "tema": "Qué es una API key y quién paga",
+   "detalle": "La API key funciona como credencial para que un programa use el modelo y facture a tu cuenta; permite que el instructor pague todo o que cada estudiante use la suya.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1789,
+   "fin_s": 2069
+  },
+  {
+   "inicio": "34:29",
+   "tema": "Riesgo de filtrar la API key",
+   "detalle": "Al hacer vibe coding de una web con LLM, la key puede quedar visible en el código público y cualquiera podría usarla a tu cargo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2069,
+   "fin_s": 2170
+  },
+  {
+   "inicio": "36:10",
+   "tema": "Demo: Pirate Translator y view source",
+   "detalle": "Demostración con un sitio de ejemplo donde, al ver el código fuente de la página, se ve la API key hardcodeada en el JavaScript.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2170,
+   "fin_s": 2515
+  },
+  {
+   "inicio": "41:55",
+   "tema": "Elecciones y rechazo a data centers",
+   "detalle": "Resultados de las votaciones recientes: 40 de 41 medidas fueron contra data centers de IA, con el caso de Utah y Texas y la reacción de Elon Musk.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2515,
+   "fin_s": 2940
+  }
+ ],
+ "modelo": "sonnet"
+}

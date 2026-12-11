@@ -1,0 +1,162 @@
+{
+ "resumen": "Clase final del curso CS330 de Stanford sobre frontier research en meta-learning: cómo adaptar modelos ante distribution shift usando solo datos no etiquetados, cómo editar LLMs con ediciones puntuales sin reentrenarlos, y cómo meta-aprender optimizadores genéricos y simetrías de arquitecturas. Cierra con una lista de problemas abiertos y una reflexión sobre avanzar hacia una IA más general.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "distribution shift",
+  "concept drift",
+  "adaptive risk minimization",
+  "MAML con loss aprendida",
+  "distributionally robust optimization",
+  "adaptación con datos no etiquetados",
+  "model editing",
+  "scope de una edición",
+  "MEND (editor de gradientes)",
+  "SERAC (editing semi-paramétrico)",
+  "optimizador aprendido (VeLO)",
+  "equivariancia y weight sharing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: poster session, reporte final y soluciones",
+   "detalle": "Se anuncian las fechas del poster session y del reporte final, y se explica por qué no se publican las soluciones de los homeworks.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Agenda: frontera de la investigación en meta-learning",
+   "detalle": "Se presenta el plan de la clase: adaptación a distribution shift, meta-learning de optimizadores y simetrías, y problemas abiertos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 102,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Por qué importa el distribution shift en producción",
+   "detalle": "El mundo cambia constantemente, los sistemas degradan por concept drift y en la práctica se entrenan de forma continua en vez de quedarse estáticos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 196,
+   "fin_s": 324
+  },
+  {
+   "inicio": "05:24",
+   "tema": "Limitaciones del fine-tuning y repaso de domain shift",
+   "detalle": "El fine-tuning exige datos etiquetados y cómputo, y es una herramienta poco precisa para cambios chicos; se recuerda qué es el domain shift con una variable de dominio.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 324,
+   "fin_s": 484
+  },
+  {
+   "inicio": "08:04",
+   "tema": "Distributionally robust optimization y su pesimismo",
+   "detalle": "Optimizar para el peor dominio da robustez pero sacrifica el rendimiento promedio, lo que motiva adaptar con un poco de datos no etiquetados por dominio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 484,
+   "fin_s": 582
+  },
+  {
+   "inicio": "09:42",
+   "tema": "Adaptación en test con datos no etiquetados",
+   "detalle": "Se plantea adaptive risk minimization: meta-aprender la adaptación a partir de un lote no etiquetado, ya sea con un loss aprendido en el inner loop o con un enfoque black-box que usa un contexto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 582,
+   "fin_s": 959
+  },
+  {
+   "inicio": "15:59",
+   "tema": "Experimentos: Federated EMNIST y CIFAR-C",
+   "detalle": "Se comparan accuracy promedio y del peor usuario o corrupción contra ERM, DRO y upweighting, con un ejemplo cualitativo donde el modelo distingue una a minúscula de un 2.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 959,
+   "fin_s": 1315
+  },
+  {
+   "inicio": "21:55",
+   "tema": "Concept shift en LLMs: conocimiento desactualizado",
+   "detalle": "Cambia P(y|x) (por ejemplo, el Reino Unido ya no está en la UE o cambió el primer ministro) y reentrenar o hacer fine-tuning de un LLM es caro, por lo que aparece la idea de model editing.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1315,
+   "fin_s": 1541
+  },
+  {
+   "inicio": "25:41",
+   "tema": "Scope de las ediciones y formulación como meta-learning",
+   "detalle": "Se definen ejemplos in-scope, out-of-scope y los casos difíciles, y se explica que un edit dataset enseña a un model editor a aplicar cambios puntuales.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1541,
+   "fin_s": 1826
+  },
+  {
+   "inicio": "30:26",
+   "tema": "Editar pesos con MEND: transformar el gradiente",
+   "detalle": "Un editor transforma el gradiente de fine-tuning en una actualización que funciona en un solo paso, y aprovecha que el gradiente de un ejemplo es rank 1 para reducir la dimensionalidad de la entrada.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1826,
+   "fin_s": 2152
+  },
+  {
+   "inicio": "35:52",
+   "tema": "Editing semi-paramétrico con SERAC",
+   "detalle": "Se congela el modelo base y se le agrega una memoria de ediciones, un scope classifier y un modelo contrafactual, y se discuten la escalabilidad y alternativas como anteponer la edición al prompt.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2152,
+   "fin_s": 2595
+  },
+  {
+   "inicio": "43:15",
+   "tema": "Resultados de editing y caso de sentimiento",
+   "detalle": "Se mide edit success menos drawdown: SERAC se mantiene al crecer el número de ediciones, mientras los métodos que editan pesos se degradan; también se muestra cómo cambiar el sentimiento sobre vacunas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2595,
+   "fin_s": 2813
+  },
+  {
+   "inicio": "46:53",
+   "tema": "Meta-learning de optimizadores genéricos: arquitectura y entrenamiento",
+   "detalle": "Un LSTM genera las MLPs que actualizan cada parámetro, con un meta-objetivo entrenado por evolution strategies, curriculum y millones de tareas, lo que costó unos 4.000 TPU-meses.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2813,
+   "fin_s": 3267
+  },
+  {
+   "inicio": "54:27",
+   "tema": "VeLO: resultados, out-of-distribution y limitaciones",
+   "detalle": "Supera a Adam con learning rate tuneado en muchas tareas y también en problemas fuera de distribución como NeRF, pero tiene unas 10x de overhead, falla en modelos grandes y en reinforcement learning.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3267,
+   "fin_s": 3645
+  },
+  {
+   "inicio": "1:00:45",
+   "tema": "Meta-learning de simetrías en arquitecturas",
+   "detalle": "Se reparametrizan los pesos como filtros compartidos más una matriz de sharing, y así se recupera la estructura de una convolución 1D a partir de datos con equivariancia traslacional.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3645,
+   "fin_s": 4054
+  },
+  {
+   "inicio": "1:07:34",
+   "tema": "Problemas abiertos: supuestos, multimodalidad y benchmarks",
+   "detalle": "Se listan desafíos como generalizar a colas largas, aprender priors entre modalidades, decidir cuándo conviene multitarea, crear benchmarks más amplios y hacer los algoritmos más baratos y teóricamente comprendidos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4054,
+   "fin_s": 4396
+  },
+  {
+   "inicio": "1:13:16",
+   "tema": "Cierre: hacia una IA más general",
+   "detalle": "Se compara la especialización de sistemas como AlphaGo y GPT-3 con la generalidad humana, se repasan los temas del curso y se despide la clase.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4396,
+   "fin_s": 4549
+  }
+ ],
+ "modelo": "haiku"
+}

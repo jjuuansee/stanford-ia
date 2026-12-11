@@ -1,0 +1,121 @@
+{
+ "resumen": "La clase presenta los desafíos de evaluar sistemas de generación de lenguaje natural (NLG), porque una misma idea puede expresarse de muchas formas correctas. Luego revisa métricas como perplexity, word error rate y BLEU, sus propiedades y sus debilidades, y cierra con una mirada a métricas centradas en la comunicación, como el listener accuracy.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Evaluación de NLG",
+  "Múltiples referencias válidas",
+  "Perplexity",
+  "Cross-entropy loss",
+  "Token-level perplexity",
+  "Word error rate",
+  "Distancia de edición",
+  "BLEU score",
+  "Modified n-gram precision",
+  "Brevity penalty",
+  "ROUGE, METEOR y CIDEr",
+  "Listener accuracy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Desafíos fundamentales de evaluar generación de lenguaje",
+   "detalle": "Se explica por qué en NLG hay más de una forma efectiva de decir algo y qué se debería medir: fluidez, veracidad o efectividad comunicativa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Perplexity: definición y cálculo",
+   "detalle": "Se define perplexity como la inversa de las probabilidades asignadas a una secuencia, normalizada por longitud con media geométrica en espacio logarítmico.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 66,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Perplexity a nivel token y de corpus",
+   "detalle": "Se muestra cómo calcular la perplexity por ejemplo individual y luego para todo el corpus usando medias geométricas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 133,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Propiedades de perplexity y relación con cross-entropy",
+   "detalle": "Se indica que perplexity va de 1 a infinito, que equivale a exponenciar la cross-entropy y que se interpreta como qué tan probables asigna el modelo las secuencias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 163,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Limitaciones de perplexity: vocabulario y comparaciones",
+   "detalle": "Se muestra que perplexity depende del vocabulario, por ejemplo al mapear todo a un token UNK, y que por eso es difícil comparar datasets y modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 193,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Word error rate como distancia de edición",
+   "detalle": "Se define word error rate como la distancia de edición entre la secuencia real y la predicha, normalizada por la longitud de la real, y cómo escalarla a todo el corpus.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 255,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Propiedades y debilidades del word error rate",
+   "detalle": "Se explica que WER va de 0 a infinito, se parece a los F scores, usa una sola referencia y es una métrica demasiado sintáctica para captar el significado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 287,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "BLEU: precisión n-grama modificada",
+   "detalle": "Se ejemplifica la modified n-gram precision con varias referencias, tomando el máximo de apariciones de cada token en cualquier referencia y dividiendo por las apariciones en el candidato.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 382,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "BLEU: brevity penalty y fórmula final",
+   "detalle": "Se describe la brevity penalty, que cumple un rol parecido al recall, y cómo BLEU multiplica esa penalización por la suma ponderada de precisiones de 1 a 4 gramas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 414,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Propiedades y debilidades de BLEU",
+   "detalle": "Se aclara que BLEU va de 0 a 1 sin llegar nunca a 1, que correlaciona mal con juicios humanos y que es sensible al orden de los n-gramas y poco sensible al tipo de palabra, como en el ejemplo de dog y toaster.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 476,
+   "fin_s": 571
+  },
+  {
+   "inicio": "09:31",
+   "tema": "Familia de métricas n-grama: ROUGE, METEOR y CIDEr",
+   "detalle": "Se ubican ROUGE para resumen, METEOR con alineación de stems y sinónimos y CIDEr con similitud coseno ponderada sobre vectores TF-IDF.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 571,
+   "fin_s": 634
+  },
+  {
+   "inicio": "10:34",
+   "tema": "Métricas basadas en comunicación y listener accuracy",
+   "detalle": "Se propone evaluar según el objetivo comunicativo real, con el ejemplo de la tarea de referencias de color donde se mide la precisión del oyente en vez de la similitud de strings.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 634,
+   "fin_s": 695
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

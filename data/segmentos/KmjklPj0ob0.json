@@ -1,0 +1,177 @@
+{
+ "resumen": "La charla analiza Wikipedia como sistema sociotécnico, con foco en su control de calidad automatizado basado en machine learning y en cómo ese sistema dejó de integrar a los newcomers. Luego presenta ORES, un servicio central de predicción de daño, y discute los riesgos de los algoritmos subjetivos y los sesgos contra editores anónimos.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Sistema sociotécnico",
+  "Metáfora biológica y número de Dunbar",
+  "Linus's law y visibilidad",
+  "Control de calidad semiautomatizado",
+  "Clasificador de machine learning para detectar vandalismo",
+  "Standpoint epistemology (Donna Haraway)",
+  "Objetividad y reificación de valores",
+  "Declive de newcomers",
+  "Progress catalyst (ORES)",
+  "Algoritmos subjetivos",
+  "Falsos positivos y sesgo contra anónimos",
+  "Feature injection para auditar modelos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y escala de Wikipedia",
+   "detalle": "El expositor presenta su rol en la Wikimedia Foundation y muestra cifras de lectores, editores y tamaño del equipo de investigación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Wikipedia como sistema sociotécnico y metáfora biológica",
+   "detalle": "Se define el concepto de sistema sociotécnico comparándolo con un paramecio y se relaciona la escala de Wikipedia con el número de Dunbar.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 134,
+   "fin_s": 628
+  },
+  {
+   "inicio": "10:28",
+   "tema": "Subsistemas: visibilidad y Linus's law",
+   "detalle": "Se explica cómo la visibilidad de los artículos incompletos facilita las contribuciones y cómo los sistemas de recomendación pueden apoyarla.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 628,
+   "fin_s": 786
+  },
+  {
+   "inicio": "13:06",
+   "tema": "Gobernanza y normas: políticas formales e informales",
+   "detalle": "Se describe el proceso por el cual un ensayo se convierte en política o guía, y cómo evolucionó la formalización de normas con el tiempo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 786,
+   "fin_s": 972
+  },
+  {
+   "inicio": "16:12",
+   "tema": "Control de calidad: bots, herramientas y analogía inmunológica",
+   "detalle": "Se comparan los sistemas automáticos y semiautomáticos de control de vandalismo con una respuesta inmune innata y adaptativa.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 972,
+   "fin_s": 1160
+  },
+  {
+   "inicio": "19:20",
+   "tema": "Gestión de newcomers y reflexión de la comunidad",
+   "detalle": "Se explica cómo HostBot deriva newcomers a espacios de ayuda y por qué la reflexión comunitaria difiere de la adaptación normativa.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1160,
+   "fin_s": 1283
+  },
+  {
+   "inicio": "21:23",
+   "tema": "Crecimiento exponencial y clasificadores de ML",
+   "detalle": "Se muestra el crecimiento de ediciones y cómo los clasificadores de daño redujeron la carga de revisión humana de forma drástica.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1283,
+   "fin_s": 1500
+  },
+  {
+   "inicio": "25:00",
+   "tema": "Declive abrupto, hipótesis y standpoint de Haraway",
+   "detalle": "Se plantea la pregunta por el declive y se introducen los conceptos de standpoint y objetividad a partir del trabajo de Donna Haraway.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1500,
+   "fin_s": 1685
+  },
+  {
+   "inicio": "28:05",
+   "tema": "Declive de newcomers y el standpoint de Wikipedia",
+   "detalle": "Se argumenta que el sistema de calidad olvidó socializar a los newcomers, que son la mayoría de las ediciones marcadas, y se extiende el standpoint.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1685,
+   "fin_s": 1902
+  },
+  {
+   "inicio": "31:42",
+   "tema": "Huggle: crítica y rediseño de 2015",
+   "detalle": "Se analiza la herramienta Huggle, sus botones y su rediseño, señalando que sigue sin integrar la socialización de newcomers.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1902,
+   "fin_s": 2088
+  },
+  {
+   "inicio": "34:48",
+   "tema": "Infraestructura para el cambio: progress catalyst",
+   "detalle": "Se propone centralizar los modelos de predicción para reducir la energía de activación que requiere construir herramientas de calidad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2088,
+   "fin_s": 2307
+  },
+  {
+   "inicio": "38:27",
+   "tema": "ORES: servicio central de predicción de daño",
+   "detalle": "Se muestra cómo consultar el servicio de predicción, su latencia de medio segundo frente a los cinco de ClueBot y su escalabilidad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2307,
+   "fin_s": 2432
+  },
+  {
+   "inicio": "40:32",
+   "tema": "Algoritmos subjetivos y riesgo de sesgo",
+   "detalle": "Se introduce el concepto de algoritmos subjetivos aplicados a decisiones sin respuesta correcta y los peligros de que el modelo codifique sesgos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2432,
+   "fin_s": 2584
+  },
+  {
+   "inicio": "43:04",
+   "tema": "Caso de falsos positivos en italiano",
+   "detalle": "Una expresión de risa en inglés (ha) generó falsos positivos en Italian Wikipedia, y la corrección fue quitar esa palabra de la lista informal.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2584,
+   "fin_s": 2677
+  },
+  {
+   "inicio": "44:37",
+   "tema": "Sesgo contra editores anónimos y auditoría",
+   "detalle": "Mediante injección de features se muestra que los modelos penalizan a anónimos y newcomers, y se comparan gradient boosting y SVM lineal.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2677,
+   "fin_s": 2865
+  },
+  {
+   "inicio": "47:45",
+   "tema": "Cierre y resumen de la charla",
+   "detalle": "El expositor resume las tres partes: sistema sociotécnico, standpoint y epistemología, e infraestructura para el cambio con auditoría abierta.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2865,
+   "fin_s": 2927
+  },
+  {
+   "inicio": "48:47",
+   "tema": "Preguntas: empoderamiento y cambio cultural",
+   "detalle": "Se discute si abrir el espacio de innovación basta para cambiar la cultura comunitaria y cómo se priorizan los newcomers con más potencial.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2927,
+   "fin_s": 3270
+  },
+  {
+   "inicio": "54:30",
+   "tema": "Preguntas: open source, paving the way y Jupyter",
+   "detalle": "Se diferencia entre abrir la puerta y pavimentar el camino en open source, usando Jupyter notebooks como ejemplo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3270,
+   "fin_s": 3426
+  },
+  {
+   "inicio": "57:06",
+   "tema": "Preguntas: causas culturales del declive en otros idiomas",
+   "detalle": "Se compara el declive de la wiki alemana con el crecimiento sostenido de la japonesa y el patrón similar en wikis de hobby.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3426,
+   "fin_s": 3567
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

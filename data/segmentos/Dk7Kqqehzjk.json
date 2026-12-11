@@ -1,0 +1,127 @@
+{
+ "resumen": "Clase de CS221 sobre Bayesian networks: repasa la inferencia exacta y el rejection sampling, y presenta Gibbs sampling como alternativa incremental, junto con el Markov blanket para hacerlo más eficiente. Compara cuándo fallan cada uno de los dos métodos y cierra con independencia y conditional independence en el grafo, incluyendo el algoritmo para decidirlas.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Bayesian network",
+  "joint distribution",
+  "probabilistic inference",
+  "rejection sampling",
+  "Gibbs sampling",
+  "MCMC",
+  "Markov blanket",
+  "conditional independence",
+  "explaining away",
+  "marginalización",
+  "probabilistic program"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de Bayesian networks y ejemplo de la alarma",
+   "detalle": "Se repiten los cuatro pasos para definir una red (variables, grafo, local conditional distributions, joint) con el ejemplo burglary/earthquake/alarm.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 365
+  },
+  {
+   "inicio": "06:05",
+   "tema": "Inferencia exacta: condicionar y marginalizar",
+   "detalle": "Se calcula P(B | A=1) sobre el tensor conjunto con slicing, marginalización y normalización, y se nota que escala exponencialmente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 365,
+   "fin_s": 626
+  },
+  {
+   "inicio": "10:26",
+   "tema": "Probabilistic programs y rejection sampling",
+   "detalle": "Se retoma el programa probabilístico como forma de muestrear y el algoritmo de rejection sampling, cuyo problema es que rechaza mucho si la evidencia es rara.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 626,
+   "fin_s": 945
+  },
+  {
+   "inicio": "15:45",
+   "tema": "Idea general de Gibbs sampling y MCMC",
+   "detalle": "Se contrastan muestras independientes de rejection sampling con muestras correlacionadas pero sin rechazo de Gibbs sampling, un caso de Markov chain Monte Carlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 945,
+   "fin_s": 1134
+  },
+  {
+   "inicio": "18:54",
+   "tema": "Ejemplo del teléfono descompuesto",
+   "detalle": "Se modela una cadena A→B→C con ruido y se estima P(A | C=1) con rejection sampling como línea base.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1134,
+   "fin_s": 1358
+  },
+  {
+   "inicio": "22:38",
+   "tema": "Gibbs sampling paso a paso",
+   "detalle": "Se calcula la distribución condicional de una variable dado el resto usando la joint, se muestrea un nuevo valor y se recorren las variables en round robin.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1358,
+   "fin_s": 2055
+  },
+  {
+   "inicio": "34:15",
+   "tema": "Visualización, conteo y costo computacional",
+   "detalle": "Se dibuja la secuencia de muestras, se estima la probabilidad contando valores de la query y se analiza el tiempo de ejecución.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2055,
+   "fin_s": 2360
+  },
+  {
+   "inicio": "39:20",
+   "tema": "Markov blanket y optimización de Gibbs",
+   "detalle": "Se muestra que solo importan los factores que tocan a la variable (padres, hijos y co-padres), lo que acelera el cálculo sin cambiar el resultado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2360,
+   "fin_s": 2970
+  },
+  {
+   "inicio": "49:30",
+   "tema": "Gibbs sampling en la red de la alarma",
+   "detalle": "Se aplica el algoritmo al ejemplo de burglary/earthquake y se observa que las estimaciones son ruidosas respecto al valor exacto de 0.51.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2970,
+   "fin_s": 3066
+  },
+  {
+   "inicio": "51:06",
+   "tema": "Cuándo fallan rejection y Gibbs sampling",
+   "detalle": "Rejection sampling sufre con evidencia rara y Gibbs con variables muy correlacionadas, donde se queda atascado; se menciona Metropolis-Hastings y mixing times.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3066,
+   "fin_s": 3521
+  },
+  {
+   "inicio": "58:41",
+   "tema": "Independencia y estructura del grafo",
+   "detalle": "Se define independencia y se analizan casos simples: sin arista, con arista, estructura colisionadora (A→C←B) y estructura de causa común (A←C→B).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3521,
+   "fin_s": 4039
+  },
+  {
+   "inicio": "1:07:19",
+   "tema": "Conditional independence y explaining away",
+   "detalle": "Se contrastan los dos casos clave: independientes marginalmente pero no condicionalmente (alarma) y al revés (causa común), conectándolo con explaining away.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4039,
+   "fin_s": 4293
+  },
+  {
+   "inicio": "1:11:33",
+   "tema": "Algoritmo gráfico y resumen final",
+   "detalle": "Se presenta el procedimiento de sombrear, quitar hojas, casar padres y buscar caminos, con ejemplos de diagnóstico médico, y se resume la clase adelantando el aprendizaje de parámetros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4293,
+   "fin_s": 4554
+  }
+ ],
+ "modelo": "sonnet"
+}

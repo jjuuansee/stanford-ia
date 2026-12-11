@@ -1,0 +1,103 @@
+{
+ "resumen": "El video muestra cómo ajustar un support vector classifier con kernel lineal en RStudio, usando la función svm() del paquete e1071 sobre datos simulados en dos dimensiones. Después explica cómo graficar la frontera de decisión, resaltar los support vectors y extraer los coeficientes beta para dibujar la frontera y los márgenes a mano.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Support vector classifier",
+  "Kernel lineal",
+  "Parámetro cost",
+  "Support vectors",
+  "Frontera de decisión",
+  "Márgenes",
+  "Grilla de predicción (make.grid)",
+  "Función svm() de e1071",
+  "Coeficientes beta y beta0",
+  "Datos simulados en 2D",
+  "scale = FALSE"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivo de la sesión y generación de datos simulados",
+   "detalle": "Se presenta la sesión sobre support vector machines en RStudio y se simulan 20 observaciones en dos clases con medias desplazadas, graficadas por color.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Carga de la librería e1071 y preparación de datos",
+   "detalle": "Se explica dónde está la función svm() (paquete e1071), se carga la librería y se arma un data frame con la respuesta y convertida en factor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 97,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Ajuste del SVM lineal con cost = 10",
+   "detalle": "Se ajusta el modelo con la fórmula y ~ ., kernel lineal, cost = 10 y scale = FALSE, y se imprime el resumen con 6 support vectors.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 127,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Limitaciones del plot() nativo de e1071",
+   "detalle": "Se muestra el plot() predeterminado de la función, que dibuja la frontera pero tiene poco control de colores y invierte los ejes x1 y x2.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 190,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Construcción de una grilla de predicción",
+   "detalle": "Se escribe make.grid() para crear una grilla de 75 por 75 puntos que cubre el dominio de x1 y x2 usando apply, seq y expand.grid.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 220,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Predicción en la grilla y visualización de la frontera",
+   "detalle": "Se predice la clase de cada punto de la grilla con el ajuste y se colorean para mostrar la frontera de decisión, sobre la que se superponen los datos originales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 347,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Resaltado de los support vectors en el gráfico",
+   "detalle": "Usando el componente index del objeto del ajuste, se dibujan con points() y cex = 2 los puntos que determinan la frontera, que están cerca o del lado equivocado del límite.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 415,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Limitaciones de svm() y necesidad de los coeficientes",
+   "detalle": "Se explica que svm() no entrega directamente los coeficientes lineales y que hay que derivarlos, citando el capítulo 12 de Elements of Statistical Learning.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 479,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Extracción de beta y beta0 con código propio",
+   "detalle": "Se corre el código escrito para extraer beta y beta0 con las fórmulas de ESL y se vuelve a graficar la grilla con los puntos y los support points.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 510,
+   "fin_s": 577
+  },
+  {
+   "inicio": "09:37",
+   "tema": "Dibujo de frontera y márgenes con abline",
+   "detalle": "Se convierte la ecuación beta0 + beta1·x1 + beta2·x2 = 0 en pendiente e intercepto, se dibujan la frontera y los márgenes superior e inferior con abline, y se cierra la sesión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 577,
+   "fin_s": 614
+  }
+ ],
+ "modelo": "haiku"
+}

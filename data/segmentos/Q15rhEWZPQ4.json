@@ -1,0 +1,137 @@
+{
+ "resumen": "Primera de dos clases sobre scaling laws: muestra que el error de los modelos de lenguaje decae como power law respecto de datos, parámetros y compute, y cómo usar esas regularidades para tomar decisiones de ingeniería (arquitectura, optimizador, batch size, learning rate) a partir de runs chicos. Cierra con el caso Chinchilla vs Kaplan, el trade-off entre tamaño de modelo y datos, y la importancia de los detalles al ajustar un scaling law.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "scaling laws",
+  "power law",
+  "data scaling",
+  "intercept vs slope",
+  "critical batch size",
+  "learning rate y width",
+  "mu p",
+  "IsoFLOP",
+  "Chinchilla (20 tokens por parámetro)",
+  "Kaplan vs Chinchilla",
+  "mixture of experts scaling",
+  "overtraining"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: el run de 10.000 B200",
+   "detalle": "Se plantea el problema de entrenar un modelo enorme sin poder probar todas las decisiones en el run final, y cómo los scaling laws extrapolan de escala chica a grande.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Historia y raíces de los scaling laws",
+   "detalle": "Conexión con generalization bounds, Vapnik en 1993, Banko y Brill, Kolachina y Hestness 2017 como antecedentes de los power laws.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 254,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "Data scaling laws y relaciones log-log",
+   "detalle": "Distintos ejes (compute, datos, parámetros) linealizan el test loss en escala log-log, y se muestra el caso de Kaplan 2020.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 669,
+   "fin_s": 918
+  },
+  {
+   "inicio": "15:18",
+   "tema": "Por qué aparece un power law: estimación",
+   "detalle": "Con estimación de la media da error 1/n; para funciones no paramétricas el exponente es 1/d, lo que explica las pendientes chicas de las redes neuronales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 918,
+   "fin_s": 1302
+  },
+  {
+   "inicio": "21:42",
+   "tema": "Mezcla de datos, repetición y filtrado",
+   "detalle": "Las interventions suelen cambiar el intercept y no la slope; se discuten data mixtures, repetición de epochs, infinite compute y filtrado dependiente de la escala.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1302,
+   "fin_s": 1807
+  },
+  {
+   "inicio": "30:07",
+   "tema": "Scaling para arquitecturas y optimizadores",
+   "detalle": "Se comparan transformers vs LSTMs, SGD vs Adam y variantes de arquitectura mediante curvas de scaling, y se mira el aspect ratio como cantidad invariante a la escala.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1807,
+   "fin_s": 2246
+  },
+  {
+   "inicio": "37:26",
+   "tema": "Qué cuenta como parámetro; scaling en MoE",
+   "detalle": "Contar o no embeddings cambia los resultados, y en mixture of experts los parámetros inactivos igual reducen la loss, favoreciendo mayor sparsity.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2246,
+   "fin_s": 2467
+  },
+  {
+   "inicio": "41:07",
+   "tema": "Critical batch size",
+   "detalle": "Se explica el régimen limitado por ruido vs por sesgo, cómo estimar el critical batch size y cómo crece al bajar la loss objetivo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2467,
+   "fin_s": 2907
+  },
+  {
+   "inicio": "48:27",
+   "tema": "Learning rate, mu p y escala",
+   "detalle": "El learning rate óptimo baja con el ancho; se contrastan predecir el mínimo con scaling laws o reparametrizar con mu p.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2907,
+   "fin_s": 3069
+  },
+  {
+   "inicio": "51:09",
+   "tema": "Upstream vs downstream y preguntas",
+   "detalle": "La perplexity escala limpio pero no siempre transfiere a tareas downstream; se discute varianza, singletons y train vs val loss.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3069,
+   "fin_s": 3415
+  },
+  {
+   "inicio": "56:55",
+   "tema": "Leyes conjuntas de modelo y datos",
+   "detalle": "Las formas funcionales de Kaplan y Rosenfeld relacionan tamaño de modelo y datos con la loss y permiten optimizar bajo un presupuesto de FLOPs.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3415,
+   "fin_s": 3666
+  },
+  {
+   "inicio": "1:01:06",
+   "tema": "Chinchilla: tres métodos de ajuste",
+   "detalle": "Lower envelope, IsoFLOP y ajuste de superficie paramétrica, que concluyen en escalar parámetros y tokens de forma pareja (20 tokens por parámetro).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3666,
+   "fin_s": 4044
+  },
+  {
+   "inicio": "1:07:24",
+   "tema": "Por qué Kaplan y Chinchilla discrepan",
+   "detalle": "Conteo de parámetros, warmup del learning rate y batch size fijo explican la diferencia, más el análisis de Pearce y Song y la corrección de Epoch AI al método 3.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4044,
+   "fin_s": 4459
+  },
+  {
+   "inicio": "1:14:19",
+   "tema": "Overtraining, IsoFLOP y cierre",
+   "detalle": "En producción se entrena de más para abaratar el serving; IsoFLOP sigue siendo buen default y se resumen las ideas de la clase.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4459,
+   "fin_s": 4677
+  }
+ ],
+ "modelo": "sonnet"
+}

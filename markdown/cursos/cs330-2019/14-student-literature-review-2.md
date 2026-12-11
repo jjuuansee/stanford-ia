@@ -1,0 +1,42 @@
+# Student Literature Review 2
+
+**CS330 — Deep Multi-Task and Meta Learning (2019)** · Clase 14 de 14 · 1 h 22 min · [Ver en YouTube](https://www.youtube.com/watch?v=huLXoPSXSx8)
+
+## Resumen
+
+La clase presenta tres papers de meta-learning de la CS330 (2019). El primero propone aprender reglas de aprendizaje no supervisado con una red que genera señales de error internas. Los otros dos trabajan con meta-learning para active learning (Learning Algorithms for Active Learning) y para one-shot imitation learning a partir de videos humanos (DAML), y cierran con un paper de clasificación few-shot semi-supervisada con Prototypical Networks.
+
+**Temas:** [Meta-learning, multitarea y transfer](../../temas/meta-learning-multitarea-y-transfer.md) · [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** Meta-learning, Reglas de aprendizaje no supervisado, Inner loop y outer loop, Truncated backprop, Few-shot classification, Matching networks, Active learning con controller LSTM, Learned adaptation objective, MAML, Prototypical networks, Soft k-means con distractores
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=huLXoPSXSx8) | **Logística y motivación del aprendizaje no supervisado** | Se presenta el paper de reglas de aprendizaje no supervisado y se explican las limitaciones de VAE y GAN, como el overfitting y la necesidad de muchos datos. |
+| [02:10](https://www.youtube.com/watch?v=huLXoPSXSx8&t=130s) | **Idea de meta-aprendizar una regla no supervisada** | Se plantea el problema semi-supervisado few-shot y la estructura de outer loop supervisado e inner loop no supervisado. |
+| [04:50](https://www.youtube.com/watch?v=huLXoPSXSx8&t=290s) | **Inner loop: red de error generada por meta-parámetros** | Una red parametrizada por Theta genera señales de error a partir de activaciones intermedias, reemplazando la función de pérdida ausente, y se analizan las actualizaciones locales y la analogía con RL. |
+| [10:13](https://www.youtube.com/watch?v=huLXoPSXSx8&t=613s) | **Outer loop, backprop y truncated backprop** | Se ajusta un modelo lineal sobre support y query, se calcula el error y se propaga el gradiente a Theta, truncando el backprop cada diez pasos. |
+| [12:57](https://www.youtube.com/watch?v=huLXoPSXSx8&t=777s) | **Generalización a datasets, texto y arquitecturas** | Se evalúa la regla aprendida en CIFAR, ImageNet, MNIST y texto, comparándola con VAE y mostrando el sobreajuste de meta-entrenamientos largos y la generalización a otras profundidades y activaciones. |
+| [17:48](https://www.youtube.com/watch?v=huLXoPSXSx8&t=1068s) | **Críticas y limitaciones de la regla aprendida** | Se señalan el alto costo computacional, la cantidad de trucos sin ablation, la falta de detalles para reproducir (K, N y ejemplos no etiquetados) y se proponen alternativas como implicit MAML. |
+| [20:33](https://www.youtube.com/watch?v=huLXoPSXSx8&t=1233s) | **Matching networks como k-NN diferenciable con contexto** | Se presenta el paper de active learning y se revisan matching networks, con embeddings condicionados al contexto mediante BiLSTM y atención. |
+| [23:45](https://www.youtube.com/watch?v=huLXoPSXSx8&t=1425s) | **Active learning: controller LSTM entrenado con RL** | Un controller LSTM pide etiquetas durante T pasos y recibe recompensas; al final, una matching network modificada clasifica el probe item, y por eso se usa RL. |
+| [26:24](https://www.youtube.com/watch?v=huLXoPSXSx8&t=1584s) | **Módulos de encoding, selección y lectura** | Se describen el encoding contextual con BiLSTM, la selección por similitudes coseno combinadas con una capa lineal gateada y la lectura de etiquetas que alimenta el LSTM. |
+| [28:00](https://www.youtube.com/watch?v=huLXoPSXSx8&t=1680s) | **Recompensas: fast prediction y slow prediction** | Se explica la recompensa aproximada en cada paso con predicción rápida basada en atención y la predicción lenta al final del episodio. |
+| [30:04](https://www.youtube.com/watch?v=huLXoPSXSx8&t=1804s) | **Datasets Omniglot y MovieLens y baselines** | Se presentan Omniglot, el problema de cold-start en MovieLens y los baselines de muestreo aleatorio, balanceado y por heurística de similitud. |
+| [34:43](https://www.youtube.com/watch?v=huLXoPSXSx8&t=2083s) | **Resultados de data efficiency y MovieLens** | El modelo se acerca a la política oráculo en Omniglot y supera a los baselines en RMSE de MovieLens, lo que muestra la importancia del módulo de selección. |
+| [36:21](https://www.youtube.com/watch?v=huLXoPSXSx8&t=2181s) | **Crítica: el controller no ve el probe item** | Se argumenta que el controller pide etiquetas sin condicionar en el probe item, lo que impide elegir ejemplos parecidos al que se quiere clasificar. |
+| [39:46](https://www.youtube.com/watch?v=huLXoPSXSx8&t=2386s) | **Casos de uso: salud, NLP y contexto** | Se discute cuándo tiene sentido el active learning, con ejemplos de imágenes médicas, selección de oraciones para traducción y la necesidad de contexto según la variabilidad. |
+| [41:52](https://www.youtube.com/watch?v=huLXoPSXSx8&t=2512s) | **One-shot imitation desde videos humanos** | Se plantea el problema del domain shift entre humano y robot y el objetivo de aprender una tarea desde una sola demostración en video. |
+| [45:39](https://www.youtube.com/watch?v=huLXoPSXSx8&t=2739s) | **Domain-adaptive meta-learning como extensión de MAML** | Se explican meta-train y meta-test con demostraciones humanas y de robot, la pérdida interna sobre humanos y la pérdida de behavioral cloning sobre robot. |
+| [49:52](https://www.youtube.com/watch?v=huLXoPSXSx8&t=2992s) | **Arquitectura y learned adaptation objective temporal** | Se describe la red de percepción y control, las convoluciones temporales 1D sobre toda la demostración y cómo se aprende la pérdida Psi junto con Theta. |
+| [53:30](https://www.youtube.com/watch?v=huLXoPSXSx8&t=3210s) | **Comparación con baselines en placing, pushing y pick and place** | Se comparan la política contextual, DA-LSTM, DAML con pérdida lineal y DAML temporal, mostrando que la pérdida temporal mejora mucho la precisión. |
+| [55:03](https://www.youtube.com/watch?v=huLXoPSXSx8&t=3303s) | **Generalización a nuevos fondos y brazo Sawyer** | Se muestra la caída de precisión con fondos nuevos, el análisis de fallas de identificación de tarea y control, y el resultado con el brazo Sawyer y kinesthetic teaching. |
+| [58:12](https://www.youtube.com/watch?v=huLXoPSXSx8&t=3492s) | **Fortalezas, limitaciones y necesidad de robot demos** | Se resalta aprender tareas nuevas desde una demo humana, y se critica que no se aprendan movimientos totalmente nuevos y que aún se requieran demos de robot. |
+| [1:01:03](https://www.youtube.com/watch?v=huLXoPSXSx8&t=3663s) | **Preguntas sobre la pérdida aprendida y el RL** | Se compara la pérdida aprendida con una función de recompensa de RL, y se explica que no hay acciones humanas supervisadas, por lo que la pérdida se aprende implícitamente. |
+| [1:09:25](https://www.youtube.com/watch?v=huLXoPSXSx8&t=4165s) | **Prototypical networks con datos no etiquetados** | Se presentan las Prototypical networks como base y su extensión semi-supervisada que refina los prototipos con soft k-means sobre datos no etiquetados. |
+| [1:12:40](https://www.youtube.com/watch?v=huLXoPSXSx8&t=4360s) | **Manejo de distractores con red de umbrales** | Una pequeña red calcula, a partir de estadísticas de distancia, cuánto actualizar cada prototipo para evitar incorporar clases distractoras, de forma diferenciable. |
+| [1:16:20](https://www.youtube.com/watch?v=huLXoPSXSx8&t=4580s) | **Datasets, protocolo y resultados semi-supervisados** | Se describen Omniglot, miniImageNet y tieredImageNet con solo 10% de etiquetas, y se muestra que el modelo con máscara supera a los baselines, sobre todo con distractores. |
+| [1:19:29](https://www.youtube.com/watch?v=huLXoPSXSx8&t=4769s) | **Generalización con más no etiquetados y críticas** | Se muestra que el rendimiento mejora al aumentar los datos no etiquetados en test, y se critica la simplicidad del enfoque y su poca generalización fuera de clasificación. |
+| [1:22:17](https://www.youtube.com/watch?v=huLXoPSXSx8&t=4937s) | **Clasificación sin etiquetas y número de clases** | Se discute cómo aprender clases sin etiquetas, qué significa un número objetivo de clases y las limitaciones del clustering no supervisado. |

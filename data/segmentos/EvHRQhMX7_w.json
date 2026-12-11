@@ -1,0 +1,161 @@
+{
+ "resumen": "Primera clase del curso CS224R de Stanford, dictada por Chelsea Finn. Presenta los objetivos del curso, explica por qué estudiar deep reinforcement learning (con ejemplos en robótica, juegos, LLMs y diseño de chips) y formaliza el problema de RL: estados, observaciones, acciones, trayectorias, recompensas, políticas, value functions y MDPs.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Fundamentos de ML",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Deep reinforcement learning",
+  "Policy (pi)",
+  "Estado vs observación",
+  "Propiedad de Markov",
+  "Dinámica del entorno",
+  "Trayectoria / rollout",
+  "Función de recompensa",
+  "Expected sum of rewards",
+  "Discount factor",
+  "Value function y Q-function",
+  "MDP y POMDP",
+  "Imitation learning, policy gradients, actor-critic, model-based"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y objetivos del curso",
+   "detalle": "Se presenta el plan de la clase, qué abarca deep RL (imitation learning, model-free/model-based, offline/online, multi-task, RL para LLMs y robots) y los objetivos de aprendizaje.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "RL frente a aprendizaje supervisado",
+   "detalle": "En supervised learning hay pares x-y i.i.d. con respuesta directa, mientras que en RL se aprende una policy de estados a acciones con feedback indirecto y datos que dependen de la propia policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 98,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Enfoque del curso y alcance",
+   "detalle": "Se explica que el curso prioriza conceptos centrales, implementación de algoritmos y ejemplos en robótica, control y modelos de lenguaje, y se menciona CS234 como complemento más teórico.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 255,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Por qué estudiar deep RL",
+   "detalle": "Se dan motivos: decisiones con consecuencias, supervisión indirecta, uso en sistemas reales, aprendizaje desde la experiencia como parte de la inteligencia y problemas de investigación abiertos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 320,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Aplicaciones: robots, Go, LLMs, chips",
+   "detalle": "Ejemplos de robots con patas y manipuladores, AlphaGo y la Move 37, post-training de LLMs, control de tráfico, modelos generativos y diseño de chips de TPU.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 510,
+   "fin_s": 672
+  },
+  {
+   "inicio": "11:12",
+   "tema": "Aprender de la experiencia y problemas abiertos",
+   "detalle": "Chelsea cuenta su experiencia con robots que mejoran con la práctica en el mundo real y enumera desafíos abiertos como reward learning, generalización, long-horizon tasks y RL sin resets.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 672,
+   "fin_s": 925
+  },
+  {
+   "inicio": "15:25",
+   "tema": "Pregunta sobre cómo se aprende la recompensa",
+   "detalle": "Se discute cómo en los ejemplos la recompensa se medía con la distancia al objetivo usando sensores específicos y por qué el reward learning es necesario en general.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 925,
+   "fin_s": 988
+  },
+  {
+   "inicio": "16:28",
+   "tema": "Estados, observaciones, acciones y recompensas",
+   "detalle": "Se define cómo representar la experiencia como datos: state, observation, action, trajectory y reward function, con ejemplos de robot y chatbot.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 988,
+   "fin_s": 1209
+  },
+  {
+   "inicio": "20:09",
+   "tema": "Dinámica y propiedad de Markov",
+   "detalle": "Se explica la cadena de estados y acciones, la función de dinámica P(s'|s,a), la propiedad de Markov y el caso de observaciones parciales que requieren historia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1209,
+   "fin_s": 1428
+  },
+  {
+   "inicio": "23:48",
+   "tema": "Preguntas sobre historia y reward",
+   "detalle": "Preguntas de la clase sobre cuánta historia de observaciones se necesita, por qué la reward depende de la acción y por qué las observaciones no son independientes del pasado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1428,
+   "fin_s": 1615
+  },
+  {
+   "inicio": "26:55",
+   "tema": "Ejemplos: robot y chatbot",
+   "detalle": "Se formulan concretamente estado, acción, trayectoria y reward para un robot (a 20 Hz) y para un chatbot (mensajes del usuario, upvotes y downvotes).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1615,
+   "fin_s": 1804
+  },
+  {
+   "inicio": "30:04",
+   "tema": "Ejercicio de formulación y discusión",
+   "detalle": "Se pide formular un problema de RL y se discute observación vs estado, recompensas sparse y el rol de las demostraciones para la exploración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1804,
+   "fin_s": 2023
+  },
+  {
+   "inicio": "33:43",
+   "tema": "Policies y rollouts",
+   "detalle": "Se define la policy como red neuronal con parámetros theta que muestrea acciones, el rollout o episodio, y la necesidad de memoria cuando solo hay observaciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2023,
+   "fin_s": 2302
+  },
+  {
+   "inicio": "38:22",
+   "tema": "Objetivo de RL y distribución de trayectorias",
+   "detalle": "Se plantea maximizar la suma esperada de rewards, con las fuentes de aleatoriedad del entorno y la policy, y la probabilidad de una trayectoria.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2302,
+   "fin_s": 2723
+  },
+  {
+   "inicio": "45:23",
+   "tema": "Discount factor y policies estocásticas",
+   "detalle": "Se introduce el discount factor para ponderar recompensas cercanas y se explica por qué conviene que la policy sea estocástica (exploración, modelar datos de varias personas).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2723,
+   "fin_s": 2913
+  },
+  {
+   "inicio": "48:33",
+   "tema": "Value functions y familias de algoritmos",
+   "detalle": "Se presentan V y Q, y un panorama de los algoritmos del curso (imitation, policy gradients, actor-critic, value-based, model-based) y sus trade-offs.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2913,
+   "fin_s": 3135
+  },
+  {
+   "inicio": "52:15",
+   "tema": "Recapitulación: MDP y POMDP",
+   "detalle": "Se resume la notación vista y se nombra el marco formal de Markov decision process y partially-observable MDP.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3135,
+   "fin_s": 3179
+  }
+ ],
+ "modelo": "sonnet"
+}

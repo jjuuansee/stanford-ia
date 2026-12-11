@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase introduce los predictores en machine learning como funciones que estiman una salida y a partir de una entrada x, con features obtenidas mediante un mapeo de embedding. Recorre predictores no paramétricos (vecino más cercano, k-NN y su versión suave), predictores lineales y polinomiales, árboles de decisión y redes neuronales feed-forward, y cierra con la idea de parametrizar el predictor para entrenarlo sobre los datos.",
+ "temas": [
+  "Fundamentos de ML",
+  "Regresión y clasificación",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Ajuste de datos: y ≈ f(x)",
+  "Feature map (embedding) Phi y Psi",
+  "Feature constante y offset (bias)",
+  "Predictor g(x) y predicción y-hat",
+  "Predictor parametrizado g(x; Theta)",
+  "Vecino más cercano (nearest neighbor)",
+  "Regiones de Voronoi",
+  "k-nearest neighbors y promedio",
+  "Soft nearest neighbor con pesos y rho",
+  "Predictor lineal y desigualdad de Cauchy-Schwarz",
+  "Árboles de decisión (predictores constantes por tramos)",
+  "Red neuronal feed-forward, capas y activaciones (ReLU)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Ajuste de datos: relación entre x e y",
+   "detalle": "Se plantea el problema de ajustar y ≈ f(x), con x como variable independiente, y como target o label, y la posibilidad de relaciones ruidosas o probabilísticas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Features y mapeo de embedding",
+   "detalle": "Se explica que x suele ser un vector de features construido a partir de datos crudos (documentos, pacientes, clientes) mediante una función Phi, con la primera componente constante igual a 1.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 131,
+   "fin_s": 362
+  },
+  {
+   "inicio": "06:02",
+   "tema": "Dataset de pares y conocimiento previo sobre f",
+   "detalle": "Se definen los n pares de datos (x_i, y_i) y se discuten restricciones a priori sobre f, como suavidad o no negatividad, que el modelo debería respetar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 362,
+   "fin_s": 498
+  },
+  {
+   "inicio": "08:18",
+   "tema": "Predictor, predicción con datos nuevos y generalización",
+   "detalle": "Se define el predictor g que estima y-hat a partir de x, se muestra cómo predecir sobre un u nuevo aplicando Phi y la inversa de Psi, y se remarca que el objetivo es buen desempeño en datos no vistos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 498,
+   "fin_s": 664
+  },
+  {
+   "inicio": "11:04",
+   "tema": "Predictores parametrizados y regresión lineal",
+   "detalle": "Se introduce el predictor g(x; Theta), el entrenamiento o tuning como elección de Theta, y la regresión lineal ajustada por mínimos cuadrados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 664,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "Predictor de vecino más cercano (1D)",
+   "detalle": "Se describe el predictor que devuelve el y del x_i más cercano, sin entrenamiento, y se muestra su forma como función constante por tramos con discontinuidades a mitad de camino entre puntos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 829,
+   "fin_s": 1100
+  },
+  {
+   "inicio": "18:20",
+   "tema": "Regiones de Voronoi en el caso multidimensional",
+   "detalle": "Se extiende el predictor a más dimensiones, mostrando que cada dato define una región poliédrica (Voronoi) donde la predicción es constante.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1100,
+   "fin_s": 1287
+  },
+  {
+   "inicio": "21:27",
+   "tema": "Predictor k vecinos más cercanos y promedio",
+   "detalle": "Se generaliza el predictor tomando los k vecinos más cercanos y promediando sus y, lo que suaviza el ruido en los datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1287,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "Implementación en Julia del k-NN",
+   "detalle": "Se recorre el código que calcula distancias al cuadrado, ordena los índices con sortperm, selecciona los k más cercanos y promedia sus targets, con la idea de que el código refleje la matemática.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1381,
+   "fin_s": 1645
+  },
+  {
+   "inicio": "27:25",
+   "tema": "Regiones de k-NN con k=2 y suavizado",
+   "detalle": "Se muestra que con k=2 las regiones se asocian a pares de datos, hay más regiones y la función resultante es más plana y menos variable.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1645,
+   "fin_s": 1772
+  },
+  {
+   "inicio": "29:32",
+   "tema": "Soft nearest neighbor con pesos dependientes de x",
+   "detalle": "Se presenta una versión suave del vecino más cercano que promedia los y con pesos exponenciales controlados por el parámetro rho, que se reduce al vecino más cercano cuando rho es chico.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1772,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "Predictores lineales y sensibilidad a Theta",
+   "detalle": "Se define g(x) = Theta^T x, se interpreta cada Theta_i como el efecto de x_i sobre y-hat y se demuestra con Cauchy-Schwarz que Theta pequeño hace al predictor insensible a cambios en x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2029,
+   "fin_s": 2360
+  },
+  {
+   "inicio": "39:20",
+   "tema": "Término constante (offset) y predictores polinomiales",
+   "detalle": "Se explica que fijar la primera feature en 1 agrega un término constante o bias al predictor lineal, y que un embedding polinomial permite obtener un ajuste no lineal en u usando un predictor lineal en x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2360,
+   "fin_s": 2559
+  },
+  {
+   "inicio": "42:39",
+   "tema": "Árboles de decisión como predictores por tramos",
+   "detalle": "Se describe un predictor de árbol booleano con condiciones en las componentes de x en los nodos internos y valores constantes en las hojas, y se muestra cómo construir el árbol para un caso unidimensional.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2559,
+   "fin_s": 2815
+  },
+  {
+   "inicio": "46:55",
+   "tema": "Redes neuronales feed-forward: composición, capas y activaciones",
+   "detalle": "Se presenta la red como composición de funciones g_1, g_2, g_3 con activaciones intermedias z_i, cada capa siendo una función afín seguida de una activación elemento a elemento, con ejemplos como ReLU y sigmoide, y el diagrama de la red de tres capas con sus dimensiones y pesos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2815,
+   "fin_s": 3604
+  },
+  {
+   "inicio": "60:04",
+   "tema": "Resumen: predictores, parámetros y entrenamiento",
+   "detalle": "Se resume que un predictor es una función de R^d a R^m con forma fija y parámetros Theta que se eligen para ajustar los datos, y que el entrenamiento se verá más adelante.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3604,
+   "fin_s": 3690
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

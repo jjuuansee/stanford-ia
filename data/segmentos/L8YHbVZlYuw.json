@@ -1,0 +1,146 @@
+{
+ "resumen": "Percy Liang presenta el fenómeno de in-context learning en modelos de lenguaje como GPT-3, donde el modelo aprende una tarea a partir de ejemplos en el prompt sin actualizar sus pesos. Usa experimentos sintéticos con transformers, funciones de regresión y un modelo generativo tipo HMM para estudiar qué papel cumplen la arquitectura, los datos y el objetivo de preentrenamiento. Cierra con una mirada bayesiana del fenómeno y preguntas abiertas sobre confiabilidad, visión y el concepto de task.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Meta-learning, multitarea y transfer",
+  "Teoría del aprendizaje",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "in-context learning",
+  "meta-learning",
+  "aprendizaje por gradiente vs. condicionamiento",
+  "regresión lineal y least squares",
+  "lasso y funciones dispersas",
+  "double descent",
+  "inferencia bayesiana",
+  "distribución predictiva posterior",
+  "shift entre preentrenamiento y prompting",
+  "Hidden Markov Model (HMM)",
+  "instruction tuning",
+  "etiquetas aleatorias en prompts"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y GPT-3: el in-context learning",
+   "detalle": "Presentación del expositor y del fenómeno de in-context learning en GPT-3, con el test de formato de fechas que descarta que sea solo memorización.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Por qué importa: emergencia y cambio de paradigma",
+   "detalle": "Se explican los motivos científico (comportamiento emergente no diseñado) y práctico (prototipar tareas sin recolectar datos), junto con el contraste con el supuesto clásico de train y test.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 223,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "ICL vs. gradiente y meta-learning",
+   "detalle": "Se distingue el aprendizaje basado en gradientes del condicionamiento propio del in-context learning y se aclara su relación con el meta-learning de caja negra.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 352,
+   "fin_s": 606
+  },
+  {
+   "inicio": "10:06",
+   "tema": "ICL como clase de funciones y regresión lineal",
+   "detalle": "Se define formalmente el ICL sobre una clase de funciones y se muestra que transformers entrenados desde cero imitan a least squares en regresión lineal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 606,
+   "fin_s": 922
+  },
+  {
+   "inicio": "15:22",
+   "tema": "Robustez ante cambios de distribución",
+   "detalle": "Se prueban cambios de distribución en los x, en la covarianza y con ruido en las etiquetas, donde el transformer se aproxima a least squares y muestra un pico similar al double descent.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 922,
+   "fin_s": 1111
+  },
+  {
+   "inicio": "18:31",
+   "tema": "Funciones dispersas, redes ReLU y árboles",
+   "detalle": "El transformer aprende a comportarse como lasso y como gradient descent sobre redes ReLU, supera a XGBoost en árboles de decisión y mejora con el tamaño del modelo, sobre todo al extrapolar.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1111,
+   "fin_s": 1457
+  },
+  {
+   "inicio": "24:17",
+   "tema": "Resumen de la primera parte y preguntas",
+   "detalle": "Síntesis del enfoque con datos sintéticos y preguntas abiertas sobre los algoritmos aprendidos, el rol de la arquitectura y cómo se integra el conocimiento previo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1457,
+   "fin_s": 1867
+  },
+  {
+   "inicio": "31:07",
+   "tema": "ICL como inferencia bayesiana",
+   "detalle": "Se introduce el marco bayesiano en el que el modelo aprende directamente la distribución predictiva posterior, sin representar explícitamente el parámetro latente theta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1867,
+   "fin_s": 2218
+  },
+  {
+   "inicio": "36:58",
+   "tema": "Modelo HMM y desajuste de distribución",
+   "detalle": "Se presenta un modelo generativo de juguete con mezcla de HMMs donde los prompts cambian de tema abruptamente, lo que genera transiciones de baja probabilidad, junto con el supuesto teórico y consejos prácticos de prompting.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2218,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Dataset sintético y experimentos con etiquetas",
+   "detalle": "Experimentos con el dataset sintético que muestran mejoras con ejemplos más largos y mayor precisión con modelos más grandes sin mejor loss, y una degradación mínima con etiquetas aleatorias o mezcladas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2791,
+   "fin_s": 3306
+  },
+  {
+   "inicio": "55:06",
+   "tema": "Resumen bayesiano y cierre conceptual",
+   "detalle": "Recapitulación de por qué el enfoque bayesiano sirve para entender el ICL y de los dos proyectos presentados, con la idea de que el concepto de task queda corto frente a los modelos de lenguaje.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3306,
+   "fin_s": 3632
+  },
+  {
+   "inicio": "1:00:32",
+   "tema": "Q&A: instruction tuning y generalización",
+   "detalle": "Preguntas sobre destilación y fine-tuning: el instruction tuning mejora el ICL, pero Percy considera que le quita parte de la sorpresa y del valor de la generalización a nivel meta.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3632,
+   "fin_s": 3919
+  },
+  {
+   "inicio": "1:05:19",
+   "tema": "ICL en visión y confiabilidad",
+   "detalle": "Se discute si el ICL existe en visión (Flamingo como ejemplo) y por qué el ICL es menos confiable que el fine-tuning o el retrieval cuando hay muchos ejemplos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3919,
+   "fin_s": 4235
+  },
+  {
+   "inicio": "1:10:35",
+   "tema": "Por qué funcionan las etiquetas aleatorias",
+   "detalle": "Se sostiene que los inputs y el formato le dan al modelo pistas sobre la tarea, y se estima cuántos ejemplos hacen falta para fijarla, con la advertencia de que las etiquetas pueden sesgar la respuesta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4235,
+   "fin_s": 4491
+  },
+  {
+   "inicio": "1:14:51",
+   "tema": "Composición de modelos y qué cuenta como ICL",
+   "detalle": "Se debate si convertir imágenes en texto con CLIP y prompting cuenta como ICL en visión, y por qué encadenar sistemas no explica el comportamiento emergente que interesa.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4491,
+   "fin_s": 4668
+  }
+ ],
+ "modelo": "haiku"
+}

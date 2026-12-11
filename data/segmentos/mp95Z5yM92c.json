@@ -1,0 +1,217 @@
+{
+ "resumen": "Marc'Aurelio Ranzato, investigador de Facebook, explica cómo mejorar la traducción automática para idiomas con pocos datos paralelos. Repasa los problemas de datos (falta de corpus y de benchmarks de evaluación) y las técnicas de modelado como denoising autoencoding, self-training, back-translation, entrenamiento multilingüe y traducción no supervisada.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Bajos recursos (low-resource) en traducción automática",
+  "Cross-entropy loss sobre datos paralelos",
+  "Denoising autoencoding con datos monolingües",
+  "Self-training para traducción",
+  "Back-translation",
+  "Entrenamiento multilingüe con token de idioma",
+  "Unsupervised machine translation",
+  "Cycle consistency",
+  "Benchmark FLORES",
+  "Desajuste de dominios entre origen y destino",
+  "Beam search",
+  "Regularización (dropout, label smoothing)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y del tema",
+   "detalle": "Chris presenta a Marc'Aurelio Ranzato, su trayectoria en Facebook y el enfoque de la charla sobre traducción automática de bajos recursos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 43
+  },
+  {
+   "inicio": "00:43",
+   "tema": "Repaso de la traducción automática neuronal",
+   "detalle": "Se revisa el entrenamiento con datos paralelos usando cross-entropy, la arquitectura seq2seq con atención, la búsqueda con beam y los supuestos de idiomas relacionados y datos abundantes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 43,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Cola larga de idiomas y falta de datos",
+   "detalle": "Se muestra que la mayoría de los idiomas tienen pocos datos digitales y que la calidad de la traducción cae de forma drástica al bajar en la cola de idiomas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 230,
+   "fin_s": 422
+  },
+  {
+   "inicio": "07:02",
+   "tema": "Datos paralelos y monolingües por dominio",
+   "detalle": "Con el ejemplo inglés-nepalí se ve que los datos provienen de dominios distintos (Biblia, parlamento, noticias) y que el dominio de interés suele tener solo datos monolingües.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 422,
+   "fin_s": 654
+  },
+  {
+   "inicio": "10:54",
+   "tema": "Definición de bajos recursos, desafíos y motivación",
+   "detalle": "Se define bajos recursos como menos de 10.000 oraciones paralelas en dominio, se listan los desafíos de datos y modelado, y se explica por qué es un problema de aprendizaje con poca supervisión.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 654,
+   "fin_s": 978
+  },
+  {
+   "inicio": "16:18",
+   "tema": "Preguntas sobre embeddings y MT no supervisada",
+   "detalle": "Se responde si GloVe y Word2vec aplican a lenguas de bajos recursos y se explica la relación entre alinear embeddings y construir diccionarios bilingües.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 978,
+   "fin_s": 1112
+  },
+  {
+   "inicio": "18:32",
+   "tema": "Corpus OPUS y limitaciones de los datos disponibles",
+   "detalle": "Se analiza el corpus OPUS para inglés-nepalí, que tiene un millón de oraciones pero mayormente de dominios religiosos y de software, y no tiene datos de evaluación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1112,
+   "fin_s": 1271
+  },
+  {
+   "inicio": "21:11",
+   "tema": "FLORES: construcción de un benchmark de evaluación",
+   "detalle": "Se describe el proyecto FLORES con traducciones de Wikipedia, el pipeline de control de calidad con traductores, chequeos automáticos y evaluación humana, y las dificultades del proceso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1271,
+   "fin_s": 1650
+  },
+  {
+   "inicio": "27:30",
+   "tema": "Modelos de lenguaje para filtrar oraciones poco fluidas",
+   "detalle": "Se explica el uso de un modelo n-gram entrenado con Wikipedia y Common Crawl para puntuar fluidez y enviar a retraducción las oraciones con puntaje bajo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1650,
+   "fin_s": 1811
+  },
+  {
+   "inicio": "30:11",
+   "tema": "Sesgo de contenido entre Wikipedias de distintos idiomas",
+   "detalle": "Se discute que las Wikipedias en distintos idiomas tienen temas distintos, lo que hace que los corpus no sean comparables y afecta el uso de datos monolingües.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1811,
+   "fin_s": 1941
+  },
+  {
+   "inicio": "32:21",
+   "tema": "Aprendizaje supervisado y regularización",
+   "detalle": "Se presenta el marco de minimización del riesgo empírico con cross-entropy y técnicas de regularización como weight decay, dropout y label smoothing.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1941,
+   "fin_s": 2168
+  },
+  {
+   "inicio": "36:08",
+   "tema": "Denoising autoencoding con datos monolingües",
+   "detalle": "Se explica cómo entrenar el encoder reconstruyendo oraciones del idioma origen con ruido (eliminación y permutación de palabras), y por qué el nivel de ruido es un hiperparámetro crítico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2168,
+   "fin_s": 2463
+  },
+  {
+   "inicio": "41:03",
+   "tema": "Self-training para traducción",
+   "detalle": "Se describe usar una versión anterior del sistema para traducir oraciones monolingües y reentrenar con esas traducciones con ruido en la entrada, lo que ayuda a aprender el proceso de decodificación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2463,
+   "fin_s": 2594
+  },
+  {
+   "inicio": "43:14",
+   "tema": "Back-translation y su combinación con self-training",
+   "detalle": "Se explica el back-translation, donde un sistema inverso genera fuentes sintéticas para datos monolingües del destino, y cómo iterar ambos sistemas combinándolos con self-training.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2594,
+   "fin_s": 2852
+  },
+  {
+   "inicio": "47:32",
+   "tema": "Entrenamiento multilingüe con token de idioma",
+   "detalle": "Se muestra un único encoder y decoder para varios pares de idiomas, indicando el idioma destino con un token al inicio y usando segmentación de subpalabras compartida.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2852,
+   "fin_s": 3053
+  },
+  {
+   "inicio": "50:53",
+   "tema": "Desafíos abiertos y tamaño de los modelos",
+   "detalle": "Se discuten los desafíos de combinar técnicas y de diversidad de dominios y calidades, y en preguntas se aclara cómo crece el modelo entre iteraciones y si conviene un encoder más profundo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3053,
+   "fin_s": 3306
+  },
+  {
+   "inicio": "55:06",
+   "tema": "Unsupervised MT y cycle consistency",
+   "detalle": "Se describe la traducción sin datos paralelos combinando back-translation iterativo, cycle consistency, denoising y parámetros compartidos entre idiomas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3306,
+   "fin_s": 3496
+  },
+  {
+   "inicio": "58:16",
+   "tema": "Resultados de unsupervised MT frente a supervisado",
+   "detalle": "Se compara con BLEU de 30 y se muestra que unas 10 millones de oraciones monolingües equivalen a unas 100.000 paralelas, con el rendimiento empeorando cuando dominios o idiomas difieren.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3496,
+   "fin_s": 3624
+  },
+  {
+   "inicio": "1:00:24",
+   "tema": "Resultados en FLORES y combinación ganadora",
+   "detalle": "Se muestra que la traducción no supervisada falla en FLORES por desalineación de dominios, y que sumar datos inglés-hindi con back-translation y entrenamiento multilingüe da la mejor combinación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3624,
+   "fin_s": 3750
+  },
+  {
+   "inicio": "1:02:30",
+   "tema": "Por qué el adversarial training es difícil en texto",
+   "detalle": "Se responde que el texto es una secuencia discreta, que es difícil propagar gradientes a través de ella y que los métodos adversariales son inestables y poco escalables.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3750,
+   "fin_s": 3882
+  },
+  {
+   "inicio": "1:04:42",
+   "tema": "Desajuste de dominios y efectividad del back-translation",
+   "detalle": "Con EuroParl y OpenSubtitles se muestra que la diferencia de dominios entre origen y destino reduce el beneficio del back-translation, y que en casos extremos el self-training funciona mejor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3882,
+   "fin_s": 4070
+  },
+  {
+   "inicio": "1:07:50",
+   "tema": "Filtrado con embeddings multilingües y cierre técnico",
+   "detalle": "Se presenta el filtrado de pares paralelos mediante búsqueda de vecinos en un espacio conjunto de oraciones, que con datos ruidosos superó a sistemas de alto recurso, y se resume la necesidad de combinar técnicas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4070,
+   "fin_s": 4200
+  },
+  {
+   "inicio": "1:10:00",
+   "tema": "Preguntas sobre data augmentation y self-training",
+   "detalle": "Se aclara que el back-translation funciona como data augmentation al fantasear la entrada, cómo se diferencia del self-training y en qué tipo de tareas conviene cada uno.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4200,
+   "fin_s": 4460
+  },
+  {
+   "inicio": "1:14:20",
+   "tema": "Reflexiones finales sobre el impacto de la traducción",
+   "detalle": "Chris destaca la relevancia de traducir dominios alejados y lenguas de comunidades pequeñas, y Marc'Aurelio señala que estos métodos también se aplican a summarization, Q&A y style transfer.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4460,
+   "fin_s": 4546
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

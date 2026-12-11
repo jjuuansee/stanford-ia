@@ -1,0 +1,113 @@
+{
+ "resumen": "La clase presenta el lasso, una variante de la regresión ridge que usa una penalización L1 (valor absoluto) en lugar de L2 (suma de cuadrados). Esa diferencia hace que algunos coeficientes queden exactamente en cero, lo que da modelos sparse y selección de variables a la vez. Se explica la geometría que lo produce y se compara con ridge en escenarios densos y dispersos.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Lasso",
+  "Penalización L1",
+  "Regresión ridge",
+  "Sparsity (modelos sparse)",
+  "Selección de variables",
+  "Parámetro de regularización lambda",
+  "Forma de restricción (budget)",
+  "Geometría de la solución (diamante vs círculo)",
+  "Compromiso sesgo-varianza",
+  "Validación cruzada",
+  "Optimización convexa",
+  "Glmnet"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: limitación de la regresión ridge",
+   "detalle": "Se recuerda que ridge no pone coeficientes en cero y se presenta el lasso como alternativa para encogerlos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 33
+  },
+  {
+   "inicio": "00:33",
+   "tema": "Penalización L1 frente a L2",
+   "detalle": "Se explica que el lasso cambia la suma de cuadrados por la suma de valores absolutos, llamada norma L1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 33,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Sparsity y selección de variables",
+   "detalle": "El lasso puede dejar coeficientes exactamente en cero si lambda es suficientemente grande, lo que produce modelos sparse.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 64,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Origen, popularidad y optimización convexa",
+   "detalle": "Se cuenta que el método es de 1996 y ganó popularidad por los avances en optimización convexa y el cómputo actual.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 128,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Glmnet y ejemplo con datos de crédito",
+   "detalle": "Se presenta glmnet en R y se muestran los coeficientes estandarizados en función de lambda sobre el dataset Credit.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 196,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Motivación práctica: tests con pocos genes",
+   "detalle": "Un ejemplo médico muestra por qué interesa un modelo que use solo unas pocas variables en lugar de decenas de miles.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 286,
+   "fin_s": 381
+  },
+  {
+   "inicio": "06:21",
+   "tema": "Formulación con restricción de presupuesto",
+   "detalle": "El problema del lasso se reescribe como minimizar la RSS con una cota sobre la norma L1, relacionándolo con multiplicadores de Lagrange.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 381,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Geometría: por qué el lasso produce ceros",
+   "detalle": "Con dos coeficientes, las esquinas del rombo de restricción hacen que la solución caiga sobre un eje y quede un coeficiente en cero.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 505,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "Comparación de sesgo, varianza y error con datos densos",
+   "detalle": "Cuando el modelo verdadero no es sparse, el lasso no supera a ridge en error cuadrático medio.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 699,
+   "fin_s": 796
+  },
+  {
+   "inicio": "13:16",
+   "tema": "Comparación con modelo verdadero sparse",
+   "detalle": "Cuando solo dos predictores son relevantes, el lasso tiene mejor error que ridge, y se usa R² de entrenamiento como eje comparable.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 796,
+   "fin_s": 861
+  },
+  {
+   "inicio": "14:21",
+   "tema": "Conclusión: cuándo elegir lasso o ridge",
+   "detalle": "Se concluye que depende de si el modelo real es denso o sparse, y que conviene comparar ambos con validación cruzada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 861,
+   "fin_s": 922
+  }
+ ],
+ "modelo": "haiku"
+}

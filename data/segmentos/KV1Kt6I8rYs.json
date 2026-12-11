@@ -1,0 +1,72 @@
+{
+ "resumen": "Un fragmento de clase de STATS-PY sobre cómo elegir el parámetro de tuning (lambda) en Ridge y Lasso. Se explica por qué no sirven Cp, AIC y BIC (no está claro el número de parámetros d) y se usa cross-validation con k partes para elegir lambda, con ejemplos sobre datos simulados.",
+ "temas": [
+  "Regresión y clasificación",
+  "Teoría del aprendizaje",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Tuning parameter (lambda)",
+  "Ridge regression",
+  "Lasso",
+  "Regularización",
+  "Cross-validation (k-fold)",
+  "Curva de cross-validation en U",
+  "Grados de libertad efectivos",
+  "Cp, AIC y BIC",
+  "Shrinkage de coeficientes",
+  "Norma L1 escalada",
+  "Selección de variables con Lasso"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Importancia de elegir lambda en Ridge y Lasso",
+   "detalle": "Se explica que lambda determina fuertemente la solución, que va desde mínimos cuadrados (lambda 0) hasta coeficientes en cero (lambda infinito), y por qué conviene usar cross-validation.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Por qué no sirven Cp, AIC y BIC",
+   "detalle": "Se muestra que Cp, AIC y BIC requieren conocer d, el número de parámetros, y que con shrinkage ese número no es claro: el modelo Ridge con lambda 100 sigue teniendo 11 coeficientes no nulos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 30,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Cross-validation k-fold para elegir lambda",
+   "detalle": "Se describe el procedimiento: dividir los datos en k partes (por ejemplo 10), ajustar Ridge para un rango de lambdas, medir el error en la parte de validación, promediar y obtener la curva de CV en función de lambda.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 126,
+   "fin_s": 189
+  },
+  {
+   "inicio": "03:09",
+   "tema": "Resultados de CV y perfiles de coeficientes en Ridge",
+   "detalle": "Se analiza la curva de error de CV en Ridge, con mínimo cerca de lambda 0.05, y cómo los coeficientes estandarizados se achican al aumentar lambda, con tres variables activas en los datos simulados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 189,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Cross-validation en Lasso con norma L1 escalada",
+   "detalle": "Se grafica el error de CV contra la norma L1 escalada (de 0 a 1) para la solución Lasso, con forma de U y mínimo alrededor de 0.1, un shrinkage severo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 254,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Lasso recupera las variables verdaderas",
+   "detalle": "En el ejemplo simulado, Lasso con el lambda óptimo selecciona exactamente las dos variables no nulas verdaderas y pone el resto en cero.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 287,
+   "fin_s": 328
+  }
+ ],
+ "modelo": "haiku"
+}

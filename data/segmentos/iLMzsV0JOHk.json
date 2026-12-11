@@ -1,0 +1,185 @@
+{
+ "resumen": "La clase compara la planificación offline y online, con foco en el espacio de estados alcanzable y el receding horizon planning. Después recorre algoritmos como look ahead with rollouts, forward search, branch and bound, sparse sampling y Monte Carlo tree search, y cierra con AlphaGo Zero y policy search (local search y cross-entropy method).",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "Planificación offline vs online",
+  "Espacio de estados alcanzable",
+  "Receding horizon planning",
+  "Policy rollouts",
+  "Look ahead with rollouts",
+  "Forward search y branching factor",
+  "Branch and bound y poda",
+  "Sparse sampling",
+  "Monte Carlo tree search (MCTS)",
+  "Upper confidence bound (UCB)",
+  "AlphaGo Zero y self-play",
+  "Policy search: local search y cross-entropy method"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Temario y objetivos de la clase de planificación",
+   "detalle": "Se presenta el recorrido de la clase: offline vs online, algoritmos de planificación online, enfoques híbridos y policy search.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Planificación offline vs online",
+   "detalle": "Las políticas offline se precalculan sobre todo el espacio de estados, mientras que las online razonan desde el estado actual sobre los estados alcanzables.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 66,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Estado alcanzable y receding horizon planning",
+   "detalle": "Se explica el concepto de espacio de estados alcanzable con analogías de la vida y de ajedrez, y cómo se planifica con horizonte que se desplaza al ejecutar acciones (ejemplo de Waymo).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 99,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Pensamiento sistema 1 vs sistema 2 en planificación",
+   "detalle": "Se compara la decisión rápida e intuitiva con la evaluación deliberada de futuros posibles, usando bullet chess como ejemplo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 417,
+   "fin_s": 582
+  },
+  {
+   "inicio": "09:42",
+   "tema": "Policy rollouts y estimación de utilidad",
+   "detalle": "Se define el rollout con una política estocástica y un modelo de transiciones y recompensas, y se promedian retornos de m trayectorias para estimar la utilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 582,
+   "fin_s": 912
+  },
+  {
+   "inicio": "15:12",
+   "tema": "Look ahead with rollouts",
+   "detalle": "Se reemplaza la utilidad exacta de la ecuación de look ahead por una estimación con rollouts, con sus limitaciones de varianza y costo computacional.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 912,
+   "fin_s": 1256
+  },
+  {
+   "inicio": "20:56",
+   "tema": "Forward search y su complejidad exponencial",
+   "detalle": "Se construye el árbol completo de búsqueda hasta una profundidad d, con branching factor S×A y complejidad O((S·A)^d).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1256,
+   "fin_s": 1466
+  },
+  {
+   "inicio": "24:26",
+   "tema": "Branch and bound y poda del árbol",
+   "detalle": "Se usan cotas inferiores y superiores sobre la función de valor para descartar ramas que no pueden superar la mejor utilidad ya encontrada.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1466,
+   "fin_s": 1832
+  },
+  {
+   "inicio": "30:32",
+   "tema": "Sparse sampling para reducir el branching",
+   "detalle": "En lugar de ramificar sobre todos los estados sucesores se muestrean m transiciones, lo que baja la complejidad a m·A^d a costa de una aproximación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1832,
+   "fin_s": 2087
+  },
+  {
+   "inicio": "34:47",
+   "tema": "Monte Carlo tree search: fundamentos y cuatro pasos",
+   "detalle": "Se describe MCTS como ciclo de selección, expansión, simulación y actualización, manteniendo Q(s,a) y los contadores de visitas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2087,
+   "fin_s": 2339
+  },
+  {
+   "inicio": "38:59",
+   "tema": "Upper confidence bound y balance exploración-explotación",
+   "detalle": "Se explica la fórmula de UCB, donde el término de exploración con contador cero fuerza a probar acciones nuevas y la constante C regula el peso de cada término.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2339,
+   "fin_s": 2528
+  },
+  {
+   "inicio": "42:08",
+   "tema": "Ejemplo de MCTS en el juego 2048",
+   "detalle": "Se recorre paso a paso un árbol de MCTS en 2048 con rollouts aleatorios de 10 acciones, mostrando cómo se actualizan las estimaciones y se eligen las acciones.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2528,
+   "fin_s": 3478
+  },
+  {
+   "inicio": "57:58",
+   "tema": "Variantes de MCTS y dependencia del modelo",
+   "detalle": "Se distingue profundidad del árbol y del rollout, se mencionan variantes como progressive widening y se remarca que MCTS requiere un buen modelo de transiciones y recompensas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3478,
+   "fin_s": 3779
+  },
+  {
+   "inicio": "1:02:59",
+   "tema": "AlphaGo Zero: self-play con red neuronal y MCTS",
+   "detalle": "Se describe cómo una red que da probabilidades de acción y valor se combina con MCTS en partidas de self-play para entrenarse iterativamente hasta nivel sobrehumano.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3779,
+   "fin_s": 4113
+  },
+  {
+   "inicio": "1:08:33",
+   "tema": "Extensión de planificación híbrida a modelos de lenguaje",
+   "detalle": "Se compara la predicción autorregresiva de tokens como pensamiento sistema 1 con la búsqueda sobre secuencias futuras como pensamiento sistema 2.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4113,
+   "fin_s": 4220
+  },
+  {
+   "inicio": "1:10:20",
+   "tema": "Trade-off entre cómputo de entrenamiento y de test",
+   "detalle": "Se muestra el trabajo de Andy Jones en Hex, donde reducir el cómputo offline 10x requiere aumentar el cómputo online unas 15x para igualar el rendimiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4220,
+   "fin_s": 4319
+  },
+  {
+   "inicio": "1:11:59",
+   "tema": "Policy search: buscar en el espacio de políticas",
+   "detalle": "Se parametriza la política con un vector theta y se estima la utilidad U(theta) con rollouts, buscando directamente sobre los parámetros.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4319,
+   "fin_s": 4450
+  },
+  {
+   "inicio": "1:14:10",
+   "tema": "Local search sobre los parámetros de la política",
+   "detalle": "Se prueban pasos +/- alpha en cada parámetro, se avanza al mejor candidato y se reduce alpha cuando ninguno mejora.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4450,
+   "fin_s": 4612
+  },
+  {
+   "inicio": "1:16:52",
+   "tema": "Cross-entropy method para policy search",
+   "detalle": "Se muestrean parámetros de una distribución gaussiana, se reajusta la distribución a las mejores muestras y se discute el trade-off de cuántas muestras elite conservar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4612,
+   "fin_s": 4840
+  },
+  {
+   "inicio": "1:20:40",
+   "tema": "Cierre y resumen de planificación online",
+   "detalle": "Se resumen las ideas de estados alcanzables, poda, muestreo y replanificación, y se cierra con preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4840,
+   "fin_s": 4859
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

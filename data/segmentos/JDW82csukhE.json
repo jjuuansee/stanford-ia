@@ -1,0 +1,161 @@
+{
+ "resumen": "La charla presenta el trabajo de pre-entrenamiento de redes neuronales sobre grafos (GNNs) para dominios científicos como química y biología, donde hay poca data etiquetada y los modelos fallan ante datos fuera de distribución. Propone pre-entrenar tanto los embeddings de nodos como los de grafos con tres métodos, y muestra que esta estrategia mejora el desempeño en tareas posteriores y evita el negative transfer.",
+ "temas": [
+  "Grafos y GNNs",
+  "Meta-learning, multitarea y transfer",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "GNN para clasificación de grafos",
+  "Embeddings de nodos y pooling global",
+  "Escasez de datos etiquetados",
+  "Out-of-distribution prediction",
+  "Spurious correlations",
+  "Pre-training y fine-tuning",
+  "Negative transfer",
+  "Multi-task supervised pre-training",
+  "Attribute masking",
+  "Context prediction",
+  "Distributional hypothesis",
+  "GIN (Graph Isomorphism Network)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "GNNs para predecir propiedades de moléculas y proteínas",
+   "detalle": "Se presentan ejemplos de grafos científicos: moléculas, donde los nodos son átomos y las aristas son enlaces químicos, y redes de asociación de proteínas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Repaso de clasificación de grafos con GNNs",
+   "detalle": "Se explica cómo se obtienen embeddings de nodos agregando información de vecinos, se hace pooling global y se aplica una capa lineal para predecir la propiedad del grafo entero.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 70,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Desafíos de ML en dominios científicos",
+   "detalle": "Se señalan dos problemas centrales: la escasez de datos etiquetados, que requieren experimentos de laboratorio costosos, y la predicción fuera de distribución, típica del descubrimiento científico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 134,
+   "fin_s": 264
+  },
+  {
+   "inicio": "04:24",
+   "tema": "Spurious correlations y el ejemplo de los osos",
+   "detalle": "Un clasificador de osos polares y pardos aprende a usar el fondo de la imagen en lugar del animal, lo que muestra por qué los modelos generalizan mal cuando cambia la distribución.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 264,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Inyectar conocimiento de dominio mediante pre-training",
+   "detalle": "La idea es preentrenar el modelo en tareas relacionadas donde hay abundancia de datos, y después hacer fine-tuning sobre la tarea downstream con pocos datos etiquetados.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 328,
+   "fin_s": 458
+  },
+  {
+   "inicio": "07:38",
+   "tema": "Preguntas de investigación sobre pre-training de GNNs",
+   "detalle": "Se plantean dos preguntas: qué tan efectivo es pre-entrenar GNNs y cuál es la estrategia de pre-training más efectiva.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 458,
+   "fin_s": 489
+  },
+  {
+   "inicio": "08:09",
+   "tema": "Pre-training supervisado multitarea en moléculas",
+   "detalle": "Se describe el experimento: pre-entrenamiento supervisado en más de 1000 bioensayos sobre 450.000 moléculas, transferido luego a ocho datasets pequeños evaluados con scaffold split.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 489,
+   "fin_s": 620
+  },
+  {
+   "inicio": "10:20",
+   "tema": "Limitaciones de la estrategia ingenua y negative transfer",
+   "detalle": "El pre-training supervisado simple da mejoras limitadas y en algunos datasets rinde peor que un modelo inicializado al azar, lo que se llama negative transfer.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 620,
+   "fin_s": 652
+  },
+  {
+   "inicio": "10:52",
+   "tema": "Pre-entrenar embeddings de nodos y de grafos",
+   "detalle": "La propuesta es entrenar a nivel local y global, porque los embeddings de nodos alimentan al embedding del grafo y ambos deben ser de buena calidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 652,
+   "fin_s": 779
+  },
+  {
+   "inicio": "12:59",
+   "tema": "Presentación de los tres métodos de pre-training",
+   "detalle": "Se anticipan dos métodos auto-supervisados a nivel de nodo, attribute masking y context prediction, y un método supervisado a nivel de grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 779,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Attribute masking a nivel de nodo",
+   "detalle": "Se enmascaran atributos de nodos, por ejemplo el tipo de átomo, y el GNN debe predecir la identidad original, lo que lo obliga a aprender química.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 811,
+   "fin_s": 876
+  },
+  {
+   "inicio": "14:36",
+   "tema": "Context prediction con neighborhood y context graphs",
+   "detalle": "Se usan dos GNNs para codificar el subgrafo vecino y su contexto, maximizando el producto interno de pares verdaderos y minimizándolo en pares falsos, con una analogía a la distributional hypothesis de NLP.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 876,
+   "fin_s": 1004
+  },
+  {
+   "inicio": "16:44",
+   "tema": "Pre-training supervisado a nivel de grafo",
+   "detalle": "Es el enfoque directo de la estrategia ingenua: entrenar sobre muchas etiquetas a nivel grafo para inyectar conocimiento de dominio.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1004,
+   "fin_s": 1038
+  },
+  {
+   "inicio": "17:18",
+   "tema": "Estrategia completa en dos etapas de pre-training",
+   "detalle": "Primero se hace pre-training a nivel de nodo, luego a nivel de grafo supervisado, y finalmente se hace fine-tuning en la tarea downstream.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1038,
+   "fin_s": 1069
+  },
+  {
+   "inicio": "17:49",
+   "tema": "Resultados frente a la estrategia ingenua",
+   "detalle": "La estrategia propuesta evita el negative transfer en los datasets problemáticos y supera de forma consistente a la línea base ingenua.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1069,
+   "fin_s": 1102
+  },
+  {
+   "inicio": "18:22",
+   "tema": "GIN se beneficia más del pre-training",
+   "detalle": "El modelo más expresivo, GIN, obtiene la mayor ganancia con pre-training, lo que se interpreta como que captura más conocimiento de dominio a partir de grandes volúmenes de datos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1102,
+   "fin_s": 1167
+  },
+  {
+   "inicio": "19:27",
+   "tema": "Conclusiones sobre pre-training de GNNs",
+   "detalle": "Se resume que el pre-training es prometedor para la escasez de datos y la generalización fuera de distribución, y que pre-entrenar nodos y grafos da mejoras significativas en tareas diversas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1167,
+   "fin_s": 1207
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

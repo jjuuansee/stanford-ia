@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase repasa los prerequisitos del curso y presenta el aprendizaje supervisado, con regresión y clasificación como problemas centrales. Luego desarrolla regresión lineal: la función de costo de error cuadrático, gradient descent y SGD, la solución cerrada por ecuaciones normales, y su interpretación probabilística (máxima verosimilitud) y geométrica (proyección).",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Aprendizaje supervisado",
+  "Regresión lineal",
+  "Clasificación binaria",
+  "Función de costo (error cuadrático)",
+  "Gradient descent",
+  "Learning rate",
+  "Stochastic gradient descent (SGD)",
+  "Mini-batch gradient descent",
+  "Ecuaciones normales",
+  "Máxima verosimilitud",
+  "Ruido gaussiano",
+  "Proyección sobre el espacio columna"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de prerequisitos del curso",
+   "detalle": "Se repasan álgebra lineal, cálculo matricial, probabilidad y maximum likelihood estimation con el ejemplo de la gaussiana multivariada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Aprendizaje supervisado: regresión y clasificación",
+   "detalle": "Se define el aprendizaje supervisado como aprender un mapeo de x a y y se ilustran regresión (precio de casas) y clasificación con hiperplanos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 129,
+   "fin_s": 456
+  },
+  {
+   "inicio": "07:36",
+   "tema": "Notación y terminología del aprendizaje supervisado",
+   "detalle": "Se fijan los símbolos n, d, x^i e y^i, la diferencia entre el superíndice de ejemplo y las potencias, y los términos input, label y ground truth.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 456,
+   "fin_s": 653
+  },
+  {
+   "inicio": "10:53",
+   "tema": "Esquema general: training set, algoritmo y test",
+   "detalle": "Se describe el flujo training set, learning algorithm, modelo aprendido y predicción sobre x_test, con la idea de generalizar a ejemplos nunca vistos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 653,
+   "fin_s": 817
+  },
+  {
+   "inicio": "13:37",
+   "tema": "Regresión lineal: hipótesis lineal y notación con intercepto",
+   "detalle": "Se define la familia de hipótesis lineales h_Theta(x), se incorpora el término de intercepto x_0 = 1 y se escribe en forma vectorial como Theta transpose x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 817,
+   "fin_s": 1128
+  },
+  {
+   "inicio": "18:48",
+   "tema": "Función de costo de error cuadrático",
+   "detalle": "Se define el costo J(Theta) como la suma de errores cuadráticos sobre el training set, se discute el factor 1/2 y el 1/n, y se plantea el argmin.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1128,
+   "fin_s": 1454
+  },
+  {
+   "inicio": "24:14",
+   "tema": "Gradient descent: visualización con contour plots",
+   "detalle": "Se presenta gradient descent como algoritmo numérico y se interpreta el costo en el espacio de parámetros mediante curvas de nivel, con preguntas sobre unicidad del mínimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1454,
+   "fin_s": 1853
+  },
+  {
+   "inicio": "30:53",
+   "tema": "Regla de actualización, learning rate y convergencia",
+   "detalle": "Se explica la actualización Theta(t+1) = Theta(t) - alpha * gradiente, el rol del learning rate y los criterios prácticos para decidir cuándo detenerse.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1853,
+   "fin_s": 2702
+  },
+  {
+   "inicio": "45:02",
+   "tema": "Gradient descent aplicado a regresión lineal",
+   "detalle": "Se reemplaza el costo general por el de regresión lineal, se expande la derivada y se verifican las dimensiones de la regla de actualización.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2702,
+   "fin_s": 3267
+  },
+  {
+   "inicio": "54:27",
+   "tema": "SGD: definición y motivación computacional",
+   "detalle": "Se motiva Stochastic gradient descent por el costo de recorrer todo el training set en cada paso y se define la versión que usa un ejemplo muestreado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3267,
+   "fin_s": 3508
+  },
+  {
+   "inicio": "58:28",
+   "tema": "SGD: intuición de trayectorias y convergencia",
+   "detalle": "Se compara la trayectoria suave de gradient descent con la trayectoria ruidosa de SGD, que termina en una región cercana al mínimo cuyo radio depende de alpha.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3508,
+   "fin_s": 3737
+  },
+  {
+   "inicio": "1:02:17",
+   "tema": "Ruido de SGD, momentum y mini-batch",
+   "detalle": "Se discute cómo reducir el ruido con momentum, cómo recorrer el training set en orden barajado y el uso de mini-batches en redes neuronales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3737,
+   "fin_s": 4124
+  },
+  {
+   "inicio": "1:08:44",
+   "tema": "Solución cerrada: ecuaciones normales",
+   "detalle": "Se vectoriza el costo con la matriz de diseño X, se deriva el gradiente igualado a cero y se obtiene Theta = (X^T X)^-1 X^T y.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4124,
+   "fin_s": 4905
+  },
+  {
+   "inicio": "1:21:45",
+   "tema": "Interpretación probabilística con ruido gaussiano",
+   "detalle": "Se modela y^i = Theta^T x^i + epsilon^i con epsilon gaussiano de media cero, lo que define la densidad condicional de y dado x.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4905,
+   "fin_s": 5402
+  },
+  {
+   "inicio": "1:30:02",
+   "tema": "Máxima verosimilitud y equivalencia con mínimos cuadrados",
+   "detalle": "Se escribe la log-verosimilitud bajo supuesto IID y se muestra que maximizarla equivale a minimizar el error cuadrático, con una pregunta sobre otras distribuciones de ruido y GLMs.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5402,
+   "fin_s": 5955
+  },
+  {
+   "inicio": "1:39:15",
+   "tema": "Interpretación geométrica: proyección sobre el espacio columna",
+   "detalle": "Se interpreta la solución como la proyección ortogonal de y sobre el subespacio generado por las columnas de X, con justificación por Pitágoras.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5955,
+   "fin_s": 6480
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

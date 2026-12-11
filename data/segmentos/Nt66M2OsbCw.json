@@ -1,0 +1,128 @@
+{
+ "resumen": "La clase presenta Query2box, un método para responder consultas lógicas complejas sobre knowledge graphs incompletos usando box embeddings: entidades como puntos, relaciones como proyecciones de cajas y conjunciones como intersecciones de cajas. Explica cómo manejar uniones (OR) mediante forma normal disjuntiva, cómo entrenar el modelo con muestreo de consultas y cierra con un ejemplo visual en FB15k.",
+ "temas": [
+  "Grafos y GNNs",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "box embeddings",
+  "razonamiento sobre knowledge graphs",
+  "operador de proyección",
+  "intersección de cajas",
+  "operador de intersección aprendido",
+  "consultas AND-OR",
+  "forma normal disjuntiva (DNF)",
+  "distancia caja-punto",
+  "backward walking",
+  "negative sampling",
+  "TransE",
+  "FB15k"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación y box embeddings para consultas complejas",
+   "detalle": "Se plantea la necesidad de responder consultas con conjunciones sobre grafos y se introduce la idea de representar conjuntos de entidades como cajas, cuya intersección sigue siendo una caja.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Entidades, relaciones e intersección como operadores",
+   "detalle": "Se define qué se aprende: entidades como cajas de volumen cero, relaciones como vectores que mueven y expanden cajas, y un operador de intersección con parámetros propios.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 224,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Operador de proyección y ejemplo ESR2",
+   "detalle": "Se explica el operador de proyección por relación que desplaza el centro y cambia el offset de la caja, ilustrado con la consulta de fármacos asociados a ESR2 y a shortness of breath.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 322,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Diseño aprendido del operador de intersección",
+   "detalle": "El centro de la intersección se calcula como suma ponderada de los centros de entrada con softmax, y el offset como el mínimo de los offsets pasado por una función aprendida con sigmoid para asegurar que la caja se achique.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 481,
+   "fin_s": 731
+  },
+  {
+   "inicio": "12:11",
+   "tema": "Distancia entre caja y punto",
+   "detalle": "Se define una distancia caja-punto que penaliza menos los puntos dentro de la caja que los de afuera, mediante un factor alpha menor que uno, para tolerar ruido e inconsistencias en el grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 731,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Uniones (OR) y límite de dimensionalidad",
+   "detalle": "Se muestra que embeber uniones arbitrarias en espacios de baja dimensión no es posible: con M respuestas no solapadas hacen falta dimensiones del orden de M, lo que resulta inviable en grafos de miles de entidades.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 855,
+   "fin_s": 1176
+  },
+  {
+   "inicio": "19:36",
+   "tema": "Forma normal disjuntiva y distancia mínima",
+   "detalle": "Se reescribe la consulta como disjunción de consultas conjuntivas para aplicar la unión al final, con la distancia mínima entre las cajas como score, y se resume el pipeline de inferencia.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1176,
+   "fin_s": 1458
+  },
+  {
+   "inicio": "24:18",
+   "tema": "Entrenamiento con respuestas y no respuestas",
+   "detalle": "El modelo se entrena como una tarea tipo knowledge graph completion: se maximiza el score de una respuesta y se minimiza el de una no respuesta, usando una pérdida con sigmoid y consultas de distintas estructuras.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1458,
+   "fin_s": 1687
+  },
+  {
+   "inicio": "28:07",
+   "tema": "Muestreo de consultas por backward walking",
+   "detalle": "Se generan consultas de entrenamiento partiendo de una entidad respuesta y caminando hacia atrás por el grafo, cuidando que la consulta tenga respuestas y que los negativos no lo sean.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1687,
+   "fin_s": 1850
+  },
+  {
+   "inicio": "30:50",
+   "tema": "Ejemplo en FB15k: instrumentos de cuerda",
+   "detalle": "Se presenta la consulta de músicos masculinos que tocan instrumentos de cuerda sobre FB15k, proyectando los embeddings a dos dimensiones para visualizar el plan de consulta y la caja de instrumentos de cuerda.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1850,
+   "fin_s": 2039
+  },
+  {
+   "inicio": "33:59",
+   "tema": "Ejemplo en FB15k: músicos y hombres",
+   "detalle": "La caja de instrumentos de cuerda se transforma para cubrir a los músicos que los tocan, cerca del 98 % de los instrumentistas, y luego se construye la caja de todas las instancias de hombres, de unas 3.500 entidades.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2039,
+   "fin_s": 2136
+  },
+  {
+   "inicio": "35:36",
+   "tema": "Resultado de la intersección en FB15k",
+   "detalle": "Se aplica la intersección entre la caja de músicos de cuerda y la de hombres, obteniendo unas 400 entidades que casi coinciden con la respuesta correcta.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2136,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Resumen y conclusiones",
+   "detalle": "Se repasa el enfoque de responder consultas como una tarea predictiva en el espacio de embeddings, con ventajas de escalabilidad y robustez, y el uso de proyecciones, intersecciones y DNF para las uniones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2200,
+   "fin_s": 2300
+  }
+ ],
+ "modelo": "haiku"
+}

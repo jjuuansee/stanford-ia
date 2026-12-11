@@ -1,0 +1,113 @@
+{
+ "resumen": "La clase introduce el aprendizaje de representaciones en grafos (node embeddings): en lugar de diseñar features a mano como en el machine learning tradicional, se aprende automáticamente un vector de d dimensiones por nodo que capture la estructura de la red. Se formula como un problema encoder-decoder con similitud por producto punto, se explica el encoder de tipo lookup (shallow encoder) y se anticipa que los métodos se diferencian en cómo definen la similitud entre nodos, con DeepWalk y node2vec basados en random walks como ejemplos.",
+ "temas": [
+  "Grafos y GNNs",
+  "NLP y embeddings",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "node embeddings",
+  "representation learning",
+  "feature engineering",
+  "encoder-decoder",
+  "shallow encoder",
+  "embedding lookup",
+  "producto punto como similitud",
+  "matriz de adyacencia",
+  "DeepWalk",
+  "node2vec",
+  "random walks",
+  "aprendizaje no supervisado / self-supervised"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del machine learning tradicional en grafos",
+   "detalle": "Se recuerda que antes se extraían features estructurales a mano (nodo, enlace o grafo) para entrenar modelos clásicos como SVM o regresión logística.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Motivación de la representation learning",
+   "detalle": "El feature engineering manual consume el esfuerzo y la idea es aprender automáticamente features task-independent con embeddings de d dimensiones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 66,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Qué son los embeddings y ejemplo de DeepWalk",
+   "detalle": "Se explica que la similitud entre embeddings debe reflejar la similitud en la red, útil para clasificación de nodos, link prediction y clustering, y se muestra la visualización 2D de DeepWalk.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 167,
+   "fin_s": 295
+  },
+  {
+   "inicio": "04:55",
+   "tema": "Formulación del problema: grafo y matriz de adyacencia",
+   "detalle": "Se define el grafo no dirigido sin features en los nodos, representado por su matriz de adyacencia, y el objetivo de que la similitud en el espacio de embeddings aproxime la similitud en el grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 295,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Producto punto como medida de similitud",
+   "detalle": "Se explica que el producto punto mide el ángulo entre vectores: alto si apuntan en la misma dirección y cero si son ortogonales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 387,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Esquema encoder-decoder y dimensión de embeddings",
+   "detalle": "El encoder mapea nodos a vectores, el decoder calcula la similitud y se optimizan parámetros para que coincidan con la similitud de la red; d suele estar entre 64 y 1000.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 450,
+   "fin_s": 516
+  },
+  {
+   "inicio": "08:36",
+   "tema": "Encoder shallow como lookup de embeddings",
+   "detalle": "El encoder más simple es una búsqueda en una matriz Z de d por número de nodos, con una columna por nodo que se aprende.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 516,
+   "fin_s": 609
+  },
+  {
+   "inicio": "10:09",
+   "tema": "Limitaciones de escalabilidad del lookup",
+   "detalle": "La cantidad de parámetros crece con el número de nodos, lo que vuelve lento el método para grafos de millones de nodos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 609,
+   "fin_s": 670
+  },
+  {
+   "inicio": "11:10",
+   "tema": "Encoder shallow vs. deep y objetivo de optimización",
+   "detalle": "Se presenta el encoder shallow, se anticipa que las GNNs serán encoders profundos, y se define el objetivo de maximizar el producto punto de pares similares.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 670,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Similitud basada en random walks",
+   "detalle": "Se plantea la pregunta de cómo definir la similitud entre nodos y se introduce la idea de usar random walks, que es lo que diferencia a los métodos como DeepWalk y node2vec.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 734,
+   "fin_s": 797
+  },
+  {
+   "inicio": "13:17",
+   "tema": "Aprendizaje no supervisado y sin atributos",
+   "detalle": "Se aclara que los embeddings se aprenden sin etiquetas ni features de los nodos, usando solo la estructura de la red, por lo que son task-independent.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 797,
+   "fin_s": 884
+  }
+ ],
+ "modelo": "haiku"
+}

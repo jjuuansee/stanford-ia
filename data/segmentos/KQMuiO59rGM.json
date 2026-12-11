@@ -1,0 +1,154 @@
+{
+ "resumen": "Omar Khattab presenta el paradigma de late interaction para IR neuronal, que busca combinar la eficiencia de los modelos de representación precalculada con la interacción fina entre términos de los modelos de interacción query-documento. Explica ColBERT, cómo funciona el mecanismo MaxSim y por qué mejora el recall en recuperación end-to-end, y compara los resultados en BEIR para evaluar la generalización zero-shot.",
+ "temas": [
+  "RAG y recuperación de información",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Representation similarity",
+  "Vector único por documento",
+  "Dense Passage Retriever (DPR)",
+  "Negativos in-batch",
+  "Softmax cross-entropy",
+  "Re-ranking pipeline",
+  "Late interaction",
+  "MaxSim",
+  "ColBERT",
+  "FAISS y pruning",
+  "Recall@100",
+  "BEIR y evaluación zero-shot",
+  "NDCG@10"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recapitulación de term weights y pregunta de eficiencia",
+   "detalle": "Se retoman DeepCT y doc2query, que mejoran sobre BM25 pero quedan lejos de BERT, y se plantea cómo lograr alto MRR con bajo costo computacional.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 0,
+   "fin_s": 39
+  },
+  {
+   "inicio": "00:39",
+   "tema": "Paradigma representation similarity con encoders independientes",
+   "detalle": "Query y documento se codifican por separado en un vector único y la relevancia se calcula con un producto punto, lo que permite precomputar los documentos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 39,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "Modelos de similitud basados en BERT",
+   "detalle": "Se mencionan SBERT, ORQA, DPR, DE-BERT y ANCE como modelos de representación que surgieron en el último año y medio, con diferencias en tareas y supervisión.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 135,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Dense Passage Retriever y su entrenamiento",
+   "detalle": "DPR codifica pasajes y queries en vectores de 768 dimensiones y se entrena con negativos de BM25 y negativos in-batch mediante una pérdida softmax cross-entropy.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 166,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Limitaciones de los modelos de vector único",
+   "detalle": "Los modelos de representación comprimen todo en un vector de baja dimensión y pierden las interacciones finas a nivel de término que sí tienen BERT y BM25.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 258,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Comparación de paradigmas y objetivo de combinarlos",
+   "detalle": "Se repasan learned term weights, representation similarity e interacción query-documento, y se plantea la pregunta de combinar eficiencia con interacción fina.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 321,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Re-ranking frente a recuperación end-to-end",
+   "detalle": "Los modelos de interacción obligan a re-rankear el top-1000 de BM25, lo que limita el recall, mientras que los índices invertidos y FAISS con pruning permiten buscar en toda la colección.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 416,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Codificación independiente en matrices de embeddings",
+   "detalle": "Se usan dos copias de BERT para codificar query y documento por separado, conservando todos los output embeddings por token como representación de grano fino.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 573,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Mecanismo MaxSim y suma de similitudes",
+   "detalle": "Para cada embedding de la query se calcula la máxima similitud coseno con los embeddings del documento y las máximas se suman para obtener el score final, lo que permite escalar con búsqueda vectorial.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 637,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Ejemplo de matching token a token en MS MARCO",
+   "detalle": "Con un ejemplo real del dataset de desarrollo se muestra cómo ColBERT alinea términos de la query como 'when', 'transformers', 'cartoon' y 'come out' con sus equivalentes contextuales en el documento.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 732,
+   "fin_s": 795
+  },
+  {
+   "inicio": "13:15",
+   "tema": "Documentos como matrices de vectores por token",
+   "detalle": "A diferencia del vector único, ColBERT representa cada documento como una matriz densa con un vector por token, y los operadores de máxima similitud hacen viable esa representación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 795,
+   "fin_s": 827
+  },
+  {
+   "inicio": "13:47",
+   "tema": "Calidad, escalabilidad y latencia de ColBERT",
+   "detalle": "ColBERT logra calidad comparable a BERT a una fracción del costo y busca sobre los 9 millones de pasajes con latencias de subsegundo gracias al pruning.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 827,
+   "fin_s": 858
+  },
+  {
+   "inicio": "14:18",
+   "tema": "Evaluación out-of-domain con BEIR",
+   "detalle": "Se presenta BEIR, un benchmark de 17 datasets y nueve tareas de IR para probar modelos en escenario zero-shot, sin datos de entrenamiento del dominio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 858,
+   "fin_s": 923
+  },
+  {
+   "inicio": "15:23",
+   "tema": "Resultados en NDCG@10 sobre BEIR",
+   "detalle": "En todas las tareas el mejor modelo es uno con interacción a nivel de término (ELECTRA, ColBERT o BM25), los modelos de vector único no generalizan bien y ColBERT casi iguala a ELECTRA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 923,
+   "fin_s": 985
+  },
+  {
+   "inicio": "16:25",
+   "tema": "Recall@100 y conclusión sobre interacción escalable",
+   "detalle": "En recall, ColBERT logra el mejor resultado gracias a la recuperación end-to-end, lo que lleva a concluir que la interacción fina escalable es clave para un recall robusto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 985,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Cierre de la serie y adelanto del próximo video",
+   "detalle": "Se cierra la sección de neural IR de la serie NLU + IR y se anticipa que el próximo video tratará cómo la escalabilidad puede generar mejoras de calidad y el ajuste de modelos de IR en tareas NLU downstream.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1049,
+   "fin_s": 1078
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

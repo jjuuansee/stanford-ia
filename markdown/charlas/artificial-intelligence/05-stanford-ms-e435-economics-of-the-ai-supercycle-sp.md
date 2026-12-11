@@ -1,0 +1,36 @@
+# Stanford MS&E435 Economics of the AI Supercycle | Spring 2026 | Economics of Generative AI
+
+**Artificial Intelligence** · Clase 5 de 58 · 34 min · [Ver en YouTube](https://www.youtube.com/watch?v=LNSvp-9b-J0)
+
+## Resumen
+
+Clase inaugural del curso de economía de la IA generativa en Stanford, a cargo de un inversor de Altimeter. Presenta la logística del curso y plantea la pregunta central: dónde está el dinero en la IA, comparando la pirámide del ecosistema cloud con la forma invertida (triángulo) del ecosistema de AI, desde semiconductores hasta aplicaciones de consumo. También incluye un quiz sobre empresas y un análisis de la monetización de los chatbots.
+
+**Temas:** [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Sistemas, GPUs y eficiencia](../../temas/sistemas-gpus-y-eficiencia.md) · [Logística del curso](../../temas/logistica-del-curso.md)
+
+**Conceptos:** Capex de hyperscalers, Triángulo vs pirámide del valor, Costo marginal de inferencia, Márgenes brutos por capa (semis, infra, apps), Training vs inference, Integración vertical, Ciclos de capex y sobreconstrucción, ASICs y TPUs propios, Monetización: suscripción vs ads, Usuarios por ingreso (ARPU), Analogía histórica: internet, mobile, cloud
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=LNSvp-9b-J0) | **Bienvenida y presentación del instructor** | El docente se presenta, cuenta su trayectoria profesional y anuncia el temario de la primera clase, incluido un quiz. |
+| [02:16](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=136s) | **Formato, carga horaria y evaluación del curso** | Se explica la carga semanal, el formato con speakers invitados, las reglas de Chatham House y la forma de evaluación 50/50. |
+| [03:16](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=196s) | **Objetivos del curso y el super cycle de AI** | Se plantean qué debería aprender el alumno sobre el ciclo de la IA y qué preguntas hacerse al evaluar un negocio de IA como founder o inversor. |
+| [05:23](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=323s) | **La pregunta central: capex versus valor económico** | Se presenta el gráfico del ecosistema de AI, con inversión masiva en data centers frente a la pregunta de si los modelos generan valor económico comparable al de internet, mobile y cloud. |
+| [07:27](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=447s) | **Por qué el ecosistema de AI tiene otra forma** | Se discuten hipótesis de la audiencia sobre por qué la pirámide de AI está invertida, como la etapa temprana, el poder de Nvidia y el hecho de que el valor del software tradicional no se traslada igual a la IA. |
+| [10:03](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=603s) | **Costo marginal de la IA y tiempos históricos del cloud** | Se explica que cada usuario de IA cuesta por el uso de GPUs, a diferencia del software con márgenes altos, y se usa el caso de AWS para mostrar cuántos años tardó en madurar un ciclo de inversión. |
+| [11:05](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=665s) | **Quién gana en cada capa y qué empresas están en juego** | Se describen las preguntas que se harán a los speakers por capa: semis, infraestructura, modelos y aplicaciones, con foco en poder de mercado, presión de precios y si una startup es feature o plataforma. |
+| [12:35](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=755s) | **Incumbentes SaaS, ingresos de apps y timing del capex** | Se discute cómo contar el gasto en IA de empresas tradicionales como Salesforce y Palantir, y el desajuste temporal entre construir semis para años y ingresos de apps que aún son bajos. |
+| [15:10](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=910s) | **Conglomerados como Google: cómo asignar unidades de negocio** | Se explica cómo separar en el análisis el negocio de TPU, GCP y Gemini de Google, y se menciona que Gemini es de las aplicaciones de consumo más usadas. |
+| [16:13](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=973s) | **Equilibrio estable del sector y catalizadores de cambio** | Se debate si el triángulo puede mantenerse en el tiempo y se proponen señales de cambio: un éxito de algún ASIC propio de hyperscalers o una baja en las guías de capex de las big tech. |
+| [18:16](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1096s) | **Training versus inference en la carga de GPUs** | Se analiza qué porcentaje de las GPUs de Nvidia se usa para inference frente a training, y cómo cambia el patrón de carga: el training es predecible y el inference es en ráfagas, ligado a la actividad humana. |
+| [20:20](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1220s) | **Rentabilidad por capa: semis contra aplicaciones** | Se compara el margen bruto de los datacenters de Nvidia, cercano al 75%, con márgenes estimados de las aplicaciones de IA, y se explica que el valor está muy concentrado en semis. |
+| [21:25](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1285s) | **Chips propios y clientes de las startups de hardware** | Se analiza el mercado de chips de IA: los hyperscalers son la mitad de los ingresos de Nvidia, por lo que una startup de chips depende de pocos compradores muy grandes. |
+| [22:30](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1350s) | **Integración vertical en la historia de la tecnología** | Se comparan los ganadores de cada ciclo, como Google en búsqueda, Apple en mobile y Meta en social, según qué tan integrados verticalmente estaban, frente al cloud que sigue fragmentado. |
+| [24:31](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1471s) | **Quiz interactivo sobre empresas de IA** | Se realiza un quiz por puntos sobre empresas del sector, con reglas de rapidez y precisión y un premio para el ganador. |
+| [25:58](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1558s) | **Pirámide del ecosistema dos años después** | Se compara el gráfico actual con el de hace dos años: el ecosistema creció unas cinco veces, pero la forma casi no cambió, y Nvidia capturó la mayor parte del ingreso nuevo. |
+| [28:33](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1713s) | **Usuarios gratuitos y modelos de negocio del consumo** | Se presenta el alto uso gratuito de ChatGPT y Gemini y el debate entre suscripción y publicidad como motor de monetización de estos productos. |
+| [30:04](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1804s) | **Comparación con plataformas de consumo masivo** | Se clasifican las plataformas de consumo en mandatorias, sociales y de nicho, y se pregunta dónde están ChatGPT y Gemini, con la respuesta de que ChatGPT se está acercando a las redes sociales. |
+| [31:39](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1899s) | **Ingreso por usuario: ChatGPT frente a Alphabet y Meta** | Se comparan usuarios y monetización: Alphabet y Meta ganan entre 70 y 100 dólares por usuario al año, mientras que ChatGPT ronda los 10 dólares con unos mil millones de usuarios. |
+| [33:11](https://www.youtube.com/watch?v=LNSvp-9b-J0&t=1991s) | **Publicidad en IA como próximo desbloqueo económico** | Se argumenta que la publicidad basada en intención y login podría tener mejor precio que la publicidad tradicional, con el paralelo con el debate de los ads en mobile hace diez años. |

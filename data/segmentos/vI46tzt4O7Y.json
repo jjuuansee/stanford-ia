@@ -1,0 +1,201 @@
+{
+ "resumen": "La clase introduce el multi-task learning como entrenar una sola red para resolver varias tareas a la vez, definiendo formalmente qué es una tarea y cómo indicarle a la red cuál debe resolver. Después repasa las decisiones de diseño clave (cómo condicionar la red, cómo ponderar las losses, cómo optimizar y qué hacer ante negative transfer) y cierra con un caso de estudio sobre recomendaciones de YouTube.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "multi-task learning",
+  "definición formal de tarea (p(x), p(y|x), loss)",
+  "task descriptor z_i",
+  "condicionamiento de la red en la tarea",
+  "parámetros compartidos vs específicos por tarea",
+  "concatenación vs condicionamiento aditivo",
+  "condicionamiento multiplicativo y multi-head",
+  "ponderación de tareas en la loss",
+  "minimax sobre la tarea de peor loss",
+  "mini-batches de tareas",
+  "negative transfer",
+  "mixture of experts con gating (MMoE)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y notación supervisada",
+   "detalle": "Se presentan los objetivos de la clase y la notación básica de una red neuronal con entradas x, salidas y y parámetros theta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Loss y definición formal de tarea",
+   "detalle": "Se define la loss como negative log likelihood y se formaliza una tarea como la tupla de distribuciones p(x), p(y|x) y su función de loss.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 160,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Tipos de multi-task y estructura compartida",
+   "detalle": "Se muestran ejemplos de multi-task classification, multi-label y tareas que solo cambian la distribución de labels, y se discute qué significa compartir estructura entre tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 352,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Task descriptor z_i",
+   "detalle": "Se explica cómo indicarle a la red qué tarea debe resolver mediante un descriptor, desde un one-hot hasta una descripción en lenguaje natural.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 734,
+   "fin_s": 890
+  },
+  {
+   "inicio": "14:50",
+   "tema": "Objetivo como suma de losses y preguntas sobre datos",
+   "detalle": "Se formula el objetivo como la suma de las losses de todas las tareas y se responde si cada tarea necesita su propio dataset y cómo entra el descriptor en la red.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 890,
+   "fin_s": 1113
+  },
+  {
+   "inicio": "18:33",
+   "tema": "Extremos de compartir parámetros",
+   "detalle": "Se comparan los dos extremos de condicionamiento: redes completamente separadas por tarea y una sola red que comparte casi todo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1113,
+   "fin_s": 1395
+  },
+  {
+   "inicio": "23:15",
+   "tema": "Parámetros compartidos vs específicos y entrenamiento secuencial",
+   "detalle": "Se reescribe el objetivo separando parámetros compartidos y específicos, y se aclara que el entrenamiento puede ser simultáneo o secuencial.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1395,
+   "fin_s": 1613
+  },
+  {
+   "inicio": "26:53",
+   "tema": "Condicionamiento como decisión de sharing",
+   "detalle": "Se plantea que elegir cómo condicionar la red equivale a elegir dónde y cuánto compartir parámetros entre tareas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1613,
+   "fin_s": 1811
+  },
+  {
+   "inicio": "30:11",
+   "tema": "Concatenación vs condicionamiento aditivo",
+   "detalle": "Se demuestra que concatenar z con la entrada es equivalente a sumar representaciones lineales de z y x, a partir de un ejercicio en parejas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1811,
+   "fin_s": 2034
+  },
+  {
+   "inicio": "33:54",
+   "tema": "Multi-head y condicionamiento multiplicativo",
+   "detalle": "Se presentan la arquitectura multi-head y el condicionamiento multiplicativo como una forma más expresiva que generaliza redes e heads independientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2034,
+   "fin_s": 2267
+  },
+  {
+   "inicio": "37:47",
+   "tema": "Descriptores de tarea: lenguaje y embeddings",
+   "detalle": "Se resume que las arquitecturas básicas alcanzan y se discute si el lenguaje da más información que el one-hot y si existen task embeddings tipo word vectors.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2267,
+   "fin_s": 2551
+  },
+  {
+   "inicio": "42:31",
+   "tema": "Ponderación de tareas en la función objetivo",
+   "detalle": "Se discuten criterios para asignar pesos a las tareas: cantidad de datos, magnitud de la loss, importancia relativa o tratar los pesos como hiperparámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2551,
+   "fin_s": 2836
+  },
+  {
+   "inicio": "47:16",
+   "tema": "Minimax sobre la tarea de peor loss",
+   "detalle": "Se propone optimizar siempre la tarea con mayor loss para equilibrar tareas, con utilidad en fairness, y se mencionan sus costos y el DRO.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2836,
+   "fin_s": 3185
+  },
+  {
+   "inicio": "53:05",
+   "tema": "Optimización con mini-batches de tareas",
+   "detalle": "Se describe el proceso de SGD o Adam muestreando tareas y datos por tarea en cada mini-batch para que todas se muestreen uniformemente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3185,
+   "fin_s": 3342
+  },
+  {
+   "inicio": "55:42",
+   "tema": "Negative transfer y cómo diagnosticarlo",
+   "detalle": "Se muestra con CIFAR-100 que el multi-task puede rendir peor que entrenar por separado y se propone compartir menos o usar pre-entrenamiento y soft parameter sharing.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3342,
+   "fin_s": 3687
+  },
+  {
+   "inicio": "1:01:27",
+   "tema": "Compartir poco vs mucho y similitud entre tareas",
+   "detalle": "Se explica que el overfitting indica compartir más y que medir la similitud entre tareas es un problema abierto, con un método basado en gradientes como aproximación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3687,
+   "fin_s": 3847
+  },
+  {
+   "inicio": "1:04:07",
+   "tema": "Recap teórico y cantidad de datos por tarea",
+   "detalle": "Se resumen los conceptos principales de la parte teórica y se responde que multi-task ayuda más cuando hay poco dato por tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3847,
+   "fin_s": 4001
+  },
+  {
+   "inicio": "1:06:41",
+   "tema": "Caso de estudio: recomendaciones de YouTube",
+   "detalle": "Se presenta el pipeline de recomendación de videos con generación de candidatos, ranking y las entradas de usuario y de video.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4001,
+   "fin_s": 4157
+  },
+  {
+   "inicio": "1:09:17",
+   "tema": "Engagement y satisfacción como objetivos",
+   "detalle": "Se describe que el modelo predice clicks, tiempo de visualización, likes y ratings, y que el score final se arma con pesos elegidos a mano.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4157,
+   "fin_s": 4314
+  },
+  {
+   "inicio": "1:11:54",
+   "tema": "Problemas sociales de optimizar engagement",
+   "detalle": "En discusión, se señalan datos faltantes, desbalance, feedback loops y el riesgo de optimizar tiempo de uso sin considerar el bien de los usuarios.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4314,
+   "fin_s": 4405
+  },
+  {
+   "inicio": "1:13:25",
+   "tema": "Arquitectura MMoE y resultados en producción",
+   "detalle": "Se explica la arquitectura multi-gate mixture of experts, con gating softmax por tarea, y se muestran sus mejoras y la especialización de expertos frente al shared bottom.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4405,
+   "fin_s": 4628
+  },
+  {
+   "inicio": "1:17:08",
+   "tema": "Recap final y adelanto de transfer learning",
+   "detalle": "Se resumen las decisiones clave de diseño en multi-task (conditioning, pesos y grado de sharing) y se anuncia que la próxima clase cubre transfer learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4628,
+   "fin_s": 4658
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,98 @@
+{
+ "resumen": "La clase explica cómo entrenar redes neuronales sobre grafos (GNNs) después de definir las capas de message-passing: qué cabezas de predicción usar (nodo, enlace o grafo), cómo agregar embeddings a nivel grafo (mean, max, sum y pooling jerárquico como DiffPool), y de dónde salen las etiquetas (supervisadas o autosupervisadas). Cierra con las funciones de pérdida (cross-entropy, MSE, max-margin) y las métricas de evaluación (accuracy, precision, recall, F1 y ROC AUC).",
+ "temas": [
+  "Grafos y GNNs",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "GNN training pipeline",
+  "prediction head",
+  "node embeddings",
+  "edge-level prediction",
+  "graph-level pooling",
+  "DiffPool",
+  "aprendizaje autosupervisado",
+  "cross-entropy",
+  "mean squared error",
+  "accuracy y clases desbalanceadas",
+  "precision, recall y F1",
+  "ROC AUC"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Contexto y pipeline de entrenamiento de GNNs",
+   "detalle": "Se recuerda lo visto (augmentación de features y de grafo) y se plantea qué falta: cómo pasar de embeddings a predicciones y pérdidas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Prediction heads para nodos, aristas y grafos",
+   "detalle": "Se explica cómo una capa lineal sobre embeddings de nodo produce k-way predictions, y cómo predecir sobre pares de nodos con concatenación o producto punto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 126,
+   "fin_s": 567
+  },
+  {
+   "inicio": "09:27",
+   "tema": "Pooling global y pooling jerárquico",
+   "detalle": "Se comparan mean, max y sum pooling, se muestra con un ejemplo por qué el pooling global pierde información, y se introduce el pooling jerárquico basado en comunidades y DiffPool.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 567,
+   "fin_s": 1066
+  },
+  {
+   "inicio": "17:46",
+   "tema": "Etiquetas supervisadas vs. autosupervisadas",
+   "detalle": "Se distingue entre etiquetas externas (fraude, toxicidad) y señales internas del propio grafo (clustering coefficient, link prediction), y se recomienda reducir tareas a node, edge o graph labeling.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1066,
+   "fin_s": 1446
+  },
+  {
+   "inicio": "24:06",
+   "tema": "Funciones de pérdida: cross-entropy, MSE y max-margin",
+   "detalle": "Se explica cross-entropy con one-hot labels y softmax para clasificación, MSE para regresión, y losses de ranking como max-margin cuando importa el orden.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1446,
+   "fin_s": 1891
+  },
+  {
+   "inicio": "31:31",
+   "tema": "Métricas de regresión y accuracy",
+   "detalle": "Se presentan RMSE y MAE para regresión, y se advierte que la accuracy engaña cuando las clases están desbalanceadas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1891,
+   "fin_s": 2050
+  },
+  {
+   "inicio": "34:10",
+   "tema": "Matriz de confusión, precision, recall y F1",
+   "detalle": "Se definen verdaderos y falsos positivos y negativos, precision y recall a partir de la matriz, y F1 como media armónica de ambos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2050,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Curva ROC y ROC AUC",
+   "detalle": "Se explica la curva TPR vs. FPR, que un clasificador aleatorio da 0.5 y uno perfecto da 1, y que el AUC equivale a la probabilidad de que un positivo tenga score mayor que un negativo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2207,
+   "fin_s": 2368
+  },
+  {
+   "inicio": "39:28",
+   "tema": "Cierre y adelanto de la próxima clase",
+   "detalle": "Se resume el pipeline de entrenamiento y se anuncia que la próxima clase tratará cómo armar training, splits de train/test y datasets.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2368,
+   "fin_s": 2419
+  }
+ ],
+ "modelo": "haiku"
+}

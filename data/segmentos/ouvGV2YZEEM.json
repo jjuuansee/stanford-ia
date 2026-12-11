@@ -1,0 +1,137 @@
+{
+ "resumen": "El video es una charla sobre la práctica empírica de machine learning: cómo elegir hiperparámetros sin tocar el test set, usando un validation set. Lo ilustra con un ejemplo de reconocimiento de entidades nombradas (NER), donde se itera sobre features hasta bajar el error de 70% a 4%. Cierra con buenas prácticas como empezar simple, loguear todo, repetir experimentos con distintas seeds y reportar más de una métrica.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "hiperparámetros",
+  "validation set",
+  "test set",
+  "overfitting",
+  "feature extractor",
+  "feature templates",
+  "sparse feature vector",
+  "error analysis",
+  "sanity check",
+  "learning rate y batch size",
+  "random seeds",
+  "data hygiene"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Decisiones de diseño e hiperparámetros",
+   "detalle": "Se repasan las tres decisiones de diseño de un algoritmo de ML (hipótesis, objetivo y optimización) y el amplio espacio de hiperparámetros que implican.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Por qué no elegir hiperparámetros con train o test",
+   "detalle": "Se explica que minimizar el training error o el test error para elegir hiperparámetros es un mal criterio, porque el primero lleva a overfitting y el segundo contamina el test set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 134,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Validation set para optimizar hiperparámetros",
+   "detalle": "Se propone separar un validation set del training set para entrenar con cada configuración y elegir la que minimiza el error de validación, dejando el test set aislado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 195,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Ciclo típico de desarrollo de un modelo",
+   "detalle": "Se describe el flujo de trabajo: dividir los datos, mirar train y validation para entender el problema, iterar sobre el modelo con chequeos de error y predicciones, y recién al final evaluar el test set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 260,
+   "fin_s": 358
+  },
+  {
+   "inicio": "05:58",
+   "tema": "Presentación del problema de NER y su código",
+   "detalle": "Se presenta la tarea de detectar si una entidad es una persona usando contexto izquierdo y derecho, y se recorre el archivo ner.py con los datos de entrenamiento y validación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 358,
+   "fin_s": 484
+  },
+  {
+   "inicio": "08:04",
+   "tema": "Feature extractor vacío y feature de identidad",
+   "detalle": "Se parte de un feature extractor sin features (72% de error) y se agrega una feature binaria por identidad de la entidad, bajando el error a 19%.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 484,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Análisis de errores y pesos de las features",
+   "detalle": "Se usan los pesos y el archivo de error analysis para entender por qué el modelo falla con entidades nunca vistas en entrenamiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 639,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Features de contexto izquierdo y derecho",
+   "detalle": "Se agregan feature templates con la palabra de la izquierda y la de la derecha, bajando el error a 11% y validando con los pesos que tienen sentido lingüístico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 800,
+   "fin_s": 929
+  },
+  {
+   "inicio": "15:29",
+   "tema": "Features de palabras, prefijos y sufijos",
+   "detalle": "Se descompone la entidad en palabras contenidas, prefijos y sufijos de cuatro caracteres para generalizar a entidades no vistas, llegando a 4% de error en validación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 929,
+   "fin_s": 1056
+  },
+  {
+   "inicio": "17:36",
+   "tema": "Evaluación final en el test set",
+   "detalle": "Se lee el test set y se evalúa el predictor una sola vez; el resultado queda levemente mejor que en validación, con 4% de error.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1056,
+   "fin_s": 1121
+  },
+  {
+   "inicio": "18:41",
+   "tema": "Empezar simple y sanity check de overfitting",
+   "detalle": "Se recomienda arrancar con un modelo baseline y datos chicos, y verificar que el pipeline funciona intentando sobreajustar unos pocos ejemplos hasta llevar el training error a cero.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1121,
+   "fin_s": 1211
+  },
+  {
+   "inicio": "20:11",
+   "tema": "Logging y organización de experimentos",
+   "detalle": "Se aconseja registrar métricas, hiperparámetros, estadísticas del dataset y predicciones, y guardar cada corrida en su propia carpeta para poder reconstruir qué se hizo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1211,
+   "fin_s": 1308
+  },
+  {
+   "inicio": "21:48",
+   "tema": "Reporte con múltiples seeds y métricas",
+   "detalle": "Se recomienda repetir los experimentos con distintas random seeds, reportar media y desvío, y mirar más de una métrica, incluyendo errores por subpoblaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1308,
+   "fin_s": 1368
+  },
+  {
+   "inicio": "22:48",
+   "tema": "Resumen de buenas prácticas y cierre",
+   "detalle": "Se resumen la higiene de datos, separar y no mirar el test set, empezar simple y practicar experimentos para desarrollar intuición sobre qué hiperparámetros importan.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1368,
+   "fin_s": 1430
+  }
+ ],
+ "modelo": "haiku"
+}

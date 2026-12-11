@@ -1,0 +1,152 @@
+{
+ "resumen": "Clase final sobre model-based RL y primera parte de multitask RL. Primero se ve cómo usar un modelo aprendido para generar datos sintéticos con rollouts cortos, y cuándo conviene el enfoque. Luego se presenta el aprendizaje multitarea: condicionar la policy en un identificador de tarea, multitask imitation learning y hindsight relabeling para compartir datos entre tareas.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Model-based RL",
+  "Synthetic data generation",
+  "Short rollouts",
+  "Planning vs. policy learning",
+  "Multitask RL",
+  "Task identifier",
+  "Goal-conditioned RL",
+  "Multitask imitation learning",
+  "Stratified mini-batch",
+  "Hindsight relabeling",
+  "Off-policy",
+  "Replay buffer"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de model-based RL y planning",
+   "detalle": "Se recapitula el uso de un modelo aprendido para planning, sus ventajas y su costo de cómputo en test time para horizontes cortos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Datos sintéticos desde un modelo aprendido",
+   "detalle": "Se plantea usar el modelo como simulador para aumentar el dataset, con rollouts cortos desde cualquier estado del buffer real.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 197,
+   "fin_s": 459
+  },
+  {
+   "inicio": "07:39",
+   "tema": "Algoritmo de model-based RL con rollouts cortos",
+   "detalle": "Se detalla el loop: recolectar datos reales, actualizar el modelo, generar datos sintéticos y actualizar la policy con ambos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 459,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Preguntas: convergencia, rewards, cómputo y estabilidad",
+   "detalle": "Se responden dudas sobre cómo se obtienen rewards, el trade-off de cómputo por datos reales y la compatibilidad con algoritmos on-policy y off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 600,
+   "fin_s": 980
+  },
+  {
+   "inicio": "16:20",
+   "tema": "Cuándo conviene model-based RL",
+   "detalle": "Se discuten las ventajas (eficiencia de datos, uso de datos sin reward, transferencia entre tareas) y desventajas (desajuste de objetivo, hiperparámetros extra, modelos difíciles).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 980,
+   "fin_s": 1297
+  },
+  {
+   "inicio": "21:37",
+   "tema": "Modelo vs. policy: qué es más difícil",
+   "detalle": "Con ejemplos de laberinto y verter agua se muestra que la dificultad relativa depende del dominio, y cómo le fue al enfoque en robótica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1297,
+   "fin_s": 1487
+  },
+  {
+   "inicio": "24:47",
+   "tema": "Otros modelos: inverso, multistep y sin acciones",
+   "detalle": "Se mencionan otros objetos aprendibles como modelos inversos, predicción de futuros sin acciones e interpolación entre estados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1487,
+   "fin_s": 1641
+  },
+  {
+   "inicio": "27:21",
+   "tema": "Multitask RL: motivación",
+   "detalle": "Se introduce la idea de una policy generalista condicionada en la tarea y por qué entrenar multitarea mejora la eficiencia de datos y la performance.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1641,
+   "fin_s": 1921
+  },
+  {
+   "inicio": "32:01",
+   "tema": "Qué es una tarea: MDPs y ejemplos",
+   "detalle": "Se define cada tarea como un MDP distinto y se ven ejemplos como recomendación personalizada, animación de personajes y distintos brazos robóticos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1921,
+   "fin_s": 2236
+  },
+  {
+   "inicio": "37:16",
+   "tema": "Task identifiers y MDP agregado",
+   "detalle": "Se muestra que el identificador de tarea puede incluirse en el estado para formar un único MDP, incluyendo el caso de goal-conditioned RL.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2236,
+   "fin_s": 2686
+  },
+  {
+   "inicio": "44:46",
+   "tema": "Multitask imitation learning y mini-batches estratificados",
+   "detalle": "Se plantea minimizar la loss de behavior cloning promediada sobre tareas, con mini-batches estratificados y normalización por tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2686,
+   "fin_s": 2908
+  },
+  {
+   "inicio": "48:28",
+   "tema": "Arquitecturas multimodales para task descriptors",
+   "detalle": "Se revisan ejemplos con encoders de lenguaje y video, y policies modernas basadas en transformers para robótica.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2908,
+   "fin_s": 3161
+  },
+  {
+   "inicio": "52:41",
+   "tema": "Ejemplos robóticos y preguntas sobre jerarquía",
+   "detalle": "Se muestran robots con prompts de lenguaje a distintos niveles de abstracción y se discute una policy única versus una por tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3161,
+   "fin_s": 3447
+  },
+  {
+   "inicio": "57:27",
+   "tema": "Multitask RL y compartir datos entre tareas",
+   "detalle": "Se explica condicionar Q y policy en la tarea, y la idea de reutilizar experiencia de una tarea para otra relabeleando rewards, con el ejemplo del hockey.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3447,
+   "fin_s": 3641
+  },
+  {
+   "inicio": "1:00:41",
+   "tema": "Algoritmo de hindsight relabeling",
+   "detalle": "Se presenta el algoritmo de recolectar datos, relabelear con el reward de otra tarea y actualizar la policy, junto con heurísticas para elegir tareas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3641,
+   "fin_s": 3901
+  },
+  {
+   "inicio": "1:05:01",
+   "tema": "Condiciones para aplicar relabeling",
+   "detalle": "Se discute que se necesitan dynamics compartidas, espacios de estado y acción comunes, función de reward conocida y un algoritmo off-policy, cerrando con el caso goal-conditioned.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3901,
+   "fin_s": 4230
+  }
+ ],
+ "modelo": "sonnet"
+}

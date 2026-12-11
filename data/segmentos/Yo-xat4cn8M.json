@@ -1,0 +1,135 @@
+{
+ "resumen": "La clase introduce los modelos basados en variables, en particular los factor graphs y los problemas de satisfacción de restricciones (CSP), usando como ejemplos el coloreo de mapas y la asignación de esculturas y eventos. Después presenta algoritmos de inferencia como backtracking search, forward checking, heurísticas de ordenamiento y arc consistency (AC-3), y cierra con técnicas de modelado como la reducción de restricciones n-arias a binarias.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Factor graph (variables, dominios, factores)",
+  "CSP (problema de satisfacción de restricciones)",
+  "Asignación consistente (peso igual a 1)",
+  "Scope y aridad de un factor",
+  "Backtracking search",
+  "Forward checking",
+  "Heurística de variable más restringida (MRV)",
+  "Heurística de valor menos restringido",
+  "Arc consistency y AC-3",
+  "Variables auxiliares para restricciones n-arias"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación y plan de las clases sobre modelos por variables",
+   "detalle": "Se motiva con un ejemplo de elegir países con restricciones y se explica el cronograma de las clases de CSP y redes bayesianas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Repaso de modelos basados en estados",
+   "detalle": "Se resumen search problems, MDPs y juegos, sus algoritmos de inferencia y aprendizaje, y el concepto de estado como resumen suficiente del pasado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 101,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Coloreo de Australia: estados versus variables",
+   "detalle": "Se muestra que el problema de colorear el mapa no depende del orden y se plantea primero como búsqueda sobre asignaciones parciales.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 322,
+   "fin_s": 758
+  },
+  {
+   "inicio": "12:38",
+   "tema": "Factor graphs: ejemplo de tres personas y variables",
+   "detalle": "Se modela un caso con tres personas que eligen rojo o azul con preferencias y restricciones, definiendo variables, dominios y asignaciones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 758,
+   "fin_s": 1016
+  },
+  {
+   "inicio": "16:56",
+   "tema": "Factores, scope y aridad",
+   "detalle": "Se definen los factores como funciones no negativas con indicadores, su scope, su aridad y la diferencia entre factores unarios y binarios.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1016,
+   "fin_s": 1629
+  },
+  {
+   "inicio": "27:09",
+   "tema": "Peso de una asignación y objetivo de maximización",
+   "detalle": "Se define el peso de una asignación como producto de sus factores y se explica que el objetivo es maximizar ese peso, con ejemplos de 0 y 1 en coloreo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1629,
+   "fin_s": 1915
+  },
+  {
+   "inicio": "31:55",
+   "tema": "CSPs y asignaciones consistentes",
+   "detalle": "Se define el CSP como factor graph con restricciones 0/1, donde una asignación es consistente si todas las restricciones se cumplen.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1915,
+   "fin_s": 2202
+  },
+  {
+   "inicio": "36:42",
+   "tema": "Backtracking search y forward checking",
+   "detalle": "Se presenta el pseudocódigo de backtracking con factores dependientes y se explica forward checking para reducir los dominios de los vecinos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2202,
+   "fin_s": 2798
+  },
+  {
+   "inicio": "46:38",
+   "tema": "Heurísticas de variable y valor",
+   "detalle": "Se justifica elegir la variable con menos valores consistentes para fallar temprano y el valor menos restrictivo para dejar opciones a los demás, con ejemplos en el mapa.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2798,
+   "fin_s": 3175
+  },
+  {
+   "inicio": "52:55",
+   "tema": "Arc consistency y el algoritmo AC-3",
+   "detalle": "Se define arc consistency para podar dominios usando las restricciones, se muestra AC-3 con un ejemplo y se analiza su complejidad y sus límites.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3175,
+   "fin_s": 3908
+  },
+  {
+   "inicio": "1:05:08",
+   "tema": "Resumen de inferencia y transición al modelado",
+   "detalle": "Se resumen las heurísticas y el uso de forward checking y AC-3 antes de pasar a ejemplos de modelado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3908,
+   "fin_s": 4033
+  },
+  {
+   "inicio": "1:07:13",
+   "tema": "Modelado: esculturas en salas",
+   "detalle": "Se formula como CSP la ubicación de tres esculturas en dos salas con restricciones de separación, igualdad y capacidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4033,
+   "fin_s": 4252
+  },
+  {
+   "inicio": "1:10:52",
+   "tema": "Modelado de calendarización de eventos",
+   "detalle": "Se comparan dos formulaciones de calendarización, con eventos o con slots como variables, y se discute cuál conviene según la cantidad de eventos y de slots.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4252,
+   "fin_s": 4726
+  },
+  {
+   "inicio": "1:18:46",
+   "tema": "Reducción de restricciones n-arias a binarias",
+   "detalle": "Se muestra cómo convertir una restricción n-aria (como un or) en binarias usando variables auxiliares y restricciones de consistencia.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4726,
+   "fin_s": 4877
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

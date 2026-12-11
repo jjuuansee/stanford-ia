@@ -1,0 +1,105 @@
+{
+ "resumen": "La clase presenta los grafos de Kronecker como un modelo generativo de grafos basado en recursión y autosimilaridad, que construye redes grandes a partir de una matriz iniciadora pequeña. Luego lo extiende a una versión estocástica y muestra cómo muestrearlo rápido con el método de ball-dropping, con pocos parámetros que reproducen propiedades de redes reales. Cierra con un resumen de los modelos clásicos de grafos y un adelanto sobre modelos generativos profundos para redes.",
+ "temas": [
+  "Grafos y GNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Producto de Kronecker",
+  "Matriz de adyacencia",
+  "Autosimilaridad",
+  "Matriz iniciadora (initiator)",
+  "Grafo de Kronecker estocástico",
+  "Ball-dropping (descenso recursivo de aristas)",
+  "Coste O(n²) de muestrear aristas",
+  "Distribución de grados",
+  "Coeficiente de clustering",
+  "Longitud de caminos más cortos",
+  "Modelo Erdős-Rényi",
+  "Modelo small-world"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: generación recursiva y autosimilaridad",
+   "detalle": "Se plantea generar redes autosimilares a partir de bloques pequeños que se expanden recursivamente para imitar comunidades.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 72
+  },
+  {
+   "inicio": "01:12",
+   "tema": "Producto de Kronecker para matrices de adyacencia",
+   "detalle": "Se muestra cómo aplicar el producto de Kronecker a una matriz K1 para obtener matrices de mayor tamaño con estructura autosimilar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 72,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Definición del producto de Kronecker de matrices",
+   "detalle": "Se explica que cada entrada de A multiplica a una copia completa de B, y que el tamaño resultante es el producto de los tamaños.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 166,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "Grafos de Kronecker deterministas e iniciadores",
+   "detalle": "Se define el grafo de Kronecker como la k-ésima potencia de Kronecker de una matriz iniciadora, con ejemplos de iniciadores de cuatro nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 293,
+   "fin_s": 424
+  },
+  {
+   "inicio": "07:04",
+   "tema": "Versión estocástica con matrices de probabilidad",
+   "detalle": "Las entradas de la matriz iniciadora pasan a ser probabilidades de arista, y el grafo final se obtiene muestreando aristas según esas probabilidades.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 424,
+   "fin_s": 581
+  },
+  {
+   "inicio": "09:41",
+   "tema": "Costo de muestrear todas las celdas",
+   "detalle": "Se señala que muestrear celda por celda requiere n² lanzamientos, inviable para redes de millones o miles de millones de nodos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 581,
+   "fin_s": 611
+  },
+  {
+   "inicio": "10:11",
+   "tema": "Ball-dropping: muestreo rápido por descenso recursivo",
+   "detalle": "Se describe cómo elegir recursivamente un cuadrante con probabilidad proporcional a sus valores hasta llegar a una celda, ignorando colisiones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 611,
+   "fin_s": 830
+  },
+  {
+   "inicio": "13:50",
+   "tema": "Ajuste a redes reales con cuatro parámetros",
+   "detalle": "Se comparan grado, clustering, diámetro y distribución de caminos entre el grafo de Kronecker y una red social real de unos 75.000 nodos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 830,
+   "fin_s": 929
+  },
+  {
+   "inicio": "15:29",
+   "tema": "Resumen de modelos clásicos de grafos",
+   "detalle": "Se repasan métricas como grado, clustering y componente gigante, y los modelos Erdős-Rényi y small-world, junto con Kronecker.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 929,
+   "fin_s": 1024
+  },
+  {
+   "inicio": "17:04",
+   "tema": "Adelanto: modelos generativos profundos para grafos",
+   "detalle": "Se anuncia la próxima clase, donde los grafos se generarán con modelos de machine learning entrenados con datos crudos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1024,
+   "fin_s": 1083
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

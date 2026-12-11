@@ -1,0 +1,170 @@
+{
+ "resumen": "La charla analiza cómo auditar y evaluar sistemas de IA antes y durante su despliegue, sobre todo en salud, donde el rendimiento agregado puede ocultar sesgos y errores de etiquetado. Presenta herramientas para auditar datasets (Data Shapley), interpretar modelos a nivel de neuronas y explicar errores en lenguaje natural mediante conceptos.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "IA aplicada (salud, ciencia, robótica)",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "AUC y métricas agregadas",
+  "Caída de rendimiento al desplegar (distribution shift)",
+  "Errores de etiquetado en datos de test",
+  "Auditoría de datasets",
+  "Data Shapley",
+  "Leave-one-out e influencia de datos",
+  "Neuron Shapley",
+  "Neuronas críticas y ablation",
+  "Correlaciones espurias",
+  "Explicaciones conceptuales contrafactuales",
+  "Vectores de concepto en el espacio de embeddings",
+  "CLIP y modelos multimodales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: IA responsable y despliegue en salud",
+   "detalle": "Se presenta el objetivo de la charla y ejemplos de IA en salud: análisis de ecografías cardíacas, telemedicina y diseño de ensayos clínicos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Caso dermatología: caída de AUC en pacientes de Stanford",
+   "detalle": "Tres algoritmos comerciales con AUC mayor a 0.9 en papers caen a cerca de 0.6 al probarlos con pacientes reales, y se analizan las causas posibles.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 227,
+   "fin_s": 692
+  },
+  {
+   "inicio": "11:32",
+   "tema": "Sesgos en algoritmos aprobados por FDA",
+   "detalle": "Revisión de más de 100 algoritmos médicos aprobados por la FDA, la mayoría evaluados en un solo lugar y de forma retrospectiva.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 692,
+   "fin_s": 879
+  },
+  {
+   "inicio": "14:39",
+   "tema": "Sesgos en modelos de lenguaje tipo GPT",
+   "detalle": "Se muestra cómo GPT genera contenido violento al completar frases sobre musulmanes, y que el sesgo es sistemático en las pruebas realizadas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 879,
+   "fin_s": 1064
+  },
+  {
+   "inicio": "17:44",
+   "tema": "Desafío de evaluar y monitorear IA en la práctica",
+   "detalle": "El foco pasa de entrenar modelos a probarlos y monitorearlos en uso real, y se anuncia el plan de la charla: datos y modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1064,
+   "fin_s": 1191
+  },
+  {
+   "inicio": "19:51",
+   "tema": "Auditoría de datasets de dermatología: públicos vs. privados",
+   "detalle": "Relevamiento de los datasets usados en papers de dermatología IA, con la mayoría entrenados sobre datasets pequeños y privados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1191,
+   "fin_s": 1407
+  },
+  {
+   "inicio": "23:27",
+   "tema": "Definición de auditoría de datos y limitaciones de leave-one-out",
+   "detalle": "Se propone atribuir el rendimiento del modelo a fuentes y puntos de datos, y se explica por qué quitar un solo dato da señales ruidosas en datasets grandes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1407,
+   "fin_s": 1626
+  },
+  {
+   "inicio": "27:06",
+   "tema": "Data Shapley: promedio del impacto en subconjuntos aleatorios",
+   "detalle": "Data Shapley promedia el efecto de agregar o quitar un dato en muchos subconjuntos aleatorios, lo que mejora la robustez estadística de la medición.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1626,
+   "fin_s": 1724
+  },
+  {
+   "inicio": "28:44",
+   "tema": "Aplicaciones de Data Shapley: ruido, etiquetas erróneas y diversidad",
+   "detalle": "Los puntos con score negativo resultan ser mal anotados (en rayos X, cerca de 60% según radiólogos), y repesar los datos mejora el modelo sin recolectar datos nuevos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1724,
+   "fin_s": 2004
+  },
+  {
+   "inicio": "33:24",
+   "tema": "Desafíos abiertos: cómputo y base estadística de Data Shapley",
+   "detalle": "Se discuten el alto costo de calcular los scores en datasets grandes, las aproximaciones analíticas y la versión estadística que trata el score como variable aleatoria.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2004,
+   "fin_s": 2131
+  },
+  {
+   "inicio": "35:31",
+   "tema": "Auditoría de modelos: neuron Shapley y neuronas críticas",
+   "detalle": "Se aplica la lógica de Shapley a neuronas individuales y se observa que muy pocas (unas 15 a 20) son responsables de las predicciones, sin necesidad de reentrenar.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2131,
+   "fin_s": 2313
+  },
+  {
+   "inicio": "38:33",
+   "tema": "Qué detectan las neuronas críticas en las imágenes",
+   "detalle": "Se visualizan activaciones máximas de neuronas clave en un clasificador de volcanes, que detectan humo y montañas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2313,
+   "fin_s": 2562
+  },
+  {
+   "inicio": "42:42",
+   "tema": "Ubicación de neuronas y correlaciones espurias",
+   "detalle": "Las neuronas críticas suelen estar en capas intermedias, y un ejemplo con mancuernas muestra un atajo: el modelo detecta brazos en vez de la forma del objeto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2562,
+   "fin_s": 2781
+  },
+  {
+   "inicio": "46:21",
+   "tema": "Edición del modelo para reducir sesgos raciales",
+   "detalle": "Al anular las neuronas responsables de la disparidad en reconocimiento facial, sube la precisión en subgrupos minoritarios manteniendo la precisión general.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2781,
+   "fin_s": 2811
+  },
+  {
+   "inicio": "46:51",
+   "tema": "Explicaciones conceptuales en lenguaje natural de errores",
+   "detalle": "Un explicador envuelve al clasificador y, usando una biblioteca de conceptos, dice qué cambio mínimo (color de piel, blur, zoom, pelo) habría corregido el error.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2811,
+   "fin_s": 3086
+  },
+  {
+   "inicio": "51:26",
+   "tema": "Cierre: conclusiones y recursos",
+   "detalle": "Se resume que el desafío está en evaluar y monitorear los modelos, y se comparten papers y código disponibles en la web del grupo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3086,
+   "fin_s": 3207
+  },
+  {
+   "inicio": "53:27",
+   "tema": "Preguntas: neuronas en LLMs y origen de conceptos",
+   "detalle": "Se responde que el análisis de neuronas se aplicó sobre todo a modelos de visión, que su aplicación a LLMs está en curso, y cómo se obtienen los conceptos a partir de pocos ejemplos anotados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3207,
+   "fin_s": 3330
+  },
+  {
+   "inicio": "55:30",
+   "tema": "Preguntas: aprendizaje supervisado de conceptos y CLIP",
+   "detalle": "Se mencionan ACE para descubrir conceptos y el uso de modelos multimodales como CLIP para ubicar conceptos visuales a partir del texto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3330,
+   "fin_s": 3446
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

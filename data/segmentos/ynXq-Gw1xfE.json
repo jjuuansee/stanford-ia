@@ -1,0 +1,143 @@
+{
+ "resumen": "La clase compara best subset selection con los métodos stepwise para elegir predictores en regresión lineal. Explica por qué buscar entre todos los modelos no escala y puede sobreajustar, y cómo forward stepwise recorre solo una parte del espacio de modelos. Cierra con un ejemplo de datos de crédito que muestra por qué el mejor RSS en entrenamiento no siempre da el mejor modelo en test.",
+ "temas": [
+  "Fundamentos de ML",
+  "Teoría del aprendizaje",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "best subset selection",
+  "forward stepwise selection",
+  "backward stepwise selection",
+  "RSS",
+  "deviance",
+  "sobreajuste (overfitting)",
+  "varianza",
+  "modelos anidados",
+  "correlación entre predictores",
+  "AIC, BIC y validación cruzada"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Deviance como generalización del RSS",
+   "detalle": "Se explica que para otros modelos se usa la deviance (-2 por el log-likelihood), que en mínimos cuadrados equivale al RSS.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Cantidad de submodelos: 2^p",
+   "detalle": "Con p predictores hay 2^p submodelos posibles, por ejemplo 2^10 puntos grises en la figura de crédito.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 31,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Límites computacionales de best subset",
+   "detalle": "Con 40 predictores son alrededor de un billón de modelos, y los paquetes suelen cortar cerca de 30 o 40 porque no pueden evaluarlos todos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 63,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Sobreajuste al revisar demasiados modelos",
+   "detalle": "Al mirar tantos modelos es fácil elegir uno que luce bien en los datos de entrenamiento por azar y no generaliza a un test set.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 128,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Stepwise: menos modelos, menos varianza",
+   "detalle": "Stepwise evalúa del orden de p² modelos, y explorar un subconjunto puede ser mejor que buscar el óptimo exacto porque reduce la varianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 159,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Cuándo conviene best subset",
+   "detalle": "Se sugiere usar best subset solo con un puñado de predictores, quizás no más de 10 o 20.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 222,
+   "fin_s": 252
+  },
+  {
+   "inicio": "04:12",
+   "tema": "Forward y backward: punto de partida",
+   "detalle": "Forward arranca con un modelo sin predictores (solo intercepto) y backward con todos los predictores, y ambos son parecidos salvo ese punto de partida.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 252,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Algoritmo de forward stepwise",
+   "detalle": "En cada paso se agrega al modelo anterior el predictor que más mejora el ajuste, partiendo del modelo nulo M0 hasta llegar a Mp.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 284,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Modelos anidados y criterios de elección",
+   "detalle": "Los modelos generados son anidados, y como RSS y R² no sirven para comparar tamaños distintos, se elige con validación cruzada, AIC o BIC.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 380,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Ventaja computacional: p² contra 2^p",
+   "detalle": "Forward evalúa p + (p-1) + ... modelos, que es mucho menos que los 2^p de best subset.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 445,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Curvas de RSS: stepwise frente a best subset",
+   "detalle": "Las dos curvas coinciden en el modelo nulo y en el modelo completo, pero la de stepwise queda por encima en los tamaños intermedios.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 509,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Stepwise no garantiza el mejor modelo",
+   "detalle": "El mejor modelo de k predictores puede no contener al mejor de k-1, y forward no puede capturar esa combinación.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 573,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Ejemplo con datos de crédito",
+   "detalle": "Hasta M3 ambos métodos eligen las mismas variables, pero en M4 best subset elige cards, income, student y limit, mientras forward conserva rating.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 638,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Entrenamiento no garantiza buen test",
+   "detalle": "Un modelo con menor RSS en entrenamiento puede rendir peor en datos de test independientes, que son los que realmente importan.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 702,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Correlación entre predictores como causa",
+   "detalle": "Si los predictores no estuvieran correlacionados, ambos métodos elegirían las mismas variables, pero la correlación típica entre features genera la diferencia.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 732,
+   "fin_s": 747
+  }
+ ],
+ "modelo": "haiku"
+}

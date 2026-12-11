@@ -1,0 +1,152 @@
+{
+ "resumen": "Segunda clase de CS234 (Stanford, invierno 2019) sobre cómo tomar decisiones cuando se conoce el modelo del mundo. Se parte de procesos de Markov y procesos de recompensa de Markov, se evalúan políticas por simulación, análisis matricial y programación dinámica, y se llega a los Markov Decision Processes con control óptimo mediante policy iteration y value iteration, cerrando con la propiedad de contracción del operador de Bellman.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Política (mapeo de estados a acciones)",
+  "Propiedad de Markov",
+  "Matriz de transición",
+  "Retorno descontado y factor de descuento",
+  "Ecuación de Bellman",
+  "Evaluación de políticas",
+  "Función Q (valor estado-acción)",
+  "Policy iteration",
+  "Value iteration",
+  "Operador de Bellman como contracción",
+  "Política óptima determinista y estacionaria"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de modelo, valor y política",
+   "detalle": "Se recuerdan los conceptos de modelo, función de valor y política, y la idea de planificación con retrasos en las consecuencias.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Objetivo: planificación con modelo conocido",
+   "detalle": "Se plantea que la clase trata de decidir qué hacer cuando se conoce el modelo del mundo, sin aprendizaje, y se introduce el paso de Markov Process a Markov Decision Process.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 98,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Propiedad de Markov y estado suficiente",
+   "detalle": "Se explica que el estado es un estadístico suficiente del historial, de modo que el futuro es independiente del pasado dado el presente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 191,
+   "fin_s": 326
+  },
+  {
+   "inicio": "05:26",
+   "tema": "Cadenas de Markov y matriz de transición",
+   "detalle": "Se define un proceso de Markov sin acciones ni recompensas y se usa el ejemplo del Mars Rover para leer y multiplicar la matriz de transición.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 326,
+   "fin_s": 770
+  },
+  {
+   "inicio": "12:50",
+   "tema": "Procesos de recompensa de Markov y retorno",
+   "detalle": "Se agregan recompensas y factor de descuento, se define el horizonte y el retorno descontado, y se discute la intuición del factor gamma.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 770,
+   "fin_s": 1217
+  },
+  {
+   "inicio": "20:17",
+   "tema": "Estimación del valor por simulación",
+   "detalle": "Se muestra cómo estimar la función de valor haciendo rollouts y promediando retornos, con error del orden de 1/raíz(N), sin usar la estructura de Markov.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1217,
+   "fin_s": 1342
+  },
+  {
+   "inicio": "22:22",
+   "tema": "Descomposición de Bellman y solución analítica",
+   "detalle": "Se aprovecha la propiedad de Markov para escribir V = R + gamma P V y resolverlo en forma matricial con la inversa, discutiendo su costo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1342,
+   "fin_s": 1635
+  },
+  {
+   "inicio": "27:15",
+   "tema": "Evaluación iterativa por programación dinámica",
+   "detalle": "Se presenta el algoritmo iterativo con backups de Bellman desde V = 0, con costo |S|^2 por iteración, y se hace un ejercicio de backup en el Mars Rover.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1635,
+   "fin_s": 1730
+  },
+  {
+   "inicio": "28:50",
+   "tema": "Markov Decision Process: acciones y dinámica",
+   "detalle": "Se define el MDP como tupla con dinámica y recompensa dependientes de la acción, se justifica la estocasticidad del modelo y se separan políticas deterministas y estocásticas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1730,
+   "fin_s": 1863
+  },
+  {
+   "inicio": "31:03",
+   "tema": "Políticas en el Mars Rover MDP y MRP inducido",
+   "detalle": "Se muestran las matrices de transición para las acciones a1 y a2, y que una política fija induce un proceso de recompensa de Markov, lo que permite reutilizar las técnicas de evaluación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1863,
+   "fin_s": 2124
+  },
+  {
+   "inicio": "35:24",
+   "tema": "Ejercicio de backup de Bellman en el Mars Rover",
+   "detalle": "Se resuelve con el grupo el valor de la política con gamma 0 y luego un backup de V_2 en el estado s6, mostrando cómo la información de la recompensa en s7 se propaga hacia atrás.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2124,
+   "fin_s": 2542
+  },
+  {
+   "inicio": "42:22",
+   "tema": "Control óptimo y cantidad de políticas",
+   "detalle": "Se pasa de evaluar políticas a buscar la óptima, se establece que existe una función de valor óptima única y que la política óptima es determinista y estacionaria, y se cuentan las políticas como A elevado a S.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2542,
+   "fin_s": 2956
+  },
+  {
+   "inicio": "49:16",
+   "tema": "Policy iteration: evaluación y mejora de política",
+   "detalle": "Se describe policy iteration como ciclo de evaluar la política actual y mejorarla con argmax sobre la función Q, comparándolo con la enumeración exhaustiva.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2956,
+   "fin_s": 3343
+  },
+  {
+   "inicio": "55:43",
+   "tema": "Mejora monotónica y convergencia de policy iteration",
+   "detalle": "Se demuestra que la nueva política es al menos tan buena como la anterior en todos los estados, y que el proceso converge en a lo sumo A^S iteraciones porque una política no se repite.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3343,
+   "fin_s": 3926
+  },
+  {
+   "inicio": "1:05:26",
+   "tema": "Value iteration con horizonte finito creciente",
+   "detalle": "Se presenta value iteration como búsqueda del valor óptimo para k pasos, con backups de Bellman con max desde V = 0, y se contrasta con policy iteration.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3926,
+   "fin_s": 4243
+  },
+  {
+   "inicio": "1:10:43",
+   "tema": "Operador de Bellman como contracción",
+   "detalle": "Se define contracción, se prueba que el backup de Bellman es contractivo cuando gamma es menor que uno, lo que garantiza un único punto fijo y la convergencia de value iteration.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4243,
+   "fin_s": 4416
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,144 @@
+{
+ "resumen": "La clase cierra el curso de Reinforcement Learning de Stanford con una introducción a Monte Carlo Tree Search (MCTS), el método de búsqueda detrás de AlphaGo. Antes repasa el aprendizaje de modelos (model-based RL), sus ventajas y riesgos, y cómo usar un modelo aprendido para planificar. Termina con el caso del juego de Go, la importancia del self-play y un cierre con los aprendizajes clave del curso.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Model-based reinforcement learning",
+  "Planning con modelo aprendido",
+  "Certainty equivalence model",
+  "Simulation-based search",
+  "Expectimax tree",
+  "Monte Carlo Tree Search (MCTS)",
+  "Tree policy y rollout policy",
+  "Upper Confidence Tree (UCT)",
+  "Self-play",
+  "Exploración vs explotación",
+  "Zero-shot transfer con modelo de dinámica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Entregas, posters y fechas del curso",
+   "detalle": "Se recuerdan las fechas de entrega del proyecto y del poster, la falta de late days y el cierre de office hours, además de los resultados del quiz.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Motivación: AlphaGo y model-based RL",
+   "detalle": "Se presenta a AlphaGo como logro clave de la IA, se explica por qué MCTS es relevante y se introduce el aprendizaje de modelos del mundo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 98,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Ciclo model-based, ventajas y errores compuestos",
+   "detalle": "Se describe el ciclo experiencia, modelo, planificación y acción, junto con las ventajas de los modelos y el riesgo de errores que se acumulan.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 319,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Aprendizaje del modelo por máxima verosimilitud",
+   "detalle": "Se formaliza el modelo de transición y recompensa como problema supervisado y se muestra cómo estimarlo por conteo en el caso tabular.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 663,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Monte Carlo vs TD en el ejemplo AB",
+   "detalle": "Se compara Monte Carlo con TD sobre el ejemplo AB, mostrando que TD equivale al modelo de certeza y que Monte Carlo no asume Markov.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 958,
+   "fin_s": 1185
+  },
+  {
+   "inicio": "19:45",
+   "tema": "Datos simulados y confianza en el modelo",
+   "detalle": "Se muestra cómo generar experiencia sintética desde el modelo estimado y se discute el riesgo de sobreconfianza al tratarla como real.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1185,
+   "fin_s": 1754
+  },
+  {
+   "inicio": "29:14",
+   "tema": "Precisión predictiva vs calidad para decidir",
+   "detalle": "Se explica que un modelo más preciso en predicción puede decidir peor, y que conviene identificar qué features importan para la utilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1754,
+   "fin_s": 1877
+  },
+  {
+   "inicio": "31:17",
+   "tema": "Forward search, expectimax y simulation-based search",
+   "detalle": "Se describe la búsqueda hacia adelante con árboles expectimax (max sobre acciones, esperanza sobre estados) y su versión basada en simulaciones con una política.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1877,
+   "fin_s": 2524
+  },
+  {
+   "inicio": "42:04",
+   "tema": "Idea central de MCTS: árbol parcial",
+   "detalle": "Se presenta MCTS como forma intermedia entre expectimax completo y un solo paso de mejora de política, construyendo el árbol de forma parcial por rollouts.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2524,
+   "fin_s": 2901
+  },
+  {
+   "inicio": "48:21",
+   "tema": "UCT: bandits optimistas en cada nodo",
+   "detalle": "Se explica la tree policy UCT, que trata cada nodo como un bandit con optimismo ante la incertidumbre, y se discute su relación con exploración y explotación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2901,
+   "fin_s": 3161
+  },
+  {
+   "inicio": "52:41",
+   "tema": "Go y MCTS paso a paso",
+   "detalle": "Se describe el juego de Go como problema de gran espacio de búsqueda y se muestra cómo MCTS hace rollouts, expande el árbol y propaga valores hacia la raíz.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3161,
+   "fin_s": 3451
+  },
+  {
+   "inicio": "57:31",
+   "tema": "Self-play y recompensas escasas",
+   "detalle": "Se explica por qué el self-play ayuda con recompensas muy escasas, funciona como curriculum y podría aplicarse a otros dominios.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3451,
+   "fin_s": 3642
+  },
+  {
+   "inicio": "1:00:42",
+   "tema": "Ventajas de MCTS y bandits en nodos",
+   "detalle": "Se resaltan la eficiencia muestral, el carácter anytime y paralelizable de MCTS, y se discute cuándo el optimismo en cada nodo no es lo más eficiente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3642,
+   "fin_s": 3803
+  },
+  {
+   "inicio": "1:03:23",
+   "tema": "Cierre: aprendizajes clave del curso",
+   "detalle": "Se repasan las diferencias de RL frente a supervisado y planificación, la formulación de problemas, los algoritmos y el desafío de exploración y explotación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3803,
+   "fin_s": 3930
+  },
+  {
+   "inicio": "1:05:30",
+   "tema": "Próximos cursos, aplicaciones y encuesta final",
+   "detalle": "Se mencionan otros cursos de RL, el potencial de aplicaciones fuera de juegos con enfoque seguro y responsable, y se pide completar la encuesta de evaluación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3930,
+   "fin_s": 4031
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

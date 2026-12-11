@@ -1,0 +1,104 @@
+{
+ "resumen": "El video es una clase de R de STATS-R sobre cómo ajustar funciones no lineales con polinomios: se usa poly() en lm, se grafican la función ajustada y las bandas de error estándar, y se comparan modelos anidados con anova. También se extiende el enfoque a regresión logística con GLM y se anticipan los splines con el paquete gam.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Regresión polinómica",
+  "poly() y polinomios ortogonales",
+  "Fórmulas en R (I() y el operador ^)",
+  "Bandas de error estándar (±2 SE)",
+  "Predicción con predict() en R",
+  "Modelos anidados y anova()",
+  "Regresión logística con GLM (family = binomial)",
+  "Transformación inversa logit",
+  "Intervalos de confianza en escala logit",
+  "Jitter para visualizar densidad de datos",
+  "R Markdown con LaTeX"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y configuración en R Markdown",
+   "detalle": "Se presenta la sesión en R Markdown, se carga la librería ISLR y el data frame wage.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Regresión polinómica con poly() y lm",
+   "detalle": "Se ajusta wage contra age con un polinomio de grado 4 usando poly() dentro de la fórmula de lm y se interpretan los coeficientes ortogonales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 97,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Polinomios ortogonales y coeficientes correlacionados",
+   "detalle": "Se explica por qué poly() genera bases ortogonales, lo que permite evaluar los coeficientes por separado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 191,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Graficar la función ajustada con bandas de error",
+   "detalle": "Se construye una grilla de edades, se predicen valores con standard errors y se dibujan la curva y las bandas de ±2 SE.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 222,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Ajuste directo de polinomios con I()",
+   "detalle": "Se ajusta el mismo polinomio escribiendo age, age^2, age^3 y age^4 con I(), y se verifica que la curva ajustada es idéntica aunque cambien los coeficientes y p-valores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 443,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Comparación de modelos anidados con anova",
+   "detalle": "Se comparan secuencias de modelos anidados con education y polinomios de distintos grados en age usando anova, que es el método general para decidir la complejidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 600,
+   "fin_s": 728
+  },
+  {
+   "inicio": "12:08",
+   "tema": "Regresión logística polinómica con GLM",
+   "detalle": "Se crea una respuesta binaria (wage > 250), se ajusta un GLM binomial con polinomio de grado 3 y se nota que la ortogonalidad se pierde en GLM.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 728,
+   "fin_s": 884
+  },
+  {
+   "inicio": "14:44",
+   "tema": "Bandas de error en escala logit y transformación",
+   "detalle": "Se calculan bandas de error sobre el predictor lineal con cbind y se transforman a probabilidad con la inversa de logit, de modo que las bandas queden dentro de [0,1].",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 884,
+   "fin_s": 1170
+  },
+  {
+   "inicio": "19:30",
+   "tema": "Visualización de probabilidades con datos y jitter",
+   "detalle": "Se grafica la probabilidad ajustada con su intervalo de confianza junto a los datos, usando jitter para mostrar la densidad de observaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1170,
+   "fin_s": 1234
+  },
+  {
+   "inicio": "20:34",
+   "tema": "Resumen y anticipo de splines con gam",
+   "detalle": "Se resumen los temas vistos (polinomios, comparación, gráficos y GLM) y se anuncia que la próxima sección tratará splines con el paquete gam.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1234,
+   "fin_s": 1272
+  }
+ ],
+ "modelo": "haiku"
+}

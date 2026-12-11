@@ -1,0 +1,138 @@
+{
+ "resumen": "La clase presenta bagging (bootstrap aggregation), una técnica de Leo Breiman que promedia muchos árboles entrenados con muestras bootstrap para reducir la varianza sin podar los árboles. Después explica random forests, que decorrelaciona los árboles eligiendo predictores al azar en cada split, y muestra resultados en datos Heart y de expresión génica, junto con el error out-of-bag y la cantidad de árboles necesaria.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "bagging (bootstrap aggregation)",
+  "muestras bootstrap con reemplazo",
+  "reducción de varianza por promedio",
+  "árboles sin poda (bajo sesgo)",
+  "voto mayoritario en clasificación",
+  "error out-of-bag",
+  "validación cruzada leave-one-out",
+  "random forests",
+  "decorrelación entre árboles",
+  "selección aleatoria de m predictores (m ≈ √p)",
+  "screening no supervisado de predictores",
+  "sobreajuste al agregar árboles"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bagging: idea de Breiman y bootstrap",
+   "detalle": "Se presenta bagging como un ensamble de árboles que usa bootstrap para mejorar el error de predicción, y se cuenta por qué una idea que parecía extraña resultó ser un gran avance.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 95
+  },
+  {
+   "inicio": "01:35",
+   "tema": "Varianza de promedios de observaciones independientes",
+   "detalle": "Se recuerda que el promedio de n observaciones independientes con varianza sigma cuadrado tiene varianza sigma cuadrado sobre n, lo que motiva promediar modelos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 95,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Bagging: bootstrap y promedio de árboles grandes",
+   "detalle": "Como no hay varios training sets, se crean pseudo training sets con bootstrap, se crece un árbol en cada uno sin podarlo y se promedian sus predicciones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 126,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Árboles sin poda: bajo sesgo, varianza por promedio",
+   "detalle": "Podar reduce varianza pero agrega sesgo, así que Breiman propone usar árboles frondosos de bajo sesgo y bajar la varianza con el promedio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 220,
+   "fin_s": 251
+  },
+  {
+   "inicio": "04:11",
+   "tema": "Bagging en clasificación con voto mayoritario",
+   "detalle": "Para clasificar, cada árbol vota una clase y se elige la más votada entre los B árboles, por ejemplo 150 contra 50.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 251,
+   "fin_s": 282
+  },
+  {
+   "inicio": "04:42",
+   "tema": "Resultados de bagging en el dataset Heart",
+   "detalle": "Se muestra el error de test en función del número de árboles, comparándolo con un único árbol, con una mejora de alrededor de 1 punto porcentual.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 282,
+   "fin_s": 343
+  },
+  {
+   "inicio": "05:43",
+   "tema": "Out-of-bag como validación cruzada sin costo",
+   "detalle": "Cada bootstrap deja afuera cerca de un tercio de las observaciones, y promediando solo los árboles que no la usaron se obtiene un error estimado tipo leave-one-out.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 343,
+   "fin_s": 436
+  },
+  {
+   "inicio": "07:16",
+   "tema": "Random forests: decorrelacionar los árboles",
+   "detalle": "Como el error del promedio baja cuando los árboles están menos correlacionados, en cada split se consideran solo m predictores elegidos al azar, con m cerca de la raíz de p.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 436,
+   "fin_s": 560
+  },
+  {
+   "inicio": "09:20",
+   "tema": "Random forest frente a bagging en Heart",
+   "detalle": "Se muestra que random forest mejora el error de test entre 1 y 2 puntos respecto de bagging, y que su estimación out-of-bag también mejora.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 560,
+   "fin_s": 592
+  },
+  {
+   "inicio": "09:52",
+   "tema": "Datos de expresión génica: 349 pacientes, 15 clases",
+   "detalle": "Se presenta un ejemplo de alta dimensión con 4.718 genes para predecir el tipo de cáncer, donde la clase normal es una más entre 15.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 592,
+   "fin_s": 654
+  },
+  {
+   "inicio": "10:54",
+   "tema": "Screening no supervisado de genes: ¿es trampa?",
+   "detalle": "Se reduce a 500 genes eligiendo los de mayor varianza sin usar la clase, lo que no sesga el resultado porque el screening es no supervisado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 654,
+   "fin_s": 686
+  },
+  {
+   "inicio": "11:26",
+   "tema": "Diseño del experimento con distintos valores de m",
+   "detalle": "Se divide en train y test, se ajusta random forest en train para tres valores de m y se compara con bagging, que equivale a m igual a p.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 686,
+   "fin_s": 721
+  },
+  {
+   "inicio": "12:01",
+   "tema": "Resultados en expresión génica: árbol único vs. forest",
+   "detalle": "Un árbol único tiene error de 50 a 60 por ciento, el error baja rápido con random forest y se estabiliza hacia los 100 árboles, con una mejora de 3 a 4 puntos sobre bagging.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 721,
+   "fin_s": 784
+  },
+  {
+   "inicio": "13:04",
+   "tema": "Cantidad de árboles y sobreajuste",
+   "detalle": "Agregar árboles nunca produce sobreajuste, solo reduce la varianza hasta estabilizarse, así que el error out-of-bag sirve para decidir cuándo parar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 784,
+   "fin_s": 826
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,146 @@
+{
+ "resumen": "Ming Ding, investigador de Zhipu AI, repasa la evolución de los LLM (BERT, GPT-3, ChatGPT) y las técnicas prácticas de entrenamiento: arquitectura del transformer, infraestructura y alineación. Después muestra cómo esas ideas llegaron a los modelos visión-lenguaje y de generación de imágenes y video, y cierra con tendencias y preguntas de la audiencia.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Visión por computadora y CNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "Scaling laws",
+  "Loss de preentrenamiento como predictor de rendimiento",
+  "Decoder-only transformer",
+  "Pre-layer norm y RoPE",
+  "Grouped query attention y mixture-of-experts",
+  "ZeRO y activation checkpointing",
+  "Tensor, pipeline y context parallel",
+  "SFT, RLHF y DPO",
+  "Calidad de datos sobre arquitectura",
+  "LLaVA, Q-former y CogVLM",
+  "Difusión frente a generación autoregresiva",
+  "DiT y MM-DiT"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y agenda de la charla",
+   "detalle": "Se presenta a Ming Ding, su trayectoria en Zhipu AI y el recorrido del talk: historia de los LLM, técnicas de entrenamiento, modelos visión-lenguaje y líneas de investigación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Momentos clave: BERT, GPT y el paper GLM",
+   "detalle": "Se describen los primeros debates sobre preentrenamiento auto-supervisado, la idea de GLM como unificación de BERT, GPT y T5, y por qué el enfoque autoregresivo terminó imponiéndose.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 165,
+   "fin_s": 393
+  },
+  {
+   "inicio": "06:33",
+   "tema": "Scaling laws y la era GPT-3",
+   "detalle": "Se explica que añadir cómputo produce mejoras predecibles en perplejidad, lo que convirtió el desarrollo de LLM en un trabajo más de ingeniería que de innovación arquitectónica.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 393,
+   "fin_s": 553
+  },
+  {
+   "inicio": "09:13",
+   "tema": "Momento ChatGPT y el loss de preentrenamiento",
+   "detalle": "Se argumenta que la adaptación a tareas es barata y que el rendimiento downstream depende del loss de preentrenamiento más que del tamaño del modelo, por lo que las 'habilidades emergentes' serían un efecto de la curva de loss.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 553,
+   "fin_s": 758
+  },
+  {
+   "inicio": "12:38",
+   "tema": "Arquitectura del transformer usada hoy",
+   "detalle": "Se repasan las adaptaciones que hoy son estándar: decoder-only, pre-layer norm, RoPE, grouped query attention, GLU y mixture-of-experts, muchas de ellas originadas en trabajos de Noam Shazeer.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 758,
+   "fin_s": 955
+  },
+  {
+   "inicio": "15:55",
+   "tema": "Infraestructura de entrenamiento y contexto largo",
+   "detalle": "Se describen ZeRO y DeepSpeed para reducir memoria, activation checkpointing, tensor y pipeline parallel de Megatron, y context parallel con ring attention para contextos de más de 100.000 tokens con atención completa.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 955,
+   "fin_s": 1459
+  },
+  {
+   "inicio": "24:19",
+   "tema": "Alineación: SFT, RLHF y DPO",
+   "detalle": "Se explica el fine-tuning supervisado con datos de anotadores expertos, por qué PPO es difícil de implementar y cómo DPO reemplaza al reward model usando pares de preferencias.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1459,
+   "fin_s": 1721
+  },
+  {
+   "inicio": "28:41",
+   "tema": "Los datos como factor clave del rendimiento",
+   "detalle": "Se sostiene que limpieza, filtrado y síntesis de datos son lo más importante en una empresa de LLM, y que datos, algoritmos y arquitectura son intercambiables, con el ejemplo de multi-hop QA resuelto con contexto largo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1721,
+   "fin_s": 2058
+  },
+  {
+   "inicio": "34:18",
+   "tema": "Modelos visión-lenguaje: de BLIP-2 a CogVLM y GLM-4V",
+   "detalle": "Se comparan Q-former, la proyección lineal de LLaVA y los vision experts de CogVLM que preservan el comportamiento del lenguaje, y se presenta CogAgent para agentes web con alta resolución mediante cross attention.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2058,
+   "fin_s": 2631
+  },
+  {
+   "inicio": "43:51",
+   "tema": "Generación de imágenes: autoregresivo, difusión y DiT",
+   "detalle": "Se contrastan CogView y la tokenización discreta con la difusión, se presenta Relay Diffusion para resoluciones altas y se explica cómo DiT y MM-DiT llevan transformers a la difusión con AdaLN y expertos de visión y texto.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2631,
+   "fin_s": 3465
+  },
+  {
+   "inicio": "57:45",
+   "tema": "Generación de video y lo que hace posible a Sora",
+   "detalle": "Se resume el trabajo previo de texto a video autoregresivo, y se atribuyen las mejoras de Sora a latentes 3D, escalado, contexto largo con context parallel y una gran cobertura de datos recaptionados.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3465,
+   "fin_s": 3592
+  },
+  {
+   "inicio": "59:52",
+   "tema": "Tendencias: video, embodied AI y consejos de investigación",
+   "detalle": "Se proyecta que grounding y el reconocimiento básico se resolverán en uno o dos años, que la comprensión de video y el embodied AI crecerán, y se recomienda invertir en datasets, benchmarks, audio, sistemas y arquitecturas nuevas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3592,
+   "fin_s": 4059
+  },
+  {
+   "inicio": "1:07:39",
+   "tema": "Q&A: costo del contexto largo y calidad de datos",
+   "detalle": "Se responde que el costo del contexto largo está sobre todo en el prefill, y se debate si la calidad de los datos determina más el rendimiento que la arquitectura, con la idea de que una arquitectura general del transformer sigue siendo valiosa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4059,
+   "fin_s": 4326
+  },
+  {
+   "inicio": "1:12:06",
+   "tema": "Q&A: por qué el autoregresivo pierde contra la difusión",
+   "detalle": "Se explica que la generación token por token de imágenes de alta resolución es mucho más lenta que los pasos de difusión sobre la imagen completa, y que la relación espacial entre píxeles también es un factor.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4326,
+   "fin_s": 4486
+  },
+  {
+   "inicio": "1:14:46",
+   "tema": "Q&A: CogAgent, comprensión de video y tree of thoughts",
+   "detalle": "Se aclara que CogAgent usa cross attention liviana para alta resolución en pantallas web, se discute si el video ayuda a entender la física y si tree of thoughts supera al beam search al incluir caminos fallidos en el contexto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4486,
+   "fin_s": 4804
+  }
+ ],
+ "modelo": "haiku"
+}

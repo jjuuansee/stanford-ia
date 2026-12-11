@@ -1,0 +1,132 @@
+{
+ "resumen": "La clase introduce la programación diferenciable como una forma de construir modelos de deep learning componiendo funciones reutilizables con parámetros que se ajustan por backpropagation. Recorre la red feedforward, las CNN (Conv, MaxPool, AlexNet), las RNN y LSTM, el mecanismo de attention y el TransformerBlock, y cierra con BERT, language modeling y sequence-to-sequence.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Transformers y atención",
+  "Visión por computadora y CNNs",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "programación diferenciable",
+  "composición de funciones",
+  "FeedForward",
+  "backpropagation",
+  "Conv y MaxPool",
+  "AlexNet",
+  "EmbedToken",
+  "RNN y LSTM",
+  "attention y self-attention",
+  "residual connection y LayerNorm",
+  "TransformerBlock",
+  "BERT",
+  "language modeling",
+  "sequence-to-sequence"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la programación diferenciable",
+   "detalle": "Se presenta la idea de construir modelos componiendo funciones y se la relaciona con el deep learning y las computation graphs.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Red feedforward de tres capas y función FeedForward",
+   "detalle": "Se descompone la red de tres capas en una función reutilizable que aplica matriz, bias y activación, con parámetros ajustados por backpropagation.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 65,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Convoluciones y MaxPool para imágenes",
+   "detalle": "Se explica por qué las redes densas ignoran la estructura espacial y se presentan Conv con filtros y MaxPool como bloques básicos de las CNN.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 294,
+   "fin_s": 546
+  },
+  {
+   "inicio": "09:06",
+   "tema": "AlexNet como composición de módulos",
+   "detalle": "Se arma la arquitectura AlexNet de 2012 combinando capas convolucionales, MaxPool y FeedForward, sin especificar parámetros ni hiperparámetros.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 546,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Question answering y embeddings de tokens",
+   "detalle": "Se plantea un ejemplo de question answering sobre SQuAD y se define EmbedToken como la búsqueda de vectores para tokens discretos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 638,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "RNN, simple RNN y LSTM",
+   "detalle": "Se describe la RNN como lectura secuencial que actualiza un estado oculto, junto con el problema del vanishing gradient y la solución de LSTM.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 829,
+   "fin_s": 1050
+  },
+  {
+   "inicio": "17:30",
+   "tema": "Collapse y clasificación de texto",
+   "detalle": "Se muestran formas de colapsar una secuencia de vectores en uno (primero, último o promedio) para armar un clasificador de texto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1050,
+   "fin_s": 1180
+  },
+  {
+   "inicio": "19:40",
+   "tema": "Attention y self-attention",
+   "detalle": "Se explica el cálculo de attention con queries, keys y values, softmax, múltiples heads y self-attention para contextualizar cada vector de la secuencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1180,
+   "fin_s": 1562
+  },
+  {
+   "inicio": "26:02",
+   "tema": "AddNorm, residual connections y TransformerBlock",
+   "detalle": "Se introducen residual connections y LayerNorm para entrenar más fácilmente, y se arma el TransformerBlock con attention y FeedForward.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1562,
+   "fin_s": 1783
+  },
+  {
+   "inicio": "29:43",
+   "tema": "BERT como modelo preentrenado con TransformerBlocks",
+   "detalle": "Se describe BERT como una pila de 24 TransformerBlocks que sirve para clasificación y question answering.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1783,
+   "fin_s": 1878
+  },
+  {
+   "inicio": "31:18",
+   "tema": "GenerateToken y language modeling",
+   "detalle": "Se define GenerateToken como el inverso de EmbedToken y se construye un modelo de lenguaje que predice el siguiente token.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1878,
+   "fin_s": 2007
+  },
+  {
+   "inicio": "33:27",
+   "tema": "Sequence-to-sequence con modelos de lenguaje",
+   "detalle": "Se muestra cómo generar una secuencia de salida token a token condicionada por la entrada, aplicable a traducción, resumen y semantic parsing.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2007,
+   "fin_s": 2137
+  },
+  {
+   "inicio": "35:37",
+   "tema": "Resumen y cierre de la clase",
+   "detalle": "Se resumen los módulos vistos, se menciona el entrenamiento con SGD y se destaca la importancia de entender el type signature de cada función.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2137,
+   "fin_s": 2262
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,218 @@
+{
+ "resumen": "Mayank Goel (CMU) presenta su trabajo sobre salud digital con sensado y machine learning imperfectos, usando cámaras, cámaras térmicas y wearables de consumo. Muestra casos de monitoreo de respiración, apnea del sueño, depresión en estudiantes, ADHD y cuidado de heridas, y discute la necesidad de diseñar sistemas explicables que pidan input al usuario sin sobrecargarlo.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Interacción humano-IA",
+  "Datos y evaluación",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Optical flow para estimar movimiento y respiración",
+  "Cámara térmica para detectar respiración",
+  "Sensado explicable para usuarios no expertos",
+  "Apnea del sueño con señales multimodales",
+  "Wearables con error elevado en calorías",
+  "Depresión predicha con datos de smartphone y Fitbit",
+  "EMAs (evaluación momentánea ecológica)",
+  "Generalización entre poblaciones y cambios de comportamiento",
+  "Diagnóstico subjetivo de ADHD y contexto de padres",
+  "Asistente contextual con diálogo para cuidado de heridas",
+  "LLMs con respuestas médicamente peligrosas",
+  "Guardrails y personalización por clínica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y presentación del grupo de investigación",
+   "detalle": "Se presenta el orador, su lab en CMU y la idea de usar ML imperfecto para ayudar a pacientes con dispositivos de consumo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Salud en casa, COVID y motivación personal",
+   "detalle": "Se explica la necesidad de monitoreo domiciliario y se cuenta la experiencia de cuidar a la madre con COVID mediante la frecuencia respiratoria.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 71,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Monitoreo de respiración con cámara y optical flow",
+   "detalle": "Se muestra un sistema simple que usa optical flow sobre video de una persona durmiendo para estimar la frecuencia respiratoria.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 229,
+   "fin_s": 360
+  },
+  {
+   "inicio": "06:00",
+   "tema": "Usuario experto y necesidad de explicabilidad",
+   "detalle": "Se discute que el usuario real no es el investigador, por lo que el sensado debe ser entendible y requerir poca carga.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 360,
+   "fin_s": 485
+  },
+  {
+   "inicio": "08:05",
+   "tema": "Marco de sensado, compartir y explicar salud",
+   "detalle": "Se describe el enfoque de medir resultados de salud, comunicarlos a pacientes y familiares y ayudarlos a actuar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 485,
+   "fin_s": 548
+  },
+  {
+   "inicio": "09:08",
+   "tema": "Cámara térmica para medir frecuencia respiratoria",
+   "detalle": "Se explica cómo la imagen térmica capta la evaporación y el aire exhalado en fosas nasales, lo que mejora la robustez frente al movimiento.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 548,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Error en estimación de calorías de wearables",
+   "detalle": "Se muestra que los smartwatches tienen alrededor de 40% de error en calorías y que sumar frecuencia respiratoria lo reduce a cerca de 5%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 640,
+   "fin_s": 735
+  },
+  {
+   "inicio": "12:15",
+   "tema": "Detección de apnea del sueño con sensado térmico",
+   "detalle": "Se presenta un estimador de apnea que combina flujo nasal térmico con movimiento de pecho, con datos recolectados en clínicas de India.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 735,
+   "fin_s": 982
+  },
+  {
+   "inicio": "16:22",
+   "tema": "Sensado indirecto con Wi-Fi frente a sensado directo",
+   "detalle": "Se comparan los enfoques basados en routers Wi-Fi con los directos, señalando sus límites con varias personas o movimiento.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 982,
+   "fin_s": 1073
+  },
+  {
+   "inicio": "17:53",
+   "tema": "Detección de depresión en estudiantes universitarios",
+   "detalle": "Se describe un estudio de 16 semanas con 138 estudiantes usando Fitbit y smartwatch, con encuestas al inicio y al final.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1073,
+   "fin_s": 1261
+  },
+  {
+   "inicio": "21:01",
+   "tema": "Predicción temporal, cambios de conducta y generalización",
+   "detalle": "Se analiza cómo mejora la predicción con más semanas de datos, cae por cambios abruptos como exámenes o pandemia y no generaliza entre poblaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1261,
+   "fin_s": 1447
+  },
+  {
+   "inicio": "24:07",
+   "tema": "Esclerosis múltiple, EMAs y datos más finos",
+   "detalle": "Se extiende el enfoque a pacientes con esclerosis múltiple, sumando preguntas periódicas de ánimo y fatiga, con resultados de 50 a 70% que mejoran con anclaje en el periodo de cuarentena.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1447,
+   "fin_s": 1761
+  },
+  {
+   "inicio": "29:21",
+   "tema": "Datos longitudinales y limitaciones de la predicción",
+   "detalle": "Se discute que la predicción funciona mejor en estudiantes o pacientes con trayectorias claras, y que en población general el problema es mucho más difícil.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1761,
+   "fin_s": 1824
+  },
+  {
+   "inicio": "30:24",
+   "tema": "ADHD en niños y diagnóstico subjetivo",
+   "detalle": "Se muestra que el diagnóstico varía por fecha de nacimiento y se propone usar sensado de actividad con etiquetas de los padres como apoyo a la decisión clínica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1824,
+   "fin_s": 2010
+  },
+  {
+   "inicio": "33:30",
+   "tema": "Reconocimiento de pose con smartwatch y teléfono",
+   "detalle": "Se presenta un modelo que identifica la postura del usuario usando sensores de teléfono y reloj, originalmente pensado para VR.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2010,
+   "fin_s": 2073
+  },
+  {
+   "inicio": "34:33",
+   "tema": "Notificaciones en el momento adecuado para el usuario",
+   "detalle": "Se discute cómo pedir input en momentos de incertidumbre y cómo un psiquiatra sugirió enfocar las notificaciones en lo positivo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2073,
+   "fin_s": 2199
+  },
+  {
+   "inicio": "36:39",
+   "tema": "Asistente para cuidado de heridas y forecasting",
+   "detalle": "Se presenta un asistente contextual para pacientes con cirugía de cáncer de piel, que reconoce pasos del procedimiento y predice cuándo deben hacerse.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2199,
+   "fin_s": 2479
+  },
+  {
+   "inicio": "41:19",
+   "tema": "Demo de asistente de café con diálogo en tiempo real",
+   "detalle": "Se muestra un sistema que usa solo smartwatch y diálogo con el usuario para guiar la preparación de café y mejorar la precisión.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2479,
+   "fin_s": 2665
+  },
+  {
+   "inicio": "44:25",
+   "tema": "LLMs con respuestas médicas erróneas y peligrosas",
+   "detalle": "Se reporta un estudio donde la mitad de las respuestas de LLMs fueron incorrectas y entre 8 y 10% médicamente dañinas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2665,
+   "fin_s": 2727
+  },
+  {
+   "inicio": "45:27",
+   "tema": "Demencia, autonomía y privacidad del paciente",
+   "detalle": "Se plantea que los pacientes con demencia necesitan otros apoyos y que el sistema debe preservar su autonomía y privacidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2727,
+   "fin_s": 2788
+  },
+  {
+   "inicio": "46:28",
+   "tema": "Preguntas: modelos unificados frente a sensores específicos",
+   "detalle": "Se discute si conviene un modelo multimodal unificado o modelos pequeños y específicos para cada sensor y problema, con riesgo de la cola larga.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2788,
+   "fin_s": 2944
+  },
+  {
+   "inicio": "49:04",
+   "tema": "LLMs, fine-tuning y guardrails en clínica",
+   "detalle": "Se explica que los modelos mejoran pero siguen errando, y se propone educar a médicos y usar creencias clínicas para restringir respuestas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2944,
+   "fin_s": 3102
+  },
+  {
+   "inicio": "51:42",
+   "tema": "Estrés versus depresión y etiquetas imperfectas",
+   "detalle": "Se admite que los sensores no distinguen bien estrés de depresión y que las etiquetas clínicas pueden ser ruidosas, por lo que se mejoró el ground truth con psiquiatras.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3102,
+   "fin_s": 3287
+  },
+  {
+   "inicio": "54:47",
+   "tema": "Intervenciones, quantified self y personalización",
+   "detalle": "Se debaten los límites del quantified self, la personalización por cultura e individuo, y la idea de intervenir sobre familiares, cerrando la charla y las preguntas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3287,
+   "fin_s": 3595
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

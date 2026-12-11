@@ -1,0 +1,192 @@
+{
+ "resumen": "La clase presenta PCA (análisis de componentes principales) como técnica no probabilística para reducir la dimensión de datos que viven en un subespacio de baja dimensión, y deriva su solución a partir de los autovectores de la matriz de covarianza. Después, el profesor muestra cuándo conviene y cuándo no usar PCA, y comienza a introducir ICA (análisis de componentes independientes) con el problema del cocktail party.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "PCA (análisis de componentes principales)",
+  "Reducción de dimensión",
+  "Autovector principal y matriz de covarianza",
+  "Proyección ortogonal y maximización de varianza",
+  "Preprocesamiento: centrado y estandarización",
+  "Varianza retenida al elegir k",
+  "Reconstrucción desde la representación reducida",
+  "Factor analysis vs. PCA",
+  "ICA y problema del cocktail party",
+  "Ambigüedad de permutación y de signo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a PCA y contraste con factor analysis",
+   "detalle": "Se presenta el objetivo de la clase y se recuerda que factor analysis modela p(x) de forma probabilística, mientras que PCA no lo hace.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Ejemplos motivadores de reducción de dimensión",
+   "detalle": "Se ilustra con la altura medida en centímetros y pulgadas, sensores de vibración en una máquina y habilidad y disfrute de pilotos de helicóptero.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 133,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Preprocesamiento: centrado y estandarización de features",
+   "detalle": "Se explica por qué conviene restar la media y dividir por el desvío estándar de cada feature antes de aplicar PCA y otros algoritmos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 455,
+   "fin_s": 563
+  },
+  {
+   "inicio": "09:23",
+   "tema": "Intuición geométrica: proyección y maximizar varianza",
+   "detalle": "Se compara una dirección buena con una mala comparando la suma de distancias cuadradas de proyección y la dispersión de los puntos proyectados, mostrando que ambas formas son equivalentes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 563,
+   "fin_s": 881
+  },
+  {
+   "inicio": "14:41",
+   "tema": "Derivación de PCA a partir de la matriz de covarianza",
+   "detalle": "Se escribe la varianza de las proyecciones como uT Σ u con ||u||=1 y se muestra que la solución es el autovector principal de Σ, usando Lagrange de forma intuitiva.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 881,
+   "fin_s": 1342
+  },
+  {
+   "inicio": "22:22",
+   "tema": "PCA en k dimensiones y reconstrucción de los datos",
+   "detalle": "Se generaliza a los k autovectores principales, se obtiene la representación y(i) de k números y se muestra cómo volver aproximadamente al espacio original.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1342,
+   "fin_s": 1613
+  },
+  {
+   "inicio": "26:53",
+   "tema": "Preguntas sobre implementación y sentido de la representación",
+   "detalle": "Se aclara que los autovectores se ordenan por autovalor, por qué se estandariza y cómo interpretar y(i) en el ejemplo de las alturas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1613,
+   "fin_s": 1906
+  },
+  {
+   "inicio": "31:46",
+   "tema": "PCA para visualización y caso de electrodos en monos",
+   "detalle": "Se muestra cómo reducir datos de 50 dimensiones a 3 permitió visualizar la trayectoria de estados del cerebro de un mono durante una tarea de alcance.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1906,
+   "fin_s": 2189
+  },
+  {
+   "inicio": "36:29",
+   "tema": "Compresión de datos para eficiencia computacional",
+   "detalle": "Se argumenta que reducir la dimensión antes de un algoritmo costoso como SVM ahorra memoria, ancho de banda y cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2189,
+   "fin_s": 2289
+  },
+  {
+   "inicio": "38:09",
+   "tema": "Usos cuestionables: overfitting y detección de outliers",
+   "detalle": "Se discute usar PCA para reducir overfitting, que a menudo falla, y para detectar outliers, y se recomienda regularización en su lugar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2289,
+   "fin_s": 2415
+  },
+  {
+   "inicio": "40:15",
+   "tema": "Reconocimiento facial y eigenfaces",
+   "detalle": "Se explica la idea de medir distancias en un espacio reducido de imágenes de caras y por qué los eigenfaces individuales se interpretan con mucha subjetividad.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2415,
+   "fin_s": 2665
+  },
+  {
+   "inicio": "44:25",
+   "tema": "Regla práctica: probar primero con los datos originales",
+   "detalle": "Se aconseja evaluar el algoritmo con x(i) antes de agregar PCA y usar la reducción solo si hace falta para visualizar o para ganar eficiencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2665,
+   "fin_s": 2794
+  },
+  {
+   "inicio": "46:34",
+   "tema": "Cuándo usar PCA o factor analysis y mapa de algoritmos no supervisados",
+   "detalle": "Se clasifican los algoritmos vistos según modelen p(x), sean probabilísticos o asuman clusters o subespacios, y se conecta EM con factor analysis y mezclas de gaussianas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2794,
+   "fin_s": 3205
+  },
+  {
+   "inicio": "53:25",
+   "tema": "Clustering como categorización y limitaciones de interpretar componentes",
+   "detalle": "Se comparan los centroides de K-means, que son interpretables, con los autovectores de PCA, que son numéricamente inestables, aunque sí es estable el subespacio que generan.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3205,
+   "fin_s": 3396
+  },
+  {
+   "inicio": "56:36",
+   "tema": "Preguntas sobre overfitting, rotaciones y probabilidad en PCA",
+   "detalle": "Se responde que PCA casi no hace overfitting, que las bases deben ser ortogonales y que existe PPCA como versión probabilística.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3396,
+   "fin_s": 3524
+  },
+  {
+   "inicio": "58:44",
+   "tema": "Cuántas componentes retener: varianza explicada",
+   "detalle": "Se define la fracción de varianza retenida por los primeros k autovalores y se dan valores típicos de 90% a 99% para elegir k.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3524,
+   "fin_s": 3706
+  },
+  {
+   "inicio": "1:01:46",
+   "tema": "Motivación de ICA y el problema del cocktail party",
+   "detalle": "Se presenta ICA como búsqueda de ejes independientes y se plantea separar voces mezcladas que captan dos micrófonos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3706,
+   "fin_s": 3868
+  },
+  {
+   "inicio": "1:04:28",
+   "tema": "Demo de separación de voces con ICA",
+   "detalle": "Se reproducen grabaciones de micrófonos mezclados y las fuentes separadas que ICA recupera, con los resultados imperfectos de una grabación real.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3868,
+   "fin_s": 4034
+  },
+  {
+   "inicio": "1:07:14",
+   "tema": "Modelo de ICA: fuentes, sonido y mezcla lineal",
+   "detalle": "Se formaliza x(i) = A s(i), con las fuentes s(i) como presiones de aire en el tiempo, y el objetivo de encontrar W = A^-1 para recuperar s.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4034,
+   "fin_s": 4462
+  },
+  {
+   "inicio": "1:14:22",
+   "tema": "Por qué ICA es posible: ambigüedades de orden y signo",
+   "detalle": "Se ilustra con un histograma de fuentes independientes uniformes que se transforma en un paralelogramo, y se explican las ambigüedades de permutación y de signo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4462,
+   "fin_s": 4677
+  },
+  {
+   "inicio": "1:17:57",
+   "tema": "Preguntas finales y cierre sobre número de micrófonos",
+   "detalle": "Se plantea si el número de fuentes debe igualar al de micrófonos, se posterga esa discusión y se anuncia que el algoritmo de ICA se verá el miércoles.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4677,
+   "fin_s": 4715
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

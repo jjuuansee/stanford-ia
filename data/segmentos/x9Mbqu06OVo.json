@@ -1,0 +1,127 @@
+{
+ "resumen": "Segunda clase de lógica del curso: introduce la lógica de primer orden (first-order logic) como lenguaje más expresivo que la lógica proposicional. Cubre sintaxis (términos, predicados, cuantificadores), semántica (dominio e interpretación) e inferencia (proposicionalización y modus ponens con sustitución y unificación). Cierra con ejemplos de traducción de lenguaje natural a lógica de primer orden.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "first-order logic",
+  "términos y predicados",
+  "cuantificadores (for all / exists)",
+  "dominio e interpretación",
+  "modelo",
+  "proposicionalización",
+  "definite clause",
+  "modus ponens",
+  "sustitución",
+  "unificación",
+  "soundness y completeness",
+  "traducción de lenguaje natural a lógica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: razonar con una knowledge base",
+   "detalle": "Se arma un ejemplo de hechos sobre Alice y se pregunta si está nevando, para mostrar inferencia en lógica de primer orden.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Repaso de lógica proposicional",
+   "detalle": "Se repasan sintaxis, semántica, modelos, knowledge base, entailment/contradicción/contingencia, modus ponens, soundness y completeness.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 229,
+   "fin_s": 805
+  },
+  {
+   "inicio": "13:25",
+   "tema": "Limitaciones de la lógica proposicional",
+   "detalle": "Se muestra que enunciados como 'todos los estudiantes saben aritmética' o la conjetura de Goldbach no se expresan de forma compacta, y que faltan objetos, predicados y cuantificadores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 805,
+   "fin_s": 1001
+  },
+  {
+   "inicio": "16:41",
+   "tema": "Sintaxis: términos, predicados y cuantificadores",
+   "detalle": "Se definen constantes, variables, funciones y términos, luego predicados como fórmulas atómicas, conectivos y cuantificadores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1001,
+   "fin_s": 1296
+  },
+  {
+   "inicio": "21:36",
+   "tema": "Qué es y qué no es una fórmula",
+   "detalle": "Se ven ejemplos de errores comunes (pasar un predicado como argumento) y la convención de minúsculas y mayúsculas, con preguntas sobre funciones.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1296,
+   "fin_s": 1551
+  },
+  {
+   "inicio": "25:51",
+   "tema": "Semántica: dominio e interpretación de símbolos",
+   "detalle": "Un primer intento de modelo falla por funciones infinitas y términos que refieren al mismo objeto, así que se introduce un dominio de objetos y una función de interpretación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1551,
+   "fin_s": 2158
+  },
+  {
+   "inicio": "35:58",
+   "tema": "Interpretar fórmulas recursivamente",
+   "detalle": "Se recorre la función de interpretación para predicados y para el cuantificador universal, evaluando términos a objetos y buscando el valor en el modelo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2158,
+   "fin_s": 2703
+  },
+  {
+   "inicio": "45:03",
+   "tema": "Inferencia por proposicionalización",
+   "detalle": "Con unique names y domain closure, la base de conocimiento se reduce a lógica proposicional reemplazando for all por and y exists por or.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2703,
+   "fin_s": 2963
+  },
+  {
+   "inicio": "49:23",
+   "tema": "Definite clauses y modus ponens",
+   "detalle": "Se define la definite clause y se plantea el problema de aplicar modus ponens cuando las fórmulas contienen variables.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2963,
+   "fin_s": 3318
+  },
+  {
+   "inicio": "55:18",
+   "tema": "Sustitución y unificación",
+   "detalle": "Se definen la sustitución como búsqueda y reemplazo en fórmulas y la unificación como igualdad generalizada que encuentra una sustitución.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3318,
+   "fin_s": 3698
+  },
+  {
+   "inicio": "1:01:38",
+   "tema": "Modus ponens con unificación y propiedades",
+   "detalle": "Se aplica modus ponens con unificación a un ejemplo, y se discuten complejidad con funciones, soundness y la falta de completeness (resolution).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3698,
+   "fin_s": 4031
+  },
+  {
+   "inicio": "1:07:11",
+   "tema": "De lenguaje natural a lógica de primer orden",
+   "detalle": "Se traducen frases como 'algunos estudiantes saben aritmética' y Goldbach, con la regla de emparejar for all con implicación y exists con conjunción.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4031,
+   "fin_s": 4351
+  },
+  {
+   "inicio": "1:12:31",
+   "tema": "Resumen y lógicas de orden superior",
+   "detalle": "Se resume la lógica de primer orden y se menciona que enunciados como '70% de los estudiantes' requieren lógicas de orden superior, además de adelantar las próximas clases.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4351,
+   "fin_s": 4547
+  }
+ ],
+ "modelo": "sonnet"
+}

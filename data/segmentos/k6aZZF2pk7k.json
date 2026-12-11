@@ -1,0 +1,144 @@
+{
+ "resumen": "El video explica Gibbs sampling, un algoritmo aleatorizado para estimar probabilidades marginales en redes de Markov a partir de su factor graph. Muestra cómo se muestrea cada variable condicionada al resto, con ejemplos de object tracking y de denoising de imágenes. Luego compara el método con ICM y analiza cuándo converge y sus limitaciones.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Markov network",
+  "factor graph",
+  "función de partición",
+  "probabilidad marginal",
+  "Gibbs sampling",
+  "muestreo condicional",
+  "Iterated Conditional Modes (ICM)",
+  "estimación de marginales por conteo",
+  "denoising de imágenes",
+  "convergencia de marginales",
+  "Markov Chain Monte Carlo (MCMC)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a Markov networks y Gibbs sampling",
+   "detalle": "Se presenta el objetivo de aproximar marginales y cómo un factor graph asigna pesos a cada asignación de variables.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 39
+  },
+  {
+   "inicio": "00:39",
+   "tema": "Normalización y función de partición",
+   "detalle": "Se explica cómo convertir pesos en probabilidades dividiendo por la suma de todos los pesos, con el ejemplo de object tracking.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 39,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Definición de probabilidad marginal",
+   "detalle": "Se define la marginal de una variable sumando las probabilidades conjuntas de las asignaciones donde esa variable toma un valor dado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 71,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Gibbs sampling como búsqueda local aleatorizada",
+   "detalle": "Se contrasta el recorrido variable por variable con ICM y se explica que Gibbs sampling está pensado para calcular marginales y no para maximizar pesos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 133,
+   "fin_s": 169
+  },
+  {
+   "inicio": "02:49",
+   "tema": "Algoritmo: inicialización y ciclo de muestreo",
+   "detalle": "Se describe la inicialización aleatoria y el recorrido cíclico de las variables, muestreando cada Xi dado el resto de las variables.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 169,
+   "fin_s": 266
+  },
+  {
+   "inicio": "04:26",
+   "tema": "Muestreo de un valor según la distribución",
+   "detalle": "Se normalizan los pesos de cada valor posible y se muestrea uno de ellos, visualizado como un dardo sobre el intervalo [0,1].",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 266,
+   "fin_s": 332
+  },
+  {
+   "inicio": "05:32",
+   "tema": "Agregación de conteos para estimar marginales",
+   "detalle": "Se incrementan contadores por cada valor observado y la estimación final se obtiene normalizando esos conteos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 332,
+   "fin_s": 397
+  },
+  {
+   "inicio": "06:37",
+   "tema": "Demo de object tracking y convergencia práctica",
+   "detalle": "Se muestra en vivo cómo cambian las asignaciones y cómo las estimaciones de P(x2) se acercan a la marginal verdadera (≈0.61).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 397,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "Planteo del problema de denoising de imágenes",
+   "detalle": "Se define el problema con píxeles observados y no observados, y un factor que favorece que los vecinos tengan el mismo valor.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 551,
+   "fin_s": 616
+  },
+  {
+   "inicio": "10:16",
+   "tema": "Cálculo de pesos para un píxel en denoising",
+   "detalle": "Se calculan los pesos de los valores 0 y 1 para un píxel usando solo los factores que dependen de él y se normalizan para muestrear.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 616,
+   "fin_s": 711
+  },
+  {
+   "inicio": "11:51",
+   "tema": "Demo interactiva de denoising en el navegador",
+   "detalle": "Se muestra la herramienta con píxeles observados y no observados, y cómo evoluciona la reconstrucción en cada pasada completa.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 711,
+   "fin_s": 773
+  },
+  {
+   "inicio": "12:53",
+   "tema": "Marginales, fracción de píxeles faltantes y coherencia",
+   "detalle": "Se analiza cómo cambian los resultados al visualizar marginales, variar la fracción de píxeles faltantes y ajustar el parámetro de coherencia.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 773,
+   "fin_s": 869
+  },
+  {
+   "inicio": "14:29",
+   "tema": "Comparación entre ICM y Gibbs sampling",
+   "detalle": "Se comparan ambos algoritmos: ICM maximiza el peso y puede quedar en óptimos locales, mientras Gibbs muestrea de una distribución.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 869,
+   "fin_s": 931
+  },
+  {
+   "inicio": "15:31",
+   "tema": "Convergencia de marginales, no de las muestras",
+   "detalle": "Se explica que las muestras no convergen, pero las estimaciones de marginales sí lo hacen bajo ciertas condiciones, como pesos positivos o conectividad del espacio.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 931,
+   "fin_s": 993
+  },
+  {
+   "inicio": "16:33",
+   "tema": "Limitaciones, cierre y MCMC",
+   "detalle": "Se aclara que el caso peor sigue siendo exponencial y que Gibbs sampling es el primer ejemplo de la familia de métodos Markov Chain Monte Carlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 993,
+   "fin_s": 1075
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

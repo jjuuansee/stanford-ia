@@ -1,0 +1,194 @@
+{
+ "resumen": "Angela Fan, investigadora de Meta AI, presenta el proyecto No Language Left Behind (NLLB), que busca ampliar la traducción automática a unos 200 idiomas, con foco en lenguas de bajos recursos. Recorre el enfoque centrado en hablantes, la construcción de datos de evaluación y entrenamiento (FLORES-200, minería de bitexts, LID), los desafíos de modelado multilingüe con mixture of experts y las métricas de evaluación automática y humana, además de preguntas del público.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Traducción automática neuronal (NMT)",
+  "NLLB-200",
+  "FLORES-200",
+  "Minería de bitexts",
+  "Sentence encoders",
+  "Distilación multilingüe",
+  "Language identification (LID)",
+  "Back-translation",
+  "Mixture of experts",
+  "Curriculum learning",
+  "BLEU y chrF",
+  "XSTS (evaluación humana)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y presentación de Angela Fan",
+   "detalle": "Se presenta la oradora, su trabajo en Meta AI y la motivación personal de la traducción como aplicación comercial de la IA generativa.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Objetivo: duplicar la cobertura de idiomas",
+   "detalle": "Se plantea la meta de pasar de unos 100 idiomas a 200, priorizando traducciones de calidad utilizables y no solo declaradas como soportadas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 131,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Entrevistas con hablantes de idiomas de bajos recursos",
+   "detalle": "Se describe el enfoque sociológico con 44 hablantes de 36 idiomas, sus temores sobre el declive de sus lenguas y la mala calidad de las herramientas existentes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 318,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Dataset de evaluación FLORES-200",
+   "detalle": "Se explica FLORES como benchmark de traducción muchos-a-muchos, con documentos a nivel de párrafo y diversidad de dominios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 413,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Control de calidad y estándares lingüísticos",
+   "detalle": "Se detalla el proceso de traducción, revisión independiente y reedición, junto con los desafíos de estandarizar idiomas como breton o arabe y sus variantes de escritura.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 600,
+   "fin_s": 788
+  },
+  {
+   "inicio": "13:08",
+   "tema": "NLLB-Seed: datos semilla de alta calidad",
+   "detalle": "Se presenta un dataset pequeño de unas 6.000 oraciones por idioma, basado en artículos básicos de Wikipedia, para arrancar idiomas sin datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 788,
+   "fin_s": 884
+  },
+  {
+   "inicio": "14:44",
+   "tema": "Minería de bitexts y sentence encoders",
+   "detalle": "Se explica la minería de pares de traducción sobre Common Crawl usando embeddings de oraciones, y el entrenamiento con MLM y distilación multilingüe para mejorar la calidad del matching.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 884,
+   "fin_s": 1136
+  },
+  {
+   "inicio": "18:56",
+   "tema": "Pipeline de datos: identificación de idioma y limpieza",
+   "detalle": "Se describe el modelo LID, mejorado con evaluación humana de errores, y el filtrado a gran escala que genera el corpus monolingüe.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1136,
+   "fin_s": 1289
+  },
+  {
+   "inicio": "21:29",
+   "tema": "Límites de los datos para lenguas de bajos recursos",
+   "detalle": "Se discute cómo la escasez de texto monolingüe, los scripts poco representados y el dominio limitado, como el religioso, frenan la calidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1289,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "Desafíos del modelado multilingüe y seq2seq",
+   "detalle": "Se plantean tres problemas: el data augmentation para lenguas pobres, la interferencia entre idiomas y la capacidad del modelo, sobre una arquitectura encoder-decoder con atención.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1381,
+   "fin_s": 1476
+  },
+  {
+   "inicio": "24:36",
+   "tema": "Fuentes de datos y distribución de calidad",
+   "detalle": "Se comparan las fuentes (seed, datos públicos de OPUS, minería y back-translation) según su ruido y dependencia de modelos, y cómo se busca una distribución más uniforme.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1476,
+   "fin_s": 1602
+  },
+  {
+   "inicio": "26:42",
+   "tema": "Mixture of experts y overfitting",
+   "detalle": "Se muestra que los MoE escalan la capacidad pero sobreajustan fuertemente en idiomas de bajos recursos, y que hace falta regularización del gating y dropout.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1602,
+   "fin_s": 1762
+  },
+  {
+   "inicio": "29:22",
+   "tema": "Curriculum learning por recursos del idioma",
+   "detalle": "Se introducen los idiomas de bajos recursos más tarde en el entrenamiento, según el momento en que empiezan a sobreajustar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1762,
+   "fin_s": 1823
+  },
+  {
+   "inicio": "30:23",
+   "tema": "Resultados en BLEU y chrF",
+   "detalle": "Se comparan los resultados con FLORES-101 y FLORES-200, con reglas de referencia (BLEU ±0.5 como ruido, cerca de 30 como umbral de uso) y comparación con Google Translate.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1823,
+   "fin_s": 2011
+  },
+  {
+   "inicio": "33:31",
+   "tema": "Evaluación humana con XSTS",
+   "detalle": "Se describe la metodología de evaluación humana comparable entre pares de idiomas, mostrando la mejora del modelo final frente a un baseline transformer con los mismos datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2011,
+   "fin_s": 2175
+  },
+  {
+   "inicio": "36:15",
+   "tema": "Toxicidad y seguridad del usuario",
+   "detalle": "Se explica por qué los errores de traducción importan (por ejemplo, un consejo sanitario mal traducido) y el desarrollo de listas de toxicidad culturalmente específicas para 200 idiomas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2175,
+   "fin_s": 2304
+  },
+  {
+   "inicio": "38:24",
+   "tema": "Direcciones futuras y democratización",
+   "detalle": "Se proponen modelos multilingües más explícitos, soporte para lenguas habladas sin escritura y simplificar el pipeline para que otras comunidades puedan reproducirlo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2304,
+   "fin_s": 2499
+  },
+  {
+   "inicio": "41:39",
+   "tema": "Preguntas sobre calidad, hablantes y pipeline",
+   "detalle": "Se responde sobre la consulta con hablantes nativos, la proporción de trabajo en datos versus modelado y qué es Common Crawl.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2499,
+   "fin_s": 2720
+  },
+  {
+   "inicio": "45:20",
+   "tema": "Preguntas sobre LLMs, zero-shot y fine-tuning",
+   "detalle": "Se comparan los LLMs como GPT-4 con los modelos de traducción, se aclaran los resultados zero-shot y se discute el fine-tuning por dominio.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2720,
+   "fin_s": 2975
+  },
+  {
+   "inicio": "49:35",
+   "tema": "Preguntas sobre speech y fine-tuning supervisado",
+   "detalle": "Se menciona SeamlessM4T para traducción de habla y se debate si el fine-tuning supervisado de LLMs sigue siendo necesario a medida que mejoran los modelos base.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2975,
+   "fin_s": 3101
+  },
+  {
+   "inicio": "51:41",
+   "tema": "Cierre de la charla",
+   "detalle": "Se agradece a la oradora y se cierra la sesión con invitación a seguir en contacto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3101,
+   "fin_s": 3148
+  }
+ ],
+ "modelo": "haiku"
+}

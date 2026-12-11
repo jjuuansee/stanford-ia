@@ -1,0 +1,121 @@
+{
+ "resumen": "La clase explica el muestreo caso-control, muy usado en epidemiología y en datos muy desbalanceados: se pueden estimar bien los coeficientes de una regresión logística, pero el intercepto queda sesgado y se corrige con una transformación logit. Luego se generaliza la regresión logística a más de dos clases con la función softmax, también llamada regresión multinomial.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "case-control sampling",
+  "regresión logística",
+  "sesgo del intercepto",
+  "transformación logit",
+  "log-odds",
+  "muestreo prospectivo",
+  "datos desbalanceados",
+  "varianza de los coeficientes",
+  "ratio control/caso",
+  "función softmax",
+  "regresión multinomial",
+  "K-1 funciones lineales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Sesgo en el riesgo por la muestra caso-control",
+   "detalle": "La muestra tiene 160 casos y 302 controles, así que el riesgo aparente (0.35) no coincide con el real (0.05) y el modelo sobreestimaría las probabilidades.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Coeficientes correctos y intercepto sesgado",
+   "detalle": "Si el modelo es correcto, los coeficientes de las x se estiman bien con muestreo caso-control, pero la constante queda incorrecta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 30,
+   "fin_s": 60
+  },
+  {
+   "inicio": "01:00",
+   "tema": "Corrección del intercepto con logit",
+   "detalle": "Se corrige el intercepto estimado sumando la diferencia entre los log-odds del riesgo real y del riesgo aparente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 60,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Estudio prospectivo: costo y tiempo",
+   "detalle": "Seguir 1000 personas durante 20 años y registrar quién desarrolla la enfermedad es válido, pero requiere muchos recursos y años de espera.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 93,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Caso-control: elegir casos y controles ya existentes",
+   "detalle": "Se parte de personas que ya tienen o no tienen la enfermedad y se registran sus factores de riesgo, lo que lo vuelve rápido y popular en epidemiología.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 155,
+   "fin_s": 186
+  },
+  {
+   "inicio": "03:06",
+   "tema": "Datos desbalanceados y clics en anuncios",
+   "detalle": "Con clics de 0.1% casi todas las observaciones son 0, por lo que no hace falta usar todos los datos y basta con muestrear los controles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 186,
+   "fin_s": 217
+  },
+  {
+   "inicio": "03:37",
+   "tema": "Varianza según la proporción control/caso",
+   "detalle": "La varianza depende sobre todo de la cantidad de casos, y a partir de unos 5 o 6 controles por caso la mejora se estanca.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 217,
+   "fin_s": 280
+  },
+  {
+   "inicio": "04:40",
+   "tema": "Resumen de ventajas del caso-control",
+   "detalle": "Se repite que el caso-control es más barato y rápido que el seguimiento prospectivo, y que por eso es común en epidemiología.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 280,
+   "fin_s": 341
+  },
+  {
+   "inicio": "05:41",
+   "tema": "Regresión logística con más de dos clases",
+   "detalle": "La regresión logística se generaliza a K clases, que es la versión que usa el paquete glmnet en R.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 341,
+   "fin_s": 373
+  },
+  {
+   "inicio": "06:13",
+   "tema": "Función softmax para múltiples clases",
+   "detalle": "Cada clase tiene su propio modelo lineal, y las probabilidades se obtienen con exponenciales normalizadas por la suma de todas las clases.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 373,
+   "fin_s": 407
+  },
+  {
+   "inicio": "06:47",
+   "tema": "Redundancia y representación simétrica",
+   "detalle": "Como algunos términos se cancelan, bastan K-1 funciones lineales, aunque para glmnet conviene la representación simétrica con K.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 407,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Nombre alternativo: regresión multinomial",
+   "detalle": "Se aclara que la regresión logística multiclase también se llama regresión multinomial.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 442,
+   "fin_s": 449
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,77 @@
+{
+ "resumen": "La clase presenta la regla de inferencia resolution para lógica proposicional completa, a partir de las limitaciones de modus ponens y de las cláusulas de Horn. Explica cómo convertir fórmulas a conjunctive normal form, verifica la soundness de la regla con model checking y muestra cómo usarla para chequear entailment. Cierra con el análisis de complejidad exponencial y los trade-offs frente a modus ponens.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Modus ponens",
+  "Soundness y completeness",
+  "Cláusulas de Horn",
+  "Literal",
+  "Cláusula (disyunción de literales)",
+  "Regla de resolución",
+  "Conjunctive normal form (CNF)",
+  "Entailment",
+  "Refutación: añadir la negación de la consulta",
+  "Complejidad exponencial y NP-completo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de modus ponens y sus límites",
+   "detalle": "Se recuerda que modus ponens es sound pero no complete en lógica proposicional, y que restringirse a cláusulas de Horn lo vuelve completo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Equivalencias lógicas, literales y cláusulas de Horn",
+   "detalle": "Se repasan equivalencias como la de la implicación y De Morgan, se definen literal y cláusula, y se reformula Horn como cláusula con a lo sumo un literal positivo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 99,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Regla de resolución y ejemplo intuitivo",
+   "detalle": "Se generaliza modus ponens a cláusulas arbitrarias y se ilustra la resolución con el ejemplo de lluvia, nieve y tráfico.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 352,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Soundness de la resolución mediante models",
+   "detalle": "Se verifica con tablas de verdad que la resolución es sound, comprobando que los models de la base de conocimiento están contenidos en los de la conclusión.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 481,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Conversión de cualquier fórmula a CNF",
+   "detalle": "Se explica que toda fórmula proposicional puede escribirse como conjunción de cláusulas y se da la receta: eliminar implicaciones, empujar negaciones con De Morgan y distribuir or sobre and.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 638,
+   "fin_s": 854
+  },
+  {
+   "inicio": "14:14",
+   "tema": "Algoritmo de resolución para chequear entailment",
+   "detalle": "Se describe cómo probar que una base de conocimiento entails una fórmula negando la consulta, pasando todo a CNF y aplicando resolución hasta derivar falso, con un ejemplo paso a paso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 854,
+   "fin_s": 1007
+  },
+  {
+   "inicio": "16:47",
+   "tema": "Complejidad y trade-offs de resolución vs. modus ponens",
+   "detalle": "Se compara la complejidad lineal de modus ponens con la exponencial de la resolución, relacionada con SAT NP-completo, y se discuten los compromisos entre expresividad y eficiencia.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1007,
+   "fin_s": 1172
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

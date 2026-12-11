@@ -1,0 +1,146 @@
+{
+ "resumen": "La clase explica cómo se define una capa de una graph neural network como dos operaciones: transformación y agregación de mensajes de los vecinos. Repasa arquitecturas clásicas como GCN, GraphSAGE y Graph Attention Networks, y cierra con técnicas generales de deep learning como batch normalization, dropout y funciones de activación.",
+ "temas": [
+  "Grafos y GNNs",
+  "Transformers y atención",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "message passing",
+  "transformación de mensajes",
+  "agregación de mensajes",
+  "invariancia al orden de los vecinos",
+  "GCN (normalización por grado)",
+  "GraphSAGE",
+  "normalización L2",
+  "Graph Attention Network (GAT)",
+  "coeficientes de atención y softmax",
+  "multi-head attention",
+  "batch normalization",
+  "dropout",
+  "PReLU"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Componentes de una capa de GNN",
+   "detalle": "Se presenta la idea de comprimir los mensajes de los vecinos en dos pasos, transformación y agregación, y por qué la agregación debe ser invariante al orden.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Transformación de mensajes y funciones de agregación",
+   "detalle": "Se define el mensaje como una transformación lineal con la matriz W y se comparan agregadores como suma, promedio y máximo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 161,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Mensaje propio del nodo y no linealidad",
+   "detalle": "Se incorpora el embedding previo del propio nodo con otra matriz B, combinándolo por concatenación o suma, y se aplica una activación no lineal.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 319,
+   "fin_s": 546
+  },
+  {
+   "inicio": "09:06",
+   "tema": "GCN escrita como transformación y agregación",
+   "detalle": "Se reescribe la fórmula de la GCN en el marco de mensajes, mostrando que la normalización por el grado del nodo es el peso implícito de cada vecino.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 546,
+   "fin_s": 679
+  },
+  {
+   "inicio": "11:19",
+   "tema": "GraphSAGE: agregadores arbitrarios y LSTM",
+   "detalle": "Se explica cómo GraphSAGE extiende la GCN con concatenación del propio embedding y distintos agregadores, incluido un LSTM y sus problemas de orden.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 679,
+   "fin_s": 869
+  },
+  {
+   "inicio": "14:29",
+   "tema": "Normalización L2 de los embeddings",
+   "detalle": "Se explica que normalizar cada embedding a norma euclídea 1 estabiliza las escalas y puede mejorar el rendimiento.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 869,
+   "fin_s": 932
+  },
+  {
+   "inicio": "15:32",
+   "tema": "Motivación de Graph Attention Networks",
+   "detalle": "Se plantea que en GCN y GraphSAGE todos los vecinos pesan igual, y que conviene aprender la importancia de cada mensaje con un peso de atención.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 932,
+   "fin_s": 1118
+  },
+  {
+   "inicio": "18:38",
+   "tema": "Mecanismo de atención: coeficientes y softmax",
+   "detalle": "Se define un coeficiente de atención e_vu a partir de los embeddings de ambos nodos, se normaliza con softmax y se entrena junto con las matrices de transformación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1118,
+   "fin_s": 1468
+  },
+  {
+   "inicio": "24:28",
+   "tema": "Multi-head attention para estabilizar el entrenamiento",
+   "detalle": "Se usan varias funciones de atención con inicializaciones aleatorias distintas y se promedian sus agregaciones para lograr un aprendizaje más robusto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1468,
+   "fin_s": 1657
+  },
+  {
+   "inicio": "27:37",
+   "tema": "Beneficios de la atención y ejemplo en red de citas",
+   "detalle": "Se resumen ventajas como eficiencia, localidad e inductividad, y se muestra con una red de citas que la atención puede ser asimétrica.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1657,
+   "fin_s": 1882
+  },
+  {
+   "inicio": "31:22",
+   "tema": "Resumen y módulos modernos de deep learning",
+   "detalle": "Se repasan los componentes de diseño de una capa de GNN y se anticipa que batch normalization, dropout y skip connections también pueden integrarse.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1882,
+   "fin_s": 1946
+  },
+  {
+   "inicio": "32:26",
+   "tema": "Batch normalization en GNNs",
+   "detalle": "Se explica cómo centrar y escalar los embeddings de un mini-batch por coordenada, con parámetros entrenables gamma y beta, para estabilizar el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1946,
+   "fin_s": 2103
+  },
+  {
+   "inicio": "35:03",
+   "tema": "Dropout aplicado a la función de mensaje",
+   "detalle": "Se describe cómo dropout pone neuronas en cero durante el entrenamiento para evitar overfitting, aplicándolo a la capa lineal de los mensajes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2103,
+   "fin_s": 2201
+  },
+  {
+   "inicio": "36:41",
+   "tema": "Funciones de activación: ReLU, sigmoid y PReLU",
+   "detalle": "Se comparan ReLU, sigmoid y parametric ReLU, cuyo coeficiente negativo es entrenable y funciona mejor empíricamente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2201,
+   "fin_s": 2327
+  },
+  {
+   "inicio": "38:47",
+   "tema": "Cierre y herramienta GraphGym",
+   "detalle": "Se resumen las opciones de diseño de arquitecturas de GNN y se presenta GraphGym para probar combinaciones de forma sencilla.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2327,
+   "fin_s": 2409
+  }
+ ],
+ "modelo": "haiku"
+}

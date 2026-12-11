@@ -1,0 +1,88 @@
+{
+ "resumen": "La clase introduce el aprendizaje no supervisado, en contraste con el supervisado, y se enfoca en Principal Components Analysis (PCA). Explica qué son las componentes principales como combinaciones lineales de máxima varianza, cómo se normalizan los loadings y cómo se calculan con SVD, con un ejemplo geométrico en dos dimensiones.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "aprendizaje no supervisado",
+  "aprendizaje supervisado",
+  "PCA (Principal Components Analysis)",
+  "componentes principales",
+  "loadings (vector de cargas)",
+  "varianza máxima",
+  "normalización de pesos (suma de cuadrados = 1)",
+  "centrado de variables (media cero)",
+  "SVD (descomposición en valores singulares)",
+  "scores de componentes principales",
+  "reducción de dimensionalidad",
+  "clustering"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Supervisado vs. no supervisado: la diferencia de las etiquetas",
+   "detalle": "Se compara el aprendizaje supervisado, donde la etiqueta Y guía el entrenamiento, con el no supervisado, donde solo hay features X, usando el ejemplo de los bloques LEGO.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Objetivos del aprendizaje no supervisado y los dos métodos",
+   "detalle": "Se plantea que el objetivo es más difuso que la predicción de Y y se anticipan PCA, para visualizar datos o preprocesar features, y clustering, para agrupar observaciones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 97,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "Por qué crece la importancia del no supervisado",
+   "detalle": "Se dan ejemplos como subgrupos de cáncer de mama a partir de expresión génica, segmentación de compradores y agrupación de películas, y se explica que abundan los datos sin etiquetar porque etiquetarlos es costoso.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 188,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "PCA: representación de baja dimensión de los datos",
+   "detalle": "Se presenta PCA como una técnica de los años 30 que encuentra una secuencia de combinaciones lineales de máxima varianza y no correlacionadas, útil para visualizar datos y como features para aprendizaje supervisado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 350,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Definición formal de la primera componente y loadings",
+   "detalle": "Se define Z1 como combinación lineal de las X con pesos phi, se explica por qué hay que restringir los pesos a suma de cuadrados igual a 1 y se llaman loadings a esos pesos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 443,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Ejemplo en dos dimensiones: gasto en publicidad y población",
+   "detalle": "Sobre el gráfico de publicidad vs. población, se muestra que la primera componente es la proyección en la dirección de máxima varianza y que la segunda es ortogonal a la primera, al no estar correlacionadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 503,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "Cálculo de las componentes: centrado y SVD",
+   "detalle": "Se centran las columnas de X para que tengan media cero, de modo que la varianza sea la suma de cuadrados, y el problema de optimización con restricción se resuelve con la descomposición en valores singulares (SVD).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 566,
+   "fin_s": 660
+  },
+  {
+   "inicio": "11:00",
+   "tema": "Scores y lectura geométrica de la primera componente",
+   "detalle": "Los valores z obtenidos son los scores de la primera componente, que equivalen a las proyecciones de cada punto sobre la recta de máxima varianza, medidas desde el origen con signo positivo o negativo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 660,
+   "fin_s": 757
+  }
+ ],
+ "modelo": "haiku"
+}

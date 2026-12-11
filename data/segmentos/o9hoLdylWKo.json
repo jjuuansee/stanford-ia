@@ -1,0 +1,104 @@
+{
+ "resumen": "El video es la clase 3.3 del curso STATS-PY (Statistical Learning con Python) sobre regresión lineal múltiple: el modelo con varios predictores, su interpretación de coeficientes cuando las variables están correlacionadas, y el cálculo de estimadores de mínimos cuadrados. Usa el ejemplo de publicidad (TV, radio, newspaper vs. sales) para mostrar cómo cambian las conclusiones según las correlaciones entre predictores, y advierte contra inferir causalidad solo a partir de datos observacionales.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "regresión lineal múltiple",
+  "hiperplano",
+  "mínimos cuadrados",
+  "coeficientes betas",
+  "correlación entre predictores",
+  "interpretación de coeficientes",
+  "causalidad vs. correlación",
+  "estadístico t",
+  "valor p",
+  "datos observacionales",
+  "multicolinealidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Origen del nombre 'regresión' y el modelo múltiple",
+   "detalle": "Se explica el origen histórico del término regression (regresión hacia la media) y se introduce la regresión lineal múltiple con varios predictores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Modelo múltiple y el hiperplano de ajuste",
+   "detalle": "Se plantea la ecuación con intercepto y un beta por predictor, usando el ejemplo de publicidad (TV, radio, newspaper vs. sales), y se muestra que el ajuste es un hiperplano en lugar de una recta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 62,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Interpretación de coeficientes y efecto de la correlación",
+   "detalle": "Se explica que cada coeficiente mide el cambio en Y con los demás predictores fijos, y que la correlación entre predictores vuelve difícil esa interpretación y eleva la varianza de los coeficientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 157,
+   "fin_s": 252
+  },
+  {
+   "inicio": "04:12",
+   "tema": "Por qué evitar afirmaciones causales",
+   "detalle": "Se argumenta que al cambiar un predictor los demás suelen cambiar también (presupuesto fijo, mayor gasto general), por lo que no se pueden hacer afirmaciones de causalidad con datos observacionales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 252,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Lecturas recomendadas y frase de George Box",
+   "detalle": "Se recomienda el capítulo 'The Woes of Regression Coefficients' de Mosteller y Tukey, y se cita a George Box: 'all models are wrong, but some are useful'.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 349,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Ejemplos: monedas y tackles de fútbol americano",
+   "detalle": "Dos ejercicios para pensar: el coeficiente de monedas de penny/nickel/dime cambia al incluir el total de cambio, y el coeficiente negativo de altura en tackles según el peso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 380,
+   "fin_s": 541
+  },
+  {
+   "inicio": "09:01",
+   "tema": "Perturbar el sistema para conclusiones causales",
+   "detalle": "Se retoma la idea de Box de que para saber qué pasa al perturbar un sistema hay que perturbarlo, no solo observarlo pasivamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 541,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Estimadores de mínimos cuadrados múltiples",
+   "detalle": "Se define el criterio de minimizar la suma de cuadrados de los residuos alrededor del hiperplano, y se comenta que hoy se calculan con software y no a mano.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 605,
+   "fin_s": 731
+  },
+  {
+   "inicio": "12:11",
+   "tema": "Lectura de la tabla de coeficientes de publicidad",
+   "detalle": "Se interpretan coeficientes, errores estándar, estadístico t y valores p de TV, radio y newspaper, condicionados a los otros predictores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 731,
+   "fin_s": 862
+  },
+  {
+   "inicio": "14:22",
+   "tema": "Correlación entre predictores y pérdida de significancia",
+   "detalle": "La correlación de 0.35 entre radio y newspaper hace que el efecto de newspaper quede absorbido por radio, mientras que TV y radio, poco correlacionados, aportan efectos complementarios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 862,
+   "fin_s": 938
+  }
+ ],
+ "modelo": "haiku"
+}

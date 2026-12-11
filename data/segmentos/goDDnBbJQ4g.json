@@ -1,0 +1,130 @@
+{
+ "resumen": "La clase presenta la familia exponencial, una forma canónica de distribuciones de probabilidad que permite hacer inferencia y aprendizaje de manera uniforme. Luego muestra cómo esa forma da lugar a los modelos lineales generalizados (GLM), incluida la regresión logística y la clasificación multiclase con softmax. El profesor cierra con la cross-entropy y con una discusión sobre features y el valor de los modelos lineales.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "familia exponencial",
+  "parámetros naturales",
+  "estadísticos suficientes (T(y))",
+  "log partition function",
+  "Bernoulli y Gaussian en forma exponencial",
+  "modelos lineales generalizados (GLM)",
+  "función canónica de respuesta",
+  "one-hot encoding",
+  "softmax",
+  "cross-entropy y logits",
+  "label smoothing",
+  "concavidad de la log-verosimilitud"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Contexto del curso y por qué importa la familia exponencial",
+   "detalle": "Se ubica la clase dentro del curso de supervised learning, se anticipa el bloque de unsupervised y se aclara que el formalismo es histórico y útil pero no el estado del arte.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Definición: forma canónica y sus componentes",
+   "detalle": "Se define p(y; η) = b(y) exp(η·T(y) − a(η)) y se explican los parámetros naturales, los estadísticos suficientes, la base measure y la log partition function.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 320,
+   "fin_s": 823
+  },
+  {
+   "inicio": "13:43",
+   "tema": "Bernoulli como familia exponencial",
+   "detalle": "Se reescribe la distribución de Bernoulli en la forma canónica, se propone η = log(φ/(1−φ)) y se verifica que a(η) = log(1 + e^η).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 823,
+   "fin_s": 1214
+  },
+  {
+   "inicio": "20:14",
+   "tema": "Qué se gana al llevar una distribución a esa forma",
+   "detalle": "Se explica que, una vez en forma exponencial, la inferencia y el aprendizaje se vuelven procedimientos mecánicos, y que no se debe usar la transformación de forma abusiva porque implica perder información.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1214,
+   "fin_s": 1429
+  },
+  {
+   "inicio": "23:49",
+   "tema": "Gaussian con varianza fija como ejemplo",
+   "detalle": "Se escribe la Gaussian con σ² = 1 en forma exponencial, con η = μ, T(y) = y y a(η) = η²/2, y se muestra que la derivada de a da la media.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1429,
+   "fin_s": 1708
+  },
+  {
+   "inicio": "28:28",
+   "tema": "Media, varianza y concavidad de la log-verosimilitud",
+   "detalle": "Se enuncian las propiedades E[y|η] = ∂a/∂η y Var = ∂²a/∂η², y se concluye que el MLE en las coordenadas naturales es un problema cóncavo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1708,
+   "fin_s": 2127
+  },
+  {
+   "inicio": "35:27",
+   "tema": "Supuestos de los modelos lineales generalizados",
+   "detalle": "Se plantean tres supuestos: y | x sigue una familia exponencial, la η es lineal en x, y la predicción es E[y|x]; también se mapea el tipo de dato a la distribución (binario, real, conteo).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2127,
+   "fin_s": 2576
+  },
+  {
+   "inicio": "42:56",
+   "tema": "Regresión logística vista como GLM",
+   "detalle": "Se traduce la regresión logística a la terminología de GLM (parámetro del modelo, parámetro natural, parámetro canónico, respuesta canónica) y se muestra que la Gaussian también encaja en el mismo esquema.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2576,
+   "fin_s": 2834
+  },
+  {
+   "inicio": "47:14",
+   "tema": "Poder de lo lineal, features y el caso Gaussiano",
+   "detalle": "Se discute por qué los modelos lineales siguen siendo potentes si se eligen buenas features, se compara con kernels y se argumenta que, con muchos datos, los modelos simples funcionan muy bien.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2834,
+   "fin_s": 3113
+  },
+  {
+   "inicio": "51:53",
+   "tema": "Multiclase: one-hot y scores lineales con softmax",
+   "detalle": "Se presenta la clasificación multiclase con vectores one-hot, un score lineal por clase, la normalización por exponencial y la intuición de one-vs-all.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3113,
+   "fin_s": 3746
+  },
+  {
+   "inicio": "1:02:26",
+   "tema": "Entrenamiento con cross-entropy, logits y label smoothing",
+   "detalle": "Se deriva la pérdida de cross-entropy como −log p̂(y_i), se define el término logit, se explica el signo negativo y se conecta con la regresión logística binaria; también se menciona el label smoothing.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3746,
+   "fin_s": 4316
+  },
+  {
+   "inicio": "1:11:56",
+   "tema": "Features, PCA y errores sistemáticos del modelo",
+   "detalle": "Se responde sobre dimensiones altas, la utilidad de PCA para centrar y normalizar datos, el paso a features crudas en redes neuronales y por qué los modelos fallan cuando las features son malas o correlacionan con el fondo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4316,
+   "fin_s": 4563
+  },
+  {
+   "inicio": "1:16:03",
+   "tema": "Recap y cierre de la clase",
+   "detalle": "Se resumen la familia exponencial, los GLM y la multiclase, y se anticipa que las próximas clases verán kernels, SVM, redes neuronales y luego unsupervised learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4563,
+   "fin_s": 4645
+  }
+ ],
+ "modelo": "haiku"
+}

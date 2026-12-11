@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase de CS229 que repasa variantes de attention para ahorrar memoria y cómputo (grouped query attention, sliding window attention, normalización de queries y keys) y explica mixture of experts. Después presenta cómo adaptar LLMs ya preentrenados con in-context learning, zero-shot y supervised fine tuning / instruction tuning. Nota: el título del video menciona RL y policy gradient, pero la transcripción no los cubre.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "KV cache",
+  "grouped query attention",
+  "multi-query attention",
+  "sliding window attention",
+  "normalización por raíz de dh",
+  "mixture of experts",
+  "routing y shared experts",
+  "in-context learning (few-shot)",
+  "zero-shot",
+  "instruction tuning",
+  "supervised fine-tuning",
+  "negative log likelihood"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de attention y multi-head",
+   "detalle": "Se repasan queries, keys, values, la máscara autoregresiva, la fórmula con softmax y el uso de múltiples hats.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 295
+  },
+  {
+   "inicio": "04:55",
+   "tema": "KV cache y cuello de botella de memoria",
+   "detalle": "Se explica que guardar K y V ocupa mucha memoria de GPU, limita el batch size y deja el cómputo subutilizado.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 295,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Grouped query attention",
+   "detalle": "Se reduce el número de grupos de keys y values compartiéndolos entre varias queries, con la formalización matemática y el caso de multi-query attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 450,
+   "fin_s": 915
+  },
+  {
+   "inicio": "15:15",
+   "tema": "Normalización del producto interno (raíz de dh)",
+   "detalle": "Se justifica heurísticamente dividir por raíz de dh para mantener la escala independiente de la dimensión.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 915,
+   "fin_s": 1090
+  },
+  {
+   "inicio": "18:10",
+   "tema": "Preguntas sobre queries, grupos y orden",
+   "detalle": "Se discute por qué no se guardan las queries, cómo elegir tau y que el orden del mapeo no importa porque todo se aprende.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1090,
+   "fin_s": 1558
+  },
+  {
+   "inicio": "25:58",
+   "tema": "Sliding window attention",
+   "detalle": "Se limita cada query a las últimas w posiciones para pasar de cómputo cuadrático a lineal, con el límite de olvido de l por w tokens.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1558,
+   "fin_s": 1830
+  },
+  {
+   "inicio": "30:30",
+   "tema": "Normalizar queries y keys antes del producto",
+   "detalle": "Se aplica RMS norm a q y k antes del inner product para mantener la escala estable, como en algunos modelos open source.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1830,
+   "fin_s": 1970
+  },
+  {
+   "inicio": "32:50",
+   "tema": "Mixture of experts: idea y motivación",
+   "detalle": "Se reemplaza el MLP grande por muchos expertos con activación parcial, separando parámetros totales de parámetros activos (ej. 30B-A3B).",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1970,
+   "fin_s": 2470
+  },
+  {
+   "inicio": "41:10",
+   "tema": "Routing, shared experts y balanceo de carga",
+   "detalle": "Se detalla el módulo de routing con top-k y pesos renormalizados, los shared experts y la regularización para uso uniforme de los expertos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2470,
+   "fin_s": 2960
+  },
+  {
+   "inicio": "49:20",
+   "tema": "Por qué MoE es más eficiente",
+   "detalle": "Se explica que MoE permite más parámetros con cómputo de inferencia acotado, haciendo viable un modelo de un trillón de parámetros.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2960,
+   "fin_s": 3088
+  },
+  {
+   "inicio": "51:28",
+   "tema": "In-context learning y few-shot",
+   "detalle": "Se muestra cómo adaptar un LLM a una tarea concatenando ejemplos en el prompt sin actualizar parámetros, con ejemplos de suma y clasificación de emails.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3088,
+   "fin_s": 3557
+  },
+  {
+   "inicio": "59:17",
+   "tema": "Zero-shot y su impacto en la industria",
+   "detalle": "Se describe el prompting solo con descripción de tarea, el hallazgo de GPT-3 y cómo cambia el despliegue de modelos en empresas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3557,
+   "fin_s": 3780
+  },
+  {
+   "inicio": "1:03:00",
+   "tema": "Propiedades emergentes y destilación",
+   "detalle": "Se discute cuán grande debe ser el modelo para estas capacidades y cómo la destilación las lleva a modelos chicos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3780,
+   "fin_s": 3870
+  },
+  {
+   "inicio": "1:04:30",
+   "tema": "Instruction tuning y supervised fine-tuning",
+   "detalle": "Se define la loss de negative log likelihood sobre las respuestas y se distingue instruction tuning como tipo de SFT.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3870,
+   "fin_s": 4090
+  },
+  {
+   "inicio": "1:08:10",
+   "tema": "Preguntas sobre SFT, chain of thought y MoE",
+   "detalle": "Se discute el riesgo de imitar a los humanos, chain of thought generado por el modelo, cuándo se hace SFT y fine-tuning de subconjuntos de expertos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4090,
+   "fin_s": 4399
+  }
+ ],
+ "modelo": "sonnet"
+}

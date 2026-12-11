@@ -1,0 +1,97 @@
+{
+ "resumen": "El video explica cómo extender el maximal margin classifier para datos que no son separables con un hiperplano, o que son sensibles al ruido y a los outliers. Introduce el support vector classifier, que usa un margen blando (soft margin) controlado por el parámetro de regularización C. Cierra con un caso donde el margen blando tampoco alcanza y anticipa que habrá que doblar el margen en la siguiente parte.",
+ "temas": [
+  "Regresión y clasificación",
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Maximal margin classifier",
+  "Support vector classifier",
+  "Soft margin",
+  "Hiperplano separador",
+  "Datos no separables",
+  "Variables de holgura (epsilon)",
+  "Parámetro C",
+  "Regularización",
+  "Trade-off sesgo-varianza",
+  "Sensibilidad a outliers",
+  "Estandarización de variables",
+  "Optimización convexa"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Límites del maximal margin classifier",
+   "detalle": "Se plantea la necesidad de extender el clasificador de margen máximo para cuando los datos no pueden separarse perfectamente con un hiperplano.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Datos no separables y relación entre n y p",
+   "detalle": "Se muestra que con muchos puntos en relación a las dimensiones hay solapamiento, mientras que con más dimensiones que muestras siempre se puede separar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 32,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Sensibilidad al ruido y a un punto outlier",
+   "detalle": "Agregar un solo punto nuevo obliga a inclinar mucho el hiperplano, lo que muestra un comportamiento no robusto del clasificador de margen máximo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 65,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Introducción del margen blando",
+   "detalle": "Se presenta el support vector classifier como una forma de maximizar un soft margin que permite relajar la separación exacta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 127,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Puntos del lado incorrecto del margen",
+   "detalle": "Se explica que ensanchar el margen implica tolerar algunos puntos mal ubicados, y que esto regulariza el modelo porque el margen depende de más puntos que los más cercanos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 160,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Formulación con holguras y presupuesto C",
+   "detalle": "Se modifica el problema de optimización agregando una variable de holgura epsilon por punto y un presupuesto total de solapamiento C, que se resuelve como un problema convexo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 224,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "C como parámetro de regularización",
+   "detalle": "Se muestra cómo al cambiar C el margen se ensancha o angosta, y que más puntos involucrados en la orientación del margen lo vuelven más estable, con un trade-off sesgo-varianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 319,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Estandarizar variables antes del SVM",
+   "detalle": "A partir de una pregunta de Rob, se explica que hay que estandarizar las variables porque la distancia euclidiana trata todas como iguales, igual que en lasso y ridge.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 413,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Casos donde el margen blando no alcanza",
+   "detalle": "Se presenta un ejemplo artificial con un grupo de puntos rodeado por otro en ambos lados, donde ningún margen blando da un buen clasificador, y se anticipa que la solución será doblar el margen.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 446,
+   "fin_s": 485
+  }
+ ],
+ "modelo": "haiku"
+}

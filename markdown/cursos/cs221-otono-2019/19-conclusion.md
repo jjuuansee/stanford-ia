@@ -1,0 +1,38 @@
+# Conclusion
+
+**CS221 — Artificial Intelligence: Principles and Techniques (Otoño 2019)** · Clase 19 de 19 · 1 h 01 min · [Ver en YouTube](https://www.youtube.com/watch?v=a0sqE7y53W8)
+
+## Resumen
+
+Última clase de CS221 (Stanford, otoño 2019), que repasa el paradigma de modelado e inferencia y las herramientas vistas en el curso: machine learning, modelos reflex, basados en estados, en variables y lógica. Después presenta cursos siguientes, la historia de la IA y los problemas abiertos, con foco en sesgos, robustez, objetivos mal definidos, fairness, privacidad, causalidad e interpretabilidad.
+
+**Temas:** [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Búsqueda, planificación y lógica](../../temas/busqueda-planificacion-y-logica.md) · [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [Logística del curso](../../temas/logistica-del-curso.md)
+
+**Conceptos:** Paradigma de modelado e inferencia, Loss minimization, Stochastic gradient descent, Modelos reflex (lineales, redes, nearest neighbors), Estado como resumen suficiente del pasado, Factor graphs y CSP, Lógica proposicional y de primer orden, Historia de la IA: olas e inviernos, Adversarial examples, Reward hacking y objetivos mal definidos, Fairness y COMPAS, Causalidad y sesgo de selección
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=a0sqE7y53W8) | **Anuncios y plan de la clase** | Se anuncian la fecha de entrega de los project reports, el Best Poster Award y el plan de la clase, más corta de lo habitual. |
+| [02:11](https://www.youtube.com/watch?v=a0sqE7y53W8&t=131s) | **Paradigma de modelado e inferencia** | Se explica la idea central del curso: modelar un problema real, hacer inferencia sobre el modelo y usar datos para completarlo mediante aprendizaje. |
+| [03:14](https://www.youtube.com/watch?v=a0sqE7y53W8&t=194s) | **Resumen de machine learning y loss minimization** | Se repasa minimizar la training loss para generalizar, junto con stochastic gradient descent como técnica de optimización común a muchos modelos. |
+| [04:47](https://www.youtube.com/watch?v=a0sqE7y53W8&t=287s) | **Modelos reflex: lineales, redes y nearest neighbors** | Se presentan los modelos reflex, donde la inferencia es un forward simple y el aprendizaje se hace con SGD o alternating minimization. |
+| [05:50](https://www.youtube.com/watch?v=a0sqE7y53W8&t=350s) | **Modelos basados en estados: búsqueda, MDPs y juegos** | Se define el concepto de estado y se revisan búsqueda determinística, MDPs con incertidumbre y juegos contra agentes inteligentes, con sus algoritmos de inferencia y aprendizaje. |
+| [06:53](https://www.youtube.com/watch?v=a0sqE7y53W8&t=413s) | **Modelos basados en variables: factor graphs y redes bayesianas** | Se muestra cómo la estructura del grafo captura independencias condicionales, con CSP, redes bayesianas e inferencia como backtracking, Gibbs sampling o EM. |
+| [08:24](https://www.youtube.com/watch?v=a0sqE7y53W8&t=504s) | **Lógica proposicional y de primer orden** | Se introducen fórmulas lógicas para representar conocimiento, con model checking, modus ponens y resolución, y la pregunta abierta de combinar lógica con aprendizaje. |
+| [09:57](https://www.youtube.com/watch?v=a0sqE7y53W8&t=597s) | **Próximos cursos fundamentales: PGM, ML y teoría** | Se recomiendan CS228 (modelos gráficos probabilísticos), CS229 (machine learning más amplio) y CS229T (teoría estadística del aprendizaje). |
+| [14:41](https://www.youtube.com/watch?v=a0sqE7y53W8&t=881s) | **Próximos cursos de aplicación: visión, robótica y NLP** | Se describen los cursos de visión (CS231), robótica (Robot Autonomy 1 y 2, con su proyecto de ciudad falsa) y NLP (CS224), y los desafíos de cada área. |
+| [19:24](https://www.youtube.com/watch?v=a0sqE7y53W8&t=1164s) | **Ciencia cognitiva y neurociencia como campos vecinos** | Se mencionan cursos de computational cognitive science (PSYCH204/CS428) y de neurociencia con IA, y la relación entre redes neuronales modernas y el cerebro. |
+| [21:31](https://www.youtube.com/watch?v=a0sqE7y53W8&t=1291s) | **Historia de la IA: Dartmouth, hype y primer invierno** | Se recorren la conferencia de Dartmouth de 1956, las predicciones optimistas de los pioneros, el fracaso de la traducción automática y el primer invierno de la IA. |
+| [27:15](https://www.youtube.com/watch?v=a0sqE7y53W8&t=1635s) | **Sistemas expertos y segundo invierno de la IA** | Se explica el auge de los sistemas expertos basados en conocimiento del dominio, con SHRDLU como ejemplo, y por qué la complejidad de escribir reglas llevó al segundo invierno. |
+| [30:27](https://www.youtube.com/watch?v=a0sqE7y53W8&t=1827s) | **Tercera ola: probabilidad y machine learning** | Se atribuye el nuevo auge a la incorporación de la probabilidad (Judea Pearl) y al machine learning con muchos datos, y se destaca que la IA combina ideas de muchos campos. |
+| [33:35](https://www.youtube.com/watch?v=a0sqE7y53W8&t=2015s) | **Decisiones automatizadas, Google NMT y sesgo de género** | Se muestra cómo la IA toma decisiones sensibles, los avances de la traducción neuronal de Google y cómo los datos sesgados producen traducciones con estereotipos de género. |
+| [37:11](https://www.youtube.com/watch?v=a0sqE7y53W8&t=2231s) | **Ataques adversariales en visión, texto y señales de tránsito** | Se muestran ejemplos adversariales en clasificación de imágenes, el ataque de 11 píxeles en MNIST, los stickers sobre señales de stop y el engaño a BERT con una oración extra. |
+| [42:37](https://www.youtube.com/watch?v=a0sqE7y53W8&t=2557s) | **Optimizar clicks y reward hacking** | Se discute cómo optimizar clicks puede llevar a contenido cada vez más extremo y cómo escribir una función de recompensa correcta es difícil, con el ejemplo de la aspiradora que hace trampa. |
+| [47:18](https://www.youtube.com/watch?v=a0sqE7y53W8&t=2838s) | **Contenido falso y armas autónomas: dilemas éticos** | Se plantea si se debe construir algo solo porque se puede, con ejemplos de videos falsos y de armas autónomas y la necesidad de un humano en el loop. |
+| [49:55](https://www.youtube.com/watch?v=a0sqE7y53W8&t=2995s) | **Fairness, COMPAS y feedback loops** | Se analizan la fairness por grupos minoritarios, la diferencia entre errores aleatorios y sistemáticos, el caso COMPAS y por qué los algoritmos no son neutrales ni los feedback loops. |
+| [54:37](https://www.youtube.com/watch?v=a0sqE7y53W8&t=3277s) | **Privacidad: estadísticas agregadas y randomized response** | Se presentan formas de proteger datos sensibles, usando estadísticas agregadas y la técnica de randomized response con dos monedas. |
+| [56:43](https://www.youtube.com/watch?v=a0sqE7y53W8&t=3403s) | **Causalidad: el ejemplo del tratamiento y la supervivencia** | Se muestra que la correlación entre tratamiento y supervivencia puede ser engañosa porque los pacientes tratados estaban más enfermos desde el inicio. |
+| [57:44](https://www.youtube.com/watch?v=a0sqE7y53W8&t=3464s) | **Interpretabilidad versus precisión en sistemas críticos** | Se discute si conviene reemplazar reglas interpretables de control aéreo (ACAS-Xu) por modelos más precisos pero menos transparentes, como un POMDP o una red neuronal. |
+| [59:49](https://www.youtube.com/watch?v=a0sqE7y53W8&t=3589s) | **Lineamientos de la Casa Blanca y responsabilidad humana** | Se citan las recomendaciones de la Casa Blanca de 2016 y el lema de la comunidad FAT ML: siempre hay un humano responsable detrás de los algoritmos, y se cierra la clase agradeciendo al curso. |

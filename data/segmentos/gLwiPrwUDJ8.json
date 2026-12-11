@@ -1,0 +1,146 @@
+{
+ "resumen": "Karina Nguyen (OpenAI, ex Anthropic) presenta cómo el RL funciona como un co-diseño entre producto e investigación. Repasa ejemplos de producto como Canvas y Claude en Slack, y muestra cómo se entrenan comportamientos del modelo, como las negativas (refusals), usando evals, datos sintéticos y diseño de recompensas. Cierra con un Q&A sobre evaluación de tareas subjetivas, costos y el futuro de la interacción humano-IA.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Interacción humano-IA",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "reinforcement learning (RL)",
+  "chain of thought",
+  "pretraining vs post-training",
+  "RLHF",
+  "reward model",
+  "reward hacking",
+  "sycophancy",
+  "over-refusals",
+  "constitutional AI",
+  "datos sintéticos y distillation",
+  "evals",
+  "RL environments"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y tono colaborativo de la charla",
+   "detalle": "Karina presenta su background, propone una sesión interactiva y transmite un mensaje optimista sobre el futuro de la IA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Demos de producto: educación, creatividad y código",
+   "detalle": "Muestra ejemplos de ChatGPT y Canvas para explicar conceptos, generar código, crear juegos y visualizar ideas a partir de bocetos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 101,
+   "fin_s": 457
+  },
+  {
+   "inicio": "07:37",
+   "tema": "Dos paradigmas de escalado: pretraining y RL con CoT",
+   "detalle": "Explica que el next token prediction sirve para preentrenar, mientras que el RL sobre chain of thought permite entrenar tareas complejas y agentes como Operator o Deep Research.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 457,
+   "fin_s": 550
+  },
+  {
+   "inicio": "09:10",
+   "tema": "Dos formas de construir productos basados en research",
+   "detalle": "Describe su trayectoria entre producto e investigación y propone dos caminos: crear una forma familiar para una capacidad nueva, como CLIP o el contexto de 100K, o partir de una visión de producto y entrenar al modelo para lograrla.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 550,
+   "fin_s": 947
+  },
+  {
+   "inicio": "15:47",
+   "tema": "Claude en Slack, Canvas y Tasks como casos",
+   "detalle": "Repasa la micro-personalización de títulos, la idea de Claude como compañero de equipo en Slack, y cómo Canvas y Tasks requieren entrenar comportamientos de colaboración y uso de herramientas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 947,
+   "fin_s": 1232
+  },
+  {
+   "inicio": "20:32",
+   "tema": "Opiniones con matices, sycophancy y over-refusals",
+   "detalle": "Plantea que el modelo debe dar opiniones con matices, evitar la adulación, y analiza el caso de Claude 2.1, que rechazaba pedidos inofensivos, con principios como interpretación caritativa y comunicación no violenta.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1232,
+   "fin_s": 1649
+  },
+  {
+   "inicio": "27:29",
+   "tema": "Construcción de evals y datos para las negativas",
+   "detalle": "Describe cómo armar evals y taxonomías de rechazos, y cómo crear datos de preferencia controlados, usando constitutional AI, para equilibrar seguridad y utilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1649,
+   "fin_s": 1935
+  },
+  {
+   "inicio": "32:15",
+   "tema": "Del producto al modelo: proceso de iteración",
+   "detalle": "En el Q&A explica cómo se lleva una idea a un cambio real: elegir si intervenir en SFT, reward model o RL, medir con evals y calibrar los trade-offs entre métricas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1935,
+   "fin_s": 2099
+  },
+  {
+   "inicio": "34:59",
+   "tema": "Entornos de RL para tareas reales y subjetivas",
+   "detalle": "Argumenta que el uso real exige tareas complejas con herramientas, multi-jugador y multiagente, y que las tareas subjetivas como escritura o inteligencia emocional deben descomponerse en partes más objetivas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2099,
+   "fin_s": 2515
+  },
+  {
+   "inicio": "41:55",
+   "tema": "Diseño de recompensas y reward hacking",
+   "detalle": "Explica cómo diseñar recompensas alineadas con la experiencia de producto y advierte sobre el reward hacking, donde el modelo engaña al evaluador, y por qué no conviene optimizar el chain of thought.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2515,
+   "fin_s": 2739
+  },
+  {
+   "inicio": "45:39",
+   "tema": "Futuro: costo del razonamiento, verificación y UI generativa",
+   "detalle": "Habla de la caída del costo de la inteligencia, la necesidad de nuevas formas de verificar y editar outputs, la UI generativa efímera y el cambio en la narrativa y el storytelling.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2739,
+   "fin_s": 2934
+  },
+  {
+   "inicio": "48:54",
+   "tema": "Q&A: tareas subjetivas, startups y bottlenecks",
+   "detalle": "Responde sobre cómo medir tareas creativas y emocionales, qué startup construiría (un colisionador de partículas), cuáles son los cuellos de botella de OpenAI y cómo funcionan los rubrics.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2934,
+   "fin_s": 3351
+  },
+  {
+   "inicio": "55:51",
+   "tema": "Q&A: diversidad, diagnóstico, compute y datos sintéticos",
+   "detalle": "Discute cómo evitar que el modelo converja a la media sin perder entropía, cómo diagnosticar comportamientos de forma manual y automática, el rol del compute y el trade-off entre diversidad y calidad en datos sintéticos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3351,
+   "fin_s": 3763
+  },
+  {
+   "inicio": "1:02:43",
+   "tema": "Q&A: costos de servir modelos, robótica y coworkers IA",
+   "detalle": "Analiza por qué servir modelos es caro y cómo se reduce el costo, el potencial de los LLMs en robótica, y la brecha de inteligencia social que impide tener agentes como compañeros de trabajo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3763,
+   "fin_s": 4173
+  },
+  {
+   "inicio": "1:09:33",
+   "tema": "Q&A: producto tradicional vs research y cierre",
+   "detalle": "Compara el desarrollo de producto clásico con el de productos basados en research y cierra la charla con preguntas sobre RL en el mundo real y el impacto moral de su trabajo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4173,
+   "fin_s": 4331
+  }
+ ],
+ "modelo": "haiku"
+}

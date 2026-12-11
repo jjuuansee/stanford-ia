@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase presenta la síntesis de programas (program synthesis): generar un programa a partir de una especificación lógica, de ejemplos o de lenguaje natural. Conecta ese problema con la ambigüedad del lenguaje natural, el razonamiento pragmático y la evolución de Codex y AlphaCode, con sus métricas, técnicas de muestreo y límites actuales.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Búsqueda, planificación y lógica",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "program synthesis",
+  "especificaciones lógicas vs. ejemplos input/output",
+  "ambigüedad en síntesis por ejemplos (FlashFill)",
+  "razonamiento pragmático y RSA",
+  "Codex y GitHub como datos de entrenamiento",
+  "pass@k y benchmark HumanEval",
+  "muestreo, temperatura y reranking por log-probabilidad",
+  "AlphaCode: muestreo masivo, GOLD y value conditioning",
+  "clustering de programas por comportamiento",
+  "composicionalidad como límite de los modelos",
+  "uso de herramientas externas (calculadora, Python, Toolformer)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios y logística del curso",
+   "detalle": "Se anuncian el milestone del proyecto, el cuidado de costos en Azure y AWS, una charla sobre entrenamiento de LLMs y la primera invited talk.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Qué es program synthesis y cuándo conviene usarla",
+   "detalle": "Se define la síntesis de programas como un programa que escribe programas a partir de una especificación, y se discute por qué es útil cuando la verificación automática es posible.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 70,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Especificaciones lógicas, ejemplos y FlashFill",
+   "detalle": "Se muestra cómo especificar un sort con fórmulas lógicas y con input/output, se ven sus ambigüedades y el caso de FlashFill en Excel.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 317,
+   "fin_s": 861
+  },
+  {
+   "inicio": "14:21",
+   "tema": "Ambigüedad del lenguaje natural y Winograd",
+   "detalle": "Se explica por qué el lenguaje natural es ambiguo a propósito por eficiencia y cómo el Winograd Schema Challenge pone a prueba el razonamiento sobre el mundo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 861,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Razonamiento pragmático y modelo RSA",
+   "detalle": "Se presenta el modelo RSA como un juego recursivo entre hablante y oyente bayesianos, con ejemplos de cooperatividad y de resolución de referencias.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1015,
+   "fin_s": 1426
+  },
+  {
+   "inicio": "23:46",
+   "tema": "Síntesis de programas como comunicación pragmática",
+   "detalle": "Se modela la síntesis por ejemplos como un juego RSA sobre una matriz de programas y ejemplos, y se discute si conviene sesgar hacia programas más cortos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1426,
+   "fin_s": 1709
+  },
+  {
+   "inicio": "28:29",
+   "tema": "Language modeling aplicado a código: de GPT-3 a Codex",
+   "detalle": "Se muestra que un modelo de lenguaje entrenado en texto también completa funciones de Python, y se presenta Codex como modelo entrenado con mucho código de GitHub.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1709,
+   "fin_s": 2124
+  },
+  {
+   "inicio": "35:24",
+   "tema": "Benchmark HumanEval, pass@k y muestreo",
+   "detalle": "Se describe el benchmark de 164 problemas con tests ocultos, la métrica pass@k, los resultados de Codex y el efecto de muestrear más programas con reranking.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2124,
+   "fin_s": 2743
+  },
+  {
+   "inicio": "45:43",
+   "tema": "Docstrings desde código y tipos de error",
+   "detalle": "Se analiza generar docstrings a partir de código, que resulta más difícil que la tarea inversa, y cómo los errores cambian de sintácticos a semánticos al escalar el modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2743,
+   "fin_s": 3062
+  },
+  {
+   "inicio": "51:02",
+   "tema": "AlphaCode: muestreo masivo, GOLD y value conditioning",
+   "detalle": "Se describe el sistema de DeepMind para competencias de programación, con encoder-decoder, preentrenamiento, fine-tuning con GOLD y condicionamiento por correctitud.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3062,
+   "fin_s": 3318
+  },
+  {
+   "inicio": "55:18",
+   "tema": "Filtrado y clustering de soluciones generadas",
+   "detalle": "Se explica cómo se reducen 100.000 muestras a 10 envíos, filtrando por tests de ejemplo y agrupando programas por su comportamiento sobre inputs generados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3318,
+   "fin_s": 3704
+  },
+  {
+   "inicio": "1:01:44",
+   "tema": "Escalado log-lineal y límites de la composicionalidad",
+   "detalle": "Se muestran los resultados de AlphaCode en Codeforces y su escalado con muestras y cómputo, y luego que la probabilidad de resolver tareas encadenadas decae exponencialmente.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3704,
+   "fin_s": 4023
+  },
+  {
+   "inicio": "1:07:03",
+   "tema": "Razonamiento pragmático de Codex y herramientas externas",
+   "detalle": "Se muestra que Codex interpreta la intención detrás de ejemplos ambiguos y luego se presenta el uso de calculadoras, intérpretes de Python y Toolformer como representación de herramientas externas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4023,
+   "fin_s": 4442
+  },
+  {
+   "inicio": "1:14:02",
+   "tema": "Qué hacen realmente los programadores y el futuro del oficio",
+   "detalle": "Se argumenta que escribir código ocupa poco del tiempo de un programador frente a leer código, depurar y decidir qué construir.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4442,
+   "fin_s": 4567
+  },
+  {
+   "inicio": "1:16:07",
+   "tema": "Límites finales: código con bugs, seguridad y cierre",
+   "detalle": "Se señalan los riesgos de entrenar con código con bugs y de introducir vulnerabilidades de seguridad, y se cierra con la relación entre lenguaje natural ambiguo y lenguajes de programación rígidos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4567,
+   "fin_s": 4677
+  }
+ ],
+ "modelo": "haiku"
+}

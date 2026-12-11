@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase 6 del CS224N sobre RNN. Se repasa el entrenamiento de language models con RNN (cross-entropy, teacher forcing, backpropagation through time), se analiza el problema de los gradientes que desaparecen o explotan y cómo lo resuelven las LSTM, y se cierra con las RNN bidireccionales y la preview de los transformers.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Recurrent Neural Networks (RNN)",
+  "Language models",
+  "Cross-entropy loss",
+  "Teacher forcing",
+  "Backpropagation through time",
+  "Vanishing gradients",
+  "Exploding gradients y gradient clipping",
+  "LSTM",
+  "Cell state y compuertas (forget, input, output)",
+  "Perplexity",
+  "Bidirectional RNN",
+  "Conditional language models"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y repaso de language models",
+   "detalle": "Se anuncian el tema del final project y los mentores, y se repasa qué es un language model y el primer modelo de RNN.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Plan de la clase y recap de la RNN",
+   "detalle": "Se presenta el temario del día y se recuerda la RNN simple con su hidden state y la capa softmax de salida.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 131,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Entrenamiento de RNN-LM con teacher forcing",
+   "detalle": "Se explica la loss de cross-entropy sobre el corpus, el teacher forcing y el entrenamiento por batches con SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 290,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Backpropagation through time y gradiente de Wh",
+   "detalle": "Se muestra cómo se suman los gradientes de la matriz de pesos compartida en cada paso y se introduce el truncated BPTT.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 676,
+   "fin_s": 1086
+  },
+  {
+   "inicio": "18:06",
+   "tema": "Generación de texto con RNN: ejemplos",
+   "detalle": "Se explica cómo generar texto muestreando palabra a palabra con tokens de inicio y fin, y se muestran ejemplos entrenados con Harry Potter y recetas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1086,
+   "fin_s": 1431
+  },
+  {
+   "inicio": "23:51",
+   "tema": "Perplexity como métrica de evaluación",
+   "detalle": "Se define la perplexity como la exponencial de la cross-entropy, con su interpretación histórica y valores típicos de n-gram frente a RNN.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1431,
+   "fin_s": 1789
+  },
+  {
+   "inicio": "29:49",
+   "tema": "Usos de language models y RNN en tareas",
+   "detalle": "Se muestran aplicaciones de los language models y de las RNN en sequence tagging, clasificación de sentimiento, encoders, decoders y modelos condicionales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1789,
+   "fin_s": 2234
+  },
+  {
+   "inicio": "37:14",
+   "tema": "Vanishing y exploding gradients en RNN",
+   "detalle": "Se explica con eigenvalores por qué los gradientes se desvanecen en dependencias largas, y cómo el gradient clipping controla los gradientes que explotan.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2234,
+   "fin_s": 2902
+  },
+  {
+   "inicio": "48:22",
+   "tema": "Origen histórico de LSTM",
+   "detalle": "Se cuenta el origen de las LSTM en los trabajos de Hochreiter, Schmidhuber y Gers, y la importancia del forget gate.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2902,
+   "fin_s": 3123
+  },
+  {
+   "inicio": "52:03",
+   "tema": "Ecuaciones de la LSTM: compuertas y cell state",
+   "detalle": "Se describen las tres compuertas, el cell state como memoria, la actualización aditiva y su versión gráfica.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3123,
+   "fin_s": 3795
+  },
+  {
+   "inicio": "1:03:15",
+   "tema": "Memoria efectiva y el nombre de LSTM",
+   "detalle": "Se compara la memoria de unos 7 pasos de la RNN simple con unos 100 de la LSTM y se explica de dónde viene el nombre.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3795,
+   "fin_s": 3990
+  },
+  {
+   "inicio": "1:06:30",
+   "tema": "Adopción de LSTM y declive frente a transformers",
+   "detalle": "Se repasa cómo las LSTM dominaron NLP entre 2013 y 2016 según la competencia WMT, y cómo luego fueron reemplazadas por transformers.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3990,
+   "fin_s": 4147
+  },
+  {
+   "inicio": "1:09:07",
+   "tema": "Gradientes en redes profundas: ResNet y Highway",
+   "detalle": "Se explica que el vanishing gradient afecta a cualquier red profunda y se presentan conexiones residuales, DenseNet y HighwayNets como soluciones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4147,
+   "fin_s": 4301
+  },
+  {
+   "inicio": "1:11:41",
+   "tema": "Preguntas sobre LSTM y compuertas",
+   "detalle": "Se responden preguntas sobre cuándo usar una RNN simple, cómo aprenden las compuertas y por qué la suma del cell state ayuda a los gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4301,
+   "fin_s": 4593
+  },
+  {
+   "inicio": "1:16:33",
+   "tema": "RNN bidireccionales y contexto derecho",
+   "detalle": "Se explica cómo concatenar una RNN hacia adelante y otra hacia atrás para tener contexto izquierdo y derecho, y dónde no se puede usar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4593,
+   "fin_s": 4843
+  },
+  {
+   "inicio": "1:20:43",
+   "tema": "Cierre y preview de transformers y BERT",
+   "detalle": "Se cierra la clase anunciando que el resto de las RNN queda para la próxima clase y se adelanta BERT como modelo bidireccional basado en transformers.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4843,
+   "fin_s": 4898
+  }
+ ],
+ "modelo": "haiku"
+}

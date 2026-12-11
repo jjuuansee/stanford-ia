@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de mecanismo de diseño (mechanism design) aplicada a la elicitación de preferencias: se presentan subastas, second price auction, incentive compatibility, individual rationality y el mecanismo de Myerson para maximizar revenue. Hacia el final se muestran aplicaciones con machine learning en bienes digitales (precios de completions de LLMs) y en compensación por labeling de contenido dañino, usando pairwise feedback y second price sobre valores predichos.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "mechanism design",
+  "second price auction (Vickrey)",
+  "incentive compatibility",
+  "individual rationality",
+  "reserve price",
+  "virtual values (Myerson)",
+  "revenue maximization",
+  "type de un buyer",
+  "regret y online learning",
+  "information asymmetry",
+  "pairwise feedback",
+  "reverse auction"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al mechanism design",
+   "detalle": "Se presenta el mechanism design como la ciencia de diseñar reglas para que, aun con actores estratégicos, se llegue a un resultado deseable, y su relación con social choice y game theory.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Impacto real: subastas, espectro y ads",
+   "detalle": "Ejemplos de impacto en la práctica, como la subasta de espectro de radio y los ingresos publicitarios de Google y Facebook basados en auctions.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 227,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Setup: buyers, ítems y preferencias como precios",
+   "detalle": "Se plantea el ejemplo del café y el cupcake, donde las preferencias se traducen en valores económicos y los buyers tienen incentivo a ser estratégicos; se discute si maximizar revenue es un buen objetivo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 418,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "Precio fijo, valores no aditivos y bundles",
+   "detalle": "Se compara el precio fijo con otras opciones y se explica que el valor de un bundle puede no ser la suma de los valores individuales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 829,
+   "fin_s": 1113
+  },
+  {
+   "inicio": "18:33",
+   "tema": "Subastas: first price, second price y reserve price",
+   "detalle": "Se analizan estrategias en una subasta estándar, se introduce la second price auction y el reserve price para mitigar comportamientos adversariales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1113,
+   "fin_s": 1551
+  },
+  {
+   "inicio": "25:51",
+   "tema": "Formalización: types, allocation y payments",
+   "detalle": "Se define formalmente un mecanismo con m ítems y n buyers, el type de cada buyer, la función de allocation, los payments y el revenue.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1551,
+   "fin_s": 1742
+  },
+  {
+   "inicio": "29:02",
+   "tema": "Incentive compatibility e individual rationality",
+   "detalle": "Se presentan las dos propiedades centrales que se buscan en un mecanismo: que los buyers declaren su valor verdadero y que no pierdan por participar.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1742,
+   "fin_s": 1868
+  },
+  {
+   "inicio": "31:08",
+   "tema": "Por qué second price es incentive compatible",
+   "detalle": "Argumento informal de que ni ofertar por encima ni por debajo del valor verdadero mejora la utility, y que el mecanismo es individualmente racional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1868,
+   "fin_s": 2442
+  },
+  {
+   "inicio": "40:42",
+   "tema": "Niveles de IC y mecanismos no IC",
+   "detalle": "Se distinguen ex-ante, ex-interim y ex-post IC, y se mencionan mecanismos como first price y generalized second price que no son incentive compatible pero se usan igual.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2442,
+   "fin_s": 2821
+  },
+  {
+   "inicio": "47:01",
+   "tema": "Mecanismo de Myerson para maximizar revenue",
+   "detalle": "Se explica que second price no maximiza revenue y se presenta el mecanismo de Myerson con virtual values, que mantiene IC y es óptimo para un solo ítem.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2821,
+   "fin_s": 3263
+  },
+  {
+   "inicio": "54:23",
+   "tema": "Aprendizaje y mecanismos: regret y learning to bid",
+   "detalle": "Se repasan trabajos que combinan online learning con mecanismos: regret en pricing, learning to bid, prophet y secretary problems, y revealed preferences.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3263,
+   "fin_s": 3616
+  },
+  {
+   "inicio": "1:00:16",
+   "tema": "Bienes digitales y asimetría de información",
+   "detalle": "Se plantea el problema de poner precio a completions de modelos generativos cuando el valor no se conoce hasta que el trabajo ya está hecho.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3616,
+   "fin_s": 4089
+  },
+  {
+   "inicio": "1:08:09",
+   "tema": "Mecanismo con pairwise preferences y second price predicho",
+   "detalle": "Se propone aprender a predecir valuaciones a partir de pairwise feedback y thumbs up/down, y cobrar el segundo mejor offer predicho.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4089,
+   "fin_s": 4497
+  },
+  {
+   "inicio": "1:14:57",
+   "tema": "Compensar labeling dañino con reverse auction",
+   "detalle": "Aplicación del mismo mecanismo para pagar según el daño potencial en el labeling de contenido tóxico, con resultados de regret frente a baselines.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4497,
+   "fin_s": 4814
+  },
+  {
+   "inicio": "1:20:14",
+   "tema": "Cierre y referencias",
+   "detalle": "Resumen de las medidas de evaluación (IC, IR, revenue), anuncio de la clase invitada sobre A/B testing y referencias bibliográficas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4814,
+   "fin_s": 4910
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,126 @@
+{
+ "resumen": "La clase introduce la detección de comunidades en redes: primero muestra ejemplos reales (el club de karate de Zachary, la publicidad online y los equipos de la NCAA) donde aparecen grupos densamente conectados. Después define la métrica modularity Q, que compara las aristas internas de cada grupo con las esperadas en un modelo nulo de configuración, y anticipa que el próximo paso es buscar particiones que maximicen esa métrica.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "comunidades en redes",
+  "Granovetter: lazos fuertes y débiles",
+  "Zachary's Karate Club",
+  "modularity (Q)",
+  "modelo nulo",
+  "configuration model",
+  "grafo rewired (multigrafo)",
+  "número esperado de aristas k_i·k_j/2m",
+  "rango de modularity entre -1 y 1",
+  "maximización de modularity"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de Granovetter y definición de comunidad",
+   "detalle": "Se recuerda que las redes se forman con clusters de conexiones fuertes internas y débiles entre grupos, y se define comunidad como un conjunto de nodos con muchas aristas internas y pocas externas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Club de karate de Zachary y el corte mínimo",
+   "detalle": "Se presenta el caso del club de karate que se dividió en dos grupos y cómo la red original ya mostraba esa partición, que se puede encontrar minimizando las aristas que cruzan entre dos conjuntos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 99,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Publicidad online: grupos en grafo bipartito",
+   "detalle": "Se modela la relación anunciantes-keywords como un grafo bipartito, donde aparecen microcluster de anunciantes que pujan por los mismos intereses, como el de apuestas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 194,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Equipos de la NCAA y conferencias como comunidades",
+   "detalle": "Un grafo de equipos de fútbol americano que juegan entre sí revela, tras aplicar un método de detección, grupos que coinciden con las conferencias.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 286,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Transición del ejemplo a la formalización con modularity",
+   "detalle": "Se anuncia que para identificar conjuntos de nodos muy conectados hace falta una métrica que mida qué tan bien una red está particionada en comunidades.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 350,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Idea de modularity: aristas internas frente al azar",
+   "detalle": "Dada una partición, modularity suma por grupo la cantidad de aristas internas menos las que se esperarían en un modelo nulo aleatorio, de modo que un grupo significativo tiene más aristas de las esperadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 416,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Configuration model como modelo nulo",
+   "detalle": "Se retoma el configuration model, que reconecta aleatoriamente los extremos de las aristas manteniendo el grado de cada nodo, y se lo propone como modelo nulo para modularity.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 477,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Derivación de las aristas esperadas k_i·k_j/2m",
+   "detalle": "Se calcula la probabilidad de que dos nodos se conecten en el modelo aleatorio: cada extremo de i elige a j con probabilidad k_j/2m, de donde sale el valor esperado k_i·k_j/2m.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 572,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Verificación de que el modelo conserva m y los grados",
+   "detalle": "Se suma el valor esperado sobre todos los pares de nodos y se comprueba que da m, lo que confirma que el modelo preserva la distribución de grados y el número total de aristas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 696,
+   "fin_s": 793
+  },
+  {
+   "inicio": "13:13",
+   "tema": "Fórmula de modularity con el modelo nulo",
+   "detalle": "Se escribe modularity como la suma sobre los grupos de la diferencia entre aristas reales y esperadas entre pares de nodos, normalizada por 1/2m.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 793,
+   "fin_s": 887
+  },
+  {
+   "inicio": "14:47",
+   "tema": "Rango de modularity y cómo interpretarlo",
+   "detalle": "Se explica que Q va de -1 a 1, que valores altos indican grupos internos muy densos y que, en la práctica, Q mayor a 0.3 o 0.7 sugiere una estructura de comunidades significativa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 887,
+   "fin_s": 950
+  },
+  {
+   "inicio": "15:50",
+   "tema": "Recap de la definición de modularity",
+   "detalle": "Se resume la métrica: suma de aristas reales menos esperadas dentro de cada grupo, usando el configuration model como modelo nulo y normalizando por el número de aristas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 950,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "Maximizar modularity para hallar comunidades",
+   "detalle": "Se plantea que, con modularity como función objetivo, la pregunta siguiente es cómo buscar entre todas las particiones la que tenga el puntaje más alto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1042,
+   "fin_s": 1061
+  }
+ ],
+ "modelo": "haiku"
+}

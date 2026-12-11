@@ -1,0 +1,225 @@
+{
+ "resumen": "La clase presenta el semantic parsing como una forma de mapear oraciones en representaciones formales y precisas del significado, y muestra por qué el problema es difícil. Repasa desafíos lingüísticos como la ambigüedad de alcance y los adjetivos anafóricos, y luego sistemas históricos como SHRDLU y CHAT-80. Por último, describe el enfoque estándar con gramáticas CFG, semantic attachments, modelos log-linear entrenados con EM, anotadores y aprendizaje desde denotaciones, implementado en SippyCup.",
+ "temas": [
+  "NLP y embeddings",
+  "Búsqueda, planificación y lógica",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "semantic parsing",
+  "gramática libre de contexto (CFG) con semantic attachments",
+  "ambigüedad de alcance (scope ambiguity)",
+  "adjetivos anafóricos vs intersectivos",
+  "parsing bottom-up con CYK",
+  "beam search",
+  "modelo log-linear de scoring",
+  "algoritmo EM con variables latentes",
+  "anotadores de frases (phrase annotators)",
+  "grammar induction",
+  "aprendizaje desde denotaciones",
+  "SHRDLU y CHAT-80"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y relevancia industrial del semantic parsing",
+   "detalle": "El profesor presenta el tema como central para Google, Apple, Amazon y Microsoft, y anticipa que combina lingüística y lógica.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Recursos del curso: SippyCup, codebooks y papers",
+   "detalle": "Se mencionan los cuatro codebooks de SippyCup, screencasts de Chris y el paper de 2015 con Percy Liang para profundizar.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 70,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Motivación: límites del NLU actual",
+   "detalle": "Los vectores de significado, el análisis de sentimiento y la extracción de relaciones capturan solo fragmentos del significado, sin representaciones completas de oraciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 101,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Puzzles de lógica del LSAT como problemas CSP",
+   "detalle": "Se analiza por qué estos puzzles son difíciles para humanos (el razonamiento) y para computadoras (traducir el lenguaje a lógica formal).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 198,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Adjetivos anafóricos como same y different",
+   "detalle": "Se compara same con adjetivos intersectivos como red o large, mostrando que sintácticamente son iguales pero semánticamente se comportan distinto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 327,
+   "fin_s": 552
+  },
+  {
+   "inicio": "09:12",
+   "tema": "Ambigüedad de alcance y lecturas del puzzle",
+   "detalle": "Con el chiste de Groucho Marx y el ejemplo de no more than three sculptures se muestran varias lecturas posibles y sus consecuencias lógicas distintas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 552,
+   "fin_s": 971
+  },
+  {
+   "inicio": "16:11",
+   "tema": "Sentido común y límites del puzzle LSAT",
+   "detalle": "Una escultura no puede estar en dos salas a la vez, conocimiento que el sistema necesita y que los humanos aplican sin pensar, y el problema sigue sin resolverse.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 971,
+   "fin_s": 1067
+  },
+  {
+   "inicio": "17:47",
+   "tema": "Desafíos en un sistema de agendamiento de viajes",
+   "detalle": "Se discuten ambigüedades, correferencias, fechas mal calculadas y información irrelevante en pedidos de viaje reales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1067,
+   "fin_s": 1266
+  },
+  {
+   "inicio": "21:06",
+   "tema": "SHRDLU y el mundo de bloques de Winograd",
+   "detalle": "Se describe este sistema de los años 70, que parsea, traduce a lógica y ejecuta acciones en un mundo de bloques acotado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1266,
+   "fin_s": 1363
+  },
+  {
+   "inicio": "22:43",
+   "tema": "CHAT-80: interfaz geográfica con reglas a mano",
+   "detalle": "Se muestran preguntas que el sistema responde y sus limitaciones de dominio y de formulación, como no entender distancias o sinónimos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1363,
+   "fin_s": 1677
+  },
+  {
+   "inicio": "27:57",
+   "tema": "Sistemas clásicos frente a sistemas modernos",
+   "detalle": "Se contrasta la precisión y el dominio estrecho de los sistemas antiguos con la robustez amplia y la comprensión difusa de los actuales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1677,
+   "fin_s": 1773
+  },
+  {
+   "inicio": "29:33",
+   "tema": "Aplicaciones que requieren parsing semántico",
+   "detalle": "Se mencionan consultas a bases de datos para análisis de políticas, preguntas de trivia y comandos de voz que necesitan mapas y rutas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1773,
+   "fin_s": 1900
+  },
+  {
+   "inicio": "31:40",
+   "tema": "Objetivo del semantic parsing y tipos de representación",
+   "detalle": "Se define el objetivo de mapear entradas a representaciones estructuradas, desde SQL hasta intents parametrizados como viajes en tren a San Francisco.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1900,
+   "fin_s": 2025
+  },
+  {
+   "inicio": "33:45",
+   "tema": "SippyCup y los cinco pilares del enfoque",
+   "detalle": "Se presentan las unidades del curso y los componentes: CFG, semantic attachments, modelo log-linear, anotadores y grammar induction.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2025,
+   "fin_s": 2189
+  },
+  {
+   "inicio": "36:29",
+   "tema": "Gramática sintáctica con terminales y no terminales",
+   "detalle": "Se explica la parte sintáctica de la CFG, con símbolos $ROOT, elementos opcionales y ejemplos de consultas de ruta.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2189,
+   "fin_s": 2386
+  },
+  {
+   "inicio": "39:46",
+   "tema": "Parsing con CYK y programación dinámica",
+   "detalle": "Se explica cómo binarizar la gramática y recorrer todos los spans de abajo hacia arriba para generar los posibles parses.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2386,
+   "fin_s": 2514
+  },
+  {
+   "inicio": "41:54",
+   "tema": "Semantic attachments y construcción composicional",
+   "detalle": "Se muestra cómo cada regla sintáctica tiene un programa que combina las semánticas de sus hijos, en la línea de Montague.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2514,
+   "fin_s": 2707
+  },
+  {
+   "inicio": "45:07",
+   "tema": "Anotadores de frases para entidades y fechas",
+   "detalle": "Se explican anotadores externos (Freebase, contactos y fechas) que generan hipótesis con score de confianza antes del parsing sintáctico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2707,
+   "fin_s": 2963
+  },
+  {
+   "inicio": "49:23",
+   "tema": "Parsing bottom-up frente a top-down y beam search",
+   "detalle": "Se justifica por qué el bottom-up es más eficiente y cómo el beam search poda los parses más prometedores para manejar la ambigüedad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2963,
+   "fin_s": 3091
+  },
+  {
+   "inicio": "51:31",
+   "tema": "Ambigüedad sintáctica y semántica: mission bicycle",
+   "detalle": "Un mismo input admite dos parses, con Mission como destino o Mission Bicycle como tienda, y eso exige un criterio de scoring.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3091,
+   "fin_s": 3187
+  },
+  {
+   "inicio": "53:07",
+   "tema": "Modelo log-linear de scoring y features",
+   "detalle": "Se define el score como producto punto entre features y pesos theta, con softmax para obtener probabilidades sobre derivaciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3187,
+   "fin_s": 3382
+  },
+  {
+   "inicio": "56:22",
+   "tema": "Entrenamiento con EM y variables latentes",
+   "detalle": "Se explica que los parses correctos son latentes, y que el EM alterna entre parsear con n-best en el E-step y ajustar pesos en el M-step.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3382,
+   "fin_s": 3549
+  },
+  {
+   "inicio": "59:09",
+   "tema": "Inducción de gramáticas: manual y automática",
+   "detalle": "Se contrasta escribir la gramática a mano en dominios chicos con generar todas las reglas posibles y aprender sus pesos, con su explosión combinatoria.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3549,
+   "fin_s": 3749
+  },
+  {
+   "inicio": "1:02:29",
+   "tema": "Datos de entrenamiento y aprendizaje desde denotaciones",
+   "detalle": "Anotar formas lógicas es caro, así que se propone aprender de respuestas como Juneau, ejecutando la semántica para obtener la denotación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3749,
+   "fin_s": 3977
+  },
+  {
+   "inicio": "1:06:17",
+   "tema": "Recap de los componentes del enfoque",
+   "detalle": "El profesor resume CFG con semantic attachments, modelos log-linear, anotadores, grammar induction y la necesidad de mucho dato.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3977,
+   "fin_s": 4025
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

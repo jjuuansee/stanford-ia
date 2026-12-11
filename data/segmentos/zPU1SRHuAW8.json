@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase presenta el aprendizaje por refuerzo seguro en modo batch (offline), donde solo se dispone de datos históricos generados por otra política y se quiere estimar y garantizar la calidad de una nueva política antes de desplegarla. Explica la evaluación off-policy con importance sampling, sus variantes (per-decision, weighted, doubly robust y control variates), y cómo obtener cotas de confianza con Hoeffding para decidir cuándo una política nueva es realmente mejor.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "batch reinforcement learning",
+  "off-policy evaluation",
+  "importance sampling",
+  "weighted importance sampling",
+  "per-decision importance sampling",
+  "doubly robust estimator",
+  "control variates",
+  "cobertura (support)",
+  "política de comportamiento",
+  "cotas de confianza de Hoeffding",
+  "mejora segura (safe policy improvement)",
+  "varianza del estimador"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del examen, grupos y quiz",
+   "detalle": "Se explican el formato del examen individual y grupal, la asignación de salas y el quiz de la semana siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Batch RL seguro y ejemplo de estudiantes",
+   "detalle": "Se presenta el problema con dos grupos de estudiantes con distinto orden de actividades y se discuten los desafíos de datos censurados y generalización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 164,
+   "fin_s": 582
+  },
+  {
+   "inicio": "09:42",
+   "tema": "Qué significa seguridad en batch RL",
+   "detalle": "Se define seguridad como tener confianza en el desempeño esperado antes de desplegar una política, y se distinguen otras formas como exploración segura y sensibilidad al riesgo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 582,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Notación, objetivo y estimación de la política de comportamiento",
+   "detalle": "Se fijan la notación de trayectorias y datos, el objetivo de que la política obtenida sea al menos tan buena como la de comportamiento, y cómo estimar su valor por Monte Carlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 676,
+   "fin_s": 1058
+  },
+  {
+   "inicio": "17:38",
+   "tema": "Pipeline en tres pasos y mejora segura",
+   "detalle": "Se describe el flujo de evaluación off-policy, obtención de cotas de confianza y optimización de políticas con garantías de mejora.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1058,
+   "fin_s": 1322
+  },
+  {
+   "inicio": "22:02",
+   "tema": "Evaluación off-policy frente a Q-learning",
+   "detalle": "Se argumenta por qué conviene un estimador insesgado basado en retornos en lugar de Q-learning, que samplea y bootstrapea y puede tener sesgo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1322,
+   "fin_s": 1449
+  },
+  {
+   "inicio": "24:09",
+   "tema": "Distribution mismatch e importance sampling en RL",
+   "detalle": "Se explica por qué las distribuciones de trayectorias difieren entre políticas y cómo reponderar los datos con la razón de probabilidades de las trayectorias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1449,
+   "fin_s": 2191
+  },
+  {
+   "inicio": "36:31",
+   "tema": "Cobertura, per-decision y weighted importance sampling",
+   "detalle": "Se analiza el supuesto de cobertura, la reducción de varianza usando solo recompensas pasadas y la versión ponderada que renormaliza los pesos, con el trade-off entre sesgo y varianza.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2191,
+   "fin_s": 3049
+  },
+  {
+   "inicio": "50:49",
+   "tema": "Control variates y estimador doubly robust",
+   "detalle": "Se introduce la idea de restar una variable de control con esperanza conocida para reducir varianza y se presenta el estimador doubly robust que combina importance sampling con un modelo o Q estimado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3049,
+   "fin_s": 3437
+  },
+  {
+   "inicio": "57:17",
+   "tema": "Comparación empírica en Gridworld y estimador de MSE",
+   "detalle": "Se comparan modelos, importance sampling y variantes sobre un Gridworld según el error cuadrático medio, y se propone un estimador que optimiza directamente el MSE usando cotas sobre el sesgo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3437,
+   "fin_s": 3908
+  },
+  {
+   "inicio": "1:05:08",
+   "tema": "Hoeffding aplicado a evaluación off-policy",
+   "detalle": "Se usa la desigualdad de Hoeffding para obtener cotas inferiores sobre el valor de una política evaluada con datos antiguos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3908,
+   "fin_s": 4165
+  },
+  {
+   "inicio": "1:09:25",
+   "tema": "Pesos de importancia explosivos y cotas vacías",
+   "detalle": "Se muestra que el producto de pesos de importancia en horizontes largos, como en Mountain Car, hace que las cotas de Hoeffding sean vacías por su rango enorme.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4165,
+   "fin_s": 4353
+  },
+  {
+   "inicio": "1:12:33",
+   "tema": "Cota conservadora que descarta la cola superior",
+   "detalle": "Se propone recortar la cola superior de los retornos ponderados para obtener cotas inferiores informativas, con resultados comparados contra otras desigualdades y una aplicación en marketing digital.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4353,
+   "fin_s": 4540
+  },
+  {
+   "inicio": "1:15:40",
+   "tema": "Optimización con cotas y aplicación en diabetes",
+   "detalle": "Se describe cómo separar datos para optimizar y evaluar políticas con cotas de confianza, y se menciona un simulador de diabetes para regulación de insulina.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4540,
+   "fin_s": 4666
+  },
+  {
+   "inicio": "1:17:46",
+   "tema": "Desafíos abiertos y objetivos de aprendizaje",
+   "detalle": "Se mencionan horizontes largos, equidad del importance sampling, políticas de comportamiento desconocidas y transfer learning, y se cierra con los objetivos del tema.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4666,
+   "fin_s": 4727
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

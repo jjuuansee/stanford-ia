@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase define la semántica de la lógica proposicional: un model es una asignación de valores de verdad a los símbolos proposicionales, y la función de interpretación indica si un model satisface una fórmula. A partir de eso se introducen knowledge base, las relaciones de entailment, contradicción y contingencia, y las operaciones Tell y Ask, que se conectan con satisfiability y model checking.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Model como asignación de valores de verdad",
+  "Función de interpretación",
+  "Models of f (conjunto de modelos que satisfacen f)",
+  "Knowledge base (KB)",
+  "Entailment",
+  "Contradicción",
+  "Contingencia",
+  "Operaciones Tell y Ask",
+  "Satisfiability (SAT)",
+  "Model checking",
+  "DPLL",
+  "WalkSAT"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de sintaxis y objetivo de la semántica",
+   "detalle": "Se repasan las fórmulas proposicionales como símbolos sin significado y se plantea asignarles significado en esta clase.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Definición de model en lógica proposicional",
+   "detalle": "Un model (world, W) es una asignación de valores de verdad a los símbolos, y con tres símbolos hay ocho modelos posibles.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 67,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Función de interpretación entre fórmulas y modelos",
+   "detalle": "La función de interpretación toma una fórmula y un model y devuelve verdadero o falso según el model satisfaga la fórmula o no.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 166,
+   "fin_s": 326
+  },
+  {
+   "inicio": "05:26",
+   "tema": "Definición recursiva de la interpretación por conectivos",
+   "detalle": "Se define la interpretación para símbolos base y luego para negación, and, or e implicaciones, con tablas de verdad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 326,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Ejemplo de evaluación recursiva de una fórmula",
+   "detalle": "Se evalúa paso a paso la fórmula (no A and B) equivalente C con una asignación concreta, dando resultado 1.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 450,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Models of f como conjunto de modelos que satisfacen f",
+   "detalle": "Models of f es el conjunto de modelos donde la interpretación de f vale 1, ilustrado con rain or wet como región sombreada.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 543,
+   "fin_s": 763
+  },
+  {
+   "inicio": "12:43",
+   "tema": "Knowledge base y su intersección de modelos",
+   "detalle": "Una KB es un conjunto de fórmulas conocidas; sus models son la intersección de los models de cada fórmula, y agregar fórmulas reduce el conjunto de modelos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 763,
+   "fin_s": 1045
+  },
+  {
+   "inicio": "17:25",
+   "tema": "Entailment: la nueva fórmula no aporta información",
+   "detalle": "KB entails f cuando models of KB está contenido en models of f, con el ejemplo de rain and snow que entails snow.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1045,
+   "fin_s": 1235
+  },
+  {
+   "inicio": "20:35",
+   "tema": "Contradicción y su relación con entailment de la negación",
+   "detalle": "Hay contradicción cuando models of KB e models of f no se intersectan, lo que equivale a que KB entails not f.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1235,
+   "fin_s": 1394
+  },
+  {
+   "inicio": "23:14",
+   "tema": "Contingencia: la fórmula aporta información nueva",
+   "detalle": "Hay contingencia cuando la intersección es un subconjunto estricto de models of KB, como agregar snow a una KB con rain.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1394,
+   "fin_s": 1554
+  },
+  {
+   "inicio": "25:54",
+   "tema": "Operaciones Tell y Ask en un asistente virtual",
+   "detalle": "Tell responde según entailment, contradicción o contingencia, y Ask responde yes, no o I don't know según esos mismos casos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1554,
+   "fin_s": 1712
+  },
+  {
+   "inicio": "28:32",
+   "tema": "Conexión probabilística con Bayesian networks",
+   "detalle": "Como digresión, se propone tratar la KB como distribución sobre modelos y definir la probabilidad de f dado KB como cociente de masas de modelos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1712,
+   "fin_s": 1902
+  },
+  {
+   "inicio": "31:42",
+   "tema": "Satisfiability y reducción de Tell/Ask a dos llamadas SAT",
+   "detalle": "Se verifica si KB con not f es satisfiable y si KB con f es satisfiable, lo que permite distinguir entailment, contradicción y contingencia.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1902,
+   "fin_s": 2059
+  },
+  {
+   "inicio": "34:19",
+   "tema": "SAT como caso especial de CSP y model checking",
+   "detalle": "Los símbolos son variables y las fórmulas son restricciones, así que se resuelve SAT con algoritmos de CSP usando un ejemplo con A, B y C.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2059,
+   "fin_s": 2216
+  },
+  {
+   "inicio": "36:56",
+   "tema": "Model checking y algoritmos DPLL, WalkSAT y Z3",
+   "detalle": "Model checking busca un model que satisfaga la KB; se mencionan DPLL con backtracking y pruning, WalkSAT como búsqueda local aleatoria y el solver Z3.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2216,
+   "fin_s": 2279
+  },
+  {
+   "inicio": "37:59",
+   "tema": "Cierre y adelanto a reglas de inferencia",
+   "detalle": "Se resume que ya se tienen sintaxis y semántica, y que el próximo módulo verá qué aportan las fórmulas mediante inferencia.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2279,
+   "fin_s": 2314
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

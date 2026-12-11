@@ -1,0 +1,138 @@
+{
+ "resumen": "John Yang explica cómo seleccionar y filtrar datos (tareas, entornos y trayectorias) para post-entrenar agentes de código y web. Recorre filtros de validez de tareas, selección de tareas aprendibles para RL con curriculum, filtrado de trayectorias para SFT (incluyendo negativas) y el debate entre más datos y mejores datos.",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "trayectorias y entornos",
+  "validez de tareas",
+  "verificadores confiables",
+  "reward hacking",
+  "tareas aprendibles (GRPO)",
+  "self-evolving curriculum",
+  "SFT como warm-up",
+  "rejection fine-tuning",
+  "entrenar con trayectorias negativas",
+  "masking de acciones",
+  "less is more",
+  "modelos especializados por dominio"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y plan de la clase",
+   "detalle": "Se retoman trayectorias y entornos de la clase anterior y se presentan las tres preguntas de investigación sobre selección de datos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Motivación: Code World Models y el embudo de datos",
+   "detalle": "Con millones de trayectorias disponibles, se plantea qué conservar y se propone un modelo mental de embudo: tareas válidas, aprendibles y trayectorias útiles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 320,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Qué es buen y mal dato",
+   "detalle": "Se definen los problemas de datos: tareas inválidas, reward hacking, falta de señal y señal redundante, y se adelanta el argumento de 'less is more'.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 642,
+   "fin_s": 865
+  },
+  {
+   "inicio": "14:25",
+   "tema": "SWE-bench Verified: tareas mal especificadas",
+   "detalle": "OpenAI anotó con humanos las tareas de SWE-bench y halló problemas de especificación y de unit tests que rechazan soluciones válidas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 865,
+   "fin_s": 1283
+  },
+  {
+   "inicio": "21:23",
+   "tema": "Validación automática: APIGen y CodeMidas",
+   "detalle": "Se reemplazan anotadores humanos por pipelines de format, execution y semantic checkers, y filtros de flakiness, fuga y reward hacking, mostrando que menos tareas de calidad ganan.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1283,
+   "fin_s": 1826
+  },
+  {
+   "inicio": "30:26",
+   "tema": "Tareas aprendibles y señal de RL",
+   "detalle": "Una tarea sirve para RL si el modelo la resuelve algunas veces pero no todas, lo que da gradiente útil, y la distribución de dificultad se desplaza durante el entrenamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1826,
+   "fin_s": 2021
+  },
+  {
+   "inicio": "33:41",
+   "tema": "Curriculum auto-evolutivo: DAPO, LEGO-RL, WebRL",
+   "detalle": "Se rehacen los filtros cada n pasos y se generan tareas más difíciles para mantener señal de aprendizaje, con ganancias en SWE y WebArena.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2021,
+   "fin_s": 2527
+  },
+  {
+   "inicio": "42:07",
+   "tema": "Preguntas: costo del filtrado y contaminación",
+   "detalle": "Se discute si vale la pena filtrar según el presupuesto de cómputo y el riesgo de que tareas sintéticas se parezcan al test set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2527,
+   "fin_s": 2943
+  },
+  {
+   "inicio": "49:03",
+   "tema": "SFT como warm-up y trayectorias malas",
+   "detalle": "Se explica el rol de SFT antes de RL y cómo trayectorias de entornos defectuosos arrastran malos comportamientos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2943,
+   "fin_s": 3136
+  },
+  {
+   "inicio": "52:16",
+   "tema": "Verificación y atajos en SWE (Qwen)",
+   "detalle": "Se analizan atajos como mirar el Git history, tampering del results.xml e internet, y se muestra que limpiarlos baja el score pero mejora la señal.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3136,
+   "fin_s": 3479
+  },
+  {
+   "inicio": "57:59",
+   "tema": "SWE-Prime: entrenar solo acciones de calidad",
+   "detalle": "Además de filtrar trayectorias, se enmascaran las acciones espurias o erróneas para entrenar solo en las buenas y ahorrar cómputo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3479,
+   "fin_s": 3663
+  },
+  {
+   "inicio": "1:01:03",
+   "tema": "Aprender de trayectorias fallidas",
+   "detalle": "Se entrena con trayectorias negativas marcadas como lo que no hay que hacer, frente a rejection fine-tuning, para cubrir más distribución de tareas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3663,
+   "fin_s": 3986
+  },
+  {
+   "inicio": "1:06:26",
+   "tema": "¿Más datos o mejores datos? LIMI y SWE-smith",
+   "detalle": "Se ve que con presupuesto fijo o casos especializados conviene un subconjunto chico y de calidad, aunque a igual calidad más escala suele ayudar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3986,
+   "fin_s": 4379
+  },
+  {
+   "inicio": "1:12:59",
+   "tema": "Cierre y adelanto de evaluación",
+   "detalle": "Se resumen los filtros independientes del modelo y los dependientes de capacidades, y se anticipa la próxima clase sobre evaluación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4379,
+   "fin_s": 4498
+  }
+ ],
+ "modelo": "sonnet"
+}

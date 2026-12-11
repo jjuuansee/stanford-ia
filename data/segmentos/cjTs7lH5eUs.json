@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase introduce el meta-learning con enfoque black-box: una red neuronal (típicamente un RNN o un transformer) lee el conjunto de entrenamiento de una tarea nueva y predice sobre ejemplos de test sin actualizar pesos. Se usa Omniglot como ejemplo de few-shot learning, se comparan dos variantes de predicción de parámetros o de contexto, y se cierra conectando el enfoque con GPT-3 y el in-context learning.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "black-box meta-learning",
+  "few-shot learning",
+  "k-shot y n-way",
+  "support set y query set",
+  "Omniglot",
+  "meta-entrenamiento y meta-test",
+  "RNN como learner",
+  "vector de contexto h_i",
+  "hipernetwork",
+  "deep sets (permutation invariant)",
+  "in-context learning",
+  "GPT-3"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y recap del problema de meta-learning",
+   "detalle": "Se repasan la formulación del problema, la hipótesis de distribución de tareas y varias preguntas sobre cuántas tareas y cuántos datos por tarea hacen falta.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 397
+  },
+  {
+   "inicio": "06:37",
+   "tema": "Vistas mecanicista y probabilística del meta-learning",
+   "detalle": "Se contrasta la visión de aprender un procedimiento de aprendizaje con la de aprender un prior, y se define la terminología de support set, query set, k-shot y n-way con un ejemplo de clasificación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 397,
+   "fin_s": 714
+  },
+  {
+   "inicio": "11:54",
+   "tema": "Meta-learning como aprendizaje supervisado sobre datasets",
+   "detalle": "La función f recibe un dataset de la tarea y predice sobre un ejemplo nuevo, se aclara que en clasificación k equivale a n por k, y se define que los parámetros de f son los meta-parámetros theta.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 714,
+   "fin_s": 1419
+  },
+  {
+   "inicio": "23:39",
+   "tema": "Dataset Omniglot y procedimiento de meta-entrenamiento",
+   "detalle": "Se presenta Omniglot (50 alfabetos, 1623 caracteres, 20 ejemplos por carácter) y se explica cómo muestrear tareas de tres clases con splits de train y test y etiquetas asignadas al azar.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1419,
+   "fin_s": 1831
+  },
+  {
+   "inicio": "30:31",
+   "tema": "Black-box versión 1: la red predice todos los parámetros",
+   "detalle": "Un RNN lee el dataset de entrenamiento y produce los parámetros phi de una red que clasifica el ejemplo de test, y se entrena con backpropagation sobre theta sin actualizar phi.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1831,
+   "fin_s": 2126
+  },
+  {
+   "inicio": "35:26",
+   "tema": "Black-box versión 2: el estado oculto como contexto",
+   "detalle": "En lugar de predecir parámetros completos, el RNN produce un vector h_i de menor dimensión que funciona como descriptor de la tarea y se usa para predecir el ejemplo de test.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2126,
+   "fin_s": 2846
+  },
+  {
+   "inicio": "47:26",
+   "tema": "Meta-test con un forward pass y sin actualizar pesos",
+   "detalle": "En meta-test alcanza con un forward pass usando el training set de la tarea nueva y el ejemplo a clasificar, y se discuten las hipernetworks y por qué se llama black-box.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2846,
+   "fin_s": 3321
+  },
+  {
+   "inicio": "55:21",
+   "tema": "Pérdida, muestreo de tareas y evaluación",
+   "detalle": "Se resume el algoritmo de entrenamiento con mini-batches de tareas y splits aleatorios, la pérdida supervisada por tarea, el uso de theta_g y cómo medir la variabilidad entre tareas de evaluación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3321,
+   "fin_s": 3729
+  },
+  {
+   "inicio": "1:02:09",
+   "tema": "Arquitecturas: LSTM, deep sets, attention y resultados",
+   "detalle": "Se repasan el paper de 2016 con LSTMs, las deep sets invariantes a permutación y los modelos con attention y convolución, con resultados altos en Omniglot y más bajos en Mini-ImageNet.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3729,
+   "fin_s": 4012
+  },
+  {
+   "inicio": "1:06:52",
+   "tema": "Logística de la homework 1 y pros y contras del black-box",
+   "detalle": "Se describen las dos tareas de la homework 1 y se evalúan la expresividad de las redes grandes frente a su baja eficiencia de datos por ser un problema de optimización difícil.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4012,
+   "fin_s": 4170
+  },
+  {
+   "inicio": "1:09:30",
+   "tema": "GPT-3 como meta-learner con in-context learning",
+   "detalle": "Se presenta GPT-3 como un meta-learner black-box entrenado sobre texto, donde el prompt cumple el rol de D_train y la generación cumple el de D_test, sin actualización de pesos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4170,
+   "fin_s": 4392
+  },
+  {
+   "inicio": "1:13:12",
+   "tema": "Ejemplos de few-shot en GPT-3 y sus fallas",
+   "detalle": "Se muestran ejemplos de one-shot y few-shot (definición de palabras, corrección de inglés, generación de artículos) y las limitaciones del modelo, con precisiones de alrededor del 50 al 60 por ciento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4392,
+   "fin_s": 4580
+  },
+  {
+   "inicio": "1:16:20",
+   "tema": "Qué condiciones hacen emerger el few-shot en LLMs",
+   "detalle": "Se explica que el few-shot emerge con datos de correlación temporal y palabras de significado dinámico, y con modelos de alta capacidad como transformers grandes frente a LSTMs.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4580,
+   "fin_s": 4642
+  },
+  {
+   "inicio": "1:17:22",
+   "tema": "Cierre y recordatorios de entregas",
+   "detalle": "Se cierra la clase recordando que el formulario de grupos del proyecto vence el lunes y que la homework 1 vence el miércoles de la semana siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4642,
+   "fin_s": 4679
+  }
+ ],
+ "modelo": "haiku"
+}

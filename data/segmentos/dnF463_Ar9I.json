@@ -1,0 +1,177 @@
+{
+ "resumen": "Nathan Lambert, investigador de Ai2, da una charla sobre qué viene después de DPO en el alineamiento de LLMs. Repasa la historia de RLHF y DPO, presenta RewardBench para evaluar reward models y compara DPO con PPO en experimentos empíricos, con una sesión de preguntas al final.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "DPO (Direct Preference Optimization)",
+  "RLHF",
+  "PPO",
+  "Reward model",
+  "Modelo Bradley-Terry",
+  "Instruction tuning",
+  "Restricción KL y over-optimization",
+  "Modelo de referencia",
+  "RewardBench",
+  "Datos online vs offline",
+  "UltraFeedback",
+  "Reward hacking"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y del tema",
+   "detalle": "Se presenta a Nathan Lambert, su trayectoria y el enfoque de la charla sobre el estado del alineamiento después de DPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Historia de los LLMs hasta ChatGPT y RLHF",
+   "detalle": "Recorrido desde Shannon y el transformer hasta GPT-2, scaling laws, Stochastic Parrots y el rol de RLHF en ChatGPT.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 194,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Definiciones: instruction tuning, SFT y alignment",
+   "detalle": "Se distinguen instruction tuning, supervised fine-tuning, alignment y RLHF, y cómo se relacionan entre sí.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 416,
+   "fin_s": 604
+  },
+  {
+   "inicio": "10:04",
+   "tema": "Objetivo de RLHF y modelo de preferencias",
+   "detalle": "Se explica el objetivo de RL con penalización KL y el modelo Bradley-Terry usado para convertir preferencias pareadas en un reward escalar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 604,
+   "fin_s": 728
+  },
+  {
+   "inicio": "12:08",
+   "tema": "DPO: idea central y comparación con PPO",
+   "detalle": "DPO reemplaza el reward model y el RL por una loss simple de optimizar con gradiente, y se discute si es mejor o peor que PPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 728,
+   "fin_s": 918
+  },
+  {
+   "inicio": "15:18",
+   "tema": "Datos abiertos, Llama 2 y modelos sin censura",
+   "detalle": "Se repasan datasets como ShareGPT y Open Assistant, la reacción a Llama 2 y el auge de modelos sin filtros de rechazo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 918,
+   "fin_s": 1261
+  },
+  {
+   "inicio": "21:01",
+   "tema": "Zephyr, adopción de DPO y motivación de la charla",
+   "detalle": "Zephyr con UltraFeedback y un learning rate muy bajo marca el éxito de DPO, que luego escala a 70B y motiva investigar qué sigue.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1261,
+   "fin_s": 1512
+  },
+  {
+   "inicio": "25:12",
+   "tema": "RewardBench: evaluación de reward models",
+   "detalle": "Se presenta el benchmark para reward models, su leaderboard, los modelos evaluados y la categoría Chat Hard, que no está saturada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1512,
+   "fin_s": 2017
+  },
+  {
+   "inicio": "33:37",
+   "tema": "Casos de dificultad y seguridad en reward models",
+   "detalle": "Ejemplos de metáforas difíciles y de seguridad en XSTest muestran cómo se comportan los reward models frente a rechazos y respuestas límite.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2017,
+   "fin_s": 2202
+  },
+  {
+   "inicio": "36:42",
+   "tema": "Reward implícito de DPO y el modelo de referencia",
+   "detalle": "El reward de DPO depende de un modelo de referencia que muchas veces no se publica, y sin él los scores del benchmark caen.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2202,
+   "fin_s": 2390
+  },
+  {
+   "inicio": "39:50",
+   "tema": "Experimentos DPO vs PPO con Llama 2 13B",
+   "detalle": "Se comparan DPO y PPO con Llama 2 13B cambiando datos, reward model y prompts, y se muestra que PPO mejora poco pero con mucho esfuerzo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2390,
+   "fin_s": 2801
+  },
+  {
+   "inicio": "46:41",
+   "tema": "Datos online vs offline y qué tiene PPO",
+   "detalle": "Se distingue entre datos frescos generados por la policy y etiquetas actualizadas, y por qué esto explica la ventaja de PPO según trabajos recientes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2801,
+   "fin_s": 2989
+  },
+  {
+   "inicio": "49:49",
+   "tema": "Variantes online de DPO y D2PO",
+   "detalle": "Se presentan métodos como self-rewarding y D2PO, que relabelan datos con reward models durante el entrenamiento, y se muestran experimentos con conteo de sustantivos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2989,
+   "fin_s": 3211
+  },
+  {
+   "inicio": "53:31",
+   "tema": "Datos humanos iterativos y post-training de Llama",
+   "detalle": "Se analiza cómo Llama 2 y Llama 3 combinan SFT, rejection sampling, PPO y DPO en iteraciones con nuevos datos humanos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3211,
+   "fin_s": 3372
+  },
+  {
+   "inicio": "56:12",
+   "tema": "Direcciones futuras y cierre de la charla",
+   "detalle": "Se mencionan la escasez de datos, la necesidad de modelos chicos, mejores evaluaciones y personalización como líneas abiertas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3372,
+   "fin_s": 3501
+  },
+  {
+   "inicio": "58:21",
+   "tema": "Q&A: online DPO y prompt matching",
+   "detalle": "Se responde por qué no alcanza con un buen reward model para hacer online DPO, citando el problema de distribución de prompts.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3501,
+   "fin_s": 3788
+  },
+  {
+   "inicio": "1:03:08",
+   "tema": "Q&A: superar desempeño humano y crear datasets",
+   "detalle": "Se discute search como fuente de datos sintéticos y cómo construir datasets de forma sostenible con comunidades, competencias y workshops.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3788,
+   "fin_s": 3955
+  },
+  {
+   "inicio": "1:05:55",
+   "tema": "Q&A: diferencias culturales entre empresas y academia",
+   "detalle": "Lambert compara los objetivos de Hugging Face y Ai2 y cómo cada organización define su aporte a la investigación en alineamiento.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3955,
+   "fin_s": 4017
+  },
+  {
+   "inicio": "1:06:57",
+   "tema": "Q&A: reward hacking y cierre",
+   "detalle": "Se explica por qué el reward hacking es un problema fundamental de RL y se cierra la sesión con agradecimientos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4017,
+   "fin_s": 4137
+  }
+ ],
+ "modelo": "haiku"
+}

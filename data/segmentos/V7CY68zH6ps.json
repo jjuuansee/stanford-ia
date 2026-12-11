@@ -1,0 +1,165 @@
+{
+ "resumen": "Clase 7 del curso CS234 de Stanford sobre aprendizaje por refuerzo. Repasa mejoras a DQN (Double DQN, prioritized replay, dueling y Rainbow) y explica por qué conviene usar imitation learning cuando las recompensas son escasas o los datos son caros. Cierra con behavior cloning, DAgger, inverse RL y los métodos de matching de features (MaxEnt IRL y GAIL).",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Interacción humano-IA",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Experience replay",
+  "Fixed Q targets",
+  "Double DQN y sesgo de maximización",
+  "Prioritized experience replay",
+  "Dueling DQN",
+  "Advantage function",
+  "Rainbow",
+  "Imitation learning",
+  "Behavior cloning",
+  "Errores compuestos (covariate shift)",
+  "DAgger",
+  "Inverse RL",
+  "Ambigüedad de la función de recompensa",
+  "Feature expectations (mu)",
+  "Maximum Entropy IRL",
+  "GAIL"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso: homework, proyectos y FAQs",
+   "detalle": "Se recuerdan las opciones de proyecto final, la importancia de leer las FAQs fijadas en Piazza antes de ir a office hours y el plan de las próximas clases.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Repaso de DQN: experience replay y fixed Q targets",
+   "detalle": "Se recuerda cómo DQN combina Q-learning con redes neuronales usando replay buffer y targets fijos para estabilizar el entrenamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 134,
+   "fin_s": 264
+  },
+  {
+   "inicio": "04:24",
+   "tema": "Double DQN y el problema del maximization bias",
+   "detalle": "Se explica cómo Double DQN separa la selección de la acción (pesos actuales) de su evaluación (pesos antiguos) y por qué alternar pesos propaga la información más rápido.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 264,
+   "fin_s": 677
+  },
+  {
+   "inicio": "11:17",
+   "tema": "Prioritized experience replay con error TD",
+   "detalle": "Se muestra cómo priorizar transiciones según el tamaño del error DQN, con un parámetro alpha que, si vale cero, da muestreo uniforme.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 677,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Dueling DQN y la función advantage",
+   "detalle": "Se presenta la arquitectura que separa valor y advantage, por qué la descomposición no es identificable y cómo se fija con un término de normalización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 741,
+   "fin_s": 998
+  },
+  {
+   "inicio": "16:38",
+   "tema": "Resultados en Montezuma, consejos prácticos y Rainbow",
+   "detalle": "Se comparan los métodos en Atari, se mencionan tips de entrenamiento como usar Adam y se presenta Rainbow como combinación aditiva de mejoras.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 998,
+   "fin_s": 1125
+  },
+  {
+   "inicio": "18:45",
+   "tema": "Resumen de DQN y motivación de la eficiencia en RL",
+   "detalle": "Se resume lo visto sobre métodos model-free con redes profundas y se plantea que la eficiencia de muestra es difícil de garantizar en MDPs grandes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1125,
+   "fin_s": 1250
+  },
+  {
+   "inicio": "20:50",
+   "tema": "Por qué usar imitation learning: exploración y recompensas",
+   "detalle": "Se argumenta que RL es costoso cuando los datos son caros y las recompensas son escasas, como en Montezuma's Revenge, y que la demostración de un experto puede suplirlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1250,
+   "fin_s": 1469
+  },
+  {
+   "inicio": "24:29",
+   "tema": "Learning from demonstrations: setup y diferencias entre enfoques",
+   "detalle": "Se define el problema con demostraciones de un experto sin función de recompensa y se distingue behavior cloning de inverse RL y apprenticeship learning.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1469,
+   "fin_s": 1791
+  },
+  {
+   "inicio": "29:51",
+   "tema": "Behavior cloning como aprendizaje supervisado",
+   "detalle": "Se plantea aprender la política del experto como un problema supervisado de pares estado-acción, con ejemplos históricos como ALVINN.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1791,
+   "fin_s": 1981
+  },
+  {
+   "inicio": "33:01",
+   "tema": "Errores compuestos y cambio en la distribución de estados",
+   "detalle": "Se muestra que, en un MDP, los errores se acumulan porque las acciones propias cambian los estados que se visitan, lo que lleva a un error de orden T cuadrado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1981,
+   "fin_s": 2167
+  },
+  {
+   "inicio": "36:07",
+   "tema": "DAgger: agregar datos etiquetados por el experto",
+   "detalle": "Se describe DAgger, que itera ejecutando la política actual, pidiendo al experto las acciones correctas en los estados visitados y reentrenando con el dataset agregado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2167,
+   "fin_s": 2575
+  },
+  {
+   "inicio": "42:55",
+   "tema": "Inverse RL e identificabilidad de la recompensa",
+   "detalle": "Se muestra que sin supuestos de optimalidad no se puede inferir nada sobre la recompensa, y que aun con expertos óptimos hay muchas recompensas consistentes, como la constante cero.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2575,
+   "fin_s": 3051
+  },
+  {
+   "inicio": "50:51",
+   "tema": "Feature expectations y matching de distribuciones de estados",
+   "detalle": "Con recompensa lineal en features se define mu como frecuencia descontada de features y se muestra que igualar mu del experto garantiza valores cercanos, con un algoritmo iterativo de apprenticeship learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3051,
+   "fin_s": 3851
+  },
+  {
+   "inicio": "1:04:11",
+   "tema": "Maximum Entropy IRL y GAIL",
+   "detalle": "Se presentan MaxEnt IRL, que elige la distribución de máxima entropía compatible con los datos, y GAIL, que usa un discriminador para igualar distribuciones de estados en espacios de alta dimensión.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3851,
+   "fin_s": 4141
+  },
+  {
+   "inicio": "1:09:01",
+   "tema": "Priors bayesianos sobre recompensas y su interpretación",
+   "detalle": "Se discute cómo inferir funciones de recompensa con un prior bayesiano que evite la solución trivial, y cuándo importa recuperar la recompensa frente a solo imitar al experto.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4141,
+   "fin_s": 4300
+  },
+  {
+   "inicio": "1:11:40",
+   "tema": "Cierre: aplicaciones de imitation learning y desafíos abiertos",
+   "detalle": "Se resume el valor práctico de imitation learning en robótica y se plantean desafíos como no conocer la política óptima en salud o educación y combinarlo con exploración segura.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4300,
+   "fin_s": 4404
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

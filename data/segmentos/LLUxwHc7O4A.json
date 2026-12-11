@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase explica la idea central de GraphSAGE: armar minibatches con los computation graphs (vecindarios K-hop) de cada nodo en lugar de nodos sueltos, lo que permite entrenar GNNs en grafos enormes. Después presenta el neighborhood sampling, que limita la cantidad de vecinos por nodo para controlar el crecimiento exponencial y el costo, con sus trade-offs y estrategias de muestreo.",
+ "temas": [
+  "Grafos y GNNs",
+  "Sistemas, GPUs y eficiencia",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "GraphSAGE",
+  "Neighborhood aggregation",
+  "Computation graph",
+  "K-hop neighborhood",
+  "Minibatch de computation graphs",
+  "Stochastic gradient descent en grafos",
+  "Hub nodes y distribución de grado",
+  "Neighborhood sampling con fan-out H",
+  "Trade-off entre H y varianza del gradiente",
+  "Random walk with restart para muestreo",
+  "Balance entre batch size y factor de muestreo",
+  "Escalado a grafos industriales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: de full-batch a minibatches en GNNs",
+   "detalle": "Se explica que GraphSAGE cambió el modo de armar minibatches, antes limitados a grafos de miles de nodos por la memoria de la GPU, y que así se escala a decenas de miles de millones de nodos y aristas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Computation graph y agregación de vecinos",
+   "detalle": "Se recuerda cómo una GNN genera embeddings agregando features de vecinos capa por capa, y cómo cada nodo tiene representaciones distintas según el nivel de la capa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 65,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "El embedding depende solo del vecindario K-hop",
+   "detalle": "Para un GNN de K capas, el embedding de un nodo depende únicamente de su vecindario de K saltos, así que el resto del grafo puede ignorarse al calcularlo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 159,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Minibatches de computation graphs en lugar de nodos",
+   "detalle": "En vez de muestrear nodos, se muestrean M computation graphs completos, cada uno con su vecindario K-hop, y se cargan juntos en memoria para calcular la pérdida del minibatch.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 256,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "SGD con minibatches basados en vecindarios",
+   "detalle": "Se describe la estrategia de entrenamiento: muestrear nodos, construir sus vecindarios K-hop, calcular embeddings y pérdida, y actualizar parámetros con SGD, cuyo gradiente es estocástico por el muestreo aleatorio.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 383,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Problemas: crecimiento exponencial y hubs",
+   "detalle": "Los computation graphs crecen exponencialmente con la profundidad, y los nodos hub de grado muy alto (como un país en un knowledge graph) hacen que el vecindario explote en tamaño.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 445,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Neighborhood sampling: limitar a H vecinos por nodo",
+   "detalle": "La solución es muestrear como máximo H vecinos de cada nodo en cada capa, de modo que el fan-out queda acotado aunque haya hubs en el grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 573,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Muestreo aleatorio y costo acotado por H",
+   "detalle": "Se detalla el procedimiento de muestrear vecinos al azar en cada nodo del computation graph; el tamaño sigue creciendo exponencialmente con K, pero el fan-out queda limitado por H.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 636,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Trade-off al elegir H: eficiencia vs varianza",
+   "detalle": "Un H chico vuelve más eficiente la agregación pero hace el entrenamiento más inestable y con gradientes más ruidosos; agregar una capa multiplica el costo aproximadamente por H, así que valores como H entre 5 y 10 y K cercano a 5 suelen ser manejables.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 696,
+   "fin_s": 790
+  },
+  {
+   "inicio": "13:10",
+   "tema": "Muestreo no uniforme con random walk with restart",
+   "detalle": "Como las redes reales tienen distribuciones de grado muy sesgadas, muestrear al azar trae nodos poco informativos; conviene elegir los H vecinos más importantes según sus scores de random walk with restart, lo que funciona mejor en la práctica.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 790,
+   "fin_s": 883
+  },
+  {
+   "inicio": "14:43",
+   "tema": "Preguntas abiertas sobre estrategias de muestreo",
+   "detalle": "El docente señala que falta investigar sistemáticamente qué estrategias de muestreo de computation graphs funcionan mejor en cada caso, y que ese estudio sería importante para el campo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 883,
+   "fin_s": 914
+  },
+  {
+   "inicio": "15:14",
+   "tema": "Resumen del muestreo y robustez tipo dropout",
+   "detalle": "Se resume que el computation graph se construye por nodo, se poda para ganar eficiencia y que, al ser estocástico, el muestreo actúa como una forma de dropout que mejora la robustez del modelo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 914,
+   "fin_s": 947
+  },
+  {
+   "inicio": "15:47",
+   "tema": "Balance entre batch size y factor de muestreo",
+   "detalle": "Con muchas capas los computation graphs siguen siendo grandes, lo que obliga a batches chicos; y si la poda es excesiva el gradiente también se vuelve poco confiable, por eso hay que encontrar un equilibrio entre ambos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 947,
+   "fin_s": 979
+  },
+  {
+   "inicio": "16:19",
+   "tema": "Uso industrial: Pinterest, Alibaba y escala",
+   "detalle": "Se cierra señalando que este enfoque de muestreo es el que usan las implementaciones industriales a gran escala de GNNs, como las de Pinterest y Alibaba.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 979,
+   "fin_s": 1010
+  }
+ ],
+ "modelo": "haiku"
+}

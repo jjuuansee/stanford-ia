@@ -1,0 +1,218 @@
+{
+ "resumen": "La charla de Jiajun Wu presenta un enfoque para modelar objetos reales como 'neural objects' multisensoriales, que combinan apariencia visual, sonido y tacto. Para lograrlo invierte procesos de simulación diferenciable a partir de observaciones reales y propone el dataset ObjectFolder. Cierra con trabajos recientes de inferencia no supervisada de objetos 3D a partir de una sola imagen, como Slot Attention y EISEN.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Visión por computadora y CNNs",
+  "Datos y evaluación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Representaciones neuronales implícitas",
+  "NeRF y volume rendering",
+  "Object-centric neural scattering function (OSF)",
+  "Inverse rendering",
+  "Simulación diferenciable",
+  "Síntesis modal de sonido",
+  "Sensado táctil (Taxim/GelSight)",
+  "ObjectFolder 2.0",
+  "Slot Attention",
+  "Segmentación no supervisada por movimiento (EISEN)",
+  "Transformer multisensorial con atención",
+  "Real-to-sim"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y motivación de los objetos multisensoriales",
+   "detalle": "Se presenta el trabajo sobre modelado de objetos con enfoque object-centric para aplicaciones en visión, gráficos y robótica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 41
+  },
+  {
+   "inicio": "00:41",
+   "tema": "Apariencia, sonido y tacto como propiedades de objetos",
+   "detalle": "Se argumenta que un objeto debe modelarse por su geometría, materiales, sonido y respuesta táctil, no solo por su imagen.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 41,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Limitaciones de los datasets de objetos existentes",
+   "detalle": "Se comparan ShapeNet, con texturas simples y sin física, y YCB, con objetos reales pero difíciles de conseguir y estandarizar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 228,
+   "fin_s": 354
+  },
+  {
+   "inicio": "05:54",
+   "tema": "Modelo físico de objetos y rendering como simulación",
+   "detalle": "Se describe el estado físico de un objeto (intrínsecos, extrínsecos y escena) y el rendering como un proceso de simulación que produce las observaciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 354,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Simulación diferenciable para invertir el proceso",
+   "detalle": "Se explica que hacer diferenciables el rendering y la dinámica permite usar backpropagation y optimización por gradiente para inferir propiedades del objeto a partir de observaciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 447,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "NeRF: representación implícita y volume rendering",
+   "detalle": "Se explica cómo NeRF mapea posición y ángulo de vista a color y densidad, y se integra con volume rendering para aprender de imágenes.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 540,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Por qué NeRF no es object-centric",
+   "detalle": "NeRF codifica la iluminación junto con el objeto, por lo que no permite relighting ni separar propiedades intrínsecas del objeto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 663,
+   "fin_s": 785
+  },
+  {
+   "inicio": "13:05",
+   "tema": "Object-centric neural scattering function (OSF)",
+   "detalle": "Se propone una función que condiciona la luz incidente y modela la transferencia de radiancia para capturar materiales, reflexiones y translucidez.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 785,
+   "fin_s": 1062
+  },
+  {
+   "inicio": "17:42",
+   "tema": "Resultados de OSF y composición de escenas",
+   "detalle": "Se muestran reconstrucciones de objetos opacos y translúcidos, con relighting y composición de escenas mediante ray tracing.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1062,
+   "fin_s": 1124
+  },
+  {
+   "inicio": "18:44",
+   "tema": "Modelo físico del sonido: síntesis modal",
+   "detalle": "El sonido se modela como suma de modos de vibración con frecuencias, ganancias y amortiguamientos, que pueden expresarse como un modelo diferenciable.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1124,
+   "fin_s": 1217
+  },
+  {
+   "inicio": "20:17",
+   "tema": "Inferencia de impactos y respuestas acústicas por gradiente",
+   "detalle": "Se optimizan las fuerzas de impacto y las respuestas impulsivas para que el espectrograma simulado coincida con el grabado de un objeto real.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1217,
+   "fin_s": 1370
+  },
+  {
+   "inicio": "22:50",
+   "tema": "ObjectFolder: dataset de objetos neuronales",
+   "detalle": "Cada objeto se representa como redes neuronales para visión, audio y tacto, con una representación implícita uniforme pensada como benchmark.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1370,
+   "fin_s": 1587
+  },
+  {
+   "inicio": "26:27",
+   "tema": "ObjectFolder 2.0 y renderizado en tiempo real",
+   "detalle": "Se usan redes más chicas para acelerar el render, lo que permite obtener apariencia y sonido en tiempo real, con validación contra grabaciones reales.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1587,
+   "fin_s": 1836
+  },
+  {
+   "inicio": "30:36",
+   "tema": "Simulación táctil y aplicaciones en robótica",
+   "detalle": "Se muestran imágenes táctiles generadas según la posición, orientación y profundidad de contacto, y aplicaciones de localización y reconstrucción de forma.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1836,
+   "fin_s": 1962
+  },
+  {
+   "inicio": "32:42",
+   "tema": "Transformer multisensorial y demo de verter",
+   "detalle": "Se integran visión, audio y tacto con un Transformer basado en atención, y se muestra un robot que vierte exactamente 40 gramos de bolitas usando el sonido.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1962,
+   "fin_s": 2119
+  },
+  {
+   "inicio": "35:19",
+   "tema": "Datos ruidosos del mundo real",
+   "detalle": "Se plantea que, para virtualizar objetos reales, hay que lidiar con oclusiones, ruido acústico y objetos que interactúan, sin controlar el entorno.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2119,
+   "fin_s": 2244
+  },
+  {
+   "inicio": "37:24",
+   "tema": "Inferencia no supervisada de objetos 3D desde imágenes",
+   "detalle": "Se busca aprender representaciones de objetos sin categorías ni supervisión, explicando el proceso de formación de la imagen y siendo consciente de la geometría 3D.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2244,
+   "fin_s": 2555
+  },
+  {
+   "inicio": "42:35",
+   "tema": "Slot Attention con decodificador neuronal condicionado",
+   "detalle": "Se combina Slot Attention con un decodificador condicionado por vectores latentes para reconstruir geometría y reflectancia de cada objeto y del fondo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2555,
+   "fin_s": 2775
+  },
+  {
+   "inicio": "46:15",
+   "tema": "Limitaciones de Slot Attention en escenas complejas",
+   "detalle": "Slot Attention depende de cues de apariencia y falla con texturas complejas, porque no captura que un objeto se mueve como un todo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2775,
+   "fin_s": 2866
+  },
+  {
+   "inicio": "47:46",
+   "tema": "EISEN: segmentación guiada por movimiento",
+   "detalle": "Se propone aprender qué constituye un objeto a partir de patrones de movimiento conjunto, y luego usar una sola imagen para segmentar sin supervisión.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2866,
+   "fin_s": 3020
+  },
+  {
+   "inicio": "50:20",
+   "tema": "Resultados de segmentación y reconstrucción 3D",
+   "detalle": "Se muestran resultados de segmentación category-agnostic y re-renderizado desde nuevos puntos de vista a partir de una sola imagen, incluso con objetos nuevos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3020,
+   "fin_s": 3244
+  },
+  {
+   "inicio": "54:04",
+   "tema": "Mensaje final: qué aprender y qué modelar a mano",
+   "detalle": "Se sostiene que las redes neuronales deben aprender propiedades físicas difíciles de modelar analíticamente, mientras que otras partes conviene dejarlas explícitas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3244,
+   "fin_s": 3369
+  },
+  {
+   "inicio": "56:09",
+   "tema": "Preguntas sobre tacto, actualización del dataset y representaciones",
+   "detalle": "Se responde si el tacto aporta más que una cámara, cómo actualizar ObjectFolder con mejores simuladores y si NeRF es la representación adecuada para robótica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3369,
+   "fin_s": 3709
+  },
+  {
+   "inicio": "61:49",
+   "tema": "Preguntas sobre simulación de sonido y visión en el vertido",
+   "detalle": "Se discute simular interacciones entre objetos como impactos sucesivos, las limitaciones con sonidos como rascar, y cómo se combinan visión y audio en la tarea de verter.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3709,
+   "fin_s": 3982
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

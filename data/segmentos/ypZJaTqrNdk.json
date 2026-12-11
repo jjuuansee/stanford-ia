@@ -1,0 +1,130 @@
+{
+ "resumen": "Clase de CS221 que primero repasa einops/einsum como notación unificada para operar con tensors, y luego presenta backpropagation construyendo un mini PyTorch con computation graphs. En la segunda mitad introduce el aprendizaje supervisado con linear regression: hypothesis class, loss function y optimización con gradient descent.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "tensors y órdenes",
+  "einops",
+  "einsum",
+  "gradiente y derivadas parciales",
+  "computation graph",
+  "backpropagation",
+  "regla de la cadena",
+  "hypothesis class",
+  "loss function",
+  "squared loss",
+  "gradient descent",
+  "learning rate"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de tensors y nombres de ejes",
+   "detalle": "Se recuerda que los tensors son los átomos del ML, se define el orden de un tensor y se explica cómo nombrar los ejes con einops.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Einsum con vectores",
+   "detalle": "Ejemplos de einsum con vectores: identidad, suma, producto elemento a elemento, dot product y outer product, mostrando cómo la notación enruta los ejes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 161,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Einsum con matrices y regla general",
+   "detalle": "Sumas por filas y columnas, transpuesta, producto matriz-vector y matriz-matriz, y la regla general de recorrer los ejes de entrada, multiplicar y acumular en la salida.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 674,
+   "fin_s": 1031
+  },
+  {
+   "inicio": "17:11",
+   "tema": "Objetivos y gradientes: motivación con regresión",
+   "detalle": "Se introduce la idea de funciones objetivo sobre tensors y se arma un ejemplo de loss con X, w e y para motivar el uso de gradientes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1031,
+   "fin_s": 1347
+  },
+  {
+   "inicio": "22:27",
+   "tema": "Gradientes y derivadas parciales",
+   "detalle": "Repaso de cálculo en 1D y 2D y con NumPy: el gradiente indica la dirección de mayor aumento y tiene la misma forma que la entrada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1347,
+   "fin_s": 1959
+  },
+  {
+   "inicio": "32:39",
+   "tema": "Computation graphs y autodiff",
+   "detalle": "Se motiva la diferenciación automática en modo reverso y se construye un mini PyTorch con nodos de input, suma y cuadrado, evaluando el forward.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1959,
+   "fin_s": 2510
+  },
+  {
+   "inicio": "41:50",
+   "tema": "Backward pass y regla de la cadena",
+   "detalle": "Se calculan los gradientes nodo por nodo desde la raíz, empujando el crédito a las dependencias con la regla de la cadena.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2510,
+   "fin_s": 3030
+  },
+  {
+   "inicio": "50:30",
+   "tema": "Algoritmo de backpropagation completo",
+   "detalle": "Se recorre el algoritmo general con orden topológico, forward y backward, y se resume cómo esto es esencialmente lo que hace PyTorch.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3030,
+   "fin_s": 3374
+  },
+  {
+   "inicio": "56:14",
+   "tema": "Aprendizaje supervisado: predictores y datos",
+   "detalle": "Se define la tarea de predecir con un predictor, los training examples y las tres preguntas que debe resolver un learning algorithm.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3374,
+   "fin_s": 3540
+  },
+  {
+   "inicio": "59:00",
+   "tema": "Hypothesis class en linear regression",
+   "detalle": "Se define el conjunto de predictores lineales mediante parámetros (weight y bias) y la relación con el concepto de model architecture.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3540,
+   "fin_s": 3755
+  },
+  {
+   "inicio": "1:02:35",
+   "tema": "Loss function y training loss",
+   "detalle": "Se define el residual y el squared loss por ejemplo, se promedia en el training loss y se comparan dos predictores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3755,
+   "fin_s": 3975
+  },
+  {
+   "inicio": "1:06:15",
+   "tema": "Optimización con gradient descent",
+   "detalle": "Se calcula el gradiente del training loss, se actualizan los parámetros con el learning rate y se itera, con notas sobre divergencia, convexidad y otros optimizadores.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3975,
+   "fin_s": 4298
+  },
+  {
+   "inicio": "1:11:38",
+   "tema": "Resumen del flujo de aprendizaje",
+   "detalle": "Recapitulación del esquema hypothesis class, loss function y algoritmo de optimización como plantilla general de ML.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4298,
+   "fin_s": 4351
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,71 @@
+{
+ "resumen": "El video analiza un conjunto de datos de artículos que describen ensayos clínicos y estudia si el tiempo hasta la publicación depende de que el resultado del ensayo sea positivo o nulo. Usa Kaplan-Meier y un modelo de Cox, con el test log-rank como comparación, y muestra cómo al incluir otras variables aparecen predictores significativos y efectos de confounding. Al final se concluye que el impacto del estudio, y no el de la revista, es uno de los predictores importantes.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "análisis de supervivencia",
+  "tiempo hasta publicación",
+  "censura (censoring)",
+  "curva de Kaplan-Meier",
+  "modelo de riesgos proporcionales de Cox",
+  "test log-rank",
+  "p-valor",
+  "variable binaria (resultado positivo)",
+  "confounding y masking",
+  "factor de impacto de la revista",
+  "sesgo de publicación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Datos de publicación de ensayos clínicos",
+   "detalle": "Se presenta el dataset de artículos sobre ensayos clínicos, el resultado de interés (tiempo hasta la publicación) y la pregunta sobre si un resultado positivo acelera la publicación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Kaplan-Meier según resultado positivo o negativo",
+   "detalle": "Se definen las variables de tiempo y estado (publicado o censurado) y se estima la curva de Kaplan-Meier estratificada por resultado, que sugiere una publicación algo más rápida para los positivos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 62,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Mediana de publicación y tiempos largos",
+   "detalle": "Se comenta que la mediana de publicación ronda los dos años, un tiempo muy largo sobre todo en revistas médicas, y se discute si eso es habitual.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 127,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Modelo de Cox y test log-rank univariado",
+   "detalle": "Se ajusta el modelo de riesgos proporcionales de Cox con la variable binaria de resultado, se compara con el test log-rank y se obtiene un p-valor no significativo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 157,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "Modelo multivariable y confusión de predictores",
+   "detalle": "Se incorporan el resto de las variables (excepto el mecanismo de financiamiento) y aparecen predictores significativos como el factor de impacto y el endpoint clínico, mostrando que hay confounding y masking.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 188,
+   "fin_s": 218
+  },
+  {
+   "inicio": "03:38",
+   "tema": "Resultado positivo significativo en el modelo completo",
+   "detalle": "Con las demás variables en el modelo, el resultado positivo pasa a ser significativo; el video cierra resumiendo los predictores clave, con el impacto del estudio (no de la revista) entre ellos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 218,
+   "fin_s": 261
+  }
+ ],
+ "modelo": "haiku"
+}

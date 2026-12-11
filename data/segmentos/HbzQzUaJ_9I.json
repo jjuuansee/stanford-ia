@@ -1,0 +1,127 @@
+{
+ "resumen": "La clase presenta extensiones de PageRank para medir proximidad entre nodos en un grafo, usando como ejemplo recomendaciones de productos o películas con un grafo bipartito de usuarios e ítems. Explica personalized PageRank y random walk with restarts, que se diferencian en el conjunto de teleport, y cómo calcularlos por simulación o por power iteration.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "PageRank",
+  "Personalized PageRank",
+  "Random walk with restarts",
+  "Teleport set",
+  "Grafo bipartito usuarios-ítems",
+  "Proximidad en grafos",
+  "Common neighbors",
+  "Matriz de adyacencia estocástica",
+  "Power iteration",
+  "Distribución límite",
+  "Eigenvector principal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a PageRank extendido",
+   "detalle": "Se presentan random walk with restarts y personalized PageRank como extensiones de la idea de PageRank vista antes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Recomendaciones con grafo bipartito usuarios-ítems",
+   "detalle": "Se modela la relación entre usuarios y productos o películas como un grafo bipartito, para recomendar ítems similares al que mira el usuario.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 37,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Limitaciones de shortest path y common neighbors",
+   "detalle": "Se muestra que la distancia más corta y el conteo de vecinos comunes no capturan bien la relación entre ítems en todos los casos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 102,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "PageRank y teleport como medida de importancia",
+   "detalle": "Se recuerda que PageRank rankea nodos por importancia y que el random surfer teletransporta uniformemente a cualquier nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 197,
+   "fin_s": 232
+  },
+  {
+   "inicio": "03:52",
+   "tema": "Personalized PageRank y teleport a un conjunto S",
+   "detalle": "El teleport vuelve a un subconjunto de nodos de interés S en lugar de a todo el grafo, y se lleva al caso extremo de un solo nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 232,
+   "fin_s": 329
+  },
+  {
+   "inicio": "05:29",
+   "tema": "Random walk with restarts y conteo de visitas",
+   "detalle": "Se explica cómo simular la caminata aleatoria, contar visitas a cada nodo y reiniciar con cierta probabilidad alpha hacia los nodos de consulta.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 329,
+   "fin_s": 393
+  },
+  {
+   "inicio": "06:33",
+   "tema": "Ejemplo gráfico de la caminata en bipartito",
+   "detalle": "Se recorre paso a paso una caminata desde el nodo query Q, alternando entre usuarios e ítems y decidiendo si reiniciar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 393,
+   "fin_s": 454
+  },
+  {
+   "inicio": "07:34",
+   "tema": "Pseudocódigo del random walk with restarts",
+   "detalle": "Se presenta el algoritmo: elegir vecinos al azar, incrementar el contador de visitas, lanzar una moneda sesgada y reiniciar en los nodos query, uniformemente o por peso.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 454,
+   "fin_s": 488
+  },
+  {
+   "inicio": "08:08",
+   "tema": "Por qué las visitas miden proximidad",
+   "detalle": "Los nodos más cercanos reciben más visitas porque hay más caminos cortos, más vecinos comunes y menos reinicios.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 488,
+   "fin_s": 521
+  },
+  {
+   "inicio": "08:41",
+   "tema": "Cálculo equivalente con power iteration",
+   "detalle": "Se muestra que la misma proximidad se puede calcular con la matriz de transición con teleport y power iteration, en lugar de simular la caminata.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 521,
+   "fin_s": 552
+  },
+  {
+   "inicio": "09:12",
+   "tema": "Ventajas del enfoque: simple y escalable",
+   "detalle": "Se destaca que el método considera muchos factores de conexión, como caminos, fuerza, directitud y grado de los nodos, y es simple y escalable.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 552,
+   "fin_s": 615
+  },
+  {
+   "inicio": "10:15",
+   "tema": "Resumen de PageRank, personalized y RWR",
+   "detalle": "Se comparan las tres variantes según el vector de teleport: todos los nodos, un subconjunto o un único nodo, siendo la misma power iteration.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 615,
+   "fin_s": 711
+  },
+  {
+   "inicio": "11:51",
+   "tema": "Resumen matemático: eigenvector, distribución límite y votos",
+   "detalle": "Se resume que la distribución límite del surfer es el eigenvector principal de la matriz M, y que la visión de álgebra lineal, random walk y links como votos llevan al mismo problema y a power iteration.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 711,
+   "fin_s": 811
+  }
+ ],
+ "modelo": "haiku"
+}

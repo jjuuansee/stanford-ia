@@ -1,0 +1,104 @@
+{
+ "resumen": "La clase presenta K-means, un algoritmo de clustering (aprendizaje no supervisado) que agrupa puntos asignándolos a centroides. Explica el objetivo de minimizar la distancia cuadrática, el algoritmo iterativo de dos pasos (asignar y recalcular centroides), sus limitaciones (mínimos locales) y la mejora k-means++, y cierra con los usos del aprendizaje no supervisado.",
+ "temas": [
+  "Fundamentos de ML",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "clustering",
+  "aprendizaje no supervisado",
+  "K-means",
+  "centroide",
+  "función objetivo de K-means",
+  "asignación de clusters",
+  "optimización alternada",
+  "mínimo local",
+  "inicialización aleatoria",
+  "k-means++",
+  "representation learning",
+  "Brown clustering"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al clustering y ejemplo histórico",
+   "detalle": "Se presenta el clustering como aprendizaje no supervisado con el ejemplo del Brown clustering, que agrupó días, meses y recursos naturales a partir de texto crudo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Aprendizaje supervisado versus no supervisado",
+   "detalle": "Se contrastan los datos etiquetados costosos de obtener con los datos no etiquetados baratos, y se define la tarea de asignar puntos a clusters.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 128,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Definición formal de clustering y centroides",
+   "detalle": "Se formaliza el vector de asignaciones z y la idea de representar cada cluster por un centroide que queda cerca de sus puntos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 197,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Función objetivo de K-means",
+   "detalle": "Se define la pérdida como la suma de distancias cuadráticas entre cada punto y el centroide de su cluster, que debe minimizarse.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 327,
+   "fin_s": 424
+  },
+  {
+   "inicio": "07:04",
+   "tema": "Intuición en una dimensión con ejemplo numérico",
+   "detalle": "Con los puntos 0, 2, 10 y 12 se muestra cómo asignar puntos dados los centroides y calcular centroides dadas las asignaciones (la media).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 424,
+   "fin_s": 555
+  },
+  {
+   "inicio": "09:15",
+   "tema": "Problema de huevo y gallina e inicialización",
+   "detalle": "Como faltan tanto centroides como asignaciones, se inicializan los centroides al azar y se itera sobre el ejemplo unidimensional hasta converger.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 555,
+   "fin_s": 780
+  },
+  {
+   "inicio": "13:00",
+   "tema": "Algoritmo de K-means formal",
+   "detalle": "Se describe el algoritmo que alterna asignar cada punto al centroide más cercano y recalcular cada centroide como el promedio de sus puntos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 780,
+   "fin_s": 910
+  },
+  {
+   "inicio": "15:10",
+   "tema": "Demo interactiva y mínimos locales",
+   "detalle": "Se muestra una demo donde distintas inicializaciones llevan a un clustering óptimo o a uno subóptimo, ilustrando que solo se garantiza un mínimo local.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 910,
+   "fin_s": 976
+  },
+  {
+   "inicio": "16:16",
+   "tema": "Estrategias para mejorar la inicialización",
+   "detalle": "Se proponen correr el algoritmo varias veces con distintas inicializaciones y usar k-means++ para separar los centroides iniciales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 976,
+   "fin_s": 1038
+  },
+  {
+   "inicio": "17:18",
+   "tema": "Resumen: objetivo vs. algoritmo y usos del aprendizaje no supervisado",
+   "detalle": "Se distingue el objetivo de K-means del algoritmo que lo optimiza y se enumeran los usos de exploración de datos y representation learning para supervisado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1038,
+   "fin_s": 1164
+  }
+ ],
+ "modelo": "haiku"
+}

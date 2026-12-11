@@ -1,0 +1,146 @@
+{
+ "resumen": "Es la última clase de CS330, dedicada a fronteras y desafíos abiertos en multitarea y meta-learning. Se divide en dos partes: cómo editar y adaptar LLMs preentrenados sin negative transfer y cómo llevar LLMs a robótica, y cómo hacer que el reinforcement learning aproveche más datos (aprendizaje autónomo, datos de video, sequence modeling y lifelong RL), cerrando con los desafíos abiertos.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Zero-shot generalization",
+  "Model editing",
+  "Negative transfer",
+  "Verificadores para razonamiento matemático",
+  "Imitation learning condicionado por lenguaje",
+  "Play data no estructurada",
+  "Reward functions aprendidas",
+  "Offline RL",
+  "Aprendizaje autónomo sin resets",
+  "Decision Transformer",
+  "Lifelong RL y forward transfer",
+  "Desafíos abiertos de generalización"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística y presentación de la última clase",
+   "detalle": "Se repasan fechas del cierre (office hours, poster session, entrega de proyectos y encuesta final) y se presenta el temario de frontiers en dos partes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Zero-shot generalization de los LLMs como motivación",
+   "detalle": "Se introduce por qué los LLMs son interesantes por su zero-shot generalization, vista como meta-learning implícito.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 162,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Editar redes preentrenadas con un solo ejemplo",
+   "detalle": "Eric Mitchell presenta model editing como one-shot learning con restricción de localidad, meta-aprendiendo una transformación del gradiente sin cambiar la inicialización, con preguntas de la audiencia.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 225,
+   "fin_s": 755
+  },
+  {
+   "inicio": "12:35",
+   "tema": "LLMs aplicados a math word problems y código",
+   "detalle": "Se muestra cómo GPT-3 con verificadores resuelve problemas matemáticos y cómo Codex genera código a partir de instrucciones escritas como comentarios.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 755,
+   "fin_s": 943
+  },
+  {
+   "inicio": "15:43",
+   "tema": "Generalización zero-shot en robótica con lenguaje (BC-Z)",
+   "detalle": "Eric Jang muestra una policy de imitation learning condicionada por embeddings de lenguaje que generaliza a instrucciones y combinaciones de objetos no vistas, y discute el rol composicional del lenguaje.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 943,
+   "fin_s": 1552
+  },
+  {
+   "inicio": "25:52",
+   "tema": "Aprendizaje a partir de play data con lenguaje",
+   "detalle": "Corey Lynch presenta cómo entrenar una policy con datos de play no estructurada, anotaciones crowd-sourced mínimas y embeddings de un LLM preentrenado para seguir instrucciones sinónimas e incluso en francés.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1552,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Reward functions con lenguaje desde datos offline",
+   "detalle": "Suraj Nair muestra cómo aprender un clasificador de completitud de instrucciones como reward para offline RL a partir de datos subóptimos anotados, con buena generalización gracias al LLM preentrenado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2207,
+   "fin_s": 2743
+  },
+  {
+   "inicio": "45:43",
+   "tema": "Transición: RL como data sponge",
+   "detalle": "Se compara la capacidad de absorber datos de los LLMs con la de RL multitarea y se plantean las cuatro charlas siguientes sobre cómo hacer que RL aproveche más datos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2743,
+   "fin_s": 2903
+  },
+  {
+   "inicio": "48:23",
+   "tema": "Aprendizaje autónomo de RL sin resets humanos",
+   "detalle": "Archit Sharma argumenta que RL depende de humanos para resetear el entorno, presenta un benchmark de aprendizaje sin resets y muestra que la autonomía también aporta robustez.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2903,
+   "fin_s": 3407
+  },
+  {
+   "inicio": "56:47",
+   "tema": "Reward functions generalizables desde videos humanos",
+   "detalle": "Annie Chen presenta DVD, un discriminador que compara dos videos (humano y robot) para decidir si completan la misma tarea, usable como reward en entornos y tareas no vistos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3407,
+   "fin_s": 3754
+  },
+  {
+   "inicio": "62:34",
+   "tema": "RL como sequence modeling con Decision Transformer",
+   "detalle": "Igor Mordatch muestra cómo reemplazar algoritmos complejos de RL por un modelo tipo transformer causal que predice acciones condicionadas en returns, states y actions.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3754,
+   "fin_s": 4097
+  },
+  {
+   "inicio": "68:17",
+   "tema": "Lifelong RL con reutilización de experiencias previas",
+   "detalle": "Annie Xie propone alternar pre-entrenamiento offline y mejora online entre tareas secuenciales, reponderando datos previos con un clasificador y usándolos para exploración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4097,
+   "fin_s": 4489
+  },
+  {
+   "inicio": "74:49",
+   "tema": "Resumen de la segunda parte del curso",
+   "detalle": "Se recapitulan las ideas de escalar recolección de datos sin resets, ampliar fuentes de datos, simplificar la formulación de RL y extenderlo a settings de vida continua.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4489,
+   "fin_s": 4553
+  },
+  {
+   "inicio": "75:53",
+   "tema": "Desafíos abiertos de meta-learning y multitarea",
+   "detalle": "Se listan desafíos pendientes como generalización out-of-distribution, multimodalidad, selección de modelos, benchmarks realistas, teoría insuficiente y lifelong learning multi-paso.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4553,
+   "fin_s": 4707
+  },
+  {
+   "inicio": "78:27",
+   "tema": "Del especialista al generalista y cierre del curso",
+   "detalle": "Se resume el recorrido del curso hacia sistemas generalistas que aprenden muchas habilidades, se usan conocimientos previos y se adaptan a nuevos entornos, y se despide al grupo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4707,
+   "fin_s": 4828
+  }
+ ],
+ "modelo": "haiku"
+}

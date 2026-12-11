@@ -1,0 +1,105 @@
+{
+ "resumen": "La clase presenta casos históricos de testing adversarial en NLU: SQuAD, con los distractores de Jia y Liang, y NLI, con Breaking NLI de Glockner et al. y el benchmark de Naik et al. Muestra cómo los leaderboards pueden exagerar el progreso y qué lecciones dejan estos adversarios sobre overfitting, sistematicidad y diagnóstico de fallas.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "testing adversarial",
+  "SQuAD y exact match",
+  "oraciones distractoras (Jia y Liang, 2017)",
+  "reentrenamiento con datos adversariales",
+  "overfitting al benchmark",
+  "leaderboards y rankings",
+  "SNLI y MultiNLI",
+  "Breaking NLI (Glockner et al., 2018)",
+  "sistematicidad y composicionalidad",
+  "RoBERTa fine-tuned en MultiNLI",
+  "inoculación por fine-tuning",
+  "dataset artifacts vs. model weaknesses"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al testing adversarial en NLU",
+   "detalle": "Se retoma la unidad de testing conductual y se justifica por qué conviene mirar casos adversariales recientes con una perspectiva histórica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Leaderboard de SQuAD y la comparación con humanos",
+   "detalle": "Se muestra que los sistemas superan al rendimiento humano (~87% exact match) en SQuAD, lo que genera titulares engañosos sobre la comprensión lectora de las máquinas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 35,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Adversario de Jia y Liang con oraciones distractoras",
+   "detalle": "Se agregan o anteponen oraciones falsas a los pasajes de SQuAD, los modelos se distraen y responden 'Leland Stanford', y reentrenar con esos datos solo cubre el adversario puntual.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 101,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Ranking desordenado en el leaderboard adversarial",
+   "detalle": "El ranking original se reordena por completo bajo el adversario, sin correlación entre rendimiento original y adversarial, lo que sugiere overfitting al problema original; también se plantea que faltan datos sobre transformers.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 226,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Progreso en NLI: SNLI y MultiNLI",
+   "detalle": "En SNLI los sistemas publicados superan al rendimiento humano con una tendencia casi monótona, mientras que MultiNLI en Kaggle muestra más oscilación por la competencia sin comunicación entre participantes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 289,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Breaking NLI: sinónimos y relaciones léxicas",
+   "detalle": "Glockner et al. reemplazan palabras como 'sad' por 'unhappy' o 'wine' por 'champagne', y los sistemas cambian sus predicciones de entailment a contradiction o neutral, revelando fallas en sistematicidad y lexicón.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 412,
+   "fin_s": 538
+  },
+  {
+   "inicio": "08:58",
+   "tema": "Resultados de Glockner et al. y modelos pre-transformer",
+   "detalle": "Los modelos del mejor desempeño en SNLI caen fuerte en el nuevo test set, y se señala que eran RNN con atención, justo antes de la era de los transformers.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 538,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "RoBERTa resuelve el adversario de Glockner",
+   "detalle": "Un RoBERTa fine-tuned en MultiNLI obtiene F1 muy altos en el challenge set de Glockner, incluso con cambio de dominio, lo que aparece como un caso de progreso real.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 601,
+   "fin_s": 662
+  },
+  {
+   "inicio": "11:02",
+   "tema": "Benchmark de Naik et al. y sus categorías",
+   "detalle": "Se presenta un benchmark adversarial más grande con categorías como antónimos, numéricos, solapamiento de palabras, negación y ruido agregado al final de los ejemplos, donde los sistemas fallan casi en todos los splits.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 662,
+   "fin_s": 758
+  },
+  {
+   "inicio": "12:38",
+   "tema": "Diagnóstico: weakness, artifact o dataset weakness",
+   "detalle": "Desde el paper de inoculación por fine-tuning, las mismas categorías de Naik et al. se leen de tres formas distintas, y esto muestra que las herramientas permiten entender mejor por qué fallan los modelos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 758,
+   "fin_s": 816
+  }
+ ],
+ "modelo": "haiku"
+}

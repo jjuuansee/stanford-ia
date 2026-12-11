@@ -1,0 +1,145 @@
+{
+ "resumen": "Primera de dos clases de introducción a Reinforcement Learning en CS229 (Stanford, 2022). Explica la diferencia con el aprendizaje supervisado, define formalmente un Markov decision process (estados, acciones, transiciones, recompensa y descuento) con un ejemplo de robot en una línea, y presenta policy evaluation, la ecuación de Bellman y value iteration para encontrar la política óptima.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Markov decision process (MDP)",
+  "Reward function",
+  "Dinámica de transición P(s'|s,a)",
+  "Propiedad de Markov",
+  "Política (policy) determinística",
+  "Retorno descontado y factor gamma",
+  "Función de valor V^π",
+  "Ecuación de Bellman",
+  "Policy evaluation",
+  "Valor óptimo V* y π*",
+  "Ecuación de Bellman de optimalidad",
+  "Value iteration",
+  "Policy iteration"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: RL en dos clases y tarea 4",
+   "detalle": "El profesor explica que esta clase y la siguiente cubren lo básico de RL, que sirve para resolver la tarea 4, y que la clase intermedia es una charla invitada.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "RL frente a aprendizaje supervisado: decisiones secuenciales",
+   "detalle": "Se contrasta predecir con decidir, y se introduce la idea de que las decisiones tienen efectos a largo plazo y también generan información.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 67,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Reward function, supervisión y trial and error",
+   "detalle": "Se explica que RL aprende de una función de recompensa en vez de imitar expertos, se responden preguntas sobre supervisión humana y observaciones, y se mencionan recompensas múltiples y restricciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 415,
+   "fin_s": 993
+  },
+  {
+   "inicio": "16:33",
+   "tema": "Ejemplo del robot en 1-D, estados y acciones",
+   "detalle": "Se presenta el robot que se mueve en una cinta de 1-D hacia una meta como ejemplo, y se definen el conjunto de estados S y el conjunto de acciones A con ejemplos como Go.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 993,
+   "fin_s": 1244
+  },
+  {
+   "inicio": "20:44",
+   "tema": "Dinámica de transición y ejemplo numérico",
+   "detalle": "Se define P_sa como distribución del próximo estado y se ilustra con probabilidades concretas para las acciones L y R en el robot, incluyendo transiciones deterministas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1244,
+   "fin_s": 1733
+  },
+  {
+   "inicio": "28:53",
+   "tema": "Interacción secuencial y función de recompensa",
+   "detalle": "Se describe el bucle de interacción: estado inicial, acción, transición muestreada y nueva acción según el historial, y luego se define R(s) con un ejemplo de recompensa en el estado meta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1733,
+   "fin_s": 2094
+  },
+  {
+   "inicio": "34:54",
+   "tema": "Retorno descontado, horizonte infinito y factor gamma",
+   "detalle": "Se justifica el descuento con gamma por la acotación del retorno y la analogía con finanzas, se compara con horizonte finito y se estima el horizonte efectivo 1/(1-gamma).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2094,
+   "fin_s": 2640
+  },
+  {
+   "inicio": "44:00",
+   "tema": "Definición formal del MDP y objetivo",
+   "detalle": "Se resumen los componentes del MDP (estados, acciones, transiciones, gamma y recompensa) y se fija el objetivo de maximizar el retorno descontado esperado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2640,
+   "fin_s": 2872
+  },
+  {
+   "inicio": "47:52",
+   "tema": "Propiedad de Markov y políticas",
+   "detalle": "Se explica que la decisión depende solo del estado actual, lo que permite buscar una política π: S→A en vez de trayectorias completas, y se aclara que esto no es greedy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2872,
+   "fin_s": 3196
+  },
+  {
+   "inicio": "53:16",
+   "tema": "Función de valor V^π y reformulación como optimización",
+   "detalle": "Se define V^π(s) como el retorno esperado al ejecutar π desde s, se responde una pregunta sobre cómo se simula el futuro y se reformula el problema como maximizar V^π(s0).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3196,
+   "fin_s": 3683
+  },
+  {
+   "inicio": "1:01:23",
+   "tema": "Policy evaluation con sistema lineal de Bellman",
+   "detalle": "Se deriva la ecuación de Bellman para V^π, que es un sistema lineal de M ecuaciones con M incógnitas, y se muestra cómo se resuelve con un solver lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3683,
+   "fin_s": 4421
+  },
+  {
+   "inicio": "1:13:41",
+   "tema": "Valor óptimo V* y política óptima π*",
+   "detalle": "Se definen V*(s) como el máximo de V^π sobre todas las políticas y π* como el argmax, que son los objetos a encontrar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4421,
+   "fin_s": 4674
+  },
+  {
+   "inicio": "1:17:54",
+   "tema": "Ecuación de Bellman de optimalidad no lineal",
+   "detalle": "Se escribe la recursión para V* con un max sobre acciones, que da un sistema de M ecuaciones no lineales y por eso no sirve un solver lineal estándar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4674,
+   "fin_s": 5072
+  },
+  {
+   "inicio": "1:24:32",
+   "tema": "Value iteration: algoritmo y punto fijo",
+   "detalle": "Se presenta value iteration como iterar V ← B(V) desde V = 0 hasta llegar al punto fijo V* que cumple V = B(V).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 5072,
+   "fin_s": 5385
+  },
+  {
+   "inicio": "1:29:45",
+   "tema": "Convergencia, tarea 4 y policy iteration",
+   "detalle": "Se menciona que value iteration converge a un único V* con una distancia que se achica en cada paso, que esto aparece en la tarea, y que policy iteration queda como lectura opcional.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 5385,
+   "fin_s": 5443
+  }
+ ],
+ "modelo": "haiku"
+}

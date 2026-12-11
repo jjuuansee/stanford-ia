@@ -1,0 +1,122 @@
+{
+ "resumen": "La clase presenta probing, método de análisis que entrena modelos supervisados sobre las representaciones ocultas de un modelo como BERT para ver qué información codifican. Explica la receta del método, la selectividad como control de la capacidad del probe y por qué los probes no dan garantías causales sobre el comportamiento del modelo.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "probing",
+  "BERTology",
+  "representaciones ocultas",
+  "probe supervisado",
+  "probe lineal",
+  "selectividad",
+  "tarea de control",
+  "capacidad del probe",
+  "inferencia causal",
+  "multi-task training",
+  "probing no supervisado",
+  "Hewitt y Liang"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al probing y BERTology",
+   "detalle": "Se presenta probing como método para saber qué información codifican las representaciones de modelos como BERT, citando a Tenney et al. 2019.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Dos advertencias sobre el probing",
+   "detalle": "Se advierte que un probe muy potente puede aportar información propia y que el probing no dice nada sobre causalidad respecto del input y output del modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 35,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Alcance: probes supervisados y no supervisados",
+   "detalle": "El video se concentra en probes supervisados y deja los no supervisados para el final, con sus ventajas y limitaciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 97,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Receta del probing: hipótesis, tarea y sitio",
+   "detalle": "Se describen los pasos: formular una hipótesis sobre la estructura interna, elegir una tarea supervisada proxy y ubicar la capa o representación donde debería codificarse.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 127,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Entrenar un probe sobre representaciones congeladas",
+   "detalle": "Se muestra cómo se arma un dataset con vectores extraídos del modelo y etiquetas de la tarea para entrenar un modelo lineal o un tagger encima.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 191,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "¿Probamos el modelo o aprendemos otro?",
+   "detalle": "El probe es un modelo supervisado nuevo cuyas entradas son parámetros congelados, por lo que puede costar distinguir qué aprendió el probe y qué ya estaba en el modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 286,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Selectividad y tareas de control",
+   "detalle": "Hewitt y Liang proponen medir la selectividad como la diferencia entre el rendimiento en la tarea real y en una tarea de control con etiquetas aleatorias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 349,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Capacidad del probe y memorización",
+   "detalle": "Los probes muy pequeños dan alta selectividad y los muy potentes tienden a memorizar el dataset, lo que reduce su utilidad para interpretar el modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 411,
+   "fin_s": 441
+  },
+  {
+   "inicio": "07:21",
+   "tema": "Ejemplo de causalidad: red que suma tres números",
+   "detalle": "Se plantea una red que suma tres inputs y se propone una hipótesis composicional para explicar cómo lo logra.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 441,
+   "fin_s": 502
+  },
+  {
+   "inicio": "08:22",
+   "tema": "Cuando los probes engañan: la capa sin impacto",
+   "detalle": "Los probes parecen confirmar la hipótesis, pero los pesos muestran que la capa L2 no influye en la salida, así que el probe no captura la causalidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 502,
+   "fin_s": 595
+  },
+  {
+   "inicio": "09:55",
+   "tema": "Del probing a mejores modelos: multi-task training",
+   "detalle": "Se discute si entrenar multitarea para inducir la estructura deseada sirve como vía de mejora, aunque no garantiza que esa estructura influya en el rendimiento.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 595,
+   "fin_s": 660
+  },
+  {
+   "inicio": "11:00",
+   "tema": "Probes no supervisados y cierre con scorecard",
+   "detalle": "Se mencionan métodos no supervisados que evitan el problema de la potencia del probe pero no el de la causalidad, y se resume la evaluación del probing.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 660,
+   "fin_s": 693
+  }
+ ],
+ "modelo": "haiku"
+}

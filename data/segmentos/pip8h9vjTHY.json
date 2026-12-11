@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase cierra la primera unidad sobre representaciones distribuidas: repasa el modelo GloVe y su relación con PMI, con su objetivo ponderado y sus hiperparámetros, y muestra con un ejemplo cómo aprende similitudes entre palabras que nunca co-ocurren. Después introduce Word2Vec (skip-gram con negative sampling) y el método de retrofitting para incorporar información de grafos de conocimiento, y termina con logística del bake-off y de la tarea práctica.",
+ "temas": [
+  "NLP y embeddings",
+  "Grafos y GNNs",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "GloVe",
+  "PMI (pointwise mutual information)",
+  "Matriz de co-ocurrencia",
+  "Función de ponderación f y x_max",
+  "Hiperparámetros de GloVe (dimensión, x_max, alpha)",
+  "Word2Vec",
+  "Skip-gram",
+  "Negative sampling y noise contrastive estimation",
+  "Factorización matricial de embeddings",
+  "Retrofitting",
+  "Grafos de conocimiento (WordNet)",
+  "Bake-off"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase: GloVe, Word2Vec y retrofitting",
+   "detalle": "El profesor presenta lo que cubrirá la clase, que cierra la unidad sobre representaciones distribuidas, y avisa que habrá preguntas abiertas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Setup, homework 1, office hours y consultas a TAs",
+   "detalle": "Se pide verificar el entorno de trabajo, explorar los notebooks y arrancar la tarea 1, y se explican los horarios de office hours y cómo consultar a los TAs en remoto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 35,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "GloVe y su conexión con PMI",
+   "detalle": "Se reescribe el objetivo de GloVe como reconstrucción del logaritmo de la co-ocurrencia, mostrando que equivale a un cálculo de PMI sobre una matriz regularizada y de dimensión reducida.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 190,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Objetivo ponderado de GloVe y función f",
+   "detalle": "Se presenta la versión ponderada del objetivo, con la función f que aplana y reescala los conteos usando x_max y alpha, con valores típicos de 100 y 0.75.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 351,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Hiperparámetros de GloVe: dimensión, x_max y alpha",
+   "detalle": "Se explica qué controla cada hiperparámetro y se propone revisar qué porcentaje de la matriz queda en o por encima de x_max, porque un valor mal elegido puede volver casi toda la matriz en unos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 448,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Ejemplo analítico: gnarly, wicked y awesome",
+   "detalle": "Se simula paso a paso la optimización de GloVe con palabras que nunca co-ocurren, mostrando cómo ambas se acercan a awesome y se alejan de terrible, lo que captura su similitud semántica.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 545,
+   "fin_s": 922
+  },
+  {
+   "inicio": "15:22",
+   "tema": "Escalado de valores y efecto de x_max en la densidad",
+   "detalle": "Se muestra que tras la reponderación los valores quedan aproximadamente normales entre -2 y 2, algo útil para redes neuronales, y que x_max interactúa con la densidad de la matriz según el tamaño de la ventana.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 922,
+   "fin_s": 1078
+  },
+  {
+   "inicio": "17:58",
+   "tema": "Test de correlación del objetivo de GloVe",
+   "detalle": "Se mide la correlación entre el producto punto de los vectores y la co-ocurrencia original, y se corrige un error de doble logaritmo que había inflado los resultados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1078,
+   "fin_s": 1140
+  },
+  {
+   "inicio": "19:00",
+   "tema": "Word2Vec: pares de co-ocurrencia como datos etiquetados",
+   "detalle": "Se plantea que, con una ventana fija, los pares de palabras que co-ocurren se tratan como ejemplos positivos de un clasificador, en lugar de construir la matriz de conteos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1140,
+   "fin_s": 1330
+  },
+  {
+   "inicio": "22:10",
+   "tema": "Skip-gram: factorización matricial y negative sampling",
+   "detalle": "Se muestra que el clasificador softmax de skip-gram es costoso por la dimensión del vocabulario y se explica la aproximación con noise contrastive estimation, donde los negativos se muestrean de la distribución de frecuencias.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1330,
+   "fin_s": 1488
+  },
+  {
+   "inicio": "24:48",
+   "tema": "Retrofitting: límites de la semántica distribucional",
+   "detalle": "Se argumenta que los vectores basados solo en co-ocurrencia no capturan todo el significado, porque faltan grounding e interacción social, y se propone incorporar supervisión externa.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1488,
+   "fin_s": 1679
+  },
+  {
+   "inicio": "27:59",
+   "tema": "Retrofitting con grafos: objetivo, ejemplos y alpha/beta",
+   "detalle": "Se explica el objetivo de Faruqui et al., que equilibra mantenerse cerca del vector original y acercarse a los vecinos del grafo, y cómo alpha y beta regulan ese balance.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1679,
+   "fin_s": 1870
+  },
+  {
+   "inicio": "31:10",
+   "tema": "Origen de los grafos y extensiones con antónimos",
+   "detalle": "Se discute de dónde pueden salir los grafos, como WordNet o datos estructurados en general, y se presentan extensiones que distinguen tipos de relación, como antónimos frente a sinónimos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1870,
+   "fin_s": 1969
+  },
+  {
+   "inicio": "32:49",
+   "tema": "Preguntas sobre grafos construidos y combinar embeddings",
+   "detalle": "Se responden preguntas sobre construir grafos a partir de vecinos cercanos, el efecto del retrofitting en analogías y la combinación de espacios de embeddings, mencionando que BERT y ELMo también usan GloVe.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1969,
+   "fin_s": 2166
+  },
+  {
+   "inicio": "36:06",
+   "tema": "Bake-off: semillas aleatorias y sistemas poco convencionales",
+   "detalle": "Se recomienda usar fix_random_seeds para reproducibilidad y se invita a entregar también el sistema peor pero bien motivado y el que más recursos consumió, además del mejor.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2166,
+   "fin_s": 2264
+  },
+  {
+   "inicio": "37:44",
+   "tema": "Cierre y consultas remotas con los TAs",
+   "detalle": "Se confirma que los TAs atienden por llamada telefónica según lo publicado en Piazza, y la clase termina con la indicación de ponerse a trabajar.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2264,
+   "fin_s": 2301
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

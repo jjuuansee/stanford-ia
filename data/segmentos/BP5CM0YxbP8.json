@@ -1,0 +1,195 @@
+{
+ "resumen": "Lucas Beyer presenta el Vision Transformer (ViT), que aplica la arquitectura transformer directamente a imágenes cortándolas en parches. Explica por qué escalar el pretraining supervisado con más datos y modelos mejora la representación visual, y cómo ese escalado y la menor ingeniería manual en la arquitectura dan ventaja a los transformers frente a las CNN.",
+ "temas": [
+  "Transformers y atención",
+  "Visión por computadora y CNNs",
+  "Meta-learning, multitarea y transfer",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Vision Transformer (ViT)",
+  "Patch embeddings",
+  "Position embeddings aprendidos",
+  "Self-attention",
+  "Pretraining supervisado a escala",
+  "Transfer learning y fine-tuning",
+  "Few-shot learning",
+  "Benchmark VTAB",
+  "BiT (Big Transfer) y ResNet",
+  "Duplicados entre train y test",
+  "Complejidad cuadrática de la atención",
+  "Sesgos inductivos vs. menor diseño manual",
+  "MLP-Mixer"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: representación visual general y motivación",
+   "detalle": "Se plantea el objetivo de encontrar una representación visual general que sirva para muchas tareas, con la visión de robots que aprendan del mundo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Intuición: aprender de pocos ejemplos",
+   "detalle": "Con ejemplos de clasificación de flores, imágenes satelitales y conteo, se muestra lo que significa generalizar desde pocas muestras.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 100,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Benchmark VTAB y terminología de transfer",
+   "detalle": "Se describe el benchmark VTAB con 19 tareas, cómo se mide el progreso y qué significan pretraining, upstream, downstream y fine-tuning.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 228,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Pretraining auto-supervisado y semi-supervisado",
+   "detalle": "Se comparan los resultados de self-supervised y semi-supervised learning frente al pretraining supervisado en VTAB.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 415,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Escalado supervisado: paciencia, datos y modelo",
+   "detalle": "Se muestra que escalar a la vez datos web con etiquetas ruidosas y modelos ResNet grandes, con paciencia, mejora la transferencia y la robustez.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 511,
+   "fin_s": 826
+  },
+  {
+   "inicio": "13:46",
+   "tema": "Preguntas sobre pesos, BiT y learning rate",
+   "detalle": "La audiencia pregunta por la memorización de los pesos, la interpretación de los BiT, y los saltos de la curva por el schedule de learning rate escalonado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 826,
+   "fin_s": 1233
+  },
+  {
+   "inicio": "20:33",
+   "tema": "Pretraining sintético, memorización y prototypical networks",
+   "detalle": "Se discute si el pretraining con imágenes sintéticas puede reemplazar al dataset real y si los modelos se comportan como prototypical networks.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1233,
+   "fin_s": 1420
+  },
+  {
+   "inicio": "23:40",
+   "tema": "Duplicados entre pretraining y test sets",
+   "detalle": "Se explica el riesgo de duplicados entre el pretraining y los datasets de test, y cómo el equipo los detecta y elimina con un pipeline propio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1420,
+   "fin_s": 1514
+  },
+  {
+   "inicio": "25:14",
+   "tema": "De CNNs a transformers: la arquitectura ViT",
+   "detalle": "Se describe cómo se pasa de CNN a transformers en visión, cortando la imagen en parches proyectados linealmente y tratándolos como tokens con class token y position embeddings.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1514,
+   "fin_s": 1703
+  },
+  {
+   "inicio": "28:23",
+   "tema": "ViT vs. ResNet según la cantidad de datos",
+   "detalle": "Con pocos datos el ViT rinde peor que los ResNet, pero con datasets muy grandes y modelos grandes los supera.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1703,
+   "fin_s": 1828
+  },
+  {
+   "inicio": "30:28",
+   "tema": "Orden de los patches y position embeddings aprendidos",
+   "detalle": "Se muestra que los position embeddings aprendidos recuperan la vecindad espacial sin información explícita, y que barajar el orden empeora el rendimiento.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1828,
+   "fin_s": 2107
+  },
+  {
+   "inicio": "35:07",
+   "tema": "Atención en ConvNets y modelos híbridos",
+   "detalle": "Se comparan las non-local networks y la atención sobre ResNets con los ViT, y se presenta el modelo híbrido con las primeras capas de ResNet y luego transformer.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2107,
+   "fin_s": 2385
+  },
+  {
+   "inicio": "39:45",
+   "tema": "Position embeddings en alta resolución y convoluciones de entrada",
+   "detalle": "Se explica cómo interpolar los position embeddings al subir la resolución, y se menciona la propuesta de reemplazar la proyección lineal de parches por convoluciones tempranas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2385,
+   "fin_s": 2637
+  },
+  {
+   "inicio": "43:57",
+   "tema": "Cómo escalar el transformer: ancho, profundidad y patch size",
+   "detalle": "Se analiza qué dimensiones escalar mejor (MLP, patch size, profundidad, ancho), y por qué escalar todo junto resulta más simple y eficiente.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2637,
+   "fin_s": 2789
+  },
+  {
+   "inicio": "46:29",
+   "tema": "Costo cuadrático de la self-attention",
+   "detalle": "Se analiza que la self-attention escala cuadráticamente con la cantidad de tokens y se muestra en la práctica que con imágenes típicas el costo de inferencia todavía no es un problema.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2789,
+   "fin_s": 2887
+  },
+  {
+   "inicio": "48:07",
+   "tema": "Campo receptivo de las cabezas de atención",
+   "detalle": "Se muestra que las capas tempranas mezclan cabezas locales y globales, mientras que las capas profundas atienden de forma global.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2887,
+   "fin_s": 2981
+  },
+  {
+   "inicio": "49:41",
+   "tema": "Decisión de la audiencia y objetos en bordes de patches",
+   "detalle": "Se elige seguir con preguntas y se discute si un objeto cortado entre parches afecta el rendimiento, con el argumento de que el pretraining masivo y las augmentations lo mitigan.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2981,
+   "fin_s": 3237
+  },
+  {
+   "inicio": "53:57",
+   "tema": "Sesgos inductivos y menor diseño manual",
+   "detalle": "Se debate si conviene incluir localidad y traslación como sesgos, y se defiende que con muchos datos es mejor que el modelo aprenda esas propiedades por sí mismo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3237,
+   "fin_s": 3493
+  },
+  {
+   "inicio": "58:13",
+   "tema": "Escalado final: dataset de 3.000M y modelo gigante",
+   "detalle": "Se presentan los resultados de escalar ViT con un dataset de 3.000 millones de imágenes y un modelo enorme, con mejoras en ImageNet y en few-shot.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3493,
+   "fin_s": 3776
+  },
+  {
+   "inicio": "1:02:56",
+   "tema": "MLP-Mixer: reemplazar self-attention por MLP",
+   "detalle": "Se presenta una variante que reemplaza la self-attention por MLP, que con datasets grandes sigue creciendo y supera al transformer en los experimentos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3776,
+   "fin_s": 3935
+  },
+  {
+   "inicio": "1:05:35",
+   "tema": "Tamaño de modelos en visión vs. lenguaje y cierre",
+   "detalle": "Se comparan el tamaño de modelos de visión y de lenguaje por parámetros y por cómputo, y se cierra la charla con agradecimientos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3935,
+   "fin_s": 4117
+  }
+ ],
+ "modelo": "haiku"
+}

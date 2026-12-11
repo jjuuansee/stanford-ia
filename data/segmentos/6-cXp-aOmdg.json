@@ -1,0 +1,144 @@
+{
+ "resumen": "Clase sobre las estrategias de paralelismo para entrenar LLMs a gran escala: data parallel (ZeRO/FSDP), pipeline, tensor, sequence, expert y context parallel. Explica los tradeoffs de memoria, cómputo y comunicación según la topología de hardware (TPU vs GPU), y cierra con reglas prácticas y ejemplos de corridas reales (Llama 3, DeepSeek, Qwen 3).",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "data parallelism",
+  "ZeRO stages 1-3 / FSDP",
+  "optimizer state",
+  "overlap de comunicación y cómputo",
+  "pipeline parallel y bubble",
+  "zero bubble pipelining",
+  "tensor parallel",
+  "sequence parallel",
+  "activation memory",
+  "expert parallel (MoE)",
+  "context parallel / ring attention",
+  "3D/4D parallelism"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y por qué paralelizar",
+   "detalle": "Se plantean los dos cuellos de botella (cómputo y memoria), la diferencia entre comunicación intranode e internode y el repaso de collectives como all-reduce = reduce-scatter + all-gather.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Hardware: TPUs, GPUs y redes",
+   "detalle": "Se compara la red toroidal de los TPUs con el fat tree de las GPUs, los nuevos TPU8t/8i y el enfoque de fuerza bruta del Huawei Ascend.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 253,
+   "fin_s": 629
+  },
+  {
+   "inicio": "10:29",
+   "tema": "Data parallelism y problema de memoria",
+   "detalle": "Se presenta el data parallel ingenuo y el desglose de memoria por parámetro, con el optimizer state como mayor costo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 629,
+   "fin_s": 1003
+  },
+  {
+   "inicio": "16:43",
+   "tema": "ZeRO stages 1 y 2",
+   "detalle": "Se shardean optimizer state y gradientes sin costo extra de comunicación gracias a la equivalencia entre all-reduce y reduce-scatter más all-gather.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1003,
+   "fin_s": 1221
+  },
+  {
+   "inicio": "20:21",
+   "tema": "ZeRO stage 3 / FSDP y overlap",
+   "detalle": "Se shardean también los parámetros, juntándolos on demand por capa y ocultando la comunicación bajo el cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1221,
+   "fin_s": 1688
+  },
+  {
+   "inicio": "28:08",
+   "tema": "Límites del data parallel y model parallelism",
+   "detalle": "Se explican el critical batch size y la memoria de activaciones como motivos para pasar a model parallelism, donde se comunican activaciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1688,
+   "fin_s": 1909
+  },
+  {
+   "inicio": "31:49",
+   "tema": "Pipeline parallelism y bubbles",
+   "detalle": "Se cortan las capas entre GPUs, se analiza el bubble, el uso de micro-batches y el zero bubble pipelining que separa los pasos B y W del backward.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1909,
+   "fin_s": 2383
+  },
+  {
+   "inicio": "39:43",
+   "tema": "Tensor parallelism",
+   "detalle": "Se parten las matmuls en columnas y filas con dualidad forward/backward, y se explica por qué solo conviene dentro de un nodo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2383,
+   "fin_s": 2693
+  },
+  {
+   "inicio": "44:53",
+   "tema": "Memoria de activaciones y sequence parallel",
+   "detalle": "Se calcula la memoria de activaciones (34·sbh), cómo la reduce tensor parallel y cómo sequence parallel y la recomputation completan el ahorro.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2693,
+   "fin_s": 3205
+  },
+  {
+   "inicio": "53:25",
+   "tema": "Expert parallelism en MoEs",
+   "detalle": "Se discute por qué EP se prefiere sobre TP en MoEs, las librerías DeepEP y Hybrid EP, y el desacople de TP entre attention y MLPs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3205,
+   "fin_s": 3648
+  },
+  {
+   "inicio": "1:00:48",
+   "tema": "Context parallel y resumen de tradeoffs",
+   "detalle": "Se menciona ring attention y se arma la tabla comparativa de estrategias, sin ninguna dominante.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3648,
+   "fin_s": 3838
+  },
+  {
+   "inicio": "1:03:58",
+   "tema": "Combinar estrategias: 3D/4D y reglas prácticas",
+   "detalle": "Se analiza con roofline cuándo la comunicación queda oculta y se da la receta: tensor/expert dentro del nodo, pipeline o FSDP para que entre el modelo, y data parallel para el resto.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3838,
+   "fin_s": 4183
+  },
+  {
+   "inicio": "1:09:43",
+   "tema": "Evidencia de Megatron y recomputación",
+   "detalle": "Se revisan los resultados del paper de Megatron sobre cómo escalan las configuraciones y por qué la recomputation permite batches mayores y mejor utilización.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4183,
+   "fin_s": 4342
+  },
+  {
+   "inicio": "1:12:22",
+   "tema": "Casos reales de entrenamiento",
+   "detalle": "Se muestran las configuraciones de Olmo, DeepSeek, Yi, Llama 3, Gemma 2, Mixtral, Nemotron y Qwen 3.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4342,
+   "fin_s": 4753
+  },
+  {
+   "inicio": "1:19:13",
+   "tema": "Conclusiones",
+   "detalle": "Se resume que reglas simples permiten combinar los paralelismos para usar casi todo el hardware, y se anticipa la clase de scaling laws.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4753,
+   "fin_s": 4811
+  }
+ ],
+ "modelo": "sonnet"
+}

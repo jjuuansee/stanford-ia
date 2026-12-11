@@ -1,0 +1,169 @@
+{
+ "resumen": "Clase sobre cómo evaluar agentes de IA en tareas de largo horizonte. Se analizan tres benchmarks: METR (duración de las tareas que un modelo completa con cierta confiabilidad), GDPVal (win rate contra profesionales en tareas económicamente valiosas) y DeepScholar-Bench (síntesis de investigación con citas verificables), junto con sus modos de falla y limitaciones.",
+ "temas": [
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "time horizon",
+  "tasa de éxito 50% vs 80%",
+  "HCAST y RE-Bench",
+  "GDPVal win rate",
+  "modos de falla de agentes",
+  "context engineering",
+  "instruction following",
+  "DeepScholar-Bench",
+  "verifiability de citas",
+  "retrieval quality",
+  "confiabilidad y error recovery",
+  "data contamination"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y experiencia con evaluaciones agénticas",
+   "detalle": "Se pregunta a la clase qué benchmarks agénticos usaron en sus proyectos y se presentan los tres papers de la clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Por qué medir capacidad e impacto económico",
+   "detalle": "Los benchmarks tradicionales de chatbots se saturan, así que se necesitan métricas de duración de tareas y de valor económico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 164,
+   "fin_s": 263
+  },
+  {
+   "inicio": "04:23",
+   "tema": "METR: horizonte temporal y suites de tareas",
+   "detalle": "Se describe cómo METR usa tiempos de profesionales humanos y las suites SWAA, HCAST y RE-Bench para ajustar una curva de éxito vs duración.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 263,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Ejemplos de tareas y baselines humanos",
+   "detalle": "La clase propone tareas a delegar y se explican los ejemplos de tareas y cómo se obtiene el tiempo humano de referencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 451,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Tendencias: duplicación cada siete meses",
+   "detalle": "El horizonte con 50% de éxito pasó de segundos con GPT-2 a casi una hora con Claude 3.7 Sonnet, duplicándose cada siete meses.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 761,
+   "fin_s": 922
+  },
+  {
+   "inicio": "15:22",
+   "tema": "Qué impulsa la mejora: razonamiento, tools, contexto",
+   "detalle": "Se discuten razonamiento, código, uso de tools, recuperación de errores, planning y context engineering como motores del progreso.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 922,
+   "fin_s": 1206
+  },
+  {
+   "inicio": "20:06",
+   "tema": "Confiabilidad al 80% y modos de falla",
+   "detalle": "Al exigir 80% de éxito el horizonte baja a minutos, y se analizan fallas como mal planning, mala elección de tools y loops repetitivos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1206,
+   "fin_s": 1522
+  },
+  {
+   "inicio": "25:22",
+   "tema": "Limitaciones del benchmark METR",
+   "detalle": "Se señalan sesgos en SWE-bench, tareas desordenadas y la diferencia entre contratistas y maintainers de un codebase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1522,
+   "fin_s": 1681
+  },
+  {
+   "inicio": "28:01",
+   "tema": "GDPVal: tareas reales de profesionales",
+   "detalle": "Se presenta el benchmark de OpenAI con tareas de sectores y ocupaciones variadas, evaluadas por win rate contra expertos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1681,
+   "fin_s": 2025
+  },
+  {
+   "inicio": "33:45",
+   "tema": "Diseño del dataset GDPVal",
+   "detalle": "Cobertura de 44 ocupaciones, 1.320 tareas, mayoría digitales, multimodales y verificadas por expertos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2025,
+   "fin_s": 2126
+  },
+  {
+   "inicio": "35:26",
+   "tema": "Resultados de GDPVal y modos de falla",
+   "detalle": "El win rate sube de forma casi lineal hasta 47,6% con Claude Opus 4.1, y los errores comunes son de instruction following y formato.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2126,
+   "fin_s": 2508
+  },
+  {
+   "inicio": "41:48",
+   "tema": "Variación por ocupación, sector y duración",
+   "detalle": "Se recorren las ocupaciones donde los modelos igualan a los expertos y cómo rinden según duración y prompts subespecificados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2508,
+   "fin_s": 2849
+  },
+  {
+   "inicio": "47:29",
+   "tema": "Implicancias y preguntas sobre valor económico",
+   "detalle": "Se discute que el asistente de IA es costo-efectivo con supervisión humana y qué tareas conviene delegar.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2849,
+   "fin_s": 3102
+  },
+  {
+   "inicio": "51:42",
+   "tema": "DeepScholar-Bench: síntesis de investigación",
+   "detalle": "Benchmark vivo de Stanford que evalúa la generación de related work en knowledge synthesis, retrieval quality y verifiability.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3102,
+   "fin_s": 3323
+  },
+  {
+   "inicio": "55:23",
+   "tema": "Resultados y fallas en deep research",
+   "detalle": "Ningún sistema supera el 19%, y fallan al encontrar fuentes fundacionales, extraer hechos clave y equilibrar síntesis con verificabilidad.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3323,
+   "fin_s": 3513
+  },
+  {
+   "inicio": "58:33",
+   "tema": "Preguntas sobre DeepScholar y comparación de benchmarks",
+   "detalle": "Se explica por qué se eligió este benchmark y se comparan los supuestos de METR, GDPVal y DeepScholar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3513,
+   "fin_s": 3859
+  },
+  {
+   "inicio": "1:04:19",
+   "tema": "Resumen: capacidades y brechas de los modelos",
+   "detalle": "Síntesis de dónde los modelos son fuertes y de dónde faltan contexto, confiabilidad y fuentes de calidad.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3859,
+   "fin_s": 4111
+  },
+  {
+   "inicio": "1:08:31",
+   "tema": "Preguntas finales sobre el futuro y la cola larga",
+   "detalle": "Debate sobre el trabajo futuro, el cálculo del 50% de éxito en METR y por qué la cola larga de problemas es difícil.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4111,
+   "fin_s": 4518
+  }
+ ],
+ "modelo": "sonnet"
+}

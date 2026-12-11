@@ -1,0 +1,162 @@
+{
+ "resumen": "Fei Xia, investigador de Google DeepMind, explica por qué los robots todavía no pueden hacer tareas físicas complejas y cómo los foundation models pueden acelerar el desarrollo de lo que llama inteligencia embodied de bajo nivel. Presenta PaLM-E, RT-2 y un enfoque basado en reward functions como interfaz entre el lenguaje y el control motor, y cierra con preguntas sobre representación de acciones, escalado y seguridad.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Transformers y atención",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "embodied intelligence",
+  "world model",
+  "foundation models para robótica",
+  "Moravec's paradox",
+  "SayCan y RT-1",
+  "PaLM-E",
+  "RT-2 y tokenización de acciones",
+  "co-fine-tuning",
+  "positive transfer",
+  "reward functions como interfaz",
+  "chain-of-thought",
+  "pattern machines (in-context learning)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación de la inteligencia embodied y errores de robots",
+   "detalle": "Se plantea por qué un robot doméstico es difícil, con ejemplos de errores físicos y la falta de un world model en los modelos de lenguaje.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 268
+  },
+  {
+   "inicio": "04:28",
+   "tema": "Simuladores interactivos Gibson e iGibson",
+   "detalle": "Se explica cómo crear entornos simulados con objetos interactuables para que un agente aprenda habilidades, y el costo de muestras del RL model-free.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 268,
+   "fin_s": 683
+  },
+  {
+   "inicio": "11:23",
+   "tema": "SayCan, RT-1 y la receta de datos y transformers",
+   "detalle": "Se presentan los primeros planificadores con LLM (SayCan), el transformer RT-1 entrenado con demostraciones humanas y la evolución de la receta del equipo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 683,
+   "fin_s": 937
+  },
+  {
+   "inicio": "15:37",
+   "tema": "Paradoja de Moravec y sesgo de datos de lenguaje",
+   "detalle": "Se explica por qué razonar es fácil para las máquinas pero el control sensoriomotor es difícil, y por qué faltan datos de control de bajo nivel en los corpus de texto.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 937,
+   "fin_s": 1288
+  },
+  {
+   "inicio": "21:28",
+   "tema": "Agenda, consolidación de modelos y joint scaling",
+   "detalle": "Se presenta el plan de la charla y se define la consolidación de modelos y el joint scaling con positive transfer, con respuestas a preguntas sobre fine-tuning.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1288,
+   "fin_s": 1539
+  },
+  {
+   "inicio": "25:39",
+   "tema": "PaLM-E: arquitectura multimodal embodied",
+   "detalle": "Se describe cómo PaLM-E mapea tokens visuales y de sensores al espacio de embeddings del lenguaje para razonar con entradas multimodales.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1539,
+   "fin_s": 1946
+  },
+  {
+   "inicio": "32:26",
+   "tema": "Positive transfer y planning con PaLM-E",
+   "detalle": "Se muestran capacidades emergentes de razonamiento, chistes y cálculo, el beneficio de mezclar datos de robots con visión-lenguaje, y cómo se generan los datos de planning.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1946,
+   "fin_s": 2287
+  },
+  {
+   "inicio": "38:07",
+   "tema": "RT-2: modelo visión-lenguaje-acción",
+   "detalle": "Se presenta RT-2 como un modelo que transfiere el conocimiento web al control robótico, con demos de objetos nuevos y evaluaciones con juguetes de tienda de un dólar.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2287,
+   "fin_s": 2417
+  },
+  {
+   "inicio": "40:17",
+   "tema": "Arquitectura de RT-1 y tokenización de acciones",
+   "detalle": "Se explica la arquitectura de RT-1 con FiLM EfficientNet, TokenLearner y transformer, y cómo las acciones se discretizan en 256 bins para usarlas como texto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2417,
+   "fin_s": 2931
+  },
+  {
+   "inicio": "48:51",
+   "tema": "Generalización emergente y entrenamiento de RT-2",
+   "detalle": "Se explican el fine-tuning conjunto de datos de internet y de robots, la inferencia con decodificación restringida y las frecuencias de control alcanzadas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2931,
+   "fin_s": 3067
+  },
+  {
+   "inicio": "51:07",
+   "tema": "Co-fine-tuning, cross-embodiment y chain-of-thought",
+   "detalle": "Se muestra que el co-fine-tuning con VQA supera al entrenamiento solo con robots, y que el chain-of-thought con planes intermedios mejora el razonamiento del robot.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3067,
+   "fin_s": 3285
+  },
+  {
+   "inicio": "54:45",
+   "tema": "Resumen parcial y Open X-Embodiment (RTX)",
+   "detalle": "Se resumen los avances de RT-2 y se presenta Open X-Embodiment, un dataset con 22 embodiments que muestra positive transfer entre laboratorios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3285,
+   "fin_s": 3474
+  },
+  {
+   "inicio": "57:54",
+   "tema": "Reward functions como interfaz entre LLM y control",
+   "detalle": "Se propone usar reward functions generadas por el LLM, en dos etapas de motion description y código, optimizadas con MuJoCo MPC, con ejemplos de stand up y moonwalk.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3474,
+   "fin_s": 3825
+  },
+  {
+   "inicio": "1:03:45",
+   "tema": "Alucinaciones, encadenado de tareas y transferencia real",
+   "detalle": "Se responde cómo controlar la alucinación del código de reward con mensajes de error y reglas, y se muestra la transferencia al robot real con estabilización del movimiento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3825,
+   "fin_s": 3980
+  },
+  {
+   "inicio": "1:06:20",
+   "tema": "LLMs como general pattern machines",
+   "detalle": "Se muestra que un LLM puede razonar sobre secuencias de estado, acción y recompensa en contexto, lo que permite un aprendizaje tipo clicker training sin algoritmos de RL dedicados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3980,
+   "fin_s": 4200
+  },
+  {
+   "inicio": "1:10:00",
+   "tema": "Conclusiones sobre escalado y nuevas interfaces",
+   "detalle": "Se resumen las ideas clave: hacer más con pocos datos de robots, transferencia positiva y la necesidad de nuevas interfaces de bajo nivel para los LLM.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4200,
+   "fin_s": 4268
+  },
+  {
+   "inicio": "1:11:08",
+   "tema": "Preguntas sobre representación de acciones, datos y seguridad",
+   "detalle": "Se discuten tokens numéricos frente a una capa lineal, la escasez de datos como cuello de botella y las medidas de seguridad en hardware y software para los robots.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4268,
+   "fin_s": 4694
+  }
+ ],
+ "modelo": "haiku"
+}

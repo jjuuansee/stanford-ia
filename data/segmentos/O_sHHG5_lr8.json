@@ -1,0 +1,201 @@
+{
+ "resumen": "Francois Charton presenta un trabajo de Facebook AI Research en el que entrenan un Transformer como si fuera un traductor de problemas a soluciones matemáticas. Usan datos sintéticos generados con tres métodos (forward, backward e integración por partes) para resolver integrales simbólicas y ecuaciones diferenciales ordinarias. Los resultados son competitivos con Mathematica, aunque la generalización fuera de la distribución de entrenamiento resulta ser el punto más débil.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Transformers y atención",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Transformer",
+  "sequence-to-sequence",
+  "integración simbólica",
+  "ecuaciones diferenciales ordinarias",
+  "representación de expresiones como árboles y secuencias prefijas",
+  "generación de datos sintéticos (forward, backward, integración por partes)",
+  "beam search",
+  "cross-entropy loss",
+  "generalización fuera de distribución",
+  "comparación con Mathematica",
+  "soluciones equivalentes",
+  "algoritmo de Risch"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del speaker y del colloquium",
+   "detalle": "Dennis Allison introduce el colloquium de Stanford y al speaker Francois Charton, de Facebook Research en París.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 45
+  },
+  {
+   "inicio": "00:45",
+   "tema": "Objetivo del trabajo: deep learning para matemática",
+   "detalle": "Se explica que el paper aplica técnicas de NLP y deep learning a integración y ecuaciones diferenciales, con resultados por encima de Mathematica y Maple en sus test sets.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 45,
+   "fin_s": 138
+  },
+  {
+   "inicio": "02:18",
+   "tema": "Límites de las redes neuronales en cálculo simbólico",
+   "detalle": "Las redes reconocen patrones muy bien, pero fallan en tareas simples como la multiplicación de enteros largos, lo que contrasta con su éxito en traducción automática.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 138,
+   "fin_s": 233
+  },
+  {
+   "inicio": "03:53",
+   "tema": "Analogía entre traducción automática y matemática",
+   "detalle": "Los modelos sequence-to-sequence tratan las oraciones como secuencias de tokens sin conocimiento de dominio, y la idea es aplicar lo mismo a la matemática vista como un lenguaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 233,
+   "fin_s": 392
+  },
+  {
+   "inicio": "06:32",
+   "tema": "Plan del trabajo: resolver matemática como traducción",
+   "detalle": "Se plantean tres pasos: representar problemas y soluciones como secuencias, generar grandes datasets y entrenar el modelo para traducir problema en solución.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 392,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Expresiones matemáticas como árboles y secuencias prefijas",
+   "detalle": "Cada expresión se representa como un árbol con operadores en los nodos internos y constantes o variables en las hojas, que luego se recorre en preorden para obtener una secuencia sin paréntesis.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 453,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "Problemas elegidos: integración y EDO",
+   "detalle": "Se justifica la elección de integración simbólica y ecuaciones diferenciales de primer y segundo orden por su generalidad en física, su dificultad (el algoritmo de Risch) y la presencia de patrones reconocibles.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 699,
+   "fin_s": 885
+  },
+  {
+   "inicio": "14:45",
+   "tema": "Aprendizaje supervisado y generación aleatoria de datos",
+   "detalle": "Se necesitan decenas de millones de pares problema-solución para entrenar con backpropagation, y generar árboles aleatorios balanceados es un desafío que requiere un algoritmo específico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 885,
+   "fin_s": 1070
+  },
+  {
+   "inicio": "17:50",
+   "tema": "Generación forward y sus limitaciones",
+   "detalle": "Se genera una función aleatoria, se calcula su integral con un software simbólico externo y se guarda el par, pero el método es lento y sesgado por las capacidades de la herramienta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1070,
+   "fin_s": 1198
+  },
+  {
+   "inicio": "19:58",
+   "tema": "Generación backward y diferencias de distribución",
+   "detalle": "Se parte de una solución aleatoria y se deriva para obtener el problema, un proceso rápido y siempre válido, aunque produce problemas largos con soluciones cortas, al revés que el forward.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1198,
+   "fin_s": 1290
+  },
+  {
+   "inicio": "21:30",
+   "tema": "Integración por partes como tercer método de generación",
+   "detalle": "Se usan pares de funciones derivadas para obtener integrales por partes gratis, lo que produce una distribución intermedia entre los métodos forward y backward.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1290,
+   "fin_s": 1413
+  },
+  {
+   "inicio": "23:33",
+   "tema": "Generación de EDO mediante el método backward",
+   "detalle": "Se parte de una función con constante de integración c, se despeja c y se deriva para obtener la ecuación diferencial, extendiendo el procedimiento al segundo orden con dos constantes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1413,
+   "fin_s": 1634
+  },
+  {
+   "inicio": "27:14",
+   "tema": "Espacio de expresiones y funciones elementales",
+   "detalle": "Las fórmulas tienen hasta 15 operadores internos, hojas con x y enteros entre -5 y 5 sin cero, operadores básicos y funciones elementales como exponenciales, logaritmos y trigonométricas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1634,
+   "fin_s": 1728
+  },
+  {
+   "inicio": "28:48",
+   "tema": "Arquitectura Transformer frente a redes recurrentes",
+   "detalle": "Se explica que el Transformer no tiene conexiones recurrentes y usa atención para mirar otras posiciones, y se describe el modelo usado: seis capas, 512 dimensiones y ocho cabezas de atención.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1728,
+   "fin_s": 1915
+  },
+  {
+   "inicio": "31:55",
+   "tema": "Entrenamiento, costo computacional y beam search",
+   "detalle": "Se entrena con cross-entropy y el optimizador Adam en lotes de 256 ejemplos, en una GPU y unas pocas CPU durante uno o dos días, y se genera la solución token por token con beam search.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1915,
+   "fin_s": 2010
+  },
+  {
+   "inicio": "33:30",
+   "tema": "Protocolo de evaluación con test set y verificación",
+   "detalle": "Se usan 5000 ejemplos held-out sin duplicados con el entrenamiento, y las soluciones se verifican con simplify derivando o reemplazando en la ecuación, sin exigir que coincidan con la del test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2010,
+   "fin_s": 2135
+  },
+  {
+   "inicio": "35:35",
+   "tema": "Resultados por dataset y tamaño de beam",
+   "detalle": "La integración alcanza casi 95 por ciento con beam 1 y los tres métodos dan resultados similares, mientras que las EDO bajan a 43 por ciento con beam 1 y vuelven a cerca de 80 o 95 con beam search.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2135,
+   "fin_s": 2262
+  },
+  {
+   "inicio": "37:42",
+   "tema": "Comparación con Mathematica y otros software",
+   "detalle": "En el dataset backward Mathematica resuelve cerca de 84 por ciento de los casos frente a 99 por ciento del modelo, y con beam search el modelo supera claramente a Mathematica, aunque no en todos los casos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2262,
+   "fin_s": 2324
+  },
+  {
+   "inicio": "38:44",
+   "tema": "Generalización fuera de distribución y su explicación",
+   "detalle": "Entrenar con forward y testear con backward cae a 17 por ciento, y la causa se explica porque cada generador explora una parte distinta del espacio de problemas, con una analogía de perros pequeños y grandes.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2324,
+   "fin_s": 2603
+  },
+  {
+   "inicio": "43:23",
+   "tema": "Mezcla de generadores y generalización más allá del generador",
+   "detalle": "Mezclar datasets de distintos generadores mejora la generalización, y en un experimento el modelo entrenado con SymPy resuelve integrales que el propio SymPy no podía resolver.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2603,
+   "fin_s": 2915
+  },
+  {
+   "inicio": "48:35",
+   "tema": "Soluciones equivalentes aprendidas por el beam",
+   "detalle": "El beam contiene varias formas correctas de la misma solución, lo que sugiere que el modelo aprendió propiedades matemáticas de equivalencia y no solo reconocimiento de patrones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2915,
+   "fin_s": 3074
+  },
+  {
+   "inicio": "51:14",
+   "tema": "Conclusiones y cierre de la charla",
+   "detalle": "Se resume que los modelos de traducción sirven para matemática, que la generación de datos es clave para entrenar y generalizar, y que la equivalencia podría aprenderse gratis; cierra el moderador con comentarios positivos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3074,
+   "fin_s": 3191
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,111 @@
+{
+ "resumen": "El video explica por qué el transformer necesita codificar la posición de las palabras y repasa tres esquemas: el absoluto, el de frecuencia sinusoidal y el relativo. Evalúa cada uno según dos preguntas: si hay que fijar las posiciones de antemano y si dificulta la generalización a posiciones nuevas. El docente defiende el relative positional encoding con una ventana deslizante como la mejor opción.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "positional encoding",
+  "orden de palabras en el transformer",
+  "positional encoding absoluto",
+  "encoding sinusoidal por frecuencia",
+  "relative positional encoding",
+  "vectores de clave y valor posicionales",
+  "ventana posicional de tamaño fijo",
+  "generalización a nuevas posiciones",
+  "dot product attention",
+  "length generalization",
+  "BERT y premisa/hipótesis"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué el transformer necesita información de posición",
+   "detalle": "Se explica que la atención por dot products es simétrica y no distingue el orden, así que el positional encoding es necesario para diferenciar secuencias como ABC y CBA.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Usos secundarios y las dos preguntas guía",
+   "detalle": "Se mencionan los usos jerárquicos de la posición, como premisa e hipótesis en BERT, y se fijan las preguntas sobre posiciones predefinidas y generalización, dejando de lado el límite de longitud máxima.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 67,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Positional encoding absoluto: sumar vectores de posición",
+   "detalle": "Cada palabra se representa sumando su embedding con un vector de posición aprendido de dimensión fija.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 130,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Límites del encoding absoluto: posiciones fijas",
+   "detalle": "El esquema absoluto exige decidir las posiciones de antemano, así que una posición fuera del rango, como la 513 con un máximo de 512, no tiene representación; además, frases como 'the Rock' cambian según dónde aparezcan.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 194,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Encoding por frecuencia con funciones sinusoidales",
+   "detalle": "Se presenta el esquema del paper original del transformer, que genera un vector para cualquier posición usando senos y cosenos con oscilaciones de distinta frecuencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 257,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Límites del encoding sinusoidal en la generalización",
+   "detalle": "El esquema por frecuencia resuelve la cuestión de las posiciones fijas, pero sigue sumando posición y palabra como socios iguales, lo que dificulta reconocer la misma frase en lugares distintos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 319,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Relative positional encoding: vectores de clave y valor",
+   "detalle": "Se introduce el esquema relativo, que agrega vectores aprendidos de clave y de valor dentro del cálculo de atención en lugar de sumarlos al embedding.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 350,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Ventana posicional de tamaño 2",
+   "detalle": "Con una ventana de tamaño 2, las distancias relativas mayores se agrupan en los vectores de los extremos, así que el modelo usa pocos vectores para cualquier posición de la secuencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 443,
+   "fin_s": 597
+  },
+  {
+   "inicio": "09:57",
+   "tema": "Colapso de posiciones y reutilización de vectores",
+   "detalle": "Se ilustra cómo las posiciones 4 y 3 comparten vectores como w0, w-1 y w1 según su distancia relativa, y cómo el mismo cálculo se aplica a los valores.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 597,
+   "fin_s": 692
+  },
+  {
+   "inicio": "11:32",
+   "tema": "Relativo dentro de la atención y respuesta a las preguntas",
+   "detalle": "Se aclara que la posición relativa se introduce en la capa de atención y no en el embedding, y que con esto no hace falta fijar las posiciones de antemano ni se limita la generalización.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 692,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Constancia de 'the Rock' e hipótesis final",
+   "detalle": "El docente muestra que 'the Rock' usa siempre los mismos vectores relativos (0, 1, -1) sin importar su ubicación, y concluye que el relative positional encoding es una buena opción general para los transformers, respaldada por resultados del campo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 725,
+   "fin_s": 782
+  }
+ ],
+ "modelo": "haiku"
+}

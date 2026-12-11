@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase introduce las redes bayesianas como factor graphs con interpretación probabilística, donde cada variable tiene una distribución condicional local y la distribución conjunta es el producto de esas distribuciones. Se explican conceptos de probabilidad (marginal, condicional, normalización), el efecto de explaining away y las propiedades que permiten simplificar la inferencia. Cierra con la visión de las redes como probabilistic programs, ejemplos de modelos clásicos y un procedimiento manual de inferencia por eliminación de variables.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Bayesian networks",
+  "Factor graph",
+  "Distribución conjunta",
+  "Distribución marginal",
+  "Probabilidad condicional y normalización",
+  "Inferencia probabilística",
+  "Distribución condicional local (CPD)",
+  "Explaining away",
+  "Moralización de padres",
+  "Marginalización de nodos hoja",
+  "Probabilistic programs",
+  "Eliminación de variables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios: entregas, examen y competencia Pac-Man",
+   "detalle": "Se repasan las fechas de homework, car assignment, progress report y examen, y se premian los ganadores de la competencia de Pac-Man.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Repaso de factor graphs y motivación de las Bayesian networks",
+   "detalle": "Se recuerda que los factores de un factor graph son arbitrarios y se plantea la necesidad de darles significado probabilístico con redes bayesianas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 288,
+   "fin_s": 546
+  },
+  {
+   "inicio": "09:06",
+   "tema": "Repaso de probabilidad: conjunta, marginal y condicional",
+   "detalle": "Se define la distribución conjunta sobre variables aleatorias y se calculan marginales y condicionales con normalización, usando el ejemplo de sol y lluvia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 546,
+   "fin_s": 794
+  },
+  {
+   "inicio": "13:14",
+   "tema": "Inferencia probabilística y el problema de la explosión exponencial",
+   "detalle": "Se define la consulta general P(query | evidencia) y se muestra que una tabla conjunta crece como 2^N, lo que motiva representaciones compactas y algoritmos eficientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 794,
+   "fin_s": 1045
+  },
+  {
+   "inicio": "17:25",
+   "tema": "Planteo del ejemplo del alarma: terremoto y robo",
+   "detalle": "Se presenta la pregunta de si escuchar un terremoto en la radio aumenta, reduce o no cambia la probabilidad de un robo cuando suena la alarma.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1045,
+   "fin_s": 1140
+  },
+  {
+   "inicio": "19:00",
+   "tema": "Cuatro pasos para construir la red de alarma",
+   "detalle": "Se definen variables, se dibujan aristas dirigidas por causalidad, se especifican las CPD locales (con epsilon y la tabla de la alarma) y luego la conjunta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1140,
+   "fin_s": 1494
+  },
+  {
+   "inicio": "24:54",
+   "tema": "Distribución conjunta y factor graph equivalente",
+   "detalle": "Se aclara la diferencia entre p chica (CPD) y P grande (conjunta), y se muestra cómo convertir la red en factor graph con un factor por variable y moralización de padres.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1494,
+   "fin_s": 1692
+  },
+  {
+   "inicio": "28:12",
+   "tema": "Consultas sobre la alarma y explaining away",
+   "detalle": "Se calcula P(B), P(B|A=1) y P(B|A=1,E=1), mostrando que conocer el terremoto baja la probabilidad de robo: es el efecto explaining away.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1692,
+   "fin_s": 1948
+  },
+  {
+   "inicio": "32:28",
+   "tema": "Propiedades de las CPD: marginalización de hojas y consistencia",
+   "detalle": "Se demuestra que marginalizar un nodo hoja equivale a borrarlo del grafo, y que las CPD son consistentes con las probabilidades derivadas de la conjunta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1948,
+   "fin_s": 2427
+  },
+  {
+   "inicio": "40:27",
+   "tema": "Ejemplo de diagnóstico: resfrío versus alergias",
+   "detalle": "Se modela una red con resfrío, alergias, tos y ojos picazones, y se muestra cómo la evidencia de síntomas propaga información y explica la probabilidad de resfrío.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2427,
+   "fin_s": 2844
+  },
+  {
+   "inicio": "47:24",
+   "tema": "Redes bayesianas como probabilistic programs",
+   "detalle": "Se escribe la red de alarma como un programa con muestreo aleatorio y se muestra cómo genera una distribución sobre asignaciones, con ejemplos de trayectorias de tracking.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2844,
+   "fin_s": 3324
+  },
+  {
+   "inicio": "55:24",
+   "tema": "Modelos clásicos: Markov, HMM, naive Bayes y LDA",
+   "detalle": "Se describen como programas probabilísticos la cadena de Markov, el hidden Markov model, multiple object tracking, naive Bayes, LDA y modelos de diagnóstico y redes sociales.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3324,
+   "fin_s": 3931
+  },
+  {
+   "inicio": "1:05:31",
+   "tema": "Inferencia: notación y ejemplo con cadena de Markov",
+   "detalle": "Se formaliza la consulta P(X3 | X2=5) en una cadena de Markov, usando la proporcionalidad y la marginalización de variables no relevantes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3931,
+   "fin_s": 4222
+  },
+  {
+   "inicio": "1:10:22",
+   "tema": "Procedimiento de cinco pasos sobre factor graph",
+   "detalle": "Se presenta la estrategia: eliminar no ancestros, convertir a factor graph, condicionar sobre la evidencia, eliminar componentes desconectadas y finalmente calcular.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4222,
+   "fin_s": 4633
+  },
+  {
+   "inicio": "1:17:13",
+   "tema": "Ejemplo de P(B | A=1) con eliminación de E",
+   "detalle": "Se aplica el procedimiento a la red de alarma: se condiciona A=1 y se marginaliza E creando un nuevo factor con suma, obteniendo 1/(2-epsilon).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4633,
+   "fin_s": 4855
+  },
+  {
+   "inicio": "1:20:55",
+   "tema": "Cierre y adelanto de la próxima clase",
+   "detalle": "Se resume que las redes bayesianas permiten especificar localmente y optimizar globalmente, y se anuncia que la próxima clase automatizará la inferencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4855,
+   "fin_s": 4899
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

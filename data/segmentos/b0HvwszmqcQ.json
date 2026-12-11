@@ -1,0 +1,121 @@
+{
+ "resumen": "La clase 2 de CS229 (Stanford, verano 2019) cierra el repaso de álgebra lineal y arranca el de cálculo matricial y teoría de probabilidad, que son los prerequisitos antes de empezar con machine learning. Se ven eigenvalores, determinantes, formas cuadráticas, descomposiciones SVD y eigendescomposición, gradientes y Hessianos, y los conceptos básicos de variables aleatorias, esperanza y estimación Monte Carlo.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Proyección sobre un subespacio y matriz de proyección",
+  "Eigenvalores y eigenvectores",
+  "Determinante como factor de cambio de volumen",
+  "Espectro de una matriz y teorema espectral",
+  "Forma cuadrática y definitividad (PSD, PD)",
+  "Descomposición SVD",
+  "Eigendescomposición",
+  "Gradiente, Jacobiano y Hessiano",
+  "Convexidad y puntos silla",
+  "Espacio muestral, eventos y axiomas de probabilidad",
+  "Variable aleatoria, CDF y PDF",
+  "Valor esperado y estimación Monte Carlo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y repaso de operaciones matriciales",
+   "detalle": "Se presenta el plan de la clase y se repasan vectores, productos interno y externo, producto matriz-vector y matriz-matriz, interpretando las matrices como funciones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 247
+  },
+  {
+   "inicio": "04:07",
+   "tema": "Proyecciones sobre subespacios y matriz de proyección",
+   "detalle": "Se explica qué es proyectar un vector sobre el subespacio generado por las columnas de X, con la fórmula de la matriz de proyección y una discusión sobre proyecciones separadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 247,
+   "fin_s": 675
+  },
+  {
+   "inicio": "11:15",
+   "tema": "Eigenvalores, transformaciones y elipsoides",
+   "detalle": "Se introducen los eigenvectores como direcciones que solo se reescalan y se visualiza cómo una matriz simétrica transforma una esfera unitaria en un elipsoide.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 675,
+   "fin_s": 1195
+  },
+  {
+   "inicio": "19:55",
+   "tema": "Determinante, volumen y espectro de una matriz",
+   "detalle": "Se muestra que el determinante es el producto de los eigenvalores y el factor de cambio de volumen, y se define el espectro como el conjunto de eigenvalores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1195,
+   "fin_s": 1389
+  },
+  {
+   "inicio": "23:09",
+   "tema": "Formas cuadráticas y definitividad de matrices",
+   "detalle": "Se define x^T A x, se explica por qué se asume simetría y se clasifican las matrices como positiva/negativa definida, semidefinida o indefinida, relacionándolo con el signo de los eigenvalores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1389,
+   "fin_s": 2201
+  },
+  {
+   "inicio": "36:41",
+   "tema": "Descomposiciones SVD y eigendescomposición",
+   "detalle": "Se comparan la SVD (válida para cualquier matriz) y la eigendescomposición (solo matrices cuadradas), interpretando cada una como una secuencia de rotaciones y escalados, y cuándo coinciden.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2201,
+   "fin_s": 3770
+  },
+  {
+   "inicio": "1:02:50",
+   "tema": "Gradientes, Jacobianos y Hessianos",
+   "detalle": "Se distinguen funciones escalares y vectoriales de entrada vectorial, se definen gradiente, Jacobiano y Hessiano, y se menciona su uso en redes neuronales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3770,
+   "fin_s": 4230
+  },
+  {
+   "inicio": "1:10:30",
+   "tema": "Convexidad y puntos silla según el Hessiano",
+   "detalle": "Se explica que un Hessiano semidefinido positivo implica una función convexa con mínimo global único, mientras que uno indefinido indica puntos silla y optimización más difícil.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4230,
+   "fin_s": 4355
+  },
+  {
+   "inicio": "1:12:35",
+   "tema": "Cálculo de gradientes con ejemplos básicos",
+   "detalle": "Se calculan gradientes de b^T x, x^T A x y del log-determinante, aplicando la definición por derivadas parciales y la regla del producto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4355,
+   "fin_s": 5418
+  },
+  {
+   "inicio": "1:30:18",
+   "tema": "Espacio muestral, eventos y axiomas de probabilidad",
+   "detalle": "Se repasan los conceptos de espacio muestral, eventos como subconjuntos, los tres axiomas, probabilidad condicional e independencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5418,
+   "fin_s": 5857
+  },
+  {
+   "inicio": "1:37:37",
+   "tema": "Variables aleatorias, CDF, PMF y PDF",
+   "detalle": "Se define la variable aleatoria como una función de outcomes a reales y se presentan la función de distribución acumulada, la masa de probabilidad y la densidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5857,
+   "fin_s": 6434
+  },
+  {
+   "inicio": "1:47:14",
+   "tema": "Valor esperado, ley de los grandes números y Monte Carlo",
+   "detalle": "Se define la esperanza de g(X) como promedio ponderado o integral, y se explica que el promedio muestral converge a ella por la ley de los grandes números, lo que da el estimador Monte Carlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6434,
+   "fin_s": 6774
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

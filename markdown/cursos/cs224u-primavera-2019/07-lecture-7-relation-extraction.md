@@ -1,0 +1,35 @@
+# Lecture 7 – Relation Extraction
+
+**CS224U — Natural Language Understanding (Primavera 2019)** · Clase 7 de 15 · 1 h 19 min · [Ver en YouTube](https://www.youtube.com/watch?v=pO3Jsr31s_Q)
+
+## Resumen
+
+La clase presenta la tarea de relation extraction, que consiste en extraer triples relacionales (relación, entidad, entidad) desde texto para extender knowledge bases. Se explica la idea de distant supervision, que usa una KB existente para etiquetar automáticamente un corpus y evita la anotación manual. Después se arma el setup práctico con el corpus de Wikilinks y datos de Freebase, con formulación multi-label, evaluación con F0.5 y baselines.
+
+**Temas:** [NLP y embeddings](../../temas/nlp-y-embeddings.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Regresión y clasificación](../../temas/regresion-y-clasificacion.md) · [Logística del curso](../../temas/logistica-del-curso.md)
+
+**Conceptos:** Relation extraction, Relational triples, Distant supervision, Knowledge base (Freebase), Entity resolution, Wiki IDs, Corpus de Wikilinks, Multi-label classification, Binary relevance, Ejemplos negativos, Macro-averaging, F0.5 score
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=pO3Jsr31s_Q) | **Resultados del bake-off 1 y representaciones distribuidas** | Se analizan los resultados de la competencia de word similarity, qué distingue a los equipos top (retrofitting en WordNet, LSA, PMI) y por qué Jaccard rindió peor que coseno. |
+| [04:22](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=262s) | **Anuncios: Bake-off 2, sesión de NumPy y panel** | Se repasan las fechas de cierre del Bake-off 2, la sesión de NumPy y PyTorch del viernes y el panel de industria del miércoles, con las pautas para reportar resultados. |
+| [07:34](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=454s) | **Relation extraction como tarea de salida discreta** | Se contrasta la salida escalar del análisis de sentimiento y vectorial de los VSM con la salida de un triple relacional, que funciona como una fila de base de datos. |
+| [09:08](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=548s) | **Distant supervision: la idea y su origen en Stanford** | Se presenta distant supervision como forma de romper el cuello de botella de datos, con su origen en el trabajo de Snow (2005), la extensión de Mintz et al. y la generalización en data programming y Snorkel. |
+| [11:46](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=706s) | **Triples relacionales y aplicaciones de las knowledge bases** | Se define el triple relación-entidad-entidad y se muestran usos en Freebase, el Knowledge Graph de Google, Satori, la adquisición de Lattice por Apple, la extensión de WordNet y la biología. |
+| [18:13](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=1093s) | **Extracción por patrones manuales y sus límites** | Se muestra cómo los patrones tipo regex logran buena precisión pero recall muy bajo, porque el lenguaje admite infinitas formas de expresar una misma relación. |
+| [21:58](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=1318s) | **Enfoque supervisado y costo de la anotación manual** | Se pasa a aprendizaje supervisado con pares de entidades anotados a mano, que mejora el recall pero no escala, y se mencionan los datasets de miles de ejemplos de los 90 y 2000. |
+| [25:09](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=1509s) | **Distant supervision: etiquetar el corpus con la KB** | Se usa un triple existente de la KB para etiquetar automáticamente todas las oraciones donde co-ocurren las dos entidades, asumiendo que todas expresan la relación. |
+| [27:22](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=1642s) | **Bootstrapping, seeds y diferencias con distant supervision** | Se compara bootstrapping, que itera entre patrones y tuplas con seeds elegidos a mano, con distant supervision, que parte de muchas más semillas de la KB y no repite el ciclo. |
+| [29:33](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=1773s) | **Ventajas y limitaciones de distant supervision** | Se explica que cada par de entidades es candidato, que el método da 100 veces más datos aunque introduce ruido en las etiquetas, y que solo sirve para extender KB o relaciones ya existentes. |
+| [33:51](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=2031s) | **Corpus de Wikilinks y entity resolution** | Se describe el corpus derivado de Wikilinks, con entity resolution automática sobre 10 millones de páginas, el contexto izquierdo, medio y derecho de cada mención y la información de part of speech. |
+| [43:26](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=2606s) | **Exploración del corpus: entidades, direccionalidad y duplicados** | Se muestran frecuencias de entidades, la necesidad de revisar ambas direcciones de un par, la presencia de near-duplicates y que el corpus no trae información explícita de relaciones. |
+| [46:34](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=2794s) | **Freebase: la KB y su exploración de relaciones** | Se carga un fragmento de Freebase con unos 46 mil triples y 16 relaciones, se examinan los tamaños por relación, la simetría o asimetría de algunas y los tipos de argumentos. |
+| [53:24](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=3204s) | **Incompletitud de la KB y cobertura de ejemplos por triple** | Se muestra que la KB no es completa, que ese es justamente el motivo del trabajo, y se calcula cuántos ejemplos del corpus respaldan cada triple según la relación. |
+| [54:29](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=3269s) | **Formulación del problema: entrada como par de entidades** | Se decide que la unidad de predicción es un par de entidades abstraído del contexto, pero que sus features se construyen con todas las oraciones donde co-ocurren, uniendo corpus y KB por Wiki IDs. |
+| [59:55](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=3595s) | **Ejemplos negativos y clasificación multi-label** | Se generan negativos con pares que co-ocurren en el corpus pero no en la KB, y se elige multi-label porque un par puede tener varias relaciones, resolviéndolo con binary relevance. |
+| [1:04:50](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=3890s) | **Estructuras de datos, muestreo y ambigüedad de palabras** | Se explican los diccionarios por relación con triples y labels, el sampling rate de 0.1 para balancear, y la discusión sobre ambigüedad de palabras como play, que se asume resuelta por IDs no ambiguos. |
+| [1:09:47](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=4187s) | **Evaluación: splits, precision, recall y F0.5** | Se propone un split tiny, train y dev, se justifica priorizar precision con F0.5 y macro-averaging, y se muestra que un clasificador aleatorio logra un F macro cercano al 10%. |
+| [1:15:06](https://www.youtube.com/watch?v=pO3Jsr31s_Q&t=4506s) | **Baseline por patrones y regresión logística** | Se describe un baseline que usa las frases más frecuentes entre entidades, que mejora poco el F macro, y se anticipa que una regresión logística con bag of words alcanza unos 55%. |

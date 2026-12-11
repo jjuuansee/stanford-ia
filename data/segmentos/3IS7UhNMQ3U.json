@@ -1,0 +1,120 @@
+{
+ "resumen": "La clase presenta los métodos tradicionales de machine learning en grafos, centrados en el diseño manual de features para predecir sobre nodos, aristas o grafos completos. Se enfoca en features de nodo: degree, distintas medidas de centralidad (eigenvector, betweenness y closeness), clustering coefficient y graphlets con el Graphlet Degree Vector. Al final resume qué tipo de predicción conviene con cada familia de features.",
+ "temas": [
+  "Grafos y GNNs",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Tareas a nivel de nodo, arista y grafo",
+  "Features handcrafted en el pipeline clásico",
+  "Features de atributos vs. estructurales",
+  "Aprendizaje semi-supervisado en grafos",
+  "Node degree",
+  "Eigenvector centrality",
+  "Betweenness centrality",
+  "Closeness centrality",
+  "Clustering coefficient",
+  "Ego-network",
+  "Graphlets",
+  "Graphlet Degree Vector"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Niveles de tareas en grafos",
+   "detalle": "Se presentan las tres escalas de predicción: a nivel de nodo, de arista (pares de nodos) y de grafo completo, con ejemplos como moléculas o código.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Pipeline clásico y features handcrafted",
+   "detalle": "Se explica que cada nodo tiene atributos propios y además features estructurales que describen su posición en la red, y que el pipeline tradicional primero vectoriza los datos y después entrena un clasificador clásico; también se anuncia el plan de la clase y el supuesto de grafos no dirigidos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 34,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "Ejemplo semi-supervisado de coloreo de nodos",
+   "detalle": "Con un ejemplo de nodos rojos y verdes que hay que extender a los grises, se muestra que el grado de cada nodo permite aprender la regla de coloreo, lo que motiva describir la estructura local.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 293,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Node degree y sus limitaciones",
+   "detalle": "Se define el grado como feature estructural simple, pero se señala que trata a todos los vecinos por igual y no distingue nodos con el mismo grado ubicados en partes distintas de la red.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 419,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Centralidad de autovector (eigenvector)",
+   "detalle": "Se introduce la idea de que un nodo es importante si está conectado con nodos importantes, se formula como problema de autovalores y se toma el autovector principal como medida de centralidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 483,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "Betweenness centrality",
+   "detalle": "Se define la centralidad por intermediación como la fracción de caminos más cortos entre otros pares de nodos que pasan por un nodo, con un ejemplo numérico sobre los nodos C y D.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 669,
+   "fin_s": 798
+  },
+  {
+   "inicio": "13:18",
+   "tema": "Closeness centrality",
+   "detalle": "Se define la cercanía como el inverso de la suma de las distancias más cortas desde un nodo a todos los demás, y se calcula un ejemplo comparando un nodo periférico con uno central.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 798,
+   "fin_s": 897
+  },
+  {
+   "inicio": "14:57",
+   "tema": "Clustering coefficient y triángulos en el ego-network",
+   "detalle": "Se define el coeficiente de clustering como la proporción de aristas que existen entre los vecinos de un nodo, se muestran ejemplos de valores 1, 0.5 y 0, y se interpreta como el conteo de triángulos en el ego-network, relevante en redes sociales por el cierre de triángulos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 897,
+   "fin_s": 1152
+  },
+  {
+   "inicio": "19:12",
+   "tema": "Graphlets: definición y catálogo",
+   "detalle": "Se definen los graphlets como subgrafos conexos no isomórficos enraizados en un nodo, se muestra el catálogo de tamaño 2 a 5 nodos y se explica que la posición del nodo dentro del graphlet también importa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1152,
+   "fin_s": 1343
+  },
+  {
+   "inicio": "22:23",
+   "tema": "Graphlet Degree Vector",
+   "detalle": "Se define el Graphlet Degree Vector como el vector que cuenta cuántas veces participa un nodo en cada graphlet, con un ejemplo de cálculo que da el vector 2, 1, 0, 2, y se generaliza a 73 dimensiones para graphlets hasta 5 nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1343,
+   "fin_s": 1534
+  },
+  {
+   "inicio": "25:34",
+   "tema": "Ventajas del GDV para comparar vecindarios",
+   "detalle": "Se explica que el GDV describe la topología local hasta distancia cuatro y permite comparar con más detalle la similitud topológica entre dos nodos que con el grado o el clustering.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1534,
+   "fin_s": 1565
+  },
+  {
+   "inicio": "26:05",
+   "tema": "Resumen: features de importancia vs. estructura",
+   "detalle": "Se resumen las features basadas en importancia (grado y centralidades), útiles para detectar nodos influyentes, y las basadas en estructura (grado, clustering y GDV), útiles para predecir el rol de un nodo, por ejemplo en la función de proteínas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1565,
+   "fin_s": 1650
+  }
+ ],
+ "modelo": "haiku"
+}

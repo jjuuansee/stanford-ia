@@ -1,0 +1,195 @@
+{
+ "resumen": "La clase cierra el tratamiento de factor analysis, repasando su modelo latente lineal y su algoritmo EM, y luego presenta PCA como búsqueda de un subespacio de máxima varianza resuelto con autovectores y SVD. Termina con ICA, que separa señales mezcladas (el problema del cocktail party) apoyándose en independencia y no gaussianidad de las fuentes.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "EM (expectation-maximization)",
+  "Factor analysis",
+  "Variables latentes",
+  "Matriz singular y ruido diagonal",
+  "PCA",
+  "Estandarización de columnas",
+  "Maximización de varianza proyectada",
+  "Autovectores y autovalores",
+  "Varianza retenida",
+  "SVD",
+  "Power iteration",
+  "ICA y matriz de desmezcla",
+  "Supuesto de no gaussianidad",
+  "Jacobiano"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y repaso de EM",
+   "detalle": "Se anuncia que se cierra factor analysis y se ve PCA e ICA, y se repasa la prueba de que EM aumenta la verosimilitud en cada iteración usando la cota ELBO y la desigualdad de Jensen.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Modelo de factor analysis y analogía con regresión",
+   "detalle": "Se define el modelo con latentes z de baja dimensión, la matriz L, la media mu y el ruido psi, y se interpreta como d regresiones lineales en paralelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 261,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Paso E y paso M de factor analysis",
+   "detalle": "En el paso E se calcula la posterior gaussiana de z dado x, y en el paso M se reestiman L, mu y psi, con mu igual a la media muestral.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 691,
+   "fin_s": 862
+  },
+  {
+   "inicio": "14:22",
+   "tema": "Interpretación de las actualizaciones de L y psi",
+   "detalle": "Se reescriben las actualizaciones como una regresión lineal regularizada para L y como el error de reconstrucción de x para psi, con preguntas sobre las variables latentes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 862,
+   "fin_s": 1632
+  },
+  {
+   "inicio": "27:12",
+   "tema": "Cómo FA evita la matriz singular",
+   "detalle": "La covarianza marginal de x es LL transpuesta más psi, un término de rango bajo más una diagonal, que por lo tanto no es singular.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1632,
+   "fin_s": 1724
+  },
+  {
+   "inicio": "28:44",
+   "tema": "Motivación de PCA: subespacios de baja dimensión",
+   "detalle": "Se presenta PCA para datos con n mayor que d, con el ejemplo de habilidad y disfrute al volar helicópteros como variables correlacionadas que viven en un espacio menor.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1724,
+   "fin_s": 2078
+  },
+  {
+   "inicio": "34:38",
+   "tema": "Estandarización de las columnas",
+   "detalle": "Se centra cada columna restando su media y se divide por su desvío estándar para volverse independiente de las unidades de medida.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2078,
+   "fin_s": 2371
+  },
+  {
+   "inicio": "39:31",
+   "tema": "PCA como maximización de la varianza proyectada",
+   "detalle": "Se busca el subespacio sobre el que la proyección de los puntos tiene la mayor varianza, representado por vectores unitarios u.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2371,
+   "fin_s": 2701
+  },
+  {
+   "inicio": "45:01",
+   "tema": "Derivación: autovectores de la matriz de covarianza",
+   "detalle": "El problema de maximizar u transpuesta por la covarianza muestral se resuelve con el autovector de mayor autovalor, y en general con los k autovectores principales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2701,
+   "fin_s": 3219
+  },
+  {
+   "inicio": "53:39",
+   "tema": "Elegir k según la varianza retenida",
+   "detalle": "Se ordenan los autovalores de forma decreciente y se elige el menor k tal que la suma de los primeros k sobre el total alcance un porcentaje como 95%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3219,
+   "fin_s": 3472
+  },
+  {
+   "inicio": "57:52",
+   "tema": "SVD y su relación con la eigendescomposición",
+   "detalle": "Se explica que la eigendescomposición de X transpuesta por X equivale a la SVD de X, y que sus autovalores dan los valores singulares al cuadrado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3472,
+   "fin_s": 3627
+  },
+  {
+   "inicio": "1:00:27",
+   "tema": "Dos interpretaciones de PCA y tarea",
+   "detalle": "Se contrasta maximizar la varianza proyectada con minimizar el error de reconstrucción, que llevan a la misma solución, como ejercicio para la tarea.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3627,
+   "fin_s": 3755
+  },
+  {
+   "inicio": "1:02:35",
+   "tema": "Taxonomía de algoritmos y diferencias entre FA y PCA",
+   "detalle": "Se clasifican k-means, GMM, FA y PCA como clustering o subespacios, probabilísticos o no, y se comparan en que FA modela el ruido, PCA permite elegir k a posteriori y las matrices recuperadas van en direcciones opuestas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3755,
+   "fin_s": 4387
+  },
+  {
+   "inicio": "1:13:07",
+   "tema": "Power iteration para autovectores de matrices grandes",
+   "detalle": "Se describe cómo obtener el autovector principal multiplicando repetidamente un vector aleatorio por la matriz y normalizando, y luego deflacionando para el siguiente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4387,
+   "fin_s": 4649
+  },
+  {
+   "inicio": "1:17:29",
+   "tema": "Problema del cocktail party y source separation",
+   "detalle": "Se plantea que d micrófonos registran combinaciones lineales de d hablantes, y el objetivo es recuperar las fuentes con la matriz de desmezcla W igual a la inversa de A.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4649,
+   "fin_s": 5053
+  },
+  {
+   "inicio": "1:24:13",
+   "tema": "Supuestos de ICA: independencia y no gaussianidad",
+   "detalle": "Se enumeran los supuestos de igual número de fuentes y micrófonos, relación lineal, independencia entre fuentes y que ninguna sea gaussiana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5053,
+   "fin_s": 5358
+  },
+  {
+   "inicio": "1:29:18",
+   "tema": "Demo de separación de audio",
+   "detalle": "Se reproduce la separación de dos grabaciones mezcladas (conteo en inglés y español) a partir solo de las señales mezcladas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 5358,
+   "fin_s": 5451
+  },
+  {
+   "inicio": "1:30:51",
+   "tema": "Distribuciones no gaussianas y ambigüedad de rotación",
+   "detalle": "Con gaussianas las elipses tienen ambigüedad rotacional, mientras que con Laplace y logística las formas en esquinas permiten recuperar las fuentes salvo permutación y signo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5451,
+   "fin_s": 5989
+  },
+  {
+   "inicio": "1:39:49",
+   "tema": "Cambio de variables y Jacobiano",
+   "detalle": "Se deriva que al transformar y = Wx la densidad se corrige por el valor absoluto del determinante de W, que aparece como término de log determinante.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5989,
+   "fin_s": 6343
+  },
+  {
+   "inicio": "1:45:43",
+   "tema": "Verosimilitud de ICA y regla de actualización",
+   "detalle": "Se define la verosimilitud en función de W con fuentes distribuidas como logística y se obtiene la regla de gradiente estocástico para actualizar W.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6343,
+   "fin_s": 6689
+  },
+  {
+   "inicio": "1:51:29",
+   "tema": "Tareas, tips y preguntas finales",
+   "detalle": "Se proponen variantes de la tarea con distribución de Laplace y cinco clips, se da la derivada del valor absoluto y se cierra con preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6689,
+   "fin_s": 6789
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

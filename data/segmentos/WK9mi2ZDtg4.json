@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Karol Hausman sobre aprendizaje por refuerzo como introducción al tema, con foco en Markov decision processes, observabilidad parcial y tareas múltiples. Repasa policy gradients (REINFORCE) y Q-learning, incluyendo fitted Q-iteration, el caso robótico QT-Opt y técnicas de compartir datos entre tareas como hindsight relabeling.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Markov decision process (MDP)",
+  "Propiedad de Markov",
+  "Observación vs. estado (observabilidad parcial)",
+  "Función de recompensa",
+  "Policy gradient y log trick",
+  "REINFORCE",
+  "Imitation learning",
+  "On-policy vs. off-policy",
+  "Función Q y ecuación de Bellman",
+  "Fitted Q-iteration",
+  "Cross entropy method (CEM)",
+  "Hindsight experience replay (HER)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del docente y motivación de RL",
+   "detalle": "Se presenta Karol Hausman y se motiva por qué las decisiones secuenciales y sus consecuencias de largo plazo importan, usando el ejemplo del péndulo doble y el efecto mariposa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Terminología: observación, estado y policy",
+   "detalle": "Se definen observación, acción, estado y policy, y se ilustra la diferencia entre estado y observación con la alegoría de la caverna de Platón.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 445,
+   "fin_s": 764
+  },
+  {
+   "inicio": "12:44",
+   "tema": "Imitation learning y sus limitaciones",
+   "detalle": "Se explica aprender una policy por aprendizaje supervisado a partir de demostraciones humanas, como en el caso de conducción de NVIDIA, y se discuten sus problemas de acumulación de errores.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 764,
+   "fin_s": 917
+  },
+  {
+   "inicio": "15:17",
+   "tema": "Función de recompensa y Markov decision process",
+   "detalle": "Se introduce la función de recompensa como criterio para comparar acciones y se describe el MDP con la propiedad de Markov, representada en un modelo gráfico probabilístico.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 917,
+   "fin_s": 1172
+  },
+  {
+   "inicio": "19:32",
+   "tema": "Observabilidad parcial con ejemplos prácticos",
+   "detalle": "Se discute si varios problemas son totalmente observables, como el robot de alcance, el agarre desde una imagen superior y la clasificación de basura, mostrando cuándo falla la propiedad de Markov.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1172,
+   "fin_s": 1494
+  },
+  {
+   "inicio": "24:54",
+   "tema": "Objetivo de RL multitarea y tareas como MDP",
+   "detalle": "Se define el objetivo de maximizar la recompensa esperada, cómo una tarea de RL se define por espacios, dinámica y recompensa, y cómo aumentar el estado con un identificador de tarea o meta permite tratar el problema multitarea como un solo MDP, con preguntas de la audiencia.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1494,
+   "fin_s": 2002
+  },
+  {
+   "inicio": "33:22",
+   "tema": "Anatomía de los algoritmos RL y on-policy vs. off-policy",
+   "detalle": "Se describen las tres etapas comunes de un algoritmo de RL (generar muestras, estimar retorno, mejorar la policy) y la diferencia entre métodos on-policy y off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2002,
+   "fin_s": 2193
+  },
+  {
+   "inicio": "36:33",
+   "tema": "Derivación del policy gradient y log trick",
+   "detalle": "Se deriva el gradiente del objetivo esperado usando el log trick y la factorización de la distribución de trayectorias, mostrando cómo evitar la integral intratable estimándola con muestras.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2193,
+   "fin_s": 2861
+  },
+  {
+   "inicio": "47:41",
+   "tema": "REINFORCE, similitud con imitation learning y limitaciones",
+   "detalle": "Se presenta el algoritmo REINFORCE, se compara su gradiente con la máxima verosimilitud de imitation learning y se discuten sus ventajas y desventajas, como la alta varianza y la necesidad de datos on-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2861,
+   "fin_s": 3352
+  },
+  {
+   "inicio": "55:52",
+   "tema": "Funciones valor, Q y ecuación de Bellman",
+   "detalle": "Se repasan las funciones de valor V y Q, su relación con la policy y la ecuación de Bellman para la política óptima, base de Q-learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3352,
+   "fin_s": 3761
+  },
+  {
+   "inicio": "1:02:41",
+   "tema": "Fitted Q-iteration y Q-learning off-policy",
+   "detalle": "Se describe el algoritmo fitted Q-iteration, que reutiliza datos de cualquier policy, fija targets con Bellman y ajusta una red neuronal Q, y se muestra cómo obtener la policy con el argmax de Q.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3761,
+   "fin_s": 3918
+  },
+  {
+   "inicio": "1:05:18",
+   "tema": "QT-Opt: Q-learning a escala en robótica",
+   "detalle": "Se explica cómo maximizar Q con acciones continuas usando cross entropy method y se presenta QT-Opt, el sistema distribuido de Google para grasping robótico con resultados experimentales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3918,
+   "fin_s": 4234
+  },
+  {
+   "inicio": "1:10:34",
+   "tema": "Multi-task Q-learning y hindsight relabeling",
+   "detalle": "Se analiza cómo extender Q-learning a múltiples tareas compartiendo pesos y datos, y se introduce el hindsight relabeling (HER) con el ejemplo del hockey.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4234,
+   "fin_s": 4496
+  },
+  {
+   "inicio": "1:14:56",
+   "tema": "Relabeling con ejemplos negativos y requisitos",
+   "detalle": "Se muestra cómo usar éxitos y fracasos de otras tareas, como abrir o cerrar un cajón, y por qué Q-learning off-policy aprovecha negativos mientras policy gradient no, además de los requisitos para aplicar relabeling.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4496,
+   "fin_s": 4716
+  },
+  {
+   "inicio": "1:18:36",
+   "tema": "Cierre, resumen y preguntas finales",
+   "detalle": "Se resumen los temas vistos (MDP, policy gradients, Q-learning y multitarea), se listan preguntas abiertas como modelos, meta-RL y jerarquías, se recomiendan recursos como CS234, y se responden dudas sobre HER.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4716,
+   "fin_s": 4904
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

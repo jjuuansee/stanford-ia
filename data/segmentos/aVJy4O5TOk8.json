@@ -1,0 +1,120 @@
+{
+ "resumen": "Clase de Stanford CS231N sobre cómo armar y entrenar CNNs. Primero repasa las capas (normalización, dropout, activaciones), arquitecturas clásicas como VGG y ResNet y la inicialización de pesos. Después cubre el entrenamiento: preprocesamiento, data augmentation, transfer learning y selección de hiperparámetros.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Layer normalization",
+  "Dropout",
+  "Activaciones (sigmoid, ReLU, GELU)",
+  "Receptive field",
+  "Residual connections (ResNet)",
+  "Kaiming initialization",
+  "Data augmentation",
+  "Test time augmentation",
+  "Transfer learning y fine-tuning",
+  "Random search de hiperparámetros",
+  "Overfit en una muestra pequeña"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta el instructor y se divide la clase en cómo construir CNNs y cómo entrenarlas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Repaso de capas convolucionales y pooling",
+   "detalle": "Se recuerda cómo funcionan los filtros de convolución, el max/average pooling y las capas fully connected.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 69,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Capas de normalización: LayerNorm y variantes",
+   "detalle": "Se explica el esquema de normalizar y luego aplicar scale y shift aprendibles, y cómo difieren LayerNorm, BatchNorm, InstanceNorm y GroupNorm en el cálculo de estadísticas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 225,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Dropout como regularización",
+   "detalle": "Se describe cómo dropout apaga activaciones al azar en training, por qué ayuda a generalizar y cómo se escala en test time.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 573,
+   "fin_s": 960
+  },
+  {
+   "inicio": "16:00",
+   "tema": "Funciones de activación: sigmoid, ReLU, GELU",
+   "detalle": "Se muestra el problema de gradientes chicos de sigmoid y cómo ReLU, GELU y SELU lo mejoran.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 960,
+   "fin_s": 1326
+  },
+  {
+   "inicio": "22:06",
+   "tema": "Arquitecturas: AlexNet y VGG",
+   "detalle": "Se comparan AlexNet y VGG y se justifica el uso de convoluciones 3x3 apiladas por su receptive field y menos parámetros.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1326,
+   "fin_s": 1745
+  },
+  {
+   "inicio": "29:05",
+   "tema": "ResNets y conexiones residuales",
+   "detalle": "Se explica por qué redes más profundas rendían peor y cómo los residual blocks facilitan la optimización.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1745,
+   "fin_s": 2505
+  },
+  {
+   "inicio": "41:45",
+   "tema": "Inicialización de pesos y Kaiming",
+   "detalle": "Se muestra cómo pesos muy chicos o muy grandes hacen colapsar o explotar las activaciones y se presenta Kaiming initialization.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2505,
+   "fin_s": 2952
+  },
+  {
+   "inicio": "49:12",
+   "tema": "Preprocesamiento de datos de imágenes",
+   "detalle": "Se normaliza la imagen restando la media y dividiendo por la desviación estándar, a menudo usando los valores de ImageNet.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2952,
+   "fin_s": 3016
+  },
+  {
+   "inicio": "50:16",
+   "tema": "Data augmentation",
+   "detalle": "Se revisan flips, random resized crop, test time augmentation, color jitter y cutout como formas de regularizar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3016,
+   "fin_s": 3486
+  },
+  {
+   "inicio": "58:06",
+   "tema": "Transfer learning y fine-tuning",
+   "detalle": "Se explica cómo reutilizar un modelo preentrenado en ImageNet, congelando capas o haciendo fine-tuning según cantidad de datos y similitud del dominio.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3486,
+   "fin_s": 4026
+  },
+  {
+   "inicio": "1:07:06",
+   "tema": "Debugging e hiperparámetros",
+   "detalle": "Se recomienda overfittear una muestra chica, buscar learning rates, leer curvas de loss y accuracy, y usar random search en vez de grid search.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4026,
+   "fin_s": 4267
+  }
+ ],
+ "modelo": "sonnet"
+}

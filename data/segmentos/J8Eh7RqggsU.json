@@ -1,0 +1,194 @@
+{
+ "resumen": "Introducción a CS221 (Stanford, otoño 2019), con un repaso histórico de la IA desde Dartmouth hasta el deep learning y una discusión sobre IA como agentes frente a IA como herramientas, con sus riesgos de robustez y sesgo. El curso propone el paradigma de modelado, inferencia y aprendizaje, y presenta la logística, la organización de los trabajos y los primeros temas técnicos: modelos de estados, lógica, programación dinámica con edit distance y optimización con mínimos cuadrados y gradient descent.",
+ "temas": [
+  "Fundamentos de ML",
+  "Búsqueda, planificación y lógica",
+  "Optimización y entrenamiento",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Modelado, inferencia y aprendizaje",
+  "Modelos reflex",
+  "Modelos basados en estados (búsqueda, juegos, MDPs)",
+  "Constraint satisfaction problems",
+  "Redes bayesianas",
+  "Lógica proposicional e inferencia",
+  "Programación dinámica y memoización",
+  "Edit distance",
+  "Regresión por mínimos cuadrados",
+  "Gradient descent",
+  "Adversarial examples",
+  "Sesgo y fairness"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Bienvenida, presentación del equipo docente y CAs",
+   "detalle": "Los docentes presentan el curso y a los CAs, y cada uno comenta sus intereses de investigación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 206
+  },
+  {
+   "inicio": "03:26",
+   "tema": "Anuncios y motivación: éxitos recientes de la IA",
+   "detalle": "Se anuncian la sección semanal, la primera tarea en Gradescope y se repasan logros como AlphaGo, reconocimiento de voz y de rostros.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 206,
+   "fin_s": 299
+  },
+  {
+   "inicio": "04:59",
+   "tema": "De Dartmouth a los sistemas expertos",
+   "detalle": "Se recorre el optimismo inicial de 1956, el primer AI winter por la traducción automática fallida y el auge de los sistemas expertos basados en reglas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 299,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Neuronas artificiales, perceptrones y backpropagation",
+   "detalle": "Se describen el modelo de McCulloch y Pitts, la crítica de Minsky y Papert sobre el XOR, y el redescubrimiento de backpropagation que habilitó las redes multicapa.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 583,
+   "fin_s": 775
+  },
+  {
+   "inicio": "12:55",
+   "tema": "Dos tradiciones: lógica y redes neuronales",
+   "detalle": "Se contrastan la tradición simbólica de McCarthy con la inspirada en neurociencia, y se plantea por qué las redes neuronales dominan juegos definidos por reglas lógicas como Go.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 775,
+   "fin_s": 903
+  },
+  {
+   "inicio": "15:03",
+   "tema": "IA como agentes frente a IA como herramientas",
+   "detalle": "Se distingue la meta de recrear inteligencia humana de la de construir sistemas que ayuden a las personas, con ejemplos de aprendizaje a partir de pocos datos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 903,
+   "fin_s": 1157
+  },
+  {
+   "inicio": "19:17",
+   "tema": "Riesgos: adversarial examples, sesgos y fairness",
+   "detalle": "Se muestran ejemplos de ataques con lentes o stickers, sesgos de traducción automática y la controversia del software COMPAS con criterios de equidad incompatibles.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1157,
+   "fin_s": 1488
+  },
+  {
+   "inicio": "24:48",
+   "tema": "Paradigma de modelado, inferencia y aprendizaje",
+   "detalle": "Se explica que el modelo simplifica el mundo, la inferencia responde preguntas sobre el modelo y el aprendizaje ajusta sus parámetros a partir de datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1488,
+   "fin_s": 1782
+  },
+  {
+   "inicio": "29:42",
+   "tema": "Plan del curso y rol del machine learning",
+   "detalle": "Se presenta el recorrido de baja a alta inteligencia y se destaca que el machine learning traslada la complejidad del código a los datos, con el salto de generalización como punto clave.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1782,
+   "fin_s": 1907
+  },
+  {
+   "inicio": "31:47",
+   "tema": "Modelos reflex y modelos basados en estados",
+   "detalle": "Se contrasta la respuesta inmediata de los modelos reflex con la planificación en modelos de estados, aplicada a juegos como Pac-Man y a la navegación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1907,
+   "fin_s": 2094
+  },
+  {
+   "inicio": "34:54",
+   "tema": "Modelos basados en variables: CSP y redes bayesianas",
+   "detalle": "Se explica cómo resolver Sudoku como asignación de variables bajo restricciones y cómo las redes bayesianas modelan dependencias blandas con sensores ruidosos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2094,
+   "fin_s": 2194
+  },
+  {
+   "inicio": "36:34",
+   "tema": "Preguntas sobre modelos de estados con aleatoriedad",
+   "detalle": "Se aclara por qué Sudoku puede modelarse como estados pero conviene como variables, y se discuten juegos con azar y adversarios como el backgammon.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2194,
+   "fin_s": 2353
+  },
+  {
+   "inicio": "39:13",
+   "tema": "Demo de un sistema de razonamiento lógico",
+   "detalle": "Se muestra en vivo un agente que incorpora hechos y reglas en lenguaje natural y responde preguntas deduciendo consecuencias, como el estado del clima o la felicidad de una persona.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2353,
+   "fin_s": 2578
+  },
+  {
+   "inicio": "42:58",
+   "tema": "Prerrequisitos, tareas, examen y proyecto final",
+   "detalle": "Se detallan los requisitos de programación, matemática y probabilidad, las ocho tareas con autograder, el examen escrito de resolución de problemas y el proyecto en grupos de tres con hitos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2578,
+   "fin_s": 2894
+  },
+  {
+   "inicio": "48:14",
+   "tema": "Honor code, colaboración y políticas de entrega",
+   "detalle": "Se establece que las tareas deben hacerse de forma individual sin ver código ajeno ni publicarlo en GitHub, que se usa MOSS para detectar copias y que hay días de atraso limitados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2894,
+   "fin_s": 3052
+  },
+  {
+   "inicio": "50:52",
+   "tema": "Optimización discreta y continua",
+   "detalle": "Se distinguen la optimización sobre objetos discretos, como caminos mínimos con programación dinámica, de la optimización sobre vectores reales, base del entrenamiento con gradient descent.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3052,
+   "fin_s": 3181
+  },
+  {
+   "inicio": "53:01",
+   "tema": "Edit distance: planteo y recurrencia",
+   "detalle": "Se define la distancia de edición entre dos strings, se reduce el problema recorriendo desde el final y se formula la recurrencia con sustitución, inserción y borrado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3181,
+   "fin_s": 4010
+  },
+  {
+   "inicio": "1:06:50",
+   "tema": "Implementación recursiva de edit distance",
+   "detalle": "Se codifica la recurrencia con casos base y se muestra que la versión sin caché es exponencial en el largo de los strings.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4010,
+   "fin_s": 4613
+  },
+  {
+   "inicio": "1:16:53",
+   "tema": "Memoización y programación dinámica",
+   "detalle": "Se agrega un caché en diccionario para evitar subproblemas repetidos, lo que transforma el costo de contar caminos al costo de contar nodos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4613,
+   "fin_s": 4648
+  },
+  {
+   "inicio": "1:17:28",
+   "tema": "Regresión por mínimos cuadrados",
+   "detalle": "Se define el error cuadrático de un ajuste lineal que pasa por el origen y se plantea la función objetivo a minimizar sobre todos los puntos de entrenamiento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4648,
+   "fin_s": 4844
+  },
+  {
+   "inicio": "1:20:44",
+   "tema": "Gradient descent implementado en Python",
+   "detalle": "Se deriva el gradiente de la función de error, se implementa el descenso iterativo con un tamaño de paso y se verifica que converge al peso óptimo 0.8.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4844,
+   "fin_s": 5246
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

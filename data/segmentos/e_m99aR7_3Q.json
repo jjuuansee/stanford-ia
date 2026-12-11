@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase de Stanford CS329Z sobre cómo optimizar agentes de IA, tanto por el lado del contexto (prompts, fewshot, reflexión) como de los pesos (SFT, RL y distillation). Recorre algoritmos como bootstrap fewshot, OPRO, MIPROv2, TextGrad, GEPA, PPO, GRPO y on-policy distillation, además de optimización con agentes y una guía sobre cuándo usar cada estrategia.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Optimización y entrenamiento",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "context optimization",
+  "fewshot optimization",
+  "bootstrap random search",
+  "OPRO",
+  "MIPROv2",
+  "GEPA (Pareto frontier)",
+  "SFT para agentes",
+  "PPO vs GRPO",
+  "on-policy distillation",
+  "Darwin Gödel Machine",
+  "auto research",
+  "last mile adaptation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios y encuesta sobre prompts",
+   "detalle": "Se anuncia la clase invitada sobre Terminal-Bench y una encuesta muestra que no se puede saber a priori qué prompt funciona mejor.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Objetivos y panorama de la clase",
+   "detalle": "Se presentan los objetivos de aprendizaje y el esquema: context optimization, weight optimization, agentes y cuándo usar cada estrategia.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 195,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Condiciones para optimizar un sistema",
+   "detalle": "Se necesitan datos, sistema y métrica; la optimización sirve para la adaptación de última milla, la confiabilidad, el costo y la adaptabilidad a nuevos modelos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 261,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Fewshot optimization y orden de ejemplos",
+   "detalle": "Se explica el fewshot prompting y el paper de prompts fantásticamente ordenados, que usa entropía global y local sobre un probing set.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 636,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Bootstrap de razonamiento: STaR y DSPy",
+   "detalle": "Se generan trazas de razonamiento por rejection sampling y se buscan combinaciones de fewshot examples con bootstrap random search.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1015,
+   "fin_s": 1299
+  },
+  {
+   "inicio": "21:39",
+   "tema": "Reflective optimization: OPRO",
+   "detalle": "Un LLM ve prompts previos con sus puntajes y propone nuevos, lo que dio el famoso prompt 'take a deep breath'.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1299,
+   "fin_s": 1677
+  },
+  {
+   "inicio": "27:57",
+   "tema": "MIPROv2: instrucciones, demos y búsqueda bayesiana",
+   "detalle": "Se bootstrapean demos, se proponen instrucciones con grounding del programa y los datos, y se optimiza la combinación con un modelo surrogate bayesiano.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1677,
+   "fin_s": 2281
+  },
+  {
+   "inicio": "38:01",
+   "tema": "TextGrad: feedback como gradiente",
+   "detalle": "Se propaga feedback textual del LLM hacia atrás por la cadena de llamadas, imitando backpropagation sin derivadas reales.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2281,
+   "fin_s": 2433
+  },
+  {
+   "inicio": "40:33",
+   "tema": "GEPA: evolución de prompts con frontera de Pareto",
+   "detalle": "Se mantiene un pool de candidatos en la frontera de Pareto y se generan nuevos por mutación reflexiva o merge, con ejemplo en Papillon y resultados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2433,
+   "fin_s": 3096
+  },
+  {
+   "inicio": "51:36",
+   "tema": "Weight optimization: SFT para agentes",
+   "detalle": "Se repasa la cross entropy y se muestra cómo hacer fine-tuning con trayectorias de un teacher, con OpenThoughts-Agent y FireAct.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3096,
+   "fin_s": 3498
+  },
+  {
+   "inicio": "58:18",
+   "tema": "Reinforcement learning: PPO y GRPO",
+   "detalle": "Se comparan PPO, con value model y GAE, con GRPO, que usa advantage por z-score dentro de un grupo, y se muestra su aplicación en DeepSeek-R1.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3498,
+   "fin_s": 4189
+  },
+  {
+   "inicio": "1:09:49",
+   "tema": "On-policy distillation",
+   "detalle": "El student muestrea sus propias trayectorias y recibe reward denso por token según las log probs del teacher, con resultados en Qwen3.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4189,
+   "fin_s": 4532
+  },
+  {
+   "inicio": "1:15:32",
+   "tema": "Optimización con agentes: Darwin Gödel y auto research",
+   "detalle": "Los agentes modifican su propio harness (Darwin Gödel Machine, meta-harness) o iteran experimentos en un repo (auto research).",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4532,
+   "fin_s": 4720
+  },
+  {
+   "inicio": "1:18:40",
+   "tema": "Qué estrategia usar en la práctica",
+   "detalle": "Se comparan optimización de contexto y de pesos (BetterTogether, GEPA vs GRPO) y se dan criterios para elegir según el caso.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4720,
+   "fin_s": 4834
+  }
+ ],
+ "modelo": "sonnet"
+}

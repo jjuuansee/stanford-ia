@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de Stanford AA203 que introduce el aprendizaje por refuerzo model-free. Repasa los métodos exactos (policy iteration y value iteration) y sus limitaciones, y presenta Monte Carlo y TD learning como formas de estimar value functions solo con interacciones. Cierra con exploración epsilon-greedy y un primer algoritmo completo de RL aplicado a blackjack.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Markov decision process",
+  "Bellman equations",
+  "value function y Q function",
+  "policy iteration",
+  "policy evaluation y policy improvement",
+  "Monte Carlo learning",
+  "TD learning y bootstrapping",
+  "bias y varianza de estimadores",
+  "generalized policy iteration",
+  "epsilon-greedy",
+  "exploración vs explotación",
+  "model-free"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap y agenda: de imitation a RL",
+   "detalle": "Se resume imitation learning y su límite de desempeño, y se presenta el plan de la clase sobre RL model-free.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "MDPs, value functions y ecuaciones de Bellman",
+   "detalle": "Se repasa la tupla del MDP, el objetivo de maximizar el reward descontado, las funciones V y Q, y sus ecuaciones de optimalidad y de expectation.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 164,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Policy iteration y ejemplo de gridworld",
+   "detalle": "Se detalla policy iteration (evaluation más improvement greedy) y se la aplica a un gridworld de 16 celdas con política inicial aleatoria.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 446,
+   "fin_s": 1112
+  },
+  {
+   "inicio": "18:32",
+   "tema": "Límites de los métodos exactos",
+   "detalle": "Se explica que requieren conocer la dinámica y que escalan mal en memoria y convergencia con espacios grandes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1112,
+   "fin_s": 1239
+  },
+  {
+   "inicio": "20:39",
+   "tema": "Monte Carlo: estimar valores con retornos",
+   "detalle": "Se aproxima el valor esperado con la media empírica de los retornos de episodios, con variantes first visit y every visit.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1239,
+   "fin_s": 1842
+  },
+  {
+   "inicio": "30:42",
+   "tema": "Ejemplo de blackjack con Monte Carlo",
+   "detalle": "Se evalúa una política fija de blackjack con 10.000 y 500.000 episodios y se interpreta la value function resultante.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1842,
+   "fin_s": 2224
+  },
+  {
+   "inicio": "37:04",
+   "tema": "Actualización incremental de la media",
+   "detalle": "Se muestra la forma incremental del promedio, similar a un paso de gradient descent con step size alpha.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2224,
+   "fin_s": 2349
+  },
+  {
+   "inicio": "39:09",
+   "tema": "Temporal difference learning y bootstrapping",
+   "detalle": "TD actualiza el valor hacia el TD target (reward más valor estimado siguiente), pudiendo aprender online y sin episodios terminados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2349,
+   "fin_s": 2960
+  },
+  {
+   "inicio": "49:20",
+   "tema": "Sesgo y varianza de Monte Carlo vs TD",
+   "detalle": "Monte Carlo es insesgado pero de alta varianza, mientras que TD tiene menor varianza pero introduce sesgo por usar un estimado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2960,
+   "fin_s": 3258
+  },
+  {
+   "inicio": "54:18",
+   "tema": "Diagramas de backup y visión unificada",
+   "detalle": "Con árboles de backup se comparan Monte Carlo, TD, dynamic programming y exhaustive search según ancho (sampling) y alto (bootstrapping).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3258,
+   "fin_s": 3614
+  },
+  {
+   "inicio": "1:00:14",
+   "tema": "Generalized policy iteration y exploración",
+   "detalle": "Se arma un RL con evaluación Monte Carlo de Q, y se muestra con el ejemplo de las dos puertas por qué hace falta exploración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3614,
+   "fin_s": 3963
+  },
+  {
+   "inicio": "1:06:03",
+   "tema": "Epsilon-greedy y política óptima de blackjack",
+   "detalle": "Se introduce la exploración epsilon-greedy y se muestra la política óptima aprendida para blackjack.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3963,
+   "fin_s": 4152
+  },
+  {
+   "inicio": "1:09:12",
+   "tema": "Recap y esqueleto común de algoritmos de RL",
+   "detalle": "Se resume la clase y se presenta el esqueleto de generar muestras, estimar valores o modelo y mejorar la política, como adelanto de las próximas clases.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4152,
+   "fin_s": 4431
+  }
+ ],
+ "modelo": "sonnet"
+}

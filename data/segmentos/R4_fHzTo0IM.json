@@ -1,0 +1,122 @@
+{
+ "resumen": "Tercera semana del curso AA203, dentro del bloque de control en lazo abierto y métodos indirectos. Se extienden las condiciones de optimalidad al caso de controles acotados, lo que lleva al principio del mínimo de Pontryagin, y se analizan tres problemas arquetípicos (tiempo mínimo, combustible mínimo y energía mínima) para ver la estructura del control. Al final se introducen los métodos computacionales (shooting y collocation) con un ejemplo de solve_bvp en SciPy.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "open-loop control",
+  "métodos indirectos",
+  "Hamiltoniano",
+  "costates",
+  "controles acotados",
+  "Pontryagin's minimum principle",
+  "bang-bang control",
+  "bang-off-bang control",
+  "singular arcs",
+  "minimum energy",
+  "shooting methods",
+  "collocation methods",
+  "solve_bvp"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Roadmap y repaso de métodos indirectos",
+   "detalle": "Se ubica la clase en el cuadrante de open-loop control, se recuerda la diferencia entre métodos indirectos y directos y se adelanta el plan de la clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Recap: Hamiltoniano y condiciones de optimalidad",
+   "detalle": "Se repasa el problema con controles no acotados, el Hamiltoniano, los costates y las ecuaciones diferenciales con la condición de estacionariedad y las condiciones de borde.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 191,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Motivación de las restricciones en controles",
+   "detalle": "Se explica por qué las cotas en controles (límites de actuación) son comunes y por qué las restricciones de estado quedan fuera del alcance del curso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 443,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Por qué los bounds complican el análisis",
+   "detalle": "Con la analogía de optimización de dimensión finita, se muestra que en el borde el gradiente nulo no alcanza y la condición pasa a ser que la variación sea mayor o igual a 0.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 668,
+   "fin_s": 1282
+  },
+  {
+   "inicio": "21:22",
+   "tema": "Principio del mínimo de Pontryagin",
+   "detalle": "Se enuncia la condición reforzada: el control óptimo debe ser minimizador global del Hamiltoniano y no solo punto estacionario, junto con preguntas sobre su interpretación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1282,
+   "fin_s": 1416
+  },
+  {
+   "inicio": "23:36",
+   "tema": "Ejemplo de energía mínima con control saturado",
+   "detalle": "Se minimiza el Hamiltoniano de un sistema lineal de segundo orden con |u| ≤ 1 y se obtiene un control lineal en p2 que satura en ±1.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1416,
+   "fin_s": 2468
+  },
+  {
+   "inicio": "41:08",
+   "tema": "Condiciones adicionales y tres arquetipos",
+   "detalle": "Se mencionan condiciones extra sobre el Hamiltoniano constante o nulo y se presentan los problemas de tiempo mínimo, combustible mínimo y energía mínima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2468,
+   "fin_s": 2597
+  },
+  {
+   "inicio": "43:17",
+   "tema": "Tiempo mínimo y control bang-bang",
+   "detalle": "Para un sistema control affine, minimizar el Hamiltoniano da un control en los límites según el signo de p'b_i, con la discusión de singular arcs.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2597,
+   "fin_s": 3425
+  },
+  {
+   "inicio": "57:05",
+   "tema": "Combustible mínimo y bang-off-bang",
+   "detalle": "Al minimizar la norma 1 del control con tiempo fijo, el análisis por casos da un control que alterna entre mínimo, cero y máximo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3425,
+   "fin_s": 4083
+  },
+  {
+   "inicio": "1:08:03",
+   "tema": "Energía mínima con costo cuadrático",
+   "detalle": "Se resume el caso de costo cuadrático con R diagonal, que repite el control lineal saturado del ejemplo inicial.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4083,
+   "fin_s": 4212
+  },
+  {
+   "inicio": "1:10:12",
+   "tema": "Métodos numéricos: shooting y collocation",
+   "detalle": "Se describen a alto nivel los dos enfoques para resolver problemas de valor de frontera de dos puntos con los solvers numéricos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4212,
+   "fin_s": 4339
+  },
+  {
+   "inicio": "1:12:19",
+   "tema": "Ejemplo con solve_bvp de SciPy",
+   "detalle": "Se muestra cómo definir la dinámica, los residuos de las condiciones de borde, la malla de tiempo y el guess inicial, y se inspecciona la solución, seguido de preguntas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4339,
+   "fin_s": 4684
+  }
+ ],
+ "modelo": "sonnet"
+}

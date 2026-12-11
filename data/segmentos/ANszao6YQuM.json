@@ -1,0 +1,170 @@
+{
+ "resumen": "La clase cubre dos temas de Stanford CS230: los ejemplos adversarios, que son imágenes modificadas de forma casi imperceptible para engañar a una red clasificadora, y las Generative Adversarial Networks (GANs), que entrenan un generador y un discriminador en un juego minimax. Se explican los ataques y defensas, la intuición lineal de por qué existen los adversarios, y cómo entrenar y evaluar GANs, con ejemplos como CycleGAN.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Ejemplos adversarios",
+  "Optimización de la imagen por gradiente con red fija",
+  "Fast Gradient Sign Method (FGSM)",
+  "Ataques dirigidos vs no dirigidos",
+  "White-box vs black-box",
+  "Transferibilidad de adversarios",
+  "Adversarial training",
+  "Hipótesis de linealidad (Goodfellow)",
+  "GAN: generador y discriminador",
+  "Juego minimax",
+  "Costo no saturante del generador",
+  "CycleGAN y pérdida de consistencia cíclica",
+  "Inception score"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y temario de la clase",
+   "detalle": "Se presentan los dos temas del día, ejemplos adversarios y GANs, y se aclara que parte del contenido depende de los videos de BatchNorm.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Ejemplos adversarios: el ataque como optimización",
+   "detalle": "Se explica el hallazgo de Szegedy et al. sobre los puntos ciegos de las redes y se plantea encontrar una imagen que el clasificador preentrenado reconozca como iguana.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 98,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Por qué las imágenes adversarias no parecen iguanas",
+   "detalle": "Se compara el tamaño del espacio de imágenes posibles con el de imágenes reales y se muestra que la optimización sin restricciones suele caer fuera de la distribución real.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 476,
+   "fin_s": 633
+  },
+  {
+   "inicio": "10:33",
+   "tema": "Ataques restringidos: gato clasificado como iguana",
+   "detalle": "Se agrega una restricción para que la imagen siga pareciendo gato, se discuten usos maliciosos como evadir detectores y se muestra un ejemplo real con un teléfono.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 633,
+   "fin_s": 1144
+  },
+  {
+   "inicio": "19:04",
+   "tema": "Ataques dirigidos, white-box, black-box y transferibilidad",
+   "detalle": "Se distinguen ataques dirigidos de no dirigidos, según si el atacante tiene acceso a los parámetros, y se explica por qué los adversarios se transfieren entre modelos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1144,
+   "fin_s": 1331
+  },
+  {
+   "inicio": "22:11",
+   "tema": "Defensas: safety net, ensembles y entrenamiento adversarial",
+   "detalle": "Se presentan defensas como un filtro previo tipo safety net, el uso de ensembles y el entrenamiento con ejemplos adversarios, junto con sus costos y limitaciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1331,
+   "fin_s": 1553
+  },
+  {
+   "inicio": "25:53",
+   "tema": "Hipótesis de linealidad y ejemplo con regresión lineal",
+   "detalle": "Se argumenta que la linealidad de las redes, y no el sobreajuste, explica los adversarios, y se muestra con un ejemplo numérico de regresión lineal cómo una perturbación pequeña cambia mucho la salida.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1553,
+   "fin_s": 2433
+  },
+  {
+   "inicio": "40:33",
+   "tema": "Fast Gradient Sign Method y efecto de la dimensionalidad",
+   "detalle": "Se deriva el método FGSM a partir del signo del gradiente y se explica por qué en imágenes de alta dimensión pequeños cambios por píxel alcanzan para alterar la salida.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2433,
+   "fin_s": 2589
+  },
+  {
+   "inicio": "43:09",
+   "tema": "Gradientes altos y linealidad en redes no lineales",
+   "detalle": "Se argumenta con la regla de la cadena que las redes con gradientes altos y comportamiento lineal, como las que usan ReLU, son más vulnerables a los adversarios.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2589,
+   "fin_s": 2755
+  },
+  {
+   "inicio": "45:55",
+   "tema": "Motivación de las GANs y distribuciones de datos",
+   "detalle": "Se plantea la idea de modelos generativos que capturen la distribución de imágenes reales, con menos parámetros que datos, para generar imágenes nuevas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2755,
+   "fin_s": 2944
+  },
+  {
+   "inicio": "49:04",
+   "tema": "Juego minimax entre generador y discriminador",
+   "detalle": "Se describe el entrenamiento adversarial donde el discriminador distingue real de generado y el generador intenta engañarlo, usando minibatches separados.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2944,
+   "fin_s": 3231
+  },
+  {
+   "inicio": "53:51",
+   "tema": "Función de costo del discriminador y del generador",
+   "detalle": "Se derivan los costos a partir de la binary cross-entropy: el discriminador acierta en reales y falsos, y el generador busca que sus muestras sean clasificadas como reales.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3231,
+   "fin_s": 3393
+  },
+  {
+   "inicio": "56:33",
+   "tema": "Costo no saturante y trucos de entrenamiento",
+   "detalle": "Se muestra por qué el costo minimax satura al inicio y se reemplaza por el costo no saturante, junto con entrenar más el discriminador y otros trucos para estabilizar.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3393,
+   "fin_s": 4026
+  },
+  {
+   "inicio": "1:07:06",
+   "tema": "Resultados: aritmética latente, StackGAN y traducción de imágenes",
+   "detalle": "Se muestran resultados llamativos como operaciones lineales sobre el código latente que generan rostros, ejemplos de StackGAN y generación de imágenes satelitales a partir de mapas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4026,
+   "fin_s": 4186
+  },
+  {
+   "inicio": "1:09:46",
+   "tema": "CycleGAN: traducción horse-zebra sin pares",
+   "detalle": "Se diseña una traducción entre caballos y cebras con datos no pareados, usando dos generadores, dos discriminadores y una pérdida de consistencia cíclica.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4186,
+   "fin_s": 4561
+  },
+  {
+   "inicio": "1:16:01",
+   "tema": "Demos y aplicaciones: ramen, bordes a gatos y super-resolución",
+   "detalle": "Se muestran demos divertidas como convertir ramen en caras y generar gatos a partir de bordes, y aplicaciones en super-resolución, privacidad médica y manufactura dental.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4561,
+   "fin_s": 4813
+  },
+  {
+   "inicio": "1:20:13",
+   "tema": "Evaluación de GANs: anotación humana e Inception score",
+   "detalle": "Se comparan la evaluación con anotadores humanos y métricas automáticas basadas en Inception, como el Inception score y la Fréchet Inception Distance.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4813,
+   "fin_s": 4943
+  },
+  {
+   "inicio": "1:22:23",
+   "tema": "Logística: quizzes, asignación y proyecto",
+   "detalle": "Se anuncian los quizzes de C3M1 y C3M2, la programming assignment y la entrega de propuestas de proyecto con los TAs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4943,
+   "fin_s": 4980
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,170 @@
+{
+ "resumen": "Primera clase del curso CS229 de Stanford (primavera 2022) con la logística: equipo docente, prerrequisitos, honor code, proyecto, evaluaciones y secciones de TA. Después presenta un panorama de machine learning con la definición histórica, la taxonomía supervisado/no supervisado/refuerzo, ejemplos de cada uno y una introducción a los LLMs como foundation models.",
+ "temas": [
+  "Fundamentos de ML",
+  "Logística del curso",
+  "Regresión y clasificación",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Definición de machine learning (Arthur Samuel)",
+  "Experiencia E, tarea T y performance P (Tom Mitchell)",
+  "Aprendizaje supervisado",
+  "Regresión vs. clasificación",
+  "Features, inputs y labels",
+  "Clasificador lineal",
+  "Aprendizaje no supervisado y clustering",
+  "Latent semantic analysis",
+  "Word embeddings",
+  "Foundation models y GPT-3",
+  "Aprendizaje por refuerzo y bucle de feedback",
+  "Honor code y data poisoning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del equipo docente y dónde está la info",
+   "detalle": "Tony Ma y Chris se presentan, explican que alternan clases y que hay 12 TAs, un head TA y un coordinador, y que toda la información está en el sitio del curso y en los Google Docs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Prerrequisitos: probabilidad, álgebra lineal y programación",
+   "detalle": "Se piden conocimientos de probabilidad al nivel de CS109, álgebra lineal (multiplicación de matrices y autovectores) y Python con NumPy, y se advierte que el curso es matemáticamente intenso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 224,
+   "fin_s": 536
+  },
+  {
+   "inicio": "08:56",
+   "tema": "Honor code y colaboración en homeworks",
+   "detalle": "Se explican las reglas: se puede discutir en grupo pero las soluciones se escriben de forma independiente, se deben citar los compañeros y no se pueden usar soluciones de años anteriores.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 536,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Proyecto, homeworks, midterm, TA sections y herramientas",
+   "detalle": "Se describen el proyecto en grupos de hasta tres personas, los cuatro homeworks y el midterm sin examen final, las secciones opcionales de TA, Ed para consultas y Gradescope para entregas, junto con la política de late days.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 666,
+   "fin_s": 1079
+  },
+  {
+   "inicio": "17:59",
+   "tema": "Definición de machine learning: Samuel y Mitchell",
+   "detalle": "Se revisan las definiciones históricas: aprender sin estar programado explícitamente, y la formulación de Mitchell con experiencia E, tarea T y medida de performance P que mejora con la experiencia.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1079,
+   "fin_s": 1467
+  },
+  {
+   "inicio": "24:27",
+   "tema": "Taxonomía: supervisado, no supervisado y refuerzo",
+   "detalle": "Se presentan los tres tipos de tareas como una taxonomía de primer orden, aclarando que se solapan y que a veces se combinan como herramientas para resolver un problema.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1467,
+   "fin_s": 1566
+  },
+  {
+   "inicio": "26:06",
+   "tema": "Aprendizaje supervisado con precios de casas",
+   "detalle": "Se usa la predicción de precios de casas como ejemplo running: el dataset de pares (x, y), los features de dimensión d, la notación de subíndices y superíndices, y los distintos nombres usados para cada concepto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1566,
+   "fin_s": 2074
+  },
+  {
+   "inicio": "34:34",
+   "tema": "Regresión vs. clasificación con clasificador lineal",
+   "detalle": "Se distingue regresión (label real, como el precio) de clasificación (label discreto, como casa o townhouse) y se muestra cómo un clasificador lineal separa las clases en el plano.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2074,
+   "fin_s": 2235
+  },
+  {
+   "inicio": "37:15",
+   "tema": "Aplicaciones: ImageNet, detección y traducción automática",
+   "detalle": "Se describe la clasificación de imágenes con el dataset ImageNet (que impulsó el deep learning), la detección con bounding boxes y la traducción inglés-chino como un problema con un espacio de labels enorme.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2235,
+   "fin_s": 2524
+  },
+  {
+   "inicio": "42:04",
+   "tema": "Preguntas: traducción como clasificación y features infinitas",
+   "detalle": "Se discute si la traducción es regresión o clasificación y cómo tiene sentido usar features de dimensión infinita (combinaciones polinómicas) sin que el runtime sea infinito.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2524,
+   "fin_s": 2718
+  },
+  {
+   "inicio": "45:18",
+   "tema": "Aprendizaje no supervisado: clustering y estructura oculta",
+   "detalle": "Se explica que sin labels hay que descubrir estructura en los datos, con el ejemplo de agrupar casas y un caso de clustering de genes de Daphne Koller que se relaciona con la respuesta a medicamentos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2718,
+   "fin_s": 2967
+  },
+  {
+   "inicio": "49:27",
+   "tema": "Latent semantic analysis y modelado de tópicos",
+   "detalle": "Se muestra cómo reordenar la matriz de palabras por documentos revela bloques temáticos, y cómo las ciencias sociales usan esta técnica para clasificar grandes volúmenes de textos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2967,
+   "fin_s": 3188
+  },
+  {
+   "inicio": "53:08",
+   "tema": "Word embeddings entrenados con Wikipedia",
+   "detalle": "Se explican los word embeddings aprendidos de datos sin etiquetar, donde palabras similares tienen vectores similares y las relaciones se codifican en direcciones, con ejemplos como Italia-Roma, París-Francia y el caso ambiguo de Washington.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3188,
+   "fin_s": 3489
+  },
+  {
+   "inicio": "58:09",
+   "tema": "Large language models y foundation models: GPT-3",
+   "detalle": "Se presentan los LLMs entrenados con datos masivos y costosos (hasta unos 10 millones de dólares por entrenamiento), y se muestran ejemplos de GPT-3 generando historias, respondiendo preguntas y haciendo aritmética, motivo por el cual se los llama foundation models.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3489,
+   "fin_s": 3811
+  },
+  {
+   "inicio": "1:03:31",
+   "tema": "Preguntas sobre el corpus: extrapolación y data poisoning",
+   "detalle": "Se responde si GPT-3 memorizó las multiplicaciones o las extrapoló, cómo se manejan los datos incorrectos en el corpus y qué es el data poisoning, un ataque que modifica una pequeña cantidad de datos de entrenamiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3811,
+   "fin_s": 4029
+  },
+  {
+   "inicio": "1:07:09",
+   "tema": "Aprendizaje por refuerzo: decisiones secuenciales y humanoide",
+   "detalle": "Se define el refuerzo como toma de decisiones secuenciales con consecuencias a largo plazo, con ejemplos como AlphaGo y el control de un robot humanoide en simulación que aprende por prueba y error.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4029,
+   "fin_s": 4344
+  },
+  {
+   "inicio": "1:12:24",
+   "tema": "Refuerzo: feedback, deployment rounds y seguridad",
+   "detalle": "Se discute cuándo llega el feedback, las restricciones de deployment en pocas rondas (por ejemplo, en una planta nuclear) y las métricas de seguridad y tiempo de entrenamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4344,
+   "fin_s": 4565
+  },
+  {
+   "inicio": "1:16:05",
+   "tema": "Plan de las próximas clases y charla sobre fairness",
+   "detalle": "Se adelantan las clases de deep learning, teoría del aprendizaje y tuning de modelos en la práctica, y una charla invitada de James Zou sobre fairness y robustez, por el impacto social del ML.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4565,
+   "fin_s": 4722
+  }
+ ],
+ "modelo": "haiku"
+}

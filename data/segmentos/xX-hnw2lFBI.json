@@ -1,0 +1,113 @@
+{
+ "resumen": "La clase introduce la clasificación multiclase, donde la variable objetivo toma K valores que se embeben como vectores en R^m y se recuperan por cercanía. Se construye geométricamente la función de pérdida a partir de hiperplanos y distancias con signo, y se comparan la pérdida hinge (SVM) y la pérdida logística multiclase, ilustradas con el dataset Iris.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "clasificación multiclase",
+  "embedding de etiquetas (Psi)",
+  "unembedding por cercanía (regiones de Voronoi)",
+  "métrica Neyman-Pearson con kappas",
+  "hiperplano bisector entre dos puntos",
+  "distancia con signo al hiperplano",
+  "distancias D_ij entre clases",
+  "one-hot embedding",
+  "pérdida hinge multiclase",
+  "SVM multiclase",
+  "pérdida logística multiclase y log-sum-exp",
+  "dataset Iris"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de clasificación multiclase y embeddings",
+   "detalle": "Se recuerda cómo las etiquetas se embeben en R^m, cómo se recupera la clase por cercanía y la métrica Neyman-Pearson con kappas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 138
+  },
+  {
+   "inicio": "02:18",
+   "tema": "Del caso booleano a la pérdida multiclase",
+   "detalle": "Se revisa la pérdida ideal del caso booleano y se plantea generalizarla a más de dos embeddings.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 138,
+   "fin_s": 235
+  },
+  {
+   "inicio": "03:55",
+   "tema": "Hiperplano bisector entre dos puntos",
+   "detalle": "Se deduce que el conjunto de puntos equidistantes de dos embeddings es un hiperplano, cuya ecuación es c^T y = d.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 235,
+   "fin_s": 428
+  },
+  {
+   "inicio": "07:08",
+   "tema": "Distancia con signo al hiperplano",
+   "detalle": "Se define una distancia con signo que indica de qué lado del hiperplano está un punto, usando un vector unitario u.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 428,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Regiones de Voronoi y distancias D_ij",
+   "detalle": "En R^2 con tres embeddings se muestra cómo las condiciones D_ij < 0 definen la región de cada clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 702,
+   "fin_s": 1123
+  },
+  {
+   "inicio": "18:43",
+   "tema": "Casos booleano y one-hot de las distancias",
+   "detalle": "Se particulariza D_ij para el caso booleano y para one-hot, donde el criterio se reduce a que la componente máxima de y^ sea la correcta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1123,
+   "fin_s": 1350
+  },
+  {
+   "inicio": "22:30",
+   "tema": "Pérdida Neyman-Pearson y pérdidas proxy",
+   "detalle": "Se construye la pérdida ideal con valor 0 en la región correcta y kappa_i fuera, y se explica por qué se usan proxies convexos o diferenciables.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1350,
+   "fin_s": 1492
+  },
+  {
+   "inicio": "24:52",
+   "tema": "Pérdida hinge multiclase y superficies de pérdida",
+   "detalle": "Se presenta la hinge loss multiclase, convexa y no diferenciable, que con regularización cuadrática da la SVM multiclase, y se muestran sus superficies.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1492,
+   "fin_s": 1661
+  },
+  {
+   "inicio": "27:41",
+   "tema": "Pérdida logística multiclase y log-sum-exp",
+   "detalle": "Se introduce la pérdida logística multiclase basada en log-sum-exp, convexa y diferenciable, y se aclara la diferencia con otras funciones llamadas softmax.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1661,
+   "fin_s": 1794
+  },
+  {
+   "inicio": "29:54",
+   "tema": "Ejemplo con dataset Iris",
+   "detalle": "Se clasifican las tres especies de Iris con un predictor lineal y one-hot, comparando matrices de confusión con dos y cuatro features.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1794,
+   "fin_s": 1982
+  },
+  {
+   "inicio": "33:02",
+   "tema": "Resumen: SVM y clasificadores logísticos",
+   "detalle": "Se resume que la pérdida debe favorecer el unembedding correcto y que hinge y logística dan clasificadores convexos resolubles para predictores lineales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1982,
+   "fin_s": 2028
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

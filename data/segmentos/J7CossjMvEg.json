@@ -1,0 +1,137 @@
+{
+ "resumen": "Cierre del curso: se terminan las derivaciones del policy gradient (reward-to-go y baseline), se introduce PPO con importance sampling y clipping, y se presenta la variante CISPO. Luego se aplica RL a LLMs para entrenar razonamiento largo (chain of thought) con recompensas verificables, formulando la generación como un MDP y usando baselines por promedio de varias muestras.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "policy gradient",
+  "reward-to-go",
+  "baseline",
+  "importance sampling",
+  "PPO",
+  "clipping",
+  "CISPO",
+  "chain of thought",
+  "recompensa verificable",
+  "MDP para LLMs",
+  "on-policy",
+  "advantage function"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y repaso del policy gradient",
+   "detalle": "Se presenta el plan de la clase (PPO y RL para LLMs) y se repite el estimador del gradiente con el peso dado por el reward de la trayectoria.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "El score function tiene esperanza cero",
+   "detalle": "Se demuestra que la esperanza del gradiente del log de la probabilidad es 0, por lo que sumar una constante que no dependa de a_t no cambia el gradiente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 227,
+   "fin_s": 457
+  },
+  {
+   "inicio": "07:37",
+   "tema": "Reward-to-go: ignorar el pasado",
+   "detalle": "Usando la ley de la esperanza total y la propiedad de Markov, se muestra que las recompensas pasadas no aportan y solo cuenta el reward-to-go.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 457,
+   "fin_s": 945
+  },
+  {
+   "inicio": "15:45",
+   "tema": "Baselines y reducción de varianza",
+   "detalle": "Se explica que restar un baseline que dependa solo del estado no sesga el gradiente pero reduce la varianza, con ejemplos y preguntas de estudiantes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 945,
+   "fin_s": 1428
+  },
+  {
+   "inicio": "23:48",
+   "tema": "Motivación de PPO y problema on-policy",
+   "detalle": "Se resume el algoritmo de policy gradient y se explica que es on-policy y no permite reutilizar muestras, lo que PPO intenta resolver con importance sampling.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1428,
+   "fin_s": 1820
+  },
+  {
+   "inicio": "30:20",
+   "tema": "Importance sampling y función advantage",
+   "detalle": "Se corrige la distribución de acciones con el ratio entre política nueva y vieja, aproximando la distribución de estados, y se reemplaza el reward por el advantage.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1820,
+   "fin_s": 2308
+  },
+  {
+   "inicio": "38:28",
+   "tema": "Clipping de PPO caso por caso",
+   "detalle": "Se analizan los cuatro casos según el signo del advantage y el ratio, y se llega a la fórmula con min y clip que aparece en los papers.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2308,
+   "fin_s": 2850
+  },
+  {
+   "inicio": "47:30",
+   "tema": "Preguntas sobre el clipping y epsilon asimétrico",
+   "detalle": "Se discute por qué el clipping ralentiza el aprendizaje y por qué epsilon alto y bajo se fijan distinto (estabilidad y diversidad).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2850,
+   "fin_s": 3073
+  },
+  {
+   "inicio": "51:13",
+   "tema": "CISPO: una variante de PPO",
+   "detalle": "Se compara CISPO con PPO: recorta el ratio en lugar de anular el gradiente, para mantener el aprendizaje y evitar términos muy grandes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3073,
+   "fin_s": 3390
+  },
+  {
+   "inicio": "56:30",
+   "tema": "Chain of thought: few-shot y zero-shot",
+   "detalle": "Se introduce el chain of thought con thinking tokens y cómo se descubrió con few-shot y con el prompt 'let's think step by step'.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3390,
+   "fin_s": 3644
+  },
+  {
+   "inicio": "1:00:44",
+   "tema": "Entrenar razonamiento con RL en vez de SFT",
+   "detalle": "Se explica por qué el supervised fine-tuning de pensamientos escala mal y por qué RL con recompensas basadas solo en la respuesta final es preferible.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3644,
+   "fin_s": 3811
+  },
+  {
+   "inicio": "1:03:31",
+   "tema": "Formular la generación del LLM como MDP",
+   "detalle": "Se definen estados, acciones, dinámica determinista y recompensa binaria al final, verificada por parsing de la respuesta contra la ground truth.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3811,
+   "fin_s": 4169
+  },
+  {
+   "inicio": "1:09:29",
+   "tema": "Ratio por token y baseline por promedio",
+   "detalle": "Se escribe el ratio a nivel token y se calcula el baseline promediando recompensas de varias trayectorias de la misma pregunta, con ejemplos numéricos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4169,
+   "fin_s": 4424
+  },
+  {
+   "inicio": "1:13:44",
+   "tema": "Preguntas: recompensa cero, reward hacking y cómputo",
+   "detalle": "Se discute la necesidad de una inicialización con recompensa no nula, el uso de LLMs como reward y el costo de las fases de generación, evaluación y entrenamiento.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4424,
+   "fin_s": 4736
+  }
+ ],
+ "modelo": "sonnet"
+}

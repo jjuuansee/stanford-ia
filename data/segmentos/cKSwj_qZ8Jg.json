@@ -1,0 +1,146 @@
+{
+ "resumen": "La clase presenta alternativas al attention cuadrático para manejar contextos largos (linear attention, Mamba-2, gated delta net, sparse attention tipo DSA) y luego explica en profundidad mixture of experts: routing, diseño de experts, estabilidad y balanceo de carga durante el entrenamiento, aspectos de sistemas y la evolución de DeepSeekMoE.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "linear attention",
+  "asociatividad de la multiplicación",
+  "Mamba-2",
+  "gated delta net",
+  "hybrid architectures",
+  "DSA (sparse attention)",
+  "mixture of experts",
+  "top-k routing",
+  "shared experts",
+  "load balancing loss",
+  "expert parallelism",
+  "upcycling",
+  "multihead latent attention"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y motivación del contexto largo",
+   "detalle": "Se plantea que el costo de attention crece cuadráticamente con el contexto, y se mencionan hybrids de attention local/global y Flash Attention como mejoras de constantes.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Linear attention y asociatividad",
+   "detalle": "Quitando el softmax y reordenando los paréntesis, attention pasa a costo lineal y puede verse como un RNN con estado fijo, útil para inferencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 315,
+   "fin_s": 694
+  },
+  {
+   "inicio": "11:34",
+   "tema": "Mamba-2 y gating en state space models",
+   "detalle": "Se agrega un gate dependiente solo de la entrada al estado recurrente, manteniendo la dualidad entre forma paralela (training) y serial (inferencia).",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 694,
+   "fin_s": 846
+  },
+  {
+   "inicio": "14:06",
+   "tema": "Gated delta net y arquitecturas híbridas",
+   "detalle": "Gated delta net suma un segundo gate y una proyección que borra la key actual; se muestran modelos híbridos como Qwen 3.5 y estudios sobre la proporción de capas lineales.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 846,
+   "fin_s": 1255
+  },
+  {
+   "inicio": "20:55",
+   "tema": "Preguntas sobre linear attention y recurrencias",
+   "detalle": "Se aclara dónde está la pérdida (al quitar el softmax) y para qué sirve el término residual en Mamba-2.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1255,
+   "fin_s": 1361
+  },
+  {
+   "inicio": "22:41",
+   "tema": "Sparse attention con indexer (DSA)",
+   "detalle": "DeepSeek usa un lightning indexer que selecciona top-k tokens y hace attention completa solo sobre ese subconjunto, agregado en la etapa de extensión a contexto largo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1361,
+   "fin_s": 1646
+  },
+  {
+   "inicio": "27:26",
+   "tema": "Preguntas: costo del indexer, FP4 y trade-offs de SSMs",
+   "detalle": "Se discuten el costo cuadrático liviano del indexer, la precisión baja en attention y la limitación de expresividad por el estado finito.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1646,
+   "fin_s": 2050
+  },
+  {
+   "inicio": "34:10",
+   "tema": "Qué es mixture of experts y por qué importa",
+   "detalle": "Un MoE reemplaza el MLP por varios experts activando solo algunos, sumando parámetros sin sumar flops, con mejores resultados a igual compute y una nueva dimensión de paralelismo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2050,
+   "fin_s": 2428
+  },
+  {
+   "inicio": "40:28",
+   "tema": "MoEs en la práctica y dificultades",
+   "detalle": "Se repasa el panorama de modelos MoE abiertos (Qwen, DeepSeek, etc.), el routing a nivel token y por qué cuestan tanto en infraestructura y entrenamiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2428,
+   "fin_s": 2838
+  },
+  {
+   "inicio": "47:18",
+   "tema": "Diseño de routers y top-k",
+   "detalle": "Se comparan token choice, expert choice, hashing, RL y linear assignment; el estándar es top-k token choice con producto interno.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2838,
+   "fin_s": 3244
+  },
+  {
+   "inicio": "54:04",
+   "tema": "Shared experts y fine-grained experts",
+   "detalle": "DeepSeekMoE introduce experts más chicos y algunos compartidos siempre activos, con ablaciones que muestran mejoras.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3244,
+   "fin_s": 3498
+  },
+  {
+   "inicio": "58:18",
+   "tema": "Entrenar MoEs y load balancing",
+   "detalle": "Se descartan RL y perturbaciones estocásticas frente a heurísticas: una auxiliary loss de balanceo evita el colapso de experts, con ablaciones de OlMoE.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3498,
+   "fin_s": 4290
+  },
+  {
+   "inicio": "1:11:30",
+   "tema": "Sistemas: expert parallelism y comunicación",
+   "detalle": "Se explica el paralelismo de experts, el uso de sparse matmul, la proyección a menor dimensión para reducir comunicación y el problema de tokens descartados.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4290,
+   "fin_s": 4608
+  },
+  {
+   "inicio": "1:16:48",
+   "tema": "Estabilidad, fine-tuning y upcycling",
+   "detalle": "Softmax del router con float32 y z-loss, overfitting al hacer fine-tuning de MoEs, y upcycling de modelos densos a MoE.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4608,
+   "fin_s": 4915
+  },
+  {
+   "inicio": "1:21:55",
+   "tema": "Evolución de DeepSeekMoE v1, v2 y v3",
+   "detalle": "Se recorre cómo evolucionó el diseño, con balanceo por dispositivo, balanceo sin aux-loss, multihead latent attention, multitoken prediction y cierre de la clase.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4915,
+   "fin_s": 5181
+  }
+ ],
+ "modelo": "sonnet"
+}

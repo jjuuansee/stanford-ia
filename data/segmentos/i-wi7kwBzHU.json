@@ -1,0 +1,122 @@
+{
+ "resumen": "Jascha Sohl-Dickstein presenta los learned optimizers, optimizadores cuyas reglas de actualización se aprenden con meta-learning en lugar de diseñarse a mano. Explica por qué creen que van a reemplazar a los métodos tradicionales, qué desafíos técnicos todavía los frenan (generalización, inestabilidad, costo de entrenamiento) y muestra qué ya logran, con una demo en CoLab.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Sistemas, GPUs y eficiencia",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "learned optimizers",
+  "meta-learning",
+  "outer loop e inner loop",
+  "RNN por parámetro como optimizador",
+  "generalización entre tareas y escalas",
+  "análisis con sistemas dinámicos",
+  "edge of stability",
+  "Evolution Strategies",
+  "Persistent Evolution Strategies (PES)",
+  "sesgo de partial unrolls",
+  "aprendizaje no supervisado con reglas meta-aprendidas",
+  "JAX y vectorización"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: reemplazar optimizadores diseñados a mano",
+   "detalle": "El expositor compara la historia del deep learning, donde los features aprendidos superaron a los diseñados a mano, con la idea de aprender también los optimizadores, las loss functions y las arquitecturas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Qué es un learned optimizer",
+   "detalle": "Se define el optimizador como una función aprendida u con parámetros theta, entrenada en un outer loop mientras el inner loop optimiza el modelo objetivo, y se muestra una arquitectura típica tipo RNN por parámetro.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 351,
+   "fin_s": 790
+  },
+  {
+   "inicio": "13:10",
+   "tema": "Generalización a nuevas tareas de optimización",
+   "detalle": "Se muestra que entrenar sobre más de mil tareas mejora la generalización, pero que generalizar de problemas chicos a escalas grandes como GPT-3 sigue siendo un problema abierto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 790,
+   "fin_s": 1213
+  },
+  {
+   "inicio": "20:13",
+   "tema": "Interpretar qué aprende el optimizador aprendido",
+   "detalle": "Usando herramientas de sistemas dinámicos sobre un GRU por parámetro, se encuentra que el optimizador aprende learning rate adaptativo y gradient clipping, ajustados a cada tarea.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1213,
+   "fin_s": 1633
+  },
+  {
+   "inicio": "27:13",
+   "tema": "Decisiones de arquitectura y costo de overhead",
+   "detalle": "Se discuten las invariancias de escala de gradientes y parámetros, la normalización de las entradas y el trade-off entre más features y más overhead computacional, con arquitecturas jerárquicas como solución parcial.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1633,
+   "fin_s": 1950
+  },
+  {
+   "inicio": "32:30",
+   "tema": "Inestabilidad caótica del outer-training",
+   "detalle": "Se muestra con ejemplos que pequeños cambios en el learning rate de Adam generan trayectorias muy distintas, y que el óptimo suele caer en el borde de la divergencia, lo que vuelve caótico el meta-loss landscape.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1950,
+   "fin_s": 2608
+  },
+  {
+   "inicio": "43:28",
+   "tema": "Suavizar la landscape con Evolution Strategies",
+   "detalle": "Se propone convolucionar el meta-loss con una gaussiana usando variational optimization, comparando el estimador de Evolution Strategies con el de reparameterización, que es mucho más ruidoso cuando la landscape es caótica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2608,
+   "fin_s": 3128
+  },
+  {
+   "inicio": "52:08",
+   "tema": "Costo del meta-entrenamiento y partial unrolls",
+   "detalle": "Se explica que entrenar un optimizador multiplica el costo, que los partial unrolls introducen sesgo hacia learning rates chicos, y se presenta Persistent ES como una forma de corregir ese sesgo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3128,
+   "fin_s": 3648
+  },
+  {
+   "inicio": "60:48",
+   "tema": "Qué logran hoy los learned optimizers",
+   "detalle": "Se comparan con Adam bien ajustado en tareas específicas, se muestra que optimizar validation loss mejora la generalización y que el método gana con poco presupuesto de hiperparámetros pero pierde con mucho.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3648,
+   "fin_s": 4152
+  },
+  {
+   "inicio": "69:12",
+   "tema": "Aprendizaje no supervisado con reglas meta-aprendidas",
+   "detalle": "Se meta-entrena una regla de actualización no supervisada cuyas representaciones resultan útiles para tareas posteriores, y se muestra que aprende cosas como plantillas de dígitos o bordes orientados.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4152,
+   "fin_s": 4374
+  },
+  {
+   "inicio": "72:54",
+   "tema": "Demo en CoLab: entrenar un learned optimizer",
+   "detalle": "Se entrena en una sola TPU core un optimizador con la librería en JAX que se está abriendo, se compara contra Adam con grid search y se prueba su generalización a una red más grande.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4374,
+   "fin_s": 4823
+  },
+  {
+   "inicio": "80:23",
+   "tema": "Conclusiones y problemas abiertos",
+   "detalle": "Se resumen los problemas abiertos (distribución de entrenamiento, interpretabilidad, inductive biases, landscapes caóticas, costo, sesgo de unrolls y escalado), los logros actuales y el anuncio de la librería open-source.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4823,
+   "fin_s": 4915
+  }
+ ],
+ "modelo": "haiku"
+}

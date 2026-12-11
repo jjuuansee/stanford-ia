@@ -1,0 +1,146 @@
+{
+ "resumen": "La clase explica el problema del vanishing gradient en las RNN: por qué los gradientes se achican al propagarse hacia atrás y por qué eso impide aprender dependencias de largo alcance, como la concordancia sintáctica. A partir de ahí presenta soluciones como el gradient clipping, las compuertas de LSTM y GRU, las skip connections, y termina con RNN bidireccionales y multicapa.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Optimización y entrenamiento",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "Vanishing gradient",
+  "Exploding gradient",
+  "Regla de la cadena en RNN",
+  "Norma de la matriz de pesos Wh",
+  "Gradient clipping",
+  "LSTM y cell state",
+  "Compuertas forget, input y output",
+  "GRU y update gate",
+  "Recencia sintáctica vs. secuencial",
+  "Skip connections y residual connections",
+  "RNN bidireccional",
+  "RNN multicapa (stacked RNN)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios del curso y plan de la clase",
+   "detalle": "Se presentan los anuncios sobre el assignment 4 (NMT en Azure), los proyectos finales y el esquema general de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Gradientes que se achican al propagarse hacia atrás",
+   "detalle": "Se usa la regla de la cadena sobre una RNN de cuatro pasos para mostrar cómo el producto de gradientes intermedios puede volverse muy pequeño.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 290,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Rol de la matriz de pesos Wh en el gradiente",
+   "detalle": "Se analiza cómo Wh elevada a la cantidad de pasos y las normas de las matrices controlan el encogimiento exponencial del gradiente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 480,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Por qué el vanishing gradient es un problema",
+   "detalle": "Se explica que la señal de las dependencias lejanas queda opacada por la de los pasos cercanos, y que no se puede distinguir si no hay relación o si el modelo no la captura.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 668,
+   "fin_s": 985
+  },
+  {
+   "inicio": "16:25",
+   "tema": "Ejemplos de dependencias largas en modelado de lenguaje",
+   "detalle": "Se ilustra con el caso de 'tickets' y con la concordancia 'the writer of the books is', mostrando el conflicto entre recencia sintáctica y secuencial.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 985,
+   "fin_s": 1234
+  },
+  {
+   "inicio": "20:34",
+   "tema": "Exploding gradients y gradient clipping",
+   "detalle": "Se explica por qué gradientes enormes generan actualizaciones de SGD desastrosas (NaNs) y cómo el clipping reescala la norma del gradiente sin cambiar su dirección.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1234,
+   "fin_s": 1774
+  },
+  {
+   "inicio": "29:34",
+   "tema": "Motivación del LSTM y sus compuertas",
+   "detalle": "Se propone una memoria separada (cell state) que se lee, escribe y borra mediante compuertas dinámicas entre 0 y 1.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1774,
+   "fin_s": 2002
+  },
+  {
+   "inicio": "33:22",
+   "tema": "Ecuaciones del LSTM y diagrama paso a paso",
+   "detalle": "Se recorren las ecuaciones de forget, input y output gate, la actualización del cell state y el diagrama de Chris Olah de un timestep.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2002,
+   "fin_s": 2441
+  },
+  {
+   "inicio": "40:41",
+   "tema": "Cómo el LSTM mitiga el vanishing gradient",
+   "detalle": "Se explica que con la compuerta de olvido en 'recordar' el cell state funciona como una conexión de atajo que preserva información y gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2441,
+   "fin_s": 2664
+  },
+  {
+   "inicio": "44:24",
+   "tema": "LSTM en la práctica y auge de los transformers",
+   "detalle": "Se muestran los logros de LSTM entre 2013 y 2015 y, usando los reportes de WMT 2016 y 2018, cómo los transformers reemplazaron a las RNN.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2664,
+   "fin_s": 2789
+  },
+  {
+   "inicio": "46:29",
+   "tema": "GRU como alternativa más simple al LSTM",
+   "detalle": "Se describen las compuertas update y reset, la combinación de olvido y escritura en una sola compuerta, y la comparación práctica con LSTM.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2789,
+   "fin_s": 3168
+  },
+  {
+   "inicio": "52:48",
+   "tema": "Vanishing gradient en redes profundas y skip connections",
+   "detalle": "Se muestra que el problema existe en feed-forward y CNN, y se presentan residual connections, DenseNet y highway connections como soluciones.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3168,
+   "fin_s": 3509
+  },
+  {
+   "inicio": "58:29",
+   "tema": "RNN bidireccionales y contexto izquierdo-derecho",
+   "detalle": "Se motiva con 'terribly exciting' para usar contexto a ambos lados, se describe la arquitectura forward-backward con concatenación y se aclara cuándo no aplica (modelado de lenguaje).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3509,
+   "fin_s": 4019
+  },
+  {
+   "inicio": "1:06:59",
+   "tema": "RNN multicapa o apiladas",
+   "detalle": "Se explica cómo apilar capas de RNN para obtener representaciones más complejas, con el orden de cómputo y las limitaciones de profundidad por la secuencialidad.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4019,
+   "fin_s": 4331
+  },
+  {
+   "inicio": "1:12:11",
+   "tema": "Recomendaciones prácticas para los proyectos",
+   "detalle": "Se resumen los consejos: preferir LSTM o GRU, hacer clipping de gradientes, usar bidireccionalidad cuando sea posible y considerar skip connections en RNN profundas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4331,
+   "fin_s": 4403
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

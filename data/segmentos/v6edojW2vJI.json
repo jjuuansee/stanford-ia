@@ -1,0 +1,154 @@
+{
+ "resumen": "Anthony Corso, de Stanford y Terra AI, presenta cómo usar adaptive stress testing para encontrar las fallas más probables de sistemas autónomos, con ejemplos en aviación, conducción y un sistema de taxi aéreo. Luego aplica las mismas ideas de optimización y modelos generativos a la gestión del subsuelo, en particular al almacenamiento geológico de CO2 y la búsqueda de recursos para la transición energética.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Aprendizaje por refuerzo y control",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "adaptive stress testing",
+  "falsificación de sistemas",
+  "Monte Carlo tree search (MCTS)",
+  "aprendizaje por refuerzo como adversario",
+  "simulador de caja negra",
+  "métodos de orden cero vs. primer y segundo orden",
+  "responsabilidad y reglas de tránsito formalizadas",
+  "GANs para modelar tráfico",
+  "modelos de difusión para muestreo de fallas",
+  "verificación de redes neuronales pequeñas",
+  "POMDP para decisiones bajo incertidumbre",
+  "modelos sustitutos de simulaciones físicas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de falsificación con búsqueda en árboles",
+   "detalle": "Se recapitula la clase anterior sobre falsificación, con búsqueda heurística y MCTS como métodos para encontrar fallas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Falsificación como problema adversario con refuerzo",
+   "detalle": "Se plantea el testeo como un oponente que perturba el sistema y recibe recompensa al acercarlo a la falla, y se muestra cómo generalizar a muchos estados iniciales.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 36,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Adaptive stress testing y criterios para elegir método",
+   "detalle": "Se define adaptive stress testing como la búsqueda de fallas más probables y se discute cómo elegir método según la rareza de las fallas y el tipo de simulador.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 387,
+   "fin_s": 730
+  },
+  {
+   "inicio": "12:10",
+   "tema": "Presentación del invitado y agenda de la charla",
+   "detalle": "Se presenta la trayectoria de Anthony Corso en Stanford y Terra AI y se explica la estructura de la charla en dos partes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 730,
+   "fin_s": 977
+  },
+  {
+   "inicio": "16:17",
+   "tema": "Motivación: autonomía segura y límites de simulación",
+   "detalle": "Se analizan los beneficios de la autonomía en aviación y tránsito, casos como el accidente de Uber y Tesla, y el costo de validar tasas de falla de 10^-9 con simulaciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 977,
+   "fin_s": 1230
+  },
+  {
+   "inicio": "20:30",
+   "tema": "AST en aviación con MCTS sobre semillas",
+   "detalle": "Se explica el primer trabajo de AST sobre el sistema de evasión de colisiones ACAS X, donde MCTS busca semillas que producen colisiones entre aviones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1230,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Definir el objetivo de falla: caso peatón y responsabilidad",
+   "detalle": "Se muestra que una función de recompensa mal definida encuentra fallas irrelevantes, y se propone usar Responsibility-Sensitive Safety para enfocar la búsqueda en la culpa del vehículo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1574,
+   "fin_s": 1912
+  },
+  {
+   "inicio": "31:52",
+   "tema": "Sesgo del ruido del sensor y escalado de escenarios",
+   "detalle": "Se interpreta que la falla aparece cuando el ruido del sensor tiene sesgo, sin que eso implique un modelo real de ruido, y se discute cómo generar escenarios a escala.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1912,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Modelado del entorno con datos y GANs",
+   "detalle": "Se describe la dificultad de simular comportamiento humano y sensores, y cómo las GANs aprendidas de datos de tráfico generan agentes realistas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2100,
+   "fin_s": 2382
+  },
+  {
+   "inicio": "39:42",
+   "tema": "TaxiNet: perturbaciones en imágenes y verificación",
+   "detalle": "Se analiza un sistema de taxi aéreo basado en una red neuronal pequeña, usando verificación para hallar el peor ruido por paso y MCTS para encontrar trayectorias que salen de la pista.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2382,
+   "fin_s": 2908
+  },
+  {
+   "inicio": "48:28",
+   "tema": "Cuándo parar la búsqueda y uso de resultados",
+   "detalle": "Se discute que no hay una condición clara de término para dar un sistema por seguro y que los resultados pueden usarse como especificaciones o datos de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2908,
+   "fin_s": 3127
+  },
+  {
+   "inicio": "52:07",
+   "tema": "DIFFS: muestreo de fallas con modelos de difusión",
+   "detalle": "Se presenta un método iterativo que entrena un modelo de difusión condicionado al riesgo para generar perturbaciones cada vez más cercanas a las fallas, con resultados en péndulo invertido y F-16.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3127,
+   "fin_s": 3565
+  },
+  {
+   "inicio": "59:25",
+   "tema": "Seguridad holística y reutilización de resultados entre versiones",
+   "detalle": "Se plantea que AST es una pieza de un proceso completo de seguridad y que sus resultados pueden servir como warm start cuando el sistema cambia.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3565,
+   "fin_s": 3719
+  },
+  {
+   "inicio": "1:01:59",
+   "tema": "Subsuelo, minerales y almacenamiento de CO2 como POMDP",
+   "detalle": "Se explica por qué el subsuelo es un recurso clave para la transición energética y cómo se modela el almacenamiento de CO2 como POMDP con modelos sustitutos de simulaciones físicas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3719,
+   "fin_s": 4196
+  },
+  {
+   "inicio": "1:09:56",
+   "tema": "Riesgos: sismicidad inducida y fugas de CO2",
+   "detalle": "Se describen los riesgos de activar fallas geológicas por geotermia y de fugas de CO2, con el caso del lago Nyos como ejemplo extremo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4196,
+   "fin_s": 4382
+  },
+  {
+   "inicio": "1:13:02",
+   "tema": "Discusión sobre evaluación de seguridad y cierre",
+   "detalle": "Se pide a la audiencia ideas para evaluar la seguridad en estos problemas geológicos y se cierra con la oferta de pasantías de verano.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4382,
+   "fin_s": 4561
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

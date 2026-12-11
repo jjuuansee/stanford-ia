@@ -1,0 +1,203 @@
+{
+ "resumen": "La charla presenta los Neural Radiance Fields (Nerfs) como una representación neuronal del entorno 3D que almacena geometría e iluminación en los pesos de una red, y muestra cómo usarla para planificar trayectorias seguras, estimar el estado de un drone y entrenar modelos en línea. También explica extensiones con embeddings de lenguaje (LERF) y el uso de un LLM para inferir affordances en tareas de robótica.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Visión por computadora y CNNs",
+  "Probabilidad, estadística y matemática",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "Neural Radiance Fields (Nerf)",
+  "Volume rendering y ray tracing",
+  "Densidad volumétrica y radiancia",
+  "Representaciones 3D: mallas, nubes de puntos, voxel grids",
+  "Poisson point process",
+  "Probabilidad de colisión",
+  "Mapa PURR (probabilistically unsafe robot region)",
+  "Estimación de estado por fotometría",
+  "MPC con replanificación",
+  "Online Nerf training (Nerf Bridge, SLAM)",
+  "LERF y embeddings CLIP",
+  "Planificación informativa con entropía",
+  "LLM para affordances"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del laboratorio y enfoque en Nerfs",
+   "detalle": "El expositor introduce su laboratorio y explica que el foco actual es integrar Nerfs y representaciones neuronales 3D en la pila de autonomía robótica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 41
+  },
+  {
+   "inicio": "00:41",
+   "tema": "Qué es un Nerf y ejemplo con Old Union",
+   "detalle": "Se define el término Nerf en sentido amplio y se muestra un modelo entrenado con fotos de iPhone de un patio del campus, que permite navegar la escena como en un videojuego.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 41,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Ventajas de guardar geometría e iluminación en una red",
+   "detalle": "Se argumenta que una representación neuronal permite predecir vistas, razonar sobre estructura 3D, cerrar lazos de control y sumar semántica, algo difícil con los enfoques clásicos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 137,
+   "fin_s": 202
+  },
+  {
+   "inicio": "03:22",
+   "tema": "Limitaciones de mallas, nubes de puntos y voxel grids",
+   "detalle": "Se repasan las representaciones usadas en gráficos y robótica, sus problemas para incorporar incertidumbre, color e información de luz, y su tendencia a sobreaproximar la geometría.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 202,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Cómo funciona un Nerf: red, densidad y ray tracing",
+   "detalle": "Una red pequeña mapea punto 3D y dirección de vista a densidad y color, y el volume rendering combina muestras a lo largo de cada rayo para generar píxeles y profundidad.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 356,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Fidelidad geométrica y sensores sintéticos",
+   "detalle": "Se muestra que el Nerf no solo produce imágenes realistas sino también mapas de profundidad y nubes de puntos de alta fidelidad, útiles para robótica.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 575,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Trabajos relacionados: iNeRF, iMAP y dense descriptors",
+   "detalle": "Se mencionan trabajos de otros laboratorios: localización de cámaras con iNeRF, SLAM con iMAP y el uso de Nerfs para generar datos de entrenamiento de descriptores densos en manipulación.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 667,
+   "fin_s": 792
+  },
+  {
+   "inicio": "13:12",
+   "tema": "Planificación segura en Nerf: el problema de la densidad",
+   "detalle": "Se explica que el Nerf no separa claramente espacio libre y ocupado, y que la densidad es difusa y ruidosa según la calidad de los datos de entrenamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 792,
+   "fin_s": 948
+  },
+  {
+   "inicio": "15:48",
+   "tema": "Probabilidad de colisión modelada como Poisson point process",
+   "detalle": "Se propone interpretar la densidad del Nerf como la intensidad de un Poisson point process, lo que permite calcular probabilidades de colisión calibradas para un volumen del robot.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 948,
+   "fin_s": 1237
+  },
+  {
+   "inicio": "20:37",
+   "tema": "Justificación teórica: rendering y moment matching",
+   "detalle": "Se argumenta que las ecuaciones de rendering coinciden con el valor esperado del color bajo ese proceso, y que el entrenamiento del Nerf puede verse como moment matching.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1237,
+   "fin_s": 1304
+  },
+  {
+   "inicio": "21:44",
+   "tema": "Trayectorias con restricción de colisión: mapa PURR",
+   "detalle": "Se construye un grid de ocupación binario a partir de la integral de la densidad, se expande con la geometría del robot en un mapa PURR y se planifica dentro del espacio libre.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1304,
+   "fin_s": 1616
+  },
+  {
+   "inicio": "26:56",
+   "tema": "Planificación con A* y ajuste de splines polinomiales",
+   "detalle": "Se obtiene un camino base con A*, se llenan prismas rectangulares en el espacio libre y se optimiza una spline polinomial que minimiza costo de control y longitud.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1616,
+   "fin_s": 1648
+  },
+  {
+   "inicio": "27:28",
+   "tema": "Estimación de estado con fotometría y filtro gaussiano",
+   "detalle": "El robot compara la imagen real con una imagen sintetizada desde la pose esperada, optimiza la pose con backpropagation y estima el estado completo de 12 dimensiones dentro de un filtro tipo gaussiano.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1648,
+   "fin_s": 1869
+  },
+  {
+   "inicio": "31:09",
+   "tema": "Resultados del estimador y control en lazo cerrado",
+   "detalle": "Se comparan errores de rotación, traslación y velocidad frente a iNeRF y se muestra que, con replanificación en MPC, el drone tolera errores de modelo y ráfagas de viento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1869,
+   "fin_s": 1932
+  },
+  {
+   "inicio": "32:12",
+   "tema": "Demo con drone usando OptiTrack",
+   "detalle": "Se muestra la ejecución de una trayectoria pre-planificada sobre un Nerf capturado offline, con retroalimentación de un sistema de motion capture, y se anuncia el trabajo para usar estimación onboard.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1932,
+   "fin_s": 1965
+  },
+  {
+   "inicio": "32:45",
+   "tema": "Entrenamiento de Nerfs en línea: Nerf Bridge",
+   "detalle": "Se reemplaza COLMAP por SLAM (ORB-SLAM3) para obtener poses en tiempo real y se rediseña el data loader como cola para entrenar el Nerf mientras el drone vuela.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1965,
+   "fin_s": 2186
+  },
+  {
+   "inicio": "36:26",
+   "tema": "Aplicaciones: respuesta a desastres y demo exterior",
+   "detalle": "Se plantea que los rescatistas pueden explorar virtualmente el Nerf construido por drones, y se muestra una demostración al aire libre en un centro de conferencias junto a un lago.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2186,
+   "fin_s": 2217
+  },
+  {
+   "inicio": "36:57",
+   "tema": "LERF: campos de radiancia con embeddings CLIP",
+   "detalle": "Se describe cómo destilar embeddings de CLIP en un Nerf para consultar en lenguaje natural regiones 3D, con ejemplos de búsqueda de objetos como un elefante de juguete.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2217,
+   "fin_s": 2404
+  },
+  {
+   "inicio": "40:04",
+   "tema": "Planificación informativa guiada por consultas abiertas",
+   "detalle": "Se propone elegir puntos de vista que maximicen la entropía de ocupación y relevancia respecto del prompt del usuario, y evaluar trayectorias aleatorias con costo de seguridad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2404,
+   "fin_s": 2716
+  },
+  {
+   "inicio": "45:16",
+   "tema": "Lurf Bridge: entrenamiento online de LERF como trabajo futuro",
+   "detalle": "Se plantea extender Nerf Bridge para entrenar LERF en tiempo real, reconociendo que todavía es trabajo en curso con desafíos técnicos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2716,
+   "fin_s": 2748
+  },
+  {
+   "inicio": "45:48",
+   "tema": "LLM como sentido común para inferir affordances",
+   "detalle": "Un LLM reformula la instrucción 'aterrizar en la mesa' como 'aterrizar en un espacio despejado', y el sistema consulta el LERF por esa affordance, con una demo de drone aterrizando en la zona libre.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2748,
+   "fin_s": 2934
+  },
+  {
+   "inicio": "48:54",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "El expositor resume que se excedió del tiempo, menciona posibles trabajos futuros con reactividad a cambios reales y agradece a colaboradores y estudiantes antes de abrir preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2934,
+   "fin_s": 2969
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

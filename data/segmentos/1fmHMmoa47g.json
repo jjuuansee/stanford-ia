@@ -1,0 +1,70 @@
+{
+ "resumen": "La clase presenta las curvas ROC (receiver operator characteristic) como forma de resumir el desempeño de un clasificador binario según el umbral de probabilidad. Se muestra cómo generarlas con ROCCurveDisplay.from_estimator de scikit-learn sobre un SVM ajustado, y cómo comparar la curva y el AUC en datos de entrenamiento y de prueba.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Curva ROC",
+  "Umbral de probabilidad",
+  "Tasa de verdaderos positivos (TPR)",
+  "Tasa de falsos positivos (FPR)",
+  "AUC (área bajo la curva)",
+  "Clasificación binaria",
+  "ROCCurveDisplay.from_estimator",
+  "Support vector machine (SVM)",
+  "Evaluación en train vs test",
+  "Parámetro axis para superponer gráficos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a las curvas ROC y sus umbrales",
+   "detalle": "Se explica que la curva ROC resume la accuracy de un clasificador que predice probabilidades al variar el umbral, y que es útil sobre todo en problemas binarios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Uso de ROCCurveDisplay.from_estimator",
+   "detalle": "Se presenta la función de scikit-learn que recibe un estimador y barre el umbral para trazar la curva a partir de sus probabilidades.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 31,
+   "fin_s": 91
+  },
+  {
+   "inicio": "01:31",
+   "tema": "Lectura de la curva ROC y del AUC",
+   "detalle": "Se interpreta el eje de TPR contra FPR, por qué una buena curva está arriba a la izquierda, y el AUC (cerca de 99% en train, con 50% como azar).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 91,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Planteo de comparación entre train y test",
+   "detalle": "Se aclara que el foco está en la diferencia entre entrenamiento y prueba, y se ajusta una nueva SVM flexible sobre los datos de entrenamiento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 155,
+   "fin_s": 217
+  },
+  {
+   "inicio": "03:37",
+   "tema": "Superponer curvas de train y test con axis",
+   "detalle": "Se muestra cómo usar el argumento axis para dibujar la curva de test sobre el mismo gráfico, y cómo esa idea se repite en funciones de scikit-learn y Pandas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 217,
+   "fin_s": 248
+  },
+  {
+   "inicio": "04:08",
+   "tema": "Resultados del SVM ajustado en train y test",
+   "detalle": "Se compara la curva roja (train) con la azul (test): el test rinde algo peor, con un AUC de alrededor de 90%, y se cierra la clase anunciando el ejercicio offline de SVM multiclase del lab.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 248,
+   "fin_s": 285
+  }
+ ],
+ "modelo": "haiku"
+}

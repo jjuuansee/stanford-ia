@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase 4 del curso CME295 sobre cómo se entrenan los LLMs. Cubre el preentrenamiento (datos, FLOPs, scaling laws y Chinchilla), las técnicas para entrenar a escala (data/model parallelism, ZeRO, flash attention, quantization y mixed precision), el supervised fine-tuning / instruction tuning, la evaluación de modelos y LoRA/QLoRA para fine-tuning eficiente.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Sistemas, GPUs y eficiencia",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "transfer learning",
+  "pre-training",
+  "FLOPs vs FLOPS",
+  "scaling laws / Chinchilla",
+  "data parallelism y ZeRO",
+  "flash attention (tiling)",
+  "mixed precision training",
+  "SFT / instruction tuning",
+  "benchmarks y Chatbot Arena",
+  "LoRA",
+  "QLoRA / NF4"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del midterm y final",
+   "detalle": "Se explican fecha, formato, temas y reglas del midterm del 24 de octubre y del final del 10 de diciembre.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Repaso: mixture of experts y decoding",
+   "detalle": "Recap de la clase anterior: MoE denso y sparse, greedy decoding, beam search, sampling, temperature y KV cache.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 256,
+   "fin_s": 420
+  },
+  {
+   "inicio": "07:00",
+   "tema": "Transfer learning y paradigma pre-training + tuning",
+   "detalle": "Se pasa de entrenar un modelo por tarea a preentrenar un LLM y luego adaptarlo a tareas específicas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 420,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Pre-training: datos, tokens y FLOPs",
+   "detalle": "Qué es el preentrenamiento con next token prediction, qué datasets se usan (Common Crawl, código) y las notaciones FLOPs y FLOPS.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 642,
+   "fin_s": 1000
+  },
+  {
+   "inicio": "16:40",
+   "tema": "Scaling laws y ley de Chinchilla",
+   "detalle": "Cómo mejora el desempeño con más compute, datos y parámetros, y la relación óptima de ~20 tokens por parámetro.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1000,
+   "fin_s": 1323
+  },
+  {
+   "inicio": "22:03",
+   "tema": "Desafíos del pre-training y knowledge cutoff",
+   "detalle": "Costos enormes, impacto ambiental, fecha de corte del conocimiento, dificultad de editar conocimiento y riesgo de plagio.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1323,
+   "fin_s": 1485
+  },
+  {
+   "inicio": "24:45",
+   "tema": "Memoria en GPU y data parallelism con ZeRO",
+   "detalle": "Qué se guarda en memoria al entrenar (activations, gradientes, estados de Adam) y cómo data parallelism y ZeRO reparten la carga entre GPUs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1485,
+   "fin_s": 2125
+  },
+  {
+   "inicio": "35:25",
+   "tema": "Model parallelism: expert, tensor y pipeline",
+   "detalle": "Se resumen las variantes de model parallelism que dividen el cómputo dentro de un mismo batch.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2125,
+   "fin_s": 2282
+  },
+  {
+   "inicio": "38:02",
+   "tema": "Flash attention: HBM, SRAM y tiling",
+   "detalle": "Se aprovecha la jerarquía de memoria de la GPU para calcular attention exacto con menos lecturas/escrituras, usando tiling y recomputation.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2282,
+   "fin_s": 3148
+  },
+  {
+   "inicio": "52:28",
+   "tema": "Quantization y mixed precision training",
+   "detalle": "Representaciones de punto flotante (FP32, FP16, BF16) y cómo entrenar en baja precisión manteniendo los pesos en alta precisión.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3148,
+   "fin_s": 3739
+  },
+  {
+   "inicio": "1:02:19",
+   "tema": "Por qué hace falta fine-tuning (SFT)",
+   "detalle": "Un modelo preentrenado solo predice el siguiente token; se introduce supervised fine-tuning y su función de pérdida sobre la salida.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3739,
+   "fin_s": 4148
+  },
+  {
+   "inicio": "1:09:08",
+   "tema": "Instruction tuning: datos y tamaños",
+   "detalle": "Composición de la mezcla de datos de SFT (tareas, diálogos, seguridad, datos sintéticos), órdenes de magnitud y ejemplo del teddy bear ya alineado.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4148,
+   "fin_s": 4785
+  },
+  {
+   "inicio": "1:19:45",
+   "tema": "Desafíos de SFT: calidad y distribución",
+   "detalle": "Costo de datos de alta calidad, generalización fuera de distribución y efecto de la temperature en la variabilidad.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4785,
+   "fin_s": 5171
+  },
+  {
+   "inicio": "1:26:11",
+   "tema": "Evaluación: benchmarks y Chatbot Arena",
+   "detalle": "Benchmarks como MMLU y GSM8K, entrenar en la test task, y limitaciones de Chatbot Arena y las preferencias de usuario; alineación y mid training.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5171,
+   "fin_s": 5872
+  },
+  {
+   "inicio": "1:37:52",
+   "tema": "LoRA: fine-tuning de bajo rango",
+   "detalle": "Se congelan los pesos W0 y se entrenan matrices de bajo rango B y A; dónde aplicarlas, learning rate y batch size.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5872,
+   "fin_s": 6294
+  },
+  {
+   "inicio": "1:44:54",
+   "tema": "QLoRA y cuantización NF4",
+   "detalle": "Se cuantizan los pesos congelados en formato NF4 con double quantization, manteniendo A y B en BF16 para ahorrar VRAM.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6294,
+   "fin_s": 6447
+  }
+ ],
+ "modelo": "sonnet"
+}

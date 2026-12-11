@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase retoma los modelos de difusión y los interpreta como un VAE jerárquico con encoder fijo, donde el encoder agrega ruido gaussiano y el decoder se aprende estimando el score. Después muestra cómo el proceso se convierte en una SDE y luego en una ODE determinista, lo que permite calcular likelihoods exactas como en un flujo normalizante.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "score function",
+  "denoising score matching",
+  "Langevin dynamics",
+  "annealed Langevin dynamics",
+  "VAE jerárquico",
+  "ELBO",
+  "proceso de difusión gaussiano",
+  "marginales gaussianas en forma cerrada",
+  "DDPM",
+  "SDE inversa",
+  "Euler-Maruyama y predictor-corrector",
+  "DDIM y ODE determinista",
+  "flujo normalizante y likelihood exacta"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y repaso de score-based models",
+   "detalle": "Se presentan los temas de la clase y se recuerda cómo modelar una distribución con el score y estimarlo con score matching.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Denoising score matching y annealed Langevin dynamics",
+   "detalle": "Se explica por qué estimar el score de datos con ruido gaussiano es más eficiente, y cómo usar varios niveles de ruido para generar muestras con Langevin.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 190,
+   "fin_s": 567
+  },
+  {
+   "inicio": "09:27",
+   "tema": "Proceso de ruido como encoder de un VAE",
+   "detalle": "Se interpreta el paso de datos a ruido como un encoder fijo de un VAE jerárquico, donde cada paso agrega un poco de ruido gaussiano.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 567,
+   "fin_s": 1019
+  },
+  {
+   "inicio": "16:59",
+   "tema": "Marginales gaussianas y analogía con difusión física",
+   "detalle": "Se muestra que las marginales se calculan en forma cerrada, lo que permite simular saltos directos, y se explica por qué se llama difusión.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1019,
+   "fin_s": 1335
+  },
+  {
+   "inicio": "22:15",
+   "tema": "Invertir el proceso con un decoder variacional",
+   "detalle": "Se plantea generar desde ruido puro usando un prior gaussiano y conditionals aprendidos por una red neuronal, ya que la inversa real es desconocida.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1335,
+   "fin_s": 1749
+  },
+  {
+   "inicio": "29:09",
+   "tema": "Analogía con VAE jerárquico y encoder fijo",
+   "detalle": "Se compara el modelo de difusión con un VAE jerárquico, notando que aquí el encoder no se aprende y solo se agrega ruido.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1749,
+   "fin_s": 2192
+  },
+  {
+   "inicio": "36:32",
+   "tema": "ELBO de la difusión y equivalencia con DDPM",
+   "detalle": "Se deriva el ELBO con encoder fijo y se muestra que, con una parametrización por predicción de ruido, su pérdida es equivalente a denoising score matching.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2192,
+   "fin_s": 2704
+  },
+  {
+   "inicio": "45:04",
+   "tema": "Pesos del ELBO y límites de generalización",
+   "detalle": "Se discuten los pesos lambda que en la práctica se fijan en 1, por qué no optimizan estrictamente el ELBO y que el modelo solo generaliza dentro de la distribución de entrenamiento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2704,
+   "fin_s": 2962
+  },
+  {
+   "inicio": "49:22",
+   "tema": "Entrenamiento con t aleatorio y modelo amortizado",
+   "detalle": "Se explica que en cada paso de entrenamiento se muestrea un t al azar y una sola red sirve para todos los niveles de ruido, lo que hace eficiente el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2962,
+   "fin_s": 3118
+  },
+  {
+   "inicio": "51:58",
+   "tema": "U-Net, noise schedules y encoders aprendidos",
+   "detalle": "Se describe la arquitectura U-Net usada para predecir ruido, las distintas elecciones de noise schedule y las dificultades de aprender el encoder.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3118,
+   "fin_s": 3315
+  },
+  {
+   "inicio": "55:15",
+   "tema": "Límite continuo: de pasos discretos a tiempo continuo",
+   "detalle": "Se toma el límite de infinitos pasos finos para pasar de la difusión discreta a un proceso continuo descrito por una SDE.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3315,
+   "fin_s": 3600
+  },
+  {
+   "inicio": "1:00:00",
+   "tema": "SDE inversa y estimación del score en continuo",
+   "detalle": "Se muestra que la SDE inversa depende solo del score, que se aproxima con una red que recibe x y t y se entrena con denoising score matching.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3600,
+   "fin_s": 3792
+  },
+  {
+   "inicio": "1:03:12",
+   "tema": "Resolver la SDE: Euler-Maruyama y predictor-corrector",
+   "detalle": "Se explica cómo discretizar numéricamente la SDE inversa, que DDPM corresponde a un predictor y que Langevin puede actuar como corrector.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3792,
+   "fin_s": 3983
+  },
+  {
+   "inicio": "1:06:23",
+   "tema": "DDIM: convertir la SDE en una ODE determinista",
+   "detalle": "Se presenta DDIM como una ODE con las mismas marginales que la SDE original, sin ruido en cada paso, lo que la vuelve más eficiente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3983,
+   "fin_s": 4108
+  },
+  {
+   "inicio": "1:08:28",
+   "tema": "Flujo normalizante y likelihoods exactas",
+   "detalle": "Se muestra que la ODE define un mapeo invertible, convirtiendo el modelo en un flujo que permite calcular la likelihood exacta con la fórmula de cambio de variables.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4108,
+   "fin_s": 4177
+  }
+ ],
+ "modelo": "haiku"
+}

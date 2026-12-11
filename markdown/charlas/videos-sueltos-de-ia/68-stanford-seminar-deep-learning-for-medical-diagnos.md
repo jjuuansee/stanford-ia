@@ -1,0 +1,39 @@
+# Stanford Seminar - Deep Learning for Medical Diagnoses
+
+**Videos sueltos de IA** · Clase 68 de 98 · 56 min · [Ver en YouTube](https://www.youtube.com/watch?v=nUk_P3G29tk)
+
+## Resumen
+
+Pranav Rajpurkar, de Stanford ML Group, presenta tres oportunidades para mejorar el diagnóstico médico con IA: el monitoreo continuo de ECG, la reducción de errores en la interpretación de radiografías y el apoyo a la toma de decisiones clínicas. Cada oportunidad se ilustra con un caso de investigación del laboratorio, con modelos de deep learning, comparaciones contra especialistas y discusión de sus límites.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Visión por computadora y CNNs](../../temas/vision-por-computadora-y-cnns.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Redes neuronales y backpropagation](../../temas/redes-neuronales-y-backpropagation.md)
+
+**Conceptos:** diagnóstico, pronóstico y tratamiento, feature engineering vs. deep learning, network engineering, monitoreo continuo con ECG, fibrilación auricular, conexiones residuales (ResNet), dropout, curva ROC, sensibilidad y especificidad, ground truth por comité de expertos, DenseNet y preentrenamiento en ImageNet, class activation maps, generalización entre poblaciones y fine-tuning
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=nUk_P3G29tk) | **Introducción y marco del diagnóstico clínico** | Se presentan las tres oportunidades de IA en salud y se define el modelo clínico en diagnóstico, pronóstico y tratamiento. |
+| [01:47](https://www.youtube.com/watch?v=nUk_P3G29tk&t=107s) | **Proceso diagnóstico tradicional y su versión con IA** | Se describe cómo es hoy el ciclo de diagnóstico con recolección de información y cómo podría cambiar con agentes de IA, alertas tempranas y pruebas personalizadas. |
+| [03:52](https://www.youtube.com/watch?v=nUk_P3G29tk&t=232s) | **Pruebas diagnósticas: patología, radiología y mobile health** | Se clasifican las pruebas diagnósticas en patología y radiología y se dan ejemplos de IA en citología, metástasis linfáticas, radiografías de tórax y monitoreo móvil. |
+| [06:27](https://www.youtube.com/watch?v=nUk_P3G29tk&t=387s) | **De feature engineering a network engineering** | Se explica por qué el deep learning eliminó la extracción manual de features y cómo ahora el cuello de botella pasó al diseño de arquitecturas y decisiones de entrenamiento. |
+| [10:04](https://www.youtube.com/watch?v=nUk_P3G29tk&t=604s) | **Monitoreo continuo y arritmias como fibrilación auricular** | Se muestra el impacto de la fibrilación auricular y de los dispositivos de monitoreo continuo para reducir morbilidad y mortalidad. |
+| [12:43](https://www.youtube.com/watch?v=nUk_P3G29tk&t=763s) | **ECG ambulatorio, dispositivos comerciales y preguntas** | Se describen los Holter y parches de ECG de larga duración, con el volumen de datos que genera, y se responde a preguntas sobre pruebas de esfuerzo y dispositivos comerciales. |
+| [15:19](https://www.youtube.com/watch?v=nUk_P3G29tk&t=919s) | **Desafíos de la interpretación automática de ECG** | Se explican la complejidad de la señal (12 derivaciones frente a una), la sutileza de las diferencias entre ritmos y la diferente gravedad clínica de cada arritmia. |
+| [18:24](https://www.youtube.com/watch?v=nUk_P3G29tk&t=1104s) | **Enfoques previos basados en wavelets y feature engineering** | Se revisan los métodos anteriores con transformadas wavelet, filtros y umbrales definidos a mano, específicos para cada ritmo. |
+| [19:27](https://www.youtube.com/watch?v=nUk_P3G29tk&t=1167s) | **CNN 1D profunda con conexiones residuales y dropout** | Se presenta una red convolucional 1D de 34 capas que procesa el ECG crudo, con conexiones residuales para mejorar la optimización y dropout para generalizar mejor. |
+| [22:05](https://www.youtube.com/watch?v=nUk_P3G29tk&t=1325s) | **Dataset de 29.000 pacientes y comité de cardiólogos** | Se describe el dataset de ECG anotados por expertos, 600 veces más grande que MIT-BIH, y el protocolo en el que un comité de cardiólogos fija el ground truth del test. |
+| [23:38](https://www.youtube.com/watch?v=nUk_P3G29tk&t=1418s) | **Evaluación con curva ROC, ground truth y tiempos** | Se interpreta la curva ROC frente a cardiólogos individuales y se discuten sensibilidad, especificidad, la validez del ground truth y el tiempo de cada evaluación. |
+| [29:21](https://www.youtube.com/watch?v=nUk_P3G29tk&t=1761s) | **Matriz de confusión y F1 por tipo de ritmo** | Se analizan los errores más comunes entre ritmos, como EAR frente a sinus, y se muestra que el modelo comete menos errores peligrosos que los expertos en F1. |
+| [30:57](https://www.youtube.com/watch?v=nUk_P3G29tk&t=1857s) | **Errores médicos: cifras, alcance y recepción de médicos** | Se citan estimaciones de muertes por error médico, se discute que los errores diagnósticos son solo una parte y se comenta cómo recibieron los médicos el ECG automatizado. |
+| [34:03](https://www.youtube.com/watch?v=nUk_P3G29tk&t=2043s) | **Discordancia radiológica y caso de neumonía no detectada** | Se presentan estudios de discordancia entre radiólogos y un caso real en el que una radiografía mal interpretada derivó en la muerte del paciente por neumonía. |
+| [36:39](https://www.youtube.com/watch?v=nUk_P3G29tk&t=2199s) | **Radiografías de tórax con DenseNet y preentrenamiento** | Se explica la tarea de clasificación multietiqueta de patologías en radiografías y se justifica el uso de DenseNet preentrenada en ImageNet. |
+| [39:16](https://www.youtube.com/watch?v=nUk_P3G29tk&t=2356s) | **Dataset NIH y resultados frente a radiólogos** | Se describe el dataset NIH de 100.000 imágenes con etiquetas extraídas de reportes, y se comparan los resultados del modelo con seis radiólogos en 14 patologías. |
+| [41:53](https://www.youtube.com/watch?v=nUk_P3G29tk&t=2513s) | **Class activation maps para explicar las decisiones** | Se muestran mapas de calor que indican en qué zonas de la radiografía se basa el modelo, como herramienta para evaluar si decide por las razones correctas. |
+| [42:58](https://www.youtube.com/watch?v=nUk_P3G29tk&t=2578s) | **Generalización global y demo de app móvil** | Se discute la brecha entre los datos de EE. UU. y el acceso global a radiología, y se muestra una demo en la que una foto de radiografía con el teléfono se procesa en la nube. |
+| [46:38](https://www.youtube.com/watch?v=nUk_P3G29tk&t=2798s) | **Soporte a decisiones clínicas y desafíos del CAD** | Se revisan los antecedentes de computer-aided detection y los riesgos de sobreconfianza del clínico, como que descarte decisiones correctas por consejos erróneos. |
+| [48:43](https://www.youtube.com/watch?v=nUk_P3G29tk&t=2923s) | **Resonancia de rodilla con modelos 2D por vista** | Se presenta un sistema que detecta roturas de ACL y meniscales combinando nueve CNN 2D (3 vistas por patología) con regresión logística, y se discute por qué no usar un modelo 3D. |
+| [53:23](https://www.youtube.com/watch?v=nUk_P3G29tk&t=3203s) | **Generalización externa a Croacia y fine-tuning** | Se muestra que el modelo entrenado en Stanford mantiene un AUC de 0.824 en otro hospital y país sin ajustes, y que con fine-tuning supera el mejor resultado publicado. |
+| [54:24](https://www.youtube.com/watch?v=nUk_P3G29tk&t=3264s) | **Radiólogos con y sin asistencia del modelo** | Se describe el experimento de doble lectura con y sin ayuda del modelo, que mejoró la especificidad en rotura de ACL y reduciría cirugías innecesarias. |
+| [55:59](https://www.youtube.com/watch?v=nUk_P3G29tk&t=3359s) | **Cierre, perspectivas y agradecimientos** | Se resume el potencial de la IA para transformar la experiencia del diagnóstico y se agradece a colaboradores del laboratorio y de la facultad de medicina. |

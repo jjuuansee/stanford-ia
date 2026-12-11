@@ -1,0 +1,155 @@
+{
+ "resumen": "La clase repasa conceptos de redes neuronales que aparecen en la assignment 2 (regularización, dropout, vectorización, inicialización y optimizadores) y después introduce los language models, desde los n-gramas hasta las redes neuronales de ventana fija. El tramo principal trata las recurrent neural networks: su arquitectura, el entrenamiento con teacher forcing y backpropagation through time, y ejemplos de generación de texto.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "language model",
+  "n-gramas",
+  "suposición de Markov",
+  "smoothing y backoff",
+  "ventana fija",
+  "recurrent neural network",
+  "estado oculto",
+  "teacher forcing",
+  "backpropagation through time",
+  "dropout",
+  "regularización L2",
+  "inicialización de pesos",
+  "Adam"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y temas a cubrir",
+   "detalle": "Se anuncia el recorrido: algunos conceptos de redes neuronales de la assignment 2, después language models y RNN, y al final sus problemas y los transformers para más adelante.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Perfil del alumnado de CS224N",
+   "detalle": "El docente muestra estadísticas de carreras y años de los inscriptos, con el grupo de grad students de computación como el más grande.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 70,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Escala de los modelos y historia del deep learning",
+   "detalle": "Se describe el tamaño de los modelos actuales, después se recorre la historia de las redes con capas ocultas y por qué las redes profundas tardaron tanto en funcionar.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 167,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Regularización y sobreajuste en redes modernas",
+   "detalle": "Se explica la regularización L2 y la visión clásica del overfitting, y se contrasta con el enfoque actual, donde las redes enormes pueden memorizar el entrenamiento y aun así generalizar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 455,
+   "fin_s": 803
+  },
+  {
+   "inicio": "13:23",
+   "tema": "Dropout como regularización",
+   "detalle": "Se presenta dropout como enmascarar entradas al azar durante el entrenamiento y se discuten sus interpretaciones: evitar la co-adaptación de features, ensamble de modelos y regularización dependiente de features.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 803,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Vectorización en lugar de bucles for",
+   "detalle": "Se insiste en usar operaciones con vectores, matrices y tensores para aprovechar la velocidad de CPU, GPU y NPU, en lugar de for loops.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1049,
+   "fin_s": 1145
+  },
+  {
+   "inicio": "19:05",
+   "tema": "Inicialización de pesos y optimizadores como Adam",
+   "detalle": "Se explica por qué los pesos deben inicializarse con valores chicos y aleatorios, y después se repasan SGD, Adagrad, Adam y otras ideas como momentum.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1145,
+   "fin_s": 1493
+  },
+  {
+   "inicio": "24:53",
+   "tema": "Qué es un language model",
+   "detalle": "Se define el language model como una distribución de probabilidad sobre la siguiente palabra, equivalente a asignar probabilidad a cualquier texto mediante la regla de la cadena.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1493,
+   "fin_s": 1715
+  },
+  {
+   "inicio": "28:35",
+   "tema": "N-gramas, suposición de Markov y suavizado",
+   "detalle": "Se explican los modelos de n-gramas construidos contando frecuencias, la suposición de Markov, los problemas de sparsity y de storage, y las soluciones de smoothing y backoff.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1715,
+   "fin_s": 2351
+  },
+  {
+   "inicio": "39:11",
+   "tema": "Generación de texto con n-gramas y límites de escala",
+   "detalle": "Se muestra cómo generar texto muestreando desde las probabilidades de un trigram model, y se compara la idea de que escalar los datos resuelve todo con la historia de los n-gramas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2351,
+   "fin_s": 2607
+  },
+  {
+   "inicio": "43:27",
+   "tema": "Modelo de lenguaje neuronal de ventana fija",
+   "detalle": "Se describe el modelo de Bengio, que concatena embeddings de una ventana fija y los pasa por una capa oculta y un softmax, con sus ventajas sobre los n-gramas y sus limitaciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2607,
+   "fin_s": 3050
+  },
+  {
+   "inicio": "50:50",
+   "tema": "Arquitectura de RNN, ventajas y limitaciones",
+   "detalle": "Se describe la RNN con un único conjunto de pesos aplicado en cada paso, un estado oculto que actualiza la memoria del texto y la softmax de salida, y se discuten su lentitud secuencial y el olvido de contexto lejano.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3050,
+   "fin_s": 3523
+  },
+  {
+   "inicio": "58:43",
+   "tema": "Entrenamiento con cross-entropy y teacher forcing",
+   "detalle": "Se define la pérdida como la negative log likelihood promedio de cada palabra y se explica teacher forcing, que siempre alimenta la palabra correcta en lugar de la generada.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3523,
+   "fin_s": 3781
+  },
+  {
+   "inicio": "1:03:01",
+   "tema": "Segmentos de texto y backpropagation through time",
+   "detalle": "Se explica cortar el corpus en segmentos para entrenar por lotes, cómo se suman los gradientes de los pesos repetidos y el truncated backpropagation through time.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3781,
+   "fin_s": 4109
+  },
+  {
+   "inicio": "1:08:29",
+   "tema": "Generación por rollout y ejemplos con Obama",
+   "detalle": "Se describe la generación paso a paso con tokens de inicio y fin, se muestra un ejemplo entrenado con discursos de Obama y se responde la pregunta sobre el límite del contexto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4109,
+   "fin_s": 4430
+  },
+  {
+   "inicio": "1:13:50",
+   "tema": "Ejemplos con Harry Potter, recetas y nombres de colores",
+   "detalle": "Se muestran textos generados a partir de Harry Potter y de recetas, y un modelo a nivel de caracteres que inicializa el estado oculto con valores RGB para inventar nombres de colores de pintura.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4430,
+   "fin_s": 4732
+  }
+ ],
+ "modelo": "haiku"
+}

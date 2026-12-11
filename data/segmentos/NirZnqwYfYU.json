@@ -1,0 +1,171 @@
+{
+ "resumen": "Segunda mitad de la clase de CS229 sobre cómo controlar la complejidad de un modelo. Cubre regularización (L2, L0, L1 y LASSO), el efecto de regularización implícita del optimizador en modelos sobrepar­ametrizados y cómo usar train, validation y test para elegir hiperparámetros. Cierra con una introducción aplicada al diseño de sistemas de ML: datos, leakage, especificación de la tarea y distribution shift.",
+ "temas": [
+  "Fundamentos de ML",
+  "Teoría del aprendizaje",
+  "Datos y evaluación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "underfitting y overfitting",
+  "medidas de complejidad del modelo",
+  "regularización L2 (weight decay)",
+  "regularization stress (lambda)",
+  "norma L0 y sparsity",
+  "surrogate L1 y LASSO",
+  "regularización implícita",
+  "gradient descent con inicialización en cero",
+  "minimum norm solution",
+  "train, validation y test set",
+  "hiperparámetros",
+  "data leakage",
+  "distribution shift"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de underfitting y overfitting",
+   "detalle": "Se recuerdan las causas de overfitting y underfitting y por qué el objetivo es generalizar a ejemplos no vistos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Medidas de complejidad del modelo",
+   "detalle": "Se discuten distintas formas de medir complejidad: cantidad de parámetros, normas, suavidad y invariancias, sin una definición universal.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 160,
+   "fin_s": 378
+  },
+  {
+   "inicio": "06:18",
+   "tema": "Plan de la clase y definición de regularización",
+   "detalle": "Se presenta el temario y se define regularización como un término extra en la training loss, con su lambda y su regularizador R(theta).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 378,
+   "fin_s": 516
+  },
+  {
+   "inicio": "08:36",
+   "tema": "Regularización L2 y el rol de lambda",
+   "detalle": "Se explica la regularización L2, también llamada weight decay, y cómo lambda controla el trade-off entre ajustar los datos y tener norma baja.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 516,
+   "fin_s": 739
+  },
+  {
+   "inicio": "12:19",
+   "tema": "Sparsity con norma L0 y surrogate L1",
+   "detalle": "Se introduce la norma L0 como medida de sparsity y feature selection, por qué no es diferenciable y por qué se usa la L1 como sustituto.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 739,
+   "fin_s": 1132
+  },
+  {
+   "inicio": "18:52",
+   "tema": "Priors sobre el modelo, L1 vs L2 y LASSO",
+   "detalle": "Se interpreta la regularización como una forma de imponer priors y estructura, y se decide cuándo usar L1 o L2 en modelos lineales, con LASSO como ejemplo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1132,
+   "fin_s": 1399
+  },
+  {
+   "inicio": "23:19",
+   "tema": "Regularización en deep learning y preguntas",
+   "detalle": "Se señala que en deep learning casi siempre se usa L2 con lambda chica, y se mencionan otras técnicas como data augmentation y regularizar la Lipschitzness.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1399,
+   "fin_s": 1653
+  },
+  {
+   "inicio": "27:33",
+   "tema": "Regularización implícita del optimizador",
+   "detalle": "Se explica por qué las redes sobreparametrizadas generalizan sin regularización explícita, mostrando que el optimizador elige entre soluciones de training loss cero.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1653,
+   "fin_s": 2247
+  },
+  {
+   "inicio": "37:27",
+   "tema": "Ejemplo lineal: gradient descent y minimum norm",
+   "detalle": "Con n menor que d, gradient descent desde cero converge a la solución de mínima norma L2, un resultado que aparece como tarea del homework.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2247,
+   "fin_s": 3151
+  },
+  {
+   "inicio": "52:31",
+   "tema": "Validation set e hiperparámetros",
+   "detalle": "Se explica por qué el test set solo debe usarse una vez y cómo un validation set permite iterar sobre hiperparámetros, con la analogía de Kaggle.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3151,
+   "fin_s": 3628
+  },
+  {
+   "inicio": "1:00:28",
+   "tema": "Confiabilidad del validation set en la práctica",
+   "detalle": "Se analiza qué tan bien predice el validation set al test set, con referencia a un estudio de competencias de Kaggle y a la práctica en papers como ImageNet.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3628,
+   "fin_s": 3884
+  },
+  {
+   "inicio": "1:04:44",
+   "tema": "Cómo partir los datos: random y cross validation",
+   "detalle": "Se explica la partición aleatoria típica de train y validation y se menciona cross validation para datasets chicos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3884,
+   "fin_s": 3994
+  },
+  {
+   "inicio": "1:06:34",
+   "tema": "Introducción a ML advice y pasos de un proyecto",
+   "detalle": "Se presentan las diapositivas de ML advice para el contexto industrial, se discute si hace falta ML y se enumeran los siete pasos de un sistema usando el ejemplo del detector de spam.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3994,
+   "fin_s": 4316
+  },
+  {
+   "inicio": "1:11:56",
+   "tema": "Adquisición y revisión de datos",
+   "detalle": "Se remarca que hay que buscar datos parecidos a los de producción, mirarlos con herramientas propias y usar el conocimiento de dominio para detectar errores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4316,
+   "fin_s": 4572
+  },
+  {
+   "inicio": "1:16:12",
+   "tema": "Splits, leakage y split temporal",
+   "detalle": "Se advierte sobre leakage por datos repetidos y se propone partir por tiempo en vez de al azar cuando el objetivo es predecir el futuro, como en el caso del precio de acciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4572,
+   "fin_s": 4885
+  },
+  {
+   "inicio": "1:21:25",
+   "tema": "Especificación de la tarea y acuerdo entre anotadores",
+   "detalle": "Se exige definir con precisión qué es spam y se usa el inter-annotator agreement para medir si la definición es clara y hasta dónde tiene sentido apuntar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4885,
+   "fin_s": 5137
+  },
+  {
+   "inicio": "1:25:37",
+   "tema": "Modelo simple, baselines y medición continua",
+   "detalle": "Se recomienda empezar con el modelo más simple, usar los modelos para entender los datos y medir el sistema para no repetir errores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5137,
+   "fin_s": 5232
+  },
+  {
+   "inicio": "1:27:12",
+   "tema": "Distribution shift y cierre de la clase",
+   "detalle": "Se presenta el distribution shift entre entrenamiento y despliegue, con ejemplos como autos autónomos, como uno de los mayores desafíos actuales, y se cierra la clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5232,
+   "fin_s": 5350
+  }
+ ],
+ "modelo": "haiku"
+}

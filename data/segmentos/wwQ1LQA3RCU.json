@@ -1,0 +1,138 @@
+{
+ "resumen": "Jim Fan (NVIDIA) presenta su visión de los agentes generalistas en mundos abiertos, usando Minecraft como banco de pruebas. Repasa MineDojo (entorno, base de conocimiento de YouTube/wiki/Reddit y MineCLIP como modelo de recompensa), Voyager (agente de lifelong learning con GPT-4 sin gradientes) y Eureka (diseño de funciones de recompensa para robótica). Cierra con el aprendizaje a partir de video, modelos multimodales para robots (VIMA, RT-2, RoboCat) y un llamado a la comunidad.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Agentes generalistas",
+  "Minecraft como entorno abierto",
+  "MineDojo",
+  "MineCLIP",
+  "RLHF en Minecraft",
+  "Voyager",
+  "Skill library",
+  "Curriculum automático",
+  "Eureka (diseño de recompensas con LLM)",
+  "Inverse dynamics model",
+  "Imitation learning desde video",
+  "VIMA y prompts multimodales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del speaker y experimento de los gatitos",
+   "detalle": "Se presenta a Jim Fan y, con el experimento de Held y Hein, se argumenta que la experiencia activa y encarnada complementa el preentrenamiento pasivo de modelos como ChatGPT.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "De AlphaGo a agentes generalistas: tres propiedades",
+   "detalle": "Se critica que AlphaGo, DOTA y StarCraft sirven para un solo objetivo y se proponen tres requisitos para un agente generalista: objetivos abiertos, conocimiento preentrenado amplio y multitarea masiva.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 195,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Entorno, datos y modelo: los tres ingredientes",
+   "detalle": "Se explica que el agente depende de un entorno suficientemente abierto, de datos de pretraining masivos (video, wikis, multimedia) y de un foundation model flexible donde el lenguaje actúa como interfaz y puente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 350,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Minecraft como playground abierto",
+   "detalle": "Se presenta Minecraft como voxel world sin objetivo fijo, con 140 millones de jugadores activos, y se motiva el uso de su contenido generado por la comunidad como fuente de datos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 447,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "MineDojo: entorno, benchmark y base de conocimiento",
+   "detalle": "Se describe el framework MineDojo con más de 3.000 tareas, tareas programáticas y creativas, el desafío de vencer al Ender Dragon, y datasets de YouTube, wiki y Reddit.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 573,
+   "fin_s": 1021
+  },
+  {
+   "inicio": "17:01",
+   "tema": "MineCLIP: modelo de recompensa video-texto",
+   "detalle": "Se explica cómo MineCLIP, entrenado con clips de YouTube y transcripciones, genera una señal de recompensa por lenguaje para RL, con buena generalización zero-shot a cambios visuales.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1021,
+   "fin_s": 1234
+  },
+  {
+   "inicio": "20:34",
+   "tema": "Voyager: agente LLM de aprendizaje continuo",
+   "detalle": "Se presenta Voyager sobre GPT-4 con Mineflayer como percepción textual, un módulo de código, un skill library y un curriculum automático que busca obtener la mayor cantidad de ítems únicos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1234,
+   "fin_s": 1616
+  },
+  {
+   "inicio": "26:56",
+   "tema": "Ejemplo en vivo y resultados de Voyager",
+   "detalle": "Se recorre un episodio concreto de Voyager (hambre, caza de un cerdo, guardado de la skill) y se comparan resultados contra ReAct, Reflexion y AutoGPT, con ablación del skill library.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1616,
+   "fin_s": 1932
+  },
+  {
+   "inicio": "32:12",
+   "tema": "Eureka: reward engineering con GPT-4 y RL",
+   "detalle": "Se muestra Eureka, que genera funciones de recompensa en Python, las entrena con RL masivamente paralelo en Isaac Sim y las mejora por evolución guiada por LLM, superando a ingenieros humanos en manipulación de lápices.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1932,
+   "fin_s": 2186
+  },
+  {
+   "inicio": "36:26",
+   "tema": "Arquitectura híbrida: LLM de caja negra y RL de caja blanca",
+   "detalle": "Se describe el paradigma hybrid gradient, con un bucle externo de selección de recompensas por GPT-4 y un bucle interno basado en gradientes que entrena la política.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2186,
+   "fin_s": 2250
+  },
+  {
+   "inicio": "37:30",
+   "tema": "Direcciones futuras: video y multimodalidad",
+   "detalle": "Se plantean dos líneas: aprender de video de internet sin acciones y modelos fundacionales que integren todas las modalidades, con el ejemplo del gato y el boxeo como advertencia.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2250,
+   "fin_s": 2375
+  },
+  {
+   "inicio": "39:35",
+   "tema": "Aprender de video: R3M, VIP y VPT",
+   "detalle": "Se revisan enfoques para usar video: representaciones visuales (R3M), recompensas por similitud (VIP) y pseudo-etiquetado de acciones con inverse dynamics model en VPT de OpenAI.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2375,
+   "fin_s": 2567
+  },
+  {
+   "inicio": "42:47",
+   "tema": "Agentes robóticos multimodales: VIMA, RT-2 y RoboCat",
+   "detalle": "Se muestran robots que aceptan prompts mezclados de texto, imagen y video, tokenizados en un transformer, y trabajos como RT-2 y RoboCat que generalizan entre cuerpos distintos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2567,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Recursos open source y cierre con llamado a la comunidad",
+   "detalle": "Se listan los proyectos (MineDojo, Voyager, Eureka, VIMA) con su código abierto, se reconoce la brecha con la ingenuidad humana y se invita a la comunidad a investigar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2791,
+   "fin_s": 2868
+  }
+ ],
+ "modelo": "haiku"
+}

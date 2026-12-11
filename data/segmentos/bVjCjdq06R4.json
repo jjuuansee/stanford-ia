@@ -1,0 +1,161 @@
+{
+ "resumen": "Tercera clase del curso CS330 de Stanford, dedicada a transfer learning y al comienzo de meta-learning. Se explica cómo hacer fine-tuning de un modelo preentrenado, qué decisiones de diseño y qué papers recientes cuestionan el sentido común sobre el tema, y después se presenta meta-learning con dos vistas: la probabilística, con modelos gráficos y una variable latente compartida, y la mecanicista, con few-shot learning.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "transfer learning",
+  "fine-tuning",
+  "multi-task learning",
+  "meta-learning",
+  "pretraining",
+  "learning rate por capas",
+  "congelar capas (freezing)",
+  "early stopping",
+  "modelos gráficos (Bayes nets)",
+  "plate notation",
+  "variable latente theta",
+  "few-shot learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso: tareas, proyectos y feedback",
+   "detalle": "Entregas de Homework Zero y One, recursos para los proyectos, política sobre herramientas de IA, encuestas de feedback y charlas invitadas al final del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Repaso de la clase anterior y plan de hoy",
+   "detalle": "Se recuerda la definición de tarea y el multi-task learning condicionado en z, con sus criterios de compartición de parámetros y ponderación de losses, y se presentan los objetivos de la clase.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 192,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Definición de transfer learning y casos de uso",
+   "detalle": "Se distingue transfer learning (resolver un target task tras un source task, sin acceso a los datos fuente) de multi-task learning, y se discuten escenarios típicos como datasets fuente grandes, pocos datos o usuarios a adaptar.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 318,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Fine-tuning: idea básica y ejemplo con ImageNet",
+   "detalle": "Se inicializa la red con los pesos entrenados en la tarea fuente y se corre gradient descent sobre la tarea objetivo, mostrando la mejora frente a inicialización aleatoria en PASCAL y SUN.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 640,
+   "fin_s": 802
+  },
+  {
+   "inicio": "13:22",
+   "tema": "Cuándo funciona la transferencia y qué modelo preentrenar",
+   "detalle": "No existe un criterio claro para predecir si la transferencia va a funcionar; se recomienda preentrenar con datos diversos, y se muestra que las features de ImageNet sirven incluso en dominios fuera de distribución como imágenes satelitales o médicas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 802,
+   "fin_s": 1245
+  },
+  {
+   "inicio": "20:45",
+   "tema": "Decisiones de diseño en fine-tuning",
+   "detalle": "Se comparan reinicializar la última capa, usar learning rate más chico en las capas tempranas, congelar capas y desfreezar gradualmente, y se señala que las arquitecturas residuales facilitan el fine-tuning.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1245,
+   "fin_s": 1472
+  },
+  {
+   "inicio": "24:32",
+   "tema": "Preguntas sobre overfitting, notación y datos fuente",
+   "detalle": "Se responde cómo evitar overfitting con pocos datos (early stopping, congelar capas), qué cambia según la complejidad de la tarea, y si conviene hacer multi-task con los datos fuente o regularizar hacia los parámetros iniciales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1472,
+   "fin_s": 1915
+  },
+  {
+   "inicio": "31:55",
+   "tema": "Paper: pretraining no supervisado sobre datos del target",
+   "detalle": "Un paper reciente muestra que el preentrenamiento no supervisado sobre el propio dataset objetivo rinde casi tan bien como usar un corpus mucho más grande, lo que contradice el sentido común sobre la diversidad de datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1915,
+   "fin_s": 2101
+  },
+  {
+   "inicio": "35:01",
+   "tema": "Paper: qué capa ajustar según el tipo de shift",
+   "detalle": "Un experimento sobre CIFAR-10-C muestra que, según el tipo de corrupción, ajustar solo la primera o una capa intermedia puede superar a ajustar la última o la red completa, aunque la diferencia es de 2 a 4 puntos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2101,
+   "fin_s": 2447
+  },
+  {
+   "inicio": "40:47",
+   "tema": "Receta práctica y desempeño según cantidad de datos",
+   "detalle": "Se propone entrenar primero la última capa y después toda la red como punto de partida confiable, y se muestra cómo cae el error del fine-tuning cuando hay solo unos 100 ejemplos objetivo, motivando meta-learning.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2447,
+   "fin_s": 2664
+  },
+  {
+   "inicio": "44:24",
+   "tema": "Meta-learning: optimizar la transferibilidad",
+   "detalle": "En lugar de esperar que el preentrenamiento ayude, meta-learning optimiza explícitamente la capacidad de aprender tareas nuevas rápido, y se presentan sus dos vistas: la mecanicista y la probabilística.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2664,
+   "fin_s": 2821
+  },
+  {
+   "inicio": "47:01",
+   "tema": "Repaso de modelos gráficos: Bayes nets y plate notation",
+   "detalle": "Se repasan variables aleatorias, dependencias con flechas, independencia por caminos en el grafo y la notación de plate para datasets, como base para describir el aprendizaje de una o varias tareas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2821,
+   "fin_s": 3142
+  },
+  {
+   "inicio": "52:22",
+   "tema": "Grafo de multi-task con theta como estructura compartida",
+   "detalle": "Se dibuja el modelo gráfico de múltiples tareas, donde los parámetros de cada tarea phi_j dependen de una variable latente theta que captura la estructura compartida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3142,
+   "fin_s": 3496
+  },
+  {
+   "inicio": "58:16",
+   "tema": "Independencia condicional y entropía de phi",
+   "detalle": "Condicionar en theta vuelve independientes a las tareas y reduce la entropía de phi, de modo que si se conoce la estructura compartida aprender cada tarea requiere menos datos; si la entropía llega a cero, la tarea queda resuelta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3496,
+   "fin_s": 3724
+  },
+  {
+   "inicio": "1:02:04",
+   "tema": "Ejemplos de estructura compartida y preguntas sobre theta",
+   "detalle": "Se ilustra con sinusoides (theta es la familia de funciones) y traducción entre pares de idiomas (theta son las reglas gramaticales generales), y luego se aclara que meta-learning intenta inferir theta y que MTL y meta-learning comparten este mismo grafo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3724,
+   "fin_s": 4312
+  },
+  {
+   "inicio": "1:11:52",
+   "tema": "Vista mecanicista: few-shot, meta-train y meta-test",
+   "detalle": "Se plantea la clasificación few-shot de imágenes construyendo tareas a partir de clases de un dataset, con una fase de meta-train para aprender a aprender y una de meta-test para resolver tareas nuevas, y se define el supuesto de que las tareas salen de una misma distribución.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4312,
+   "fin_s": 4632
+  },
+  {
+   "inicio": "1:17:12",
+   "tema": "Recap de la clase y próximas lecturas",
+   "detalle": "Se resumen transfer learning, fine-tuning, el modelo gráfico de estructura compartida y la idea de meta-learning, y se anuncian las próximas cinco clases sobre métodos de meta-learning y preentrenamiento no supervisado, junto con el recordatorio de la entrega de Homework Zero.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4632,
+   "fin_s": 4756
+  }
+ ],
+ "modelo": "haiku"
+}

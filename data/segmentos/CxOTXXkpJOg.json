@@ -1,0 +1,194 @@
+{
+ "resumen": "Clase de la serie CS330 de Stanford sobre meta-learning bayesiano: se formaliza la estructura compartida entre tareas con un modelo gráfico y una variable latente, y se muestra por qué conviene representar distribuciones y no solo predicciones puntuales. Luego se revisan técnicas de variational inference, ensembles y métodos basados en MAML para obtener posteriors sobre los parámetros específicos de cada tarea, y cierra con formas de evaluar la incertidumbre.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Meta-learning bayesiano",
+  "Variable latente compartida (theta)",
+  "Modelo gráfico y plate notation",
+  "Incertidumbre aleatórica vs epistémica",
+  "Evidence lower bound (ELBO)",
+  "Variational inference y amortized inference",
+  "Reparameterization trick",
+  "MAML como inferencia MAP",
+  "Ensembles de MAML y Stein variational gradient",
+  "Posterior no gaussiano con muestreo de theta",
+  "Reliability diagrams y calibración",
+  "Active learning con incertidumbre"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción, objetivos y disclaimers de la clase",
+   "detalle": "Se presentan los objetivos de entender meta-learning como inferencia bayesiana y representar incertidumbre sobre parámetros y predicciones.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Recap de perspectivas y propiedades de meta-learning",
+   "detalle": "Se repasan el enfoque de computation graph (black-box, optimización, no paramétrico) y las propiedades de expresividad, consistencia y uncertainty awareness.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 98,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Estructura compartida como variable latente theta",
+   "detalle": "Se modela la estructura entre tareas como dependencia estadística de una información latente compartida que conecta con los parámetros específicos de cada tarea.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 223,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Ejercicios: cuándo meta-learning supera aprender desde cero",
+   "detalle": "Se analiza que conviene cuando la información mutua entre theta y phi_i es alta y no está en los datos de entrenamiento, y qué pasa si la entropía es cero.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 440,
+   "fin_s": 733
+  },
+  {
+   "inicio": "12:13",
+   "tema": "Ejemplos de qué captura theta: senoides e idiomas",
+   "detalle": "Para senoides theta captura la forma general sin amplitud ni fase, y para traducción captura estructuras gramaticales compartidas y no el vocabulario específico.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 733,
+   "fin_s": 927
+  },
+  {
+   "inicio": "15:27",
+   "tema": "Meta-overfitting con pocas tareas de entrenamiento",
+   "detalle": "Con pocas tareas, theta se vuelve demasiado estrecha y se ajusta al conjunto de entrenamiento en lugar de a la distribución real de tareas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 927,
+   "fin_s": 1150
+  },
+  {
+   "inicio": "19:10",
+   "tema": "Por qué representar distribuciones y no puntos",
+   "detalle": "Se justifica expresar la distribución sobre phi cuando hay ambigüedad, en aplicaciones críticas como imágenes médicas, y para active learning y exploración.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1150,
+   "fin_s": 1462
+  },
+  {
+   "inicio": "24:22",
+   "tema": "Primera versión: salida de distribución sobre y_test",
+   "detalle": "Se propone que la red entregue los parámetros de una distribución sobre la etiqueta, pero esto no modela la incertidumbre sobre la función subyacente y tiende a ser mal calibrado.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1462,
+   "fin_s": 1943
+  },
+  {
+   "inicio": "32:23",
+   "tema": "Toolbox de Bayesian deep learning",
+   "detalle": "Se repasan latent variable models con variational inference, ensembles bayesianos, redes bayesianas, normalizing flows y energy-based models y GANs.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1943,
+   "fin_s": 2201
+  },
+  {
+   "inicio": "36:41",
+   "tema": "Variational inference y derivación del ELBO",
+   "detalle": "Se deriva la cota inferior de la log-verosimilitud con una distribución variacional q(z), aplicando Jensen, y se muestra su forma como reconstrucción menos KL.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2201,
+   "fin_s": 2797
+  },
+  {
+   "inicio": "46:37",
+   "tema": "Reparameterization trick para propagar gradientes",
+   "detalle": "Se explica cómo reescribir el muestreo de una Gaussiana como media más desvío por ruido estándar para poder hacer backpropagation a través de la variable latente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2797,
+   "fin_s": 3035
+  },
+  {
+   "inicio": "50:35",
+   "tema": "VI amortizada para meta-learning black-box",
+   "detalle": "Se plantea que q(phi | D_train, theta) sea una red que infiere la distribución de parámetros por tarea, con un término de KL que la regulariza y la etiqueta de test como verosimilitud.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3035,
+   "fin_s": 3318
+  },
+  {
+   "inicio": "55:18",
+   "tema": "Ventajas y límites de la variante black-box bayesiana",
+   "detalle": "Se obtienen distribuciones no gaussianas sobre y_test, pero la distribución sobre phi debe ser gaussiana para poder usar KL y reparameterization trick.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3318,
+   "fin_s": 3514
+  },
+  {
+   "inicio": "58:34",
+   "tema": "MAML como inferencia bayesiana aproximada",
+   "detalle": "Se interpreta MAML como una aproximación MAP de la integral sobre phi, usando que gradient descent con early stopping equivale a MAP con prior gaussiano centrado en la inicialización.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3514,
+   "fin_s": 3672
+  },
+  {
+   "inicio": "1:01:12",
+   "tema": "Optimización bayesiana: SGD como inferencia y ensembles",
+   "detalle": "Se propone que q ejecute SGD sobre media y varianza de los pesos, y luego se usan ensembles de MAML con Stein variational gradient para lograr una distribución no gaussiana.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3672,
+   "fin_s": 3930
+  },
+  {
+   "inicio": "1:05:30",
+   "tema": "Posterior no gaussiano sobre theta y phi",
+   "detalle": "Se describe un método que aprende un prior sobre theta de modo que pequeñas perturbaciones y gradient descent lleven a distintos modos de phi, usando amortized variational inference.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3930,
+   "fin_s": 4189
+  },
+  {
+   "inicio": "1:09:49",
+   "tema": "Resumen comparativo de los métodos bayesianos",
+   "detalle": "Se comparan la salida de distribución sobre y_test, los métodos black-box con VI, los ensembles y el método híbrido, destacando sus ventajas y limitaciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4189,
+   "fin_s": 4253
+  },
+  {
+   "inicio": "1:10:53",
+   "tema": "Cómo evaluar métodos bayesianos de meta-learning",
+   "detalle": "Se discuten benchmarks como miniImagenet, toy problems con ambigüedad, mode coverage, reliability diagrams y evaluación en active learning con incertidumbre.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4253,
+   "fin_s": 4606
+  },
+  {
+   "inicio": "1:16:46",
+   "tema": "Preguntas sobre mean field y posteriors no gaussianos",
+   "detalle": "Se aclara que los métodos ya usan una aproximación tipo mean field con Gaussianas independientes y se discute si normalizing flows mejorarían la expresividad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4606,
+   "fin_s": 4772
+  },
+  {
+   "inicio": "1:19:32",
+   "tema": "Memorización y tamaño de los ensembles",
+   "detalle": "Se plantea que los métodos bayesianos podrían ser más robustos a la memorización, y se explica que pocos miembros de ensemble bastan para estimar el desacuerdo entre modelos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4772,
+   "fin_s": 4929
+  },
+  {
+   "inicio": "1:22:09",
+   "tema": "Incertidumbre en los datos vs en el modelo",
+   "detalle": "Se distingue la incertidumbre de ruido en los datos, más fácil de capturar, de la incertidumbre del modelo, que es clave para datos fuera de distribución y para interpretar reliability diagrams.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4929,
+   "fin_s": 5178
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

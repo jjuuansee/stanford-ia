@@ -1,0 +1,209 @@
+{
+ "resumen": "La clase explica el trade-off entre bias y variance como núcleo del error de generalización, mostrando con ejemplos de regresión y clasificación cuándo un modelo subajusta o sobreajusta. Después presenta cross-validation y la separación entre train, validación y test para elegir hiperparámetros. Cierra con la regularización L2 y su interpretación bayesiana como estimación MAP con un prior gaussiano.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Datos y evaluación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "bias-variance trade-off",
+  "error de generalización",
+  "irreducible error",
+  "underfitting y overfitting",
+  "varianza del estimador",
+  "consistencia de estimadores",
+  "cross-validation",
+  "hold-out y k-fold",
+  "leave-one-out",
+  "regularización L2 (ridge)",
+  "estimación MAP",
+  "prior gaussiano"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y temas de la clase",
+   "detalle": "Se presentan los temas del día (bias-variance, model selection y regularización) y su importancia en machine learning.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Repaso de redes neuronales y backpropagation",
+   "detalle": "Se resume que las redes son composiciones de modelos simples con no linealidades, que no son convexas y que backpropagation es la regla de la cadena.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 35,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Teorema de aproximación universal y expresividad",
+   "detalle": "Se introduce el teorema de aproximación universal y se plantea si una alta expresividad del modelo es buena o mala.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 224,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Underfitting y overfitting con features polinómicas",
+   "detalle": "Se muestran ajustes de regresión y regresión logística con distintos grados polinómicos para ilustrar subajuste y sobreajuste.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 288,
+   "fin_s": 456
+  },
+  {
+   "inicio": "07:36",
+   "tema": "Error de generalización: bias y variance intuitivos",
+   "detalle": "Se define el error de generalización como el error sobre datos no vistos y se describe bias como sesgo por expresividad limitada y varianza como sensibilidad a la muestra finita.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 456,
+   "fin_s": 852
+  },
+  {
+   "inicio": "14:12",
+   "tema": "Descomposición bias-variance con error cuadrático",
+   "detalle": "Se deriva el error esperado con squared loss en tres componentes: irreducible error, bias al cuadrado y varianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 852,
+   "fin_s": 1128
+  },
+  {
+   "inicio": "18:48",
+   "tema": "Irreducible error y varianza entre muestras",
+   "detalle": "Se explica que el ruido de los datos fija un piso de error y que la varianza mide cuánto cambia la predicción al cambiar el training set.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1128,
+   "fin_s": 1581
+  },
+  {
+   "inicio": "26:21",
+   "tema": "Cómo el tamaño de la muestra reduce la varianza",
+   "detalle": "Se muestra con el ejemplo polinómico de grado 20 que, con más datos, la varianza entre experimentos baja aunque los datos sigan siendo ruidosos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1581,
+   "fin_s": 1704
+  },
+  {
+   "inicio": "28:24",
+   "tema": "Bias y variance en estadística clásica",
+   "detalle": "Se plantea la visión clásica donde el estimador de un parámetro theta tiene distribución de muestreo, con sesgo y varianza definidos respecto de theta*.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1704,
+   "fin_s": 2642
+  },
+  {
+   "inicio": "44:02",
+   "tema": "Estimadores consistentes y sesgo del MLE gaussiano",
+   "detalle": "Se define estimador consistente y se muestra que el MLE de la varianza gaussiana es sesgado pero consistente, comparado con la versión insesgada con n-1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2642,
+   "fin_s": 3086
+  },
+  {
+   "inicio": "51:26",
+   "tema": "Visualización bias-variance para predicción",
+   "detalle": "Se describe cómo varían las hipótesis entre experimentos alrededor de la función verdadera y se aclara que underfitting suele asociarse a alto bias y overfitting a alta varianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3086,
+   "fin_s": 4101
+  },
+  {
+   "inicio": "1:08:21",
+   "tema": "Cross-validation e hiperparámetros",
+   "detalle": "Se introduce cross-validation como forma de estimar el error de generalización y elegir hiperparámetros usando un conjunto de validación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4101,
+   "fin_s": 4483
+  },
+  {
+   "inicio": "1:14:43",
+   "tema": "Conjuntos de train, validación y test",
+   "detalle": "Se explica el rol de cada partición y por qué el training error es optimista, además de la metáfora del dataset que se 'pudre' al usarlo repetidamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4483,
+   "fin_s": 4675
+  },
+  {
+   "inicio": "1:17:55",
+   "tema": "Múltiples validation sets y paradoja del test",
+   "detalle": "Se discute cómo rotar validation sets y qué hacer si el test set da malos resultados, reconociendo la paradoja de usarlo más de una vez.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4675,
+   "fin_s": 4873
+  },
+  {
+   "inicio": "1:21:13",
+   "tema": "Reentrenar con todos los datos y tamaño del dataset",
+   "detalle": "Se responde si conviene reentrenar con el training set completo tras elegir hiperparámetros, según el tamaño del dataset y la sensibilidad del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4873,
+   "fin_s": 5006
+  },
+  {
+   "inicio": "1:23:26",
+   "tema": "Hold-out, k-fold y leave-one-out",
+   "detalle": "Se describen los esquemas hold-out, k-fold y leave-one-out, y cuándo conviene cada uno según el tamaño del dataset.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5006,
+   "fin_s": 5430
+  },
+  {
+   "inicio": "1:30:30",
+   "tema": "Bootstrap frente a cross-validation",
+   "detalle": "Se explica que bootstrap sirve para estimar distribuciones de parámetros e intervalos de confianza, pero no para medir generalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5430,
+   "fin_s": 5527
+  },
+  {
+   "inicio": "1:32:07",
+   "tema": "Motivación de la regularización",
+   "detalle": "Se muestra que los coeficientes theta grandes producen funciones muy oscilantes y que se busca favorecer hipótesis más suaves.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5527,
+   "fin_s": 5727
+  },
+  {
+   "inicio": "1:35:27",
+   "tema": "Regularización L2 y L1 con lambda",
+   "detalle": "Se agrega un término de penalización sobre la norma de theta a la función de costo, con lambda como peso relativo, y se mencionan las variantes L2 y L1.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5727,
+   "fin_s": 6022
+  },
+  {
+   "inicio": "1:40:22",
+   "tema": "Por qué MLE no sirve para ajustar lambda",
+   "detalle": "Se aclara que MLE daría lambda igual a cero porque minimizar la pérdida sin penalización lo empuja a cero, por lo que lambda se elige con cross-validation.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6022,
+   "fin_s": 6155
+  },
+  {
+   "inicio": "1:42:35",
+   "tema": "Interpretación bayesiana: posterior y MAP",
+   "detalle": "Se revisa la posterior sobre theta y la posterior predictiva, y se explica que en la práctica se usa la estimación MAP como moda de la posterior.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6155,
+   "fin_s": 6425
+  },
+  {
+   "inicio": "1:47:05",
+   "tema": "Prior gaussiano equivale a regularización L2",
+   "detalle": "Se deriva que maximizar la posterior con prior normal centrada en cero es equivalente a agregar una penalización L2 al MLE.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6425,
+   "fin_s": 6864
+  },
+  {
+   "inicio": "1:54:24",
+   "tema": "Priors planos y confianza en la prior",
+   "detalle": "Se explica que la varianza del prior refleja cuán fuerte es la creencia de que los parámetros están cerca de cero, y que un prior plano no regulariza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6864,
+   "fin_s": 6940
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,168 @@
+{
+ "resumen": "La clase introduce la transferencia de conocimiento con fine-tuning y después plantea el problema del meta-learning: aprender a aprender a partir de muchas tareas para resolver tareas nuevas con muy pocos datos. Cierra con el enfoque black-box, que parametriza el procedimiento de aprendizaje con una red neuronal, y lo ilustra con few-shot classification en Omniglot.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Transfer learning",
+  "Fine-tuning",
+  "Multi-task learning",
+  "Meta-learning",
+  "Few-shot learning",
+  "k-shot y N-way",
+  "Support set y query set",
+  "Distribución de tareas (i.i.d.)",
+  "Black-box meta-learning",
+  "Hiper-redes (hypernetworks)",
+  "Domain shift",
+  "Omniglot"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y objetivos de la clase",
+   "detalle": "Se anuncian las fechas de homework 0 y 1, la guía de Azure para usar GPUs, el plan de la clase y los objetivos de entender multi-task, transfer y meta-learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Transfer learning frente a multi-task learning",
+   "detalle": "Se define transfer learning como resolver una tarea objetivo usando conocimiento de una tarea fuente, sin acceso directo a los datos fuente, y se compara con multi-task learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 128,
+   "fin_s": 249
+  },
+  {
+   "inicio": "04:09",
+   "tema": "Cuándo conviene transfer learning",
+   "detalle": "Se discuten escenarios como pocos datos en la tarea objetivo, datasets fuente muy grandes o tareas fuente que ya no interesan, con preguntas de la audiencia.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 249,
+   "fin_s": 438
+  },
+  {
+   "inicio": "07:18",
+   "tema": "Fine-tuning y prácticas para que funcione",
+   "detalle": "Se explica fine-tuning como inicializar con pesos preentrenados y seguir con gradient descent, junto con trucos como learning rates chicos, congelar capas y elegir arquitecturas residuales.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 438,
+   "fin_s": 660
+  },
+  {
+   "inicio": "11:00",
+   "tema": "Fine-tuning con pocos datos de texto",
+   "detalle": "Se muestra un ejemplo de clasificación de texto con preentrenamiento de language model, donde el beneficio se mantiene aun con pocos ejemplos, y se responden preguntas sobre otras formas de transferir conocimiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 660,
+   "fin_s": 889
+  },
+  {
+   "inicio": "14:49",
+   "tema": "Definición y dos visiones del meta-learning",
+   "detalle": "Se presenta el problema de meta-learning como aprender de un conjunto de tareas para resolver rápido una tarea nueva, con una visión mecanística y otra probabilística basada en priors y posteriors.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 889,
+   "fin_s": 1051
+  },
+  {
+   "inicio": "17:31",
+   "tema": "Ejemplo few-shot: meta-entrenamiento y meta-test",
+   "detalle": "Con un ejemplo de clasificación de imágenes se muestra cómo armar mini train sets y test sets durante el meta-entrenamiento, y cómo se evalúa luego en tareas held-out.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1051,
+   "fin_s": 1235
+  },
+  {
+   "inicio": "20:35",
+   "tema": "Distribución de tareas, i.i.d. y preguntas",
+   "detalle": "Se explica que las tareas se muestrean de una distribución compartida que debe tener estructura, con ejemplos como velocidades de un robot o parámetros de distribuciones, y se responden preguntas sobre domain shift, loss functions y orden de tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1235,
+   "fin_s": 1858
+  },
+  {
+   "inicio": "30:58",
+   "tema": "Terminología k-shot y N-way, y comparación de problemas",
+   "detalle": "Se definen task training set, support set, query set, k-shot y N-way, y se recapitulan las diferencias entre multi-task, transfer y meta-learning, incluyendo preguntas sobre zero-shot.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1858,
+   "fin_s": 2426
+  },
+  {
+   "inicio": "40:26",
+   "tema": "Formulación del meta-learning como aprender un procedimiento",
+   "detalle": "Se plantea el aprendizaje como una función f que toma un dataset y un input de test para predecir su label, y se optimiza f sobre un conjunto de datasets con parámetros theta.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2426,
+   "fin_s": 2615
+  },
+  {
+   "inicio": "43:35",
+   "tema": "Black-box: red neuronal que genera los parámetros",
+   "detalle": "Se describe cómo una red recurrente o de otro tipo toma el dataset de entrenamiento, produce una activación phi y otra red la usa para predecir, optimizando solo theta mediante una loss sobre el test set.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2615,
+   "fin_s": 2934
+  },
+  {
+   "inicio": "48:54",
+   "tema": "Entrenamiento paso a paso del black-box",
+   "detalle": "Se describe el ciclo de muestrear tareas, partir support y query, calcular la loss y actualizar theta, y se aclara que phi es una activación y no un parámetro que se optimiza directamente.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2934,
+   "fin_s": 3160
+  },
+  {
+   "inicio": "52:40",
+   "tema": "Arquitecturas para f: RNN frente a promedio de features",
+   "detalle": "Se comparan LSTMs, Neural Turing Machines y una red feedforward con promedio, que es invariante a permutaciones y paralelizable, además de mencionar attention y convoluciones temporales.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3160,
+   "fin_s": 3594
+  },
+  {
+   "inicio": "59:54",
+   "tema": "Resultados black-box en Omniglot y mini-ImageNet",
+   "detalle": "Se muestran accuracies de alrededor de 99% en one-shot de Omniglot y 55% a 68% en mini-ImageNet, y se anuncia que en homework 1 se implementará un meta-learner black-box.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3594,
+   "fin_s": 3719
+  },
+  {
+   "inicio": "1:01:59",
+   "tema": "Omniglot y ejemplo one-shot en pizarrón",
+   "detalle": "Se describe el dataset Omniglot, con muchas clases y pocos ejemplos por clase, y se recorre paso a paso un ejemplo de one-shot 3-way con support set, query set y labels.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3719,
+   "fin_s": 4103
+  },
+  {
+   "inicio": "1:08:23",
+   "tema": "Task augmentation y shots en meta-entrenamiento",
+   "detalle": "Se discute si las tareas deben limitarse a un alfabeto, cómo la augmentation genera más tareas y por qué conviene entrenar con la misma cantidad de shots que en test, con la excepción de los RNN.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4103,
+   "fin_s": 4474
+  },
+  {
+   "inicio": "1:14:34",
+   "tema": "Caso de uso, hiper-redes y cantidad de tareas",
+   "detalle": "Se da un ejemplo real de clasificar caracteres de un alfabeto nuevo con pocos datos, se cuestionan las hiper-redes por sus inductive biases y se responde cuántas tareas hacen falta.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4474,
+   "fin_s": 4728
+  },
+  {
+   "inicio": "1:18:48",
+   "tema": "Pros y contras del black-box y adelanto",
+   "detalle": "Se resumen las ventajas de expresividad y facilidad para combinar con RL, y las desventajas de un optimization problem difícil que requiere muchas tareas, y se anuncia que la próxima clase tratará enfoques basados en optimización.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4728,
+   "fin_s": 4792
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,105 @@
+{
+ "resumen": "Christopher Potts abre la unidad de métodos de análisis en NLP y plantea que el testing conductual tiene límites para dar garantías sobre el comportamiento de los modelos. Usa un ejemplo de detector de pares e impares para mostrar por qué hay que mirar los mecanismos internos. Después presenta tres familias de métodos estructurales: probing, feature attribution e intervention-based methods, evaluadas con un scorecard.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Behavioral testing",
+  "Métodos estructurales",
+  "Detector de pares e impares",
+  "Caja negra y opacidad",
+  "Sistematicidad y composicionalidad",
+  "Saturación de benchmarks",
+  "Probing",
+  "Feature attribution",
+  "Integrated gradients",
+  "Intervention-based methods",
+  "Causal guarantees",
+  "Scorecard de métodos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: de behavioral testing a métodos estructurales",
+   "detalle": "Potts presenta la unidad y plantea pasar del testing conductual a los métodos estructurales para entender los mecanismos causales de los modelos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Ejemplo del detector de pares e impares",
+   "detalle": "Se muestran tres modelos que pasan tests conductuales pero fallan en casos no vistos, y se ve que solo al mirar su funcionamiento interno se revela cómo se rompen.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 67,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Límites de los modelos opacos de NLP",
+   "detalle": "Los modelos actuales son redes de pesos y activaciones sin símbolos, por lo que sus patrones internos son difíciles de interpretar y el testing solo no alcanza para garantías.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 195,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Saturación de benchmarks y sistematicidad",
+   "detalle": "Potts discute si el rápido progreso en benchmarks refleja capacidad real o soluciones frágiles, y retoma la idea de sistematicidad de Fodor y Pylyshyn.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 289,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Garantías para seguridad y sesgos sociales",
+   "detalle": "Para certificar seguridad, ausencia de sesgos y usos aprobados hacen falta garantías analíticas sobre los mecanismos causales, que el testing conductual no provee por sí solo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 447,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Probing y representaciones internas de BERT",
+   "detalle": "Tenney et al. mostraron que las capas de BERT codifican información lingüística sistemática como part of speech, dependencias y roles semánticos, aunque el probing no ofrece garantías causales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 511,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Feature attribution y gradientes",
+   "detalle": "Estos métodos usan gradientes para identificar qué neuronas guían el comportamiento del modelo, con caracterizaciones débiles de las representaciones pero algunas garantías causales, como integrated gradients.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 636,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "Intervention-based methods: manipular estados internos",
+   "detalle": "Potts presenta los métodos de intervención, que modifican estados internos del modelo para estudiar sus efectos en la salida, y adelanta que los verá en una clase posterior.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 699,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Scorecard: caracterizar, causalidad y mejora",
+   "detalle": "Se proponen tres objetivos para evaluar los métodos (caracterizar representaciones, dar claims causales y mejorar modelos) y se compara probing, feature attribution e intervenciones según ese criterio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 729,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Cierre y plan de las próximas sesiones",
+   "detalle": "Potts anuncia que las próximas sesiones profundizarán en cada clase de métodos para entender por qué el scorecard queda como queda.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 822,
+   "fin_s": 845
+  }
+ ],
+ "modelo": "haiku"
+}

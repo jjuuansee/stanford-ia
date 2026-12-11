@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de CS336 sobre inferencia en language models: por qué es una carga de trabajo memory-limited durante la generación y cómo se mide con latencia y throughput. Se revisan técnicas para acelerarla: reducir el KV cache (GQA, MLA, CLA, local attention), arquitecturas alternativas (state-space models, diffusion), quantization, pruning, speculative decoding y sistemas de serving como continuous batching y PagedAttention.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "KV cache",
+  "arithmetic intensity",
+  "memory-limited vs compute-limited",
+  "prefill y generation",
+  "latencia vs throughput",
+  "grouped-query attention",
+  "multi-head latent attention",
+  "state-space models",
+  "speculative decoding",
+  "quantization",
+  "continuous batching",
+  "PagedAttention"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Qué es inferencia y por qué importa",
+   "detalle": "Se define el problema de generar respuestas con un modelo fijo y se muestra que la inferencia aparece también en evaluación, test-time compute y RL, además de las métricas TTFT, latencia y throughput.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Generación secuencial y notación del transformer",
+   "detalle": "Se contrasta el entrenamiento paralelizable con la generación secuencial y se repasa la notación (B, T, S, D, F, N, K) y los FLOPs del transformer.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 258,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Arithmetic intensity en matmul",
+   "detalle": "Se calcula la intensidad aritmética de una multiplicación de matrices y se la compara con la del H100 para ver cuándo se está compute-limited o memory-limited.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 510,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "KV cache y etapas de prefill y generation",
+   "detalle": "Se explica cómo el KV cache evita el cómputo redundante y se distinguen prefill (paralelo, compute-limited) y generation (secuencial).",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 859,
+   "fin_s": 1081
+  },
+  {
+   "inicio": "18:01",
+   "tema": "Intensidad aritmética en MLP y attention",
+   "detalle": "Se muestra que en el MLP la intensidad depende de B·T, mientras que en attention es siempre cercana a 1 porque cada secuencia tiene su propio KV cache.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1081,
+   "fin_s": 1661
+  },
+  {
+   "inicio": "27:41",
+   "tema": "Latencia y throughput con Llama 2 13B",
+   "detalle": "Con cuentas de servilleta sobre un H100 se ve el trade-off entre latencia y throughput al variar el batch size y el límite que impone la memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1661,
+   "fin_s": 2243
+  },
+  {
+   "inicio": "37:23",
+   "tema": "Reducir el KV cache: GQA y MLA",
+   "detalle": "Se presentan grouped-query attention y multi-head latent attention como formas de achicar el KV cache sin perder demasiada accuracy, con su efecto en throughput.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2243,
+   "fin_s": 2756
+  },
+  {
+   "inicio": "45:56",
+   "tema": "Cross-layer y local attention",
+   "detalle": "Se cubren el sharing del KV entre capas y la local attention intercalada con capas globales como otras vías para reducir memoria.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2756,
+   "fin_s": 3042
+  },
+  {
+   "inicio": "50:42",
+   "tema": "Resumen y preguntas sobre KV cache",
+   "detalle": "Se recapitulan las técnicas de reducción del KV cache y se responden preguntas sobre pesos compartidos y contextos largos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3042,
+   "fin_s": 3167
+  },
+  {
+   "inicio": "52:47",
+   "tema": "State-space models y linear attention",
+   "detalle": "Se explican los state-space models, Mamba y linear attention como arquitecturas con estado de tamaño constante que aceleran la inferencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3167,
+   "fin_s": 3676
+  },
+  {
+   "inicio": "1:01:16",
+   "tema": "Diffusion models para texto",
+   "detalle": "Se plantea generar tokens en paralelo y refinarlos iterativamente, rompiendo el cuello de botella autoregresivo, con ejemplos de velocidad en código.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3676,
+   "fin_s": 3896
+  },
+  {
+   "inicio": "1:04:56",
+   "tema": "Quantization y pruning",
+   "detalle": "Se ve cómo reducir la precisión (INT8, INT4, LLM.int8, AWQ) y podar modelos con distillation para ahorrar memoria y acelerar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3896,
+   "fin_s": 4247
+  },
+  {
+   "inicio": "1:10:47",
+   "tema": "Speculative decoding",
+   "detalle": "Un draft model barato propone tokens que el target model verifica en paralelo, logrando muestras exactas del modelo objetivo con cerca de 2x de speedup.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4247,
+   "fin_s": 4661
+  },
+  {
+   "inicio": "1:17:41",
+   "tema": "Serving dinámico y PagedAttention",
+   "detalle": "Se tratan continuous batching, selective batching y PagedAttention de vLLM para manejar tráfico heterogéneo y fragmentación de memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4661,
+   "fin_s": 4890
+  },
+  {
+   "inicio": "1:21:30",
+   "tema": "Resumen y cierre",
+   "detalle": "Se recapitula que la inferencia es memory-limited y dinámica, y que las mayores ganancias vienen de cambios en arquitectura y modelado.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4890,
+   "fin_s": 4972
+  }
+ ],
+ "modelo": "sonnet"
+}

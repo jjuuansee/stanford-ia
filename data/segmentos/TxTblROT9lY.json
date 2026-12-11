@@ -1,0 +1,113 @@
+{
+ "resumen": "Christopher Potts presenta la quinta parte de su serie sobre métodos y métricas, dedicada a la evaluación de modelos. Cubre la importancia de los baselines, la optimización de hiperparámetros y sus costos, la comparación de clasificadores con pruebas estadísticas, y dos problemas de los modelos de deep learning: la falta de convergencia y el efecto de la inicialización aleatoria.",
+ "temas": [
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "baselines",
+  "baseline aleatorio (DummyClassifier)",
+  "hypothesis-only baseline",
+  "optimización de hiperparámetros",
+  "cross-validation",
+  "conjunto de test (no tocarlo para tunear)",
+  "Wilcoxon signed-rank test",
+  "McNemar's test",
+  "early stopping",
+  "curvas de aprendizaje",
+  "inicialización aleatoria y semilla",
+  "búsqueda aleatoria y HalvingGridSearch"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y temario de la clase",
+   "detalle": "Potts presenta el overview: baselines, hiperparámetros, comparación de clasificadores, convergencia e inicialización aleatoria.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Por qué los baselines son fundamentales",
+   "detalle": "Los números de evaluación no tienen sentido aislados, y los baselines humanos y aleatorios sirven para contextualizar un resultado como 0.95 o 0.6 F1.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 37,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Baselines aleatorios y específicos de tarea",
+   "detalle": "Se recomienda usar DummyClassifier y DummyRegressor de scikit-learn y, en NLI y Story Cloze, comparar contra baselines que solo miran la hipótesis o los finales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 161,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Motivaciones para la optimización de hiperparámetros",
+   "detalle": "Se explica por qué hay que buscar buenos hiperparámetros para cada modelo (comparaciones justas y comprensión de la estabilidad) y la regla de tunear solo con train y dev, nunca con test.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 285,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Búsqueda exhaustiva y su costo prohibitivo",
+   "detalle": "Con grid search y cross-validation, el número de experimentos crece combinatoriamente, y con modelos grandes el costo en GPU hours vuelve inviable el enfoque ideal.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 411,
+   "fin_s": 538
+  },
+  {
+   "inicio": "08:58",
+   "tema": "Compromisos prácticos para reducir el costo",
+   "detalle": "Se listan alternativas como búsqueda aleatoria, usar pocas épocas o subconjuntos de datos, fijar hiperparámetros por heurística, usar un solo split o adoptar configuraciones de otros autores.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 538,
+   "fin_s": 698
+  },
+  {
+   "inicio": "11:38",
+   "tema": "Herramientas de búsqueda de hiperparámetros",
+   "detalle": "Se comparan GridSearchCV, RandomizedSearch y HalvingGridSearch de scikit-learn, y se menciona scikit-optimize para búsqueda basada en modelos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 698,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Comparación estadística de clasificadores",
+   "detalle": "Se distingue entre diferencias prácticas y diferencias estadísticas, usando intervalos de confianza y Wilcoxon con 10 a 20 corridas, o McNemar cuando solo se puede correr un experimento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 729,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Modelos sin convergencia y early stopping",
+   "detalle": "Las redes neuronales rara vez convergen y su test depende de la corrida, por lo que conviene evaluar en el dev set durante el entrenamiento y usar el parámetro early_stopping.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 822,
+   "fin_s": 982
+  },
+  {
+   "inicio": "16:22",
+   "tema": "Reportar curvas de aprendizaje en lugar de un número",
+   "detalle": "Un solo número resume mal a modelos potentes; conviene mostrar curvas de aprendizaje con intervalos de confianza y desgloses por categoría.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 982,
+   "fin_s": 1078
+  },
+  {
+   "inicio": "17:58",
+   "tema": "Inicialización aleatoria como hiperparámetro oculto",
+   "detalle": "Distintas semillas pueden cambiar significativamente los resultados en NER y en el XOR del notebook, por lo que la inicialización debería tratarse como un hiperparámetro más.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1078,
+   "fin_s": 1209
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

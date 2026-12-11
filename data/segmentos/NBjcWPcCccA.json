@@ -1,0 +1,194 @@
+{
+ "resumen": "La clase presenta el model-based reinforcement learning, que aprende un modelo de la dinámica del entorno y lo usa para planificar acciones, y lo compara con los métodos model-free. Luego extiende estas ideas a observaciones de alta dimensión como imágenes (espacios latentes, keypoints y predicción de video) y a escenarios de multitarea y meta-learning, incluido el caso en que la dinámica cambia entre tareas.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "Visión por computadora y CNNs",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Model-based RL",
+  "Model-free RL",
+  "Dynamics model",
+  "Eficiencia de muestras",
+  "Model predictive control (MPC)",
+  "Cross entropy method",
+  "Errores acumulados (compounding errors)",
+  "Espacio latente",
+  "Variational autoencoder (VAE)",
+  "Spatial softmax y keypoints",
+  "Predicción de video",
+  "Meta-learning de dinámicas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: entregas y fechas del curso",
+   "detalle": "Se anuncian la entrega de Homework 3, el primer milestone del proyecto y el feedback sobre las propuestas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 40
+  },
+  {
+   "inicio": "00:40",
+   "tema": "Plan de la clase y objetivos de aprendizaje",
+   "detalle": "Se presentan los temas del día: model-based RL, imágenes como entrada, y model-based meta-RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 40,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Ciclo general de los algoritmos de RL",
+   "detalle": "Se repasa el ciclo de generar muestras, ajustar un modelo y mejorar la política, contrastando Q-learning y policy gradient con los métodos basados en modelo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 104,
+   "fin_s": 169
+  },
+  {
+   "inicio": "02:49",
+   "tema": "Por qué aprender un modelo del entorno",
+   "detalle": "Se explica que el modelo de dinámica es un problema de aprendizaje supervisado, que mejora la eficiencia de muestras y que puede reutilizarse para distintos objetivos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 169,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Dinámica compartida entre tareas",
+   "detalle": "Se argumenta que en muchos casos las dinámicas del mundo no cambian entre tareas, sólo la función de recompensa, lo que vuelve el aprendizaje del modelo un problema de una sola tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 327,
+   "fin_s": 491
+  },
+  {
+   "inicio": "08:11",
+   "tema": "Optimizar acciones con backpropagation y muestreo",
+   "detalle": "Se describe cómo planificar con el modelo mediante gradientes a través del grafo computacional o mediante optimización sin gradientes con cross entropy method.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 491,
+   "fin_s": 648
+  },
+  {
+   "inicio": "10:48",
+   "tema": "Fallas del planning: sobreoptimismo y errores acumulados",
+   "detalle": "Se discuten los problemas de modelos imprecisos, que el optimizador explote esos errores, y la divergencia de secuencias de acciones abiertas, junto con la idea de reentrenar con datos nuevos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 648,
+   "fin_s": 965
+  },
+  {
+   "inicio": "16:05",
+   "tema": "Replanning con MPC y costo computacional",
+   "detalle": "Se explica replanificar en cada paso ejecutando sólo la primera acción, lo que corrige errores pero exige mucho cómputo, y se mencionan las recompensas esparsas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 965,
+   "fin_s": 1193
+  },
+  {
+   "inicio": "19:53",
+   "tema": "Debate: cuándo conviene model-based o model-free",
+   "detalle": "Se discute si los métodos model-free permiten comportamientos que el model-based no, concluyendo que depende de la fuerza de la optimización y de qué es más difícil de aprender, modelo o política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1193,
+   "fin_s": 1348
+  },
+  {
+   "inicio": "22:28",
+   "tema": "Multitarea con recompensa conocida: escritura con mano robótica",
+   "detalle": "Se muestran ejemplos de un único modelo planificando con distintas funciones de recompensa conocidas, como escribir dígitos o mover pelotas, incluido un experimento en robot real.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1348,
+   "fin_s": 1639
+  },
+  {
+   "inicio": "27:19",
+   "tema": "Meta-RL: aprender la función de recompensa",
+   "detalle": "Cuando no se conoce la recompensa, se meta-aprende un clasificador de éxito a partir de pocos ejemplos positivos y se usa para planificar con el modelo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1639,
+   "fin_s": 1735
+  },
+  {
+   "inicio": "28:55",
+   "tema": "Model-based RL con imágenes: el problema de partida",
+   "detalle": "Se plantea que sólo se observan imágenes, sin estado ni recompensa explícita, y se listan tres enfoques: espacio latente, modelar observaciones y predecir cantidades alternativas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1735,
+   "fin_s": 1828
+  },
+  {
+   "inicio": "30:28",
+   "tema": "Aprendizaje de representaciones latentes y modelo en ese espacio",
+   "detalle": "Se describe aprender un embedding de las observaciones y un modelo de transiciones dentro de él, usando VAE y distancias latentes como recompensa, con ejemplos como PlaNet y el brazo robótico.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1828,
+   "fin_s": 2340
+  },
+  {
+   "inicio": "39:00",
+   "tema": "Keypoints y spatial softmax como representación",
+   "detalle": "Se explica cómo extraer coordenadas de keypoints de forma diferenciable con spatial softmax, entrenadas con reconstrucción y una pérdida de suavidad, y sus límites con objetos idénticos y oclusiones.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2340,
+   "fin_s": 2843
+  },
+  {
+   "inicio": "47:23",
+   "tema": "Limitaciones de la representación: reconstrucción y colapso",
+   "detalle": "Se muestra que un autoencoder puede priorizar el brazo y no la pelota, y que optimizar sólo el error del modelo lleva a una solución degenerada, por lo que se sugieren objetivos de información mutua.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2843,
+   "fin_s": 3315
+  },
+  {
+   "inicio": "55:15",
+   "tema": "Predicción de video en el espacio de observaciones",
+   "detalle": "Se presentan modelos recurrentes y convolucionales que predicen frames y el movimiento de píxeles, y su uso en visual MPC con objetivos marcados por clicks sobre la imagen.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3315,
+   "fin_s": 3883
+  },
+  {
+   "inicio": "1:04:43",
+   "tema": "Habilidades complejas con demostraciones",
+   "detalle": "Se usan demostraciones de humanos para guiar el muestreo de acciones y la recolección de datos, lo que permite usar herramientas como escobas o ganchos y generalizar a herramientas no vistas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3883,
+   "fin_s": 4165
+  },
+  {
+   "inicio": "1:09:25",
+   "tema": "Predecir cantidades relevantes en lugar de imágenes",
+   "detalle": "Se propone predecir directamente eventos como agarrar un objeto o colisionar, que se relacionan con Q-learning, reduciendo la necesidad de generar imágenes pero requiriendo variables observables.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4165,
+   "fin_s": 4324
+  },
+  {
+   "inicio": "1:12:04",
+   "tema": "Model-based meta-RL con dinámicas que cambian",
+   "detalle": "Cuando la dinámica varía entre tareas, el aprendizaje del modelo se convierte en meta-learning, adaptándolo online con ventanas de experiencia, como en el robot hexápodo con pendientes y patas faltantes.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4324,
+   "fin_s": 4708
+  },
+  {
+   "inicio": "1:18:28",
+   "tema": "Resumen: ventajas y desventajas de model-based vs model-free",
+   "detalle": "Se comparan la reutilización de modelos entre recompensas, la menor cantidad de datos supervisados contra la desalineación de objetivos, y se propone combinar ambos enfoques.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4708,
+   "fin_s": 4803
+  },
+  {
+   "inicio": "1:20:03",
+   "tema": "Próximas clases y cierre con preguntas sobre sim2real",
+   "detalle": "Se anuncian las próximas clases sobre tareas secuenciales, presentaciones de papers y charlas invitadas, y se responde sobre meta-learning para sim2real.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4803,
+   "fin_s": 4946
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

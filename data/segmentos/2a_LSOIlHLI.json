@@ -1,0 +1,202 @@
+{
+ "resumen": "La clase presenta el optimization-based meta-learning, en particular MAML, que aprende una inicialización de parámetros pensada para adaptarse con pocos pasos de gradiente a una tarea nueva. Se comparan estos métodos con los black-box, se explica cómo calcular las derivadas de segundo orden necesarias y se discuten sus ventajas, costos y desafíos. Cierra con un caso de estudio de clasificación de cobertura terrestre a partir de imágenes satelitales.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Meta-learning (few-shot learning)",
+  "Black-box adaptation",
+  "Optimization-based meta-learning",
+  "MAML (Model-Agnostic Meta-Learning)",
+  "Fine-tuning con pocos datos",
+  "Gradiente de segundo orden",
+  "Hessian-vector products",
+  "Bi-level optimization",
+  "First-order MAML",
+  "Inductive bias",
+  "Distribution shift y extrapolación",
+  "Expresividad universal de MAML"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos de la clase y repaso del problema de meta-learning",
+   "detalle": "Se presentan los objetivos de la clase y se recuerda qué es el problema de meta-learning con el ejemplo de few-shot image classification en MiniImagenet.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Relación entre multitask, transfer learning y meta-learning",
+   "detalle": "Se comparan los tres escenarios, sus supuestos de estructura compartida entre tareas y cómo meta-learning puede verse como un caso de transfer learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 68,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Repaso de black-box adaptation",
+   "detalle": "Se explica que una red recibe el dataset de entrenamiento de la tarea y genera los pesos de otra red, entrenándose de punta a punta, con gran expresividad pero optimización difícil.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 196,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Meta-learning visto como optimización",
+   "detalle": "Se propone reemplazar la red que produce los parámetros por un proceso de optimización y meta-aprender sus grados de libertad, como la inicialización y la learning rate.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 294,
+   "fin_s": 357
+  },
+  {
+   "inicio": "05:57",
+   "tema": "Motivación desde fine-tuning y objetivo de MAML",
+   "detalle": "Se muestra que el fine-tuning desde pesos preentrenados funciona mal con datasets muy chicos, y que MAML busca una inicialización que generalice bien tras uno o pocos pasos de gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 357,
+   "fin_s": 486
+  },
+  {
+   "inicio": "08:06",
+   "tema": "Intuición geométrica del meta-entrenamiento",
+   "detalle": "Con un diagrama de parámetros se muestra cómo la inicialización meta-aprendida queda cerca del óptimo de cada tarea, y se responde si conviene usar más de un paso de gradiente.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 486,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Algoritmo MAML paso a paso",
+   "detalle": "Se describe el algoritmo: muestreo de un minibatch de tareas, split en train y test, fine-tuning desde los parámetros meta y actualización de theta con backpropagation a través del fine-tuning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 702,
+   "fin_s": 1098
+  },
+  {
+   "inicio": "18:18",
+   "tema": "Diferencia entre MAML y transfer learning clásico",
+   "detalle": "Se contrasta el objetivo de transfer learning, que minimiza la pérdida sobre las tareas de entrenamiento, con el de MAML, que optimiza el rendimiento después de hacer fine-tuning desde theta.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1098,
+   "fin_s": 1294
+  },
+  {
+   "inicio": "21:34",
+   "tema": "Preguntas sobre phi_i, batches y pasos internos",
+   "detalle": "Se aclara que phi_i es el resultado del fine-tuning, que el meta-gradiente se calcula con un solo paso externo y que el paso interno puede repetirse varias veces.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1294,
+   "fin_s": 1548
+  },
+  {
+   "inicio": "25:48",
+   "tema": "Cálculo del meta-gradiente y Hessian-vector products",
+   "detalle": "Se deriva por regla de la cadena el meta-gradiente y se muestra que solo hace falta el producto Hessiano-vector, no la Hessiana completa.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1548,
+   "fin_s": 2096
+  },
+  {
+   "inicio": "34:56",
+   "tema": "Múltiples pasos internos y derivadas de orden superior",
+   "detalle": "Se verifica que con dos o más pasos internos no aparecen derivadas de tercer orden porque cada paso se toma desde theta prime, y se comenta el soporte de TensorFlow y PyTorch.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2096,
+   "fin_s": 2422
+  },
+  {
+   "inicio": "40:22",
+   "tema": "Comparación conceptual entre black-box y optimization-based",
+   "detalle": "Se muestra que ambos métodos pueden verse como un mismo grafo de cómputo, donde MAML tiene un operador de gradiente embebido, y se explica cómo mezclar componentes.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2422,
+   "fin_s": 2579
+  },
+  {
+   "inicio": "42:59",
+   "tema": "Extrapolación a tareas fuera de distribución en Omniglot",
+   "detalle": "Se presenta un experimento con digitos sesgados y escalados donde MAML degrada menos que SNAIL y MetaNetworks, porque aplica fine-tuning en lugar de una red caja negra.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2579,
+   "fin_s": 2708
+  },
+  {
+   "inicio": "45:08",
+   "tema": "Preguntas sobre el experimento y los pasos en meta-test",
+   "detalle": "Se aclara que el shift ocurre solo en meta-test, que theta queda fijo al evaluar y que conviene hacer al menos tantos pasos de fine-tuning como en meta-entrenamiento.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2708,
+   "fin_s": 3021
+  },
+  {
+   "inicio": "50:21",
+   "tema": "Expresividad teórica de MAML y sus supuestos",
+   "detalle": "Se explica que, con una red suficientemente profunda, MAML puede aproximar cualquier procedimiento de aprendizaje bajo supuestos suaves como learning rate no nulo y gradientes que no pierden información sobre las etiquetas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3021,
+   "fin_s": 3151
+  },
+  {
+   "inicio": "52:31",
+   "tema": "Desafíos de inestabilidad y trucos de optimización",
+   "detalle": "Se listan problemas del optimizado bi-nivel y soluciones como aprender las learning rates, optimizar solo un subconjunto de parámetros o desacoplar estadísticas de batch norm.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3151,
+   "fin_s": 3435
+  },
+  {
+   "inicio": "57:15",
+   "tema": "Costo de memoria y aproximaciones como first-order MAML",
+   "detalle": "Se explica el costo de guardar todas las iteraciones internas, y se presentan aproximaciones como first-order MAML, Reptile, optimizar solo la última capa y el teorema de la función implícita.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3435,
+   "fin_s": 3660
+  },
+  {
+   "inicio": "1:01:00",
+   "tema": "Aclaraciones sobre phi, theta y arquitecturas para MAML",
+   "detalle": "Se distinguen los parámetros meta theta de los específicos de la tarea phi_i, y se aclara que MAML es agnóstico de la arquitectura aunque las RNN son más difíciles de combinar.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3660,
+   "fin_s": 3786
+  },
+  {
+   "inicio": "1:03:06",
+   "tema": "Resumen de ventajas y desventajas de optimization-based",
+   "detalle": "Se resume que el enfoque ofrece un buen sesgo inductivo inicial, mejor extrapolación, expresividad máxima y agnosticismo de modelo, a cambio de mayor costo computacional y de memoria.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3786,
+   "fin_s": 3879
+  },
+  {
+   "inicio": "1:04:39",
+   "tema": "Diferencia entre MAML y SGD convencional",
+   "detalle": "Se compara el update clásico de SGD con el de MAML, donde hay que retropropagar a través del paso de gradiente, y se explica la diferencia entre derivada total y parcial.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3879,
+   "fin_s": 4189
+  },
+  {
+   "inicio": "1:09:49",
+   "tema": "Caso de estudio: clasificación de cobertura terrestre",
+   "detalle": "Se presenta un trabajo que aplica MAML a segmentación de cobertura terrestre con imágenes satelitales, tratando cada región del mundo como una tarea, con datasets DeepGlobe y uno de regiones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4189,
+   "fin_s": 4576
+  },
+  {
+   "inicio": "1:16:16",
+   "tema": "Cierre y hoja de ruta de las próximas clases",
+   "detalle": "Se resume la clase y se anticipa la charla de Matt Johnson sobre diferenciación automática, los meta-learners no paramétricos, y el inicio de reinforcement learning en la semana 5.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4576,
+   "fin_s": 4629
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

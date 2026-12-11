@@ -1,0 +1,51 @@
+{
+ "resumen": "El video explica la regresión lineal múltiple con dos predictores (age y lstat) para estimar el valor mediano de las viviendas en distritos censales. Muestra cómo armar la matriz de diseño con fit_transform, cómo incluir todas las features menos la respuesta y cómo excluir una variable del modelo.",
+ "temas": [
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Regresión lineal múltiple",
+  "Matriz de diseño",
+  "fit_transform",
+  "ModelSpec",
+  "statsmodels",
+  "Coeficientes y errores estándar",
+  "Variable de respuesta (median value)",
+  "Selección de features con drop"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "fit_transform como atajo de fit y transform",
+   "detalle": "Se presenta la regresión múltiple con age y lstat y se explica que fit_transform llama fit y luego transform en un solo paso.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Matriz de diseño y resumen con statsmodels",
+   "detalle": "Se compara armar la matriz de diseño en un paso contra hacerlo en varios, y se usa el objeto de statsmodels para obtener la tabla de resultados con los efectos de lstat y age.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 30,
+   "fin_s": 92
+  },
+  {
+   "inicio": "01:32",
+   "tema": "Usar todas las features menos la respuesta",
+   "detalle": "Se usan las columnas de Boston excluyendo median value para pasar todos los predictores al ModelSpec sin escribir sus nombres a mano.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 92,
+   "fin_s": 124
+  },
+  {
+   "inicio": "02:04",
+   "tema": "Excluir age del conjunto de predictores",
+   "detalle": "Se elimina age de la lista de columnas para ajustar el modelo sin esa variable, quedando una fila menos en la matriz de diseño.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 124,
+   "fin_s": 146
+  }
+ ],
+ "modelo": "haiku"
+}

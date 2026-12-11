@@ -1,0 +1,168 @@
+{
+ "resumen": "Clase de Kate Rakelly sobre meta-reinforcement learning y exploración. Repasa policy gradient y cómo construir algoritmos de meta-RL con RNNs, MAML y MAESN, y después presenta PEARL, un método off-policy que modela la tarea como un POMDP con una creencia posterior sobre una variable latente.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Meta-reinforcement learning",
+  "Policy gradient y REINFORCE",
+  "RL² (meta-RL con RNN)",
+  "MAML aplicado a RL",
+  "Exploración estructurada con variable latente (MAESN)",
+  "POMDP y creencia sobre la tarea",
+  "Posterior sampling (Thompson sampling)",
+  "Inferencia variacional y cuello de botella de información",
+  "Soft actor-critic (SAC)",
+  "PEARL: meta-RL off-policy",
+  "Eficiencia muestral y distribution shift"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos de la clase y motivación del meta-learning",
+   "detalle": "Se presenta el temario y se motiva por qué queremos agentes generalistas que aprovechen la estructura compartida entre tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Formalismo de meta-learning supervisado y en RL",
+   "detalle": "Se comparan adaptación en clasificación few-shot y en RL, con inner loop y outer loop, y se explica que en RL además hay que explorar para recolectar datos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 132,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Policy gradient y REINFORCE como base",
+   "detalle": "Se recuerda la búsqueda directa de políticas con REINFORCE como formalización de trial and error.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 288,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Meta-RL con redes recurrentes: pros y contras",
+   "detalle": "Se usa una RNN como política entrenada con policy gradient para aprender el algoritmo de adaptación en el hidden state, con ventajas en expresividad y desventaja en consistencia.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 350,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "MAML en RL: consistencia y limitaciones de expresividad",
+   "detalle": "La adaptación con gradiente es consistente, pero con recompensas esparsas el policy gradient no aprende nada de trayectorias sin recompensa.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 476,
+   "fin_s": 604
+  },
+  {
+   "inicio": "10:04",
+   "tema": "Asignación de crédito para aprender a explorar",
+   "detalle": "Se muestra cómo el gradiente de MAML y el backprop through time de RL² dan crédito a las acciones exploratorias por las recompensas posteriores.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 604,
+   "fin_s": 731
+  },
+  {
+   "inicio": "12:11",
+   "tema": "Resultados de exploración en laberintos y navegación",
+   "detalle": "Se muestran ejemplos donde el enfoque recurrente y MAML exploran bien, y otros donde MAML no logra exploración coherente en ant y cart.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 731,
+   "fin_s": 921
+  },
+  {
+   "inicio": "15:21",
+   "tema": "Exploración temporalmente coherente vs. ruido aleatorio",
+   "detalle": "Se contrasta la exploración sistemática de un niño con la exploración aleatoria típica de RL y se argumenta que el ruido por paso no alcanza.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 921,
+   "fin_s": 1079
+  },
+  {
+   "inicio": "17:59",
+   "tema": "MAESN: exploración estructurada con variable latente",
+   "detalle": "Se condiciona la política en una variable latente Z muestreada del prior y adaptada con gradiente, y se muestran resultados de empuje de bloques.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1079,
+   "fin_s": 1369
+  },
+  {
+   "inicio": "22:49",
+   "tema": "Comparación de métodos y necesidad de off-policy",
+   "detalle": "Se resumen consistencia, expresividad y exploración de los tres métodos, y se marca que policy gradient es poco eficiente en muestras, lo que complica usarlo en robots.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1369,
+   "fin_s": 1595
+  },
+  {
+   "inicio": "26:35",
+   "tema": "Meta-RL como POMDP y creencia sobre la tarea",
+   "detalle": "Se plantea la tarea como una POMDP con la tarea como estado oculto y se ilustra con un grid world cómo actualizar una creencia con bayes y usar posterior sampling para explorar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1595,
+   "fin_s": 2106
+  },
+  {
+   "inicio": "35:06",
+   "tema": "Inferencia variacional, ELBO y encoder invariante",
+   "detalle": "Se aproxima el posterior con inferencia variacional, se interpreta el término de likelihood con Bellman error y el KL como cuello de botella, y se usa un encoder por tuplas con Gaussianas multiplicadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2106,
+   "fin_s": 2404
+  },
+  {
+   "inicio": "40:04",
+   "tema": "Soft actor-critic como base off-policy",
+   "detalle": "Se explica SAC, que maximiza recompensa y entropía con actor y critic separados entrrenados con Bellman error sobre un replay buffer.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2404,
+   "fin_s": 2607
+  },
+  {
+   "inicio": "43:27",
+   "tema": "PEARL: integración de la creencia con SAC y resultados",
+   "detalle": "Se agrega la creencia Q(z|c) como entrada al actor y critic, se separan datos on-policy para inferir la tarea de datos off-policy para entrenar, y se muestran 20 a 100 veces más eficiencia muestral que RL² y MAML.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2607,
+   "fin_s": 3133
+  },
+  {
+   "inicio": "52:13",
+   "tema": "Limitaciones de posterior sampling frente a exploración óptima",
+   "detalle": "Se explica que posterior sampling no es óptimo, por ejemplo en un entorno donde conviene recorrer el arco, y se compara con MAESN al cambiar dónde se aplica la restricción KL.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3133,
+   "fin_s": 3325
+  },
+  {
+   "inicio": "55:25",
+   "tema": "Resumen final y discusión sobre estabilidad",
+   "detalle": "Se resumen los puntos principales y se discute por qué el método es inestable en algunas regiones y los problemas de optimización multitarea y de distribution shift.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3325,
+   "fin_s": 3546
+  },
+  {
+   "inicio": "59:06",
+   "tema": "Preguntas sobre replay buffer, contexto y encoder",
+   "detalle": "Se responde cómo se usa el replay buffer para el contexto on-policy, si el encoder se entrena en paralelo con SAC y si re-muestrear el contexto en cada paso ayudaría.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3546,
+   "fin_s": 3987
+  },
+  {
+   "inicio": "1:06:27",
+   "tema": "Relabeling de recompensas entre tareas y cierre",
+   "detalle": "Se propone reutilizar datos de una tarea en otra mediante relabeling con un modelo generativo de recompensas, que no funcionó, y se cierra la clase.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3987,
+   "fin_s": 4047
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

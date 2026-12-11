@@ -1,0 +1,110 @@
+{
+ "resumen": "La clase es el lab de multiple testing en R: se simulan 100 hipótesis con datos normales, se muestra por qué un p-value bajo 0.05 en muchas pruebas produce falsos rechazos y cómo cae el poder cuando el efecto es chico. Después se calcula la family-wise error rate y se aplican los ajustes de Bonferroni y Holm con p.adjust sobre datos de cinco fund managers.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Multiple testing",
+  "Hipótesis nula y p-value",
+  "Error tipo I (falso rechazo)",
+  "Poder estadístico",
+  "Nivel de significancia alfa = 0.05",
+  "Family-wise error rate (FWER)",
+  "Corrección de Bonferroni",
+  "Método de Holm",
+  "p.adjust en R",
+  "t-test"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Preparación: semilla y 100 tests simulados",
+   "detalle": "Se fija la semilla y se crea una matriz de 10 filas por 100 columnas, donde cada columna es una hipótesis de media cero.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Desplazar medias y primer t-test",
+   "detalle": "Se suma 0.5 a las primeras 50 columnas y se corre un t-test sobre la primera, que da p-value 0.07 y no permite rechazar la nula.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 32,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Loop sobre 100 tests y tabla de decisiones",
+   "detalle": "Se corre el test en todas las columnas, se marca rechazo cuando el p-value es menor a 0.05 y se arma la tabla 2x2 de decisiones contra la verdad simulada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 129,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Errores tipo I y bajo poder con efecto chico",
+   "detalle": "Hay 3 falsos rechazos, cerca de los 2.5 esperados por alfa, pero solo 10 de 50 hipótesis falsas se rechazan porque el efecto de 0.5 y las 10 observaciones dan poca evidencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 255,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Repetición con diferencia de media 1",
+   "detalle": "Con efecto 1 se rechazan 41 de 50 hipótesis falsas y solo 1 falso rechazo, y la diferencia con los 3 anteriores se atribuye a la variación aleatoria.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 352,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Family-wise error rate según cantidad de tests",
+   "detalle": "Se grafica la FWER asumiendo hipótesis independientes para m de 1 a 500 y tres valores de alfa, mostrando que sube rápido hacia 1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 415,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Cinco fund managers y sus p-values",
+   "detalle": "Se carga el dataset de ISLR2, se toman cinco fund managers, se corre el t-test a cada uno y se ven los p-values, con los managers 1 y 3 como los más chicos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 509,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Corrección de Bonferroni con p.adjust",
+   "detalle": "Bonferroni multiplica cada p-value por m, con m igual a 5, y lo trunca en 1, y se verifica con un cálculo manual que da lo mismo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 540,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Método de Holm y el caso del manager 3",
+   "detalle": "Holm deja igual el menor p-value pero ajusta mejor el del manager 3, que queda apenas por debajo de 0.05 y permite rechazar la nula.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 602,
+   "fin_s": 634
+  },
+  {
+   "inicio": "10:34",
+   "tema": "Bonferroni versus Holm y el umbral de 0.05",
+   "detalle": "Los docentes discuten cuál método preferir, señalan que Bonferroni es más conservador de lo necesario y que el corte de 0.05 es arbitrario.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 634,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Cierre informal y bromas sobre inversiones",
+   "detalle": "Se cierra la clase con comentarios sobre la confianza en el resultado del manager 3 y bromas sobre no invertir siguiendo consejos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 666,
+   "fin_s": 705
+  }
+ ],
+ "modelo": "haiku"
+}

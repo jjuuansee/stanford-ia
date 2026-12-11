@@ -1,0 +1,39 @@
+# Stanford Talk: Inequality in Healthcare, AI & Data Science to Reduce Inequality - Improve Healthcare
+
+**CS221 — Artificial Intelligence: Principles and Techniques (Otoño 2021)** · Clase 54 de 60 · 1 h 13 min · [Ver en YouTube](https://www.youtube.com/watch?v=0IZhDmh1dmI)
+
+## Resumen
+
+Emma Pierson, investigadora de Microsoft Research y futura profesora de Cornell, presenta trabajos que usan IA y ciencia de datos para estudiar la desigualdad en tres áreas: discriminación en paradas y búsquedas policiales, brechas de dolor en osteoartritis de rodilla y disparidades en la propagación de COVID-19. Cierra con su trayectoria personal y una reflexión sobre elegir problemas que mejoren el mundo.
+
+**Temas:** [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Probabilidad, estadística y matemática](../../temas/probabilidad-estadistica-y-matematica.md)
+
+**Conceptos:** Discriminación en búsquedas policiales, Outcome test y hit rate, Infra-marginalidad, Modelo Bayesiano de umbrales (threshold test), Distribución beta y distribuciones discriminant, Kellgren-Lawrence grade (KLG), CNN para predecir dolor desde radiografías (ALG-P), Brecha de dolor y diversidad de datos, Iterative Proportional Fitting (IPF), Modelo SEIR sobre redes de movilidad, Grid search y RMSE, Disparidades de infección por nivel socioeconómico
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:05](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=5s) | **Presentación de Emma Pierson y agenda de la charla** | Se presenta a la oradora, egresada de Stanford, y se anuncia que la charla combina estudios sobre desigualdad con una historia personal. |
+| [02:44](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=164s) | **Por qué importan las paradas de tránsito policiales** | Se explica que las paradas de tránsito son una interacción frecuente con la policía y que existe preocupación por su carácter discriminatorio. |
+| [03:46](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=226s) | **Construcción de un dataset nacional de paradas policiales** | Se describe cómo se reunieron y estandarizaron datos de cientos de departamentos de policía, con más de 200 millones de paradas. |
+| [05:21](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=321s) | **Tests de discriminación: tasas de búsqueda y outcome test** | Se comparan las tasas de búsqueda y las tasas de acierto (hit rate) por raza, y se muestra por qué el outcome test sufre de infra-marginalidad. |
+| [10:39](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=639s) | **Threshold test: modelo Bayesiano de umbrales de búsqueda** | Se modela cada parada con una probabilidad de contrabando, distribuciones beta y un umbral de búsqueda, que se infiere con inferencia Bayesiana y se acelera con distribuciones discriminant. |
+| [18:01](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=1081s) | **Resultados policiales, impacto público y pregunta sobre nivel económico** | Se muestran umbrales más bajos para conductores negros e hispanos, el impacto en Los Ángeles y una pregunta sobre extender el modelo al estatus económico. |
+| [19:36](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=1176s) | **Desigualdad en dolor por osteoartritis de rodilla** | Se presenta la osteoartritis de rodilla y el hecho de que los grupos desfavorecidos reportan más dolor, con datos del Osteoarthritis Initiative. |
+| [22:12](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=1332s) | **La brecha de dolor persiste al controlar por severidad** | Se muestra con regresión lineal que controlar por el KLG reduce muy poco la brecha de dolor entre grupos raciales y socioeconómicos. |
+| [24:16](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=1456s) | **Hipótesis: factores fuera de la rodilla vs. dentro de la rodilla** | Se contrastan dos teorías para explicar la brecha: factores externos a la rodilla frente a rasgos radiográficos que el KLG no captura, con implicancias clínicas para cirugías. |
+| [26:51](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=1611s) | **CNN entrenada para predecir dolor desde radiografías** | En lugar de replicar el KLG, se entrena una red convolucional para predecir el puntaje de dolor del paciente (ALG-P) a partir de la radiografía, y se verifica con robustez. |
+| [30:29](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=1829s) | **ALG-P reduce la brecha de dolor y efecto de la diversidad** | Se muestra que ALG-P explica bastante más de la brecha que el KLG y que entrenar con datos diversos mejora el resultado. |
+| [32:34](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=1954s) | **Cirugías, IA en medicina y reflexión sobre sesgos** | Se muestra que ALG-P recomienda más cirugías a pacientes desfavorecidos y se discute cómo el ML puede aumentar o reducir disparidades, con preguntas sobre COMPAS. |
+| [35:10](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=2110s) | **COVID-19: redes de contacto y limitaciones de los modelos** | Se explica por qué la red de contactos determina la propagación del virus y por qué las estimaciones simplistas no alcanzan para preguntas de grano fino. |
+| [38:18](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=2298s) | **Estimar la red de movilidad con IPF** | Se usan datos de telefonía móvil de SafeGraph, ruidosos y agregados, y el algoritmo Iterative Proportional Fitting para estimar visitas horarias de vecindarios a lugares. |
+| [41:59](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=2519s) | **Modelo SEIR de transmisión sobre la red de movilidad** | Se describe el modelo SEIR con infecciones en vecindarios y en lugares, con tres parámetros libres por ciudad. |
+| [46:10](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=2770s) | **Ajuste de parámetros por grid search contra casos reales** | Se eligen los parámetros con grid search minimizando el RMSE frente a casos reportados, y se consideran parámetros dentro del 20% del mejor ajuste. |
+| [47:16](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=2836s) | **Simulación temporal y validación del ajuste a casos** | Se muestra la evolución de la movilidad y de los estados epidemiológicos, y que el modelo ajusta razonablemente los casos observados, incluso fuera de muestra. |
+| [50:21](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=3021s) | **Disparidades de infección por ingreso y lugares hacinados** | Se muestra que el modelo predice mayores tasas de infección en vecindarios de menor ingreso, por movilidad y por visitar lugares más pequeños y hacinados. |
+| [55:02](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=3302s) | **Reaperturas, mascarillas y otros usos de datos de movilidad** | Se explica que las reaperturas impactan más en barrios pobres, se responde una pregunta sobre mascarillas y se sugieren otras aplicaciones de movilidad y segregación. |
+| [58:41](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=3521s) | **Trayectoria personal: de la física a la IA en salud** | Cuenta su interés temprano por la matemática, su primera experiencia con IA en el colegio y su decisión de estudiar computación en Stanford. |
+| [1:04:52](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=3892s) | **Fracasos, BRCA y la búsqueda de impacto real** | Relata su diagnóstico genético, su paso por 23andMe, sus años de investigación con poco impacto y las lecciones que extrae. |
+| [1:09:42](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=4182s) | **Preguntas sobre sesgos cognitivos médicos y diferencias raciales** | Responde preguntas sobre sesgos cognitivos en decisiones médicas y sobre estudios de diferencias raciales, enfatizando la dificultad de establecer causalidad. |
+| [1:12:57](https://www.youtube.com/watch?v=0IZhDmh1dmI&t=4377s) | **Cierre de la sesión y agradecimientos** | Se cierra la sesión con aplausos y agradecimientos a la oradora por la charla y las preguntas. |

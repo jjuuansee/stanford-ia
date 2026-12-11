@@ -1,0 +1,170 @@
+{
+ "resumen": "Primera clase del curso CS330 de Stanford, dictada por Chelsea Finn, que cubre la logística del curso (equipo, evaluación, tareas y proyecto final) y presenta la motivación para estudiar multitask learning y meta-learning. Para eso usa ejemplos de robótica, la limitación de los especialistas que aprenden una sola tarea desde cero y el caso de los datos escasos, con una breve historia del campo.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Redes neuronales y backpropagation",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "multi-task learning",
+  "meta-learning",
+  "few-shot learning",
+  "aprendizaje por ensayo y error",
+  "especialistas vs. generalistas",
+  "distribución de tareas",
+  "estructura compartida entre tareas",
+  "long tail en los datos",
+  "transfer learning",
+  "domain adaptation",
+  "deep learning vs. features manuales",
+  "reinforcement learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida, staff, requisitos e inscripción",
+   "detalle": "Se presenta el equipo docente, las vías de consulta (Piazza, office hours), los requisitos previos y el proceso de inscripción.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Requisitos de TensorFlow y temario del curso",
+   "detalle": "Se explica la sesión de repaso de TensorFlow y se listan los temas del curso, desde algoritmos básicos hasta multitask RL y meta-RL.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 193,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Formato del curso: clases, lecturas y presentaciones",
+   "detalle": "Se describen los tres tipos de sesiones (clases, reading sessions y charlas invitadas) y la presentación grupal de papers.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 350,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Tareas, proyecto final y evaluación",
+   "detalle": "Se detallan las tres tareas prácticas, el proyecto final en grupos de 1 a 3 personas y la ponderación de la nota.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 413,
+   "fin_s": 568
+  },
+  {
+   "inicio": "09:28",
+   "tema": "Pendientes de la semana y preguntas de logística",
+   "detalle": "Se repasan las acciones inmediatas (inscribirse en Piazza, elegir papers, armar grupos) y se responden preguntas sobre PyTorch, GPUs y la política de presentación de proyectos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 568,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Robots como motivación para aprender habilidades reales",
+   "detalle": "Se plantea la pregunta de cómo lograr que agentes físicos aprendan habilidades en el mundo real y por qué la robótica enseña sobre inteligencia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 759,
+   "fin_s": 885
+  },
+  {
+   "inicio": "14:45",
+   "tema": "Aprendizaje por ensayo y error de robots y sus límites",
+   "detalle": "Se presentan ejemplos de robots que aprenden por reinforcement learning, pero no generalizan a nuevos objetos, bowls o entornos porque cada algoritmo se diseñó para una sola tarea.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 885,
+   "fin_s": 1105
+  },
+  {
+   "inicio": "18:25",
+   "tema": "Especialistas vs. generalistas: aprender como los humanos",
+   "detalle": "Se contrasta la supervisión detallada de los sistemas actuales con la forma en que los humanos aprenden habilidades simples y reutilizables antes de tareas complejas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1105,
+   "fin_s": 1327
+  },
+  {
+   "inicio": "22:07",
+   "tema": "Por qué deep learning: de features manuales a redes",
+   "detalle": "Se compara la visión por computadora de hace diez años (HOG, SIFT, SVM) con las redes neuronales actuales y se muestran los saltos de rendimiento en ImageNet y en traducción automática.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1327,
+   "fin_s": 1548
+  },
+  {
+   "inicio": "25:48",
+   "tema": "Multitarea cuando faltan datos y hay colas largas",
+   "detalle": "Se argumenta que el deep learning necesita datasets enormes, que muchos dominios (medicina, robótica, educación) no tienen, y que las distribuciones de cola larga complican casos como la conducción autónoma.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1548,
+   "fin_s": 1808
+  },
+  {
+   "inicio": "30:08",
+   "tema": "Qué es una tarea en multitarea y meta-learning",
+   "detalle": "Se define una tarea como un dataset más una función de pérdida, y se discute cómo las tareas pueden variar por objeto, persona, objetivo o idioma, con preguntas de la audiencia.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1808,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "Supuesto clave: las tareas deben compartir estructura",
+   "detalle": "Se explica que multitarea y meta-learning sólo ayudan si las tareas comparten estructura, y que incluso tareas aparentemente distintas suelen tenerla por las leyes físicas o el lenguaje.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2029,
+   "fin_s": 2188
+  },
+  {
+   "inicio": "36:28",
+   "tema": "Definiciones informales y diferencia con transfer y domain adaptation",
+   "detalle": "Se describen de forma informal los problemas de multitarea y meta-learning, y se compara el meta-learning con transfer learning y domain adaptation según la distribución de las tareas de test.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2188,
+   "fin_s": 2472
+  },
+  {
+   "inicio": "41:12",
+   "tema": "Multitarea como un único problema: agregar datos",
+   "detalle": "Se muestra que una forma simple de multitarea es unir los datasets y sumar las pérdidas, aunque explotar la estructura de las tareas puede dar mejores resultados.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2472,
+   "fin_s": 2534
+  },
+  {
+   "inicio": "42:14",
+   "tema": "Antecedentes históricos y por qué ahora",
+   "detalle": "Se repasan trabajos de los años 90 y principios de los 90 sobre redes compartidas y reglas de aprendizaje, y se explica por qué el auge actual del hardware y del deep learning vuelve el tema central.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2534,
+   "fin_s": 2634
+  },
+  {
+   "inicio": "43:54",
+   "tema": "Aplicaciones recientes y tendencias de investigación",
+   "detalle": "Se muestran ejemplos de traducción multilingüe, robots que aprenden de un video, simulación a realidad con drones, recomendaciones en YouTube y el aumento de búsquedas y citas sobre el tema.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2634,
+   "fin_s": 2792
+  },
+  {
+   "inicio": "46:32",
+   "tema": "Aprender con pocos datos en salud y robótica",
+   "detalle": "Se compara el tamaño de los datasets de deep learning con los de medicina, epilepsia y robótica, y se argumenta que estas técnicas son clave para hacer accesible el deep learning en esos dominios.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2792,
+   "fin_s": 2858
+  },
+  {
+   "inicio": "47:38",
+   "tema": "Cierre y tareas pendientes para la próxima clase",
+   "detalle": "Se recuerdan las acciones pendientes (Piazza, preferencias de papers, grupos de proyecto) y se anuncia que el miércoles se verán las bases de multitarea y meta-learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2858,
+   "fin_s": 2887
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

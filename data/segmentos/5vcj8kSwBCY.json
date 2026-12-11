@@ -1,0 +1,153 @@
+{
+ "resumen": "Charla de Ashish Vaswani y Anna Huang sobre self-attention como alternativa a las RNNs y las convoluciones para aprender representaciones de datos de longitud variable. Se presenta la arquitectura Transformer, su aplicación en traducción automática, generación de imágenes y música, y el uso de relative attention. El final cubre generación no autorregresiva y el auge del transfer learning con BERT y GPT.",
+ "temas": [
+  "Transformers y atención",
+  "Visión por computadora y CNNs",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "self-attention",
+  "multi-head attention",
+  "query, key y value",
+  "codificación posicional",
+  "máscara causal en el decoder",
+  "complejidad cuadrática frente a dimensión",
+  "conexiones residuales",
+  "relative attention",
+  "modelado autorregresivo de imágenes",
+  "non-local means",
+  "Music Transformer",
+  "decodificación no autorregresiva"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los oradores y objetivo de la charla",
+   "detalle": "Se introducen Ashish Vaswani y Anna Huang, y se plantea que la charla busca mostrar por qué self-attention tiene buenos inductive biases para los datos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Límites de las RNNs y alternativas convolucionales",
+   "detalle": "Se explica que las RNNs cuestan de paralelizar y comprimen la historia en un vector fijo, mientras que las convoluciones secuenciales permiten más paralelismo pero necesitan muchas capas para dependencias largas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 66,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Atención como representación y sus propiedades",
+   "detalle": "Se define self-attention como recomputar cada posición como combinación ponderada de su entorno según similitud de contenido, con camino de longitud constante entre cualquier par de posiciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 383,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Arquitectura Transformer: encoder, decoder y posiciones",
+   "detalle": "Se describe el encoder con capas de self-attention y feed-forward con residuales, el decoder con máscara causal y encoder-decoder attention, y los position embeddings que mantienen el orden.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 605,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Cálculo de la atención y su costo computacional",
+   "detalle": "Se detalla el cálculo con proyecciones query, key y value, softmax y escalado, y se compara su costo cuadrático en la longitud con el costo cuadrático en la dimensión de RNNs y convoluciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 761,
+   "fin_s": 949
+  },
+  {
+   "inicio": "15:49",
+   "tema": "Multi-head attention y su relación con convoluciones",
+   "detalle": "Se explica que varias cabezas de atención pueden capturar relaciones distintas (quién, qué, a quién) en paralelo, y que en el límite pueden simular una convolución.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 949,
+   "fin_s": 1079
+  },
+  {
+   "inicio": "17:59",
+   "tema": "Resultados en traducción automática y expresividad frente a SGD",
+   "detalle": "Se presentan los resultados de estado del arte en inglés-alemán e inglés-francés en WMT 2014 y se argumenta que la arquitectura es favorable para el entrenamiento con SGD más que por expresividad.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1079,
+   "fin_s": 1172
+  },
+  {
+   "inicio": "19:32",
+   "tema": "Importancia de las conexiones residuales y de la posición",
+   "detalle": "Se muestra que, sin residuales, la atención encoder-decoder pierde su patrón diagonal, lo que evidencia que los residuales transportan información posicional a todas las capas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1172,
+   "fin_s": 1266
+  },
+  {
+   "inicio": "21:06",
+   "tema": "Self-similarity en imágenes y música",
+   "detalle": "Se argumenta que imágenes y música tienen patrones que se repiten a distintas escalas y distancias, lo que motiva usar self-attention para modelarlos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1266,
+   "fin_s": 1361
+  },
+  {
+   "inicio": "22:41",
+   "tema": "Image Transformer y paralelo con non-local means",
+   "detalle": "Se plantea el modelado autorregresivo de imágenes con maximum likelihood, se conecta la atención con non-local means y se reemplazan palabras por píxeles o parches.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1361,
+   "fin_s": 1578
+  },
+  {
+   "inicio": "26:18",
+   "tema": "Rasterización por bloques y resultados en imágenes",
+   "detalle": "Se describen las dos rasterizaciones usadas para limitar la longitud de secuencia y se muestran resultados en perplexity, super-resolución y evaluación con humanos frente a trabajos previos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1578,
+   "fin_s": 1837
+  },
+  {
+   "inicio": "30:37",
+   "tema": "Música simbólica y Music Transformer",
+   "detalle": "Anna Huang presenta la representación MIDI de la música, compara RNN, Transformer y Music Transformer con ejemplos de continuación de motivos y muestra la atención sobre las notas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1837,
+   "fin_s": 2272
+  },
+  {
+   "inicio": "37:52",
+   "tema": "Relative attention y eficiencia de memoria",
+   "detalle": "Se explica cómo sumar un término que depende de la distancia relativa entre posiciones, y el truco de skewing que evita construir un tensor 3D grande y permite secuencias de miles de tokens.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2272,
+   "fin_s": 2677
+  },
+  {
+   "inicio": "44:37",
+   "tema": "Relative attention en imágenes, grafos y message passing",
+   "detalle": "Se muestra que relative attention logra translational equivariance como las convoluciones y se conecta self-attention con las redes de message passing sobre grafos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2677,
+   "fin_s": 2960
+  },
+  {
+   "inicio": "49:20",
+   "tema": "Generación no autorregresiva y decodificación más rápida",
+   "detalle": "Se explica por qué la generación secuencial es lenta por la multimodalidad de las salidas y se revisan trabajos que hacen decisiones en espacio latente o refinamiento iterativo para paralelizar.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2960,
+   "fin_s": 3089
+  },
+  {
+   "inicio": "51:29",
+   "tema": "Transfer learning, escalado y variantes de Transformer",
+   "detalle": "Se mencionan GPT, BERT, Mesh-TensorFlow, Universal Transformers y Transformer-XL como extensiones de la idea, y se cierra con líneas abiertas sobre self-supervision y el costo cuadrático.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3089,
+   "fin_s": 3228
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

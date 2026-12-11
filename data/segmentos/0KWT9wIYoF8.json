@@ -1,0 +1,162 @@
+{
+ "resumen": "Primera clase del curso CS330 de Stanford (otoño 2020), con la presentación del programa y la motivación de estudiar multi-task learning y meta-learning. Se argumenta por qué los sistemas especialistas no alcanzan para robots y otras aplicaciones con pocos datos, se introduce few-shot learning y se formalizan los dos problemas centrales del curso, cerrando con preguntas sobre la diferencia entre meta-learning y transfer learning.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Redes neuronales y backpropagation",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Multi-task learning",
+  "Meta-learning",
+  "Few-shot learning",
+  "Transfer learning vs. meta-learning",
+  "Fine-tuning",
+  "Definición de tarea (dataset + loss function)",
+  "Estructura compartida entre tareas",
+  "Long tail de datos",
+  "Sistemas especialistas vs. generalistas",
+  "Reinforcement learning desde cero con robots",
+  "Deep learning end-to-end",
+  "AlexNet y features diseñadas a mano"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y presentación de los instructores",
+   "detalle": "Chelsea y Karol se presentan, y Karol comenta su trayectoria y el rol que tendrá en algunas clases.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Plan del curso, casos de estudio y temas excluidos",
+   "detalle": "Se presentan los casos de estudio, el recorrido de temas (multitarea, meta-learning, RL) y se aclara que AutoML queda afuera.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 160,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Motivación: agentes generalistas y robots en el mundo real",
+   "detalle": "Se muestra el trabajo del laboratorio con robots que aprenden habilidades diversas y por qué la robótica exige generalización.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 319,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Robots aprendiendo por RL desde cero y sus límites",
+   "detalle": "Se describen experimentos de RL con visión end-to-end y el problema de que cada tarea y entorno requiere entrenar desde cero con supervisión humana intensiva.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 442,
+   "fin_s": 632
+  },
+  {
+   "inicio": "10:32",
+   "tema": "Especialistas vs. generalistas y el aprendizaje humano",
+   "detalle": "Se contrasta la IA especialista, que resuelve una sola tarea, con el aprendizaje humano, que explora entornos ricos con poca supervisión.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 632,
+   "fin_s": 851
+  },
+  {
+   "inicio": "14:11",
+   "tema": "Por qué deep learning: de features manuales a end-to-end",
+   "detalle": "Se explica cómo la visión por computadora pasó de pipelines diseñados a mano a redes entrenadas de punta a punta, con ejemplos como AlexNet y traducción automática.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 851,
+   "fin_s": 1107
+  },
+  {
+   "inicio": "18:27",
+   "tema": "Cuándo el deep learning clásico no alcanza",
+   "detalle": "Se plantean escenarios con pocos datos, distribuciones de cola larga y necesidad de aprender algo nuevo rápidamente, donde multitarea y meta-learning son útiles.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1107,
+   "fin_s": 1233
+  },
+  {
+   "inicio": "20:33",
+   "tema": "Quiz de few-shot learning: pinturas de Braque y Cezanne",
+   "detalle": "Se hace una pregunta de clasificación con seis ejemplos de entrenamiento para mostrar que los humanos aprovechan conocimiento previo para aprender con muy pocos datos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1233,
+   "fin_s": 1388
+  },
+  {
+   "inicio": "23:08",
+   "tema": "Qué es una tarea y el supuesto de estructura compartida",
+   "detalle": "Se define tarea como dataset más loss function y se argumenta que las tareas deben compartir estructura para que el aprendizaje conjunto sirva.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1388,
+   "fin_s": 1551
+  },
+  {
+   "inicio": "25:51",
+   "tema": "Definiciones de multitarea y meta-learning",
+   "detalle": "Se enuncian informalmente los dos problemas centrales del curso y se discute que la multitarea puede reducirse a single-task sumando datasets y pérdidas, aunque a veces conviene algo más.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1551,
+   "fin_s": 1707
+  },
+  {
+   "inicio": "28:27",
+   "tema": "Preguntas sobre transfer learning, fine-tuning y meta-learning",
+   "detalle": "Se responden preguntas sobre la diferencia entre transfer learning, que diseña reglas de transferencia como fine-tuning, y meta-learning, que optimiza explícitamente la transferibilidad.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1707,
+   "fin_s": 1960
+  },
+  {
+   "inicio": "32:40",
+   "tema": "Antecedentes de los 90 y por qué estudiarlo ahora",
+   "detalle": "Se citan trabajos de Caruana, Thrun y Bengio de los años 90 y se muestran avances recientes en NLP, robótica y transferencia sim-to-real.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1960,
+   "fin_s": 2055
+  },
+  {
+   "inicio": "34:15",
+   "tema": "Aplicaciones recientes en NLP, robótica y sim-to-real",
+   "detalle": "Se presentan ejemplos de traducción multilingüe, modelos multitarea tipo text-to-text, one-shot imitation learning y entrenamiento en simulación transferido a un quadcopter real.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2055,
+   "fin_s": 2150
+  },
+  {
+   "inicio": "35:50",
+   "tema": "Crecimiento del interés y datos escasos en problemas reales",
+   "detalle": "Se muestran tendencias de búsquedas y citas, y se compara el volumen de datos de benchmarks masivos con los de problemas médicos y robóticos reales, para motivar la democratización del deep learning.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2150,
+   "fin_s": 2248
+  },
+  {
+   "inicio": "37:28",
+   "tema": "Desafíos abiertos y disclaimer sobre el estado del campo",
+   "detalle": "Se aclara que muchas de las ideas del curso están en la frontera de la investigación y todavía tienen preguntas abiertas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2248,
+   "fin_s": 2310
+  },
+  {
+   "inicio": "38:30",
+   "tema": "Similitud entre tareas y dependencia de la representación",
+   "detalle": "Se responde que las tareas necesitan compartir estructura, se discute si puede medirse su similitud y por qué depende de la representación actual del modelo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2310,
+   "fin_s": 2474
+  },
+  {
+   "inicio": "41:14",
+   "tema": "Pregunta sobre percepción por cámara y cierre de clase",
+   "detalle": "Se responde que muchos benchmarks de visión multitarea entrenan un solo modelo para segmentar, detectar y predecir normales, y se anuncia que la próxima clase cubrirá los fundamentos de multitarea y transfer.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2474,
+   "fin_s": 2546
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,127 @@
+{
+ "resumen": "Clase de CS224W (Stanford, Leskovec, 2021) sobre cómo diseñar la GNN más expresiva. Se explica que la expresividad depende de la función de agregación de vecinos, que mean y max pooling pierden información, y que la agregación por suma con MLPs (GIN) es inyectiva. Luego se muestra la relación de GIN con el test de Weisfeiler-Lehman y se cierra con las limitaciones de message passing.",
+ "temas": [
+  "Grafos y GNNs",
+  "Teoría del aprendizaje",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "expresividad de GNNs",
+  "función de agregación inyectiva",
+  "multi-set",
+  "mean pooling vs. max pooling vs. sum pooling",
+  "teorema de aproximación universal",
+  "GIN (Graph Isomorphism Network)",
+  "test de Weisfeiler-Lehman (WL)",
+  "color refinement",
+  "message passing",
+  "features de nodo indistinguibles"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Expresividad de GNNs y agregación inyectiva",
+   "detalle": "Se plantea que la expresividad de una GNN depende de su función de agregación de vecinos, y que la inyectiva es la más expresiva.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Agregación como función sobre multi-sets",
+   "detalle": "Se modela la agregación de vecinos como una función sobre multi-sets, que deben conservar toda la información de los hijos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 66,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Fallas de mean pooling en GCN",
+   "detalle": "Se muestra que el promedio no distingue multi-sets con la misma proporción de colores, usando features one-hot como ejemplo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 192,
+   "fin_s": 405
+  },
+  {
+   "inicio": "06:45",
+   "tema": "Fallas de max pooling en GraphSAGE",
+   "detalle": "Se muestra que el máximo no distingue multi-sets con el mismo conjunto de colores distintos, por lo que no es inyectivo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 405,
+   "fin_s": 529
+  },
+  {
+   "inicio": "08:49",
+   "tema": "Resumen: agregadores no inyectivos",
+   "detalle": "Se concluye que GCN y GraphSAGE pierden información al no ser inyectivos y por eso no son las GNN máximamente expresivas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 529,
+   "fin_s": 592
+  },
+  {
+   "inicio": "09:52",
+   "tema": "Teorema para funciones inyectivas sobre multi-sets",
+   "detalle": "Se enuncia que toda función inyectiva sobre multi-sets puede escribirse como f aplicada a cada elemento, suma y luego φ, con intuición de conteo tipo one-hot.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 592,
+   "fin_s": 809
+  },
+  {
+   "inicio": "13:29",
+   "tema": "Modelar f y φ con MLPs y aproximación universal",
+   "detalle": "Se usan MLPs para aprender f y φ, justificado por el teorema de aproximación universal, y se define GIN como la GNN más expresiva de la clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 809,
+   "fin_s": 1063
+  },
+  {
+   "inicio": "17:43",
+   "tema": "Resumen del aporte de GIN con suma",
+   "detalle": "Se recapitula que la agregación por suma captura la estructura del grafo de cómputo y es mejor que mean o max.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1063,
+   "fin_s": 1095
+  },
+  {
+   "inicio": "18:15",
+   "tema": "Algoritmo WL y color refinement",
+   "detalle": "Se explica el test de Weisfeiler-Lehman como refinamiento iterativo de colores por hashing de vecinos, usando un ejemplo de dos grafos no isomorfos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1095,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "GIN como versión neuronal de WL",
+   "detalle": "Se escribe GIN como una actualización similar a WL, con ε aprendible, y se muestra que el one-hot con suma es inyectivo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1381,
+   "fin_s": 1576
+  },
+  {
+   "inicio": "26:16",
+   "tema": "Equivalencia de expresividad entre GIN y WL",
+   "detalle": "Se concluye que GIN y WL tienen la misma expresividad, que es el límite superior para GNNs de message passing.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1576,
+   "fin_s": 1669
+  },
+  {
+   "inicio": "27:49",
+   "tema": "Cota superior y poder práctico de GIN",
+   "detalle": "Se explica que GIN alcanza la cota de WL, que distingue la mayoría de los grafos del mundo real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1669,
+   "fin_s": 1764
+  },
+  {
+   "inicio": "29:24",
+   "tema": "Ranking de poolings y límites de message passing",
+   "detalle": "Se ordenan mean, max y sum por poder discriminativo y se cierra con que los nodos con igual computation graph no se distinguen sin features ricos o referencias.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1764,
+   "fin_s": 1912
+  }
+ ],
+ "modelo": "haiku"
+}

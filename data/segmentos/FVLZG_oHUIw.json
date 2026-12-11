@@ -1,0 +1,209 @@
+{
+ "resumen": "Segunda mitad de la clase de CS229 (Stanford, 2022). Se termina PCA con la derivación de los componentes principales como eigenvectores de la matriz de covarianza y la elección de K, y después se presenta ICA con el problema del cocktail party, donde la no-Gaussianidad de las fuentes permite recuperarlas por MLE. Al final, el profesor cierra con una introducción a weak supervision y su modelo de estimación de precisión de las fuentes de etiquetas.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "PCA",
+  "Eigenvector principal",
+  "Matriz de covarianza",
+  "Descomposición espectral",
+  "Residual de proyección",
+  "Centrado y escalado de datos",
+  "ICA (Independent Component Analysis)",
+  "Matriz de mezcla y matriz de desmezcla",
+  "Ambigüedad de escala y de permutación",
+  "Cambio de variable con determinante",
+  "MLE y descenso por gradiente",
+  "Weak supervision"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase: PCA e ICA",
+   "detalle": "Se presenta lo que se va a cubrir hoy (cerrar PCA y arrancar ICA), el tipo de tarea del homework y la nota de que weak supervision es opcional.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "1:37",
+   "tema": "Repaso de PCA: subespacios y ejemplo de MPG",
+   "detalle": "Se recuerda que PCA busca un subespacio lineal no probabilístico y se motiva con el ejemplo de autos con millas por galón en ciudad y en ruta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 97,
+   "fin_s": 161
+  },
+  {
+   "inicio": "2:41",
+   "tema": "Centrado de datos y base ortogonal",
+   "detalle": "Se explica por qué hay que centrar los datos para que los subespacios pasen por el origen y cómo escribir cada punto en una base ortogonal con coordenadas alfa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 161,
+   "fin_s": 347
+  },
+  {
+   "inicio": "5:47",
+   "tema": "Coordenadas y reducción de dimensión",
+   "detalle": "Se aclara que los coeficientes pueden ser negativos y que quedarse con las primeras K coordenadas es la compresión que define la reducción de dimensión.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 347,
+   "fin_s": 503
+  },
+  {
+   "inicio": "8:23",
+   "tema": "Preprocesamiento: centrado y escalado de variables",
+   "detalle": "Se justifica dividir cada componente por su varianza para que unidades distintas, como millas y pies por galón, no dominen el cálculo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 503,
+   "fin_s": 564
+  },
+  {
+   "inicio": "9:24",
+   "tema": "Proyección sobre una recta y residual",
+   "detalle": "Se deriva el coeficiente alfa como el producto punto con el vector unitario minimizando la distancia al punto, y se define el residual.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 564,
+   "fin_s": 817
+  },
+  {
+   "inicio": "13:37",
+   "tema": "Proyección sobre subespacios de dimensión k",
+   "detalle": "Se generaliza la proyección a k vectores ortogonales usando la ortogonalidad para simplificar la derivada del error.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 817,
+   "fin_s": 976
+  },
+  {
+   "inicio": "16:16",
+   "tema": "Minimizar residual o maximizar varianza",
+   "detalle": "Se plantean las dos formulaciones equivalentes de PCA en el espacio euclídeo y se escribe el problema de maximizar la varianza proyectada.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 976,
+   "fin_s": 1131
+  },
+  {
+   "inicio": "18:51",
+   "tema": "Descomposición espectral de matrices simétricas",
+   "detalle": "Se recuerdan los hechos de álgebra lineal: la diagonalización ortogonal de matrices simétricas, los eigenvalues reales ordenados y por qué el máximo se logra en el eigenvector principal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1131,
+   "fin_s": 1684
+  },
+  {
+   "inicio": "28:04",
+   "tema": "Covarianza y eigenvector principal en PCA",
+   "detalle": "Se reescribe la varianza proyectada como u transpuesta por la matriz de covarianza, de modo que la solución óptima es el eigenvector principal de esa matriz.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1684,
+   "fin_s": 1941
+  },
+  {
+   "inicio": "32:21",
+   "tema": "Representación en K componentes",
+   "detalle": "Se muestra cómo mapear los datos a los K eigenvectores principales y por qué eso reduce dimensión sin tirar la mayor parte de la varianza.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1941,
+   "fin_s": 2066
+  },
+  {
+   "inicio": "34:26",
+   "tema": "Elección de K por varianza explicada",
+   "detalle": "Se explica usar la traza de la matriz (suma de eigenvalues) para estimar cuánta varianza se captura con K componentes sin calcular el SVD completo, y el riesgo de sobreajuste con K grande.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2066,
+   "fin_s": 2345
+  },
+  {
+   "inicio": "39:05",
+   "tema": "ICA: el problema del cocktail party",
+   "detalle": "Se presenta la historia de dos personas hablando frente a dos micrófonos y el objetivo de recuperar las señales originales a partir de las mezclas registradas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2345,
+   "fin_s": 2500
+  },
+  {
+   "inicio": "41:40",
+   "tema": "Modelo de mezcla X = A·S",
+   "detalle": "Se formaliza que cada micrófono registra una combinación lineal fija de las fuentes en cada instante, con la misma cantidad de micrófonos y de hablantes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2500,
+   "fin_s": 2795
+  },
+  {
+   "inicio": "46:35",
+   "tema": "Ambigüedades del modelo y matriz de desmezcla W",
+   "detalle": "Se introduce W como la inversa de A y se señalan las ambigüedades de identidad de las fuentes y de escala, que no se pueden determinar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2795,
+   "fin_s": 2991
+  },
+  {
+   "inicio": "49:51",
+   "tema": "Por qué las fuentes no pueden ser Gaussianas",
+   "detalle": "Se muestra que con fuentes Gaussianas la distribución es invariante a rotaciones y el modelo no es identificable, por lo que hace falta una distribución no Gaussiana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2991,
+   "fin_s": 3216
+  },
+  {
+   "inicio": "53:36",
+   "tema": "Cambio de variable y determinante del Jacobiano",
+   "detalle": "Se explica con un ejemplo uniforme cómo la densidad de una transformación lineal depende del valor absoluto del determinante.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3216,
+   "fin_s": 3516
+  },
+  {
+   "inicio": "58:36",
+   "tema": "ICA como MLE y descenso por gradiente",
+   "detalle": "Se escribe la verosimilitud de W con una función sigmoide como densidad de las fuentes y se plantea optimizarla por gradiente, incluyendo el término log det de W.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3516,
+   "fin_s": 3832
+  },
+  {
+   "inicio": "1:03:52",
+   "tema": "Preguntas sobre la distribución G de las fuentes",
+   "detalle": "Se responde por qué cualquier densidad no rotacionalmente invariante sirve como prior de las fuentes y cómo se normaliza una función para que sea densidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3832,
+   "fin_s": 4078
+  },
+  {
+   "inicio": "1:07:58",
+   "tema": "Weak supervision y data-centric AI: motivación",
+   "detalle": "Se explica que los modelos son commodities y que el cuello de botella es el training data ruidoso, que motiva el enfoque de weak supervision.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4078,
+   "fin_s": 4231
+  },
+  {
+   "inicio": "1:10:31",
+   "tema": "Funciones de voto para NER sin etiquetas",
+   "detalle": "Se muestra con un ejemplo de reconocimiento de entidades cómo varias fuentes ruidosas votan personas o hospitales y el objetivo de estimar la etiqueta correcta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4231,
+   "fin_s": 4357
+  },
+  {
+   "inicio": "1:12:37",
+   "tema": "Modelo generativo y estructura de la inversa de la covarianza",
+   "detalle": "Se describe el modelo de precisión de cada fuente y cómo la inversa de la matriz de covarianza permite resolver las precisiones de forma exacta, a diferencia de EM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4357,
+   "fin_s": 4543
+  },
+  {
+   "inicio": "1:15:43",
+   "tema": "Uso en producción y cierre de la clase",
+   "detalle": "Se comenta que estas técnicas siguen en producción en search ads, YouTube, Gmail y productos de Apple, y se cierra la clase pasando la posta.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4543,
+   "fin_s": 4608
+  }
+ ],
+ "modelo": "haiku"
+}

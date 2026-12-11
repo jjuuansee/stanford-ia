@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase presenta los grafos heterogéneos, donde nodos y aristas tienen tipos, y explica por qué conviene modelarlos con relaciones (tripletas nodo-arista-nodo). Se estudia en detalle Relational GCN (RGCN), con sus técnicas para reducir parámetros y su uso en link prediction, y después se introduce Heterogeneous Graph Transformer (HGT) como extensión basada en atención. Cierra con un marco de diseño para GNNs heterogéneas y con los benchmarks de Microsoft Academic Graph.",
+ "temas": [
+  "Grafos y GNNs",
+  "Transformers y atención",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Grafo heterogéneo",
+  "Relación como tripleta (nodo, arista, nodo)",
+  "RGCN (Relational GCN)",
+  "Pesos específicos por tipo de relación",
+  "Block diagonal y basis decomposition",
+  "Link prediction con split de aristas",
+  "Negative sampling por corrupción de aristas",
+  "Hits@k y MRR",
+  "Microsoft Academic Graph (OGB)",
+  "HGT (Heterogeneous Graph Transformer)",
+  "Scaled dot-product attention",
+  "Design space de GNNs heterogéneas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda de la clase y anuncio de la propuesta",
+   "detalle": "Se presentan los temas del día (RGCN, HGT y design space) y se recuerda que la propuesta del proyecto vence hoy.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Motivación: tipos de nodos y de aristas",
+   "detalle": "Se explica por qué los grafos reales tienen tipos de nodos y aristas, con ejemplos como una red de citas entre papers y autores.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 70,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Relaciones como tripletas y definición formal",
+   "detalle": "Se define la relación como la tripleta (nodo inicial, arista, nodo final) y se formaliza el grafo heterogéneo con sus conjuntos de nodos, tipos, relaciones y aristas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 321,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Ejemplos reales de grafos heterogéneos",
+   "detalle": "Se revisan ejemplos de grafos biomédicos, de vuelos, de e-commerce para recomendación y el Academic Graph, junto con una pregunta sobre relaciones con jerarquía.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 674,
+   "fin_s": 996
+  },
+  {
+   "inicio": "16:36",
+   "tema": "Cuándo usar tipos o features de nodo",
+   "detalle": "Se discute si el tipo puede codificarse como feature con one-hot o si conviene modelarlo como tipo, considerando dimensiones distintas y pesos compartidos, junto con el costo computacional y de almacenamiento.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 996,
+   "fin_s": 1416
+  },
+  {
+   "inicio": "23:36",
+   "tema": "De GCN a RGCN: un peso por tipo de relación",
+   "detalle": "Se parte de la ecuación de GCN y se extiende con una matriz de pesos por relación, sumando primero dentro de cada relación y después entre relaciones, con preguntas sobre tratar cada tipo como un grafo separado.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1416,
+   "fin_s": 2152
+  },
+  {
+   "inicio": "35:52",
+   "tema": "Reducción de parámetros: block diagonal y basis",
+   "detalle": "Se explican dos formas de reducir la cantidad de pesos por relación, la matriz block diagonal y la basis decomposition, y se discute cuándo tiene sentido tener muchos tipos de aristas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2152,
+   "fin_s": 2502
+  },
+  {
+   "inicio": "41:42",
+   "tema": "Link prediction: split, scoring y negative sampling",
+   "detalle": "Se describe la separación de aristas en message, supervision, validación y test por cada relación, el scoring de aristas faltantes y la generación de negativos corrompiendo una arista positiva.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2502,
+   "fin_s": 3108
+  },
+  {
+   "inicio": "51:48",
+   "tema": "Métricas de ranking para evaluar link prediction",
+   "detalle": "Se explica la evaluación por ranking de la arista positiva frente a los negativos, con Hits@k y reciprocal rank, y se aclara la función de pérdida por tipo de relación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3108,
+   "fin_s": 3323
+  },
+  {
+   "inicio": "55:23",
+   "tema": "Microsoft Academic Graph: split temporal y resultados",
+   "detalle": "Se presenta el benchmark MAG con sus cuatro tipos de nodos y aristas, la predicción de venue con split temporal y los resultados de RGCN frente al estado del arte.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3323,
+   "fin_s": 3606
+  },
+  {
+   "inicio": "60:06",
+   "tema": "HGT: motivación desde GAT y costo de RGAT",
+   "detalle": "Se recuerda la atención de GAT, se explica que replicarla por cada relación es muy costoso y se repasa la idea de scaled dot-product attention con Q, K y V.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3606,
+   "fin_s": 3822
+  },
+  {
+   "inicio": "63:42",
+   "tema": "HGT: atención y mensajes por tipo de nodo y arista",
+   "detalle": "Se muestra cómo HGT descompone la relación en tipo de nodo, tipo de arista y tipo de nodo, para reducir la cantidad de matrices de pesos, y se responde una pregunta sobre la notación de agregación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3822,
+   "fin_s": 4268
+  },
+  {
+   "inicio": "71:08",
+   "tema": "Resultados de HGT frente a RGCN en MAG",
+   "detalle": "Se comparan HGT y RGCN en Microsoft Academic Graph y se muestra que HGT usa aproximadamente un orden de magnitud menos parámetros y rinde mejor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4268,
+   "fin_s": 4334
+  },
+  {
+   "inicio": "72:14",
+   "tema": "Design space de GNNs heterogéneas",
+   "detalle": "Se extienden a grafos heterogéneos los componentes del design space (mensaje, agregación en dos etapas, MLPs por tipo de nodo, augmentation y estadísticas por relación).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4334,
+   "fin_s": 4651
+  },
+  {
+   "inicio": "77:31",
+   "tema": "Tareas de predicción y cierre de la clase",
+   "detalle": "Se repasa cómo aplicar predicción de nodos, aristas y grafos sobre grafos heterogéneos y se resumen las ideas clave: relación como tripleta y modelado separado por tipo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4651,
+   "fin_s": 4731
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de Stanford CS224N (Winter 2021, lección 2) que repasa word vectors: el modelo word2vec (skip-gram y negative sampling), el descenso por gradiente estocástico, la matriz de co-ocurrencia y SVD, el modelo GloVe y cómo evaluar embeddings de forma intrínseca y extrínseca. Cierra con el problema de los word senses y la idea de que un vector por palabra es una superposición de sus sentidos.",
+ "temas": [
+  "NLP y embeddings",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "word2vec",
+  "skip-gram",
+  "negative sampling",
+  "softmax",
+  "descenso por gradiente estocástico",
+  "matriz de co-ocurrencia",
+  "SVD",
+  "GloVe",
+  "evaluación intrínseca y extrínseca",
+  "analogías de palabras",
+  "word senses",
+  "superposición de vectores"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos de la clase y repaso de word2vec",
+   "detalle": "Se presentan los objetivos del día y se recuerda la idea de predecir palabras de contexto con vectores de centro y de contexto usando softmax y un modelo de bolsa de palabras.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Gradiente descendente y SGD",
+   "detalle": "Se explica por qué el descenso por gradiente completo es inviable y se usa SGD con mini-lotes, con notas sobre el tamaño del paso y el gradiente disperso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 389,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Familia word2vec, CBOW y negative sampling",
+   "detalle": "Se comparan skip-gram y CBOW, por qué se usan dos vectores por palabra y cómo negative sampling reemplaza al softmax con regresión logística binaria.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 800,
+   "fin_s": 1288
+  },
+  {
+   "inicio": "21:28",
+   "tema": "Muestreo negativo y preguntas de la clase",
+   "detalle": "Se explica la distribución unigram elevada a 3/4 para muestrear palabras negativas y se responde por qué hay un solo término positivo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1288,
+   "fin_s": 1382
+  },
+  {
+   "inicio": "23:02",
+   "tema": "Matrices de co-ocurrencia y reducción con SVD",
+   "detalle": "Se construye una matriz de co-ocurrencia como alternativa basada en conteos y se reduce su dimensionalidad con SVD, con problemas de frecuencias extremas y escalado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1382,
+   "fin_s": 2177
+  },
+  {
+   "inicio": "36:17",
+   "tema": "COALS y relaciones lineales de significado",
+   "detalle": "Se muestra cómo el modelo COALS de Rohde captura componentes lineales de significado como de verbo a agente en espacios de conteo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2177,
+   "fin_s": 2271
+  },
+  {
+   "inicio": "37:51",
+   "tema": "GloVe: razones de co-ocurrencia y log-bilineal",
+   "detalle": "Se motiva GloVe con razones de probabilidades de co-ocurrencia, la función de pérdida log-bilineal con términos de sesgo y la función f que limita palabras muy frecuentes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2271,
+   "fin_s": 2771
+  },
+  {
+   "inicio": "46:11",
+   "tema": "Evaluación intrínseca de word vectors",
+   "detalle": "Se describen las analogías de palabras, el truco de excluir las palabras de entrada y las comparaciones de SVD, word2vec y GloVe.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2771,
+   "fin_s": 3319
+  },
+  {
+   "inicio": "55:19",
+   "tema": "Dimensionalidad, datos de entrenamiento y similitud humana",
+   "detalle": "Se muestra que 300 dimensiones es un buen punto y que los datos (Wikipedia frente a noticias o web) pesan más que el algoritmo; luego se evalúa contra juicios humanos de similitud.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3319,
+   "fin_s": 3445
+  },
+  {
+   "inicio": "57:25",
+   "tema": "Aclaración de la función objetivo de GloVe",
+   "detalle": "Se re-explica la función objetivo de GloVe, qué significa log-bilineal y el rol del término de sesgo y de f.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3445,
+   "fin_s": 3709
+  },
+  {
+   "inicio": "61:49",
+   "tema": "Evaluación extrínseca: reconocimiento de entidades",
+   "detalle": "Se muestra que los word vectors mejoran el reconocimiento de entidades nombradas frente a features discretos, y se anticipa su uso en el assignment 3.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3709,
+   "fin_s": 3782
+  },
+  {
+   "inicio": "63:02",
+   "tema": "Word senses y el problema de un vector por palabra",
+   "detalle": "Se muestra que palabras como pike tienen muchos sentidos y que el vector único es una superposición ponderada de ellos, con clusters de sentidos para bank y jaguar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3782,
+   "fin_s": 4230
+  },
+  {
+   "inicio": "70:30",
+   "tema": "Desambiguación de sentidos por descomposición de vectores",
+   "detalle": "Se presenta el trabajo de Arora et al. que separa los sentidos de un vector superpuesto usando ideas de sparse coding, con el ejemplo de tie.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4230,
+   "fin_s": 4518
+  }
+ ],
+ "modelo": "haiku"
+}

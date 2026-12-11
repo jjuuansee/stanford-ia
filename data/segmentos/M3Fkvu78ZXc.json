@@ -1,0 +1,169 @@
+{
+ "resumen": "La clase retoma los GANs y muestra que el entrenamiento por juego minimax puede aproximar no solo la Jensen-Shannon sino una familia amplia de f-divergences, usando el conjugado de Fenchel para obtener cotas variacionales que no requieren evaluar likelihoods. Después presenta la distancia de Wasserstein (earth mover), que da gradientes más útiles cuando las distribuciones tienen soportes disjuntos, y cierra con BiGAN para obtener representaciones latentes en un GAN.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "GAN (Generative Adversarial Network)",
+  "Juego minimax",
+  "Likelihood-free learning",
+  "Divergencia de Jensen-Shannon",
+  "f-divergences",
+  "Density ratio",
+  "Conjugado de Fenchel",
+  "Cota inferior variacional",
+  "f-GAN",
+  "Distancia de Wasserstein (earth mover)",
+  "Restricción Lipschitz",
+  "BiGAN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del juego minimax entre generador y discriminador",
+   "detalle": "Se recuerda por qué los GANs evitan la likelihood, cómo el discriminador mide la calidad del generador y qué objetivo minimax se optimiza.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Divergencia Jensen-Shannon y entrenamiento práctico con dos redes",
+   "detalle": "Se muestra que con discriminador óptimo el objetivo equivale a minimizar la Jensen-Shannon, y cómo en la práctica se usan dos redes y una prior gaussiana.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 226,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Definición de f-divergences y su no negatividad",
+   "detalle": "Se define la f-divergence con una función f convexa y f(1)=0, y se prueba con Jensen que es no negativa y vale cero solo cuando p y q coinciden.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 447,
+   "fin_s": 771
+  },
+  {
+   "inicio": "12:51",
+   "tema": "Casos particulares: KL, reverse KL, JS y otras",
+   "detalle": "Se ve cómo distintas elecciones de f recuperan la KL (con u log u), la reverse KL, la Jensen-Shannon, la Hellinger y la total variation.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 771,
+   "fin_s": 896
+  },
+  {
+   "inicio": "14:56",
+   "tema": "Por qué hace falta un objetivo que no use likelihoods",
+   "detalle": "Se explica que las densidades de datos y de modelo no son evaluables, así que el objetivo tiene que depender solo de muestras, lo que habilita modelos implícitos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 896,
+   "fin_s": 1311
+  },
+  {
+   "inicio": "21:51",
+   "tema": "Forma de la KL y estimación de density ratios con el discriminador",
+   "detalle": "Se aclara por qué aparece u log u para la KL y se argumenta que el discriminador óptimo estima los density ratios, lo que permite evitar calcularlos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1311,
+   "fin_s": 1466
+  },
+  {
+   "inicio": "24:26",
+   "tema": "Conjugado de Fenchel y cota inferior de f",
+   "detalle": "Se definen el conjugado f* y el biconjugado, que es convexo y siempre menor o igual que f, y se prueba la desigualdad que sirve de base a la cota.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1466,
+   "fin_s": 1717
+  },
+  {
+   "inicio": "28:37",
+   "tema": "Reescritura de la f-divergence como diferencia de esperanzas",
+   "detalle": "Usando el biconjugado, la f-divergence se expresa como un supremo sobre una función T evaluada en muestras de p y de q, lo que da un objetivo tipo discriminador.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1717,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Cota inferior, discriminador óptimo y limitaciones",
+   "detalle": "Se discute que usar una familia de redes da una cota inferior, que es más ajustada cuanto más flexible es la familia, y por qué las cotas superiores son mucho más difíciles.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2200,
+   "fin_s": 2485
+  },
+  {
+   "inicio": "41:25",
+   "tema": "Ventajas de f-divergences frente a la KL",
+   "detalle": "Se argumenta que distintas f permiten penalizar de otra manera los errores de densidad, y que la KL no siempre da la mejor calidad de muestra.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2485,
+   "fin_s": 2704
+  },
+  {
+   "inicio": "45:04",
+   "tema": "Objetivo f-GAN: minimax sobre una f-divergence",
+   "detalle": "Se plantea el entrenamiento con un discriminador que maximiza la cota sobre f y un generador que minimiza la divergencia estimada, y se comenta que con KL las muestras mejoran en likelihood.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2704,
+   "fin_s": 2924
+  },
+  {
+   "inicio": "48:44",
+   "tema": "Soportes disjuntos y motivación de Wasserstein",
+   "detalle": "Con un ejemplo de masa en cero frente a masa en theta se muestra que KL y JS no dan señal de gradiente cuando los soportes no se solapan.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2924,
+   "fin_s": 3118
+  },
+  {
+   "inicio": "51:58",
+   "tema": "Distancia de Wasserstein como costo de transporte",
+   "detalle": "Se introduce la distancia earth mover como el mínimo costo esperado sobre acoplamientos con marginales p y q, con costo L1 en una dimensión.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3118,
+   "fin_s": 3831
+  },
+  {
+   "inicio": "63:51",
+   "tema": "Forma variacional de Wasserstein y restricción Lipschitz",
+   "detalle": "Se escribe la distancia como supremo de diferencias de esperanzas sobre funciones 1-Lipschitz, lo que permite aproximarla con un discriminador.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3831,
+   "fin_s": 4023
+  },
+  {
+   "inicio": "67:03",
+   "tema": "Aproximación práctica: weight clipping y gradient penalty",
+   "detalle": "Se explica que forzar Lipschitz es difícil, por lo que en la práctica se recorta pesos o se penaliza el gradiente del discriminador, sin garantías formales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4023,
+   "fin_s": 4245
+  },
+  {
+   "inicio": "70:45",
+   "tema": "Gradientes: WGAN frente al GAN clásico",
+   "detalle": "Con un ejemplo de dos gaussianas se muestra que el crítico de WGAN da un gradiente útil donde el discriminador clásico queda plano, y se discute si se puede probar que tiene más poder estadístico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4245,
+   "fin_s": 4632
+  },
+  {
+   "inicio": "77:12",
+   "tema": "Inferencia de representaciones latentes en GANs",
+   "detalle": "Se plantea que un GAN no tiene encoder ni es invertible, así que las features se pueden tomar del discriminador o hay que entrenar un modelo que invierta el generador.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4632,
+   "fin_s": 4917
+  },
+  {
+   "inicio": "81:57",
+   "tema": "BiGAN: encoder y discriminador sobre pares (x, z)",
+   "detalle": "Se describe BiGAN, donde el discriminador distingue pares (x, z) generados de pares reales con z inferido por un encoder determinista, y se compara con la KL del ELBO de un VAE.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4917,
+   "fin_s": 5250
+  }
+ ],
+ "modelo": "haiku"
+}

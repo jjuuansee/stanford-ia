@@ -1,0 +1,130 @@
+{
+ "resumen": "Primera clase del curso CME295 de Stanford: tras la logística del curso, se recorre cómo se llegó a los transformers desde las RNNs, y se explican tokenización, embeddings (Word2vec), self-attention con queries, keys y values, y la arquitectura encoder-decoder del paper 'Attention is All You Need'. Cierra con un ejemplo paso a paso de traducción automática, incluyendo dimensiones, multi-head attention, masking y cross-attention.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "tokenización",
+  "Byte Pair Encoding (BPE)",
+  "tokens especiales (BOS, EOS, padding)",
+  "Word2vec",
+  "RNN y LSTM",
+  "long-range dependency",
+  "self-attention",
+  "queries, keys y values",
+  "positional embeddings",
+  "encoder-decoder",
+  "multi-head attention",
+  "masked self-attention y cross-attention",
+  "residual connections y layer normalization"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del curso y público objetivo",
+   "detalle": "Los instructores se presentan y explican qué cubre la clase, a quién le sirve y qué conocimientos previos se esperan.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Novedades, logística, exámenes y materiales",
+   "detalle": "Se detallan horarios, formato de las dos evaluaciones (midterm y final), grabaciones, libro, cheat sheet y canales de comunicación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 230,
+   "fin_s": 699
+  },
+  {
+   "inicio": "11:39",
+   "tema": "De los modelos por tarea a los transformers",
+   "detalle": "Repaso histórico: de las RNNs específicas por caso de uso en los 2010s al paper 'Attention is All You Need' (2017), ChatGPT y los agentes de código.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 699,
+   "fin_s": 1014
+  },
+  {
+   "inicio": "16:54",
+   "tema": "Tokenización: palabras, caracteres y subwords",
+   "detalle": "Se comparan los tres niveles de tokenización con sus pros y contras, y se explica BPE como método de subwords más usado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1014,
+   "fin_s": 1907
+  },
+  {
+   "inicio": "31:47",
+   "tema": "Tokens especiales y tamaño de vocabulario",
+   "detalle": "Se presentan los tokens unknown, BOS, EOS y padding, y se discuten vocabularios de cientos de miles de tokens y tokenización multilingüe.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1907,
+   "fin_s": 2258
+  },
+  {
+   "inicio": "37:38",
+   "tema": "One-hot encodings y Word2vec",
+   "detalle": "Se muestra por qué one-hot no captura similitud y cómo Word2vec aprende embeddings mediante una proxy task de predicción de palabras.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2258,
+   "fin_s": 2745
+  },
+  {
+   "inicio": "45:45",
+   "tema": "Limitaciones de Word2vec y RNNs",
+   "detalle": "Se discuten el polisemia y el orden de palabras, y cómo las RNNs y LSTM introducen un hidden state pero sufren long-range dependency y entrenamiento lento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2745,
+   "fin_s": 3301
+  },
+  {
+   "inicio": "55:01",
+   "tema": "La idea de attention y self-attention",
+   "detalle": "Se introduce attention como conexión directa a tokens pasados y self-attention donde cada token se expresa como función de todos los demás.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3301,
+   "fin_s": 3616
+  },
+  {
+   "inicio": "1:00:16",
+   "tema": "Queries, keys, values y fórmula matricial",
+   "detalle": "Se explica cómo se obtienen Q, K y V con matrices de proyección y se deriva en el pizarrón la fórmula softmax(QKᵀ/√d)V.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3616,
+   "fin_s": 4175
+  },
+  {
+   "inicio": "1:09:35",
+   "tema": "Arquitectura transformer: encoder y decoder",
+   "detalle": "Se recorre el flujo de traducción: input embeddings, positional embeddings, self-attention, feedforward, decoder autoregresivo y cross-attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4175,
+   "fin_s": 4912
+  },
+  {
+   "inicio": "1:21:52",
+   "tema": "Preguntas y trucos de entrenamiento",
+   "detalle": "Se explican residual connections, layer normalization, masked self-attention, multi-head attention, dropout y label smoothing.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4912,
+   "fin_s": 5273
+  },
+  {
+   "inicio": "1:27:53",
+   "tema": "Ejemplo completo paso a paso con dimensiones",
+   "detalle": "Se recorre un ejemplo de traducción detallando embeddings, matrices Wq/Wk/Wv, dimensiones, multi-head, feedforward y N capas apiladas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5273,
+   "fin_s": 5847
+  },
+  {
+   "inicio": "1:37:27",
+   "tema": "Decoder, generación y preguntas finales",
+   "detalle": "Se explica la generación token a token con masked y cross-attention, qué hace clave al transformer y el cierre sobre lo que viene en el curso.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5847,
+   "fin_s": 6268
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,185 @@
+{
+ "resumen": "Colin Raffel presenta cinco trabajos sobre grandes modelos de lenguaje, centrados en T5, que trata todas las tareas de NLP como problemas text-to-text. Repasa los resultados de comparar métodos de transfer learning en un mismo entorno, la extensión multilingüe (mT5), el conocimiento y la memorización que los modelos adquieren en el preentrenamiento, y las modificaciones de arquitectura del transformer que realmente mejoran el rendimiento.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "transfer learning",
+  "fine-tuning",
+  "text-to-text",
+  "span corruption",
+  "C4 (Colossal Clean Crawl Corpus)",
+  "encoder-decoder",
+  "multi-task learning",
+  "mT5 y mC4",
+  "closed-book question answering",
+  "salient span masking",
+  "memorización en LLMs",
+  "modificaciones del transformer"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y temario de la charla",
+   "detalle": "Se presenta a Colin Raffel, su trayectoria en Google Brain y el TEMA de la charla: cinco trabajos sobre LLMs.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Transfer learning y el problema de comparar métodos",
+   "detalle": "Se explica el esquema de preentrenamiento no supervisado seguido de fine-tuning y por qué es difícil comparar los muchos métodos propuestos entre 2018 y 2019.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 227,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Formato text-to-text para todas las tareas NLP",
+   "detalle": "Se muestra cómo clasificación, regresión (STSb) y resumen se convierten en problemas de texto a texto, con prefijos de tarea y la respuesta a preguntas sobre la regresión.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 443,
+   "fin_s": 787
+  },
+  {
+   "inicio": "13:07",
+   "tema": "Construcción del dataset C4 desde Common Crawl",
+   "detalle": "Se describe cómo se limpió el texto web de Common Crawl con heurísticas (filtro de idioma, deduplicación, retiro de código y placeholders) para obtener unos 750 GB de texto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 787,
+   "fin_s": 979
+  },
+  {
+   "inicio": "16:19",
+   "tema": "Objetivo span corruption y setup experimental baseline",
+   "detalle": "Se define el objetivo de enmascarar spans con tokens sentinela y se presenta el procedimiento baseline, con las tareas downstream (GLUE, SuperGLUE, CNN/DM, SQuAD y traducción).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 979,
+   "fin_s": 1230
+  },
+  {
+   "inicio": "20:30",
+   "tema": "Resultados baseline y hiperparámetros fijos",
+   "detalle": "Se leen las tablas de resultados, se compara con no preentrenar y se justifica no ajustar hiperparámetros por método, con sus limitaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1230,
+   "fin_s": 1420
+  },
+  {
+   "inicio": "23:40",
+   "tema": "Arquitecturas y objetivos de preentrenamiento comparados",
+   "detalle": "Se comparan encoder-decoder, language model y prefix LM, y luego variantes del objetivo de preentrenamiento (BERT-style, MASS, span corruption, drop tokens).",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1420,
+   "fin_s": 1667
+  },
+  {
+   "inicio": "27:47",
+   "tema": "Calidad, tamaño y repetición de los datos de preentrenamiento",
+   "detalle": "Se muestra que C4 limpio supera al texto sin filtrar, que los datasets de dominio específico ayudan en algunas tareas y que repetir datos chicos produce overfitting.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1667,
+   "fin_s": 1892
+  },
+  {
+   "inicio": "31:32",
+   "tema": "Multi-task learning y estrategias de mezcla",
+   "detalle": "Se analiza cómo muestrear datos de cada tarea al entrenar en múltiples tareas a la vez, con mezcla proporcional, uniforme y con temperatura.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1892,
+   "fin_s": 2176
+  },
+  {
+   "inicio": "36:16",
+   "tema": "Cerrar la brecha multitarea y escalar con más cómputo",
+   "detalle": "Se compara multitarea con preentrenamiento seguido de fine-tuning por separado y se muestra que escalar tamaño o tiempo de entrenamiento mejora el rendimiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2176,
+   "fin_s": 2329
+  },
+  {
+   "inicio": "38:49",
+   "tema": "Decisiones de diseño de T5 y resultados finales",
+   "detalle": "Se resumen las decisiones de diseño, los tamaños de modelo (small a 11B), la respuesta sobre el clasificador multitarea y los resultados de estado del arte, con el código liberado.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2329,
+   "fin_s": 2617
+  },
+  {
+   "inicio": "43:37",
+   "tema": "Preguntas sobre prefijos, back translation y traducción",
+   "detalle": "Se responde qué pasa sin prefijo de tarea, qué es back translation, cómo se eligieron las longitudes máximas y por qué la traducción no se beneficia del preentrenamiento en inglés.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2617,
+   "fin_s": 2867
+  },
+  {
+   "inicio": "47:47",
+   "tema": "mT5: modelo multilingüe y dataset mC4",
+   "detalle": "Se presenta mT5 entrenado sobre 101 idiomas con mC4, el muestreo con temperatura para idiomas de bajo recurso y los escenarios zero-shot, translate-train e in-language.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2867,
+   "fin_s": 3149
+  },
+  {
+   "inicio": "52:29",
+   "tema": "Conocimiento en el modelo: closed-book QA y salient span masking",
+   "detalle": "Se evalúa cuánto conocimiento factual guarda el modelo respondiendo sin contexto externo y cómo el enmascarado de entidades mejora ese resultado.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3149,
+   "fin_s": 3461
+  },
+  {
+   "inicio": "57:41",
+   "tema": "Calibración, alucinaciones y overlap de conocimiento",
+   "detalle": "Se responde cómo saber si una respuesta es inventada, cómo calibrar la confianza del modelo y si el conocimiento aprendido ya estaba en los datos de fine-tuning.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3461,
+   "fin_s": 3679
+  },
+  {
+   "inicio": "1:01:19",
+   "tema": "Memorización de datos de entrenamiento en GPT-2",
+   "detalle": "Se describe el ataque de extracción de datos sobre GPT-2, las métricas basadas en perplexity y zlib, y ejemplos de información privada y URLs memorizadas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3679,
+   "fin_s": 4242
+  },
+  {
+   "inicio": "1:10:42",
+   "tema": "Modificaciones de la arquitectura transformer evaluadas",
+   "detalle": "Se evalúan decenas de variantes del transformer en el mismo setting de T5 y se concluye que casi ninguna mejora de forma significativa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4242,
+   "fin_s": 4747
+  },
+  {
+   "inicio": "1:19:07",
+   "tema": "Cierre, anuncio de UNC y preguntas sobre overfitting y sesgos",
+   "detalle": "Se cierra la charla, se anuncia el posgrado en UNC y se discute si los modelos grandes hacen overfitting y cómo medir sesgos con ataques de extracción.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4747,
+   "fin_s": 5194
+  },
+  {
+   "inicio": "1:26:34",
+   "tema": "Preentrenamiento adaptativo al dominio (DAPT y TAPT)",
+   "detalle": "Se responde una pregunta sobre hacer varias etapas de preentrenamiento, citando el trabajo Don't Stop Pre-training y las preguntas abiertas sobre el curriculum.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 5194,
+   "fin_s": 5417
+  },
+  {
+   "inicio": "1:30:17",
+   "tema": "Investigar con pocos recursos y dinámica de escala",
+   "detalle": "Se dan consejos para investigar sin grandes recursos, se propone el análisis y el entrenamiento distribuido comunitario, y se habla del ciclo tick-tock de la escala.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5417,
+   "fin_s": 5714
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

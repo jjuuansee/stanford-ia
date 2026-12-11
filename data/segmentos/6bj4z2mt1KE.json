@@ -1,0 +1,79 @@
+{
+ "resumen": "La clase presenta las cláusulas de Horn en lógica proposicional y muestra que el modus ponens generalizado es sound y complete sobre ese subconjunto de fórmulas. Con eso, verificar si una base de conocimiento entaila un símbolo se reduce a derivarlo sintácticamente, sin hacer model checking. Cierra adelantando que la próxima clase verá resolución como una regla de inferencia más poderosa.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "modus ponens",
+  "soundness",
+  "completitud (completeness)",
+  "cláusula definida (definite clause)",
+  "goal clause",
+  "cláusula de Horn",
+  "modus ponens generalizado",
+  "derivación vs. entailment",
+  "model checking",
+  "operaciones ask y tell",
+  "lógica proposicional",
+  "resolución"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de soundness y completitud de modus ponens",
+   "detalle": "Se introduce el objetivo del módulo y se recuerda que modus ponens es sound pero no complete en general.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 38
+  },
+  {
+   "inicio": "00:38",
+   "tema": "Definiciones de definite clause y goal clause",
+   "detalle": "Se define la cláusula definida como p1 ∧ ... ∧ pk ⇒ q (incluyendo k=0) y la goal clause como p1 ∧ ... ∧ pk ⇒ false, con ejemplos de qué sí y qué no es cada una.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 38,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Cláusulas de Horn y modus ponens generalizado",
+   "detalle": "Se define la cláusula de Horn como definida o goal, se muestra que una goal clause equivale a una disyunción de negaciones y se generaliza la regla de modus ponens a k premisas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 165,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Completitud de modus ponens y equivalencia derivación-entailment",
+   "detalle": "Se enuncia el teorema de completitud para bases de conocimiento con solo cláusulas de Horn y se explica que preguntar por entailment puede responderse derivando sintácticamente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 258,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Ejemplo de derivación de tráfico con modus ponens",
+   "detalle": "Con una base de conocimiento de lluvia, día hábil y reglas de consecuencia, se deriva paso a paso que hay tráfico y se concluye que la base lo entaila.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 352,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Resumen: sintaxis, semántica y derivación",
+   "detalle": "Se repasa el recorrido de fórmulas, modelos y model checking, y cómo una regla sound y complete permite reemplazarlos por derivación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 414,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Adelanto de resolución como regla de inferencia",
+   "detalle": "Se anuncia que el próximo módulo verá resolución, una regla más avanzada que logra soundness y completitud sin restringir las fórmulas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 477,
+   "fin_s": 487
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

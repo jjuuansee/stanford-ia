@@ -1,0 +1,216 @@
+{
+ "resumen": "Es la clase final del curso CS221 de Stanford, con un repaso de los paradigmas de modelado, inferencia y aprendizaje (modelos de reflejo, de estados, de variables y lógicos). Después presenta cursos avanzados relacionados y cierra con una reflexión sobre el impacto social de la IA: sesgos, datos, objetivos mal alineados, correlaciones espurias y la diferencia entre automatización y augmentación.",
+ "temas": [
+  "Logística del curso",
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Modelado, inferencia y aprendizaje",
+  "Minimización de pérdida y SGD",
+  "Modelos de reflejo vs. basados en estados",
+  "Factor graphs y Bayesian networks",
+  "Máxima verosimilitud y EM",
+  "Lógica proposicional y de primer orden",
+  "Correlaciones espurias",
+  "Confusores y causal inference",
+  "Sesgos en los datos y trabajo humano oculto",
+  "Surrogates y objetivos desalineados",
+  "Dual use y automatización vs. augmentación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y estructura de la clase final",
+   "detalle": "El profesor anuncia que la clase tiene tres partes: repaso del curso, cursos futuros y reflexiones sobre hacia dónde va la IA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Repaso: modelado, inferencia y aprendizaje",
+   "detalle": "Se explica el paradigma que separa modelar (qué modelo), inferir (usarlo para responder) y aprender (producir el modelo a partir de datos).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 67,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Aprendizaje como minimización de pérdida con SGD",
+   "detalle": "Se presenta el marco de minimizar una función de pérdida sobre el training set, optimizada de forma aproximada con stochastic gradient descent.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 130,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Modelos basados en estados: búsqueda, MDPs y juegos",
+   "detalle": "Se repasan problemas de búsqueda determinista (UCS, A*), MDPs con value iteration, juegos con min-max y su conexión con reinforcement learning.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 198,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Modelos basados en variables: factor graphs y redes bayesianas",
+   "detalle": "Se explican factor graphs, CSP con backtracking y beam search, Markov networks con Gibbs sampling, Bayesian networks y filtrado en cadenas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 294,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Aprendizaje en redes bayesianas y EM",
+   "detalle": "Se muestra que con máxima verosimilitud el aprendizaje en Bayesian networks es cerrado (contar y normalizar) y que con variables latentes se usa EM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 356,
+   "fin_s": 388
+  },
+  {
+   "inicio": "06:28",
+   "tema": "Modelos basados en lógica",
+   "detalle": "Se introduce la lógica como forma de expresar cosas complejas o infinitas de manera sucinta, con inferencia por model checking, modus ponens y resolución.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 388,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Qué herramienta probar primero y sistemas 1 y 2",
+   "detalle": "Se discute que la elección depende del problema, que el ML requiere datos, y que los modelos reflexivos (como AlphaGo) conviven con el razonamiento deliberado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 514,
+   "fin_s": 677
+  },
+  {
+   "inicio": "11:17",
+   "tema": "ML aplicado a problemas de búsqueda y lógica",
+   "detalle": "Se explica la structure prediction, donde la inferencia es una búsqueda y el aprendizaje se hace con un perceptrón estructurado, y se menciona Markov logic.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 677,
+   "fin_s": 774
+  },
+  {
+   "inicio": "12:54",
+   "tema": "Mapa de cursos relacionados con CS221",
+   "detalle": "Se proponen categorías de cursos: métodos avanzados, aplicaciones y fundamentos matemáticos, y la importancia de profundizar fuera de IA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 774,
+   "fin_s": 927
+  },
+  {
+   "inicio": "15:27",
+   "tema": "Cursos de ML, RL y modelos generativos",
+   "detalle": "Se recomiendan CS229 (derivaciones y kernels), CS230 (deep learning práctico), CS234 (RL con policy search), CS228 (modelos gráficos probabilísticos) y modelos generativos con deep learning.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 927,
+   "fin_s": 1143
+  },
+  {
+   "inicio": "19:03",
+   "tema": "Cursos de visión, robótica y lenguaje",
+   "detalle": "Se mencionan CS231N, CS231A y un curso de gráficos para visión, y cursos de robótica como Introduction to Robotics y CS237.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1143,
+   "fin_s": 1272
+  },
+  {
+   "inicio": "21:12",
+   "tema": "Cursos de lenguaje natural y LLMs",
+   "detalle": "Se comparan CS224N y CS224U, y se anuncia el próximo curso sobre Understanding and Developing Large Language Models, con aspectos sociales y éticos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1272,
+   "fin_s": 1333
+  },
+  {
+   "inicio": "22:13",
+   "tema": "Cursos de fundamentos: optimización, estadística y neurociencia",
+   "detalle": "Se recomiendan optimización convexa, statistical inference, teoría del aprendizaje y cursos de ciencia cognitiva y neurociencia, incluyendo la pregunta sobre la plausibilidad biológica de backpropagation.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1333,
+   "fin_s": 1584
+  },
+  {
+   "inicio": "26:24",
+   "tema": "Recursos para seguir aprendiendo y preguntas sobre cursos",
+   "detalle": "Se sugieren papers, blogs, tutoriales y hablar con profesores y estudiantes, y se responde si se puede tomar CS230 sin CS229 o CS224N sin experiencia previa en deep learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1584,
+   "fin_s": 1841
+  },
+  {
+   "inicio": "30:41",
+   "tema": "Estado actual de la IA: AlphaGo y GPT-3",
+   "detalle": "Se describe el optimismo del campo a partir de AlphaGo y GPT-3, un modelo de lenguaje de 175 mil millones de parámetros que sirve para tareas no entrenadas explícitamente.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1841,
+   "fin_s": 2041
+  },
+  {
+   "inicio": "34:01",
+   "tema": "Impacto social: traducción automática y sesgos de género",
+   "detalle": "Se muestra cómo la traducción automática del húngaro al inglés reproduce estereotipos profesionales de género, y cómo estos sesgos se amplifican en la sociedad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2041,
+   "fin_s": 2203
+  },
+  {
+   "inicio": "36:43",
+   "tema": "Correlaciones espurias en diagnóstico por imágenes",
+   "detalle": "Un modelo de rayos X de colapso pulmonar aprende a detectar el tubo de drenaje, lo que da buenos resultados promedio pero falla en los pacientes sin tratamiento previo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2203,
+   "fin_s": 2327
+  },
+  {
+   "inicio": "38:47",
+   "tema": "Confusores y causal inference en datos de tratamiento",
+   "detalle": "El ejemplo de supervivencia con tratamiento muestra que la correlación engaña por un confusor oculto (la gravedad de la enfermedad), y se recomienda causal inference en contextos de alto riesgo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2327,
+   "fin_s": 2455
+  },
+  {
+   "inicio": "40:55",
+   "tema": "Ética de IA y problemas con los datos",
+   "detalle": "Se revisan principios éticos de códigos y guías, y se analizan problemas de datos como TinyImages, el web scraping, el consentimiento y el sesgo histórico de representación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2455,
+   "fin_s": 2937
+  },
+  {
+   "inicio": "48:57",
+   "tema": "Objetivos, surrogates, incentivos y desigualdad",
+   "detalle": "Se advierte que las métricas sustitutas como clicks pueden desalinearse del bien social, se menciona el caso Gender Shades, group DRO y la importancia de la auditoría.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2937,
+   "fin_s": 3158
+  },
+  {
+   "inicio": "52:38",
+   "tema": "Aplicaciones éticamente discutibles: armas, deepfakes y dual use",
+   "detalle": "Con votación del público se discuten armas autónomas, deepfakes y generación de imágenes, y se explica que la misma tecnología puede ser de uso dual.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3158,
+   "fin_s": 3506
+  },
+  {
+   "inicio": "58:26",
+   "tema": "Automatización vs. augmentación de humanos",
+   "detalle": "Se contrasta el framing de la IA como agente que reemplaza humanos (Turing test, AGI) con la tradición de IA como intelligence augmentation, centrada en ayudar a las personas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3506,
+   "fin_s": 3675
+  },
+  {
+   "inicio": "1:01:15",
+   "tema": "Cierre y preguntas finales sobre deepfakes y sentido común",
+   "detalle": "El profesor resume que la IA es una tecnología de uso dual que hay que evaluar antes de construir, y responde preguntas sobre la erosión de la verdad verificable, la democratización de la IA, el sentido común y las fuentes para seguir la industria.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3675,
+   "fin_s": 4304
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,137 @@
+{
+ "resumen": "Carlos Guestrin propone tres principios para que la confianza en machine learning sea razonable: clarity (claridad), competence (competencia) y alignment (alineación). Ilustra cada uno con ejemplos como el detector de lobos y husky que en realidad detectaba nieve, las pruebas tipo software de CheckList y los sesgos en datos y traducción automática. El video cierra con preguntas sobre cómo resolver conflictos de valores que no tienen una respuesta única.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Confianza en ML (clarity, competence, alignment)",
+  "Brecha entre loss y métrica de negocio",
+  "Interpretabilidad y modelos black box",
+  "LIME",
+  "Anchors (condiciones suficientes)",
+  "Correlación espuria",
+  "Perturbaciones semánticamente equivalentes",
+  "CheckList: testing de modelos de NLP",
+  "Trade-offs multicriterio",
+  "Teorema de imposibilidad en fairness",
+  "Sesgo en datos y representación",
+  "Augmentation vs. replacement"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: el mito de la matemática y la confianza",
+   "detalle": "Se presenta la pregunta de cómo podemos confiar en machine learning y se contrasta la visión de que todo es solo matemática con las decisiones humanas que rodean al modelo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Las decisiones humanas en el pipeline de ML",
+   "detalle": "Se explica que la verdadera complejidad está en definir el problema, preparar datos, elegir el modelo, desplegarlo y evaluarlo, pasos llenos de decisiones humanas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 104,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Confianza humana: competencia, comunicación y agencia",
+   "detalle": "Se toman como base los tres componentes de confianza en medicina (competencia técnica, competencia interpersonal y agencia) para pensar la confianza en sistemas de IA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 165,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Tres principios de confianza y el caso del husky",
+   "detalle": "Se presentan clarity, competence y alignment, y se usa el caso del detector husky/lobo con 95% de accuracy para discutir si la métrica elegida es la correcta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 260,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Explicaciones que revelan una correlación espuria",
+   "detalle": "Las visualizaciones de atribución muestran que el modelo en realidad detectaba nieve en vez de lobos, y la encuesta con 27 sujetos muestra cómo las explicaciones cambian la confianza.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 478,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Interpretabilidad, LIME, anchors y aplicaciones clínicas",
+   "detalle": "Se compara la precisión de árboles simples con modelos complejos, se describen LIME y anchors como métodos black box, y se menciona el uso de explicaciones para detectar hipoxemia en quirófano.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 600,
+   "fin_s": 1007
+  },
+  {
+   "inicio": "16:47",
+   "tema": "Competencia: evaluación más allá del test set",
+   "detalle": "Se argumenta que los benchmarks y test sets son un proxy débil del mundo real y que hay que evaluar sistemáticamente como en la ingeniería de software.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1007,
+   "fin_s": 1102
+  },
+  {
+   "inicio": "18:22",
+   "tema": "Perturbaciones naturales y paráfrasis que rompen modelos",
+   "detalle": "Se muestra que cambios semánticamente equivalentes en preguntas de visual question answering y QA alteran las respuestas, lo que expone problemas de cobertura de datos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1102,
+   "fin_s": 1291
+  },
+  {
+   "inicio": "21:31",
+   "tema": "CheckList: testing sistemático de modelos de NLP",
+   "detalle": "Se presenta CheckList con tests de funcionalidad mínima, negación y perturbaciones tipo metamórfico, con fallas de hasta 15, 20 y 34 por ciento en APIs comerciales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1291,
+   "fin_s": 1538
+  },
+  {
+   "inicio": "25:38",
+   "tema": "Brecha entre loss y métrica de negocio",
+   "detalle": "Con el ejemplo de Netflix (de rating a binge watching y churn) y el trabajo en Apple, se muestra cómo ajustar la loss function durante el entrenamiento para acercarla a la métrica real.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1538,
+   "fin_s": 1820
+  },
+  {
+   "inicio": "30:20",
+   "tema": "Trade-offs de producto: falsos aceptados y rechazados",
+   "detalle": "El caso del gesto para activar el asistente en el Apple Watch ilustra por qué los falsos aceptados pesan más que los falsos rechazados y cómo se fijan criterios de producto.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1820,
+   "fin_s": 1974
+  },
+  {
+   "inicio": "32:54",
+   "tema": "Sesgos, valores y representación en datos",
+   "detalle": "Se revisan recidivismo y el teorema de imposibilidad de fairness, Paw Patrol, las Shirley cards de Kodak y el sesgo de género en traducción automática, para mostrar que cada decisión de diseño expresa valores.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1974,
+   "fin_s": 2358
+  },
+  {
+   "inicio": "39:18",
+   "tema": "Preguntas: capas de principios y conflictos de valores",
+   "detalle": "En la sesión de preguntas se discute cómo clarity, competence y alignment se construyen en capas, por qué no hay una única respuesta ética y cómo articular perspectivas y stakeholders.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2358,
+   "fin_s": 2918
+  },
+  {
+   "inicio": "48:38",
+   "tema": "Preguntas finales: augmentation, AGI y valores contextuales",
+   "detalle": "Se plantea privilegiar la IA como herramienta de augmentation sobre el reemplazo, y se discute cómo traducir valores humanos y preferencias contextuales al comportamiento de sistemas como un auto autónomo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2918,
+   "fin_s": 3128
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,202 @@
+{
+ "resumen": "El video es un ejemplo práctico de regresión sobre el dataset de precios de casas de Ames, Iowa (Kaggle), donde se predice el logaritmo del precio a partir de features numéricas, ordinales y categóricas. Se muestran la preparación de los datos (embeddings, split train/test y estandarización), la regresión Ridge con selección de lambda, y el recorrido del código en Julia que implementa todo el proceso.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Teoría del aprendizaje",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Regresión Ridge",
+  "Regularized empirical risk minimization",
+  "Embedding de features",
+  "One-hot encoding",
+  "Escala Likert",
+  "Estandarización sin data leakage",
+  "Split train/test 80/20",
+  "Error RMS sobre log del precio",
+  "Regularization path",
+  "Selección de lambda",
+  "Outliers",
+  "Broadcasting en Julia"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivo del ejemplo práctico integrador",
+   "detalle": "Se presenta la idea de recorrer un ejemplo simple que usa los temas vistos en el curso, con resultados esperables y el código necesario.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Dataset de Kaggle y precios de casas en Ames",
+   "detalle": "Se describe Kaggle como plataforma de competencias y el dataset de 1.456 casas vendidas en Ames, Iowa, entre 2006 y 2010.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 37,
+   "fin_s": 105
+  },
+  {
+   "inicio": "01:45",
+   "tema": "Objetivo: predecir el log del precio",
+   "detalle": "Se define la meta de predecir el logaritmo del precio porque importa más el precio relativo, y la métrica de error RMS sobre el log en el test set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 105,
+   "fin_s": 205
+  },
+  {
+   "inicio": "03:25",
+   "tema": "Variabilidad de precios y features del dataset",
+   "detalle": "Se muestra cómo el área habitable por sí sola explica poco el precio, y se decide usar unas 20 de las 80 features disponibles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 205,
+   "fin_s": 237
+  },
+  {
+   "inicio": "03:57",
+   "tema": "Embedding de la variable objetivo y features numéricas",
+   "detalle": "Se define y como log del precio y se embeben sin cambios los campos numéricos como años y áreas en pies cuadrados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 237,
+   "fin_s": 298
+  },
+  {
+   "inicio": "04:58",
+   "tema": "Features ordinales, Likert y one-hot",
+   "detalle": "Se codifican como enteros las variables ordinales, la calidad de cocina en escala Likert y se aplica one-hot a tipo de edificio y barrio, dando dimensión 48 más la constante.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 298,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Split train/test y estandarización sin leakage",
+   "detalle": "Se separa 80/20 al azar, se calculan medias y desvíos solo con train y se aplican al test, manejando columnas con desvío cero.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 455,
+   "fin_s": 585
+  },
+  {
+   "inicio": "09:45",
+   "tema": "Regresión Ridge con pérdida cuadrática",
+   "detalle": "Se plantea minimizar el error cuadrático medio del log del precio con regularización cuadrática, sin regularizar el término constante.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 585,
+   "fin_s": 653
+  },
+  {
+   "inicio": "10:53",
+   "tema": "Barrido logarítmico de lambda",
+   "detalle": "Se eligen lambdas logarítmicamente espaciados entre 10^-3 y 10^3 y se resuelve el problema para cada uno para obtener los theta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 653,
+   "fin_s": 750
+  },
+  {
+   "inicio": "12:30",
+   "tema": "Error de train vs test: sin sobreajuste",
+   "detalle": "Con este volumen de datos frente a la cantidad de features, la regularización aporta poco porque no hay riesgo serio de overfitting, con error mínimo de test cerca de 0,12.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 750,
+   "fin_s": 813
+  },
+  {
+   "inicio": "13:33",
+   "tema": "Regularization path y elección de lambda",
+   "detalle": "El camino de regularización muestra que los coeficientes empiezan a encogerse sin pérdida de performance, y se sugiere un lambda entre 0,1 y 1.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 813,
+   "fin_s": 877
+  },
+  {
+   "inicio": "14:37",
+   "tema": "Predicciones vs valores reales y outliers",
+   "detalle": "El gráfico de predicción contra verdad se agrupa cerca de la diagonal, con algunos outliers donde el modelo sobrestima mucho el precio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 877,
+   "fin_s": 974
+  },
+  {
+   "inicio": "16:14",
+   "tema": "Importancia de features y efecto del barrio",
+   "detalle": "Los theta más grandes corresponden a áreas, año de construcción, condición y calidad, y el cambio de barrio puede variar el precio cerca de 4%.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 974,
+   "fin_s": 1109
+  },
+  {
+   "inicio": "18:29",
+   "tema": "Estructura de los archivos y ejecución del código",
+   "detalle": "Se explican house.jl para el cálculo y houseplots.jl para graficar, y se muestra que cada corrida cambia levemente por el split aleatorio.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1109,
+   "fin_s": 1237
+  },
+  {
+   "inicio": "20:37",
+   "tema": "Exploración de datos crudos y outliers grandes",
+   "detalle": "Se visualizan área habitable y tamaño de lote contra precio, y se observan casas extremadamente grandes que son outliers.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1237,
+   "fin_s": 1302
+  },
+  {
+   "inicio": "21:42",
+   "tema": "Carga de datos y eliminación de outliers en Julia",
+   "detalle": "La función load_data carga el CSV con la librería correspondiente y quita cuatro casas con más de 4.000 pies cuadrados de living.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1302,
+   "fin_s": 1402
+  },
+  {
+   "inicio": "23:22",
+   "tema": "Embedding de Y y broadcasting con dot",
+   "detalle": "Se convierten strings a números con stringtonumber aplicado elemento a elemento usando el operador punto y luego se toma el log del precio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1402,
+   "fin_s": 1594
+  },
+  {
+   "inicio": "26:34",
+   "tema": "Construcción de X: numéricos, Likert y one-hot",
+   "detalle": "La función embedx arma la matriz de 1.456 por 48 usando closures para acceder a los datos y combinando las codificaciones con hcat.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1594,
+   "fin_s": 1888
+  },
+  {
+   "inicio": "31:28",
+   "tema": "Split de filas y estandarización en código",
+   "detalle": "Se generan índices aleatorios de train y test, se separan X_train0 e Y, y se calculan medias y desvíos, con la función que agrega la columna de unos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1888,
+   "fin_s": 2081
+  },
+  {
+   "inicio": "34:41",
+   "tema": "Lambdas, Ridge en lote y list comprehension",
+   "detalle": "Se generan los lambdas con rangos y potencias de 10, se aplica ridge_regression a cada uno con list comprehension y se obtienen 50 vectores theta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2081,
+   "fin_s": 2202
+  },
+  {
+   "inicio": "36:42",
+   "tema": "Cálculo de errores y mejor lambda en código",
+   "detalle": "Se calculan los errores RMS de train y test para cada theta y se identifica el mínimo de error de test, cerca de 0,122.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2202,
+   "fin_s": 2267
+  },
+  {
+   "inicio": "37:47",
+   "tema": "Cierre y extensiones: features más complejas",
+   "detalle": "Se mencionan posibles mejoras como features producto, más one-hot, eliminar outliers, y se anticipa que en este dataset no cambian mucho los resultados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2267,
+   "fin_s": 2319
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,177 @@
+{
+ "resumen": "La clase continúa con el algoritmo EM: repasa cómo derivar los pasos E y M para la mixtura de Gaussianas y explica cómo monitorear su convergencia como coordinate ascent. Luego presenta el modelo de factor analysis para datos de muy alta dimensión con pocos ejemplos, con sus propiedades de las Gaussianas y la derivación de EM, donde el paso E y el paso M requieren trucos algebraicos clave.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Expectation maximization (EM)",
+  "Cota inferior de la log-likelihood (Jensen)",
+  "Paso E y responsabilidades w_ij",
+  "Paso M y derivadas respecto de los parámetros",
+  "Coordinate ascent",
+  "Mixtura de Gaussianas",
+  "Matriz de covarianza singular",
+  "Factor analysis",
+  "Variables latentes continuas",
+  "Covarianza diagonal y covarianza isotrópica",
+  "Marginales y condicionales de Gaussianas",
+  "Esperanza como integral en el paso M"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda: repaso de EM y factor analysis",
+   "detalle": "Se presenta el plan de la clase: repasar EM, mapear sus pasos a la mixtura de Gaussianas y estudiar factor analysis.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Repaso de EM: cota inferior y pasos E y M",
+   "detalle": "Se recuerda que el paso E ajusta Q para que la cota inferior toque la log-likelihood y el paso M maximiza esa cota respecto de theta.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 98,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "EM para mixtura de Gaussianas: pasos E y M",
+   "detalle": "Se derivan las responsabilidades w_ij con Bayes y las actualizaciones de phi, mu y Sigma igualando a cero las derivadas del objetivo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 194,
+   "fin_s": 717
+  },
+  {
+   "inicio": "11:57",
+   "tema": "Anticipo: de variables discretas a continuas",
+   "detalle": "Se explica que en factor analysis z es continua, por lo que la suma se reemplaza por una integral y los pasos de Jensen siguen valiendo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 717,
+   "fin_s": 851
+  },
+  {
+   "inicio": "14:11",
+   "tema": "EM como coordinate ascent y convergencia",
+   "detalle": "Se interpreta EM como maximización alternada de la función J sobre Q y sobre theta, y se propone monitorear J o L para ver si converge.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 851,
+   "fin_s": 1024
+  },
+  {
+   "inicio": "17:04",
+   "tema": "Comparación: mixtura de Gaussianas vs factor analysis",
+   "detalle": "Se contrasta el caso con m mucho mayor que n, donde conviene la mixtura, con el caso de pocos ejemplos y muchas dimensiones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1024,
+   "fin_s": 1125
+  },
+  {
+   "inicio": "18:45",
+   "tema": "Motivación: sensores de temperatura y detección de anomalías",
+   "detalle": "Se plantea el ejemplo de 100 sensores con 30 días de datos para modelar p(x) y detectar anomalías como ventanas abiertas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1125,
+   "fin_s": 1284
+  },
+  {
+   "inicio": "21:24",
+   "tema": "Problema de la matriz de covarianza singular",
+   "detalle": "Con m menor o igual a n, la MLE de Sigma es singular, el determinante se anula y la densidad gaussiana queda indefinida, con el ejemplo 2D como ilustración.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1284,
+   "fin_s": 1618
+  },
+  {
+   "inicio": "26:58",
+   "tema": "Origen en psicometría y alternativas de covarianza",
+   "detalle": "Se menciona el ejemplo de tests psicológicos con 30 personas y 100 preguntas, y se evalúan covarianzas diagonal e isotrópica con sus limitaciones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1618,
+   "fin_s": 1969
+  },
+  {
+   "inicio": "32:49",
+   "tema": "Idea de factor analysis y regularización con Wishart",
+   "detalle": "Se busca un modelo que capture algunas correlaciones sin necesitar una covarianza completa, y se comenta el prior Wishart como parche técnico.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1969,
+   "fin_s": 2158
+  },
+  {
+   "inicio": "35:58",
+   "tema": "Digresión: small data frente a big data",
+   "detalle": "Se discute por qué los problemas de pocos datos reciben menos atención que el big data y cómo cambia el mejor algoritmo según la escala.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2158,
+   "fin_s": 2416
+  },
+  {
+   "inicio": "40:16",
+   "tema": "Definición del modelo de factor analysis",
+   "detalle": "Se define z con gaussiana estándar de dimensión d menor que n, x = mu + Lambda z + epsilon con Psi diagonal, y se listan los parámetros del modelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2416,
+   "fin_s": 2614
+  },
+  {
+   "inicio": "43:34",
+   "tema": "Intuición: factores latentes y datos cerca de subespacios",
+   "detalle": "Con ejemplos 1D en R2 y 2D en R3 se muestra que los datos caen cerca de una línea o un plano, con ruido axis-aligned fuera del subespacio.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2614,
+   "fin_s": 3294
+  },
+  {
+   "inicio": "54:54",
+   "tema": "Limitaciones del modelo y plan para derivar EM",
+   "detalle": "Se aclara que el modelo funciona mal si los datos no están cerca de un subespacio y se anuncia que la derivación de EM es de las más difíciles.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3294,
+   "fin_s": 3420
+  },
+  {
+   "inicio": "57:00",
+   "tema": "Marginales y condicionales de Gaussianas",
+   "detalle": "Se repasa cómo obtener la marginal de X1 integrando X2 y la condicional de X1 dado X2, que sigue siendo gaussiana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3420,
+   "fin_s": 3752
+  },
+  {
+   "inicio": "1:02:32",
+   "tema": "Distribución conjunta de z y x por bloques",
+   "detalle": "Se calcula el vector de medias y los bloques de covarianza de (z, x), con el bloque de x igual a Lambda Lambda transpuesta más Psi.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3752,
+   "fin_s": 4182
+  },
+  {
+   "inicio": "1:09:42",
+   "tema": "Paso E: posterior gaussiana de z_i dado x_i",
+   "detalle": "Como no hay solución cerrada para la MLE, se usan las fórmulas de condicionales para representar Q_i como gaussiana con media y covarianza que se guardan en la E-step.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4182,
+   "fin_s": 4413
+  },
+  {
+   "inicio": "1:13:33",
+   "tema": "Paso M: esperanzas y truco del logaritmo",
+   "detalle": "Se explica que una integral del tipo E[z] es simplemente la media ya calculada en el paso E y que el log de la gaussiana simplifica la maximización a una cuadrática.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4413,
+   "fin_s": 4776
+  },
+  {
+   "inicio": "1:19:36",
+   "tema": "Cierre y examen parcial",
+   "detalle": "Se cierra la clase remitiendo a las notas de clase para las fórmulas completas y se desea buena suerte con el parcial.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4776,
+   "fin_s": 4788
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

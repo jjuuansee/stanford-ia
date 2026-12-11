@@ -1,0 +1,136 @@
+{
+ "resumen": "Clase sobre juegos de dos jugadores y suma cero, que completa los modelos de espacio de estados tras búsqueda y MDPs. Se definen los juegos formalmente, se derivan las recurrencias de game evaluation, expectimax, minimax y expectiminimax, y se muestran dos formas de acelerar minimax: alpha-beta pruning (exacto) y evaluation functions con depth-limited search (aproximado).",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "game tree",
+  "juegos de suma cero",
+  "game evaluation",
+  "expectimax",
+  "minimax",
+  "perfect play",
+  "expectiminimax",
+  "alpha-beta pruning",
+  "branch and bound",
+  "orden de los sucesores",
+  "evaluation function",
+  "depth-limited search"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Juego de las tres bins y el oponente",
+   "detalle": "Se plantea un juego donde se elige una bin y el oponente elige el número, para mostrar que la estrategia depende de lo que haga el oponente, a diferencia de los MDPs.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Roadmap y game tree",
+   "detalle": "Se presenta el plan de la clase y se dibuja el game tree, con rollouts de raíz a hoja y nodos controlados por agente u oponente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 160,
+   "fin_s": 240
+  },
+  {
+   "inicio": "04:00",
+   "tema": "Definición formal de un juego de suma cero",
+   "detalle": "Se formalizan juegos de dos jugadores y suma cero con start state, is end, player y successors, utilidad solo al final y políticas por jugador.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 240,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Ejemplo: el halving game",
+   "detalle": "Se introduce un segundo juego donde agente y oponente alternan decrementando o dividiendo a la mitad un número, y gana quien llega a cero.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 540,
+   "fin_s": 650
+  },
+  {
+   "inicio": "10:50",
+   "tema": "Game evaluation con políticas fijas",
+   "detalle": "Se define el valor de un juego como utilidad esperada, se simula con Monte Carlo y se calcula exacto con una recurrencia en tiempo exponencial, análogo a policy evaluation.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 650,
+   "fin_s": 1230
+  },
+  {
+   "inicio": "20:30",
+   "tema": "Expectimax contra oponente fijo",
+   "detalle": "Se reemplaza la suma por un max en los nodos del agente para hallar la política óptima frente a un oponente conocido, análogo a value iteration.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1230,
+   "fin_s": 1530
+  },
+  {
+   "inicio": "25:30",
+   "tema": "Principio minimax y su implementación",
+   "detalle": "Se asume un oponente adversarial que minimiza la utilidad, se deriva la recurrencia con max y min y se muestra en código y en el game tree.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1530,
+   "fin_s": 1770
+  },
+  {
+   "inicio": "29:30",
+   "tema": "Minimax en el halving game y juegos resueltos",
+   "detalle": "El agente minimax le gana siempre a una política aleatoria, se interpretan los valores 1 y -1 y se distingue entre juegos resueltos fuerte, débil y no resueltos como ajedrez y go.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1770,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Relaciones entre políticas minimax y expectimax",
+   "detalle": "Se prueban desigualdades entre los valores de pi max, pi min y expectimax frente a un oponente fijo, y que minimax es una cota inferior contra cualquier oponente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2100,
+   "fin_s": 2790
+  },
+  {
+   "inicio": "46:30",
+   "tema": "Expectiminimax y extensiones del modelo",
+   "detalle": "Se agrega un nodo de azar (la moneda) con tres casos recursivos, y se discuten variantes como más jugadores, y límites como información imperfecta, juegos no suma cero y simultáneos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2790,
+   "fin_s": 3120
+  },
+  {
+   "inicio": "52:00",
+   "tema": "Alpha-beta pruning: idea y branch and bound",
+   "detalle": "Se motiva podar subárboles usando intervalos de valores posibles, con cotas inferiores (alpha) en nodos max y superiores (beta) en nodos min.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3120,
+   "fin_s": 3500
+  },
+  {
+   "inicio": "58:20",
+   "tema": "Ejemplo en pizarra y orden de sucesores",
+   "detalle": "Se recorre un árbol aplicando alpha-beta, se responde por qué no aplica directo a expectimax y se explica cómo el orden de los hijos determina cuánto se poda.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3500,
+   "fin_s": 3990
+  },
+  {
+   "inicio": "1:06:30",
+   "tema": "Evaluation functions y depth-limited search",
+   "detalle": "Se usa una evaluation function (ej. ajedrez con material y movilidad) para estimar un estado y cortar la búsqueda a cierta profundidad, de forma aproximada.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3990,
+   "fin_s": 4310
+  },
+  {
+   "inicio": "1:11:50",
+   "tema": "Cierre y conexión con aprendizaje",
+   "detalle": "Se resume la clase y se adelanta que la evaluation function puede aprenderse, análoga a los Q values, con TD learning en la próxima clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4310,
+   "fin_s": 4405
+  }
+ ],
+ "modelo": "sonnet"
+}

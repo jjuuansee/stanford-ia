@@ -1,0 +1,88 @@
+{
+ "resumen": "El video explica el permutation test, un test no paramétrico que construye una distribución nula a partir de los propios datos en lugar de depender de la tabla t, que requiere supuestos que pueden no cumplirse. Lo aplica al dataset Khan de expresión génica en cáncer infantil, comparando el t-test clásico con el resampling en un gen y luego extendiéndolo a múltiples genes con corrección por FDR (Benjamini-Hochberg).",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "permutation test",
+  "distribución nula",
+  "hipótesis nula (H0)",
+  "t-test",
+  "p-valor",
+  "resampling",
+  "dataset Khan",
+  "múltiples comparaciones",
+  "Bonferroni",
+  "Holm",
+  "Benjamini-Hochberg",
+  "false discovery rate (FDR)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Límites de los supuestos del t-test",
+   "detalle": "Se plantea que el t-test de Student asume distribuciones que pueden no cumplirse, y que por eso conviene un procedimiento más robusto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Idea de la distribución nula por permutación",
+   "detalle": "Se describe construir la distribución nula a partir de los datos como reemplazo de la tabla t para calcular el p-valor.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 65,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Dataset Khan y t-test en el gen 11",
+   "detalle": "Se presenta el dataset Khan (unos 2000 genes, 83 pacientes, cuatro clases de cáncer infantil) y se corre un t-test con varianza agrupada comparando las clases 2 y 4.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 96,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Lógica del resampling bajo la hipótesis nula",
+   "detalle": "Bajo H0 se reasignan al azar las observaciones de los dos grupos manteniendo los tamaños muestrales y se recalcula el estadístico t.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 160,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Permutaciones y p-valor en el gen 11",
+   "detalle": "Se repiten 10.000 reshuffles del vector de respuesta, se guardan los estadísticos y se obtiene un p-valor de unos 0,04, muy cercano al del t-test.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 193,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Histograma permutado frente a la distribución t",
+   "detalle": "Se compara el histograma de los 10.000 estadísticos bajo nula con la curva t teórica, que resultan bastante similares para este gen.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 259,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Extensión a todos los genes y corrección múltiple",
+   "detalle": "Se calcula un p-valor por gen con el test no paramétrico y se mencionan Bonferroni, Holm y Benjamini-Hochberg para controlar las múltiples comparaciones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 291,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "FDR con Benjamini-Hochberg sobre nuevos p-valores",
+   "detalle": "Se explica que el lab aplica Benjamini-Hochberg a los p-valores nuevos para obtener la lista de genes seleccionados y que el resto del lab queda para hacer offline.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 322,
+   "fin_s": 372
+  }
+ ],
+ "modelo": "haiku"
+}

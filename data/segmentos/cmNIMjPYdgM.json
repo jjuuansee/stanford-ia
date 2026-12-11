@@ -1,0 +1,122 @@
+{
+ "resumen": "Primera clase de supervised learning del curso: se define el setup (hipótesis, training set, generalización), se presenta regresión lineal con least squares y se resuelve con batch gradient descent y SGD con minibatches. Cierra derivando las normal equations con notación matricial y comentarios sobre batch size, step size y la mirada práctica de machine learning versus estadística.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "hipótesis",
+  "training set",
+  "generalización",
+  "regresión vs clasificación",
+  "regresión lineal",
+  "least squares",
+  "empirical risk minimization",
+  "gradient descent",
+  "stochastic gradient descent",
+  "minibatch",
+  "step size (learning rate)",
+  "normal equations"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "El profesor se presenta, explica el estilo con slides y notas del curso, y adelanta los temas: linear regression, batch y stochastic gradient descent y normal equations.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Setup de supervised learning",
+   "detalle": "Se define la hipótesis como función de X a Y, el training set de pares (x, y), la idea de generalizar y la distinción entre regresión y clasificación.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 351,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Dataset de viviendas y modelo lineal",
+   "detalle": "Con el Ames Housing Dataset se plantea la hipótesis lineal (afín) sobre el tamaño del lote y cómo ajustar una recta minimizando el error.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 631,
+   "fin_s": 1067
+  },
+  {
+   "inicio": "17:47",
+   "tema": "Más features y notación vectorial",
+   "detalle": "Se agregan features como los dormitorios, se introduce la convención x0 = 1, el vector de parámetros theta y la notación n y d.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1067,
+   "fin_s": 1416
+  },
+  {
+   "inicio": "23:36",
+   "tema": "Least squares y preguntas sobre la loss",
+   "detalle": "Se define la función de costo J(theta) como suma de errores al cuadrado y se discute por qué el cuadrado, el factor 1/2 y la optimización continua.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1416,
+   "fin_s": 1821
+  },
+  {
+   "inicio": "30:21",
+   "tema": "Resumen y mirada del entrenamiento a escala",
+   "detalle": "Se recapitula la hipótesis lineal y el supuesto de que el training set refleja el mundo real, y se conecta la optimización de la loss con backprop y los modelos grandes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1821,
+   "fin_s": 2039
+  },
+  {
+   "inicio": "33:59",
+   "tema": "Gradient descent y step size",
+   "detalle": "Se deriva la regla de actualización con el gradiente, se explica el learning rate y qué pasa si es muy chico o muy grande.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2039,
+   "fin_s": 2536
+  },
+  {
+   "inicio": "42:16",
+   "tema": "Stochastic gradient descent y minibatches",
+   "detalle": "Se presenta SGD como algoritmo simple que escala a datasets enormes, usando una muestra aleatoria (minibatch) en cada iteración.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2536,
+   "fin_s": 2819
+  },
+  {
+   "inicio": "46:59",
+   "tema": "Muestreo con o sin reemplazo y batch size",
+   "detalle": "Se debaten el shuffle versus muestreo con reemplazo, cómo elegir el batch size, la sorpresa de que batches grandes generalicen mejor y el rol de la memoria de la GPU.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2819,
+   "fin_s": 3384
+  },
+  {
+   "inicio": "56:24",
+   "tema": "Step size adaptativo y schedules",
+   "detalle": "Se discuten el step size por batch, los optimizadores adaptativos como Adam, los schedules tipo cosine y la utilización de GPU en producción.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3384,
+   "fin_s": 3939
+  },
+  {
+   "inicio": "1:05:39",
+   "tema": "Comparación visual GD vs SGD y cierre",
+   "detalle": "Un gráfico de curvas de nivel muestra cómo SGD rebota alrededor del óptimo, y se resumen las ideas sobre cuándo parar el entrenamiento y las diferencias con la estadística.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3939,
+   "fin_s": 4249
+  },
+  {
+   "inicio": "1:10:49",
+   "tema": "Normal equations y álgebra lineal",
+   "detalle": "Se deriva la solución cerrada de least squares con la matriz de diseño, se discute la invertibilidad de X^T X, el null space y la positividad semidefinida, y se adelanta la clasificación de la próxima clase.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4249,
+   "fin_s": 4690
+  }
+ ],
+ "modelo": "sonnet"
+}

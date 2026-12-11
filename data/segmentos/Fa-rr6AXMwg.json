@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase cierra el tema de redes bayesianas aprendiendo sus parámetros a partir de datos, primero con datos completos y luego con variables ocultas. Explica count and normalize como estimación por máxima verosimilitud, Laplace smoothing contra el overfitting, parameter sharing y el algoritmo Expectation-Maximization, y lo aplica al descifrado de un cifrado por sustitución. También incluye anuncios sobre entregas y el examen.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Aprendizaje de parámetros en redes bayesianas",
+  "Count and normalize",
+  "Máxima verosimilitud",
+  "Máxima verosimilitud marginal",
+  "Parameter sharing",
+  "Laplace smoothing",
+  "Overfitting",
+  "Expectation-Maximization (EM)",
+  "E-step y M-step",
+  "Naive Bayes",
+  "Hidden Markov Model (HMM)",
+  "Descifrado de cifrados por sustitución"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Anuncios: entregas, examen y repasos",
+   "detalle": "Se recuerdan las fechas de car, progress y el examen, que cubre el material hasta la clase de hoy, junto con las sesiones de repaso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Repaso de inferencia probabilística en redes bayesianas",
+   "detalle": "Se recuerda la idea de redes bayesianas como distribución conjunta y se repasan forward-backward, particle filtering y Gibbs sampling como algoritmos de inferencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 101,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Aprendizaje de parámetros a partir de datos",
+   "detalle": "Se plantea que los parámetros, es decir las distribuciones locales, son desconocidos y deben estimarse de datos, y se compara el costo computacional de inferir frente a aprender.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 260,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Ejemplo con una variable: count and normalize",
+   "detalle": "Con una red de una sola variable de rating, se estima la distribución contando las ocurrencias de cada valor y normalizando.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 416,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Dos variables: género y rating",
+   "detalle": "Se extiende el ejemplo a dos variables estimando P(G) y P(R|G) por separado, con contadores condicionados al género.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 542,
+   "fin_s": 731
+  },
+  {
+   "inicio": "12:11",
+   "tema": "Estructura en V y ejemplo con premio",
+   "detalle": "Se agrega una variable de premio con una estructura en V entre género, premio y rating, y se estima la tabla condicionada a ambos padres.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 731,
+   "fin_s": 886
+  },
+  {
+   "inicio": "14:46",
+   "tema": "Dos revisores y distribuciones separadas",
+   "detalle": "Se invierte la estructura con dos ratings que dependen del género y se explica la notación con distribuciones locales distintas para cada variable.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 886,
+   "fin_s": 1043
+  },
+  {
+   "inicio": "17:23",
+   "tema": "Parameter sharing entre variables",
+   "detalle": "Se usa una única distribución P(R|G) para muchos revisores, lo que introduce la idea de compartir parámetros entre variables.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1043,
+   "fin_s": 1299
+  },
+  {
+   "inicio": "21:39",
+   "tema": "Naive Bayes y HMM con parámetros compartidos",
+   "detalle": "Se modelan Naive Bayes y HMM como redes bayesianas donde cada variable usa una tabla compartida (start, transition, emission), y se cuentan los parámetros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1299,
+   "fin_s": 1756
+  },
+  {
+   "inicio": "29:16",
+   "tema": "Notación general y resumen del aprendizaje",
+   "detalle": "Se resume el problema con notación general: el tipo de distribución d_i para cada variable, la conjunta como producto y el algoritmo de conteo y normalización.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1756,
+   "fin_s": 2137
+  },
+  {
+   "inicio": "35:37",
+   "tema": "Máxima verosimilitud como base de count and normalize",
+   "detalle": "Se justifica count and normalize como solución en forma cerrada de la máxima verosimilitud, descomponiendo el problema en maximizaciones independientes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2137,
+   "fin_s": 2457
+  },
+  {
+   "inicio": "40:57",
+   "tema": "Laplace smoothing y overfitting",
+   "detalle": "Con ejemplos de monedas se muestra que la máxima verosimilitud sobreajusta con pocos datos y se introduce Laplace smoothing con el parámetro lambda como pseudocuentas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2457,
+   "fin_s": 2951
+  },
+  {
+   "inicio": "49:11",
+   "tema": "Aprendizaje con variables ocultas",
+   "detalle": "Cuando no se observa alguna variable, se plantea la máxima verosimilitud marginal, que suma sobre todos los valores posibles de las ocultas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2951,
+   "fin_s": 3206
+  },
+  {
+   "inicio": "53:26",
+   "tema": "Expectation-Maximization: E-step y M-step",
+   "detalle": "Se presenta EM como alternancia entre estimar las ocultas con inferencia probabilística y recalcular parámetros con conteos ponderados, con la analogía a k-means.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3206,
+   "fin_s": 3371
+  },
+  {
+   "inicio": "56:11",
+   "tema": "Ejemplo de EM con género oculto",
+   "detalle": "Se hace a mano una iteración de EM con dos observaciones de ratings y género oculto, calculando pesos para cada posible género y actualizando los parámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3371,
+   "fin_s": 4028
+  },
+  {
+   "inicio": "1:07:08",
+   "tema": "Descifrado de sustituciones con EM y HMM",
+   "detalle": "Se modela un cifrado por sustitución como HMM, con texto plano oculto, transiciones tomadas de un modelo de lenguaje en inglés y emisiones aprendidas con EM, y se muestra el resultado de las iteraciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4028,
+   "fin_s": 5025
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

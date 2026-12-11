@@ -1,0 +1,217 @@
+{
+ "resumen": "Bill MacCartney y Chris Potts presentan el curso CS224U sobre Natural Language Understanding en Stanford. Discuten por qué estudiar NLU (objetivos científicos frente a tecnológicos), qué criterios sirven para decir que un sistema 'entiende', y un repaso histórico y de aplicaciones reales con sus limitaciones. Luego explican la organización del curso: assignments, bake-offs, proyecto final y logística técnica.",
+ "temas": [
+  "NLP y embeddings",
+  "Interacción humano-IA",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Natural Language Understanding (NLU)",
+  "Objetivos científicos vs. tecnológicos",
+  "Cheap tricks (Levesque)",
+  "Test de Turing",
+  "Sala china de Searle",
+  "Truth conditions y entailments",
+  "Reference resolution",
+  "Conversational search",
+  "Semantic parsing",
+  "Sentiment analysis",
+  "Vector space models",
+  "Bake-off"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y presentación de los docentes",
+   "detalle": "Se presenta el curso CS224U y el tema central, y los docentes Bill MacCartney y Chris Potts se presentan con su experiencia en industria.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Motivaciones para estudiar NLU y objetivos científicos",
+   "detalle": "Se listan motivaciones como entender la cognición humana, construir agentes conversacionales y avanzar hacia la IA general, y se distingue entre objetivos científicos y tecnológicos citando a James Allen.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 100,
+   "fin_s": 464
+  },
+  {
+   "inicio": "07:44",
+   "tema": "Cheap tricks y perspectiva tecnológica del curso",
+   "detalle": "Se explica la crítica de Hector Levesque a las 'cheap tricks' y se aclara que el curso adopta principalmente la mirada del tecnólogo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 464,
+   "fin_s": 497
+  },
+  {
+   "inicio": "08:17",
+   "tema": "Criterios para decir que un sistema entiende",
+   "detalle": "Se discuten criterios como las truth conditions, los entailments, responder de forma apropiada o traducir, y se cuestiona si las opiniones o emociones pueden especificarse así.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 497,
+   "fin_s": 879
+  },
+  {
+   "inicio": "14:39",
+   "tema": "Test de Turing y sala china de Searle",
+   "detalle": "Se contrapone la visión conductista de Turing con el argumento de Searle de que comportarse como si se entendiera no implica entender, y se incluye la cita de Chomsky.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 879,
+   "fin_s": 1237
+  },
+  {
+   "inicio": "20:37",
+   "tema": "Breve historia de la NLU",
+   "detalle": "Se recorre la era de SHRDLU, la revolución estadística de los 90, el resurgimiento reciente y el impacto del deep learning con Word2Vec, LSTMs y secuencia a secuencia.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1237,
+   "fin_s": 1460
+  },
+  {
+   "inicio": "24:20",
+   "tema": "Asistentes conversacionales: arquitectura y limitaciones",
+   "detalle": "Se describe el pipeline de un asistente como Siri (ASR, preprocesamiento, intérprete, meaning representation y service manager) y se señalan sus límites.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1460,
+   "fin_s": 1686
+  },
+  {
+   "inicio": "28:06",
+   "tema": "Diálogo de ejemplo y reference resolution",
+   "detalle": "Se analiza un diálogo sobre entradas de cine para mostrar el conocimiento de dominio, de discurso y del mundo que necesita un sistema para resolver referencias.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1686,
+   "fin_s": 1811
+  },
+  {
+   "inicio": "30:11",
+   "tema": "Demo en vivo de Siri con el diálogo",
+   "detalle": "Se prueba el diálogo con Siri y se muestra cómo entiende la primera consulta pero falla en las referencias y en la compra de entradas, recurriendo a búsqueda web.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1811,
+   "fin_s": 2001
+  },
+  {
+   "inicio": "33:21",
+   "tema": "Fallbacks de Siri, Colbert y Eliza",
+   "detalle": "Se comentan las respuestas absurdas de Siri en la sátira de Colbert y se compara su estrategia de fallback con el programa Eliza de los años 60, un 'cheap trick' según Levesque.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2001,
+   "fin_s": 2193
+  },
+  {
+   "inicio": "36:33",
+   "tema": "Conversational search y semantic parsing en Google",
+   "detalle": "Se explica cómo el contexto conversacional y las consultas de acción o sin respuesta en una página requieren semantic parsing para mapear la consulta a una representación ejecutable.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2193,
+   "fin_s": 2388
+  },
+  {
+   "inicio": "39:48",
+   "tema": "Sentiment analysis en reseñas y finanzas",
+   "detalle": "Se presentan usos de sentiment analysis en reseñas y redes sociales para marcas, y el caso fallido de predicción bursátil basada en Twitter.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2388,
+   "fin_s": 2586
+  },
+  {
+   "inicio": "43:06",
+   "tema": "Trading automatizado y errores por noticias",
+   "detalle": "Se analiza cómo el trading automatizado usa texto para decidir, y se detallan los incidentes de United Airlines en 2008 y del hackeo de la AP en 2013.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2586,
+   "fin_s": 2778
+  },
+  {
+   "inicio": "46:18",
+   "tema": "Niveles de significado y tipos de representación",
+   "detalle": "Se organizan los temas de NLU en semántica léxica, composicional y contextual, y se distinguen representaciones continuas (vectores) y discretas (triples, lógica).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2778,
+   "fin_s": 2968
+  },
+  {
+   "inicio": "49:28",
+   "tema": "Temas transversales: composición semántica y aprendizaje",
+   "detalle": "Se plantean dos ejes del curso: cómo se componen los significados de palabras en frases y cómo aprender automáticamente los modelos a partir de datos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2968,
+   "fin_s": 3064
+  },
+  {
+   "inicio": "51:04",
+   "tema": "Objetivos del curso: habilidades y paper de proyecto",
+   "detalle": "Se explican las metas de dar herramientas aplicables y de lograr un proyecto final con calidad para un congreso de NLP.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3064,
+   "fin_s": 3138
+  },
+  {
+   "inicio": "52:18",
+   "tema": "Assignments, bake-offs y ritmo semanal",
+   "detalle": "Chris Potts describe los cuatro assignments en Jupyter Notebooks, la lógica de baselines y sistemas originales, y las bake-offs con puntos extra.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3138,
+   "fin_s": 3389
+  },
+  {
+   "inicio": "56:29",
+   "tema": "Formación de equipos y calificación",
+   "detalle": "Se explica cómo armar grupos en Canvas, que los equipos cambian por assignment y que la calificación de equipos es flexible.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3389,
+   "fin_s": 3485
+  },
+  {
+   "inicio": "58:05",
+   "tema": "Proyecto final: lit review, protocolo, videos y paper",
+   "detalle": "Se describe cómo el proyecto se desarrolla en entregas: revisión bibliográfica, protocolo experimental, video presentación y paper final, y se fomenta publicar código y datos abiertos en GitHub.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3485,
+   "fin_s": 3675
+  },
+  {
+   "inicio": "1:01:15",
+   "tema": "Presentación del equipo de TAs",
+   "detalle": "Los TAs presentes se presentan con sus intereses en NLU, y se menciona un TA virtual que participa por video.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3675,
+   "fin_s": 3835
+  },
+  {
+   "inicio": "1:03:55",
+   "tema": "Diversidad de proyectos y canales de comunicación",
+   "detalle": "Se destaca la variedad de proyectos, desde deep learning hasta humanidades digitales, y se indica que el contacto con el staff es por Canvas, Piazza y el mail del equipo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3835,
+   "fin_s": 3926
+  },
+  {
+   "inicio": "1:05:26",
+   "tema": "Sesión de Python, Jupyter y entorno de trabajo",
+   "detalle": "Se anuncia una sesión de repaso de Python y Jupyter, y se indica cómo preparar el entorno con Anaconda, Python 3.7 y el repositorio de GitHub del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3926,
+   "fin_s": 4052
+  },
+  {
+   "inicio": "1:07:32",
+   "tema": "Recorrido por el sitio web y el cronograma",
+   "detalle": "Se muestra el sitio del curso con el cronograma por temas (vector space models, sentiment, relation extraction, NLI, semantic parsing), las lecturas y los screencasts.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4052,
+   "fin_s": 4274
+  },
+  {
+   "inicio": "1:11:14",
+   "tema": "Políticas, requisitos y preguntas finales",
+   "detalle": "Se remite a la página de políticas y requisitos del curso, se responden preguntas sobre bake-offs y se mencionan posibles créditos de cómputo en la nube para los proyectos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4274,
+   "fin_s": 4379
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

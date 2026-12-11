@@ -1,0 +1,209 @@
+{
+ "resumen": "Charla técnica de Greg Diamos (Baidu) sobre por qué el rendimiento computacional importa para el deep learning. Repasa los éxitos recientes en visión y reconocimiento de voz, la relación entre tamaño de datos y error, y las trampas al medir eficiencia. Luego describe las técnicas de hardware, comunicación y software para acelerar el entrenamiento, y cierra con problemas abiertos de investigación.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Deep learning y rendimiento computacional",
+  "Stochastic gradient descent (SGD)",
+  "Data parallelism y model parallelism",
+  "Ley de potencia entre datos y error",
+  "Eficiencia de trabajo vs. throughput",
+  "Speed of light del hardware",
+  "All-reduce y ancho de banda en MPI",
+  "Asynchronous SGD y no determinismo",
+  "Recomputación de activaciones (memory-efficient backprop)",
+  "Precisión baja y mixed precision",
+  "Requisitos de I/O para mini-batches",
+  "Entrenamiento disperso (sparse)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Éxitos recientes del deep learning en visión y voz",
+   "detalle": "Se repasan los avances en ImageNet, el reconocimiento de voz Deep Speech y el caso de AlphaGo como ejemplos de la expansión del deep learning.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Deep Speech 2: arquitectura y entrenamiento supervisado",
+   "detalle": "Se describe la red convolucional-recurrente con función de costo CTC, entrenada con grandes datasets de audio y etiquetas de referencia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 261,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Costo de cómputo del entrenamiento y necesidad de más performance",
+   "detalle": "Se explica que los modelos se entrenan durante semanas en los sistemas más grandes disponibles, lo que motiva acelerar el cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 384,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Ley de potencia entre tamaño de datos y error",
+   "detalle": "Se muestra con datos reales que el error baja como ley de potencia al aumentar el dataset, y que el límite es poder mapear los algoritmos a máquinas más grandes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 447,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Brecha de 10.000x entre una GPU y supercomputadoras",
+   "detalle": "Se compara una GPU de alta gama con el supercomputador público más grande y se plantea la oportunidad de mejorar el rendimiento del entrenamiento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 572,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Anatomía del entrenamiento: datos, acceso aleatorio y SGD",
+   "detalle": "Se modela el flujo de entrenamiento con datos en disco, muestreo aleatorio, mini-batches y pasos de gradiente, junto con el paralelismo de datos y de modelo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 668,
+   "fin_s": 1206
+  },
+  {
+   "inicio": "20:06",
+   "tema": "Trampas al medir eficiencia: trabajo, batch size y baselines",
+   "detalle": "Se advierte que aumentar el throughput puede aumentar el trabajo total necesario, y que hay que medir contra el speed of light del hardware y no contra implementaciones arbitrarias.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1206,
+   "fin_s": 1489
+  },
+  {
+   "inicio": "24:49",
+   "tema": "Hardware denso: GPUs y nodos de alta densidad",
+   "detalle": "Se presentan las tendencias hacia procesadores de máximo throughput y nodos con muchas GPUs juntas, para minimizar el movimiento de datos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1489,
+   "fin_s": 1614
+  },
+  {
+   "inicio": "26:54",
+   "tema": "Interconexiones rápidas y all-reduce con MPI",
+   "detalle": "Se argumenta por qué hacen falta interconexiones de alto ancho de banda y algoritmos de reducción tipo ring, con atención a la topología física de la red.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1614,
+   "fin_s": 2022
+  },
+  {
+   "inicio": "33:42",
+   "tema": "Reducción de comunicación: async SGD, butterfly y cuantización",
+   "detalle": "Se revisan técnicas algorítmicas que reducen el ancho de banda usando información desactualizada, con la asincronía como caso más común y sus riesgos de no determinismo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2022,
+   "fin_s": 2334
+  },
+  {
+   "inicio": "38:54",
+   "tema": "Kernels optimizados y persistent RNNs",
+   "detalle": "Se muestra cómo mejorar los bloques básicos como convoluciones y multiplicaciones de matrices, y el caso de las RNN persistentes que evitan recargar pesos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2334,
+   "fin_s": 2429
+  },
+  {
+   "inicio": "40:29",
+   "tema": "Requisitos de I/O y almacenamiento para entrenar",
+   "detalle": "Se calcula el ancho de banda de lectura aleatoria necesario para alimentar a cientos de GPUs y las alternativas de almacenamiento local o en red.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2429,
+   "fin_s": 2746
+  },
+  {
+   "inicio": "45:46",
+   "tema": "Backpropagation eficiente en memoria con recomputación",
+   "detalle": "Se propone recalcular activaciones en lugar de guardarlas, cambiando cómputo extra por memoria, con un esquema divide y conquista de costo logarítmico en memoria.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2746,
+   "fin_s": 3032
+  },
+  {
+   "inicio": "50:32",
+   "tema": "Model parallelism y jerarquía de memoria",
+   "detalle": "Se analiza qué tamaño de capa es necesario para saturar cada nivel de la jerarquía de memoria, desde el thread hasta el rack, y por qué se usa poco el paralelismo de modelo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3032,
+   "fin_s": 3471
+  },
+  {
+   "inicio": "57:51",
+   "tema": "Precisión baja (16 bits) y entrenamiento mixto",
+   "detalle": "Se compara el impacto de reducir la precisión numérica en el rendimiento del hardware y se explican los problemas de acumulación de errores y la solución de mixed precision.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3471,
+   "fin_s": 3840
+  },
+  {
+   "inicio": "1:04:00",
+   "tema": "Software: API acotada y bibliotecas para hardware nuevo",
+   "detalle": "Se argumenta que el mayor obstáculo para nuevo hardware es el software, porque la API del deep learning es pequeña (convoluciones, multiplicaciones de matrices) y debería implementarse eficientemente.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3840,
+   "fin_s": 3933
+  },
+  {
+   "inicio": "1:05:33",
+   "tema": "Límites del hardware y desafíos abiertos de performance",
+   "detalle": "Se plantea hasta dónde pueden llegar la miniaturización y la integración 3D, y la necesidad de mejoras de órdenes de magnitud y no solo de 2x.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3933,
+   "fin_s": 4088
+  },
+  {
+   "inicio": "1:08:08",
+   "tema": "Entrenamiento disperso (sparse) como problema abierto",
+   "detalle": "Se discute si se puede entrenar con representaciones dispersas, dado que la poda funciona en inferencia pero el soporte de hardware y software todavía no lo aprovecha.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4088,
+   "fin_s": 4271
+  },
+  {
+   "inicio": "1:11:11",
+   "tema": "Optimizadores que toleran batches más grandes",
+   "detalle": "Se busca un algoritmo que tolere más data parallelism que SGD, aprovechando que el batch size puede crecer durante el entrenamiento sin perder eficiencia de trabajo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4271,
+   "fin_s": 4333
+  },
+  {
+   "inicio": "1:12:13",
+   "tema": "Selección de datos: hard mining, curriculum y active learning",
+   "detalle": "Se presentan estrategias para enfocar el entrenamiento en ejemplos difíciles, ordenar de fácil a difícil y elegir qué datos etiquetar a continuación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4333,
+   "fin_s": 4457
+  },
+  {
+   "inicio": "1:14:17",
+   "tema": "Desafío: sistema de 20 petaflops con 300 vatios",
+   "detalle": "Se propone como reto construir un sistema con 20 petaflops, 32 TB de RAM y 300 W, y se discute el valor de resolver reconocimiento de voz y visión.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4457,
+   "fin_s": 4584
+  },
+  {
+   "inicio": "1:16:24",
+   "tema": "Preguntas: potencia, utilización de red y asincronía",
+   "detalle": "Se responde sobre el límite de potencia por procesador, la utilización real del ancho de banda y la conveniencia de usar asincronía según el modelo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4584,
+   "fin_s": 4865
+  },
+  {
+   "inicio": "1:21:05",
+   "tema": "Solapamiento de comunicación y cómputo",
+   "detalle": "Se explica cómo programar la sincronización de pesos durante el backpropagation para solapar comunicación y cómputo, y cómo depende del balance del modelo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4865,
+   "fin_s": 5012
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

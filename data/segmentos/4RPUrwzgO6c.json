@@ -1,0 +1,94 @@
+{
+ "resumen": "El video introduce la false discovery rate (FDR) como alternativa al family-wise error rate cuando se hacen muchas pruebas de hipótesis y se tolera algún error de tipo I. Explica el procedimiento de Benjamini-Hochberg, lo compara con Bonferroni usando un gráfico con 2000 p-values y lo aplica paso a paso a un dataset de fondos de inversión.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "false discovery rate (FDR)",
+  "family-wise error rate (FWER)",
+  "error de tipo I",
+  "tabla de errores de pruebas múltiples",
+  "procedimiento de Benjamini-Hochberg",
+  "p-values ordenados",
+  "corrección de Bonferroni",
+  "nivel q de control del FDR",
+  "comparación múltiple con muchas hipótesis",
+  "falsos descubrimientos y descubrimientos correctos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del FWER y sus límites en pruebas múltiples",
+   "detalle": "Se recuerda la tabla de posibles resultados de m pruebas y por qué controlar la probabilidad de cualquier falso rechazo puede ser demasiado exigente cuando m es grande.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 91
+  },
+  {
+   "inicio": "01:31",
+   "tema": "Definición de la false discovery rate",
+   "detalle": "Se define el FDR como la esperanza de V/R, es decir, la fracción de rechazos que son falsos descubrimientos, y se interpreta con un ejemplo de 20%.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 91,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Cuándo conviene tolerar falsos descubrimientos",
+   "detalle": "Se compara el caso judicial, donde no sirve ningún error, con el de un científico que testea 10.000 blancos de drogas y puede tolerar un FDR de 10% o 20%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 162,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Procedimiento de Benjamini-Hochberg paso a paso",
+   "detalle": "Se explica cómo fijar q, ordenar los p-values, calcular L como el mayor j que cumple p(j) menor que qj/m y rechazar todas las hipótesis con p-values menores o iguales a p(L).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 286,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Garantía teórica de BH y ejemplo de 2000 p-values",
+   "detalle": "Se aclara que BH garantiza un FDR menor o igual a q, con una demostración más compleja que la de Bonferroni, y se introduce un gráfico con 2000 p-values ordenados en escala log.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 383,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Bonferroni frente a BH en el gráfico",
+   "detalle": "Con Bonferroni y alpha 0.1 no se rechaza ninguna hipótesis, mientras que BH con q 0.1 rechaza muchas al cruzar la recta de pendiente q/m.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 445,
+   "fin_s": 541
+  },
+  {
+   "inicio": "09:01",
+   "tema": "Diferencia de garantías entre FWER y FDR",
+   "detalle": "Se contrasta la postura de no tolerar ningún falso positivo con la de tolerar algunos mientras la proporción de falsos descubrimientos quede acotada.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 541,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Aplicación de BH al dataset de fondos",
+   "detalle": "Sobre cinco p-values de gestores de fondos se comparan los p-values ordenados con los umbrales 0.01, 0.02, 0.03, 0.04 y 0.05 y se identifica que solo se rechazan las hipótesis 1 y 3.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 573,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Conclusión del ejemplo de fondos y cierre",
+   "detalle": "Se observa que en este caso con m pequeño BH no produce más descubrimientos que el procedimiento de Holm, y que la diferencia con FWER aparece sobre todo cuando m es muy grande.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 638,
+   "fin_s": 674
+  }
+ ],
+ "modelo": "haiku"
+}

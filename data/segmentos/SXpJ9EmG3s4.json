@@ -1,0 +1,193 @@
+{
+ "resumen": "La clase explica cómo se pasa de un modelo de lenguaje que solo predice la siguiente palabra a asistentes como ChatGPT. Recorre GPT-1, GPT-2 y GPT-3, el prompting con zero-shot, few-shot y chain-of-thought, el instruction fine-tuning y el RLHF con sus límites, como el reward hacking.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "next-token prediction",
+  "zero-shot learning",
+  "few-shot learning",
+  "in-context learning",
+  "chain-of-thought prompting",
+  "instruction fine-tuning",
+  "RLHF",
+  "reward model",
+  "policy gradient",
+  "penalización KL",
+  "reward hacking",
+  "Constitutional AI"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y apertura de la clase",
+   "detalle": "Se repasan entregas del proyecto, la assignment 5 y la encuesta de feedback antes de presentar el tema de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Modelos de lenguaje como world models y asistentes",
+   "detalle": "Se argumenta que entrenar un LM sobre todo el texto del mundo lo lleva a modelar agentes, creencias y conocimiento, y se plantea la brecha hasta un asistente general.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 100,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "GPT-1 y GPT-2: escalado de modelo y de datos",
+   "detalle": "Se comparan GPT-1 (117M parámetros, 4.6 GB de libros) y GPT-2 (1.5B parámetros, WebText de 40 GB filtrado con upvotes de Reddit).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 323,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Zero-shot en GPT-2: prompting sin entrenamiento",
+   "detalle": "Se muestra cómo forzar QA, clasificación por probabilidad de secuencias (Winograd) y resumen con el token TL;DR, sin gradient updates.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 450,
+   "fin_s": 697
+  },
+  {
+   "inicio": "11:37",
+   "tema": "GPT-3 y few-shot como aprendizaje en contexto",
+   "detalle": "Se presenta GPT-3 con 175B parámetros y se muestra cómo dar ejemplos en el prompt mejora el desempeño, incluso emergente con la escala, en tareas como unscrambling de palabras.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 697,
+   "fin_s": 983
+  },
+  {
+   "inicio": "16:23",
+   "tema": "Límites del prompting y chain-of-thought",
+   "detalle": "Se discuten los límites de la ventana de contexto y de las tareas difíciles, y se introduce chain-of-thought mostrando razonamiento paso a paso en los ejemplos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 983,
+   "fin_s": 1234
+  },
+  {
+   "inicio": "20:34",
+   "tema": "Zero-shot chain-of-thought con 'let's think step by step'",
+   "detalle": "Se muestra que agregar una frase simple como 'let's think step by step' hace que el modelo razone sin ejemplos, con mejoras fuertes en benchmarks aritméticos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1234,
+   "fin_s": 1328
+  },
+  {
+   "inicio": "22:08",
+   "tema": "Prompt engineering y balance del prompting",
+   "detalle": "Se describe el prompt engineering como práctica emergente (jailbreaking, arte con IA) y se resumen beneficios y límites del prompting frente al fine-tuning.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1328,
+   "fin_s": 1516
+  },
+  {
+   "inicio": "25:16",
+   "tema": "Instruction fine-tuning para alinear con la intención del usuario",
+   "detalle": "Se explica que el objetivo de predecir texto de internet no coincide con ayudar al usuario, y que hace falta fine-tuning multitarea con pares instrucción-respuesta.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1516,
+   "fin_s": 1645
+  },
+  {
+   "inicio": "27:25",
+   "tema": "Benchmarks multitarea y resultados de FLAN-T5",
+   "detalle": "Se presentan Super-NaturalInstructions, MMLU y BIG-Bench como evaluación multitarea, y se muestra que FLAN-T5 mejora más cuanto más grande es el modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1645,
+   "fin_s": 1897
+  },
+  {
+   "inicio": "31:37",
+   "tema": "Limitaciones del instruction fine-tuning y de la loss de LM",
+   "detalle": "Se analizan el costo de las etiquetas humanas, el desacuerdo entre anotadores y el hecho de que la loss de LM penaliza igual todos los errores de token.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1897,
+   "fin_s": 2122
+  },
+  {
+   "inicio": "35:22",
+   "tema": "Introducción a RLHF y el objetivo de maximizar reward",
+   "detalle": "Se plantea maximizar el reward esperado de las muestras del modelo y se explica por qué el RL con LMs tardó en funcionar.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2122,
+   "fin_s": 2307
+  },
+  {
+   "inicio": "38:27",
+   "tema": "Policy gradient: estimación Monte Carlo e intuición",
+   "detalle": "Se deriva el gradiente de la expectativa con el log-derivative trick, se estima con muestras Monte Carlo y se interpreta como reforzar acciones de alto reward.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2307,
+   "fin_s": 2716
+  },
+  {
+   "inicio": "45:16",
+   "tema": "Reward model entrenado con comparaciones pareadas",
+   "detalle": "Se entrena un reward model con comparaciones humanas pareadas en lugar de puntajes absolutos, y se chequea que alcance cerca del acuerdo de un humano.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2716,
+   "fin_s": 3087
+  },
+  {
+   "inicio": "51:27",
+   "tema": "Pipeline de RLHF y penalización KL",
+   "detalle": "Se describen los tres componentes (modelo preentrenado, reward model y policy gradient) y el término KL que evita que el modelo diverja del original.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3087,
+   "fin_s": 3215
+  },
+  {
+   "inicio": "53:35",
+   "tema": "RLHF frente a supervised learning en summarization",
+   "detalle": "Se muestra con datos de Daily Mail que solo RLHF logra resúmenes preferidos sobre los de referencia, mientras el fine-tuning supervisado no alcanza.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3215,
+   "fin_s": 3308
+  },
+  {
+   "inicio": "55:08",
+   "tema": "InstructGPT y el ciclo iterativo de datos",
+   "detalle": "Se explica cómo InstructGPT escala RLHF a miles de prompts reales de usuarios de la API, iterando entre muestreo, ratings y entrenamiento.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3308,
+   "fin_s": 3526
+  },
+  {
+   "inicio": "58:46",
+   "tema": "ChatGPT: fases de entrenamiento y costo de datos",
+   "detalle": "Se repasa el blog de OpenAI sobre supervised fine-tuning, comparaciones para el reward model y PPO, y se discute el costo de datos y el overoptimization.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3526,
+   "fin_s": 3811
+  },
+  {
+   "inicio": "1:03:31",
+   "tema": "Reward hacking y límites del RLHF",
+   "detalle": "Se ilustra el reward hacking con el ejemplo del barco de OpenAI y el hallucination en chatbots, y se muestra con el gráfico de KL cómo el reward sobreoptimizado colapsa la calidad real.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3811,
+   "fin_s": 4216
+  },
+  {
+   "inicio": "1:10:16",
+   "tema": "RLAIF y Constitutional AI de Anthropic",
+   "detalle": "Se presenta usar feedback de IA en vez de humano y el método Constitutional AI, en el que el modelo critica y revisa sus propias respuestas para generar datos de fine-tuning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4216,
+   "fin_s": 4375
+  },
+  {
+   "inicio": "1:12:55",
+   "tema": "Self-improvement, jailbreaks y cierre de la clase",
+   "detalle": "Se discuten el fine-tuning con outputs propios, cómo mitigar jailbreaks en un juego de ataque y defensa, y se cierra con la incertidumbre sobre los límites de escalar RLHF.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4375,
+   "fin_s": 4575
+  }
+ ],
+ "modelo": "haiku"
+}

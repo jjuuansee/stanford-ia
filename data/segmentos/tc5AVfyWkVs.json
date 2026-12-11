@@ -1,0 +1,178 @@
+{
+ "resumen": "Clase de Stanford CS312 sobre el mindset experimental del deep learning, comparado con la biología. Cubre tuning de hyperparameters (con casos donde no tunearlos llevó a conclusiones falsas), scaling laws para correr experimentos más baratos, estocasticidad y significancia estadística, y técnicas de debugging de entrenamiento mirando loss curves y estadísticas internas.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "experiment loop",
+  "hyperparameter tuning",
+  "learning rate y batch size",
+  "scaling laws",
+  "vmap",
+  "estocasticidad e inicialización",
+  "sistemas caóticos",
+  "paired significance test",
+  "loss curves y learning rate schedule",
+  "activaciones, gradientes y cotangents",
+  "QK norm",
+  "controles conocidos (known good)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y logística de la clase",
+   "detalle": "Se plantea que la clase y la asignación 1 buscan que se acostumbren a la naturaleza experimental del deep learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "El deep learning como ciencia experimental",
+   "detalle": "Se presenta el experiment loop (idea, código, experimento, observación) y las cuatro partes de la clase: hyperparameters, scaling, estocasticidad y debugging.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 68,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Qué es un hyperparameter y por qué importa",
+   "detalle": "Se define hyperparameter, el problema de atribución entre outcome y elecciones, y por qué el learning rate es el más importante.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 318,
+   "fin_s": 534
+  },
+  {
+   "inicio": "08:54",
+   "tema": "Casos donde no tunear hyperparameters engaña",
+   "detalle": "Ejemplos con DP-SGD, repetición de datos con weight decay alto y comparaciones de optimizadores (Mars, Lion) contra AdamW mal tuneado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 534,
+   "fin_s": 882
+  },
+  {
+   "inicio": "14:42",
+   "tema": "Espacio de hyperparameters y defaults",
+   "detalle": "El espacio es grande y solo es manejable por los buenos defaults y porque muchos hyperparameters se desacoplan.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 882,
+   "fin_s": 979
+  },
+  {
+   "inicio": "16:19",
+   "tema": "Estudio de StepFun: learning rate y batch size",
+   "detalle": "Se analiza cómo luce el landscape cuadrático en escala log y cómo los óptimos cambian con el tamaño del modelo y los datos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 979,
+   "fin_s": 1359
+  },
+  {
+   "inicio": "22:39",
+   "tema": "Trucos: vmap y tunear a escala chica",
+   "detalle": "Se usa vmap para fusionar corridas de hyperparameters en modelos chicos y se recomienda elegir una escala donde se pueda tunear bien.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1359,
+   "fin_s": 1550
+  },
+  {
+   "inicio": "25:50",
+   "tema": "Experimentar eficientemente: la analogía con biología",
+   "detalle": "Los costos de entrenamiento crecen mucho, así que se escalan hacia abajo los experimentos como los model organisms en biología.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1550,
+   "fin_s": 1832
+  },
+  {
+   "inicio": "30:32",
+   "tema": "Historia y forma de las scaling laws",
+   "detalle": "Recorrido desde Bell Labs 1993 hasta Hestness 2017, con la forma sigmoidal en log-scale que da power laws y el ajuste tipo Chinchilla.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1832,
+   "fin_s": 2114
+  },
+  {
+   "inicio": "35:14",
+   "tema": "Cuándo fallan las scaling laws",
+   "detalle": "Caso de Marin donde un run grande explota pese a un buen fit, y problemas como contar parámetros y hyperparameters óptimos que discrepan entre papers.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2114,
+   "fin_s": 2429
+  },
+  {
+   "inicio": "40:29",
+   "tema": "Fuentes de estocasticidad en el entrenamiento",
+   "detalle": "Se pregunta cuándo dos resultados son realmente distintos y se discuten data order, inicialización y augmentations como fuentes de aleatoriedad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2429,
+   "fin_s": 2648
+  },
+  {
+   "inicio": "44:08",
+   "tema": "Varianza, caos y edge of stability",
+   "detalle": "Cada fuente de aleatoriedad produce una varianza similar, SGD se comporta como sistema caótico y learning rates altos generan spikes que parecen azar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2648,
+   "fin_s": 2991
+  },
+  {
+   "inicio": "49:51",
+   "tema": "Varianza run a run y paired significance test",
+   "detalle": "Conviene conocer el desvío estándar del sistema y usar tests pareados para eliminar la varianza de los test examples.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2991,
+   "fin_s": 3308
+  },
+  {
+   "inicio": "55:08",
+   "tema": "Debugging: qué observar",
+   "detalle": "Se distinguen observables externos (loss, predicciones) e internos (activaciones, gradientes, parámetros, estado del optimizador).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3308,
+   "fin_s": 3527
+  },
+  {
+   "inicio": "58:47",
+   "tema": "Loss curves y learning rate schedules",
+   "detalle": "Las loss curves de pre-training son fáciles de interpretar y el schedule de learning rate deja una huella directa en su forma.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3527,
+   "fin_s": 3779
+  },
+  {
+   "inicio": "1:02:59",
+   "tema": "Estadísticas internas: activaciones, cotangents y gradientes",
+   "detalle": "Xavier initialization, prenorm vs postnorm y el principio de que las estadísticas no deben crecer o achicarse con profundidad o ancho.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3779,
+   "fin_s": 4031
+  },
+  {
+   "inicio": "1:07:11",
+   "tema": "Ejemplo de QK norm y attention max",
+   "detalle": "En un modelo grande sin QK norm, el máximo de attention explota mucho antes que la loss, y QK norm lo estabiliza.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4031,
+   "fin_s": 4221
+  },
+  {
+   "inicio": "1:10:21",
+   "tema": "Principios de debugging y caso Marin",
+   "detalle": "Conocer qué es normal, las invariancias y los controles conocidos, ilustrado con el crecimiento de normas en gated attention en Marin.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4221,
+   "fin_s": 4537
+  },
+  {
+   "inicio": "1:15:37",
+   "tema": "Tips finales y cierre",
+   "detalle": "Cambiar una sola cosa a la vez, interpolar entre modelo bueno y roto, y mantener un mindset paranoico con controles bien emparejados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4537,
+   "fin_s": 4663
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,112 @@
+{
+ "resumen": "Christopher Potts presenta ELECTRA, un modelo de preentrenamiento que reemplaza el MASK de BERT por una detección de tokens reemplazados, de modo que el discriminador predice sobre todos los tokens de entrada. Explica las relaciones de tamaño entre generador y discriminador, los resultados de eficiencia de cómputo en GLUE, las variantes del objetivo y los modelos liberados (base, large y small).",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Replaced token detection",
+  "Generador y discriminador",
+  "Objetivo MLM de BERT",
+  "Mismatch entre preentrenamiento y fine-tuning",
+  "Compartición de parámetros",
+  "Benchmark GLUE",
+  "Pre-training FLOPs",
+  "Adversarial ELECTRA",
+  "Two-stage ELECTRA",
+  "All-tokens MLM",
+  "ELECTRA small"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: limitaciones del objetivo MLM de BERT",
+   "detalle": "Se presenta ELECTRA y se explica que BERT usa el token MASK que nunca aparece en fine-tuning y solo predice el 15% de los tokens por batch.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Arquitectura generador-discriminador de ELECTRA",
+   "detalle": "Se muestra cómo el generador reemplaza tokens por muestreo y el discriminador clasifica cada token como original o reemplazado.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 67,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Pérdida combinada y fine-tuning solo del discriminador",
+   "detalle": "Se explica que la pérdida total suma la del generador y la del discriminador, y que al fine-tuning se usa únicamente el discriminador, que nunca vio MASK.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 128,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Compartición de parámetros y tamaño del generador",
+   "detalle": "Se discute que compartir parámetros entre generador y discriminador ayuda, pero que el mejor resultado aparece con un generador más chico que el discriminador.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 158,
+   "fin_s": 189
+  },
+  {
+   "inicio": "03:09",
+   "tema": "Resultados en GLUE según tamaños del modelo",
+   "detalle": "Se analiza el score GLUE en función del tamaño del generador y del discriminador, mostrando que el óptimo está con el discriminador de 2 a 3 veces más grande.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 189,
+   "fin_s": 251
+  },
+  {
+   "inicio": "04:11",
+   "tema": "Eficiencia de cómputo medida en pre-training FLOPs",
+   "detalle": "Se compara GLUE contra la cantidad de operaciones de preentrenamiento y se muestra que ELECTRA rinde mejor con menos cómputo que BERT.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 251,
+   "fin_s": 281
+  },
+  {
+   "inicio": "04:41",
+   "tema": "Adversarial ELECTRA y Two-stage ELECTRA",
+   "detalle": "Se describen dos variantes: el generador entrenado para engañar al discriminador y el entrenamiento que empieza con BERT y luego cambia al objetivo de ELECTRA.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 281,
+   "fin_s": 312
+  },
+  {
+   "inicio": "05:12",
+   "tema": "Variantes del objetivo: full ELECTRA y ELECTRA 15%",
+   "detalle": "Se contrasta predecir sobre todos los tokens de entrada con predecir solo sobre los enmascarados, como hace BERT.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 312,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Variantes del generador: Replace MLM y all-tokens MLM",
+   "detalle": "Se explica el generador que solo reemplaza tokens sin MASK y la idea de aplicar la pérdida MLM a todos los tokens, tomada de ELECTRA.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 344,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Hallazgos principales de la comparación de variantes",
+   "detalle": "Se concluye que ELECTRA es el mejor modelo, que all-tokens MLM también rinde bien y que hacer más predicciones por batch es la intuición que se confirma.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 377,
+   "fin_s": 408
+  },
+  {
+   "inicio": "06:48",
+   "tema": "Modelos liberados: base, large y small",
+   "detalle": "Se presentan los checkpoints ELECTRA base, large y small, y se destaca que el small está pensado para entrenarse en una sola GPU.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 408,
+   "fin_s": 443
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

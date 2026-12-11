@@ -1,0 +1,113 @@
+{
+ "resumen": "Clase sobre backpropagation (auto-differentiation): cómo calcular el gradiente de la loss respecto de los parámetros en tiempo proporcional al forward pass. Se presenta el teorema general para circuitos diferenciables, se interpreta la chain rule como una función backward local y se derivan los backward concretos para multiplicación de matrices y activaciones.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "auto-differentiation",
+  "differentiable circuit",
+  "forward pass / backward pass",
+  "chain rule",
+  "Jacobiano transpuesto",
+  "gradiente respecto de parámetros",
+  "Hessian-vector product",
+  "regla de Hebb (outer product)",
+  "gradiente rank 1",
+  "activaciones element-wise",
+  "grafo computacional"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de SGD y motivación de backprop",
+   "detalle": "Se repasa la loss como promedio de costos por ejemplo y el update de SGD, y se plantea el problema de calcular el gradiente de forma eficiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 234
+  },
+  {
+   "inicio": "03:54",
+   "tema": "Circuitos diferenciables y teorema del gradiente",
+   "detalle": "Se define un circuito diferenciable de tamaño N y se enuncia que el gradiente de una función escalar se calcula en O(N), igual que el forward pass.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 234,
+   "fin_s": 648
+  },
+  {
+   "inicio": "10:48",
+   "tema": "Costo del gradiente en redes neuronales",
+   "detalle": "Se aplica el teorema a deep learning: las operaciones son proporcionales a la cantidad de parámetros, así que forward y backward cuestan lo mismo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 648,
+   "fin_s": 782
+  },
+  {
+   "inicio": "13:02",
+   "tema": "Aplicaciones avanzadas: segundo orden y Hessian-vector product",
+   "detalle": "Se muestra que aplicar el teorema dos veces permite diferenciar a través de pasos de gradiente y calcular productos Hessiana-vector eficientemente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 782,
+   "fin_s": 1075
+  },
+  {
+   "inicio": "17:55",
+   "tema": "Chain rule como función backward",
+   "detalle": "Se reinterpreta la chain rule: dado el gradiente respecto de la salida u, se obtiene el del input z con el Jacobiano transpuesto, sin conocer lo que viene después.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1075,
+   "fin_s": 1633
+  },
+  {
+   "inicio": "27:13",
+   "tema": "Composición de módulos y backprop secuencial",
+   "detalle": "Se encadenan varios módulos hacia atrás, cada uno con su propia función backward local, como en los módulos de PyTorch.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1633,
+   "fin_s": 2019
+  },
+  {
+   "inicio": "33:39",
+   "tema": "Gradientes respecto de parámetros y dependencias",
+   "detalle": "Se explica cómo calcular el gradiente de los parámetros de cada capa, el orden de cómputo, el paralelismo y la liberación de memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2019,
+   "fin_s": 2550
+  },
+  {
+   "inicio": "42:30",
+   "tema": "Backward de la multiplicación de matrices",
+   "detalle": "Se deriva que el backward respecto del input es W transpuesta por el gradiente de la salida.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2550,
+   "fin_s": 2906
+  },
+  {
+   "inicio": "48:26",
+   "tema": "Gradiente respecto de W y regla de Hebb",
+   "detalle": "Se deriva que el gradiente de W es el outer product del gradiente de la salida con el input, una matriz de rank 1 por ejemplo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2906,
+   "fin_s": 3356
+  },
+  {
+   "inicio": "55:56",
+   "tema": "Backward de activaciones element-wise",
+   "detalle": "El Jacobiano es diagonal, por lo que el backward es un producto entrada a entrada con la derivada de la activación.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3356,
+   "fin_s": 3542
+  },
+  {
+   "inicio": "59:02",
+   "tema": "Chequeo de costos y preguntas finales",
+   "detalle": "Se verifica que el backward cuesta lo mismo que el forward en matrices y activaciones, y se comentan activaciones modernas y gating.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3542,
+   "fin_s": 3733
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,193 @@
+{
+ "resumen": "Charla de Stanford sobre cómo mejorar la toma de decisiones asistida por IA, a partir de estudios empíricos sobre cómo las personas confían en las recomendaciones de los modelos. Luego presenta intervenciones de diseño que estiman cuándo acierta cada parte, modelos de IA que consideran el comportamiento humano al entrenarse y el uso de un LLM como abogado del diablo en decisiones grupales.",
+ "temas": [
+  "Interacción humano-IA",
+  "Optimización y entrenamiento",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "Complementariedad humano-IA",
+  "Confianza y confiabilidad (reliance)",
+  "Confianza propia (decision confidence)",
+  "Sesgo de confirmación",
+  "Acuerdo entre humano e IA como heurística",
+  "Estimación de probabilidad de acierto humano",
+  "Árboles de decisión para modelar al decisor",
+  "Workflow adaptativo de presentación de la IA",
+  "Entrenamiento consciente del comportamiento humano",
+  "Sobreconfianza en la IA en grupos",
+  "Abogado del diablo con LLM",
+  "Ataques adversarios a la confianza humana"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la toma de decisiones asistida por IA",
+   "detalle": "Se plantea que la IA transformó la decisión humana en una tarea conjunta y que la complementariedad esperada rara vez se observa.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Lecciones empíricas sobre confianza en la IA",
+   "detalle": "Se resume que la confianza depende del desempeño observado de la IA y de la confianza propia, y que sin desempeño visible se usa el acuerdo con el juicio humano como señal.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 166,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Experimento de speed dating y estudio piloto",
+   "detalle": "Se describe la tarea de predecir si una cita volvería a verse, y un piloto que clasifica las instancias según el acierto y la confianza humana.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 292,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Diseño experimental en dos fases",
+   "detalle": "Se explican las cuatro categorías de instancias y los tres tratamientos con distinto nivel de acuerdo entre IA y humanos, manteniendo constante la precisión de la IA.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 447,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Fase dos y medición de confianza en la IA",
+   "detalle": "En la segunda fase la IA da las mismas recomendaciones en los tres tratamientos y se miden la percepción de la IA y la frecuencia de seguimiento.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 696,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Resultados: el acuerdo sesga la confianza",
+   "detalle": "Mayor acuerdo previo aumenta la percepción positiva y el seguimiento de la IA, aun cuando sus recomendaciones son idénticas, lo que sugiere sesgo de confirmación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 789,
+   "fin_s": 947
+  },
+  {
+   "inicio": "15:47",
+   "tema": "Riesgos del sesgo de confirmación y vulnerabilidades",
+   "detalle": "Se muestra que el exceso o defecto de confianza depende del acuerdo y no de la corrección, y que un adversario podría explotar esto atacando la IA en casos de alta confianza humana.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 947,
+   "fin_s": 1073
+  },
+  {
+   "inicio": "17:53",
+   "tema": "Del entendimiento al diseño de intervenciones",
+   "detalle": "Se plantea la necesidad de que las personas sepan dónde son fuertes o débiles frente a la IA para aprovechar la complementariedad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1073,
+   "fin_s": 1167
+  },
+  {
+   "inicio": "19:27",
+   "tema": "Desafíos para estimar y comunicar la corrección",
+   "detalle": "Se identifican dos retos: estimar la probabilidad de acierto humano sin ground truth y comunicar esa información de forma que guíe la decisión.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1167,
+   "fin_s": 1259
+  },
+  {
+   "inicio": "20:59",
+   "tema": "Estimación de la probabilidad de acierto humano",
+   "detalle": "Se propone aprender un árbol de decisión con las decisiones del usuario, validar sus reglas y estimar el acierto con casos similares del conjunto de entrenamiento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1259,
+   "fin_s": 1446
+  },
+  {
+   "inicio": "24:06",
+   "tema": "Primera intervención: mostrar probabilidades directamente",
+   "detalle": "Se presenta una interfaz que muestra de forma explícita la probabilidad estimada de acierto de la persona y de la IA, junto con su confianza calibrada.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1446,
+   "fin_s": 1509
+  },
+  {
+   "inicio": "25:09",
+   "tema": "Intervenciones adaptativas de presentación y recomendación",
+   "detalle": "Se describen dos formas de adaptar la presentación: mostrar primero la recomendación de la IA o solo la explicación, según quién tenga más probabilidad de acertar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1509,
+   "fin_s": 1729
+  },
+  {
+   "inicio": "28:49",
+   "tema": "Resultados experimentales de las intervenciones",
+   "detalle": "Las intervenciones mejoran levemente la precisión, sobre todo al reducir la dependencia excesiva en los casos donde la IA se equivoca.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1729,
+   "fin_s": 1822
+  },
+  {
+   "inicio": "30:22",
+   "tema": "Reentrenar la IA según el comportamiento humano",
+   "detalle": "Se propone una función de pérdida ponderada que pondera cada instancia según la confianza humana, optimizando el desempeño conjunto del equipo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1822,
+   "fin_s": 1979
+  },
+  {
+   "inicio": "32:59",
+   "tema": "Decisiones grupales asistidas por IA",
+   "detalle": "Se compara el comportamiento de individuos y grupos ante la IA en un caso de reincidencia, y se observa que los grupos dependen aún más de la recomendación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1979,
+   "fin_s": 2260
+  },
+  {
+   "inicio": "37:40",
+   "tema": "Abogado del diablo con modelos de lenguaje",
+   "detalle": "Se explica por qué un LLM podría reemplazar al abogado del diablo humano y se comparan variantes: contra la mayoría o contra la IA, y estática o dinámica.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2260,
+   "fin_s": 2478
+  },
+  {
+   "inicio": "41:18",
+   "tema": "Resultados y comportamientos emergentes del LLM",
+   "detalle": "El LLM dinámico que argumenta contra la IA mejora la precisión grupal y reduce la sobredependencia, además de incentivar la participación y revisar supuestos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2478,
+   "fin_s": 2667
+  },
+  {
+   "inicio": "44:27",
+   "tema": "Preguntas sobre la calidad de la IA adversaria",
+   "detalle": "Se discute si el beneficio depende de la calidad de la IA y se reconoce que, con un modelo muy bueno, el abogado del diablo podría perjudicar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2667,
+   "fin_s": 2829
+  },
+  {
+   "inicio": "47:09",
+   "tema": "Preguntas sobre ground truth y el dataset",
+   "detalle": "Se aclara que el dataset de reincidencia provee la verdad de base para evaluar las decisiones, lo que en la práctica se reemplazaría por verificación futura.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2829,
+   "fin_s": 2924
+  },
+  {
+   "inicio": "48:44",
+   "tema": "Preguntas sobre el rol de facilitador del LLM",
+   "detalle": "Se explica que el prompt pedía un método socrático y que el modelo mostró rol de facilitador sin que se programara, lo que queda como trabajo futuro.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2924,
+   "fin_s": 3016
+  },
+  {
+   "inicio": "50:16",
+   "tema": "Cierre y conclusiones de la charla",
+   "detalle": "Se resume que entender el engagement humano permite diseñar IA adaptativa y reentrenar modelos para ajustarse al comportamiento de las personas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3016,
+   "fin_s": 3060
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

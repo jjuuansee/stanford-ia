@@ -1,0 +1,202 @@
+{
+ "resumen": "Been Kim, investigadora de Google Brain, plantea que para que humanos y máquinas se entiendan hace falta compartir representaciones, y que hay que dudar de las herramientas de interpretabilidad antes de confiar en ellas. Repasa resultados que muestran que métodos populares como saliency maps, SHAP e Integrated Gradients y las técnicas de edición de hechos en LLMs (ROME) no siempre dicen lo que parecen, y cierra con trabajos sobre comportamientos emergentes en RL multiagente y un proyecto para extraer conceptos de AlphaZero.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Aprendizaje por refuerzo y control",
+  "Interacción humano-IA",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Interpretabilidad de modelos",
+  "Saliency maps",
+  "SHAP e Integrated Gradients",
+  "Prueba de hipótesis sobre atribuciones",
+  "Brecha entre lo que sabe la máquina y lo que creemos",
+  "ROME y causal tracing",
+  "Edición de conocimiento factual en LLMs",
+  "Comportamientos emergentes en RL multiagente",
+  "Concept bottleneck",
+  "Modelo generativo latente para clustering de comportamientos",
+  "AlphaZero y conceptos de ajedrez",
+  "Representaciones compartidas humano-máquina"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la oradora y motivación general",
+   "detalle": "Se presenta a Been Kim y se plantea la pregunta de cómo hacer que los modelos grandes beneficien a la humanidad, tratando a la IA como un colega extraño con quien hay que conversar.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Move 37 y el solapamiento de representaciones",
+   "detalle": "Usa el Move 37 de AlphaGo como ejemplo de conocimiento que la máquina tiene y los humanos no, y sostiene que la conversación requiere que las representaciones de ambos se solapen.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 193,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Plan de la charla y qué son los saliency maps",
+   "detalle": "Anticipa las partes de la charla y explica cómo un saliency map asigna importancia a cada píxel según cómo se comporta la función alrededor de ese píxel.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 483,
+   "fin_s": 671
+  },
+  {
+   "inicio": "11:11",
+   "tema": "Hipótesis de la brecha y fallas de los métodos",
+   "detalle": "Enumera las posibles causas de la brecha entre lo que sabe la máquina y lo que creemos que sabe, y muestra que un modelo entrenado y uno sin entrenar dan saliency maps indistinguibles.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 671,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Prueba teórica: atribuciones no mejores que el azar",
+   "detalle": "Formula la validación de atribuciones como prueba de hipótesis y demuestra que IG y SHAP no pueden superar el azar, lo que se confirma en tareas como recourse y detección de correlaciones espurias.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 828,
+   "fin_s": 1115
+  },
+  {
+   "inicio": "18:35",
+   "tema": "Muestreo simple y debate sobre validez de SHAP",
+   "detalle": "Propone estimar la forma de la función muestreando alrededor de un punto y discute con la audiencia cuándo estos métodos podrían funcionar, a partir de la complejidad de muestra.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1115,
+   "fin_s": 1370
+  },
+  {
+   "inicio": "22:50",
+   "tema": "ROME y el causal tracing para localizar hechos",
+   "detalle": "Explica cómo ROME localiza un hecho como Space Needle en Seattle mediante intervenciones sobre activaciones por capa y token en un modelo tipo GPT.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1370,
+   "fin_s": 1720
+  },
+  {
+   "inicio": "28:40",
+   "tema": "Chequeos de cordura: localización no predice edición",
+   "detalle": "Muestra que el efecto de tracing casi no se correlaciona con el éxito de la edición, y que la capa elegida explica casi toda la varianza.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1720,
+   "fin_s": 1967
+  },
+  {
+   "inicio": "32:47",
+   "tema": "Otras definiciones de edición y conclusiones",
+   "detalle": "Prueba distintas definiciones de edición, incluidos métodos de fine-tuning, sin encontrar una que se relacione con la localización, y concluye que no conviene motivar la edición con localización.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1967,
+   "fin_s": 2062
+  },
+  {
+   "inicio": "34:22",
+   "tema": "Resumen de la primera parte y actitud crítica",
+   "detalle": "Resume las tres hipótesis sobre la brecha y propone dudar de los propios resultados, criticando el trabajo propio antes de publicarlo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2062,
+   "fin_s": 2126
+  },
+  {
+   "inicio": "35:26",
+   "tema": "Estudiar a la IA como especie nueva",
+   "detalle": "Propone observar a los agentes como una especie en la naturaleza, con estudios observacionales y controlados, usando como ejemplo los comportamientos emergentes de hide and seek de OpenAI.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2126,
+   "fin_s": 2314
+  },
+  {
+   "inicio": "38:34",
+   "tema": "Modelo generativo latente para agrupar comportamientos",
+   "detalle": "Describe un modelo generativo con embeddings conjuntos y por agente, entrenado con inferencia variacional, para descubrir comportamientos sin etiquetas y visualizarlos en MuJoCo y hide and seek.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2314,
+   "fin_s": 2599
+  },
+  {
+   "inicio": "43:19",
+   "tema": "Concept bottleneck en RL multiagente y juego de sopa",
+   "detalle": "Presenta bottlenecks de conceptos entrenados con PPO para intervenir sobre cada agente y muestra en el juego de cocina que la orientación es la señal principal de coordinación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2599,
+   "fin_s": 2976
+  },
+  {
+   "inicio": "49:36",
+   "tema": "Dinámica social en Clean Up y grafo de relaciones",
+   "detalle": "Construye un grafo de relaciones entre agentes con regresiones sobre intervenciones y descubre una relación inesperada entre agentes 1 y 4 que era accidental.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2976,
+   "fin_s": 3293
+  },
+  {
+   "inicio": "54:53",
+   "tema": "Proyecto con AlphaZero y puzzles para Magnus Carlsen",
+   "detalle": "Presenta el trabajo en curso para extraer un concepto superhumano de AlphaZero, olvidando estrategias existentes, y evaluarlo con puzzles que resolverá Magnus Carlsen.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3293,
+   "fin_s": 3545
+  },
+  {
+   "inicio": "59:05",
+   "tema": "Generación de puzzles y evaluación del proyecto",
+   "detalle": "Explica cómo se generan los puzzles a partir de los espacios latentes de AlphaZero con MCTS y por qué la evaluación busca enseñar a un humano y no a Stockfish.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3545,
+   "fin_s": 3671
+  },
+  {
+   "inicio": "1:01:11",
+   "tema": "Resumen de la charla y preguntas sobre modalidades",
+   "detalle": "Repasa las ideas principales y responde si las técnicas de interpretabilidad se transfieren entre visión, texto y RL, y cómo se relaciona el caso de Go con el conocimiento humano.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3671,
+   "fin_s": 3866
+  },
+  {
+   "inicio": "1:04:26",
+   "tema": "Aplicaciones en robótica y riesgo de sorpresas",
+   "detalle": "Comenta que el mayor riesgo de los sistemas desplegados son las sorpresas no previstas, y que sus herramientas de visualización buscan detectarlas antes de que causen daño.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3866,
+   "fin_s": 3962
+  },
+  {
+   "inicio": "1:06:02",
+   "tema": "Que la máquina nos explique en nuestro lenguaje",
+   "detalle": "Discute si las máquinas podrían traducir sus representaciones a conceptos humanos, mencionando los concept activation vectors y sus límites por la diferencia de vocabularios.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3962,
+   "fin_s": 4087
+  },
+  {
+   "inicio": "1:08:07",
+   "tema": "Dudas sobre ROME y espacios de embeddings",
+   "detalle": "Responde que pensar en un vector crudo del espacio de embeddings puede ser un callejón sin salida, y que podría haber funciones aplicadas sobre ese espacio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4087,
+   "fin_s": 4150
+  },
+  {
+   "inicio": "1:09:10",
+   "tema": "Neurociencia y límites de la analogía con el cerebro",
+   "detalle": "Relaciona las redes neuronales con la neurociencia y critica el foco en neuronas individuales, heredado de los límites de sondear cerebros reales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4150,
+   "fin_s": 4243
+  },
+  {
+   "inicio": "1:10:43",
+   "tema": "Cierre de la charla y logística del final del curso",
+   "detalle": "Anuncia que el jueves no habrá clase sino TAs y ayuda para los proyectos finales, y despide a Been Kim como última charla de CS224N.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4243,
+   "fin_s": 4302
+  }
+ ],
+ "modelo": "haiku"
+}

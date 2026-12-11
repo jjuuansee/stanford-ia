@@ -1,0 +1,148 @@
+{
+ "resumen": "Primera clase del curso CS25 de Stanford sobre transformers: repasa embeddings, self-attention y positional encodings, y después cubre pretraining con datos (incluyendo comparaciones con el aprendizaje humano), post-training con chain-of-thought, RLHF/DPO/GRPO y agentes. Cierra con aplicaciones en visión y neurociencia, y con límites actuales como la falta de aprendizaje continuo y la eficiencia.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "word embeddings",
+  "self-attention",
+  "query, key y value",
+  "positional encodings",
+  "multi-head attention",
+  "next token prediction",
+  "two-phase pretraining",
+  "chain-of-thought",
+  "RLHF, DPO y RLAIF",
+  "GRPO",
+  "Vision Transformer (ViT) y CLIP",
+  "catastrophic forgetting",
+  "model editing (ROME, MEMIT)",
+  "continual learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y presentación del equipo",
+   "detalle": "Los instructores se presentan, cuentan su background e intereses de investigación y mencionan actividades paralelas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Logística y objetivos del curso",
+   "detalle": "Se explica el nuevo sitio web, cómo acceder por Zoom y qué se espera aprender de las charlas de speakers invitados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 318,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Embeddings, atención y positional encodings",
+   "detalle": "Se explica cómo las palabras pasan a vectores densos, la analogía query-key-value de la atención, los positional encodings y por qué el multi-head attention da el transformer completo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 382,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Pretraining y el rol central de los datos",
+   "detalle": "Se describe el preentrenamiento como entrenamiento desde pesos aleatorios con next token prediction, y por qué los datos son el combustible principal del modelo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 640,
+   "fin_s": 736
+  },
+  {
+   "inicio": "12:16",
+   "tema": "Aprendizaje humano vs. LLMs con datos pequeños",
+   "detalle": "Se presenta el proyecto TinyDialogues y el experimento con CHILDES y BabyLM, que compara la eficiencia de datos de niños con la de los LLMs y prueba el efecto del curriculum.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 736,
+   "fin_s": 1243
+  },
+  {
+   "inicio": "20:43",
+   "tema": "Two-phase pretraining a gran escala",
+   "detalle": "Se muestra que separar el preentrenamiento en una fase de datos generales y otra de datos especializados mejora el rendimiento, y que la duración óptima de la segunda fase ronda el 40%.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1243,
+   "fin_s": 1494
+  },
+  {
+   "inicio": "24:54",
+   "tema": "Chain-of-thought y técnicas de descomposición",
+   "detalle": "Se repasan chain-of-thought, tree-of-thought, program-of-thought, Socratic questioning y computational graphs como formas de resolver problemas por pasos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1494,
+   "fin_s": 1753
+  },
+  {
+   "inicio": "29:13",
+   "tema": "RLHF, DPO, RLAIF y GRPO",
+   "detalle": "Se comparan los métodos de alineación: RLHF con reward model y PPO, DPO sin reward model, RLAIF con un LLM como juez, GRPO de DeepSeek, KTO y el RLHF personalizado.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1753,
+   "fin_s": 2039
+  },
+  {
+   "inicio": "33:59",
+   "tema": "Agentes de IA y self-improvement",
+   "detalle": "Se define qué es un agente y se explican técnicas de auto-mejora como refinement, self-reflection, ReAct y LATS con Monte Carlo Tree Search.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2039,
+   "fin_s": 2354
+  },
+  {
+   "inicio": "39:14",
+   "tema": "Vision Transformers y CLIP",
+   "detalle": "Se explica cómo ViT trata una imagen como secuencia de patches, por qué con mucho dato supera a las CNN por tener menos sesgos inductivos, y cómo CLIP alinea imagen y texto con contrastive learning.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2354,
+   "fin_s": 2511
+  },
+  {
+   "inicio": "41:51",
+   "tema": "Transformers para fMRI y neurociencia",
+   "detalle": "Se presenta un modelo de atención cruzada que predice regiones cerebrales enmascaradas en fMRI, analiza conexiones entre redes y logra cerca de 70% de accuracy para Parkinson.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2511,
+   "fin_s": 2864
+  },
+  {
+   "inicio": "47:44",
+   "tema": "Aplicaciones futuras y brechas hacia AGI",
+   "detalle": "Se enumeran aplicaciones posibles en educación, salud, finanzas y gaming, y se listan capacidades que aún faltan, como memoria externa, autonomía, sentido común y razonamiento ético.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2864,
+   "fin_s": 3021
+  },
+  {
+   "inicio": "50:21",
+   "tema": "Límites de eficiencia, interpretabilidad y escalado",
+   "detalle": "Se discuten modelos chicos que corran en dispositivos, la caja negra de los LLMs y la interpretabilidad mecanicista, los rendimientos decrecientes del escalado y el catastrophic forgetting.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3021,
+   "fin_s": 3270
+  },
+  {
+   "inicio": "54:30",
+   "tema": "Aprendizaje continuo y model editing",
+   "detalle": "Se plantea el aprendizaje continuo como problema central y se revisan ROME, MEMIT, CEM, lifelong mixture of experts, CLOB y progressive prompts, junto con sus limitaciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3270,
+   "fin_s": 3619
+  },
+  {
+   "inicio": "60:19",
+   "tema": "Cierre y logística final",
+   "detalle": "Se resume la clase, se anuncia que cada semana habrá un speaker nuevo y se indica cómo seguir las novedades por mailing list y Discord.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3619,
+   "fin_s": 3688
+  }
+ ],
+ "modelo": "haiku"
+}

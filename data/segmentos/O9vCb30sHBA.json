@@ -1,0 +1,226 @@
+{
+ "resumen": "Clase de CS221 sobre generalización en machine learning: por qué minimizar el error de entrenamiento no alcanza, cómo controlar el overfitting con regularización, early stopping y validación, y cómo se aplica todo en un ejemplo de named entity recognition. La segunda mitad introduce el aprendizaje no supervisado, con clustering y el algoritmo de k-means.",
+ "temas": [
+  "Fundamentos de ML",
+  "Teoría del aprendizaje",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "generalización",
+  "overfitting",
+  "test set como sustituto del error futuro",
+  "error de aproximación y error de estimación",
+  "regularización L2",
+  "early stopping",
+  "hiperparámetros",
+  "conjunto de validación",
+  "feature templates",
+  "named entity recognition",
+  "aprendizaje no supervisado",
+  "k-means y minimización alternada",
+  "mínimos locales y k-means++"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y próxima sección",
+   "detalle": "Se anuncian la entrega de la Homework 1, la sección del día siguiente sobre backpropagation y scikit-learn, y la utilidad de scikit-learn para los proyectos finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Repaso de aprendizaje supervisado",
+   "detalle": "Se recuerdan el pipeline de feature extraction, los predictores lineales y redes, las funciones de pérdida como zero-one y hinge, y el descenso por gradiente estocástico.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 37,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Cuál es el verdadero objetivo del ML",
+   "detalle": "Se discute por qué el objetivo correcto es minimizar el error en ejemplos futuros no vistos, y no el error de entrenamiento ni el de test.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 133,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Overfitting y test set como sustituto del futuro",
+   "detalle": "Se muestra con un predictor de tipo lookup table que minimizar el error de entrenamiento lleva a overfitting, y se advierte que el test set no debe usarse para optimizar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 228,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Descomposición: error de aproximación vs estimación",
+   "detalle": "Se separa el error total en aproximación (qué tan expresiva es la clase de hipótesis) y estimación (qué tan bien se encuentra el mejor predictor de esa clase con datos finitos), mostrando el trade-off al cambiar el tamaño de la clase.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 453,
+   "fin_s": 747
+  },
+  {
+   "inicio": "12:27",
+   "tema": "Control de complejidad: dimensionalidad y norma",
+   "detalle": "Se explica que la complejidad se regula reduciendo la cantidad de features o acotando la norma de los pesos, con la regresión lineal 1D como ejemplo de funciones más suaves.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 747,
+   "fin_s": 1228
+  },
+  {
+   "inicio": "20:28",
+   "tema": "Regularización L2 y weight decay",
+   "detalle": "Se introduce la pérdida penalizada con lambda por la norma al cuadrado de los pesos, su gradiente que empuja los pesos hacia cero y la relación con el principio de Occam.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1228,
+   "fin_s": 1421
+  },
+  {
+   "inicio": "23:41",
+   "tema": "Early stopping como regularización implícita",
+   "detalle": "Se propone cortar el entrenamiento antes de tiempo para limitar el crecimiento de la norma de los pesos, con la idea de que el compromiso es minimizar el error sin exagerar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1421,
+   "fin_s": 1670
+  },
+  {
+   "inicio": "27:50",
+   "tema": "Selección de hiperparámetros: qué no funciona",
+   "detalle": "Se explica por qué elegir hiperparámetros minimizando el error de entrenamiento lleva a lambda cero y a no parar nunca, y por qué minimizar el error de test los contamina.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1670,
+   "fin_s": 1828
+  },
+  {
+   "inicio": "30:28",
+   "tema": "Conjunto de validación y búsqueda de hiperparámetros",
+   "detalle": "Se propone separar un conjunto de validación del entrenamiento para ajustar hiperparámetros, dejando el test set guardado, y se comenta la búsqueda por grilla o aleatoria y la sensibilidad a los valores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1828,
+   "fin_s": 2180
+  },
+  {
+   "inicio": "36:20",
+   "tema": "Ejemplo de NER: receta de trabajo",
+   "detalle": "Se presenta el problema simplificado de named entity recognition y el procedimiento: partir los datos, mirarlos, iterar sobre features e hiperparámetros, analizar errores y evaluar una sola vez en test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2180,
+   "fin_s": 2311
+  },
+  {
+   "inicio": "38:31",
+   "tema": "Feature extractor con features de entidad",
+   "detalle": "Se escribe un feature extractor con diccionarios dispersos y un feature template de entidad, observando que el error de validación baja a 20% y que los pesos son casi uno por nombre.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2311,
+   "fin_s": 2722
+  },
+  {
+   "inicio": "45:22",
+   "tema": "Features de contexto y de palabras",
+   "detalle": "Se agregan features del contexto izquierdo y derecho, como governor, y features por palabra dentro de la entidad, lo que baja el error a 11% y luego a 6%.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2722,
+   "fin_s": 2884
+  },
+  {
+   "inicio": "48:04",
+   "tema": "Prefijos y sufijos: generalizar las features",
+   "detalle": "Se incorporan features de prefijos y sufijos de la entidad para generalizar a nombres no vistos, llegando a 4% de error, y se comenta que añadir features no siempre mejora el test.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2884,
+   "fin_s": 3044
+  },
+  {
+   "inicio": "50:44",
+   "tema": "Límite de ruido y errores en test",
+   "detalle": "Se discute cuándo dejar de optimizar, dado que los datos tienen ruido y los humanos no siempre coinciden, y qué hacer si el error de test resulta mucho peor de lo esperado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3044,
+   "fin_s": 3201
+  },
+  {
+   "inicio": "53:21",
+   "tema": "Cómo partir los datos y origen de las etiquetas",
+   "detalle": "Se sugiere mezclar y partir los datos en aproximadamente 80/10/10 salvo casos como series temporales, y se comenta que las etiquetas pueden venir de crowd workers, expertos o estudiantes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3201,
+   "fin_s": 3329
+  },
+  {
+   "inicio": "55:29",
+   "tema": "Aprendizaje no supervisado: motivación y ejemplos",
+   "detalle": "Se justifica el aprendizaje no supervisado por el costo de etiquetar y se muestran ejemplos de clustering de palabras, word vectors y clustering de dígitos en imágenes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3329,
+   "fin_s": 3614
+  },
+  {
+   "inicio": "1:00:14",
+   "tema": "Definición de clustering y objetivo de k-means",
+   "detalle": "Se formaliza el clustering con asignaciones z_i y centroides mu_k, y se define la función objetivo de k-means como la suma de distancias cuadráticas entre cada punto y su centroide.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3614,
+   "fin_s": 3879
+  },
+  {
+   "inicio": "1:04:39",
+   "tema": "Asignaciones y centroides en un ejemplo 1D",
+   "detalle": "Con cuatro puntos en una recta se muestra que, dados los centroides, cada punto va al más cercano, y dadas las asignaciones, el centroide óptimo es el promedio del cluster.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3879,
+   "fin_s": 4138
+  },
+  {
+   "inicio": "1:08:58",
+   "tema": "Algoritmo de k-means por minimización alternada",
+   "detalle": "Se presenta el problema de huevo y gallina, la solución por minimización alternada entre asignar puntos y recalcular centroides, y se muestra la demo en JavaScript donde el algoritmo converge.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4138,
+   "fin_s": 4329
+  },
+  {
+   "inicio": "1:12:09",
+   "tema": "Limitaciones de k-means: distancia, mínimos locales e inicialización",
+   "detalle": "Se discute que la distancia euclídea no captura bien el significado de las palabras, que k-means converge sólo a un mínimo local, y que conviene repetir con distintas inicializaciones o usar k-means++.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4329,
+   "fin_s": 4659
+  },
+  {
+   "inicio": "1:17:39",
+   "tema": "Cómo elegir el número de clusters K",
+   "detalle": "Se propone mirar la curva de pérdida en función de K o medir el error de reconstrucción en validación para elegir K, tratándolo como un hiperparámetro más.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4659,
+   "fin_s": 4725
+  },
+  {
+   "inicio": "1:18:45",
+   "tema": "Resumen del módulo de aprendizaje",
+   "detalle": "Se repasan la extracción de features, los modelos lineales y redes, la pérdida de k-means y la generalización como lo más importante, y se mencionan ideas clásicas desde Gauss hasta las redes del 2000.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4725,
+   "fin_s": 4819
+  },
+  {
+   "inicio": "1:20:19",
+   "tema": "Temas abiertos: feedback loops, fairness y privacidad",
+   "detalle": "Se mencionan los problemas que el enfoque estático no cubre, como los bucles de retroalimentación, la discriminación contra grupos minoritarios, la privacidad y la interpretabilidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4819,
+   "fin_s": 4948
+  },
+  {
+   "inicio": "1:22:28",
+   "tema": "Cierre y anuncio de la próxima clase",
+   "detalle": "Se cierra la parte de learning anticipando que la siguiente clase, a cargo de Dorsa, tratará los modelos basados en estados y los modelos basados en variables.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4948,
+   "fin_s": 4987
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

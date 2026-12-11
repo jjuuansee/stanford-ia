@@ -1,0 +1,95 @@
+{
+ "resumen": "La clase introduce la generación de grafos como tarea de machine learning: aprender una distribución a partir de grafos reales para muestrear nuevos grafos parecidos. Presenta dos tareas (generación realista y generación dirigida por objetivos) y plantea el marco formal de máxima verosimilitud con un modelo autorregresivo que trata al grafo como una secuencia de acciones.",
+ "temas": [
+  "Grafos y GNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "generación de grafos",
+  "deep graph decoders",
+  "p_data y p_model",
+  "máxima verosimilitud (maximum likelihood estimation)",
+  "density estimation",
+  "muestreo desde ruido",
+  "modelo autorregresivo",
+  "regla de la cadena",
+  "generación realista vs. goal-directed",
+  "redes complejas y preferential attachment"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la generación de grafos y aplicaciones",
+   "detalle": "Se define la generación de grafos como aprender a crear grafos sintéticos parecidos a los reales, con ejemplos como moléculas, materiales, redes sociales, rutas y instancias de SAT.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Modelos clásicos de generación de grafos",
+   "detalle": "Se repasan las propiedades de las redes complejas (degree distributions de ley de potencia, small world) y los dos enfoques previos: modelos mecanicistas como preferential attachment y modelos estadísticos con grupos sociales latentes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 129,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Deep graph encoders frente a deep graph decoders",
+   "detalle": "Se contrasta el encoder, que comprime un grafo en embeddings, con el decoder, que expande un vector pequeño de ruido hasta generar el grafo completo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 255,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Dos tareas: generación realista y dirigida por objetivos",
+   "detalle": "Se distinguen la generación realista, que imita un conjunto de grafos dado, y la generación goal-directed, que optimiza una función objetivo black box, como la solubilidad o la no toxicidad de una molécula.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 350,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Formulación del problema: p_data y p_model",
+   "detalle": "Se plantea que los grafos son muestras de una distribución desconocida p_data, y que el objetivo es aprender una distribución p_model parametrizada por theta que la aproxime y permita muestrear.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 448,
+   "fin_s": 604
+  },
+  {
+   "inicio": "10:04",
+   "tema": "Máxima verosimilitud y estimación de densidad",
+   "detalle": "Se explica elegir los parámetros theta que maximizan la log-likelihood de los grafos observados, y se señala que p_model tiene que ser lo bastante flexible para modelar p_data.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 604,
+   "fin_s": 732
+  },
+  {
+   "inicio": "12:12",
+   "tema": "Muestreo desde ruido con redes neuronales",
+   "detalle": "Se describe generar muestras partiendo de una semilla de ruido gaussiano y expandiéndola con una función f implementada por redes neuronales profundas hasta obtener un grafo completo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 732,
+   "fin_s": 763
+  },
+  {
+   "inicio": "12:43",
+   "tema": "Modelos autorregresivos y regla de la cadena",
+   "detalle": "Se justifica el uso de un modelo autorregresivo que descompone la distribución conjunta en un producto de condicionales, usando la regla de la cadena sin pérdida de generalidad.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 763,
+   "fin_s": 890
+  },
+  {
+   "inicio": "14:50",
+   "tema": "Grafo como secuencia de acciones de generación",
+   "detalle": "Se propone representar un grafo como una secuencia de acciones (agregar nodo, agregar arista), donde la probabilidad de cada acción depende de todas las anteriores.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 890,
+   "fin_s": 944
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,112 @@
+{
+ "resumen": "Christopher Potts presenta los mecanismos de attention aplicados a natural language inference (NLI), empezando por la intuición de alinear suavemente premisa e hipótesis. Explica global attention con un ejemplo numérico de dos dimensiones y word-by-word attention, y los conecta con el self-attention del transformer. Cierra con variantes como local attention, el trabajo de Rocktäschel et al. y memory networks.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "attention",
+  "NLI",
+  "alineación suave premisa-hipótesis",
+  "global attention",
+  "word-by-word attention",
+  "dot product como scoring",
+  "softmax y pesos de atención",
+  "vector de contexto",
+  "capa de combinación de atención",
+  "self-attention del transformer",
+  "local attention",
+  "memory networks"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: attention y alineación suave en NLI",
+   "detalle": "Se presenta la idea de que el modelo necesita conexiones entre premisa e hipótesis, y que attention puede aprender alineaciones suaves.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Global attention con RNN encadenada",
+   "detalle": "Se introduce global attention como el mecanismo más simple y se plantea el ejemplo de la premisa 'every dog danced' y la hipótesis 'some poodle danced'.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 68,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Scores por dot product, softmax y vector de contexto",
+   "detalle": "Se calculan similitudes con dot products entre hC y los estados de la premisa, se normalizan con softmax y se arma el vector de contexto como promedio ponderado.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 130,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Capa de combinación de atención y clasificador",
+   "detalle": "Se combinan el contexto y hC mediante concatenación o suma con no linealidad para obtener h tilde, que alimenta al clasificador.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 160,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Ejemplo numérico con vectores de dos dimensiones",
+   "detalle": "Se recorre paso a paso un caso con vectores de dos dimensiones para ver cómo los dot products, el softmax y las matrices de pesos producen h tilde.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 193,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Otras funciones de scoring: bilineal y concatenación",
+   "detalle": "Se mencionan alternativas al dot product, como formas bilineales o concatenar estados con pesos aprendidos, y el amplio espacio de diseño de attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 290,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Word-by-word attention: mecánica paso a paso",
+   "detalle": "Se explica cómo, al procesar el estado B, el contexto previo se combina con copias del estado y con parámetros aprendidos para generar pesos sobre la premisa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 352,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Ventajas de word-by-word frente a global attention",
+   "detalle": "Como hay muchos más parámetros aprendidos, el modelo puede conectar cada token de la hipótesis con la premisa a lo largo de toda la secuencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 414,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Conexión con el self-attention del transformer",
+   "detalle": "Se muestra que el mecanismo de dot product del transformer es idéntico al de global attention, pero aplicado de cada estado a todos los demás.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 475,
+   "fin_s": 538
+  },
+  {
+   "inicio": "08:58",
+   "tema": "Variantes: local attention y trabajo de Rocktäschel et al.",
+   "detalle": "Se describe local attention, usada en traducción automática, y se recomienda el paper de Rocktäschel et al. como antecedente de word-by-word attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 538,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Attention recurrente y memory networks",
+   "detalle": "Se propone agregar la representación de attention al estado oculto del paso siguiente y se mencionan memory networks como otra forma de recordar el contexto previo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 570,
+   "fin_s": 603
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

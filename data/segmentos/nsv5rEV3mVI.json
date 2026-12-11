@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase del curso Statistical Learning con Daniela Witten como invitada, sobre selección de modelos y regularización en regresión lineal. Se presenta el motivo de ajustar el modelo lineal de otra manera y se explica en detalle el método de best subset selection, con un ejemplo sobre el dataset Credit. El cierre plantea por qué RSS y R2 no sirven para comparar modelos de distinto tamaño.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Modelo lineal",
+  "Least squares",
+  "Interpretabilidad",
+  "Alta dimensionalidad (p mayor que n)",
+  "Subset selection",
+  "Best subset selection",
+  "Modelo nulo M0",
+  "Combinaciones p choose k",
+  "Residual sum of squares (RSS)",
+  "R cuadrado",
+  "Test error vs training error",
+  "Cross-validation, Cp, BIC y R cuadrado ajustado",
+  "Dataset Credit"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y presentación de Daniela Witten",
+   "detalle": "Se presenta a la invitada, exestudiante de posgrado del profesor, que cuenta su trayectoria desde matemática y biología hasta su doctorado en estadística en Stanford.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Modelo lineal y por qué sigue siendo útil",
+   "detalle": "Se recuerda el modelo lineal con predictores X1 a Xp y se explica que, por ser simple e interpretable, merece formas alternativas de ajuste más allá de least squares.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 62,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Alta dimensionalidad y necesidad de reducir features",
+   "detalle": "Cuando p es mucho mayor que n, least squares no tiene solución definida, así que hay que seleccionar o regularizar para predecir mejor y evitar sobreajuste.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 126,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Tres familias de métodos de selección y reducción",
+   "detalle": "Se presentan subset selection, shrinkage (ridge y lasso) y reducción de dimensión (PCR y partial least squares), y se aclara que todo se explica en regresión lineal pero aplica también a logística y otros modelos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 220,
+   "fin_s": 346
+  },
+  {
+   "inicio": "05:46",
+   "tema": "Best subset selection: la idea general",
+   "detalle": "Se plantea elegir el mejor modelo entre todos los subconjuntos posibles de p predictores, empezando por el modelo nulo M0 que solo predice la media.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 346,
+   "fin_s": 407
+  },
+  {
+   "inicio": "06:47",
+   "tema": "Combinaciones p choose k y modelos de tamaño dos",
+   "detalle": "Se introduce la notación p choose k, con su fórmula factorial, para contar cuántos modelos hay con k predictores y elegir el mejor de cada tamaño hasta Mp.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 407,
+   "fin_s": 438
+  },
+  {
+   "inicio": "07:18",
+   "tema": "Cómo elegir el mejor modelo de cada tamaño",
+   "detalle": "Dentro de cada tamaño se elige el de menor RSS o mayor R cuadrado, pero para elegir entre tamaños distintos hace falta cuidado porque el error de entrenamiento no alcanza.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 438,
+   "fin_s": 499
+  },
+  {
+   "inicio": "08:19",
+   "tema": "Criterios para el modelo final: CV, Cp, BIC y R2 ajustado",
+   "detalle": "Se mencionan cross-validation, Cp de Mallows, BIC y R cuadrado ajustado como formas de estimar el error de test y elegir un único modelo entre M0 y Mp.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 499,
+   "fin_s": 529
+  },
+  {
+   "inicio": "08:49",
+   "tema": "Ejemplo con el dataset Credit y sus 10 predictores",
+   "detalle": "Se presenta el dataset Credit, con 10 predictores (una categórica con tres niveles codificada con dummies) para predecir el balance de la tarjeta, y se plantea evaluar todos los submodelos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 529,
+   "fin_s": 562
+  },
+  {
+   "inicio": "09:22",
+   "tema": "Frontera de RSS sobre 2^10 submodelos",
+   "detalle": "Se grafica el RSS de los 2^10 submodelos posibles contra su cantidad de predictores, y la línea roja marca el mejor modelo de cada tamaño.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 562,
+   "fin_s": 625
+  },
+  {
+   "inicio": "10:25",
+   "tema": "RSS y R cuadrado según el tamaño del modelo",
+   "detalle": "Se comparan los gráficos de RSS y de R cuadrado contra el número de predictores, y se observa que al crecer el modelo el RSS baja y el R cuadrado sube.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 625,
+   "fin_s": 687
+  },
+  {
+   "inicio": "11:27",
+   "tema": "Por qué el RSS nunca empeora al agregar variables",
+   "detalle": "Rob explica que un modelo más grande puede igualar al anterior poniendo en cero el coeficiente nuevo, así que la curva puede quedar plana pero nunca subir.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 687,
+   "fin_s": 750
+  },
+  {
+   "inicio": "12:30",
+   "tema": "Por qué comparar modelos de distinto tamaño es delicado",
+   "detalle": "Comparar un modelo de cuatro predictores con uno de ocho es como comparar manzanas con naranjas, porque el de más variables siempre tiene menor RSS, y por eso hace falta un criterio que penalice la complejidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 750,
+   "fin_s": 813
+  },
+  {
+   "inicio": "13:33",
+   "tema": "Adelanto del criterio para elegir el modelo",
+   "detalle": "Se cierra anticipando que en los próximos minutos se explicará cómo elegir de forma significativa entre modelos con distinto conjunto de predictores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 813,
+   "fin_s": 825
+  }
+ ],
+ "modelo": "haiku"
+}

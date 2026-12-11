@@ -1,0 +1,201 @@
+{
+ "resumen": "Primera clase del curso AA203 de Stanford, dictada por Marco Pavone. Presenta la logística y evaluación del curso, motiva el control óptimo y basado en aprendizaje, y recorre el temario (open loop, closed loop, MPC, imitation learning y reinforcement learning). Luego formaliza el problema de optimal control (modelo, restricciones, performance measure) y adelanta el paso a la optimización clásica.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Logística del curso",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "optimal control",
+  "closed loop vs open loop",
+  "ecuaciones diferenciales ordinarias (ODE)",
+  "performance measure (terminal cost + stage cost)",
+  "trayectoria admisible",
+  "policy",
+  "dynamic programming",
+  "Hamilton-Jacobi-Bellman",
+  "model predictive control (MPC)",
+  "imitation learning",
+  "reinforcement learning",
+  "condiciones necesarias de optimalidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del instructor y evaluación",
+   "detalle": "Marco Pavone se presenta y explica la estructura de notas: cuatro problem sets (80%), examen final (20%) y puntos extra por participar en Ed.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Late days, materiales y recitaciones",
+   "detalle": "Se explican los seis late days, los apuntes y referencias del curso y las recitaciones de los viernes durante las primeras cuatro semanas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 100,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Prerrequisitos y homework 0",
+   "detalle": "Se detallan los conocimientos previos (cálculo, álgebra lineal, optimización, ML, control), el homework 0 como autodiagnóstico y la dificultad del curso, que prioriza amplitud sobre profundidad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 197,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Preguntas sobre la mecánica del curso",
+   "detalle": "Respuestas breves sobre el calendario de entrega de las tareas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 387,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Qué es un sistema de control en lazo cerrado",
+   "detalle": "Se presenta el esquema de sistema, sensor, referencia y controlador, con ejemplos como el auto, la temperatura de una habitación y la ducha, y la idea de modelar de forma pragmática.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 453,
+   "fin_s": 705
+  },
+  {
+   "inicio": "11:45",
+   "tema": "Desiderata del control clásico y sus límites",
+   "detalle": "Se repasan estabilidad, tracking, rechazo de perturbaciones y robustez, y se señala lo que falta: performance, planning y learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 705,
+   "fin_s": 923
+  },
+  {
+   "inicio": "15:23",
+   "tema": "Historia del control óptimo: Bellman y Pontryagin",
+   "detalle": "Se introduce el control óptimo y basado en aprendizaje, con su origen en la Guerra Fría y los dos pioneros.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 923,
+   "fin_s": 1017
+  },
+  {
+   "inicio": "16:57",
+   "tema": "Temario: open loop, closed loop y MPC",
+   "detalle": "Se recorre la primera mitad del curso: métodos open loop (directos e indirectos), dynamic programming, HJB y reachability, y MPC como puente entre ambos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1017,
+   "fin_s": 1271
+  },
+  {
+   "inicio": "21:11",
+   "tema": "Segunda mitad: control basado en datos",
+   "detalle": "Se presentan identificación de modelos, imitation learning y reinforcement learning (model-based y model-free), y cómo se combinan en la práctica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1271,
+   "fin_s": 1458
+  },
+  {
+   "inicio": "24:18",
+   "tema": "Objetivos del curso y noción de optimalidad",
+   "detalle": "Se plantea un marco unificado para elegir la herramienta correcta, y una pregunta sobre cómo se define optimalidad y cómo se hace el trade-off entre objetivos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1458,
+   "fin_s": 1620
+  },
+  {
+   "inicio": "27:00",
+   "tema": "Ingredientes del problema de optimal control",
+   "detalle": "Se enuncian los tres componentes: modelo matemático del sistema, restricciones y criterio de performance.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1620,
+   "fin_s": 1714
+  },
+  {
+   "inicio": "28:34",
+   "tema": "Modelo dinámico: ODEs y predicción del futuro",
+   "detalle": "Se define el estado y el control, y se muestra por discretización que una ODE permite predecir el estado futuro, con notación vectorial y dependencia explícita del tiempo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1714,
+   "fin_s": 2041
+  },
+  {
+   "inicio": "34:01",
+   "tema": "Ejemplo del double integrator",
+   "detalle": "Se muestra cómo pasar un sistema de segundo orden a primer orden agregando estados y cómo escribirlo en forma matricial lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2041,
+   "fin_s": 2295
+  },
+  {
+   "inicio": "38:15",
+   "tema": "Restricciones y trayectorias admisibles",
+   "detalle": "Se describen restricciones iniciales, terminales, de estado y de control, y los conceptos de control y trayectoria admisibles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2295,
+   "fin_s": 2452
+  },
+  {
+   "inicio": "40:52",
+   "tema": "Performance measure: costo terminal y por etapa",
+   "detalle": "Se explica el costo como suma de un término terminal y una integral de costo por etapa, con ejemplos de tracking y esfuerzo de control, y el rol del tiempo final libre.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2452,
+   "fin_s": 2901
+  },
+  {
+   "inicio": "48:21",
+   "tema": "Problema de optimización de dimensión infinita",
+   "detalle": "Se formula el problema como minimizar sobre funciones del tiempo, se justifica la estructura aditiva y se discuten existencia, unicidad y mínimos locales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2901,
+   "fin_s": 3187
+  },
+  {
+   "inicio": "53:07",
+   "tema": "Notación: control vs ciencias de la computación",
+   "detalle": "Se aclara la equivalencia entre minimizar costo y maximizar reward, y entre x/u/J y s/a/r.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3187,
+   "fin_s": 3315
+  },
+  {
+   "inicio": "55:15",
+   "tema": "Control open loop vs closed loop (policy)",
+   "detalle": "Se distingue entre optimizar u(t) ciegamente y optimizar una policy que depende del estado, con la idea de receding horizon.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3315,
+   "fin_s": 3573
+  },
+  {
+   "inicio": "59:33",
+   "tema": "Formulación en tiempo discreto",
+   "detalle": "Se presenta la versión discreta con ecuaciones de actualización y sumatoria, y su vínculo con los Markov decision processes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3573,
+   "fin_s": 3669
+  },
+  {
+   "inicio": "1:01:09",
+   "tema": "Preguntas sobre open loop y perturbaciones",
+   "detalle": "Se aclara la diferencia entre open y closed loop, el uso de MPC y cómo modelar disturbances de forma estocástica o de peor caso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3669,
+   "fin_s": 3888
+  },
+  {
+   "inicio": "1:04:48",
+   "tema": "Juegos diferenciales: el homicidal chauffeur",
+   "detalle": "Se adelanta el problema del peatón y el auto como ejemplo de perturbación de peor caso que se resolverá más adelante.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3888,
+   "fin_s": 4013
+  },
+  {
+   "inicio": "1:06:53",
+   "tema": "Optimización clásica sin restricciones",
+   "detalle": "Se plantea retomar la optimización clásica, con mínimos locales y globales y la condición necesaria de gradiente nulo, como paso previo al control óptimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4013,
+   "fin_s": 4403
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,114 @@
+{
+ "resumen": "Webinar de Stanford con Neil Dwani y Vinay (Venet) Raalo, ex responsable de safeguards en Anthropic y CTO de Roost, sobre cómo construir IA confiable en la era de los agentes. Se abordan los atributos de trustworthiness, la colaboración entre equipos de seguridad y safety, evaluación previa y posterior al lanzamiento, el balance entre velocidad y riesgo, y los riesgos emergentes como prompt injection, MCP y jailbreaks.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía",
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "trustworthy AI",
+  "prompt injection",
+  "jailbreak",
+  "MCP (Model Context Protocol)",
+  "agentes de IA",
+  "post-training y alineación",
+  "guardrails y clasificadores",
+  "RAG para mitigar hallucinations",
+  "model extraction",
+  "separación entre datos y control",
+  "red teaming y evaluación probabilística",
+  "vibe coding y código inseguro"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los invitados y contexto",
+   "detalle": "Se presenta a Neil Dwani y Venet Raalo, su trayectoria en Google, Anthropic y Stanford, y su relación previa en la lucha contra el ad spam y el click fraud.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Qué significa una IA confiable",
+   "detalle": "Venet propone condiciones como robustez técnica, seguridad funcional, adecuación social, explicabilidad y privacidad; Neil complementa con el paper TrustLLM y sus ocho características como truthfulness, safety, fairness y accountability.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 290,
+   "fin_s": 693
+  },
+  {
+   "inicio": "11:33",
+   "tema": "Colaboración entre equipos de safety y seguridad",
+   "detalle": "Se explica cómo los equipos de safety (a nivel transacción) y de seguridad (a nivel resultado) deben alinear políticas, procesos y detección, con la mentalidad de ser paranoico y estar preparado.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 693,
+   "fin_s": 1159
+  },
+  {
+   "inicio": "19:19",
+   "tema": "Evaluación y verificación antes y después del lanzamiento",
+   "detalle": "Se describen post-training, alineación con Constitutional AI, guardrails, monitoreo y respuesta, y por qué la evaluación de sistemas no deterministas debe ser basada en muestreo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1159,
+   "fin_s": 1410
+  },
+  {
+   "inicio": "23:30",
+   "tema": "Velocidad al mercado versus riesgos de seguridad",
+   "detalle": "Se analiza el lema 'move fast and break things' de Facebook y la metáfora de la autobahn alemana para argumentar que hace falta un balance con guardrails.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1410,
+   "fin_s": 1660
+  },
+  {
+   "inicio": "27:40",
+   "tema": "Riesgos de los agentes de IA y el protocolo MCP",
+   "detalle": "Se define agentic AI, se critica que MCP no tenga seguridad integrada (cifrado, autenticación, verificación) y se mencionan riesgos de exfiltración de datos y ejecución de código no confiable.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1660,
+   "fin_s": 2159
+  },
+  {
+   "inicio": "35:59",
+   "tema": "Clases de ataque que más preocupan",
+   "detalle": "Venet menciona riesgos catastróficos como virus diseñados con IA, deepfakes, dependencia emocional y desigualdad; Neil destaca que el prompt injection amenaza el control del sistema.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2159,
+   "fin_s": 2534
+  },
+  {
+   "inicio": "42:14",
+   "tema": "Prompt injection: qué es y cómo defenderse",
+   "detalle": "Se explica la confusión entre datos y control, con paralelos a la SQL injection, y se presentan defensas como jerarquía de instrucciones, clasificadores y el ejemplo del agente de Salesforce.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2534,
+   "fin_s": 3002
+  },
+  {
+   "inicio": "50:02",
+   "tema": "Hallucinations, jailbreaks y model extraction",
+   "detalle": "Se definen estos ataques y se proponen defensas como RAG, system prompts fuertes y constitutional classifiers, con la aclaración de que siempre aparecen nuevos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3002,
+   "fin_s": 3410
+  },
+  {
+   "inicio": "56:50",
+   "tema": "Prácticas clásicas de seguridad aplicadas a IA",
+   "detalle": "Se proponen criptografía para separar instrucciones y datos, control de accesos con mínimo privilegio, desconfiar del input del usuario y hacer revisiones de diseño de seguridad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3410,
+   "fin_s": 3441
+  },
+  {
+   "inicio": "57:21",
+   "tema": "Cierre, preguntas y mensaje de esperanza",
+   "detalle": "Los invitados destacan la apertura de la investigación en safety, el rol de los gobiernos y la necesidad de más profesionales en el campo, y se invita a enviar preguntas por YouTube y LinkedIn.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3441,
+   "fin_s": 3653
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

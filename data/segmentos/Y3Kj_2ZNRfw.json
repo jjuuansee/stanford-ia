@@ -1,0 +1,162 @@
+{
+ "resumen": "La charla de Mitchell Gray (Stanford HCI) propone reconocer y representar los desacuerdos sociales en sistemas de IA, en lugar de ocultarlos bajo una etiqueta mayoritaria. Presenta jury learning, una arquitectura interactiva donde el practicante elige qué voces emula el modelo, y la deconvolución de métricas, que muestra cómo las métricas actuales sobrestiman el desempeño en tareas con desacuerdo. Cierra con una agenda de interacción, evaluación y datos, seguida de preguntas del público.",
+ "temas": [
+  "Interacción humano-IA",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "desacuerdo societal",
+  "jury learning",
+  "ground truth agregado",
+  "intelligence augmentation",
+  "muestreo de jurados",
+  "falacia atomista",
+  "falacia ecológica",
+  "filtrado colaborativo",
+  "cold start",
+  "disagreement deconvolution",
+  "P flip (ruido de anotación)",
+  "oracle classifier",
+  "ROC AUC"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción con ChatGPT y la buena respuesta",
+   "detalle": "Se presenta el problema de que cada vez más tareas de IA dependen de quién responde, usando el ejemplo de una oda a la informática.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 138
+  },
+  {
+   "inicio": "02:18",
+   "tema": "Desacuerdos en medicina, diseño y moderación",
+   "detalle": "Se muestran ejemplos de campos donde los expertos discrepan sobre la respuesta correcta, como los tumor boards, el diseño y la moderación de contenido.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 138,
+   "fin_s": 265
+  },
+  {
+   "inicio": "04:25",
+   "tema": "Intelligence augmentation y representaciones del problema",
+   "detalle": "Se retoma la idea de intelligence augmentation y la tesis de Simon y Norman de que las representaciones moldean cómo pensamos y resolvemos problemas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 265,
+   "fin_s": 452
+  },
+  {
+   "inicio": "07:32",
+   "tema": "Ground truth y el problema del voto mayoritario",
+   "detalle": "Con un comentario tóxico como ejemplo, se muestra que el pipeline supervisado típico descarta a los anotadores disidentes y oculta la discrepancia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 452,
+   "fin_s": 607
+  },
+  {
+   "inicio": "10:07",
+   "tema": "Jury learning: el jurado como interfaz",
+   "detalle": "Se define jury learning como un clasificador que predice la respuesta de cada anotador y agrega según una composición de jurado que el practicante elige.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 607,
+   "fin_s": 763
+  },
+  {
+   "inicio": "12:43",
+   "tema": "Selección de jurados, muestreo e incertidumbre",
+   "detalle": "Se explica cómo se eligen jurados desde los atributos del dataset, cómo se remuestrean juries paralelos y cómo la variación entre ellos mide la incertidumbre.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 763,
+   "fin_s": 918
+  },
+  {
+   "inicio": "15:18",
+   "tema": "Falacias atomista y ecológica en el jurado",
+   "detalle": "Se describe cómo el sistema advierte cuando hay pocos anotadores de un grupo y cómo ubica a cada jurado dentro de la distribución de su población.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 918,
+   "fin_s": 980
+  },
+  {
+   "inicio": "16:20",
+   "tema": "Predicción de anotadores con filtrado colaborativo",
+   "detalle": "El problema se formula como filtrado colaborativo con cold start, resuelto con una arquitectura híbrida que usa embeddings de un LLM preentrenado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 980,
+   "fin_s": 1134
+  },
+  {
+   "inicio": "18:54",
+   "tema": "Resultados técnicos y estudio con moderadores",
+   "detalle": "Jury learning reduce el error absoluto frente a un clasificador estándar, y 18 moderadores de Reddit y Discord armaron juries que cambiaron el 14% de las decisiones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1134,
+   "fin_s": 1316
+  },
+  {
+   "inicio": "21:56",
+   "tema": "Juries contrafactuales, límites y sesgos del jurado",
+   "detalle": "Se muestran juries contrafactuales resueltos como programa cuadrático y se discuten los sesgos de los jurados y el hecho de que el dataset ya tiene un jurado implícito.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1316,
+   "fin_s": 1598
+  },
+  {
+   "inicio": "26:38",
+   "tema": "Evaluación cuando el modelo no puede cambiar",
+   "detalle": "Se plantea que las métricas actuales aplanan las opiniones en una sola etiqueta por ejemplo, ocultando la experiencia de usuario real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1598,
+   "fin_s": 1937
+  },
+  {
+   "inicio": "32:17",
+   "tema": "Deconvolución: separar ruido de desacuerdo genuino",
+   "detalle": "Se modela cada anotador con una creencia estable y una probabilidad P flip de cambiar su respuesta, estimada con datos test-retest o filtrado colaborativo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1937,
+   "fin_s": 2188
+  },
+  {
+   "inicio": "36:28",
+   "tema": "Métricas infladas: ROC de 0.95 a 0.73",
+   "detalle": "Al corregir por desacuerdo, el ROC AUC de toxicidad baja de 0.95 a 0.73, y un clasificador oracle muestra que el techo de la tarea ya está alcanzado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2188,
+   "fin_s": 2311
+  },
+  {
+   "inicio": "38:31",
+   "tema": "Conclusiones y agenda de human-AI interaction",
+   "detalle": "Se resume el aporte en interacción, modelos y métricas, y se proponen líneas futuras como modelar cómo razonan los expertos y descubrir voces faltantes en los datos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2311,
+   "fin_s": 2682
+  },
+  {
+   "inicio": "44:42",
+   "tema": "Preguntas sobre el techo de las métricas",
+   "detalle": "Se discute si hay que redefinir qué significa un buen resultado cuando el máximo posible está limitado por el desacuerdo, y cómo se tratan los datasets con diversidad dentro de cada grupo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2682,
+   "fin_s": 2867
+  },
+  {
+   "inicio": "47:47",
+   "tema": "Preguntas sobre deliberación y consejos a estudiantes",
+   "detalle": "Se discute la deliberación como parte faltante de la metáfora del jurado y se comparte un consejo a los doctorandos sobre tomar grandes desafíos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2867,
+   "fin_s": 3056
+  },
+  {
+   "inicio": "50:56",
+   "tema": "Pregunta final sobre objetivos mayoritarios y cierre",
+   "detalle": "Se aclara que el ejemplo de Kaggle muestra un rendimiento aparente y no real, y el moderador agradece la charla para cerrar el evento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3056,
+   "fin_s": 3157
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

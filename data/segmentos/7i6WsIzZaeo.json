@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase sobre metric elicitation: cómo elegir, junto con los stakeholders, la métrica de evaluación (costos asimétricos de falsos positivos y falsos negativos) en problemas de clasificación binaria. Se conecta preference learning con active learning, explotando la geometría de la matriz de confusión para reducir el problema a una búsqueda binaria con garantías de query complexity. Se mencionan extensiones con ruido (bisección probabilística), el desafío de la interfaz humana y ejemplos como el Netflix Prize y COMPAS.",
+ "temas": [
+  "Interacción humano-IA",
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "metric elicitation",
+  "active learning",
+  "query complexity",
+  "matriz de confusión",
+  "falsos positivos y falsos negativos",
+  "métricas ponderadas",
+  "clasificador por umbral",
+  "frontera de Pareto / curva ROC",
+  "búsqueda binaria",
+  "bisección probabilística",
+  "utility estimation",
+  "fairness e impossibility results"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: utilidad, preferencias y active learning",
+   "detalle": "Se resume el marco de utility maximization y la clase anterior sobre active learning, y se justifica su valor porque las personas se cansan de responder preguntas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 360
+  },
+  {
+   "inicio": "06:00",
+   "tema": "Foco de hoy: elegir métricas de clasificación",
+   "detalle": "Se presenta el caso acotado de elicitar costos relativos de errores en clasificación binaria, donde se puede cuantificar cuántas consultas hacen falta.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 360,
+   "fin_s": 495
+  },
+  {
+   "inicio": "08:15",
+   "tema": "Errores asimétricos y elección de modelo",
+   "detalle": "Con tres modelos con distinta accuracy, falsos positivos y falsos negativos, se discute qué modelo elegir según el contexto médico o judicial.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 495,
+   "fin_s": 960
+  },
+  {
+   "inicio": "16:00",
+   "tema": "La métrica no es una elección libre",
+   "detalle": "Se argumenta que la métrica o función de utilidad condiciona qué se valora, y que las métricas ponderadas vuelven infinito el espacio de opciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 960,
+   "fin_s": 1260
+  },
+  {
+   "inicio": "21:00",
+   "tema": "Netflix Prize: RMSE no era la métrica correcta",
+   "detalle": "El RMSE ganó la competencia pero no mejoraba el ranking top-N que importaba, y además Netflix no usó los algoritmos ganadores por su costo de cómputo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1260,
+   "fin_s": 1680
+  },
+  {
+   "inicio": "28:00",
+   "tema": "COMPAS y los límites de la fairness",
+   "detalle": "Northpointe y ProPublica usaron distintas métricas de fairness y llegaron a conclusiones opuestas, lo que motivó los resultados de imposibilidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1680,
+   "fin_s": 1980
+  },
+  {
+   "inicio": "33:00",
+   "tema": "Metric elicitation: planteo y métricas lineales",
+   "detalle": "Se propone usar a los stakeholders para elegir la métrica y se plantea la métrica lineal como un peso relativo entre falsos positivos y falsos negativos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1980,
+   "fin_s": 2190
+  },
+  {
+   "inicio": "36:30",
+   "tema": "Matriz de confusión y clasificador óptimo",
+   "detalle": "Se define la matriz de confusión y se muestra que el clasificador óptimo, incluso con pérdida ponderada, es un umbral sobre P(y|x).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2190,
+   "fin_s": 2820
+  },
+  {
+   "inicio": "47:00",
+   "tema": "Geometría: grados de libertad, ROC y frontera de Pareto",
+   "detalle": "Las matrices de confusión alcanzables forman un conjunto convexo con dos grados de libertad, y el óptimo de una métrica lineal queda en la frontera, dada por umbrales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2820,
+   "fin_s": 3360
+  },
+  {
+   "inicio": "56:00",
+   "tema": "Búsqueda binaria con comparaciones por pares",
+   "detalle": "Se reduce el problema a una búsqueda unidimensional sobre la frontera con preguntas por pares, bajo un supuesto de unimodalidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3360,
+   "fin_s": 3720
+  },
+  {
+   "inicio": "1:02:00",
+   "tema": "Ruido, datos finitos y cotas de query complexity",
+   "detalle": "Se discute el efecto de datos finitos en la curva ROC y la cota log(1/ε) de consultas, que no se puede mejorar en el peor caso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3720,
+   "fin_s": 3990
+  },
+  {
+   "inicio": "1:06:30",
+   "tema": "Preguntas sobre la interfaz humana y la generalización",
+   "detalle": "Se debate que comparar a nivel poblacional exige stakeholders sofisticados y si la idea generaliza a otras fronteras de Pareto, algo que depende de la convexidad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3990,
+   "fin_s": 4590
+  },
+  {
+   "inicio": "1:16:30",
+   "tema": "Extensión con ruido: bisección probabilística",
+   "detalle": "Se esboza un segundo trabajo que busca el umbral por ejemplo individual con un prior sobre umbrales y una búsqueda probabilística, tratando al modelo como preentrenamiento y al umbral como preference tuning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4590,
+   "fin_s": 4860
+  },
+  {
+   "inicio": "1:21:00",
+   "tema": "Resumen y próximos temas",
+   "detalle": "Se cierra con la idea de que elegir la métrica es una decisión importante y se anticipan bandits y mecanismos en próximas clases.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4860,
+   "fin_s": 4968
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,201 @@
+{
+ "resumen": "Chris Manning presenta la tesis de que los sistemas de IA, y no los modelos aislados, son lo que realmente importa: un LLM por sí solo es inerte y su comportamiento depende del prompt, la estrategia de muestreo, las herramientas y los demás componentes. Repasa ejemplos como DSPy, la sensibilidad de los modelos al formato del prompt y las implicancias para evaluación, regulación y desarrollo, y cierra con una ronda de preguntas.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Sistemas, GPUs y eficiencia",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Sistemas compuestos (compound AI systems)",
+  "Sistema mínimo: prompt + modelo + muestreo",
+  "Estrategias de decodificación (greedy, top-p, beam search)",
+  "Majority completion / voto por mayoría entre razonamientos",
+  "In-context learning y few-shot prompting",
+  "Chain of thought",
+  "Sensibilidad del modelo al formato del prompt",
+  "DSPy y optimización de prompts basada en datos",
+  "Modelos pequeños dentro de sistemas bien diseñados",
+  "Uso de herramientas (calculadora, bases de datos, web)",
+  "Regulación basada en sistemas y no en modelos (SB 1047)",
+  "Evaluación de sistemas en leaderboards"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "El hype de los LLM frente a los sistemas compuestos",
+   "detalle": "Se plantea que la IA real siempre son sistemas, aunque los anuncios se centran en los modelos como GPT-3, PaLM, Gemini o GPT-4o.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Un modelo inerte y el sistema mínimo",
+   "detalle": "Un LLM no hace nada hasta que se le da un prompt y una estrategia de muestreo, y con eso ya se forma un sistema cuyas decisiones definen su comportamiento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 165,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Origen del planteo: el blog post de febrero 2024",
+   "detalle": "Chris cuenta que su grupo de Berkeley ya venía proponiendo el cambio de modelos a sistemas compuestos, y comenta que Sam Altman usó una idea similar después.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 288,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Por qué importa pensar en sistemas",
+   "detalle": "Se usa la analogía del auto de F1 para mostrar que optimizar solo el motor (el modelo) no alcanza, y que un modelo chico en un buen sistema suele superar a uno grande en un sistema simple, sobre todo considerando costo, latencia y privacidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 350,
+   "fin_s": 535
+  },
+  {
+   "inicio": "08:55",
+   "tema": "Estrategias de muestreo para generar texto",
+   "detalle": "Se revisan greedy decoding, top-p, beam search, diversidad de tokens y restricciones como JSON válido, señalando que no hay un único método correcto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 535,
+   "fin_s": 813
+  },
+  {
+   "inicio": "13:33",
+   "tema": "Prompting y su origen en GPT-2 y GPT-3",
+   "detalle": "Se explica cómo el in-context learning permitió resumir, responder preguntas y traducir sin fine-tuning, y cómo GPT-3 llevó esa capacidad mucho más lejos con few-shot prompts.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 813,
+   "fin_s": 1065
+  },
+  {
+   "inicio": "17:45",
+   "tema": "Sensibilidad del modelo al formato del prompt",
+   "detalle": "Un paper muestra que cambiar solo los dos puntos después de las palabras passage y answer cambia el rendimiento en 80 puntos, por lo que evaluar un modelo sin su estrategia de prompting no tiene sentido.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1065,
+   "fin_s": 1219
+  },
+  {
+   "inicio": "20:19",
+   "tema": "Prompt y modelo acoplados, y lecciones olvidadas",
+   "detalle": "Se muestran casos de chain of thought y de cambios de versión que rompen prompts, y se propone recuperar principios de diseño modular, optimización basada en datos y arquitecturas genéricas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1219,
+   "fin_s": 1374
+  },
+  {
+   "inicio": "22:54",
+   "tema": "DSPy: programar LMs en lugar de escribir prompts",
+   "detalle": "Se presenta DSPy como librería en Python que compila programas a prompts y permite optimizar instrucciones y demostraciones con datos etiquetados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1374,
+   "fin_s": 1593
+  },
+  {
+   "inicio": "26:33",
+   "tema": "Resultados de DSPy y la fuerza de los modelos chicos",
+   "detalle": "Con benchmarks de QA, RAG, bootstrapping y ReAct se muestran mejoras grandes sobre el baseline, sobre todo en Llama 2 13B, y se argumenta que la mayoría del uso empresarial está en modelos pequeños.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1593,
+   "fin_s": 1903
+  },
+  {
+   "inicio": "31:43",
+   "tema": "Herramientas y preguntas para pensar sistemas",
+   "detalle": "Se plantean dilemas como un LLM con snapshot de la web frente a un modelo chico con búsqueda en vivo, o cuál es más peligroso entre GPT-4 sin acceso y un modelo de 10B con acceso a la web.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1903,
+   "fin_s": 2027
+  },
+  {
+   "inicio": "33:47",
+   "tema": "Regulación y leaderboards orientados a sistemas",
+   "detalle": "Se analiza el veto de Newsom a SB 1047, que regulaba por tamaño del modelo, y se critica que los leaderboards evalúen modelos cuando en realidad se evalúan sistemas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2027,
+   "fin_s": 2213
+  },
+  {
+   "inicio": "36:53",
+   "tema": "Tres formas de escalar y predicción de sistemas",
+   "detalle": "Se describen el escalado del preentrenamiento no supervisado, el del instruct fine-tuning y el del cómputo en inferencia, y se predice que el próximo paso será escalar sistemas con herramientas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2213,
+   "fin_s": 2402
+  },
+  {
+   "inicio": "40:02",
+   "tema": "Q&A: agentes como parte de sistemas compuestos",
+   "detalle": "Se responde que los agentes son una técnica para conectar el modelo con herramientas y que conviene combinar código tradicional con el LLM sin ser puristas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2402,
+   "fin_s": 2465
+  },
+  {
+   "inicio": "41:05",
+   "tema": "Razonamientos múltiples y acceso a su funcionamiento",
+   "detalle": "Se explica cómo chain of thought y el voto por mayoría sobre varios caminos de razonamiento llevan a respuestas más confiables, y se menciona que los modelos o1 de OpenAI hacen este trabajo en inferencia.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2465,
+   "fin_s": 2589
+  },
+  {
+   "inicio": "43:09",
+   "tema": "Desafíos para escalar sistemas de GenAI",
+   "detalle": "Se compara la etapa actual con Google Search alrededor de 2001 y se anticipa que los sistemas se volverán muy complejos, con agentes que naveguen y actúen en la web.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2589,
+   "fin_s": 2685
+  },
+  {
+   "inicio": "44:45",
+   "tema": "Guardrails y riesgos de agentes con herramientas",
+   "detalle": "Se propone regular sistemas y no solo modelos, exigir que las IA se identifiquen como no humanas y limitar ciertos accesos, aunque reconoce que hay que esperar los primeros incidentes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2685,
+   "fin_s": 2837
+  },
+  {
+   "inicio": "47:17",
+   "tema": "Impacto en la vida cotidiana y en las personas",
+   "detalle": "Se mencionan usos positivos como educación personalizada, compañía y creatividad, y riesgos como estafas o agentes fuera de control con acceso a cuentas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2837,
+   "fin_s": 2930
+  },
+  {
+   "inicio": "48:50",
+   "tema": "Cómo aprender DSPy, industria e investigación",
+   "detalle": "Se recomiendan el Discord y los tutoriales de DSPy, YouTube para técnicas de prompting y agentes, y se lamenta que la industria esté cada vez más cerrada.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2930,
+   "fin_s": 3090
+  },
+  {
+   "inicio": "51:30",
+   "tema": "Cómo seguir la literatura sobre IA",
+   "detalle": "Se comenta que Twitter/X perdió relevancia y se sugieren buscadores con RAG, Semantic Scholar y el ACL Anthology para NLP.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3090,
+   "fin_s": 3212
+  },
+  {
+   "inicio": "53:32",
+   "tema": "DSPy frente a LangChain en empresas",
+   "detalle": "Se recomienda dspy.ai con sus casos de uso y, al empezar, evitar depender de plantillas de prompt que se rompen al cambiar de modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3212,
+   "fin_s": 3370
+  },
+  {
+   "inicio": "56:10",
+   "tema": "Conclusión: dejar de pensar solo en modelos",
+   "detalle": "Chris resume que hay que concentrarse en todo el sistema, como un equipo de F1 que no mira solo el motor, y que con modelos chicos el diseño del sistema es todavía más importante.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3370,
+   "fin_s": 3486
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

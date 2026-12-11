@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS230 sobre deep reinforcement learning. Se explica el marco de RL (agente, entorno, reward, Bellman), se pasa de Q-tables a deep Q-learning con trucos como experience replay y epsilon-greedy, y se cierra con RLHF para alinear modelos de lenguaje con preferencias humanas.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Q-learning",
+  "Bellman optimality equation",
+  "Q-table",
+  "discount factor",
+  "policy",
+  "experience replay",
+  "epsilon-greedy",
+  "exploración vs explotación",
+  "PPO",
+  "SFT",
+  "reward model",
+  "RLHF"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y motivación del deep RL",
+   "detalle": "Se presenta el plan de la clase y los hitos de RL: Atari, AlphaGo, StarCraft/DOTA y RLHF.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 298
+  },
+  {
+   "inicio": "04:58",
+   "tema": "Por qué supervised learning falla en Go",
+   "detalle": "Se discuten los problemas de entrenar Go con datos etiquetados: estados no cubiertos, falta de estrategia y ground truth mal definido.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 298,
+   "fin_s": 641
+  },
+  {
+   "inicio": "10:41",
+   "tema": "Qué es RL y sus aplicaciones",
+   "detalle": "RL como secuencias de buenas decisiones, que se aprende por experiencia; ejemplos en robótica, conducción y publicidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 641,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "Vocabulario: agente, estado, acción, reward",
+   "detalle": "Se definen agente, entorno, estado vs observación, reward y transición.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 829,
+   "fin_s": 1051
+  },
+  {
+   "inicio": "17:31",
+   "tema": "Ejemplo del reciclaje y retorno descontado",
+   "detalle": "Un entorno de cinco estados sirve para definir recompensas, estados terminales y el discount gamma.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1051,
+   "fin_s": 1429
+  },
+  {
+   "inicio": "23:49",
+   "tema": "Q-table por backtracking",
+   "detalle": "Se construye la Q-table recorriendo el árbol hacia atrás para calcular los retornos descontados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1429,
+   "fin_s": 1845
+  },
+  {
+   "inicio": "30:45",
+   "tema": "Ecuación de Bellman y policy",
+   "detalle": "Se presenta la ecuación de optimalidad de Bellman y la policy como argmax de Q, y el límite de las tablas grandes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1845,
+   "fin_s": 2102
+  },
+  {
+   "inicio": "35:02",
+   "tema": "Deep Q-learning: entrenar la red",
+   "detalle": "Se reemplaza la tabla por una red neuronal y se usa Bellman para generar los targets y una loss L2.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2102,
+   "fin_s": 3082
+  },
+  {
+   "inicio": "51:22",
+   "tema": "Pseudocódigo de Q-learning",
+   "detalle": "Se resume el loop de entrenamiento por episodios y pasos con dos forward passes por iteración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3082,
+   "fin_s": 3212
+  },
+  {
+   "inicio": "53:32",
+   "tema": "Caso Breakout y pre-processing",
+   "detalle": "Se define input y output de la red para Breakout, con grayscale, recorte, historial de frames y arquitectura convolucional.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3212,
+   "fin_s": 3684
+  },
+  {
+   "inicio": "1:01:24",
+   "tema": "Terminal states y experience replay",
+   "detalle": "Se manejan los estados terminales y se introduce el replay memory para reducir correlación y reusar datos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3684,
+   "fin_s": 4213
+  },
+  {
+   "inicio": "1:10:13",
+   "tema": "Exploración vs explotación, epsilon-greedy",
+   "detalle": "Se muestra cómo el agente puede quedar atascado y se agrega aleatoriedad con epsilon; se junta el algoritmo completo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4213,
+   "fin_s": 4654
+  },
+  {
+   "inicio": "1:17:34",
+   "tema": "Resultados en Atari y evaluación",
+   "detalle": "Se muestran resultados en varios juegos y se discute cómo medir la calidad del agente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4654,
+   "fin_s": 4811
+  },
+  {
+   "inicio": "1:20:11",
+   "tema": "Montezuma, PPO y self-play",
+   "detalle": "Se tratan recompensas muy demoradas, imitation learning, PPO frente a DQN y ejemplos de self-play y AlphaGo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4811,
+   "fin_s": 5437
+  },
+  {
+   "inicio": "1:30:37",
+   "tema": "Pretraining y supervised fine-tuning",
+   "detalle": "Se repasa next token prediction, por qué no alcanza para ser útil y cómo SFT imita respuestas humanas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5437,
+   "fin_s": 5820
+  },
+  {
+   "inicio": "1:37:00",
+   "tema": "Reward model y RLHF",
+   "detalle": "Se entrena un reward model con preferencias humanas y se plantea RLHF con el modelo de lenguaje como agente y reward esparso.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5820,
+   "fin_s": 6301
+  }
+ ],
+ "modelo": "sonnet"
+}

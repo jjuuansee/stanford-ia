@@ -1,0 +1,90 @@
+{
+ "resumen": "La clase es una introducción al machine learning y a los modelos reflex-based (clasificadores lineales y redes neuronales con inferencia rápida), con las tareas de clasificación binaria, regresión y structured prediction. Después presenta la hoja de ruta del módulo: entrenamiento con gradient descent y SGD, redes neuronales con backpropagation, aprendizaje no supervisado y generalización.",
+ "temas": [
+  "Fundamentos de ML",
+  "Regresión y clasificación",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "reflex-based models",
+  "predictor",
+  "clasificación binaria",
+  "label",
+  "regresión",
+  "structured prediction",
+  "gradient descent",
+  "stochastic gradient descent",
+  "backpropagation",
+  "differentiable programming",
+  "K-means",
+  "generalización",
+  "cross validation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Qué es machine learning y modelos reflex-based",
+   "detalle": "Se define el machine learning como convertir datos en modelos para hacer inferencias, y se introducen los modelos reflex-based, de inferencia rápida y feedforward.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 5,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Clasificación binaria y ejemplos de aplicación",
+   "detalle": "Se explica el predictor y la clasificación binaria con etiquetas +1/-1, con ejemplos de detección de fraude, moderación de comentarios tóxicos y física del bosón de Higgs.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 37,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Regresión y diferencia con clasificación",
+   "detalle": "Se presenta la regresión, donde la salida es un número real, con ejemplos de mapeo de pobreza, precio de casas y tiempos de llegada, y se contrasta con la clasificación, donde la salida es discreta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 131,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Structured prediction: traducción, diálogo y segmentación",
+   "detalle": "Se describe la structured prediction, donde la salida es un objeto complejo (traducción, diálogo, image captioning, segmentación de imágenes), y se muestra que puede descomponerse en una secuencia de problemas de clasificación multiclase.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 197,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Hoja de ruta: modelos lineales y SGD",
+   "detalle": "Se presenta el plan del módulo empezando por regresión y clasificación con modelos lineales entrenados con gradient descent, y luego stochastic gradient descent como alternativa más rápida.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 291,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Hoja de ruta: features, redes y backpropagation",
+   "detalle": "Se anticipa cómo llevar los modelos lineales más lejos con features no lineales y feature templates, luego las redes neuronales con no linealidades aprendidas y el cálculo automático de gradientes con backpropagation.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 321,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Hoja de ruta: differentiable programming y K-means",
+   "detalle": "Se introduce differentiable programming como generalización de las redes neuronales para armar modelos complejos con bloques, y después el aprendizaje no supervisado con el algoritmo K-means para clustering.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 352,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Generalización y buenas prácticas de validación",
+   "detalle": "Se plantea la pregunta de cuándo un modelo entrenado generaliza a nuevos ejemplos, y se cierra con buenas prácticas como cross validation para hacer machine learning en la práctica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 383,
+   "fin_s": 410
+  }
+ ],
+ "modelo": "haiku"
+}

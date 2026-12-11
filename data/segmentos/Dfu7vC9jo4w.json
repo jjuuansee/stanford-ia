@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS336 sobre post-training: cómo pasar de un modelo preentrenado tipo GPT-3 a un asistente tipo ChatGPT. Cubre supervised fine-tuning (datos, calidad, alucinaciones, safety, mid-training), la recolección de pairwise feedback humano y de IA, y los métodos de RLHF (modelo de recompensa Bradley-Terry, PPO y la derivación de DPO).",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "Supervised fine-tuning (SFT)",
+  "Instruction tuning",
+  "InstructGPT",
+  "Alucinaciones por SFT",
+  "Safety tuning y over-refusal",
+  "Mid-training",
+  "Pairwise feedback",
+  "AI feedback",
+  "Reward model Bradley-Terry",
+  "KL divergence",
+  "PPO",
+  "DPO"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Intro: de GPT-3 a ChatGPT",
+   "detalle": "Se plantea la transición de pre-training a post-training, el objetivo de controlar mejor los modelos y la estructura de la clase siguiendo InstructGPT.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Datasets de instruction tuning: FLAN, Alpaca, OpenAssistant",
+   "detalle": "Se comparan tres paradigmas de construcción de datos (agregación de tareas NLP, datos humanos, datos generados por LM) mirando ejemplos concretos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 351,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Ejercicio: escribir respuestas de instruction tuning",
+   "detalle": "Los estudiantes escriben respuestas a un prompt y se discute lo difícil que es obtener respuestas largas y de calidad con crowdsourcing frente a un LLM.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 729,
+   "fin_s": 916
+  },
+  {
+   "inicio": "15:16",
+   "tema": "Longitud, estilo y evaluación del SFT",
+   "detalle": "Se analiza el sesgo hacia respuestas largas y listas en humanos y jueces de IA, y por qué conviene combinar evals tipo chat con benchmarks.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 916,
+   "fin_s": 1105
+  },
+  {
+   "inicio": "18:25",
+   "tema": "Datos 'de alta calidad' que inducen alucinaciones",
+   "detalle": "Entrenar con respuestas con citas o conocimiento que el modelo no tiene lo enseña a inventar; se discuten el argumento de John Schulman y el rol del RL on-policy.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1105,
+   "fin_s": 1482
+  },
+  {
+   "inicio": "24:42",
+   "tema": "Safety tuning y trade-off de rechazo",
+   "detalle": "Poca data de safety mezclada con instruction tuning alcanza para guardrails, pero hay que balancear rechazar lo dañino sin rechazar de más.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1482,
+   "fin_s": 1610
+  },
+  {
+   "inicio": "26:50",
+   "tema": "SFT escalado y mid-training",
+   "detalle": "Se resume el poder del instruction tuning y se explica cómo los pipelines modernos mezclan datos de SFT en la fase de decay del pre-training (ej. miniCPM).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1610,
+   "fin_s": 1960
+  },
+  {
+   "inicio": "32:40",
+   "tema": "Preguntas sobre mid-training y alucinación",
+   "detalle": "Discusión sobre catastrophic forgetting, thought tokens para chequear conocimiento, el límite de datos estáticos y si el SFT puede enseñar conocimiento nuevo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1960,
+   "fin_s": 2492
+  },
+  {
+   "inicio": "41:32",
+   "tema": "De modelado generativo a RLHF",
+   "detalle": "Se pasa de imitar una distribución p-star a optimizar una política que maximice una recompensa, y se justifican el costo del SFT y la brecha generador-validador.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2492,
+   "fin_s": 2778
+  },
+  {
+   "inicio": "46:18",
+   "tema": "Recolección de pairwise feedback y guidelines",
+   "detalle": "Se describe el pipeline de InstructGPT con reward model y se muestran guidelines de anotación (InstructGPT, Google Bard) con sus límites de tiempo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2778,
+   "fin_s": 3031
+  },
+  {
+   "inicio": "50:31",
+   "tema": "Ejercicio de pairwise y problemas de anotación",
+   "detalle": "Los estudiantes juzgan pares con alucinaciones y errores de matemática, mostrando lo difícil de verificar hechos; se tocan temas de uso de GPT-4 por annotators y ética laboral.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3031,
+   "fin_s": 3314
+  },
+  {
+   "inicio": "55:14",
+   "tema": "Sesgos de anotadores y AI feedback",
+   "detalle": "Los annotators sesgan el modelo (demografía, formato vs factualidad) y por eso se usa cada vez más AI feedback (UltraFeedback, Zephyr, Tulu 3, Constitutional AI), con sesgo de longitud.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3314,
+   "fin_s": 3599
+  },
+  {
+   "inicio": "59:59",
+   "tema": "Preguntas: off-policy, prompts con respuesta y self-preference",
+   "detalle": "Se aclara off vs on policy, se discute usar datos con respuestas conocidas, deliberación democrática y el sesgo de los modelos a preferir sus propios outputs.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3599,
+   "fin_s": 3927
+  },
+  {
+   "inicio": "1:05:27",
+   "tema": "Objetivo de RLHF y reward Bradley-Terry",
+   "detalle": "Se presenta la ecuación de InstructGPT con recompensa, penalización KL respecto del SFT y el modelo Bradley-Terry de preferencias humanas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3927,
+   "fin_s": 4083
+  },
+  {
+   "inicio": "1:08:03",
+   "tema": "Policy gradient y PPO",
+   "detalle": "Se resume REINFORCE, el advantage como reducción de varianza, las correcciones de importance weighting y el clipping de PPO.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4083,
+   "fin_s": 4270
+  },
+  {
+   "inicio": "1:11:10",
+   "tema": "Alternativas a PPO y derivación de DPO",
+   "detalle": "Se derivan la política óptima bajo supuesto no paramétrico y el reward implícito, convirtiendo RLHF en un problema de máxima verosimilitud sobre las comparaciones.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4270,
+   "fin_s": 4491
+  }
+ ],
+ "modelo": "sonnet"
+}

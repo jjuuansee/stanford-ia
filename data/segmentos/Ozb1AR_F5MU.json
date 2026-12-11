@@ -1,0 +1,155 @@
+{
+ "resumen": "Clase sobre cómo mirar adentro de los modelos de deep learning. Primero recorre métodos para CNNs (saliency maps, occlusion sensitivity, CAM, class model visualization, dataset search y deconvolución), y después los diagnósticos que usan los laboratorios de frontera: curvas de loss, scaling laws, benchmarks, contaminación y distribución de datos.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Visión por computadora y CNNs",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "saliency maps",
+  "integrated gradients",
+  "occlusion sensitivity",
+  "class activation maps",
+  "Grad-CAM",
+  "class model visualization",
+  "dataset search",
+  "transpose convolution (deconv)",
+  "attention maps y embeddings",
+  "scaling laws (Chinchilla)",
+  "contaminación de benchmarks",
+  "mixture of experts y routing",
+  "domain proportions y token drift"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y agenda de la clase",
+   "detalle": "Se presenta el alcance de la clase: interpretar convoluciones y luego los métodos de análisis de modelos de frontera.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Caso: checkpoint de 200B que empeora",
+   "detalle": "Brainstorm grupal sobre qué inspeccionar (loss curves, error analysis, hardware, attention maps, scaling laws, mixture of experts) cuando un modelo falla de un día para otro.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 162,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "Cuatro categorías de diagnóstico",
+   "detalle": "Se agrupan las ideas en entrenamiento y escalado, representaciones internas, datos y distribución, y niveles de evaluación del modelo y del workflow agéntico.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 762,
+   "fin_s": 891
+  },
+  {
+   "inicio": "14:51",
+   "tema": "Caso del zoo y saliency maps",
+   "detalle": "Para dar confianza a un clasificador de animales se calcula el gradiente del score pre-softmax respecto a los píxeles, y se presenta integrated gradients.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 891,
+   "fin_s": 1464
+  },
+  {
+   "inicio": "24:24",
+   "tema": "Occlusion sensitivity",
+   "detalle": "Se desliza un cuadrado oscuro por la imagen y se grafica cómo cambia la probabilidad de la clase verdadera.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1464,
+   "fin_s": 1725
+  },
+  {
+   "inicio": "28:45",
+   "tema": "Class activation maps con global average pooling",
+   "detalle": "Se reemplazan las capas fully connected por global average pooling para conservar información espacial y ponderar los feature maps (CAM y Grad-CAM).",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1725,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Class model visualization por gradient ascent",
+   "detalle": "Se optimiza una imagen aleatoria para maximizar el score pre-softmax de una clase o de una activación interna, con regularización.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2207,
+   "fin_s": 2570
+  },
+  {
+   "inicio": "42:50",
+   "tema": "Dataset search sobre feature maps",
+   "detalle": "Se buscan las imágenes que más activan un filtro, y se explica por qué las activaciones profundas ven recortes más grandes del input.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2570,
+   "fin_s": 2915
+  },
+  {
+   "inicio": "48:35",
+   "tema": "Deconvolución y transpose convolutions",
+   "detalle": "Se muestra que una conv1d es una multiplicación matricial, su inversa por transposición, el truco sub-pixel y el unpooling con switches.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2915,
+   "fin_s": 3603
+  },
+  {
+   "inicio": "1:00:03",
+   "tema": "Reconstrucción de activaciones y visualizaciones de Zeiler",
+   "detalle": "Se revierte la red desde la activación máxima de un feature map y se muestran resultados por capa de Zeiler y Fergus, junto con el video de Yosinski.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3603,
+   "fin_s": 4332
+  },
+  {
+   "inicio": "1:12:12",
+   "tema": "Transformers: atención y embeddings",
+   "detalle": "Se contrasta con las CNNs y se explica cómo visualizar patrones de atención y embeddings con t-SNE, además de los trabajos de circuits e induction heads.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4332,
+   "fin_s": 4719
+  },
+  {
+   "inicio": "1:18:39",
+   "tema": "Diagnósticos de entrenamiento y scaling laws",
+   "detalle": "Se revisan loss curves, gradient norms y telemetría, y el análisis de Chinchilla sobre compute, datos y tamaño del modelo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4719,
+   "fin_s": 5109
+  },
+  {
+   "inicio": "1:25:09",
+   "tema": "Benchmarks, contaminación y safety evals",
+   "detalle": "Se discuten capability benchmarks, error clusters, cómo detectar contaminación con n-gramas o embeddings, y evaluaciones de seguridad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5109,
+   "fin_s": 5555
+  },
+  {
+   "inicio": "1:32:35",
+   "tema": "Diagnósticos de datos y dashboards",
+   "detalle": "Se explican las proporciones por dominio, el token drift, el routing de mixture of experts y qué monitorean los laboratorios.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5555,
+   "fin_s": 5945
+  },
+  {
+   "inicio": "1:39:05",
+   "tema": "Preguntas: datos de código y datos sintéticos",
+   "detalle": "Se debate qué dominios incluir al entrenar modelos de código, el rol de los datos sintéticos y el agotamiento de datos de calidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5945,
+   "fin_s": 6337
+  },
+  {
+   "inicio": "1:45:37",
+   "tema": "Cierre y entregables del curso",
+   "detalle": "Se resume lo visto y se recuerdan los hitos finales y los proyectos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6337,
+   "fin_s": 6414
+  }
+ ],
+ "modelo": "sonnet"
+}

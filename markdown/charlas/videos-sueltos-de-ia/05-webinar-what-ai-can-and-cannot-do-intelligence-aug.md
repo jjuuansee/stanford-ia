@@ -1,0 +1,39 @@
+# Webinar: What AI Can and Cannot Do: Intelligence Augmentation in Practice with Michael Bernstein
+
+**Videos sueltos de IA** · Clase 5 de 98 · 59 min · [Ver en YouTube](https://www.youtube.com/watch?v=y4xvZnl102w)
+
+## Resumen
+
+Michael Bernstein (Stanford) propone un marco para decidir qué productos de IA son factibles y valiosos, distinguiendo problemas "sharp-edged" (una única respuesta correcta) de "rough-edged" (muchas respuestas válidas). Sostiene que la clave del éxito está en la intelligence augmentation, es decir, diseñar para que el humano + la IA rindan más que cualquiera de los dos por separado. La sesión cierra con preguntas sobre expertise, métricas, riesgo y wrappers, y con una presentación del curso AI-powered product innovation de Stanford Online.
+
+**Temas:** [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Interacción humano-IA](../../temas/interaccion-humano-ia.md) · [Prompting, razonamiento y agentes](../../temas/prompting-razonamiento-y-agentes.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** Problemas sharp-edged vs. rough-edged, Intelligence augmentation (IA), Tolerancia al error y umbral de precisión, Agentes y errores en cadena, Complementariedad humano + IA, Over-reliance (sobreconfianza), Algorithm aversion (aversión al algoritmo), Seam (costura entre humano e IA), Métricas de augmentation vs. replacement, Wrappers y riesgo de Sherlocking, Problemas sharp convertidos en rough, Migración de tareas hacia zonas rough y sharp con mejores modelos
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=y4xvZnl102w) | **Presentación del orador y logística de la sesión** | Se presenta a Michael Bernstein y se dan instrucciones sobre audio, cámaras y preguntas en el Q&A. |
+| [02:12](https://www.youtube.com/watch?v=y4xvZnl102w&t=132s) | **Por qué fracasan muchos productos de IA** | Se plantea que el progreso de la IA acelera, pero pocos productos exitosos aparecen, y se propone dividir el análisis en factibilidad y valor. |
+| [05:19](https://www.youtube.com/watch?v=y4xvZnl102w&t=319s) | **Factibilidad: problemas sharp-edged vs. rough-edged** | Se define la distinción entre problemas con una única solución correcta y problemas con muchas soluciones aceptables. |
+| [08:55](https://www.youtube.com/watch?v=y4xvZnl102w&t=535s) | **Agentes y diseño como ejemplos de rough y sharp** | Se explica qué es un agente con herramientas y se analiza cómo un coding agent y el diseño de interfaces pueden ser sharp o rough según el caso. |
+| [13:35](https://www.youtube.com/watch?v=y4xvZnl102w&t=815s) | **Tolerancia al error y umbral de precisión** | Se muestra que la adopción en problemas sharp depende de superar un umbral de precisión, mientras que en rough la mejora incremental aumenta el uso. |
+| [16:13](https://www.youtube.com/watch?v=y4xvZnl102w&t=973s) | **Ejemplos de spam, asistentes de voz y cadenas de agentes** | Se comparan los filtros de spam y Siri/Alexa como problemas sharp, y se muestra cómo los errores se acumulan en un flujo de agentes tipo telephone. |
+| [19:51](https://www.youtube.com/watch?v=y4xvZnl102w&t=1191s) | **Fallas reales: citas legales alucinadas y agentes poco confiables** | Se citan casos de abogados sancionados por citas inexistentes, un estudio sobre la poca fiabilidad de los agentes y ejemplos de bots de soporte al cliente. |
+| [22:56](https://www.youtube.com/watch?v=y4xvZnl102w&t=1376s) | **Accesibilidad y tipos de feedback según el tipo de problema** | Se muestra cómo un feedback de baja fidelidad sirve en problemas rough, mientras que en sharp se requiere un resultado listo para enviar. |
+| [23:28](https://www.youtube.com/watch?v=y4xvZnl102w&t=1408s) | **Predicción: cómo evoluciona la frontera de lo resoluble** | Se argumenta que el conjunto de problemas rough resueltos siempre incluye al de sharp, y que las nuevas generaciones de modelos mueven las tareas hacia adentro. |
+| [26:38](https://www.youtube.com/watch?v=y4xvZnl102w&t=1598s) | **Convertir problemas sharp en rough y playbook de estrategia** | Se propone transformar predicciones autónomas en reportes para humanos, y se resume un playbook para evaluar casos de uso según su tipo y umbral de precisión. |
+| [29:15](https://www.youtube.com/watch?v=y4xvZnl102w&t=1755s) | **Valor: ajustarse a las personas y la costura humano-IA** | Se muestran robots y un simulador de auto autónomo para ilustrar que el error suele aparecer en el traspaso entre humano e IA, y la regla de no prometer lo que la IA no puede cumplir. |
+| [32:23](https://www.youtube.com/watch?v=y4xvZnl102w&t=1943s) | **Intelligence augmentation frente a replacement** | Se define la intelligence augmentation como potenciar a las personas en lugar de reemplazarlas, y se menciona que la mayor parte del uso actual de LLMs es aumentativo. |
+| [34:28](https://www.youtube.com/watch?v=y4xvZnl102w&t=2068s) | **Resistencia laboral y diseño poco visible de la IA** | Se explica que los usuarios resisten la IA si perciben reemplazo, y que en medicina ayudó que la IA apareciera como un elemento secundario. |
+| [36:30](https://www.youtube.com/watch?v=y4xvZnl102w&t=2190s) | **Complementariedad humano + IA y sus límites** | Se presentan casos donde humano + IA supera a cada uno por separado, junto con ejemplos donde el rendimiento cae al seguir ciegamente la IA. |
+| [38:35](https://www.youtube.com/watch?v=y4xvZnl102w&t=2315s) | **Meta-análisis: pérdidas en decisiones y ganancias en contenido** | Un meta-análisis del MIT muestra que la complementariedad suele fallar en tareas de decisión (sharp) y funcionar mejor en generación de contenido (rough). |
+| [40:10](https://www.youtube.com/watch?v=y4xvZnl102w&t=2410s) | **Sobreconfianza y aversión al algoritmo** | Se describe cómo las personas primero confían de más en la IA (over-reliance) y luego desconfían de forma brusca tras un error (algorithm aversion). |
+| [42:15](https://www.youtube.com/watch?v=y4xvZnl102w&t=2535s) | **Síntesis de la charla y pasaje a Global Alumni** | Bernstein resume que la intelligence augmentation es la prueba para separar éxitos de fracasos y cede la palabra al equipo de Global Alumni. |
+| [43:46](https://www.youtube.com/watch?v=y4xvZnl102w&t=2626s) | **Presentación del curso AI-powered product innovation** | Se describen los objetivos, el formato de 6 semanas, el AI Tutor, el proyecto final y el certificado de Stanford Online. |
+| [47:24](https://www.youtube.com/watch?v=y4xvZnl102w&t=2844s) | **Q&A: cuánta expertise se necesita para supervisar la IA** | Bernstein responde que la expertise es prescindible solo por encima del umbral de precisión, y que aun así hay riesgo de sobreconfianza. |
+| [50:29](https://www.youtube.com/watch?v=y4xvZnl102w&t=3029s) | **Métricas de éxito: reemplazo frente a augmentation** | Se argumenta que las métricas de ahorro de tiempo son fáciles pero limitadas, y que conviene medir calidad y resultados de mercado en productos aumentativos. |
+| [52:33](https://www.youtube.com/watch?v=y4xvZnl102w&t=3153s) | **Tolerancia al riesgo en productos orientados al cliente** | Se explica que los errores de la IA suelen agruparse en clases, por lo que la decisión de riesgo es estratégica y depende de si el caso es crítico o de consumo. |
+| [55:39](https://www.youtube.com/watch?v=y4xvZnl102w&t=3339s) | **Wrappers sobre modelos fundacionales y riesgo de Sherlocking** | Se debate si construir interfaces sobre modelos de frontera tiene sentido, y se advierte que el ser absorbido por el proveedor del modelo es un riesgo real. |
+| [57:44](https://www.youtube.com/watch?v=y4xvZnl102w&t=3464s) | **Cierre de la sesión y datos del programa** | Se agradece a los participantes, se comparten links del curso y la posibilidad de agendar una llamada con asesores de Global Alumni. |

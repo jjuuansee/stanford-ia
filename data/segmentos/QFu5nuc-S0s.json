@@ -1,0 +1,144 @@
+{
+ "resumen": "La clase extiende el aprendizaje por refuerzo a MDPs con estados continuos. Compara la discretización con la aproximación de la función de valor mediante features y regresión lineal, y explica cómo construir un modelo o simulador del sistema, con o sin ruido. Cierra con el algoritmo fitted value iteration y cómo ejecutar la política en tiempo real.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "MDP con estados continuos",
+  "Discretización del espacio de estados",
+  "Maldición de la dimensionalidad",
+  "Aproximación lineal de la función de valor",
+  "Fitted value iteration",
+  "Modelo o simulador del MDP",
+  "Model-based RL vs model-free RL",
+  "Simulador determinista vs estocástico",
+  "Aprendizaje de la dinámica por regresión lineal",
+  "Features no lineales del estado",
+  "Selección de acciones con argmax en tiempo real",
+  "Model predictive control (MPC)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de MDPs, V* y value iteration",
+   "detalle": "Se recuerda la notación de MDP, la función de valor y la ecuación de Bellman, y cómo value iteration converge a V*.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Estados continuos y ejemplos de robótica",
+   "detalle": "Se introduce el problema de estados continuos con ejemplos de auto, helicóptero y péndulo invertido, y cómo elegir las variables de estado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 160,
+   "fin_s": 606
+  },
+  {
+   "inicio": "10:06",
+   "tema": "Discretización simple del espacio de estados",
+   "detalle": "Se presenta la discretización como forma directa de convertir un problema continuo en uno discreto, con una analogía a ajustar una función escalonada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 606,
+   "fin_s": 960
+  },
+  {
+   "inicio": "16:00",
+   "tema": "Maldición de la dimensionalidad",
+   "detalle": "Se muestra que con k valores por dimensión el número de estados crece como k^n, lo que limita la discretización en espacios de alta dimensión.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 960,
+   "fin_s": 1026
+  },
+  {
+   "inicio": "17:06",
+   "tema": "Pautas para cuándo usar discretización",
+   "detalle": "Se dan criterios prácticos según la dimensión del estado, sugiriendo discretización desigual para 4-6 dimensiones y evitarla desde 7-8.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1026,
+   "fin_s": 1224
+  },
+  {
+   "inicio": "20:24",
+   "tema": "Aproximación lineal de V* y analogía con regresión",
+   "detalle": "Se plantea aproximar V* como una combinación lineal de features del estado, comparando con la regresión lineal sobre features de una casa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1224,
+   "fin_s": 1382
+  },
+  {
+   "inicio": "23:02",
+   "tema": "Qué es un modelo o simulador del MDP",
+   "detalle": "Se define el simulador como función que toma estado y acción y devuelve el siguiente estado muestreado de la distribución de transición.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1382,
+   "fin_s": 1573
+  },
+  {
+   "inicio": "26:13",
+   "tema": "Modelos por física y por datos de vuelo",
+   "detalle": "Se describen dos formas de construir el modelo: usando un motor de física con las ecuaciones de Newton, o aprendiendo la dinámica con regresión lineal a partir de trayectorias de un piloto humano.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1573,
+   "fin_s": 2316
+  },
+  {
+   "inicio": "38:36",
+   "tema": "Simuladores estocásticos y model-based RL",
+   "detalle": "Se explica por qué conviene agregar ruido al simulador para que la política sea robusta, y se contrasta model-based RL con model-free RL en robótica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2316,
+   "fin_s": 2762
+  },
+  {
+   "inicio": "46:02",
+   "tema": "Elección de features para la función de valor",
+   "detalle": "Se proponen features no lineales del estado, como productos de variables, pensando en qué estados producen buen o mal retorno.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2762,
+   "fin_s": 2986
+  },
+  {
+   "inicio": "49:46",
+   "tema": "Algoritmo de fitted value iteration",
+   "detalle": "Se derivan los pasos del algoritmo: muestrear estados, estimar el lado derecho de Bellman con k muestras de S' y ajustar theta por regresión lineal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2986,
+   "fin_s": 3626
+  },
+  {
+   "inicio": "1:00:26",
+   "tema": "Muestras k, tamaño m y casos deterministas",
+   "detalle": "Se aclara que m es la cantidad de estados muestreados, distinto del número de vuelos del modelo, y que con simulador determinista alcanza con k igual a 1.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3626,
+   "fin_s": 4047
+  },
+  {
+   "inicio": "1:07:27",
+   "tema": "Uso de theta previo y regresores alternativos",
+   "detalle": "Se aclara que los valores de la iteración anterior se usan para construir los nuevos targets, y se propone reemplazar la regresión lineal por redes neuronales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4047,
+   "fin_s": 4251
+  },
+  {
+   "inicio": "1:10:51",
+   "tema": "Política en tiempo real con simulador sin ruido",
+   "detalle": "Se describe cómo elegir la acción en tiempo real quitando el ruido, simulando cada acción posible y aplicando argmax sobre la función de valor aprendida.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4251,
+   "fin_s": 4685
+  },
+  {
+   "inicio": "1:18:05",
+   "tema": "Acciones continuas, MPC y observaciones",
+   "detalle": "Se responde que para acciones continuas pueden usarse métodos de optimización en tiempo real como MPC, y que el estado se corrige con sensores después de cada acción.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4685,
+   "fin_s": 4815
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

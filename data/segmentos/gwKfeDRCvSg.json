@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase recupera el bound de generalización con raíz de n para redes de dos capas con ReLU y presenta una cota refinada que elimina ese factor, usando una medida de complejidad invariante a reescalados. Después conecta el resultado con max-margin, regularización L2, L1-SVM y kernels, y cierra con las herramientas de Rademacher (lema de Massart, clases finitas y Dudley chaining) necesarias para redes profundas.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Complejidad de Rademacher",
+  "Generalization bound con raíz de n",
+  "Medida de complejidad C(θ)",
+  "Invariancia de escala en ReLU",
+  "Path-norm",
+  "Margen máximo (max-margin)",
+  "Regularización L2 y cross-entropy",
+  "L1-SVM",
+  "Feature map universal y kernel trick",
+  "Lema de Talagrand",
+  "Lema de Massart",
+  "Dudley chaining"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del setup y del bound con raíz de n",
+   "detalle": "Se recuerda la red de dos capas con ReLU, el bound previo de Rademacher con √n y la idea de la invariancia de escala entre capas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 269
+  },
+  {
+   "inicio": "04:29",
+   "tema": "Enunciado del teorema y por qué mejora el bound anterior",
+   "detalle": "Se define C(θ) como suma de |w_j|·‖u_j‖, se enuncia la cota sin √n bajo ‖x_i‖ ≤ C y se compara con el bound previo usando Cauchy-Schwarz.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 269,
+   "fin_s": 528
+  },
+  {
+   "inicio": "08:48",
+   "tema": "Invariancia de escala y supuesto sobre los datos",
+   "detalle": "Se muestra que C(θ) no cambia al reescalar cada par de neuronas y se discute si el supuesto de norma acotada por punto es una limitación real.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 528,
+   "fin_s": 787
+  },
+  {
+   "inicio": "13:07",
+   "tema": "Cota que mejora al aumentar el número de neuronas",
+   "detalle": "Se argumenta que la clase H_m está anidada en m, por lo que la cota puede volverse más fuerte cuando m tiende a infinito.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 787,
+   "fin_s": 914
+  },
+  {
+   "inicio": "15:14",
+   "tema": "Path-norm y comentarios previos a la prueba",
+   "detalle": "Se relaciona C(θ) con la path-norm, que suma las normas de todos los caminos de entrada a salida, y se anticipa la idea de la demostración.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 914,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "Demostración: reescalado de U y lema de Talagrand",
+   "detalle": "Se reescalan los pesos para llevar la norma de w a la de U, se acota con desigualdad de Hölder y se quita la función de activación con el lema de Talagrand.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1042,
+   "fin_s": 1637
+  },
+  {
+   "inicio": "27:17",
+   "tema": "Programas de max-margin y cota en función del margen",
+   "detalle": "Se plantean dos programas equivalentes de maximización de margen con restricción de complejidad y se escribe la cota de generalización en términos del margen.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1637,
+   "fin_s": 2037
+  },
+  {
+   "inicio": "33:57",
+   "tema": "Por qué la cota no crece con más neuronas",
+   "detalle": "Se argumenta que el margen óptimo γ*_m es no decreciente en m, así que la cota puede mejorar con más neuronas, aunque sigue siendo solo una cota superior.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2037,
+   "fin_s": 2420
+  },
+  {
+   "inicio": "40:20",
+   "tema": "Lema 1: minimizar L2 equivale a minimizar C(θ)",
+   "detalle": "Se prueba que minimizar la norma L2 con margen mayor a 1 y minimizar C(θ) dan el mismo óptimo, rebalanceando los pesos sin cambiar la función.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2420,
+   "fin_s": 3102
+  },
+  {
+   "inicio": "51:42",
+   "tema": "Lema 2: cross-entropy con regularización débil",
+   "detalle": "Se enuncia, sin demostrar, que la regularización L2 con cross-entropy y λ chico converge a la solución de max-margin, y se discute por qué en la práctica λ no es tan chico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3102,
+   "fin_s": 3535
+  },
+  {
+   "inicio": "58:55",
+   "tema": "Neuronas como L1-SVM sobre un feature map universal",
+   "detalle": "Con infinitas neuronas y pesos normalizados, la red equivale a un L1-SVM con un feature map fijo que contiene todos los vectores unitarios.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3535,
+   "fin_s": 4020
+  },
+  {
+   "inicio": "1:07:00",
+   "tema": "Norma L1, kernel trick y preguntas de implementabilidad",
+   "detalle": "Se explica que la norma L1 hace que no aplique el kernel trick, por lo que la red hace algo que el kernel estándar no puede, aunque no se sabe si la optimización converge en la práctica.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4020,
+   "fin_s": 4343
+  },
+  {
+   "inicio": "1:12:23",
+   "tema": "Transición: herramientas para acotar redes profundas",
+   "detalle": "Se anuncia que la próxima parte necesita herramientas nuevas de Rademacher y que parte de ellas se verá en la siguiente clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4343,
+   "fin_s": 4438
+  },
+  {
+   "inicio": "1:13:58",
+   "tema": "Rademacher sobre outputs Q y lema de Massart",
+   "detalle": "Se reescribe la complejidad de Rademacher en función del conjunto Q de salidas sobre los datos fijos y se enuncia el lema de Massart, que es parte de la tarea.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4438,
+   "fin_s": 4892
+  },
+  {
+   "inicio": "1:21:32",
+   "tema": "Clase finita: cota con log|Q| y función generadora de momentos",
+   "detalle": "Se deriva la cota de Rademacher para conjuntos finitos con término √(2 log|Q|/n) y se sugiere usar la función generadora de momentos como pista.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4892,
+   "fin_s": 5090
+  },
+  {
+   "inicio": "1:24:50",
+   "tema": "Próximo paso: discretización de Q y Dudley chaining",
+   "detalle": "Se adelanta que para conjuntos infinitos se discretiza el espacio de outputs con cubrimientos y uniones, usando Dudley chaining para una discretización jerárquica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 5090,
+   "fin_s": 5231
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,217 @@
+{
+ "resumen": "La charla de Zico Kolter, en el seminario CS521 de seguridad en IA de Stanford, explica por qué las redes neuronales son vulnerables a ataques adversariales y qué significa verificar formalmente su robustez. Presenta cómo, mediante relajaciones, branch and bound y cómputo en GPU, los verificadores recientes son hasta mil veces más rápidos que los solvers genéricos, aunque todavía lejos de escalar a modelos modernos. Cierra cuestionando el costo de la robustez y proponiendo extender la verificación a otras propiedades y grafos de cómputo.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Búsqueda, planificación y lógica",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Ataques adversariales",
+  "Verificación formal de redes neuronales",
+  "Robustez a perturbaciones (norma L-infinito)",
+  "Activación ReLU",
+  "Programación lineal entera mixta (MILP)",
+  "Relajación convexa",
+  "Branch and bound",
+  "Paralelización en GPU por mini-batches",
+  "Reluplex",
+  "Trade-off entre robustez y precisión limpia",
+  "VNN-COMP",
+  "Alpha-beta-CROWN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción, autoría del trabajo y formato interactivo",
+   "detalle": "Zico Kolter agradece a su equipo, presenta la estructura de la charla y propone que el público interrumpa con preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Promesa y peligros del deep learning",
+   "detalle": "Se muestran ejemplos impresionantes como AlphaFold, PaLM y DALL-E 2, junto con las fallas conocidas de estos modelos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 102,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Ataques adversariales y amenaza de seguridad real",
+   "detalle": "Se muestran perturbaciones imperceptibles que cambian la clasificación, parches físicos contra detectores de objetos y data poisoning, y se argumenta que son una amenaza genuina.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 317,
+   "fin_s": 532
+  },
+  {
+   "inicio": "08:52",
+   "tema": "Planteo de la verificación formal de robustez",
+   "detalle": "Se propone la pregunta de qué haría falta para garantizar que pequeñas perturbaciones no cambien la salida del clasificador.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 532,
+   "fin_s": 625
+  },
+  {
+   "inicio": "10:25",
+   "tema": "Verificación como propiedad entrada-salida",
+   "detalle": "La región alcanzable de una bola de perturbaciones tras una red no lineal es un conjunto no convexo, y verificar consiste en certificar que queda de un solo lado de la frontera de decisión.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 625,
+   "fin_s": 777
+  },
+  {
+   "inicio": "12:57",
+   "tema": "Enfoques: optimización combinatoria frente a verificación incompleta",
+   "detalle": "Se distinguen la optimización combinatoria exacta, que es el foco de la charla, y la verificación incompleta basada en sobrerrelajaciones, que puede dar falsos positivos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 777,
+   "fin_s": 873
+  },
+  {
+   "inicio": "14:33",
+   "tema": "Elección del epsilon y limitaciones de la noción de perturbación",
+   "detalle": "Se discute que no hay una forma buena de elegir el máximo de perturbación permitido y que una bola Lp no captura todos los ataques reales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 873,
+   "fin_s": 969
+  },
+  {
+   "inicio": "16:09",
+   "tema": "Formulación matemática para redes con ReLU",
+   "detalle": "Se escribe el ataque adversarial como un problema de optimización sujeto a las restricciones lineales de cada capa y a la no linealidad ReLU.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 969,
+   "fin_s": 1219
+  },
+  {
+   "inicio": "20:19",
+   "tema": "Codificación de la red como MILP",
+   "detalle": "La no linealidad ReLU se representa con variables enteras indicadoras, lo que convierte la verificación en un programa lineal entero mixto resoluble con solvers estándar.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1219,
+   "fin_s": 1313
+  },
+  {
+   "inicio": "21:53",
+   "tema": "Límites de los solvers genéricos para verificación",
+   "detalle": "Gurobi y CPLEX no escalan más allá de redes muy pequeñas, porque ignoran la estructura que tienen las redes neuronales.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1313,
+   "fin_s": 1407
+  },
+  {
+   "inicio": "23:27",
+   "tema": "Avances de órdenes de magnitud en velocidad de verificación",
+   "detalle": "Se explica que, en los últimos años, Reluplex y otros métodos lograron mejoras de dos o tres órdenes de magnitud sobre los solvers tradicionales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1407,
+   "fin_s": 1501
+  },
+  {
+   "inicio": "25:01",
+   "tema": "Por qué estos métodos son más rápidos: estructura, GPU y paralelismo",
+   "detalle": "Las cotas de activaciones y las soluciones factibles primales y duales se calculan con pasadas forward y backward en PyTorch, aprovechando GPUs y mini-batches, y se aclara que el algoritmo está diseñado para ese hardware.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1501,
+   "fin_s": 1813
+  },
+  {
+   "inicio": "30:13",
+   "tema": "Resultados en VNN-COMP 2021 con alpha-beta-CROWN",
+   "detalle": "El solver del equipo ganó la competencia VNN-COMP 2021 al verificar más redes y ejemplos en menos tiempo que el resto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1813,
+   "fin_s": 1940
+  },
+  {
+   "inicio": "32:20",
+   "tema": "Relajación rápida compatible con GPU",
+   "detalle": "Se describe una relajación dual, más fuerte que la LP estándar, que se puede calcular con una sola pasada backward de la red.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1940,
+   "fin_s": 2220
+  },
+  {
+   "inicio": "37:00",
+   "tema": "Branch and bound en batches sobre el árbol de subproblemas",
+   "detalle": "Al dividir las ReLU inestables en casos positivos y negativos, cada subproblema tiene la misma estructura y puede resolverse en paralelo en un solo batch de PyTorch.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2220,
+   "fin_s": 2436
+  },
+  {
+   "inicio": "40:36",
+   "tema": "Diferencias con los solvers comerciales",
+   "detalle": "Los solvers comerciales usan cutting planes y simplex, lo que destruye la estructura que permite resolver con forward y backward passes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2436,
+   "fin_s": 2561
+  },
+  {
+   "inicio": "42:41",
+   "tema": "Resultados prácticos y brecha con modelos modernos",
+   "detalle": "Un gráfico muestra que el método es unas mil veces más rápido en una red de 500 mil parámetros, pero todavía no alcanza a modelos con miles de millones de parámetros.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2561,
+   "fin_s": 2720
+  },
+  {
+   "inicio": "45:20",
+   "tema": "Utilidad práctica de la robustez certificada",
+   "detalle": "Kolter sostiene que la robustez adversarial es un argumento de venta débil, porque certificarla es caro, tiene costo en precisión y cubre un modelo de amenaza estrecho.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2720,
+   "fin_s": 2967
+  },
+  {
+   "inicio": "49:27",
+   "tema": "Por qué la industria no prioriza la seguridad adversarial",
+   "detalle": "Se mencionan razones como que los ataques no parecen un problema práctico todavía, que el acceso a los modelos es limitado y que no se quiere sacrificar rendimiento.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2967,
+   "fin_s": 3090
+  },
+  {
+   "inicio": "51:30",
+   "tema": "Costo de la robustez en precisión y generalización",
+   "detalle": "Se discute la evidencia teórica de que robustez y precisión entran en conflicto, y que los modelos robustos pueden generalizar peor incluso con el mismo error de entrenamiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3090,
+   "fin_s": 3215
+  },
+  {
+   "inicio": "53:35",
+   "tema": "Analogía con la seguridad del software",
+   "detalle": "Kolter compara la situación con el software inseguro: en la IA ni siquiera se sabe en teoría cómo arreglar los agujeros de seguridad, y eso va a traer problemas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3215,
+   "fin_s": 3307
+  },
+  {
+   "inicio": "55:07",
+   "tema": "Verificar más allá de la robustez y grafos de cómputo",
+   "detalle": "Se propone verificar propiedades como corrección, estabilidad y cobertura, y se sostiene que lo verdaderamente nuevo son los métodos para grafos de cómputo estáticos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3307,
+   "fin_s": 3401
+  },
+  {
+   "inicio": "56:41",
+   "tema": "Direcciones futuras y workshop en ICML",
+   "detalle": "Se plantea aplicar estas técnicas a la verificación en machine learning y más allá, y se invita al workshop co-organizado en ICML con fecha de entrega a fines de mayo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3401,
+   "fin_s": 3492
+  },
+  {
+   "inicio": "58:12",
+   "tema": "Preguntas sobre arquitecturas con mejores garantías",
+   "detalle": "Ante una pregunta sobre rediseñar arquitecturas para facilitar la verificación, Kolter reconoce que probaron variantes sin lograr avances competitivos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3492,
+   "fin_s": 3622
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

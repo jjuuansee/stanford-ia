@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase 5 de CME295 sobre cómo alinear un LLM con preferencias humanas después del pre-training y el SFT. Se cubren la recolección de datos de preferencia, RLHF (reward model con Bradley-Terry y PPO), la alternativa best-of-N y DPO como método supervisado que evita el RL.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "preference tuning",
+  "pairwise preference data",
+  "RLHF",
+  "reward model",
+  "Bradley-Terry",
+  "PPO",
+  "KL divergence",
+  "reward hacking",
+  "advantage / value function",
+  "best-of-N",
+  "DPO",
+  "on-policy vs off-policy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística y recap de pre-training y SFT",
+   "detalle": "Aviso sobre el examen midterm y repaso de los dos primeros pasos de entrenamiento: pre-training y supervised fine-tuning con LoRA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 296
+  },
+  {
+   "inicio": "04:56",
+   "tema": "Por qué hace falta preference tuning",
+   "detalle": "Se introduce el tercer paso con un ejemplo del teddy bear y se explica por qué no alcanza con SFT: es más fácil comparar que escribir, hay sesgo en la distribución de prompts y SFT no da señal negativa.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 296,
+   "fin_s": 683
+  },
+  {
+   "inicio": "11:23",
+   "tema": "Recolección de datos de preferencia",
+   "detalle": "Se comparan los formatos pointwise, pairwise y listwise, y cómo generar pares con temperatura positiva, LLM as a judge, métricas o reescritura de respuestas malas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 683,
+   "fin_s": 1073
+  },
+  {
+   "inicio": "17:53",
+   "tema": "Conceptos básicos de RL aplicados a LLMs",
+   "detalle": "Se mapean agente, estado, acción, policy y reward al mundo de los LLMs, y se resuelven dudas sobre el costo y la señal esparsa del reward.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1073,
+   "fin_s": 1563
+  },
+  {
+   "inicio": "26:03",
+   "tema": "RLHF: visión general y reward model",
+   "detalle": "RLHF tiene dos etapas; se arma el reward model con la formulación de Bradley-Terry y se deriva la loss pairwise como negative log likelihood con sigmoide.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1563,
+   "fin_s": 2356
+  },
+  {
+   "inicio": "39:16",
+   "tema": "Arquitectura, dimensiones y dudas del reward model",
+   "detalle": "El reward model es pointwise aunque se entrene por pares; se discuten arquitecturas, RewardBench, dimensiones de preferencia, guidelines y normalización de scores.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2356,
+   "fin_s": 2771
+  },
+  {
+   "inicio": "46:11",
+   "tema": "Alinear el LLM y reward hacking",
+   "detalle": "Se usa el reward model congelado para tunear el LLM, y se explica por qué no alejarse de la base: olvido catastrófico, reward hacking e inestabilidad.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2771,
+   "fin_s": 3249
+  },
+  {
+   "inicio": "54:09",
+   "tema": "PPO, KL divergence y advantage",
+   "detalle": "Se presenta PPO, la KL divergence como medida entre distribuciones y la ventaja estimada con una value function entrenada junto con la policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3249,
+   "fin_s": 3838
+  },
+  {
+   "inicio": "1:03:58",
+   "tema": "Variantes PPO-Clip y KL penalty",
+   "detalle": "Se explica el clipping del ratio entre policy actual y anterior según el signo del advantage, y la variante con penalización KL contra el modelo de referencia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3838,
+   "fin_s": 4449
+  },
+  {
+   "inicio": "1:14:09",
+   "tema": "Desafíos del RL y on-policy training",
+   "detalle": "PPO exige cuatro modelos y muchos hiperparámetros; se mencionan GRPO, inestabilidad, exploración y la diferencia entre entrenamiento on-policy y off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4449,
+   "fin_s": 4983
+  },
+  {
+   "inicio": "1:23:03",
+   "tema": "Best-of-N como alternativa sin RL",
+   "detalle": "Se generan N completions, se puntúan con el reward model y se devuelve la mejor, a costa de más costo y latencia en inferencia.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4983,
+   "fin_s": 5409
+  },
+  {
+   "inicio": "1:30:09",
+   "tema": "DPO: motivación y derivación",
+   "detalle": "Se parte de las quejas sobre RL y se deriva la loss de DPO desde el objetivo de PPO, la política óptima y Bradley-Terry, eliminando el reward explícito.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5409,
+   "fin_s": 5954
+  },
+  {
+   "inicio": "1:39:14",
+   "tema": "DPO vs RLHF y ejemplo final",
+   "detalle": "Se comparan ambos métodos (dos modelos vs cuatro, pero PPO rinde mejor), se retoma el ejemplo del teddy bear en la lavadora y se discute qué método usar en la práctica.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5954,
+   "fin_s": 6462
+  }
+ ],
+ "modelo": "sonnet"
+}

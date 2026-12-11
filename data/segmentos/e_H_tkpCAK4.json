@@ -1,0 +1,122 @@
+{
+ "resumen": "Shrimai (Mistral AI, ex NVIDIA) presenta en CS25 cómo construir LLMs con 'datos, arquitectura, algoritmos y colaboración' como receta. Se enfoca en dos trabajos: pre-training en dos fases con mezcla de datos optimizada y 'front-loading reasoning' (meter razonamiento ya en el preentrenamiento), y RLP, que usa reinforcement learning con recompensa de information gain como objetivo de preentrenamiento. Cierra con preguntas del público sobre GRPO, RLHF, sesgos y la elección de tokens.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento",
+  "Aprendizaje por refuerzo y control",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "pre-training en dos fases",
+  "mezcla de datos (data mixture)",
+  "calidad de datos y clasificadores",
+  "epoch estimation",
+  "curriculum de datos",
+  "front-loading reasoning",
+  "RLP (reinforcement learning as pre-training objective)",
+  "recompensa de information gain",
+  "thought policy y no-think baseline",
+  "GRPO",
+  "RLHF y reward hacking",
+  "comparación token-matched vs FLOP-matched"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la oradora y receta de SOTA LLM",
+   "detalle": "Se presenta a Shrimai y se plantea la receta de cuatro componentes para construir un LLM de punta: datos, arquitectura, algoritmos y colaboración entre equipos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Datasets sintéticos de NVIDIA (Nemotron)",
+   "detalle": "Repaso de datasets desarrollados en NVIDIA como MIND, Nemotron-CC-Math, Prismatic Synthesis y Nemotron-CrossThink, liberados en Hugging Face.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 127,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Analogía de los cuatro alumnos: curriculum y razonamiento",
+   "detalle": "Mediante cuatro 'alumnos' con los mismos datos se compara el efecto de curriculum, front-loading de razonamiento y aprendizaje activo mediante pensamiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 220,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Escalado de datos y mezcla óptima en dos fases",
+   "detalle": "Se analiza el crecimiento del consumo de tokens hacia 2030, y se explica cómo estimar calidad y epochs para armar una mezcla óptima con fase 1 de diversidad y fase 2 de alta calidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 377,
+   "fin_s": 736
+  },
+  {
+   "inicio": "12:16",
+   "tema": "Front-loading reasoning en pre-training",
+   "detalle": "Se propone meter datos de razonamiento ya en el preentrenamiento en lugar de agregarlo en SFT y RL, con estudios sobre diversidad, calidad y cantidad de esos datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 736,
+   "fin_s": 1305
+  },
+  {
+   "inicio": "21:45",
+   "tema": "Preguntas sobre calidad, epochs y dominios",
+   "detalle": "El público pregunta cómo se clasifica la calidad de los datos, cómo se estiman los epochs, si el razonamiento es independiente del dominio y si conviene calidad antes que diversidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1305,
+   "fin_s": 1686
+  },
+  {
+   "inicio": "28:06",
+   "tema": "Motivación de RLP: aprender haciendo",
+   "detalle": "Se usa la analogía de Leo y Bolt para justificar que el modelo debe razonar sus propios pensamientos y no solo observar texto.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1686,
+   "fin_s": 1783
+  },
+  {
+   "inicio": "29:43",
+   "tema": "Pipeline de RLP y recompensa por information gain",
+   "detalle": "Se explica cómo el thought policy genera pensamientos, se compara contra un no-think baseline con EMA y se calcula una recompensa densa basada en log p_theta − log p_phi.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1783,
+   "fin_s": 2205
+  },
+  {
+   "inicio": "36:45",
+   "tema": "Resultados de RLP en Qwen y Nemotron",
+   "detalle": "Se muestran ganancias de RLP frente a continuar el preentrenamiento con los mismos tokens y en condiciones FLOP-matched, incluyendo un checkpoint intermedio de Nemotron 12B.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2205,
+   "fin_s": 2555
+  },
+  {
+   "inicio": "42:35",
+   "tema": "RLP frente a trabajos relacionados (RPT, RLPT)",
+   "detalle": "Comparación cualitativa y cuantitativa con RPT y RLPT en cuanto a fuente de recompensa, granularidad y emergencia del razonamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2555,
+   "fin_s": 2717
+  },
+  {
+   "inicio": "45:17",
+   "tema": "Conclusiones: dos fases, front-loading y RLP",
+   "detalle": "Se resumen las ablaciones, las ventajas relativas de los cuatro alumnos y los takeaways de la charla.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2717,
+   "fin_s": 2942
+  },
+  {
+   "inicio": "49:02",
+   "tema": "Preguntas y respuestas finales",
+   "detalle": "Preguntas sobre la relación de RLP con GRPO, extensión a visión-lenguaje, RLHF y alucinaciones, clasificación de calidad con FineWeb-Edu y selección aleatoria de tokens.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2942,
+   "fin_s": 3477
+  }
+ ],
+ "modelo": "haiku"
+}

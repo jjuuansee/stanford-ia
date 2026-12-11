@@ -1,0 +1,79 @@
+{
+ "resumen": "La clase explica cómo extender el modus ponens a la lógica de primer orden cuando la base de conocimiento solo tiene Horn clauses. Muestra por qué la versión proposicional no alcanza y presenta substitution y unification como herramientas para hacerlo funcionar. Cierra con la complejidad, la completitud y la semi-decidibilidad del método, y anticipa la resolución.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Modus ponens en primer orden",
+  "Horn clauses",
+  "Cláusulas definidas",
+  "Cuantificadores universales",
+  "Propositionalization",
+  "Substitution",
+  "Unification",
+  "Unificador más general",
+  "Términos (constantes, variables, funciones)",
+  "Forward inference",
+  "Completitud",
+  "Semi-decidibilidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: inference rules y modus ponens en primer orden",
+   "detalle": "Se presenta el objetivo de la clase, que es llevar modus ponens a lógica de primer orden restringida a Horn clauses, y el rol de las reglas de inferencia como manipulación sintáctica.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Cláusulas definidas en lógica de primer orden",
+   "detalle": "Se extiende la idea de cláusula definida proposicional a primer orden con variables y cuantificadores, y se muestra cómo propositionalizar un ejemplo con valores concretos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 67,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Por qué el modus ponens ingenuo no funciona",
+   "detalle": "Se muestra con un ejemplo de P de alice y P de x que la regla directa no puede aplicarse porque las reglas de inferencia solo emparejan símbolos y no conocen el significado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 220,
+   "fin_s": 313
+  },
+  {
+   "inicio": "05:13",
+   "tema": "Substitution y unification",
+   "detalle": "Se definen la substitution de variables por términos y la unification, que devuelve el unificador más general o fail, con varios ejemplos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 313,
+   "fin_s": 564
+  },
+  {
+   "inicio": "09:24",
+   "tema": "Modus ponens generalizado con unificación",
+   "detalle": "Se reformula modus ponens usando unificación de los premisas con las instancias y se aplica un ejemplo de alice, cs221 y mdp para derivar alice knows mdp.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 564,
+   "fin_s": 719
+  },
+  {
+   "inicio": "11:59",
+   "tema": "Complejidad de modus ponens con funciones",
+   "detalle": "Sin funciones, la cantidad de átomos generados está acotada por constantes elevadas a la aridad, pero con funciones como sum el número de fórmulas se vuelve infinito.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 719,
+   "fin_s": 845
+  },
+  {
+   "inicio": "14:05",
+   "tema": "Completitud y semi-decidibilidad de la inferencia",
+   "detalle": "Se explica que modus ponens es completo para Horn clauses de primer orden y semi-decidible: si la base entails f se llega en tiempo finito, pero no hay garantía de terminar si no lo hace, y se anticipa la resolución en el próximo módulo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 845,
+   "fin_s": 968
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

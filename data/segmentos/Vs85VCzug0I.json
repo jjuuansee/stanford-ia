@@ -1,0 +1,170 @@
+{
+ "resumen": "La clase repasa los métodos de pre-entrenamiento no supervisado basados en reconstrucción, en contraste con el contrastive learning visto antes. Explica autoencoders, masked autoencoders (BERT y MAE para imágenes), la arquitectura transformer y cómo hacer fine-tuning con LoRA, y cierra con los modelos autorregresivos como caso particular de los masked autoencoders.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Contrastive learning (triplet loss y NT-Xent)",
+  "Autoencoders y bottleneck",
+  "Masked autoencoders (MAE)",
+  "Masked language modeling (BERT)",
+  "Self-attention (queries, keys y values)",
+  "Multi-head attention",
+  "Positional embeddings",
+  "Token CLS",
+  "LoRA (Low-Rank Adaptation)",
+  "Modelos autorregresivos",
+  "Máscara causal y teacher forcing",
+  "Flamingo (modelo multimodal autorregresivo)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del setup no supervisado y contrastive learning",
+   "detalle": "Se recuerda el flujo de pre-entrenamiento y fine-tuning, y cómo el contrastive learning usa pares positivos y negativos con la pérdida NT-Xent.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Autoencoders: reconstruir la entrada como representación",
+   "detalle": "La idea es que una buena representación sirve para reconstruir el input, entrenando encoder y decoder de punta a punta con una función de distancia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 253,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Cuellos de botella y limitaciones de los autoencoders",
+   "detalle": "Sin restricciones el modelo puede aprender la identidad, así que se agrega un bottleneck, pero este suele producir representaciones que memorizan en vez de capturar conceptos reutilizables.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 412,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Preguntas sobre memorización y motivación de MAE",
+   "detalle": "Se discuten los riesgos de privacidad de los representations memorizados y por qué conviene hacer la tarea más difícil en vez de diseñar bottlenecks perfectos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 668,
+   "fin_s": 955
+  },
+  {
+   "inicio": "15:55",
+   "tema": "Receta general de masked autoencoders",
+   "detalle": "Se parte la entrada en una parte enmascarada y otra objetivo, el modelo predice la parte oculta y el diseño depende de la función de enmascarado, el modelo y la distancia.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 955,
+   "fin_s": 1078
+  },
+  {
+   "inicio": "17:58",
+   "tema": "BERT: masked language modeling y cálculo de la pérdida",
+   "detalle": "BERT predice palabras enmascaradas con un transformer y la pérdida es la cross entropy solo sobre las posiciones ocultas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1078,
+   "fin_s": 1235
+  },
+  {
+   "inicio": "20:35",
+   "tema": "Estrategia de enmascarado de BERT y tokens aleatorios",
+   "detalle": "Se explica el 15% de tokens elegidos con 80% mask y 20% palabras aleatorias, y por qué esto mejora la representación en fine-tuning.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1235,
+   "fin_s": 1683
+  },
+  {
+   "inicio": "28:03",
+   "tema": "Masked autoencoders para imágenes y comparación con contrastive",
+   "detalle": "Se enmascara el 75% de los parches de la imagen, se codifican solo los visibles y se compara con MoCo: el contrastive rinde mejor con el modelo congelado, pero MAE hace mejor fine-tuning.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1683,
+   "fin_s": 1904
+  },
+  {
+   "inicio": "31:44",
+   "tema": "Preguntas sobre contrastive vs. masked y motivación de transformers",
+   "detalle": "Se razona que el objetivo contrastivo se parece a clasificación, y se introduce el transformer como arquitectura general que sirve para cualquier modalidad.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1904,
+   "fin_s": 2092
+  },
+  {
+   "inicio": "34:52",
+   "tema": "Transformers: tokenización, embeddings y posiciones",
+   "detalle": "Los datos se convierten en secuencias de embeddings, se agrega el token CLS y los positional embeddings, porque sin ellos el modelo sería invariante a la permutación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2092,
+   "fin_s": 2436
+  },
+  {
+   "inicio": "40:36",
+   "tema": "Bloque del transformer: normalización y self-attention",
+   "detalle": "Se describe un bloque con normalización por token y self-attention, donde la matriz T por T pondera las interacciones entre posiciones con softmax sobre productos Q y K.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2436,
+   "fin_s": 2718
+  },
+  {
+   "inicio": "45:18",
+   "tema": "Multi-head attention, MLP y detalles de implementación",
+   "detalle": "Se explica que varias cabezas capturan sentidos distintos, que el MLP se aplica por posición con pesos compartidos y que la normalización suele ir después de la conexión residual.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2718,
+   "fin_s": 3027
+  },
+  {
+   "inicio": "50:27",
+   "tema": "Fine-tuning y el uso del token CLS",
+   "detalle": "Se describe cómo tomar la representación del CLS para entrenar un head nuevo y las opciones de congelar, fine-tunear todo o agregar parámetros nuevos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3027,
+   "fin_s": 3185
+  },
+  {
+   "inicio": "53:05",
+   "tema": "LoRA: fine-tuning de bajo rango",
+   "detalle": "LoRA suma a los pesos congelados un producto de matrices de rango bajo, lo que preserva el conocimiento original y reduce muchísimo los parámetros a guardar, y se compara con in-context learning en few-shot.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3185,
+   "fin_s": 3744
+  },
+  {
+   "inicio": "62:24",
+   "tema": "Modelos autorregresivos: predicción del siguiente token",
+   "detalle": "Se plantea predecir cada token a partir de su prefijo, lo que evita elegir una estrategia de enmascarado y usa todos los tokens como target.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3744,
+   "fin_s": 3994
+  },
+  {
+   "inicio": "66:34",
+   "tema": "Caché de representaciones, máscara causal y teacher forcing",
+   "detalle": "La máscara causal permite reutilizar representaciones de prefijos para entrenar de forma eficiente, y en entrenamiento se usa teacher forcing, mientras al muestrear los errores se propagan.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3994,
+   "fin_s": 4339
+  },
+  {
+   "inicio": "72:19",
+   "tema": "Modelos autorregresivos en la práctica y Flamingo",
+   "detalle": "Se repasan familias como GPT, OPT y Megatron, y Flamingo combina un LM preentrenado con un extractor de visión para hacer few-shot multimodal.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4339,
+   "fin_s": 4495
+  },
+  {
+   "inicio": "74:55",
+   "tema": "Cierre: MAE como caso especial y trade-offs",
+   "detalle": "Se resume que el autorregresivo es un masked autoencoder con un mask particular, y que los contrastive dan mejores representaciones congeladas mientras los masked sirven mejor si se va a fine-tunear.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4495,
+   "fin_s": 4594
+  }
+ ],
+ "modelo": "haiku"
+}

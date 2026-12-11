@@ -1,0 +1,169 @@
+{
+ "resumen": "Clase de CS330 sobre meta-learning bayesiano: se motiva por qué hace falta razonar sobre incertidumbre en los parámetros de cada tarea y no solo en las predicciones. Después se repasan familias de algoritmos (black box, optimization-based con MAML, ensembles y muestreo tipo Hamiltonian Monte Carlo) y cómo evaluarlos más allá de la accuracy.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Meta-learning bayesiano",
+  "Incertidumbre aleatoria vs epistémica",
+  "Calibración y reliability diagrams",
+  "Inferencia variacional amortizada",
+  "Reparameterization trick",
+  "ELBO y KL divergence",
+  "MAML como inferencia MAP",
+  "Ensembles de MAML",
+  "Stein Variational Gradient Descent",
+  "Muestreo tipo Hamiltonian Monte Carlo",
+  "Coverage de modos en evaluación",
+  "Active learning con incertidumbre"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos y repaso de las propiedades del inner loop",
+   "detalle": "Se presentan los objetivos de la clase y se recuerdan la expresividad y la consistencia estadística que se pedían a los algoritmos de meta-learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Incertidumbre, tareas compartidas y memorización",
+   "detalle": "Se motiva la necesidad de razonar sobre ambigüedad y se repasa cómo la dependencia latente theta reduce la entropía de phi, con el caso degenerado de memorización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 161,
+   "fin_s": 420
+  },
+  {
+   "inicio": "07:00",
+   "tema": "Límites de los métodos deterministas y ambigüedad en few-shot",
+   "detalle": "Se explica que los métodos que dan un único parámetro por tarea no representan hipótesis múltiples, algo clave en seguridad, active learning y exploración.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 420,
+   "fin_s": 517
+  },
+  {
+   "inicio": "08:37",
+   "tema": "Distribuciones sobre y_test y sus limitaciones",
+   "detalle": "Se analiza qué distribuciones sobre la etiqueta de test se pueden parametrizar (Gaussianas, categóricas, mixturas) y por qué no se puede razonar sobre la incertidumbre de la función.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 517,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "Calibración de redes y tipos de incertidumbre",
+   "detalle": "Se muestra que las redes entrenadas con máxima verosimilitud están mal calibradas, se introduce el reliability diagram y se distingue incertidumbre de datos de incertidumbre del modelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 703,
+   "fin_s": 1051
+  },
+  {
+   "inicio": "17:31",
+   "tema": "Ensembles, redes bayesianas y el problema de phi sin ground truth",
+   "detalle": "Se presentan ensembles, redes neuronales bayesianas con medias y varianzas por peso, y se explica por qué no se puede aplicar máxima verosimilitud directamente sobre phi.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1051,
+   "fin_s": 1304
+  },
+  {
+   "inicio": "21:44",
+   "tema": "Repaso de VAE, ELBO y reparameterization trick",
+   "detalle": "Se resumen los modelos de variables latentes, la cota inferior del log-likelihood y el reparameterization trick, y se mencionan flows, EBMs y GANs como alternativas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1304,
+   "fin_s": 1531
+  },
+  {
+   "inicio": "25:31",
+   "tema": "Meta-learning como inferencia variacional sobre phi",
+   "detalle": "Se traduce el ELBO a meta-learning tratando cada dataset como dato y phi_i como latente, con q condicionado en el training set y los meta-parámetros en q y en el prior.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1531,
+   "fin_s": 2203
+  },
+  {
+   "inicio": "36:43",
+   "tema": "Black box bayesiano: ventajas y restricción gaussiana",
+   "detalle": "Se describe el beneficio de obtener una distribución sobre funciones y el costo de quedar limitado a distribuciones gaussianas sobre phi, aunque una red profunda pueda generar formas complejas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2203,
+   "fin_s": 2328
+  },
+  {
+   "inicio": "38:48",
+   "tema": "MAML como inferencia MAP y early stopping como prior",
+   "detalle": "Se interpreta MAML como una aproximación MAP con prior gaussiano centrado en la inicialización, y se explica que esto no permite muestrear la distribución de tareas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2328,
+   "fin_s": 2683
+  },
+  {
+   "inicio": "44:43",
+   "tema": "Gradient descent dentro del inference network",
+   "detalle": "Se propone usar SGD sobre mu y sigma como red de inferencia, con meta-parámetros que son el punto de partida, y se analizan sus ventajas en tareas fuera de distribución.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2683,
+   "fin_s": 3096
+  },
+  {
+   "inicio": "51:36",
+   "tema": "Ensembles de MAML y Stein Variational Gradient Descent",
+   "detalle": "Se describe un ensemble de MAMLs con un término de repulsión tipo SVGD para diversificar las partículas, y se discuten kernels y costos de mantener varias copias.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3096,
+   "fin_s": 3614
+  },
+  {
+   "inicio": "1:00:14",
+   "tema": "Muestreo tipo Hamiltonian Monte Carlo con ruido y gradient descent",
+   "detalle": "Se propone aprender un prior sobre los meta-parámetros tal que sumar ruido y correr gradient descent caiga en distintos modos de la posterior, con una sola instancia de modelo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3614,
+   "fin_s": 4228
+  },
+  {
+   "inicio": "1:10:28",
+   "tema": "Resumen comparativo de los métodos bayesianos",
+   "detalle": "Se comparan V0, el black box con VI, los tres enfoques optimization-based y sus compromisos entre expresividad, costo de memoria y complejidad de entrenamiento.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4228,
+   "fin_s": 4292
+  },
+  {
+   "inicio": "1:11:32",
+   "tema": "Por qué los benchmarks estándar no alcanzan",
+   "detalle": "Se explica que MiniImagenet y Omniglot sirven como chequeo pero no miden calibración ni ambigüedad real, por lo que hacen falta métricas y problemas más exigentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4292,
+   "fin_s": 4449
+  },
+  {
+   "inicio": "1:14:09",
+   "tema": "Visualizaciones, generación y coverage de modos",
+   "detalle": "Se muestran regresiones sinusoidales, clasificación con fronteras circulares, generación de viewpoints y métricas de coverage combinadas con accuracy y log-likelihood.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4449,
+   "fin_s": 4698
+  },
+  {
+   "inicio": "1:18:18",
+   "tema": "Active learning y reliability diagrams",
+   "detalle": "Se evalúa qué tan rápido baja el error al consultar puntos adicionales, comparando métodos bayesianos con selección aleatoria y con mala incertidumbre.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4698,
+   "fin_s": 4759
+  },
+  {
+   "inicio": "1:19:19",
+   "tema": "Cierre, próximas clases y tarea 3",
+   "detalle": "Se anuncian los temas siguientes (domain adaptation, lifelong learning y guest lectures), la pausa de Thanksgiving y la fecha de entrega de la tarea 3.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4759,
+   "fin_s": 4805
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Raphael Townshend (en reemplazo de Andrew Ng) sobre decision trees y métodos de ensemble. Explica cómo se construyen los árboles por particionado recursivo y qué criterios de pérdida usar para los splits, incluyendo regresión, variables categóricas y regularización por poda. Luego presenta por qué ensamblar modelos reduce la varianza, y cubre bagging, random forests y boosting (AdaBoost).",
+ "temas": [
+  "Fundamentos de ML",
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "decision trees",
+  "particionado recursivo greedy",
+  "misclassification loss",
+  "cross-entropy loss",
+  "Gini",
+  "árboles de regresión",
+  "poda (pruning) con validación",
+  "varianza vs. sesgo",
+  "bagging y bootstrap",
+  "random forests",
+  "boosting y AdaBoost",
+  "decision stumps"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y ejemplo del clasificador de esquí",
+   "detalle": "Se presenta el temario (árboles, ensembles, bagging, random forests y boosting) y se motiva el árbol con un clasificador que decide si se puede esquiar según mes y latitud.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Particionado recursivo y criterio de split",
+   "detalle": "Se define el split como una función de feature y umbral, y el árbol como un proceso top-down y greedy que va partiendo el espacio de entrada.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 197,
+   "fin_s": 487
+  },
+  {
+   "inicio": "08:07",
+   "tema": "Pérdida por clasificación errónea y ganancia del split",
+   "detalle": "Se define la pérdida de una región como 1 menos la proporción de la clase mayoritaria y se plantea elegir el split que más reduzca la pérdida ponderada de los hijos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 487,
+   "fin_s": 770
+  },
+  {
+   "inicio": "12:50",
+   "tema": "Por qué misclassification loss es insensible",
+   "detalle": "Con un ejemplo de 900 positivos y 100 negativos se muestra que dos splits claramente distintos dan la misma pérdida, lo que motiva usar otra métrica.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 770,
+   "fin_s": 951
+  },
+  {
+   "inicio": "15:51",
+   "tema": "Cross-entropy y la intuición de teoría de la información",
+   "detalle": "Se define la cross-entropy loss como suma de p log p, interpretada como la cantidad de bits necesarios para comunicar la clase, y se responden dudas sobre la base del logaritmo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 951,
+   "fin_s": 1335
+  },
+  {
+   "inicio": "22:15",
+   "tema": "Interpretación geométrica de las pérdidas y concavidad",
+   "detalle": "Se muestra gráficamente que la cross-entropy es estrictamente cóncava, por lo que cualquier split con cambio de proporciones gana información, mientras la misclassification es lineal por tramos; también se menciona Gini.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1335,
+   "fin_s": 1817
+  },
+  {
+   "inicio": "30:17",
+   "tema": "Árboles de regresión y predicción por la media",
+   "detalle": "Se extiende el árbol a regresión, prediciendo en cada hoja la media de los valores y usando squared loss como criterio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1817,
+   "fin_s": 2115
+  },
+  {
+   "inicio": "35:15",
+   "tema": "Variables categóricas y costo de los splits",
+   "detalle": "Se explica cómo los árboles manejan variables categóricas considerando subconjuntos de categorías, con un costo de 2^q splits que se vuelve intratable salvo casos especiales como la clasificación binaria.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2115,
+   "fin_s": 2275
+  },
+  {
+   "inicio": "37:55",
+   "tema": "Regularización: heurísticas y poda con validación",
+   "detalle": "Se presentan heurísticas como tamaño mínimo de hoja y profundidad máxima, y se argumenta que cortar por mínima reducción de pérdida es riesgoso, por lo que conviene crecer el árbol completo y podarlo usando un conjunto de validación.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2275,
+   "fin_s": 2556
+  },
+  {
+   "inicio": "42:36",
+   "tema": "Complejidad en tiempo de entrenamiento y test",
+   "detalle": "Se analiza que el costo de inferencia es O(d) y el de entrenamiento O(nfd), con d típicamente menor a log n, lo que hace al método bastante rápido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2556,
+   "fin_s": 2863
+  },
+  {
+   "inicio": "47:43",
+   "tema": "Limitaciones de los árboles y resumen de ventajas",
+   "detalle": "Se muestra que los árboles no capturan bien estructuras aditivas (como una frontera diagonal) y se resumen pros (interpretables, rápidos, manejan categóricas) y contras (alta varianza, overfitting, baja precisión).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2863,
+   "fin_s": 3069
+  },
+  {
+   "inicio": "51:09",
+   "tema": "Por qué ensamblar: varianza de promedios y decorrelación",
+   "detalle": "Se deriva que la varianza de la media de variables i.i.d. baja como sigma²/N y que con correlación rho la reducción está limitada, por lo que conviene tener muchos modelos poco correlacionados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3069,
+   "fin_s": 3550
+  },
+  {
+   "inicio": "59:10",
+   "tema": "Bagging: bootstrap y agregación de modelos",
+   "detalle": "Se explica el bootstrap como muestreo con reemplazo desde el conjunto de entrenamiento y cómo bagging entrena un modelo por muestra y promedia sus predicciones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3550,
+   "fin_s": 3928
+  },
+  {
+   "inicio": "1:05:28",
+   "tema": "Análisis bias-varianza del bagging",
+   "detalle": "Se muestra que bagging reduce la varianza al decorrelar los modelos, con un leve aumento del sesgo por el submuestreo, y que agregar más bootstraps no produce overfitting.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3928,
+   "fin_s": 4283
+  },
+  {
+   "inicio": "1:11:23",
+   "tema": "Random forests: bagging de árboles con features aleatorias",
+   "detalle": "Se combina bagging con árboles y se agrega aleatoriedad en cada split al considerar solo una fracción de los features, para decorrelar aún más los árboles.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4283,
+   "fin_s": 4506
+  },
+  {
+   "inicio": "1:15:06",
+   "tema": "Boosting, reponderación de ejemplos y AdaBoost",
+   "detalle": "Se explica boosting como reducción de sesgo con decision stumps que se entrenan secuencialmente reponderando los errores, combinados con pesos alpha; se mencionan AdaBoost, XGBoost y gradient boosting como variantes, y se cierra la clase.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4506,
+   "fin_s": 4841
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

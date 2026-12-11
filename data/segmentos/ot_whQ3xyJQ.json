@@ -1,0 +1,226 @@
+{
+ "resumen": "Charla de Stanford sobre cómo combinar métodos formales y control clásico con machine learning para construir autonomía segura. Propone dos enfoques complementarios: diseñar políticas con restricciones duras que se cumplan durante el aprendizaje (usando control barrier functions y lógica temporal) y generar evidencia de fallas mediante testing probabilístico y adaptativo.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Restricciones duras (hard constraints)",
+  "Control barrier functions (CBF)",
+  "Función de valor de restricción",
+  "Graph CBF para sistemas multiagente",
+  "Lógica temporal",
+  "Descomposición de valor en grafo",
+  "Dualidad de Lagrange vs. penalizaciones",
+  "Parámetros exógenos vs. de diseño",
+  "Testing como muestreo desde una posterior (MCMC)",
+  "Active inference y función de adquisición",
+  "Niveles de falla (distribucional, contextual, retrospectiva)",
+  "Sim-to-real"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: métodos rigurosos vs. aprendizaje automático",
+   "detalle": "Se presenta el objetivo del laboratorio de unir métodos rigurosos con machine learning y las ventajas y limitaciones de los enfoques clásicos frente a los basados en datos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Garantías, modelos, escalabilidad y razonamiento",
+   "detalle": "Se comparan las garantías formales de los métodos clásicos con la naturaleza empírica del aprendizaje por datos, y se plantea la brecha entre seguridad y escalabilidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 136,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Dos caminos: diseño por construcción y testing",
+   "detalle": "Se presentan los dos enfoques complementarios de la charla: garantizar seguridad por diseño y entender cuándo y dónde falla el sistema mediante testing.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 290,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Seguridad por diseño: restricciones duras y control óptimo",
+   "detalle": "Se formula el problema como control óptimo con restricciones y se propone imponer las restricciones de seguridad como duras durante el aprendizaje, en lugar de penalizarlas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 412,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Ejemplo: entrega en depósito con drones y robots terrestres",
+   "detalle": "Se describe un caso de logística donde drones y robots cuadrúpedos deben coordinarse para entregar paquetes respetando zonas prohibidas, límites de movimiento y colisiones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 503,
+   "fin_s": 659
+  },
+  {
+   "inicio": "10:59",
+   "tema": "Restricciones duras frente a penalizaciones en RL",
+   "detalle": "Se explican los dos problemas a resolver (imponer restricciones y manejar objetivos complejos) y por qué penalizar la seguridad con dualidad de Lagrange genera conflictos y tuning difícil.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 659,
+   "fin_s": 878
+  },
+  {
+   "inicio": "14:38",
+   "tema": "Función de valor de restricción y control barrier functions",
+   "detalle": "Se define la función de valor de restricción como una CBF probada teóricamente, con su versión en grafo para sistemas multiagente parcialmente observables que permite garantizar seguridad de forma descentralizada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 878,
+   "fin_s": 1063
+  },
+  {
+   "inicio": "17:43",
+   "tema": "Experimentos con drones, escalado y cierre del diseño seguro",
+   "detalle": "Se muestran resultados con drones que transportan cargas, escalado a miles de agentes, aviones F-16 de alta fidelidad y transferencia de simulación a hardware, y se resume la primera parte.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1063,
+   "fin_s": 1312
+  },
+  {
+   "inicio": "21:52",
+   "tema": "Objetivos complejos con lógica temporal y traducción con LLMs",
+   "detalle": "Se introduce la lógica temporal para describir misiones con recurrencia, orden y restricciones, y se explica que los LLM pueden traducir especificaciones en lenguaje natural a esa lógica.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1312,
+   "fin_s": 1497
+  },
+  {
+   "inicio": "24:57",
+   "tema": "Descomposición de la especificación en un grafo de valores",
+   "detalle": "Se describe cómo descomponer fórmulas de lógica temporal en subtareas atómicas tipo reach-avoid y recurrencia, cuyos valores se aprenden en paralelo y garantizan el cumplimiento de la misión.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1497,
+   "fin_s": 1624
+  },
+  {
+   "inicio": "27:04",
+   "tema": "Ejemplos: arreo de ovejas y entrega en depósito",
+   "detalle": "Se muestran experimentos de arreo con perros robóticos y drones que deben llevar las ovejas al corral, y de entrega con drones que recogen paquetes, con resultados robustos a cambios de configuración.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1624,
+   "fin_s": 1717
+  },
+  {
+   "inicio": "28:37",
+   "tema": "Conducción autónoma con reglas de tránsito formalizadas",
+   "detalle": "Se plantea que las reglas de tránsito pueden escribirse en lógica temporal y usarse como restricciones duras para entrenar agentes que respetan señales, stop y cruces, y se adaptan a situaciones no vistas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1717,
+   "fin_s": 1842
+  },
+  {
+   "inicio": "30:42",
+   "tema": "Límites de las garantías y planteo del testing",
+   "detalle": "Se argumenta que ningún sistema está libre de fallas y se formula el problema de testing como encontrar parámetros exógenos que maximizan el costo, frente a parámetros de diseño que se minimizan.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1842,
+   "fin_s": 2062
+  },
+  {
+   "inicio": "34:22",
+   "tema": "Métodos de verificación: robustez, flexibilidad y eficiencia",
+   "detalle": "Se comparan métodos formales, testing de caja negra y enfoques de caja blanca con simuladores diferenciables según su robustez, flexibilidad y costo computacional.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2062,
+   "fin_s": 2217
+  },
+  {
+   "inicio": "36:57",
+   "tema": "Niveles de falla: de distribucional a retrospectiva",
+   "detalle": "Se distinguen cinco niveles de análisis de fallas: dónde falla, si falla en la realidad, qué cuenta como falla, quién define el criterio y qué causó la falla después de ocurrir.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2217,
+   "fin_s": 2309
+  },
+  {
+   "inicio": "38:29",
+   "tema": "Por qué buscar fallas no es solo optimizar",
+   "detalle": "Se explica que la búsqueda de fallas es un problema no convexo con múltiples modos, donde la optimización queda atrapada en regiones de atracción de un único fallo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2309,
+   "fin_s": 2434
+  },
+  {
+   "inicio": "40:34",
+   "tema": "Testing como muestreo desde una distribución posterior",
+   "detalle": "Se propone reformular la búsqueda de fallas como muestreo MCMC desde una posterior que combina un prior del diseñador con una verosimilitud basada en el costo, para encontrar fallas probables y de alto costo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2434,
+   "fin_s": 2590
+  },
+  {
+   "inicio": "43:10",
+   "tema": "Ejemplo: auto de carrera con controlador por muestreo",
+   "detalle": "Se muestra cómo ubicar obstáculos que causan colisiones en un controlador estocástico sin gradientes, asociando a cada posición una probabilidad de falla para cuantificar el riesgo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2590,
+   "fin_s": 2681
+  },
+  {
+   "inicio": "44:41",
+   "tema": "Límites del enfoque y paso a testing por inferencia",
+   "detalle": "Se discuten los problemas de no conocer el prior, la brecha sim-to-real y la dificultad de definir una función de costo única, y se propone tratar el testing como inferencia que genera un mapa de riesgo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2681,
+   "fin_s": 2808
+  },
+  {
+   "inicio": "46:48",
+   "tema": "Generación adaptativa de escenarios con active inference",
+   "detalle": "Se describe un bucle de testear, evaluar, aprender y generar que selecciona la siguiente prueba maximizando la ganancia de información y la utilidad para el usuario, usando inferencia variacional.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2808,
+   "fin_s": 2964
+  },
+  {
+   "inicio": "49:24",
+   "tema": "Fallas contextuales y LLMs como evaluadores",
+   "detalle": "Se explica que definir una falla suele ser subjetivo y se propone usar LLMs como evaluadores para entrenar modelos sustitutos de modos de falla y cubrir fallas combinadas de múltiples causas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2964,
+   "fin_s": 3086
+  },
+  {
+   "inicio": "51:26",
+   "tema": "Casos generados desde fallas históricas y LLMs ante desastres",
+   "detalle": "Se muestran casos de autos autónomos construidos a partir de fallas reales y un estudio de LLMs que sugieren acciones tras desastres, midiendo dificultad y confianza según tweets e imágenes satelitales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3086,
+   "fin_s": 3275
+  },
+  {
+   "inicio": "54:35",
+   "tema": "Fallas retrospectivas: crisis de vuelos de Southwest 2022",
+   "detalle": "Se analiza sin acceso al sistema la cancelación masiva de vuelos de Southwest a partir de datos, identificando la reserva de aviones por aeropuerto como factor oculto clave.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3275,
+   "fin_s": 3464
+  },
+  {
+   "inicio": "57:44",
+   "tema": "Resumen final de la charla",
+   "detalle": "Se resumen los dos enfoques complementarios, diseño seguro por construcción y evidencia por testing activo, y se cierra la presentación agradeciendo al público.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3464,
+   "fin_s": 3525
+  },
+  {
+   "inicio": "58:45",
+   "tema": "Preguntas: restricciones de seguridad contradictorias",
+   "detalle": "Se responde a una consulta sobre qué hacer cuando dos restricciones de seguridad entran en conflicto, por ejemplo al evitar un auto cambiando de carril, explicando que hay que definir prioridades y que los adversarios inevitables no se pueden evitar.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3525,
+   "fin_s": 3712
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

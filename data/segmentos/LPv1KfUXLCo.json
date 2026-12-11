@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de CS336 sobre Mixture of Experts (MoE): cómo se reemplaza el FFN denso por varios expertos activados de forma esparsa mediante un router, por qué da mejor performance a igual FLOPs, y cómo se resuelven el routing, el entrenamiento no diferenciable y la estabilidad. Cierra recorriendo la evolución de la arquitectura DeepSeek (V1, V2, V3), incluyendo MLA y MTP.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Mixture of Experts",
+  "router top-K",
+  "token choice vs expert choice",
+  "fine-grained experts",
+  "shared experts",
+  "load balancing loss",
+  "auxiliary loss-free balancing",
+  "expert parallelism",
+  "z-loss",
+  "upcycling",
+  "Multi-head Latent Attention (MLA)",
+  "Multi-token prediction (MTP)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Intro y motivación de los MoE",
+   "detalle": "Se presenta el MoE como la arquitectura detrás de los modelos de punta actuales (DeepSeek, Grok, Llama 4) y la idea de reemplazar el FFN por un router más varios expertos esparsos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Evidencia: MoE supera a modelos densos",
+   "detalle": "Resultados de Switch Transformer, OlMoE y DeepSeek-V2 muestran mejor loss y performance a igual cantidad de FLOPs o de parámetros activados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 222,
+   "fin_s": 472
+  },
+  {
+   "inicio": "07:52",
+   "tema": "Expert parallelism y MoE en el ecosistema abierto",
+   "detalle": "Los expertos permiten un nuevo eje de paralelismo, y se repasa quiénes adoptaron MoE (Qwen, DeepSeek, Mixtral, Llama 4) incluyendo el upcycling de Qwen1.5.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 472,
+   "fin_s": 748
+  },
+  {
+   "inicio": "12:28",
+   "tema": "Por qué los MoE no son más populares",
+   "detalle": "Se explican la complejidad de infraestructura y el problema del routing no diferenciable, y qué variantes de diseño existen (MoE en MLP vs attention).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 748,
+   "fin_s": 936
+  },
+  {
+   "inicio": "15:36",
+   "tema": "Tipos de routing: token choice vs expert choice",
+   "detalle": "Se comparan token choice, expert choice y asignación global, y se muestra que token choice top-K es lo que usa casi todo el mundo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 936,
+   "fin_s": 1278
+  },
+  {
+   "inicio": "21:18",
+   "tema": "Mecánica del router top-K",
+   "detalle": "Se recorre la ecuación del router: inner product con vectores de expert, softmax, top-K, gating y suma con la residual stream, junto con preguntas sobre normalización y sampling.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1278,
+   "fin_s": 1936
+  },
+  {
+   "inicio": "32:16",
+   "tema": "Fine-grained y shared experts",
+   "detalle": "La innovación de DeepSeek de cortar los expertos en piezas más chicas y sumar expertos compartidos, con ablations de DeepSeek y OlMoE.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1936,
+   "fin_s": 2224
+  },
+  {
+   "inicio": "37:04",
+   "tema": "Configuraciones comunes en MoEs recientes",
+   "detalle": "Comparación de la cantidad de expertos, activos y ratios de tamaño en Mixtral, DeepSeek, Qwen, OlMoE y Llama 4.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2224,
+   "fin_s": 2510
+  },
+  {
+   "inicio": "41:50",
+   "tema": "Entrenar el routing: RL y exploración estocástica",
+   "detalle": "Se explica que el routing no es diferenciable y se repasan RL y perturbaciones con ruido como alternativas, ambas abandonadas en la práctica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2510,
+   "fin_s": 2860
+  },
+  {
+   "inicio": "47:40",
+   "tema": "Losses de balanceo y balanceo sin auxiliar loss",
+   "detalle": "El f·P loss del Switch Transformer, el balanceo por expert y por device, y el truco de DeepSeek-V3 con sesgos b_i aprendidos online.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2860,
+   "fin_s": 3307
+  },
+  {
+   "inicio": "55:07",
+   "tema": "Por qué balancear: ablation y hashing",
+   "detalle": "Sin balanceo el modelo colapsa a uno o dos expertos; se discuten además por qué el hashing igual funciona y cómo se distribuyen expertos entre GPUs.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3307,
+   "fin_s": 3562
+  },
+  {
+   "inicio": "59:22",
+   "tema": "Aspectos de sistemas: all-to-all, sparse matmul y token dropping",
+   "detalle": "Cómo funciona la comunicación en expert parallelism, el uso de librerías como MegaBlocks y la estocasticidad en inferencia por token dropping.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3562,
+   "fin_s": 3909
+  },
+  {
+   "inicio": "1:05:09",
+   "tema": "Estabilidad, fine-tuning y upcycling",
+   "detalle": "Router en float32, z-loss, problemas de overfitting al hacer fine-tuning de MoEs y el upcycling de modelos densos (MiniCPM, Qwen).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3909,
+   "fin_s": 4226
+  },
+  {
+   "inicio": "1:10:26",
+   "tema": "Evolución de DeepSeek MoE: V1, V2 y V3",
+   "detalle": "Cómo la arquitectura MoE casi no cambia entre versiones, con el agregado de top-M devices, balanceo de comunicación, sigmoid gating y balanceo sin auxiliar loss.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4226,
+   "fin_s": 4604
+  },
+  {
+   "inicio": "1:16:44",
+   "tema": "MLA y multi-token prediction en DeepSeek-V3",
+   "detalle": "Multi-head Latent Attention comprime el KV cache con una proyección de menor dimensión, y MTP predice un token extra a futuro; cierre con conclusiones sobre MoE.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4604,
+   "fin_s": 4924
+  }
+ ],
+ "modelo": "sonnet"
+}

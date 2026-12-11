@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase presenta domain adaptation, el caso en que un modelo se entrena con datos de un dominio fuente y debe funcionar en un dominio destino del que sí se tienen datos no etiquetados durante el entrenamiento. Se revisan tres familias de métodos para unsupervised domain adaptation: importance weighting con un clasificador de dominio, alineación de features con domain-adversarial training y traducción entre dominios con CycleGAN.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Probabilidad, estadística y matemática",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Domain adaptation no supervisado",
+  "Transductive learning",
+  "Cambio solo en p(x)",
+  "Sample selection bias",
+  "Importance weighting",
+  "Clasificador de dominio",
+  "Soporte de la distribución",
+  "Alineación de features",
+  "Domain-adversarial training (DANN)",
+  "Gradient reversal layer",
+  "CycleGAN y cycle consistency",
+  "Domain generalization"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Qué es domain adaptation y tipos de acceso",
+   "detalle": "Se define domain adaptation como rendir bien en un target domain usando datos de un source domain, con acceso transductivo a datos no etiquetados del destino, y se comparan sus variantes frente a transfer learning y meta-learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Supuestos: cambia solo p(x) con hipótesis común",
+   "detalle": "Se explica por qué unsupervised domain adaptation no se resuelve con fine-tuning y se fijan los supuestos de que solo cambia p(x) y de que existe una única hipótesis con bajo error en ambos dominios.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 132,
+   "fin_s": 263
+  },
+  {
+   "inicio": "04:23",
+   "tema": "Ejemplos de shift: tumores, uso del suelo y texto",
+   "detalle": "Se ilustra el cambio de dominio con clasificación de tumores entre hospitales, uso del suelo entre Norteamérica y Sudamérica, y modelos entrenados en Wikipedia que se despliegan sobre arXiv o PubMed.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 263,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Preguntas sobre la hipótesis única y dominios",
+   "detalle": "Se discute si la existencia de una función común es trivial al identificar el dominio, cuándo es difícil inferir el dominio desde x y por qué se asume que p(y|x) es igual en ambos dominios.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 453,
+   "fin_s": 709
+  },
+  {
+   "inicio": "11:49",
+   "tema": "Ejemplo toy de sesgo de selección de muestras",
+   "detalle": "Con un problema de clasificación binaria, se muestra cómo un clasificador entrenado sobre la región de alta probabilidad del fuente ignora los puntos relevantes del destino y se introduce la idea de reponderar ejemplos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 709,
+   "fin_s": 994
+  },
+  {
+   "inicio": "16:34",
+   "tema": "Derivación del importance weighting",
+   "detalle": "Se reescribe el riesgo sobre el target como una esperanza bajo el source multiplicada por el ratio p_target(x)/p_source(x), cancelando p(y|x) por el supuesto de que se mantiene fijo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 994,
+   "fin_s": 1428
+  },
+  {
+   "inicio": "23:48",
+   "tema": "Estimar los pesos con un clasificador de dominio",
+   "detalle": "Mediante Bayes y un clasificador binario que distingue source de target sobre x, se estima el ratio de importancia sin modelar densidades, y se describe el algoritmo de reponderación o remuestreo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1428,
+   "fin_s": 1782
+  },
+  {
+   "inicio": "29:42",
+   "tema": "Limitaciones: cobertura del soporte y dominios continuos",
+   "detalle": "Se discute que el source debe cubrir el soporte del target para que los pesos funcionen, con ejemplos donde se cumple o no, y se comparan modelos generativos con clasificadores para estimar la densidad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1782,
+   "fin_s": 2258
+  },
+  {
+   "inicio": "37:38",
+   "tema": "Alineación de features: motivación con MNIST y SVHN",
+   "detalle": "Se presenta la idea de no reponderar ejemplos sino alinear las representaciones de los dos dominios, con MNIST a números de casas de Street View como caso motivador y la condición de que las formas de las distribuciones se parezcan.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2258,
+   "fin_s": 2483
+  },
+  {
+   "inicio": "41:23",
+   "tema": "Igualar distribuciones de features a nivel poblacional",
+   "detalle": "Se explica por qué no alcanza con igualar ejemplos individuales y se propone que las distribuciones de features sean indistinguibles, con la preocupación de que el encoder del target aprenda features sin utilidad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2483,
+   "fin_s": 2956
+  },
+  {
+   "inicio": "49:16",
+   "tema": "DANN: gradient reversal y entrenamiento iterativo",
+   "detalle": "Se describe el algoritmo que entrena un clasificador de dominio sobre features, invierte su gradiente con un gradient reversal layer para confundirlo y actualiza alternadamente clasificador y encoder con la pérdida supervisada del source.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2956,
+   "fin_s": 3404
+  },
+  {
+   "inicio": "56:44",
+   "tema": "Variantes de diseño de DANN y resultados",
+   "detalle": "Se comparan encoders separados o compartidos, la confusión por gradient reversal frente a predecir 50/50, y se muestran resultados en toy problems y en benchmarks de dígitos y señales de tráfico con mejoras de hasta casi 20%.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3404,
+   "fin_s": 3689
+  },
+  {
+   "inicio": "1:01:29",
+   "tema": "CycleGAN: traducción entre dominios sin datos pareados",
+   "detalle": "Se introduce el enfoque de traducir ejemplos entre dominios con dos generadores tipo GAN, sin necesidad de pares, y la pérdida de cycle consistency que obliga a que el mapeo sea coherente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3689,
+   "fin_s": 4046
+  },
+  {
+   "inicio": "1:07:26",
+   "tema": "Ejemplos de CycleGAN y transferencia sim-to-real",
+   "detalle": "Se muestran traducciones como Monet a foto, verano a invierno o cebras a caballos, y su uso para traducir imágenes de simulación a reales en robótica, incluyendo datos de humanos para políticas de robots.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4046,
+   "fin_s": 4210
+  },
+  {
+   "inicio": "1:10:10",
+   "tema": "Dudas sobre el mapeo y diseño de datasets",
+   "detalle": "Se responde cómo evitar que el mapeo cruce clases como perros y zorros, mencionando que cambios locales en la arquitectura y estadísticas de clases consistentes entre dominios ayudan, y que en la práctica se ajusta más el dataset que el método.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4210,
+   "fin_s": 4399
+  },
+  {
+   "inicio": "1:13:19",
+   "tema": "Pros, contras y combinación de CycleGAN con DANN",
+   "detalle": "Se evalúan la interpretabilidad y el costo de entrenamiento de CycleGAN frente a DANN, y se cierra con un método que combina ambos enfoques, que mejora la accuracy de 73% a 90% en la traducción de SVHN a MNIST.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4399,
+   "fin_s": 4541
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,153 @@
+{
+ "resumen": "Hiroshi (orador) presenta Preferred Networks, una empresa japonesa de deep learning enfocada en el mundo físico, y explica qué es el deep learning como una función que se aprende a partir de datos. Repasa ejemplos de conducción, picking, control de robots y drones, junto con las limitaciones fundamentales del método, y cierra con la estrategia de negocio y los valores de la empresa.",
+ "temas": [
+  "Fundamentos de ML",
+  "Teoría del aprendizaje",
+  "Sistemas, GPUs y eficiencia",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "deep learning como función entrada-salida",
+  "programación tradicional vs aprendizaje a partir de datos",
+  "overfitting y capacidad del modelo",
+  "interpolación vs extrapolación",
+  "supuesto iid y sesgo de muestreo",
+  "ground truth anotado por humanos",
+  "aprendizaje por refuerzo con simulador",
+  "Chainer y escalado multi-nodo con GPUs",
+  "tres olas históricas de la IA",
+  "modelo de negocio con software open source",
+  "consultoría vs crecimiento escalable"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y de Preferred Networks",
+   "detalle": "Se presenta la trayectoria del orador en IBM y la historia, oficinas, tamaño y inversores de la empresa.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 206
+  },
+  {
+   "inicio": "03:26",
+   "tema": "Enfoques de IA y sus tres olas históricas",
+   "detalle": "Se distinguen los enfoques de la IA desde distintas disciplinas y se recorren la IA simbólica, los sistemas expertos y el aprendizaje estadístico.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 206,
+   "fin_s": 622
+  },
+  {
+   "inicio": "10:22",
+   "tema": "Qué significa IA: general vs especializada",
+   "detalle": "Se aclara que el término IA cambia según el contexto y se distingue la IA especializada, la que se usa hoy, de la IA general de la ciencia ficción.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 622,
+   "fin_s": 758
+  },
+  {
+   "inicio": "12:38",
+   "tema": "Deep learning como función aprendida",
+   "detalle": "Se define el deep learning como una función que toma un input de alta dimensión y produce un output, sin necesidad de un modelo matemático explícito.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 758,
+   "fin_s": 923
+  },
+  {
+   "inicio": "15:23",
+   "tema": "Modelado tradicional vs modelado estadístico",
+   "detalle": "Se compara programar con modelos conocidos contra ajustar un modelo a partir de datos de ejemplo, usando conversión de Celsius a Fahrenheit como caso.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 923,
+   "fin_s": 984
+  },
+  {
+   "inicio": "16:24",
+   "tema": "Overfitting y la potencia de las redes profundas",
+   "detalle": "Se muestra cómo la elección de la familia de modelos genera overfitting y por qué una red con más parámetros que datos igual logra buenas aproximaciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 984,
+   "fin_s": 1176
+  },
+  {
+   "inicio": "19:36",
+   "tema": "Entrenamiento de la red: ajuste iterativo de parámetros",
+   "detalle": "Se explica cómo se entrena una red para distinguir autos de perros ajustando millones de parámetros mediante muchas repeticiones de prueba y error.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1176,
+   "fin_s": 1304
+  },
+  {
+   "inicio": "21:44",
+   "tema": "Ejemplos: conducción autónoma y picking en almacenes",
+   "detalle": "Se muestra la segmentación semántica de imágenes para conducción y la detección de objetos para picking, con datasets anotados a mano.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1304,
+   "fin_s": 1529
+  },
+  {
+   "inicio": "25:29",
+   "tema": "Comandos de voz y colorización: datos generados por humanos",
+   "detalle": "Se describe cómo se recolectaron frases de usuarios para controlar robots y cómo se generaron pares de dibujos y fotos coloreadas para entrenar la colorización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1529,
+   "fin_s": 1797
+  },
+  {
+   "inicio": "29:57",
+   "tema": "Aprendizaje por refuerzo aplicado a autos y drones",
+   "detalle": "Se muestran autos y drones autónomos entrenados en simulador con recompensas y penalizaciones, y el uso de una segunda red para predecir el movimiento del drone.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1797,
+   "fin_s": 2181
+  },
+  {
+   "inicio": "36:21",
+   "tema": "Costo computacional y framework Chainer",
+   "detalle": "Se estima la demanda de cómputo del entrenamiento y se presenta Chainer, el framework escalable, junto con el récord de ImageNet en 15 minutos con 1024 GPUs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2181,
+   "fin_s": 2471
+  },
+  {
+   "inicio": "41:11",
+   "tema": "Limitaciones fundamentales del deep learning",
+   "detalle": "Se explican tres límites: el supuesto de que el futuro se parece al pasado, la imposibilidad de generalizar fuera de los datos de entrenamiento y el sesgo del muestreo iid.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2471,
+   "fin_s": 2731
+  },
+  {
+   "inicio": "45:31",
+   "tema": "Resumen: deep learning como nueva forma de programar",
+   "detalle": "Se recapitula que el deep learning reemplaza el modelo explícito por datos y señales de enseñanza, requiere mucho cómputo y no garantiza exactitud total.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2731,
+   "fin_s": 2825
+  },
+  {
+   "inicio": "47:05",
+   "tema": "Modelo de negocio con software open source",
+   "detalle": "Se discute cómo ganar dinero con tecnología open source, evitando la consultoría que no escala, y se apuesta por proyectos conjuntos con empresas grandes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2825,
+   "fin_s": 3075
+  },
+  {
+   "inicio": "51:15",
+   "tema": "Cuatro valores de la empresa",
+   "detalle": "Se presentan los valores definidos en la PFN Value Week: motivación, aprender o morir, humildad con excelencia y hacer solo lo que nadie más puede hacer.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3075,
+   "fin_s": 3331
+  },
+  {
+   "inicio": "55:31",
+   "tema": "Cierre y agradecimiento",
+   "detalle": "El orador cierra la charla agradeciendo a la audiencia y se escucha el aplauso final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3331,
+   "fin_s": 3364
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

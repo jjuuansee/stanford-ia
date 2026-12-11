@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase introduce las redes neuronales feedforward como predictores no lineales organizados en capas, donde cada capa combina una transformación afín con una función de activación. Explica el significado de pesos, sesgos y profundidad, cómo se entrenan mediante riesgo empírico regularizado y cómo se implementan en Julia con Flux. Cierra con la idea de feature engineering automático y con el uso de redes preentrenadas como extractores de features.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "red neuronal feedforward",
+  "composición de capas",
+  "activación z_i por capa",
+  "pesos y sesgos (bias)",
+  "función de activación no lineal",
+  "ReLU y sigmoide",
+  "profundidad (depth) de la red",
+  "feature engineering automático",
+  "riesgo empírico regularizado",
+  "regularización L1 y pruning",
+  "entrenamiento iterativo aproximado",
+  "redes preentrenadas y fine-tuning de la última capa"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Red neuronal como predictor no lineal y feature engineering",
+   "detalle": "Se presenta la red como predictor no lineal con forma por capas que aprende automáticamente las features, junto con sus costos: muchos parámetros, entrenamiento lento y poca interpretabilidad.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 170
+  },
+  {
+   "inicio": "02:50",
+   "tema": "Red feedforward como composición de funciones por capas",
+   "detalle": "Se define la red feedforward como composición de funciones g_1, g_2, g_3 y se introducen las activaciones z_i de cada capa, con su dimensión d_i.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 170,
+   "fin_s": 366
+  },
+  {
+   "inicio": "06:06",
+   "tema": "Cada capa: función afín seguida de activación",
+   "detalle": "Se explica que cada capa aplica una función afín con matriz Theta_i y luego una activación escalar h aplicada elemento a elemento, usando la notación de alpha y beta.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 366,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Neuronas, sesgos y pesos de entrada",
+   "detalle": "Se describe una neurona individual como función de las entradas, con sesgos (bias) que son los términos constantes y pesos que son los coeficientes de entrada.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 696,
+   "fin_s": 791
+  },
+  {
+   "inicio": "13:11",
+   "tema": "Necesidad de activaciones no lineales: ReLU y sigmoide",
+   "detalle": "Se argumenta que sin no linealidad varias capas colapsan en una sola capa afín, y se presentan ReLU y la función sigmoide como las activaciones más usadas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 791,
+   "fin_s": 921
+  },
+  {
+   "inicio": "15:21",
+   "tema": "Representación en grafo y ejemplo con pesos aleatorios",
+   "detalle": "Se dibuja la red como grafo donde las aristas son pesos y los nodos son activaciones, y se muestra cómo se leen las dimensiones de Theta en una red de dos entradas y una salida.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 921,
+   "fin_s": 1122
+  },
+  {
+   "inicio": "18:42",
+   "tema": "Capas ocultas, capa de salida y profundidad de la red",
+   "detalle": "Se definen capas ocultas y capa de salida, se justifica usar identidad como activación de salida en regresión y se explica que la profundidad (depth) da lugar al término deep learning.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1122,
+   "fin_s": 1252
+  },
+  {
+   "inicio": "20:52",
+   "tema": "Riesgo empírico regularizado, pruning y entrenamiento aproximado",
+   "detalle": "Se plantea el entrenamiento como minimización del riesgo empírico regularizado sin regularizar los sesgos, se menciona el pruning con L1 y se explica que no hay solución exacta, por lo que se usan métodos iterativos que encuentran óptimos locales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1252,
+   "fin_s": 1419
+  },
+  {
+   "inicio": "23:39",
+   "tema": "Ejemplo de regresión 2D y validación del ajuste",
+   "detalle": "Se muestra una red entrenada con unos 100 puntos en dos dimensiones y se aclara que la única forma de evaluar el ajuste es mediante validación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1419,
+   "fin_s": 1483
+  },
+  {
+   "inicio": "24:43",
+   "tema": "Implementación de la red y entrenamiento en Julia con Flux",
+   "detalle": "Se revisa el código en Flux: definición de capas Dense con ReLU, composición con chain, acceso a los parámetros b y w, regularización, función train y cálculo del RMSE sobre predicciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1483,
+   "fin_s": 1913
+  },
+  {
+   "inicio": "31:53",
+   "tema": "Feature engineering manual frente a mapeos aprendidos",
+   "detalle": "Se comparan los mapeos hechos a mano, con pocos o ningún parámetro e interpretables, con las capas de la red, que tienen muchos parámetros aprendidos por el entrenamiento.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1913,
+   "fin_s": 2047
+  },
+  {
+   "inicio": "34:07",
+   "tema": "Redes preentrenadas y reentrenamiento de la última capa",
+   "detalle": "Se explica cómo reutilizar una red entrenada para otra tarea, congelando sus parámetros y entrenando solo la última capa o usando sus salidas ocultas como features.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2047,
+   "fin_s": 2172
+  },
+  {
+   "inicio": "36:12",
+   "tema": "Ejemplos de preentrenamiento: VGG16 y Word2Vec",
+   "detalle": "Se mencionan VGG16 para imágenes y Word2Vec para palabras en inglés como redes preentrenadas usadas como mapas de features.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2172,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Resumen: costos, interpretabilidad y feature engineering automático",
+   "detalle": "Se resume que las redes necesitan muchos datos y tiempo, no son interpretables pero rinden mejor que otros métodos en muchos problemas, y que funcionan como feature engineering automático.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2207,
+   "fin_s": 2256
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

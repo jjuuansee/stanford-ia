@@ -1,0 +1,193 @@
+{
+ "resumen": "Dominic Hawkins... ",
+ "temas": [
+  "Interacción humano-IA",
+  "Sistemas, GPUs y eficiencia",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "APIs e interoperabilidad",
+  "Composición de componentes",
+  "Gramática de visualización (Vega-Lite)",
+  "Any-widget",
+  "Mosaic y coordinador de consultas",
+  "DuckDB",
+  "Optimización M4",
+  "Pre-agregación de datos",
+  "Embedding Atlas",
+  "Data Navigator",
+  "Grafo de navegación accesible",
+  "Estándares y glue code"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del autor y trabajo del grupo",
+   "detalle": "Se presenta el orador, su rol en CMU y Apple, y los proyectos de visualización e interacción que va a mostrar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 201
+  },
+  {
+   "inicio": "03:21",
+   "tema": "HCI como ciencia: ciclo hipótesis-experimento",
+   "detalle": "Se plantea que la investigación en HCI es un proceso científico cuyo ciclo de hipótesis, experimento y evaluación debería acelerarse.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 201,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Herramientas one-off frente a frameworks",
+   "detalle": "Se contrastan las herramientas descartables de cada paper con los frameworks y fundamentos reutilizables que pueden acelerar la investigación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 325,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Composición de componentes y cita de Tukey",
+   "detalle": "Se defiende construir software a partir de componentes simples que se combinan en un espacio de diseño combinatorio, ilustrado con Vega-Lite.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 419,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Limitaciones de interoperabilidad de Vega-Lite",
+   "detalle": "Se reconoce que Vega-Lite compone bien sus partes pero se integra mal con React, D3 y otros ecosistemas, por lo que hace falta interoperabilidad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 605,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Interfaces como frontera entre ambiente interno y externo",
+   "detalle": "Siguiendo a Herb Simon, se propone diseñar explícitamente el comportamiento y la interfaz de los artefactos en lugar de dejarlo como efecto de la implementación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 696,
+   "fin_s": 820
+  },
+  {
+   "inicio": "13:40",
+   "tema": "Estándares que reducen el glue code",
+   "detalle": "Se muestran HTTP, Apache Arrow, Language Server Protocol y SQL como ejemplos de interfaces compartidas que evitan implementar cada combinación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 820,
+   "fin_s": 944
+  },
+  {
+   "inicio": "15:44",
+   "tema": "APIs como invención y propuesta para papers",
+   "detalle": "Se argumenta que diseñar APIs es una actividad de investigación válida, y que los papers deberían dedicar más espacio al diseño de interfaces que a la implementación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 944,
+   "fin_s": 1066
+  },
+  {
+   "inicio": "17:46",
+   "tema": "Debate: costo de hacer software reutilizable",
+   "detalle": "Una pregunta del público plantea que volver componible un prototipo puede duplicar el tiempo y frenar la exploración ambiciosa, y el orador responde que las herramientas pueden reducir ese costo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1066,
+   "fin_s": 1159
+  },
+  {
+   "inicio": "19:19",
+   "tema": "Any-widget: especificación para widgets en notebooks",
+   "detalle": "Se explica cómo any-widget define un protocolo ES module único para crear widgets de JavaScript que funcionan en distintos front ends de Jupyter sin herramientas de build complejas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1159,
+   "fin_s": 1438
+  },
+  {
+   "inicio": "23:58",
+   "tema": "Arquitectura de Mosaic con coordinador y DuckDB",
+   "detalle": "Se describe Mosaic como framework entre clientes de visualización y una base de datos, con un coordinador que traduce interacciones en consultas SQL.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1438,
+   "fin_s": 1655
+  },
+  {
+   "inicio": "27:35",
+   "tema": "Optimizaciones M4 y pre-agregación para interacciones",
+   "detalle": "Se muestran optimizaciones automáticas que reducen datos a renderizar y tablas pre-agregadas que hacen actualizaciones casi instantáneas sobre datasets grandes, con preguntas sobre latencia de red e imágenes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1655,
+   "fin_s": 2061
+  },
+  {
+   "inicio": "34:21",
+   "tema": "Mosaic en notebooks e interoperabilidad con Vega-Lite",
+   "detalle": "Se muestra cómo Mosaic se integra en Jupyter con any-widget y cómo puede combinarse con Vega-Lite y D3, con una API en Python próxima.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2061,
+   "fin_s": 2124
+  },
+  {
+   "inicio": "35:24",
+   "tema": "Embedding Atlas y sus componentes reutilizables",
+   "detalle": "Se presenta Embedding Atlas como conjunto de componentes (tablas virtualizadas, vista de embeddings, gráficos) que se pueden combinar para distintos análisis.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2124,
+   "fin_s": 2250
+  },
+  {
+   "inicio": "37:30",
+   "tema": "Demo de Embedding Atlas con dataset de vinos",
+   "detalle": "Se hace una demostración en vivo de zoom, densidad, filtros y selección de datos para análisis posterior en Python.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2250,
+   "fin_s": 2408
+  },
+  {
+   "inicio": "40:08",
+   "tema": "Texture: exploración de corpus de texto",
+   "detalle": "Se explica por qué las columnas de texto requieren derivar palabras y tópicos en tablas unidas, y cómo Texture compone componentes existentes para análisis textual.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2408,
+   "fin_s": 2654
+  },
+  {
+   "inicio": "44:14",
+   "tema": "Data Navigator: motivación en accesibilidad",
+   "detalle": "Se explica que el texto alternativo no alcanza para visualizaciones complejas y que hace falta permitir a usuarios de lectores de pantalla navegar los datos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2654,
+   "fin_s": 2747
+  },
+  {
+   "inicio": "45:47",
+   "tema": "Grafo accesible y desacople de estructura, input y render",
+   "detalle": "Se describe la representación de visualizaciones como grafos de nodos y aristas, con inputs y renderizado independientes del grafo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2747,
+   "fin_s": 2966
+  },
+  {
+   "inicio": "49:26",
+   "tema": "Demo de navegación con teclado y gestos",
+   "detalle": "Se muestra cómo navegar un gráfico de barras apilado con teclado y se mencionan entradas alternativas como cámara, voz o sensores.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2966,
+   "fin_s": 3096
+  },
+  {
+   "inicio": "51:36",
+   "tema": "Preguntas sobre personalización y lectores de pantalla",
+   "detalle": "Se discute quién define los caminos de navegación, cómo personalizar inputs y si el framework sirve para lectores de pantalla y navegación de documentos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3096,
+   "fin_s": 3344
+  },
+  {
+   "inicio": "55:44",
+   "tema": "Cierre, recursos y agradecimiento",
+   "detalle": "Se resume la idea de diseñar software interoperable y se comparten links y papers mediante un código QR.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3344,
+   "fin_s": 3395
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,154 @@
+{
+ "resumen": "Primera clase del curso CME296 de Stanford sobre modelos de difusión y large vision models. Tras presentar la logística y los prerrequisitos, se desarrolla el paper DDPM (proceso forward, ELBO, pérdida de regresión L2 sobre el ruido, entrenamiento e inferencia) y se cierra con DDIM, que elimina la estocasticidad para saltear pasos y acelerar la generación.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Diffusion",
+  "DDPM",
+  "Forward process",
+  "Noise schedule",
+  "Gaussiana isotrópica",
+  "ELBO",
+  "KL divergence",
+  "Regla de Bayes",
+  "Proceso de Markov",
+  "Predicción de ruido (L2)",
+  "DDIM",
+  "Skipping steps",
+  "FID"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y objetivos del curso",
+   "detalle": "Los profesores se presentan, cuentan su trayectoria en visión por computadora y plantean los dos objetivos: entender los paradigmas de generación de imágenes y cómo se entrenan y evalúan los modelos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Prerrequisitos del curso",
+   "detalle": "Se detallan los conocimientos previos esperados (álgebra lineal, probabilidad, ODEs/SDEs y bases de ML) y el énfasis en la intuición por sobre el detalle matemático.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 164,
+   "fin_s": 361
+  },
+  {
+   "inicio": "06:01",
+   "tema": "Logística, exámenes y materiales",
+   "detalle": "Se explican el formato de dos unidades, los dos exámenes de papel y lápiz, la publicación de slides, cheat sheets y los canales de comunicación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 361,
+   "fin_s": 618
+  },
+  {
+   "inicio": "10:18",
+   "tema": "Mapa del curso y notaciones",
+   "detalle": "Se presenta el recorrido de las ocho clases (paradigmas de generación, condicionamiento, arquitecturas, entrenamiento, destilación y evaluación) y la advertencia sobre las notaciones inconsistentes entre papers.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 618,
+   "fin_s": 1040
+  },
+  {
+   "inicio": "17:20",
+   "tema": "Generación desde ruido y por qué",
+   "detalle": "Se plantea el problema de muestrear de la distribución de datos y se justifica partir de ruido gaussiano: es fácil de muestrear, aporta aleatoriedad y simplifica la matemática, con la analogía del escultor.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1040,
+   "fin_s": 1421
+  },
+  {
+   "inicio": "23:41",
+   "tema": "Procesos forward y reverse en DDPM",
+   "detalle": "Se define el forward process que corrompe imágenes con ruido y el reverse process que se aprende para denoisar, y se explica cómo representar imágenes como vectores de píxeles.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1421,
+   "fin_s": 1735
+  },
+  {
+   "inicio": "28:55",
+   "tema": "Gaussianas multivariadas y noise schedule",
+   "detalle": "Se repasan las gaussianas para vectores con covarianza isotrópica, se define el ruido estándar y la fórmula variance preserving con el noise schedule de betas crecientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1735,
+   "fin_s": 2354
+  },
+  {
+   "inicio": "39:14",
+   "tema": "Forma cerrada de xt a partir de x0",
+   "detalle": "Se deriva en el pizarrón que, sumando gaussianas independientes, se puede pasar directo de x0 a xt usando alpha bar, el producto de los alphas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2354,
+   "fin_s": 2805
+  },
+  {
+   "inicio": "46:45",
+   "tema": "Maximum likelihood y marginalización",
+   "detalle": "Se plantea maximizar la log-probabilidad de los datos, se repasan probabilidad conjunta, regla de la cadena y marginalización, y se muestra que marginalizar sobre todas las trayectorias es intratable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2805,
+   "fin_s": 3437
+  },
+  {
+   "inicio": "57:17",
+   "tema": "Derivación del ELBO y KL divergence",
+   "detalle": "Se usa el truco de multiplicar por q y la desigualdad de Jensen para obtener el ELBO, y se lo expresa con un término de KL divergence entre q y p theta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3437,
+   "fin_s": 4132
+  },
+  {
+   "inicio": "1:08:52",
+   "tema": "Tractabilidad vía Bayes y Markov",
+   "detalle": "Aplicando la regla de Bayes y la propiedad de Markov se muestra que q(xt-1|xt,x0) es gaussiana con media conocida, y que p theta se modela también como gaussiana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4132,
+   "fin_s": 4709
+  },
+  {
+   "inicio": "1:18:29",
+   "tema": "Pérdida de DDPM: regresión sobre el ruido",
+   "detalle": "La KL entre dos gaussianas se simplifica a una regresión L2 entre el ruido predicho y el real, condicionada al paso t, con pesos que se pueden fijar en 1.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4709,
+   "fin_s": 5235
+  },
+  {
+   "inicio": "1:27:15",
+   "tema": "Algoritmos de entrenamiento e inferencia",
+   "detalle": "Se resume el entrenamiento (muestrear imagen, ruido y t, predecir el ruido, backpropagation) y la inferencia paso a paso desde ruido hasta imagen limpia.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5235,
+   "fin_s": 5362
+  },
+  {
+   "inicio": "1:29:22",
+   "tema": "Acelerar la inferencia: saltear pasos",
+   "detalle": "Se motiva el costo de las T iteraciones y se prueba saltear pasos con la fórmula de DDPM, que empeora la calidad por la estocasticidad entre pasos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5362,
+   "fin_s": 5719
+  },
+  {
+   "inicio": "1:35:19",
+   "tema": "DDIM: generación determinística",
+   "detalle": "Se busca una familia q sigma con los mismos marginales que DDPM y sigma igual a 0, lo que da un proceso implícito donde la aleatoriedad solo aparece en el ruido inicial.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5719,
+   "fin_s": 6110
+  },
+  {
+   "inicio": "1:41:50",
+   "tema": "Speedup con DDIM y resumen",
+   "detalle": "Se aplica DDIM sobre una secuencia reducida de pasos con speedups de 10 a 50x, se muestra el trade-off con FID y se resume el razonamiento de DDPM a DDIM.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6110,
+   "fin_s": 6386
+  }
+ ],
+ "modelo": "sonnet"
+}

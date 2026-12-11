@@ -1,0 +1,97 @@
+{
+ "resumen": "Christopher Potts presenta RoBERTa como una versión de BERT con un preentrenamiento más robusto y explora sus principales diferencias: masking dinámico, formato de los ejemplos, tamaño de batch, tokenización, corpus y número de pasos. Además, muestra la evidencia empírica que respalda cada decisión de diseño y cierra con recursos para profundizar.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "RoBERTa",
+  "BERT",
+  "masked language modeling",
+  "static masking",
+  "dynamic masking",
+  "next sentence prediction",
+  "FULL-SENTENCES vs DOC-SENTENCES",
+  "tamaño de batch",
+  "WordPiece",
+  "byte-pair encoding",
+  "BooksCorpus",
+  "pseudo perplexity"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción: RoBERTa y limitaciones de BERT",
+   "detalle": "Se presenta RoBERTa como un estudio más amplio del espacio de diseño de BERT, que dejó gran parte de las opciones de optimización sin explorar.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Masking estático vs masking dinámico",
+   "detalle": "Se explica que BERT usaba cuatro copias fijas del dataset con distinto masking, mientras RoBERTa aplica un masking aleatorio distinto cada vez que se presenta un ejemplo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 35,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Formato de los ejemplos y eliminación de NSP",
+   "detalle": "Se compara la presentación de pares de segmentos de BERT con secuencias de RoBERTa que pueden cruzar límites de documento, y se elimina la tarea de next sentence prediction.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 66,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Tamaño de batch y tokenización",
+   "detalle": "Se contrasta el batch de 256 ejemplos de BERT con los 2000 de RoBERTa, y el WordPiece de BERT con el byte-pair encoding a nivel de caracteres.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 127,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Corpus, número de pasos y longitud de secuencias",
+   "detalle": "Se muestra que RoBERTa entrena con más datos (BooksCorpus, CC-News, OpenWebText, Stories), con 500K pasos pero batches mucho más grandes, y usa secuencias de longitud completa desde el inicio.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 159,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Evidencia empírica del masking dinámico",
+   "detalle": "Se presentan resultados en SQuAD, MNLI y SST-2 que muestran que el masking dinámico rinde igual o mejor, con la intuición de que BERT aprovecha poco los tokens enmascarados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 221,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Evidencia del formato DOC-SENTENCES vs FULL-SENTENCES",
+   "detalle": "Se explica que DOC-SENTENCES rinde algo mejor, pero se elige FULL-SENTENCES porque permite armar batches de igual tamaño y eso mejora mucho la optimización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 253,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Evidencia del tamaño de batch óptimo",
+   "detalle": "Se muestra la comparación de tamaños de batch (256, 2K, 8K) según MNLI, SST-2 y pseudo perplexity, y se identifica 2K como el punto óptimo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 317,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Evidencia de pasos de entrenamiento y cierre",
+   "detalle": "Se concluye que más entrenamiento mejora los resultados, con 500K pasos como mejor opción, y se recomienda el paper The Primer in BERTology para profundizar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 392
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

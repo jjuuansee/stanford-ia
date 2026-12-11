@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase presenta los grafos heterogéneos, con múltiples tipos de nodos y de relaciones, y cómo extender las GCN a una Relational GCN (RGCN) que usa transformaciones específicas por relación. Explica dos técnicas para reducir la cantidad de parámetros (matrices block diagonal y dictionary learning) y cómo se plantean la clasificación de nodos y la predicción de enlaces en knowledge graphs, con muestreo estratificado, negativos y métricas de ranking como MRR y Hits@K.",
+ "temas": [
+  "Grafos y GNNs",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "grafos heterogéneos",
+  "knowledge graph",
+  "Relational GCN (RGCN)",
+  "message passing",
+  "matrices de transformación por relación",
+  "block diagonal matrices",
+  "dictionary learning",
+  "knowledge graph completion",
+  "muestreo estratificado de aristas",
+  "negative sampling",
+  "scoring bilineal",
+  "MRR y Hits@K"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: grafos heterogéneos y knowledge graphs",
+   "detalle": "Se anuncia el temario: grafos heterogéneos, RGCN, knowledge graph embedding y knowledge graph completion, y se contrasta con los grafos de un solo tipo de nodo y de arista vistos hasta ahora.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Definición formal y ejemplos de grafos heterogéneos",
+   "detalle": "Se define el grafo heterogéneo como un conjunto de nodos y aristas tipados, con ejemplos biomédicos (enfermedades, drogas, proteínas) y de vuelos y aeropuertos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 99,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Repaso de GCN y message passing en grafos dirigidos",
+   "detalle": "Se recuerda cómo los nodos agregan mensajes de sus vecinos según la dirección de las aristas, y la fórmula de una capa GCN con normalización por grado y no linealidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 288,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Relational GCN: una matriz W por tipo de relación",
+   "detalle": "Se introduce la RGCN, donde cada tipo de relación usa su propia matriz de transformación, con la fórmula de propagación que suma sobre relaciones y agrega la auto-conexión del nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 513,
+   "fin_s": 799
+  },
+  {
+   "inicio": "13:19",
+   "tema": "Problema: explosión de parámetros en RGCN",
+   "detalle": "Se calcula el tamaño de las matrices W por capa y por relación, y se explica que con miles de relaciones el modelo se vuelve grande y propenso al overfitting.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 799,
+   "fin_s": 957
+  },
+  {
+   "inicio": "15:57",
+   "tema": "Reducción de parámetros con matrices block diagonal",
+   "detalle": "Se propone forzar una estructura block diagonal en W para reducir parámetros por un factor B, con la contrapartida de que dimensiones lejanas solo interactúan tras varias capas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 957,
+   "fin_s": 1117
+  },
+  {
+   "inicio": "18:37",
+   "tema": "Reducción de parámetros con dictionary learning",
+   "detalle": "Cada W_r se modela como combinación lineal de un diccionario de matrices base compartidas, de modo que cada relación solo aprende B escalares de importancia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1117,
+   "fin_s": 1345
+  },
+  {
+   "inicio": "22:25",
+   "tema": "Clasificación de nodos sobre embeddings de RGCN",
+   "detalle": "Se describe la cabeza de predicción para clasificar nodos en K clases mediante una transformación lineal seguida de softmax sobre el embedding de la RGCN.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1345,
+   "fin_s": 1439
+  },
+  {
+   "inicio": "23:59",
+   "tema": "Split estratificado de aristas por tipo de relación",
+   "detalle": "Se explica por qué hay que dividir las aristas de cada relación por separado en message, supervision, validation y test, para que las relaciones raras aparezcan en todos los conjuntos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1439,
+   "fin_s": 1594
+  },
+  {
+   "inicio": "26:34",
+   "tema": "Scoring de enlaces con función bilineal por relación",
+   "detalle": "Para una arista candidata se toman los embeddings finales de los dos nodos y se calcula un score relation-specific con una forma bilineal, interpretable como probabilidad con sigmoide.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1594,
+   "fin_s": 1688
+  },
+  {
+   "inicio": "28:08",
+   "tema": "Entrenamiento: negativos corrompiendo la cola",
+   "detalle": "Se generan aristas negativas reemplazando el nodo final de la arista supervisada, cuidando no usar pares ya existentes, y se optimiza una pérdida de cross-entropy con SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1688,
+   "fin_s": 1849
+  },
+  {
+   "inicio": "30:49",
+   "tema": "Evaluación en validación: ranking de aristas candidatas",
+   "detalle": "Con los edges de mensaje fijos, se puntúa la arista validada junto a sus negativos del mismo tipo y se verifica que quede arriba en el ranking.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1849,
+   "fin_s": 1981
+  },
+  {
+   "inicio": "33:01",
+   "tema": "Métricas Hits@K y mean reciprocal rank",
+   "detalle": "Se definen Hits@K como la frecuencia con que la arista correcta cae en el top K y MRR como el promedio de 1/rango, con la regla de que valores más altos son mejores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1981,
+   "fin_s": 2045
+  },
+  {
+   "inicio": "34:05",
+   "tema": "Resumen y extensiones a otras arquitecturas de GNN",
+   "detalle": "Se recapitula la RGCN, sus dos técnicas de escalado, la clasificación y la predicción de enlaces, y se señala que el enfoque por relación puede aplicarse a RGraphSAGE o R-GAT.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2045,
+   "fin_s": 2097
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,193 @@
+{
+ "resumen": "Primera clase de CS221 de Stanford. Percy Liang define qué es la IA a partir de cuatro ingredientes (perceive, reason, act, learn) bajo restricciones de recursos, repasa la historia de la IA en tres corrientes (simbólica, neuronal y estadística) y presenta los cambios del curso. Cierra con una introducción práctica a tensors en NumPy y einops.",
+ "temas": [
+  "Fundamentos de ML",
+  "IA y sociedad, ética y economía",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "perceive, reason, act, learn",
+  "Resource constraints",
+  "Alignment",
+  "Turing test",
+  "AI winters",
+  "Symbolic, neural y statistical AI",
+  "Foundation models",
+  "Tensors",
+  "Broadcasting",
+  "einsum",
+  "einops reduce y rearrange",
+  "Executable lectures"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y la pregunta: ¿qué es la IA?",
+   "detalle": "Percy Liang presenta el curso, los cambios de este año y ejemplos de IA actuales como asistentes, autos autónomos y modelos que compiten en matemática.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Los cuatro ingredientes de la inteligencia",
+   "detalle": "Se descompone la inteligencia en perceive, reason, act y learn, con ejemplos de autos autónomos y de los métodos que se verán en el curso.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 100,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Restricciones de cómputo e información",
+   "detalle": "Todo agente opera con cómputo, memoria e información limitados, y por eso se necesitan algoritmos sofisticados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 390,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Objetivos del desarrollador y alineación",
+   "detalle": "Se habla de los valores que codifica un agente, del alignment y de la misalignment entre lo que quiere el desarrollador y lo que hace la IA.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 483,
+   "fin_s": 581
+  },
+  {
+   "inicio": "09:41",
+   "tema": "Impacto social de la IA",
+   "detalle": "Privacidad, copyright, empleo, desigualdad y geopolítica, y la dificultad de definir los valores de «nosotros» como sociedad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 581,
+   "fin_s": 739
+  },
+  {
+   "inicio": "12:19",
+   "tema": "Filosofía del curso y cambios 2025",
+   "detalle": "Fundamentos atemporales y learning by doing; el curso pasa a ser tensor-native con NumPy y PyTorch, se elimina CSP y se agrega impacto social.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 739,
+   "fin_s": 931
+  },
+  {
+   "inicio": "15:31",
+   "tema": "Lecturas ejecutables",
+   "detalle": "Las clases son programas que se ejecutan paso a paso, con estructura jerárquica y semántica precisa, publicados en un repo de GitHub.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 931,
+   "fin_s": 1062
+  },
+  {
+   "inicio": "17:42",
+   "tema": "Test de Turing y taller de Dartmouth",
+   "detalle": "El imitation game de Turing como medida objetiva de la inteligencia y el origen del término inteligencia artificial en 1956.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1062,
+   "fin_s": 1253
+  },
+  {
+   "inicio": "20:53",
+   "tema": "Optimismo de los 50 y primer invierno",
+   "detalle": "Programas de checkers y demostración de teoremas, el ejemplo de traducción automática y los límites de cómputo y conocimiento que llevaron al primer AI winter.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1253,
+   "fin_s": 1473
+  },
+  {
+   "inicio": "24:33",
+   "tema": "Sistemas expertos y segundo invierno",
+   "detalle": "Los expert systems basados en reglas aportaron conocimiento y aplicaciones reales, pero no manejaban incertidumbre ni escalaban, lo que causó el segundo invierno.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1473,
+   "fin_s": 1580
+  },
+  {
+   "inicio": "26:20",
+   "tema": "Historia de la IA neuronal",
+   "detalle": "Desde McCulloch-Pitts, el perceptrón y el libro de Minsky y Papert hasta backpropagation, ConvNets, AlexNet, AlphaGo y el transformer.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1580,
+   "fin_s": 1796
+  },
+  {
+   "inicio": "29:56",
+   "tema": "IA estadística y raíces matemáticas",
+   "detalle": "Regresión lineal, SGD, MDPs y la era del machine learning estadístico con Bayesian networks y SVMs.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1796,
+   "fin_s": 1922
+  },
+  {
+   "inicio": "32:02",
+   "tema": "Foundation models, LLMs y reasoning",
+   "detalle": "Pre-trained language models, escalado de LLMs, modelos de reasoning que producen thoughts y la industrialización de la IA con menos apertura.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1922,
+   "fin_s": 2147
+  },
+  {
+   "inicio": "35:47",
+   "tema": "Síntesis de las tres tradiciones",
+   "detalle": "Los debates entre paradigmas y cómo la IA combina la visión simbólica, las arquitecturas neuronales y el rigor estadístico.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2147,
+   "fin_s": 2276
+  },
+  {
+   "inicio": "37:56",
+   "tema": "Tensors: rangos, shapes y creación",
+   "detalle": "Tensors como átomos del ML: escalares, vectores, matrices, slicing, constructores como zeros y randn, y ejemplos de datos, secuencias, imágenes y parámetros.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2276,
+   "fin_s": 2726
+  },
+  {
+   "inicio": "45:26",
+   "tema": "Views y operaciones elementwise",
+   "detalle": "Transpose produce views sin copiar, y se ven operaciones elementwise y triu/tril para masking.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2726,
+   "fin_s": 2855
+  },
+  {
+   "inicio": "47:35",
+   "tema": "Multiplicación de matrices y broadcasting",
+   "detalle": "Matmul, batching y broadcasting de un tensor de menor rango sobre uno de mayor rango, con preguntas de la audiencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2855,
+   "fin_s": 3118
+  },
+  {
+   "inicio": "51:58",
+   "tema": "Eficiencia: Python vs NumPy",
+   "detalle": "Expresar el cómputo con operaciones de tensors es mucho más rápido y permite GPUs y sharding distribuido, a costa de legibilidad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3118,
+   "fin_s": 3278
+  },
+  {
+   "inicio": "54:38",
+   "tema": "einops: einsum con ejes nombrados",
+   "detalle": "Se muestra por qué transpose con índices negativos confunde y cómo einsum hace legible el bookkeeping de las dimensiones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3278,
+   "fin_s": 3632
+  },
+  {
+   "inicio": "1:00:32",
+   "tema": "einops reduce y rearrange",
+   "detalle": "Reduce sobre ejes con sum o max, y rearrange para separar y volver a unir dimensiones como los heads de un transformer.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3632,
+   "fin_s": 3920
+  },
+  {
+   "inicio": "1:05:20",
+   "tema": "Resumen sobre tensors",
+   "detalle": "Los tensors representan todo, conviene expresar el cómputo con ellos, einops mejora la legibilidad y requiere práctica.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3920,
+   "fin_s": 3987
+  }
+ ],
+ "modelo": "sonnet"
+}

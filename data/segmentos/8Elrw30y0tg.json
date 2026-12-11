@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase 12 de AA203 sobre MPC: cierra la discusión de persistent feasibility mostrando que un terminal set control invariante la garantiza, y luego prueba estabilidad con una función de Lyapunov basada en el costo óptimo. Termina con recetas concretas para elegir el terminal set y el terminal cost, MPC explícito offline y el diseño de MPC para trajectory tracking con delta controls.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Model Predictive Control (MPC)",
+  "persistent feasibility",
+  "control invariant set",
+  "terminal set Xf",
+  "terminal cost P",
+  "Lyapunov stability",
+  "función de Lyapunov",
+  "ecuación de Lyapunov",
+  "ecuación de Riccati",
+  "LQR",
+  "explicit MPC",
+  "trajectory tracking con delta controls"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Panorama de la clase y repaso de MPC",
+   "detalle": "Se presenta la agenda (feasibility, estabilidad, MPC offline, tracking) y se repasan los conjuntos controllable, control invariant y feasibility set de la clase anterior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Prueba del lemma de feasibility con X1",
+   "detalle": "Se demuestra que si X1 es control invariante entonces MPC es persistently feasible, comparando las definiciones de one-step controllable set y de X0.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 165,
+   "fin_s": 645
+  },
+  {
+   "inicio": "10:45",
+   "tema": "Terminal set control invariante y feasibility",
+   "detalle": "Se enuncia el teorema de que un Xf control invariante garantiza persistent feasibility, se discute que el origen es una elección trivial pero muy restrictiva y se prueba por recursión hacia atrás desde XN-1 hasta X1.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 645,
+   "fin_s": 1327
+  },
+  {
+   "inicio": "22:07",
+   "tema": "De feasibility a estabilidad: tuning knobs",
+   "detalle": "Se resumen los tres parámetros de diseño (Xf, terminal cost P, horizonte N) y se plantea cómo elegirlos para garantizar estabilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1327,
+   "fin_s": 1392
+  },
+  {
+   "inicio": "23:12",
+   "tema": "Intuición y teorema de estabilidad de Lyapunov",
+   "detalle": "Se explica la idea de una función tipo energía que decrece a lo largo de las trayectorias para inferir estabilidad asintótica sin resolver las ecuaciones del sistema.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1392,
+   "fin_s": 1907
+  },
+  {
+   "inicio": "31:47",
+   "tema": "Teorema de estabilidad de MPC y supuestos",
+   "detalle": "Se enuncia el teorema con costo cuadrático, terminal set control invariante y una condición tipo Lyapunov sobre el terminal cost, y se plantea usar el costo óptimo J0* como candidata a función de Lyapunov.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1907,
+   "fin_s": 2189
+  },
+  {
+   "inicio": "36:29",
+   "tema": "Prueba: equilibrio y positividad de J0*",
+   "detalle": "Se muestra que el origen es equilibrio del lazo cerrado y que J0* es cero en el origen y positivo fuera de él.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2189,
+   "fin_s": 2556
+  },
+  {
+   "inicio": "42:36",
+   "tema": "Prueba: decrecimiento del costo óptimo",
+   "detalle": "Se construye una secuencia de control candidata (cola de la anterior más un control v que mantiene el estado en Xf) y, con la condición del terminal cost, se prueba J*(x1) < J*(x0), concluyendo estabilidad asintótica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2556,
+   "fin_s": 3445
+  },
+  {
+   "inicio": "57:25",
+   "tema": "Elección práctica de Xf y P",
+   "detalle": "Si A es estable se usa el maximal positive invariant set de la dinámica libre y P de la ecuación de Lyapunov; si es inestable, el set invariante del lazo cerrado LQR y P de la ecuación de Riccati.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3445,
+   "fin_s": 3973
+  },
+  {
+   "inicio": "1:06:13",
+   "tema": "MPC explícito offline",
+   "detalle": "La solución es una ley piecewise affine sobre una partición poliédrica del espacio de estados, que permite un lookup table online, con ventajas de validación pero partes tan grandes que hoy suele convenir optimizar online.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3973,
+   "fin_s": 4225
+  },
+  {
+   "inicio": "1:10:25",
+   "tema": "Receta de diseño y herramienta MPT3",
+   "detalle": "Se resume el procedimiento de tuning (Xf control invariante, Q y R libres, P según el teorema) y se menciona la toolbox MPT3 para el problem set 3.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4225,
+   "fin_s": 4287
+  },
+  {
+   "inicio": "1:11:27",
+   "tema": "MPC para tracking con delta controls",
+   "detalle": "Penalizar el control absoluto falla al seguir una referencia porque exige control no nulo; se reformula con la variación de control Δu = uk − uk−1 para obtener buen tracking.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4287,
+   "fin_s": 4475
+  },
+  {
+   "inicio": "1:14:35",
+   "tema": "Cierre y adelanto del curso",
+   "detalle": "Se cierra la parte con modelo conocido y se anticipa que desde la próxima semana el modelo será parcialmente desconocido, con adaptación o aprendizaje, y el problem set 3.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4475,
+   "fin_s": 4526
+  }
+ ],
+ "modelo": "sonnet"
+}

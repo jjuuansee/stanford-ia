@@ -1,0 +1,156 @@
+{
+ "resumen": "Clase sobre diffusion LLMs, un paradigma de generación de texto alternativo al autoregressive. Se motiva la idea de generar texto de forma holística desde ruido, se comparan la formulación continua y la discreta (masked diffusion, D3PM), se deriva la loss vía ELBO y se cubren entrenamiento, inferencia, failure modes, aceleración y combinación con speculative decoding.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "autoregressive generation",
+  "next token prediction",
+  "encoder-only",
+  "continuous diffusion",
+  "discrete diffusion",
+  "mask token",
+  "forward y reverse process",
+  "ELBO",
+  "Jensen's inequality",
+  "remasking",
+  "dLLM-cache",
+  "block diffusion",
+  "distillation",
+  "speculative decoding"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y disclaimer sobre la matemática",
+   "detalle": "Se presenta la clase como la primera dedicada a diffusion LLMs y se aconseja abordar las fórmulas desde la intuición y la probabilidad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Repaso del paradigma autoregressive",
+   "detalle": "Se repasa cómo los LLMs generan un token a la vez con transformers decoder-only y cross-entropy, y cómo el costo crece con la longitud de la respuesta.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 130,
+   "fin_s": 363
+  },
+  {
+   "inicio": "06:03",
+   "tema": "Limitaciones del next token prediction",
+   "detalle": "Se plantean tres límites: lentitud en respuestas largas, atención solo al pasado e imposibilidad de corregir errores ya generados.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 363,
+   "fin_s": 557
+  },
+  {
+   "inicio": "09:17",
+   "tema": "Inspiración desde la generación de imágenes",
+   "detalle": "Se motiva generar desde ruido con la analogía de la escultura de Michelangelo y se mencionan DDPM, score matching y flow matching.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 557,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Diffusion para texto y arquitectura encoder-only",
+   "detalle": "Con la analogía de escribir un discurso de lo general a lo específico, se plantea denoising iterativo con encoder-only y número de pasos independiente de la longitud.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 811,
+   "fin_s": 1258
+  },
+  {
+   "inicio": "20:58",
+   "tema": "Diffusion continua sobre embeddings",
+   "detalle": "Se adapta el proceso forward/reverse de imágenes a embeddings de tokens y se discuten sus problemas: espacio no significativo, loss L2 y ruido gaussiano.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1258,
+   "fin_s": 2030
+  },
+  {
+   "inicio": "33:50",
+   "tema": "Diffusion discreta y matriz de transición",
+   "detalle": "Se define un forward process directo sobre tokens con distribución categórica, mask token como estado absorbente y probabilidad alpha_t de seguir sin enmascarar.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2030,
+   "fin_s": 2907
+  },
+  {
+   "inicio": "48:27",
+   "tema": "Objetivo de máxima verosimilitud y reverse process",
+   "detalle": "Se plantea aprender el reverse process p theta por maximum likelihood, contrastándolo con la chain rule autoregresiva y con la marginalización intratable sobre trayectorias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2907,
+   "fin_s": 3630
+  },
+  {
+   "inicio": "1:00:30",
+   "tema": "Derivación del ELBO con Jensen",
+   "detalle": "Se obtiene una cota inferior tratable usando el forward process q y la desigualdad de Jensen sobre el log.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3630,
+   "fin_s": 4147
+  },
+  {
+   "inicio": "1:09:07",
+   "tema": "KL divergence y cómputo de los términos",
+   "detalle": "Se expresa el ELBO como KL entre q y p theta, y se calculan las probabilidades de los tokens enmascarados y no enmascarados en t-1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4147,
+   "fin_s": 4941
+  },
+  {
+   "inicio": "1:22:21",
+   "tema": "Loss final, entrenamiento e inferencia",
+   "detalle": "Con un noise schedule lineal la loss queda ponderada, y se describe el entrenamiento por enmascarado aleatorio y la inferencia con predicción, remasking y commit iterativos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4941,
+   "fin_s": 5198
+  },
+  {
+   "inicio": "1:26:38",
+   "tema": "Comparación con BERT y failure modes",
+   "detalle": "Se distingue diffusion de BERT y se muestran inconsistencias al decodificar tokens en paralelo, con remasking y confianza como remedios.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5198,
+   "fin_s": 5612
+  },
+  {
+   "inicio": "1:33:32",
+   "tema": "Velocidad de inferencia y caching",
+   "detalle": "Se analiza cuándo diffusion es más lenta que autoregressive y se proponen cache de prompt (dLLM-cache) y diffusion por bloques.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5612,
+   "fin_s": 6025
+  },
+  {
+   "inicio": "1:40:25",
+   "tema": "Reducir pasos con distillation",
+   "detalle": "Se explica la distillation de un teacher a un student para ajustar varios pasos de denoising en uno, llegando a unos 10 pasos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6025,
+   "fin_s": 6153
+  },
+  {
+   "inicio": "1:42:33",
+   "tema": "Eficiencia de la señal de entrenamiento",
+   "detalle": "Se compara el teacher forcing autoregresivo con la señal más débil de diffusion, que requiere cerca de 10 veces más cómputo para igual loss.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6153,
+   "fin_s": 6311
+  },
+  {
+   "inicio": "1:45:11",
+   "tema": "Combinar ambos con speculative decoding y cierre",
+   "detalle": "Se propone un dLLM como draft model con verificador autoregressive, y se destacan ventajas en coding y fill in the middle junto con el costo de entrenamiento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6311,
+   "fin_s": 6487
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,170 @@
+{
+ "resumen": "La charla analiza cómo los sistemas de machine learning pueden tratar de forma desigual a distintos grupos demográficos, con ejemplos en publicidad, justicia penal, medicina, contratación y reconocimiento facial. Hacia el final, presenta un experimento sobre detección de peatones en conducción autónoma que muestra un peor rendimiento para personas de piel más oscura, y defiende la necesidad de evaluaciones independientes y rigurosas antes del despliegue.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación",
+  "Visión por computadora y CNNs",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Sesgo algorítmico",
+  "Fairness (equidad) en ML",
+  "Tasas de error por grupo demográfico",
+  "Datos de entrenamiento no representativos",
+  "Bucles de retroalimentación en predicción policial",
+  "Caja negra y opacidad de modelos propietarios",
+  "Validación y testing en entornos de despliegue",
+  "Average precision (AP) e IoU",
+  "Detección de peatones en conducción autónoma",
+  "Intervalos de confianza y significancia estadística",
+  "Sesgo humano frente a decisiones algorítmicas",
+  "Costos asimétricos de los errores"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y expectativas sobre el ML",
+   "detalle": "Se presenta el tema y se describe el entusiasmo por aplicar machine learning a casi cualquier dominio, desde casos triviales hasta decisiones serias.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 265
+  },
+  {
+   "inicio": "04:25",
+   "tema": "Sesgos documentados en tecnologías de uso masivo",
+   "detalle": "Se repasan casos de publicidad laboral sesgada, software de justicia penal, etiquetado racista de Google y el sistema de contratación de Amazon.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 265,
+   "fin_s": 522
+  },
+  {
+   "inicio": "08:42",
+   "tema": "Sesgo en medicina y sistemas propietarios",
+   "detalle": "Se muestra que la calidad de la atención médica varía según grupos demográficos y que los sistemas comerciales de ML suelen ser opacos y propietarios.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 522,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Reconocimiento facial y muestras poco representativas",
+   "detalle": "Se describe el caso de falsos positivos en el reconocimiento facial de Amazon y la necesidad de datos representativos en diagnósticos como el cáncer de piel.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 789,
+   "fin_s": 886
+  },
+  {
+   "inicio": "14:46",
+   "tema": "Arrestos como señal para la predicción policial",
+   "detalle": "Se explica cómo usar historiales de arrestos para asignar policía genera bucles de retroalimentación que sobrerrepresentan ciertos barrios.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 886,
+   "fin_s": 984
+  },
+  {
+   "inicio": "16:24",
+   "tema": "Causas posibles del sesgo y stakeholders",
+   "detalle": "Se discuten hipótesis como la elección de algoritmos, las distribuciones de features, la menor cantidad de datos en grupos chicos y quiénes participan en las decisiones de diseño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 984,
+   "fin_s": 1212
+  },
+  {
+   "inicio": "20:12",
+   "tema": "Validación en entornos similares al despliegue",
+   "detalle": "Se advierte que un modelo entrenado en un contexto puede fallar en otro por cambios de clima, infraestructura o población, y se insiste en testear en condiciones cercanas a las reales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1212,
+   "fin_s": 1490
+  },
+  {
+   "inicio": "24:50",
+   "tema": "Definiciones de injusticia: error frente a tasas de decisión",
+   "detalle": "Se distingue entre sistemas con tasas de error desiguales por grupo y sistemas que, sin errores, asignan resultados a ritmos distintos según el grupo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1490,
+   "fin_s": 1730
+  },
+  {
+   "inicio": "28:50",
+   "tema": "Jueces, sesgos humanos y herramientas de apoyo",
+   "detalle": "Se ejemplifica con jueces cuyas decisiones cambian según el momento del día o la información recibida, y se plantea la necesidad de pilotear las herramientas con sus usuarios reales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1730,
+   "fin_s": 1899
+  },
+  {
+   "inicio": "31:39",
+   "tema": "Confianza en algoritmos frente a decisiones humanas",
+   "detalle": "Se analiza por qué las personas cuestionan menos las predicciones de una máquina que las de otro humano y si los algoritmos reemplazan mejor o peor el juicio humano.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1899,
+   "fin_s": 2657
+  },
+  {
+   "inicio": "44:17",
+   "tema": "Datos históricos y su impacto en los préstamos",
+   "detalle": "Se argumenta que la uniformidad de un modelo puede eliminar alternativas, como en el caso de los créditos hipotecarios históricamente negados a ciertos grupos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2657,
+   "fin_s": 2722
+  },
+  {
+   "inicio": "45:22",
+   "tema": "Marco legal y responsabilidad por decisiones automatizadas",
+   "detalle": "Se examina por qué el derecho tiene dificultades con sistemas sin intención clara, en qué áreas podría aplicarse y el caso de un auto autónomo con responsabilidad incierta.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2722,
+   "fin_s": 2958
+  },
+  {
+   "inicio": "49:18",
+   "tema": "Costos asimétricos de los distintos tipos de error",
+   "detalle": "Se señala que el error promedio 0-1 rara vez es la métrica correcta, porque un falso negativo en un auto autónomo puede ser mucho más grave que un falso positivo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2958,
+   "fin_s": 3020
+  },
+  {
+   "inicio": "50:20",
+   "tema": "Detección de peatones: hipótesis y contexto",
+   "detalle": "Se presenta el trabajo reciente sobre detección de peatones y señales de tránsito, con la hipótesis de que el desempeño varía según el tono de piel.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3020,
+   "fin_s": 3383
+  },
+  {
+   "inicio": "56:23",
+   "tema": "Metodología: datasets, modelos y métricas",
+   "detalle": "Se describen los modelos y datasets académicos usados, la anotación agregada de tono de piel y las métricas de average precision evaluadas por grupo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3383,
+   "fin_s": 3513
+  },
+  {
+   "inicio": "58:33",
+   "tema": "Resultados por tono de piel y limitaciones estadísticas",
+   "detalle": "Se muestra que la AP es algo mayor para peatones de piel clara, aunque sin intervalos de confianza y con la necesidad de unas 15.000 imágenes para una conclusión sólida.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3513,
+   "fin_s": 3778
+  },
+  {
+   "inicio": "1:02:58",
+   "tema": "Posibles causas: contraste, oclusión y desbalance",
+   "detalle": "Se descartan como causas principales el contraste nocturno y la oclusión, y se señala que el dataset tiene una proporción de 3 a 4 veces más peatones de piel clara.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3778,
+   "fin_s": 3934
+  },
+  {
+   "inicio": "1:05:34",
+   "tema": "Conclusiones y llamado a evaluación independiente",
+   "detalle": "Se advierte que los datasets públicos pueden no representar bien a todos los peatones y se pide que las empresas financien evaluaciones independientes en contextos reales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3934,
+   "fin_s": 4049
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

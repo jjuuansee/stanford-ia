@@ -1,0 +1,111 @@
+{
+ "resumen": "El video es la lab de validación de modelos del capítulo 5 de Statistical Learning con Python. Compara el validation set con cross-validation (LOOCV y K-fold) usando regresión lineal por mínimos cuadrados sobre el dataset Auto. Muestra cómo elegir el grado del polinomio y por qué la estimación del error depende del split.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "validation set",
+  "train/test split",
+  "cross-validation",
+  "LOOCV",
+  "K-fold cross-validation",
+  "MSE",
+  "selección del grado del polinomio",
+  "variabilidad según el random seed",
+  "scikit-learn cross_validate",
+  "wrapper sklearn_sm de statsmodels",
+  "shuffle y random_state"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la validación de modelos",
+   "detalle": "Se presenta el objetivo de validar modelos entrenando en datos separados y evaluando en datos de validación o test que no participaron del entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "API uniforme de scikit-learn y los imports",
+   "detalle": "Se explica que scikit-learn permite validar distintos estimadores casi con el mismo código y se revisan los imports clave como KFold, cross_validate y el wrapper de ISLP.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 32,
+   "fin_s": 124
+  },
+  {
+   "inicio": "02:04",
+   "tema": "Validation set con regresión lineal en Auto",
+   "detalle": "Se parte el dataset Auto en dos mitades de 196 datos, se ajusta mínimos cuadrados con horsepower y se obtiene un MSE de 23.62 en validación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 124,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Elegir el grado del polinomio con validation",
+   "detalle": "Se usa un loop con una función auxiliar para calcular el MSE en validación para distintos grados de horsepower, viendo mejora fuerte del lineal al cuadrático y poca o ninguna mejora después.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 190,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Variabilidad del resultado según el random seed",
+   "detalle": "Cambiar la semilla produce otra partición 50/50 y el MSE lineal pasa de 23.6 a 20.7, lo que muestra que el resultado depende del split.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 256,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Limitaciones del validation set y motivación de CV",
+   "detalle": "Se discute que usar solo la mitad de los datos para entrenar es un mal aprovechamiento, y que LOOCV entrena con 391 datos y reduce la variabilidad entre splits.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 320,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Primer cross-validate con regresión lineal",
+   "detalle": "Se usa sklearn_sm para envolver OLS de statsmodels y cross_validate para validar el modelo lineal con horsepower.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 382,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Leave-one-out cross-validation con cv igual a n",
+   "detalle": "Se pasa cv igual al número de filas, lo que equivale a LOOCV, ajustando el modelo n veces con n menos 1 datos cada vez.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 413,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "10-fold cross-validation con KFold y shuffle",
+   "detalle": "Se define KFold con 10 splits, shuffle=True y random_state=0, de modo que cada ajuste usa alrededor del 90% de los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 477,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Estimación por grado de polinomio con 10-fold",
+   "detalle": "Se corre un loop de cross-validation para polinomios hasta grado 5 y se observa el mismo patrón: no hay mejora más allá del cuadrático.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 539,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Cierre y tarea: ShuffleSplit para test y train",
+   "detalle": "Se menciona que el enfoque train/test también puede hacerse con ShuffleSplit en lugar de KFold, y se deja como ejercicio para hacer offline.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 572,
+   "fin_s": 600
+  }
+ ],
+ "modelo": "haiku"
+}

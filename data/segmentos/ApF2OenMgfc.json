@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase introductoria de CS329H sobre aprendizaje automático a partir de preferencias humanas. Se presentan la logística del curso (textbook, homeworks, proyecto grupal), el encuadre del campo (elicitación eficiente y efectiva de valores y preferencias) y un recorrido por aplicaciones como RLHF, recommender systems, robótica y metric elicitation. También se discuten problemas abiertos como reward models, reward hacking, sesgos de los labelers y ética.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "IA y sociedad, ética y economía",
+  "Interacción humano-IA",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "human preferences",
+  "RLHF",
+  "reward model",
+  "pairwise preferences",
+  "DPO",
+  "supervised fine-tuning",
+  "reward hacking",
+  "metric elicitation",
+  "dueling bandits",
+  "query efficiency",
+  "recommender systems",
+  "sesgo de los labelers"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y estructura del curso",
+   "detalle": "Se presenta el equipo docente, el carácter nuevo del curso, el textbook y los cuatro módulos (modelado de elección humana, preference learning, optimización model-free y valores/alineación).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Homeworks, proyecto y participación",
+   "detalle": "Se explican el peso del 60% en homeworks, los proyectos en grupos de hasta cinco personas y la participación vía Ed y GitHub.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 229,
+   "fin_s": 421
+  },
+  {
+   "inicio": "07:01",
+   "tema": "Background del instructor y definición del campo",
+   "detalle": "Se cuenta la experiencia previa en metric elicitation y se propone una definición del área centrada en elicitar valores y preferencias de forma eficiente y efectiva.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 421,
+   "fin_s": 672
+  },
+  {
+   "inicio": "11:12",
+   "tema": "Por qué 'interactivamente' y qué es preferencia",
+   "detalle": "Se discute que todo el ML aprende de humanos de forma implícita, mientras que este curso se enfoca en señales explícitas e interactivas, incluida la inconsistencia humana.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 672,
+   "fin_s": 892
+  },
+  {
+   "inicio": "14:52",
+   "tema": "Alcance, aplicaciones y prerrequisitos",
+   "detalle": "Se enumeran fundamentos (economía, psicología), aplicaciones (lenguaje, robótica, logística) y los prerrequisitos de ML básico.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 892,
+   "fin_s": 1047
+  },
+  {
+   "inicio": "17:27",
+   "tema": "El humano en el loop y supuestos",
+   "detalle": "Se plantean preguntas sobre racionalidad, ruido, expertise, agregación de preferencias individuales y grupales, y comportamiento estratégico.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1047,
+   "fin_s": 1233
+  },
+  {
+   "inicio": "20:33",
+   "tema": "Dimensión ética y representatividad",
+   "detalle": "Se discute que elegir de quién se obtienen preferencias tiene efectos downstream y cómo representar distintos grupos, más preguntas sobre pocos datos y proyectos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1233,
+   "fin_s": 1652
+  },
+  {
+   "inicio": "27:32",
+   "tema": "Qué queda fuera y feedback humano en ML",
+   "detalle": "Se aclara lo que no se cubre (decisiones del diseñador, inductive biases, HCI) y se muestra cómo el feedback humano atraviesa todo el pipeline de ML.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1652,
+   "fin_s": 1937
+  },
+  {
+   "inicio": "32:17",
+   "tema": "Pipeline de RLHF y antecedentes en NLP",
+   "detalle": "Se repasan ejemplos históricos de feedback humano en lenguaje y los pasos de pre-training, supervised fine-tuning, comparison data y optimización con PPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1937,
+   "fin_s": 2412
+  },
+  {
+   "inicio": "40:12",
+   "tema": "Preguntas: implementación, datos y reward models",
+   "detalle": "Se discuten el trabajo con GPUs, por qué la academia usa menos preferencias, la dificultad de reusar reward models y el rol de DPO frente a reward models explícitos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2412,
+   "fin_s": 3301
+  },
+  {
+   "inicio": "55:01",
+   "tema": "Motivaciones y huecos actuales",
+   "detalle": "Se muestran resultados de summarization con feedback humano, razones para usar preferencias y problemas como sesgos hacia respuestas largas, hallucination y ética del labeling.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3301,
+   "fin_s": 3811
+  },
+  {
+   "inicio": "1:03:31",
+   "tema": "Sesgos de valores en modelos de lenguaje",
+   "detalle": "Un estudio con la encuesta Pew muestra que los modelos reflejan opiniones de grupos californianos y estadounidenses.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3811,
+   "fin_s": 3967
+  },
+  {
+   "inicio": "1:06:07",
+   "tema": "Aplicaciones: exoesqueleto y metric elicitation",
+   "detalle": "Se presentan la calibración de un exoesqueleto con preferencias por pares, dueling bandits, metric elicitation e inverse decision theory.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3967,
+   "fin_s": 4252
+  },
+  {
+   "inicio": "1:10:52",
+   "tema": "Recommender systems, RL y reward hacking",
+   "detalle": "Se cubren sistemas de recomendación, aprendizaje de demostraciones en RL y el ejemplo del bote que explota la función de recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4252,
+   "fin_s": 4507
+  },
+  {
+   "inicio": "1:15:07",
+   "tema": "Supuestos de modelado y cierre",
+   "detalle": "Se resumen los supuestos de humano racional y modelos de elección discreta, el enfoque de breadth sobre depth y lo que viene en la próxima clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4507,
+   "fin_s": 4623
+  }
+ ],
+ "modelo": "sonnet"
+}

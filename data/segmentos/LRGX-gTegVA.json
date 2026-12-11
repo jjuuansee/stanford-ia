@@ -1,0 +1,154 @@
+{
+ "resumen": "Yash Patel, fundador de Applied Compute y ex investigador de post-training en OpenAI, repasa la evolución de los modelos de lenguaje, desde el deep learning y los transformers hasta los modelos de razonamiento. Explica por qué el RL con recompensas verificables, la continual learning y la especialización de modelos en empresas son las próximas fronteras.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "AlexNet y el salto del deep learning con GPUs e ImageNet",
+  "Self-attention y arquitectura Transformer",
+  "Pre-training con next-token prediction",
+  "Scaling laws (Kaplan y Chinchilla)",
+  "RLHF y preference tuning",
+  "Modelos de razonamiento y test-time compute",
+  "RL con recompensas verificables (RLVR)",
+  "Evals como hoja de ruta de entrenamiento",
+  "Especialización de modelos para empresas",
+  "Continual learning y aprendizaje con recompensas escasas",
+  "Datos sintéticos y RL environments",
+  "Arquitecturas no-Transformer (Mamba)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de Yash Patel y su trayectoria",
+   "detalle": "Se presenta al invitado y cuenta su paso de Stanford a OpenAI, el origen de Applied Compute y el gap entre modelos generales y datos empresariales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 73
+  },
+  {
+   "inicio": "01:13",
+   "tema": "Historia del deep learning desde AlexNet",
+   "detalle": "Se ubica AlexNet como punto de quiebre del deep learning, con GPUs y ImageNet, y se contrasta con el feature engineering manual previo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 73,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Transformers, attention y pre-training",
+   "detalle": "Se explica por qué el Transformer escala mejor que las RNN y LSTM, el entrenamiento por next-token prediction y las scaling laws de Kaplan y Chinchilla.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 352,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Del modelo base al asistente: RLHF y razonamiento",
+   "detalle": "Se describe cómo el preference tuning convierte un modelo base en asistente y cómo el chain of thought emerge de RL con compute masivo en modelos como o1.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 509,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Cuellos de botella: datos, continual learning y RL",
+   "detalle": "Se repasa cómo el cuello de botella fue pasando de compute a arquitectura y datos, y se plantea el continual learning como el próximo desafío.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 636,
+   "fin_s": 730
+  },
+  {
+   "inicio": "12:10",
+   "tema": "Por qué código y generación de slides con RLVR",
+   "detalle": "Se explica que código y matemática son ideales para RLVR porque se pueden verificar, y cómo combinar recompensas funcionales con un reward model de estética.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 730,
+   "fin_s": 882
+  },
+  {
+   "inicio": "14:42",
+   "tema": "Pre-training vs. post-training y escasez de datos",
+   "detalle": "Se comparan ambas etapas, se discute el agotamiento de datos de internet y el rol de los datos sintéticos y los RL environments.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 882,
+   "fin_s": 1068
+  },
+  {
+   "inicio": "17:48",
+   "tema": "Evals: definir qué es bueno y malo",
+   "detalle": "Se explica por qué los evals guían la hoja de ruta de los labs, cómo RL optimiza sobre ellos y por qué cada empresa necesita sus propios evals.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1068,
+   "fin_s": 1282
+  },
+  {
+   "inicio": "21:22",
+   "tema": "Applied Compute y el caso DoorDash",
+   "detalle": "Se cuenta el origen de la empresa y cómo se mejoró la extracción de menús de DoorDash usando un VLM optimizado directamente contra la tasa de error.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1282,
+   "fin_s": 1439
+  },
+  {
+   "inicio": "23:59",
+   "tema": "Especializar modelos vs. esperar al próximo modelo",
+   "detalle": "Se argumenta que el ROI de entrenar modelos propios con RL es alto aunque salgan modelos más grandes, y se estima el costo relativo de pre-training y post-training.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1439,
+   "fin_s": 1563
+  },
+  {
+   "inicio": "26:03",
+   "tema": "Agentes en productos: Windsurf, Ramp y harness",
+   "detalle": "Se dan ejemplos de modelos pequeños entrenados con RL para tareas específicas, y se habla de harness, contexto y ensambles de modelos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1563,
+   "fin_s": 1783
+  },
+  {
+   "inicio": "29:43",
+   "tema": "Continual learning con Cursor y context-based learning",
+   "detalle": "Se muestra cómo Cursor entrena online con señales implícitas de telemetría y cómo Applied Compute aprende de trazas pasadas sin actualizar pesos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1783,
+   "fin_s": 1971
+  },
+  {
+   "inicio": "32:51",
+   "tema": "¿Los Transformers seguirán dominando?",
+   "detalle": "Se debate si la arquitectura Transformer seguirá siendo dominante frente a alternativas como Mamba, con posiciones de Ilya Sutskever y Yann LeCun.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1971,
+   "fin_s": 2159
+  },
+  {
+   "inicio": "35:59",
+   "tema": "Escasez de compute, hardware y mercado de datos",
+   "detalle": "Se analizan el límite de compute y energía, el margen de Nvidia, la posibilidad de chips propios y la dificultad creciente del mercado de datos para RL.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2159,
+   "fin_s": 2411
+  },
+  {
+   "inicio": "40:11",
+   "tema": "Preguntas rápidas: próxima idea y apuestas",
+   "detalle": "Se responde qué construiría si no estuviera en Applied Compute, qué apuestas hace a largo plazo y qué tendencias considera sobrevaloradas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2411,
+   "fin_s": 2566
+  },
+  {
+   "inicio": "42:46",
+   "tema": "Producto favorito y cierre de la charla",
+   "detalle": "Se comenta el uso de Image GPT como herramienta de visualización y se cierra la charla con agradecimientos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2566,
+   "fin_s": 2890
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

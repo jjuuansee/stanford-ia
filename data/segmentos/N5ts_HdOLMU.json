@@ -1,0 +1,217 @@
+{
+ "resumen": "Charla de Motional, empresa de vehículos autónomos, sobre los desafíos de seguridad en IA aplicada a la conducción autónoma. El orador explica por qué la seguridad de los componentes de aprendizaje es difícil de verificar, cómo se diseñan la pila de software y los métodos de testeo, y qué líneas de investigación considera prometedoras, como la incertidumbre calibrada, el adaptive stress testing y la cuantificación del riesgo.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "IA aplicada (salud, ciencia, robótica)",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Modelo V en ingeniería de seguridad",
+  "Safety case",
+  "ISO 26262 y funcional safety",
+  "SOTIF (ISO 21448)",
+  "Fragilidad de redes neuronales fuera de distribución",
+  "Opacidad de redes neuronales",
+  "Calibración de incertidumbre",
+  "Adaptive stress testing",
+  "Reachability analysis",
+  "Stochastic MPC",
+  "Positive risk balance",
+  "Value at Risk aplicado a colisiones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y de Motional",
+   "detalle": "Se presenta Motional como OEM de vehículos autónomos asociado con Hyundai, y se repasa la trayectoria profesional del orador en sistemas críticos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 269
+  },
+  {
+   "inicio": "04:29",
+   "tema": "Por qué la autonomía nivel 4-5 no está resuelta",
+   "detalle": "Se critica la afirmación de que la conducción autónoma estaba resuelta y se presenta la agenda de la charla.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 269,
+   "fin_s": 332
+  },
+  {
+   "inicio": "05:32",
+   "tema": "Ingeniería de seguridad frente a componentes de IA",
+   "detalle": "Se explica cómo la introducción de componentes de aprendizaje cambia los procesos clásicos de ingeniería de seguridad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 332,
+   "fin_s": 459
+  },
+  {
+   "inicio": "07:39",
+   "tema": "Fallas de software históricas y mal uso",
+   "detalle": "Se describen casos como la aceleración no intencionada de Toyota, el apagón del noreste de 2003 y el bot Tay de Microsoft.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 459,
+   "fin_s": 552
+  },
+  {
+   "inicio": "09:12",
+   "tema": "Modelo V y safety case tradicional",
+   "detalle": "Se presenta el modelo V de diseño, verificación y validación, y el safety case que justifica que el riesgo es aceptable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 552,
+   "fin_s": 653
+  },
+  {
+   "inicio": "10:53",
+   "tema": "Requisitos y verificación de componentes de IA",
+   "detalle": "Se discute qué significa escribir un requisito de seguridad para una red neuronal y por qué es difícil verificarla como software convencional.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 653,
+   "fin_s": 817
+  },
+  {
+   "inicio": "13:37",
+   "tema": "ISO 26262 frente a ISO 21448 (SOTIF)",
+   "detalle": "Se explica que ISO 26262 cubre la seguridad funcional pero no alcanza para componentes de IA, y que ISO 21448 aborda la seguridad de la funcionalidad prevista.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 817,
+   "fin_s": 881
+  },
+  {
+   "inicio": "14:41",
+   "tema": "Fallas por condiciones del entorno en sensores",
+   "detalle": "Se muestran ejemplos como el sol dando de frente a la cámara o carteles alterados, que pueden hacer fallar el sistema aunque el hardware y el software estén bien diseñados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 881,
+   "fin_s": 978
+  },
+  {
+   "inicio": "16:18",
+   "tema": "Fragilidad, opacidad y espacio de entrada intratable",
+   "detalle": "Se analizan la brittleness de la IA con el ejemplo del gato, la opacidad de las redes, el espacio de estados intratable y las salidas probabilísticas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 978,
+   "fin_s": 1169
+  },
+  {
+   "inicio": "19:29",
+   "tema": "Validación con simulación, pista cerrada y ruta",
+   "detalle": "Se resumen los desafíos específicos de conducción autónoma y las tres formas de testeo: simulación, pista cerrada y evaluación en vía pública.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1169,
+   "fin_s": 1294
+  },
+  {
+   "inicio": "21:34",
+   "tema": "Arquitectura sense-plan-act y sensores",
+   "detalle": "Se describe la pila de software en sense, plan y act, con cámaras, LiDAR y radar, y el rol del mapa semántico y la localización.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1294,
+   "fin_s": 1582
+  },
+  {
+   "inicio": "26:22",
+   "tema": "Percepción, predicción y planificación de trayectorias",
+   "detalle": "Se explica cómo la red de percepción genera objetos rastreados, cómo se predicen sus estados futuros y cómo el planificador genera la trayectoria y los comandos de control.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1582,
+   "fin_s": 1775
+  },
+  {
+   "inicio": "29:35",
+   "tema": "Propagación de errores dentro de la pila",
+   "detalle": "Se muestra cómo errores de localización, mapa y percepción llegan al planificador, que debe tomar decisiones seguras con información imperfecta.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1775,
+   "fin_s": 1962
+  },
+  {
+   "inicio": "32:42",
+   "tema": "IA con conciencia de incertidumbre",
+   "detalle": "Se propone que las redes detecten cuándo una entrada puede clasificarse mal, con calibración confiable y no solo la salida del softmax.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1962,
+   "fin_s": 2091
+  },
+  {
+   "inicio": "34:51",
+   "tema": "Adaptive stress testing para encontrar fallas",
+   "detalle": "Se presenta el adaptive stress testing como método de caja negra con un agente de RL que perturba variables para hallar secuencias que llevan a colisiones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2091,
+   "fin_s": 2252
+  },
+  {
+   "inicio": "37:32",
+   "tema": "Cuatro fuentes de incertidumbre en conducción",
+   "detalle": "Se describen la incertidumbre multimodal, de existencia, de tracking y de clasificación, con ejemplos de Las Vegas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2252,
+   "fin_s": 2441
+  },
+  {
+   "inicio": "40:41",
+   "tema": "Costo de colisión y transferencia de energía cinética",
+   "detalle": "Se explica por qué la severidad de un choque depende de la energía cinética transferida y cómo la incertidumbre en posición, velocidad y rumbo afecta ese cálculo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2441,
+   "fin_s": 2569
+  },
+  {
+   "inicio": "42:49",
+   "tema": "Reachability analysis y máxima autoridad de control",
+   "detalle": "Se presentan los estados alcanzables de los agentes como método para detectar colisiones, con el desafío de que sea computacionalmente eficiente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2569,
+   "fin_s": 2754
+  },
+  {
+   "inicio": "45:54",
+   "tema": "Stochastic MPC y planificación bajo incertidumbre",
+   "detalle": "Se explica cómo incorporar múltiples futuros posibles en la optimización de MPC con restricciones probabilísticas, y se menciona el enfoque con POMDPs.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2754,
+   "fin_s": 2949
+  },
+  {
+   "inicio": "49:09",
+   "tema": "Positive risk balance y cuantificación del riesgo",
+   "detalle": "Se discute el concepto de balance de riesgo positivo, comparado con el juramento hipocrático, y la falta de métricas aceptadas para medir el riesgo de un vehículo autónomo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2949,
+   "fin_s": 3048
+  },
+  {
+   "inicio": "50:48",
+   "tema": "Severidad, frecuencia y Value at Risk en AV",
+   "detalle": "Se presenta el trabajo con Allstate que combina severidad y frecuencia de colisiones y adapta el Value at Risk de finanzas, junto con las limitaciones de datos por la cola larga de la distribución.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3048,
+   "fin_s": 3277
+  },
+  {
+   "inicio": "54:37",
+   "tema": "Norma cuantitativa de riesgo propuesta en Suecia",
+   "detalle": "Se describe una propuesta de norma de riesgo cuantitativa que agrupa las colisiones por niveles de severidad y podría combinarse con el VaR.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3277,
+   "fin_s": 3342
+  },
+  {
+   "inicio": "55:42",
+   "tema": "Seguridad percibida y comunicación expresiva con peatones",
+   "detalle": "Se muestra un estudio en realidad virtual sobre cómo el vehículo puede transmitir intenciones, por ejemplo con desaceleración expresiva, para dar confianza a los peatones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3342,
+   "fin_s": 3498
+  },
+  {
+   "inicio": "58:18",
+   "tema": "Cierre y pregunta sobre validez de la simulación",
+   "detalle": "El orador cierra la charla afirmando que la conducción autónoma no está resuelta y responde que el equipo está haciendo un estudio de correlación entre simulación y datos reales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3498,
+   "fin_s": 3606
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

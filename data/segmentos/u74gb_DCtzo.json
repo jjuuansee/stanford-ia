@@ -1,0 +1,186 @@
+{
+ "resumen": "Charla de Juan Mai... (Georgia Tech) sobre IA responsable: cómo la interpretabilidad visual ayuda a detectar y mitigar riesgos de seguridad en LLMs y modelos generativos. Muestra herramientas como LLM Safety Basin, Shape it Up, LLM Attributor, WizMap y ConceptAttention, y cierra con una línea de trabajo en educación en IA (Transformer Explainer, Diffusion Explainer y otros).",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "Safety basin",
+  "Fine-tuning y pérdida de guardrails",
+  "Static vs. dynamic safety shaping",
+  "Interpretación visual",
+  "LLM Attributor (atribución a datos de entrenamiento)",
+  "WizMap y embeddings",
+  "ConceptAttention",
+  "Self-attention en diffusion transformers",
+  "Mapas de saliencia",
+  "3D Gaussian Splatting y manipulación",
+  "Temperatura y distribución de probabilidad",
+  "AI explainers en el navegador"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del grupo y agenda de la charla",
+   "detalle": "Se presenta el grupo de investigación, que trabaja en la intersección de IA e inteligencia humana, y se anticipa el programa en tres bloques: seguridad, interpretabilidad y educación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Motivación: riesgos de la IA en aplicaciones críticas",
+   "detalle": "Se argumenta por qué la IA segura es necesaria, con ejemplos como el accidente de un auto autónomo y las alucinaciones de los chatbots, y se plantea que los métodos actuales no siempre se entienden bien.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 66,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Safety basin: perturbaciones y ruptura de guardrails",
+   "detalle": "Se muestra que al perturbar los parámetros de un LLM alineado, sus guardrails de seguridad se mantienen un rango y luego colapsan abruptamente, formando una forma de cuenca que aparece en distintos modelos; incluye preguntas sobre el espacio latente.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 253,
+   "fin_s": 662
+  },
+  {
+   "inicio": "11:02",
+   "tema": "Static safety shaping y sus limitaciones en fine-tuning",
+   "detalle": "Se describe el enfoque habitual de conservar o descartar ejemplos completos de entrenamiento y se muestra que, ante falsos negativos de un guardrail, la seguridad cae de forma notable.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 662,
+   "fin_s": 1033
+  },
+  {
+   "inicio": "17:13",
+   "tema": "Survey Interpretation meets Safety y su taxonomía",
+   "detalle": "Se presenta un relevamiento de 76 trabajos que organiza técnicas de interpretación según la etapa del flujo del LLM (entrenamiento, datos, inferencia y generación) e identifica vacíos de investigación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1033,
+   "fin_s": 1188
+  },
+  {
+   "inicio": "19:48",
+   "tema": "LLM Attributor: atribuir outputs inseguros a datos",
+   "detalle": "Se explica la herramienta que busca qué ejemplos de entrenamiento causaron una generación insegura, con una demo sobre teorías conspirativas del incendio de Hawái de 2023.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1188,
+   "fin_s": 1312
+  },
+  {
+   "inicio": "21:52",
+   "tema": "WizMap: visualizar embeddings de datasets masivos",
+   "detalle": "Se muestra cómo WizMap permite explorar millones de puntos de datos en el navegador, con resúmenes multiescala, búsqueda y visualización temporal, y su extensión posterior con Apple.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1312,
+   "fin_s": 1501
+  },
+  {
+   "inicio": "25:01",
+   "tema": "ConceptAttention: mapas de saliencia en imágenes generadas",
+   "detalle": "Se presenta el objetivo de visualizar cualquier concepto dentro de una imagen generada por modelos text-to-image basados en diffusion transformers, sin entrenamiento adicional.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1501,
+   "fin_s": 1721
+  },
+  {
+   "inicio": "28:41",
+   "tema": "Demo y comparación de ConceptAttention con cross-attention",
+   "detalle": "Se comparan mapas de calor más nítidos de ConceptAttention contra métodos basados en cross-attention, y se muestra que detecta conceptos ausentes del prompt, como la pelota o el pasto.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1721,
+   "fin_s": 1877
+  },
+  {
+   "inicio": "31:17",
+   "tema": "Cómo funciona: self-attention multimodal y tokens de concepto",
+   "detalle": "Se explica que el método usa los vectores de salida del self-attention en cada iteración de un diffusion transformer, en lugar de la matriz de atención, y que se agregan tokens de concepto para calcular la saliencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1877,
+   "fin_s": 2095
+  },
+  {
+   "inicio": "34:55",
+   "tema": "Preguntas sobre alcance y comparación de ConceptAttention",
+   "detalle": "Se discute si el usuario debe saber qué buscar y cómo se compara el método con enfoques de segmentación entrenados, que pueden superarlo con más costo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2095,
+   "fin_s": 2252
+  },
+  {
+   "inicio": "37:32",
+   "tema": "Vulnerabilidades y manipulación de 3D Gaussian Splatting",
+   "detalle": "Se explica qué es 3DGS y se muestra cómo un creador malicioso puede inyectar objetos que cambian según el ángulo de cámara, como señales de stop o autos que desaparecen, con implicancias para sistemas autónomos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2252,
+   "fin_s": 2596
+  },
+  {
+   "inicio": "43:16",
+   "tema": "Transición a educación: por qué construir AI explainers",
+   "detalle": "Se explica que para avanzar en investigación de seguridad hace falta entender bien los métodos, y que por eso el grupo desarrolla herramientas explicativas usadas por más de un millón de usuarios.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2596,
+   "fin_s": 2626
+  },
+  {
+   "inicio": "43:46",
+   "tema": "Suite de AI explainers para aprender modelos",
+   "detalle": "Se presenta la familia de explainers (Transformer, Diffusion, CNN y GAN) que corren en el navegador sin instalación y se usan en cursos universitarios.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2626,
+   "fin_s": 2689
+  },
+  {
+   "inicio": "44:49",
+   "tema": "Transformer Explainer: arquitectura y temperatura en vivo",
+   "detalle": "Se muestra cómo la herramienta conecta la vista general del transformer con el detalle matemático, y cómo ajustar la temperatura cambia la distribución de probabilidad del siguiente token.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2689,
+   "fin_s": 2905
+  },
+  {
+   "inicio": "48:25",
+   "tema": "Diseño de explainers y limitaciones de un solo modelo",
+   "detalle": "Se justifica el valor de aprender en el navegador para estudiantes e instructores, y se reconoce que estas herramientas están pensadas para un único modelo, lo que motiva extenderlas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2905,
+   "fin_s": 3030
+  },
+  {
+   "inicio": "50:30",
+   "tema": "Generación automática de visualizaciones desde código",
+   "detalle": "Se presenta ManimML, que genera animaciones a partir de código similar a PyTorch, como un camino para escalar los explainers a más arquitecturas, aún en desarrollo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3030,
+   "fin_s": 3092
+  },
+  {
+   "inicio": "51:32",
+   "tema": "Preguntas sobre si la atribución de LLM Attributor es causal",
+   "detalle": "Se aclara que el método evalúa cómo cambia la pérdida al pasar por los datos de entrenamiento, con cierto componente causal, y que su costo computacional es alto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3092,
+   "fin_s": 3185
+  },
+  {
+   "inicio": "53:05",
+   "tema": "Preguntas sobre ensanchar la cuenca de seguridad",
+   "detalle": "Se debate si es posible evitar la cuenca o ensancharla, y se señala que la cobertura de los guardrails actuales parece insuficiente y que el tema queda abierto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3185,
+   "fin_s": 3308
+  },
+  {
+   "inicio": "55:08",
+   "tema": "Preguntas sobre feedback de usuarios de los explainers",
+   "detalle": "Se discuten patrones de diseño comunes, como empezar por una vista general, y los desafíos específicos de visualizar tokens de texto frente a imágenes, junto con la dificultad de construir estas herramientas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3308,
+   "fin_s": 3511
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

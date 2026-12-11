@@ -1,0 +1,122 @@
+{
+ "resumen": "La clase explica cómo estimar el test error de modelos lineales para poder elegirlos, comparando dos enfoques: ajustar el training error con penalizaciones (Cp, AIC, BIC y R² ajustado) o estimar el error directamente con validación cruzada. Se usa el dataset Credit y se analiza qué criterio funciona mejor según la cantidad de predictores y si se conoce sigma² o el número de parámetros.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "test error",
+  "training error",
+  "best subset selection",
+  "Mallows Cp",
+  "AIC",
+  "BIC",
+  "R² ajustado",
+  "sigma hat cuadrado",
+  "penalización por complejidad",
+  "log n",
+  "sobreajuste",
+  "validación cruzada"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Estimar el test error para elegir modelos",
+   "detalle": "Se plantea la necesidad de estimar el test error de los modelos m0 a mp y se introducen los dos enfoques: ajustar el training error o estimar el error directamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Cp, AIC, BIC y R² ajustado en Credit",
+   "detalle": "Se presenta la figura con Cp, BIC y R² ajustado para el mejor modelo de cada tamaño con best subset selection sobre el dataset Credit.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 70,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Cuántos predictores conviene usar",
+   "detalle": "Se concluye que las curvas se aplanan alrededor de 3 o 4 predictores y que, por simplicidad, conviene elegir el modelo más chico.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 164,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Mallows Cp: fórmula y sigma hat cuadrado",
+   "detalle": "Se define Cp como el RSS más 2dσ² y se explica cómo estimar σ² con el modelo completo para elegir el Cp mínimo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 195,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Limitaciones de Cp cuando p es grande",
+   "detalle": "Se advierte que Cp no se puede usar si p es mayor o igual que n, y que la estimación de σ² puede ser muy baja cuando p está cerca de n.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 289,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "AIC y su relación con Cp",
+   "detalle": "Se define AIC con log-verosimilitud y se muestra que, en modelos lineales, es proporcional a Cp, por lo que eligen el mismo modelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 320,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "BIC y la penalización con log n",
+   "detalle": "Se presenta BIC como variante bayesiana que reemplaza el 2 de AIC por log n, lo que penaliza más los modelos grandes cuando n es mayor que 7.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 415,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Comparación de Cp, AIC y BIC",
+   "detalle": "Se resume que los tres criterios son casi equivalentes, se minimizan y todos requieren estimar σ², que no siempre está disponible.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 545,
+   "fin_s": 580
+  },
+  {
+   "inicio": "09:40",
+   "tema": "R² ajustado: definición y penalización",
+   "detalle": "Se recuerda el R² clásico, por qué no sirve para comparar modelos de distinto tamaño y cómo el R² ajustado penaliza los modelos grandes con el denominador n menos d menos 1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 580,
+   "fin_s": 707
+  },
+  {
+   "inicio": "11:47",
+   "tema": "Ventajas y críticas del R² ajustado",
+   "detalle": "Se destaca que no necesita σ² y se aplica con p mayor que n, pero algunos estadísticos le critican la falta de respaldo teórico, aunque es fácil de explicar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 707,
+   "fin_s": 770
+  },
+  {
+   "inicio": "12:50",
+   "tema": "Límites de los criterios analíticos frente a CV",
+   "detalle": "Se señala que estos criterios no se generalizan a modelos como la regresión logística y que no sirven cuando d no es conocido, como en ridge y lasso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 770,
+   "fin_s": 833
+  },
+  {
+   "inicio": "13:53",
+   "tema": "Cierre: la validación cruzada aplica a cualquier modelo",
+   "detalle": "Se concluye que cross-validation y el validation set approach se pueden usar con cualquier modelo, sin importar su complejidad ni el número de parámetros.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 833,
+   "fin_s": 847
+  }
+ ],
+ "modelo": "haiku"
+}

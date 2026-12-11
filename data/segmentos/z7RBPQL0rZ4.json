@@ -1,0 +1,217 @@
+{
+ "resumen": "Charla de Stanford CS229 sobre cómo construir agentes que hacen el trabajo de ingenieros de software, presentando un demo de un sistema que investiga alertas de producción. Luego recorre la escalera de complejidad desde una sola llamada a un LLM hasta sistemas multiagente, con sus límites, evaluación y aprendizaje continuo.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Interacción humano-IA",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "agentes de software",
+  "sistemas multiagente",
+  "tool use",
+  "feedback loop actor-critic",
+  "planning loop",
+  "guardrails",
+  "orquestación (scatter-gather, orchestrator loops)",
+  "contexto y statefulness de agentes",
+  "ventana de contexto",
+  "evaluación end-to-end",
+  "post-training vs memoria",
+  "tokens y costo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: agentes que hacen trabajo de ingenieros",
+   "detalle": "Se presenta el objetivo de construir agentes para tareas de software engineering y el peso del mantenimiento de sistemas de producción.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Demo de un agente de investigación de incidentes",
+   "detalle": "Se muestra un sistema multiagente que recibe una directiva de alto nivel, consulta herramientas de observabilidad y propone la causa raíz y el fix.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 349,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Grado de automatización y aprendizaje de nuevas features",
+   "detalle": "Se discute cuánto del plan está hardcodeado frente a libre y si el sistema necesita reentrenamiento manual al sumar funcionalidades.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 860,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Principio de simplicidad y LLM de una sola pasada",
+   "detalle": "Se plantea usar la solución más simple que funcione y se muestran los límites de una llamada única a un LLM con logs de un caso de falla de pagos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1015,
+   "fin_s": 1241
+  },
+  {
+   "inicio": "20:41",
+   "tema": "Actor-critic como primer ciclo de feedback",
+   "detalle": "Un LLM crítico evalúa las propuestas del actor y devuelve feedback, pero sigue limitado a los datos que se le pasaron y sin memoria persistente.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1241,
+   "fin_s": 1366
+  },
+  {
+   "inicio": "22:46",
+   "tema": "Tools: definición, invocación y límites",
+   "detalle": "Se explica qué es una tool, cómo se describe en el prompt con nombre, descripción y schema, y cómo el LLM emite llamadas estructuradas y decide en un loop.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1366,
+   "fin_s": 1587
+  },
+  {
+   "inicio": "26:27",
+   "tema": "De LLM con tools a agente con planificación",
+   "detalle": "Se define agente como LLM con tools más loop de planificación, ejecución autónoma, memoria y guardrails, y se aplica al ejemplo de pagos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1587,
+   "fin_s": 1869
+  },
+  {
+   "inicio": "31:09",
+   "tema": "Límites de un agente único",
+   "detalle": "Se enumeran los problemas de un solo agente: dilema amplitud-profundidad, fragilidad del plan, cuello de botella centralizado, propagación de errores y sobrecarga de tools.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1869,
+   "fin_s": 2024
+  },
+  {
+   "inicio": "33:44",
+   "tema": "Control de tool calls destructivas",
+   "detalle": "Se aclara que las restricciones deben implementarse en código dentro de la tool, no confiando en el prompt, y que operaciones riesgosas se exponen solo mediante APIs controladas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2024,
+   "fin_s": 2120
+  },
+  {
+   "inicio": "35:20",
+   "tema": "Evaluación y debugging de sistemas de agentes",
+   "detalle": "Se propone evaluar cada paso del pipeline además del end-to-end, recolectar datos con hacks y usar otros LLMs para diagnosticar fallas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2120,
+   "fin_s": 2276
+  },
+  {
+   "inicio": "37:56",
+   "tema": "Multiagente como sistema distribuido",
+   "detalle": "Se analogan agentes a funciones o servicios y sistemas multiagente a programas distribuidos, con motivos como especialización, contexto largo, decisiones centralizadas y errores.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2276,
+   "fin_s": 2496
+  },
+  {
+   "inicio": "41:36",
+   "tema": "Ejemplo y patrones de orquestación multiagente",
+   "detalle": "Se muestra el caso de pagos con un orquestador que delega en agentes de logs y dashboards, y se presentan patrones como scatter-gather y orchestrator loops.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2496,
+   "fin_s": 2653
+  },
+  {
+   "inicio": "44:13",
+   "tema": "Contexto compartido, statefulness y asincronía",
+   "detalle": "Se comparan estrategias para decidir qué contexto ve cada agente, desde ver todo hasta un RPC sin estado, y los desafíos de llamadas paralelas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2653,
+   "fin_s": 2966
+  },
+  {
+   "inicio": "49:26",
+   "tema": "Frameworks, especialización de agentes y pasado de contexto",
+   "detalle": "Se responde sobre frameworks de orquestación, cómo especializar agentes con prompts o fine-tuning y cómo se pasa el contexto entre ellos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2966,
+   "fin_s": 3217
+  },
+  {
+   "inicio": "53:37",
+   "tema": "Ventana de contexto, elección de modelos y agentes perpetuos",
+   "detalle": "Se analiza cómo mitigar el crecimiento del contexto con resúmenes, por qué conviene rutear modelos según tarea y costo, y si las ventanas largas harán obsoletos los multiagente.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3217,
+   "fin_s": 3526
+  },
+  {
+   "inicio": "58:46",
+   "tema": "Eficiencia de tokens y memoización de resultados",
+   "detalle": "Se argumenta que gastar tokens en problemas difíciles vale la pena y se sugiere guardar resultados parciales en scratch pads o file systems para no recomputar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3526,
+   "fin_s": 3619
+  },
+  {
+   "inicio": "1:00:19",
+   "tema": "Límites de la analogía y evaluación no determinística",
+   "detalle": "Se explica que los tests son estocásticos, que es difícil atribuir fallas en sistemas complejos y que la asignación de crédito se parece al problema de RL.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3619,
+   "fin_s": 3747
+  },
+  {
+   "inicio": "1:02:27",
+   "tema": "Cómo aprende un agente de sus errores",
+   "detalle": "Se plantea que los LLMs son funcionales y no aprenden solos, y que la mejora puede venir de reentrenar o de agregar memoria externa.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3747,
+   "fin_s": 3841
+  },
+  {
+   "inicio": "1:04:01",
+   "tema": "Post-training frente a memoria externa",
+   "detalle": "Se comparan ventajas y desventajas de incorporar conocimiento en los pesos con fine-tuning frente a inyectarlo en el contexto desde una base de memoria.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3841,
+   "fin_s": 4028
+  },
+  {
+   "inicio": "1:07:08",
+   "tema": "Preguntas abiertas: parches al modelo y prompting",
+   "detalle": "Se plantean problemas como actualizar un modelo sin olvidar lo aprendido, entender por qué un prompt funciona y lograr que el modelo reconozca su incertidumbre.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4028,
+   "fin_s": 4214
+  },
+  {
+   "inicio": "1:10:14",
+   "tema": "Limitaciones actuales y herramientas pensadas para humanos",
+   "detalle": "Se señala que razonamiento, contexto y tools diseñadas para humanos limitan a los agentes, y se proyecta un futuro donde las personas fijan objetivos y criterio.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4214,
+   "fin_s": 4437
+  },
+  {
+   "inicio": "1:13:57",
+   "tema": "Telemetría abierta y guardrails en producción",
+   "detalle": "Se discute si OpenTelemetry sirve para trazar agentes y cómo limitar el acceso a sistemas productivos, dando prioridad a tools de solo lectura y controles externos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4437,
+   "fin_s": 4623
+  },
+  {
+   "inicio": "1:17:03",
+   "tema": "Inglés como lenguaje de programación y diseño para agentes",
+   "detalle": "Se debate si el inglés, la voz o lenguajes formales serán la interfaz, y se recomienda diseñar APIs simples y documentadas que el LLM pueda usar bien.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4623,
+   "fin_s": 4843
+  },
+  {
+   "inicio": "1:20:43",
+   "tema": "Complejidad de producción y criterio de parada",
+   "detalle": "Se cierra con la dificultad de verificar resultados y decidir cuándo detenerse al investigar logs infinitos, ya que no hay una respuesta correcta única.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4843,
+   "fin_s": 4938
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

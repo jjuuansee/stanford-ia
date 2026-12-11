@@ -1,0 +1,177 @@
+{
+ "resumen": "La clase repasa la regresión lineal y la logística desde la perspectiva probabilística y presenta la familia exponencial: su forma general, sus componentes y propiedades. Luego usa esa familia para construir los modelos lineales generalizados (GLM), mostrando que la regresión lineal, la logística y softmax son casos particulares. Cierra con la regla de actualización común a todos los GLM y con la extensión a clasificación multiclase.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Familia exponencial",
+  "Base measure b(y)",
+  "Estadístico suficiente T(y)",
+  "Log partition function A(η)",
+  "Parámetro natural η",
+  "Exponential tilting",
+  "Modelo lineal generalizado (GLM)",
+  "Función de respuesta canónica",
+  "Regresión lineal como GLM gaussiano",
+  "Regresión logística como GLM Bernoulli",
+  "Regla de actualización común de los GLM",
+  "Softmax regression"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de regresión lineal y logística",
+   "detalle": "Se repasan los supuestos probabilísticos de la regresión lineal (gaussiana) y la logística (Bernoulli) y las similitudes con theta transpose x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 263
+  },
+  {
+   "inicio": "04:23",
+   "tema": "Definición de la familia exponencial",
+   "detalle": "Se presenta la forma p(y|η) = b(y) exp(η^T T(y) − A(η)) y el rol de cada componente: base measure, estadístico suficiente y log partition function.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 263,
+   "fin_s": 527
+  },
+  {
+   "inicio": "08:47",
+   "tema": "Exponential tilting y normalización",
+   "detalle": "Se explica cómo construir una distribución de la familia exponencial a partir de una base measure multiplicándola por exp(ηy) y normalizando, con preguntas sobre la normalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 527,
+   "fin_s": 1346
+  },
+  {
+   "inicio": "22:26",
+   "tema": "Bernoulli como familia exponencial",
+   "detalle": "Se reescribe la Bernoulli con manipulación algebraica, se identifican η = log(φ/(1−φ)), T(y)=y, A(η)=log(1+e^η) y b(y)=1, y aparece la función logística.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1346,
+   "fin_s": 1778
+  },
+  {
+   "inicio": "29:38",
+   "tema": "Gaussiana como familia exponencial",
+   "detalle": "Con varianza fija igual a 1 se expande el cuadrado para obtener η = μ, A(η) = η²/2 y b(y) = e^(−y²/2)/√(2π).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1778,
+   "fin_s": 2113
+  },
+  {
+   "inicio": "35:13",
+   "tema": "Propiedades: concavidad, media y varianza",
+   "detalle": "Se enuncia que la log-verosimilitud es cóncava en η, que la derivada de A(η) da la esperanza y su segunda derivada la varianza, y se conecta con la función generadora de momentos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2113,
+   "fin_s": 2571
+  },
+  {
+   "inicio": "42:51",
+   "tema": "Los tres supuestos de un GLM",
+   "detalle": "Se define el GLM con y|x en familia exponencial, la predicción como E[y|x] y η = θ^T x, junto con el flujo de datos x → θ^T x → η → y.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2571,
+   "fin_s": 3032
+  },
+  {
+   "inicio": "50:32",
+   "tema": "Regresión lineal como GLM gaussiano",
+   "detalle": "Se muestra que al elegir la familia gaussiana, la hipótesis resultante es θ^T x y el método de máxima verosimilitud lleva a mínimos cuadrados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3032,
+   "fin_s": 3297
+  },
+  {
+   "inicio": "54:57",
+   "tema": "Regresión logística como GLM Bernoulli",
+   "detalle": "Eligiendo la familia Bernoulli aparece la hipótesis g(θ^T x) con g la sigmoide, y se discute que las funciones convexas o cóncavas se refieren a la loss y no al scatter plot de los datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3297,
+   "fin_s": 3650
+  },
+  {
+   "inicio": "1:00:50",
+   "tema": "Visualización del modelo generativo lineal",
+   "detalle": "Se dibuja el proceso de generación de datos de la regresión lineal: una recta θ^T x, una gaussiana centrada en cada punto y el ruido que el aprendizaje debe separar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3650,
+   "fin_s": 4131
+  },
+  {
+   "inicio": "1:08:51",
+   "tema": "Elección de la distribución: validación vs. supuestos",
+   "detalle": "Se discute cómo elegir la familia exponencial en la práctica, probando alternativas sobre el conjunto de validación, y la diferencia entre el enfoque de machine learning y el de estadística clásica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4131,
+   "fin_s": 4352
+  },
+  {
+   "inicio": "1:12:32",
+   "tema": "Visualización de la regresión logística",
+   "detalle": "Se ilustra cómo φ = g(η) define la probabilidad de cada clase, cómo se muestrean las etiquetas a partir de ella y cómo se trabaja hacia atrás para estimar θ.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4352,
+   "fin_s": 4763
+  },
+  {
+   "inicio": "1:19:23",
+   "tema": "Parámetros: θ, η, media y funciones de respuesta",
+   "detalle": "Se distinguen los parámetros del modelo θ, los naturales η y los de media, y se definen la función de respuesta canónica g y su inversa, el link canónico.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4763,
+   "fin_s": 5137
+  },
+  {
+   "inicio": "1:25:37",
+   "tema": "Tipos de y y distribuciones asociadas",
+   "detalle": "Se relaciona el tipo de variable de salida (real, binaria, conteos, multiclase, positiva o distribuciones) con la familia exponencial adecuada, como Poisson, gamma, Dirichlet o beta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5137,
+   "fin_s": 5593
+  },
+  {
+   "inicio": "1:33:13",
+   "tema": "Receta general del GLM y regla de actualización",
+   "detalle": "Se resume la receta: elegir la distribución, escribirla en forma exponencial, obtener g y la regla de actualización θ ← θ + α(y − h(x))x, que es la misma para todos los GLM.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5593,
+   "fin_s": 5850
+  },
+  {
+   "inicio": "1:37:30",
+   "tema": "Predicción y ajuste del umbral de decisión",
+   "detalle": "La predicción es h(x*) = g(θ^T x*), que puede requerir umbralizar o redondear según el tipo de salida, y el umbral se ajusta en el conjunto de validación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5850,
+   "fin_s": 6007
+  },
+  {
+   "inicio": "1:40:07",
+   "tema": "Softmax regression: un vector theta por clase",
+   "detalle": "Se pasa de la clasificación binaria a la multiclase usando un vector θ_k por clase y asignando la clase con mayor producto punto θ_k^T x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 6007,
+   "fin_s": 6269
+  },
+  {
+   "inicio": "1:44:29",
+   "tema": "De scores a probabilidades con softmax",
+   "detalle": "Se explica cómo convertir scores reales en una distribución de probabilidad aplicando exponencial y normalización, con las propiedades de no negatividad y suma igual a 1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 6269,
+   "fin_s": 6731
+  },
+  {
+   "inicio": "1:52:11",
+   "tema": "Softmax como máximo suave y cierre",
+   "detalle": "Se justifica el nombre softmax como una versión diferenciable del máximo y se cierra el tema con la visión general de familia exponencial más η = θ^T x.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6731,
+   "fin_s": 6890
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

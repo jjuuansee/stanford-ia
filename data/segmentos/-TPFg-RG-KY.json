@@ -1,0 +1,186 @@
+{
+ "resumen": "La clase de CS229 (Stanford, verano 2019) presenta los variational autoencoders como uno de los modelos generativos profundos más simples. Repasa autoencoders, EM con muestreo MCMC, variational inference y variational EM, y muestra cómo el reparameterization trick permite entrenar el VAE por gradiente. Antes, recapitula maximum entropy, calibración y proper scoring rules.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Variational autoencoder (VAE)",
+  "Autoencoder con bottleneck",
+  "Encoder y decoder",
+  "Expectation maximization (EM)",
+  "MCMC EM y muestreo de Gibbs",
+  "Variational inference",
+  "ELBO",
+  "Mean-field assumption",
+  "Amortized inference",
+  "Reparameterization trick",
+  "Coordinate ascent vs. gradient descent",
+  "Maximum entropy y calibración"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Introducción al VAE y plan de la clase",
+   "detalle": "Se presentan los deep generative models y el VAE como punto de partida, y se describe la secuencia de temas del día.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Logística del final y última clase matemática",
+   "detalle": "Se explica que el final es acumulativo, que esta es la última clase muy matemática y que la semana siguiente será de repaso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 136,
+   "fin_s": 168
+  },
+  {
+   "inicio": "02:48",
+   "tema": "Repaso de maximum entropy y familia exponencial",
+   "detalle": "Se recuerda que maximizar la entropía con restricciones de momentos lleva a la familia exponencial, equivalente a maximum likelihood.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 168,
+   "fin_s": 515
+  },
+  {
+   "inicio": "08:35",
+   "tema": "Calibración y proper scoring rules",
+   "detalle": "Se define la calibración como coincidencia entre probabilidades predichas y frecuencias observadas, y se explica qué es una regla de scoring propia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 515,
+   "fin_s": 707
+  },
+  {
+   "inicio": "11:47",
+   "tema": "Autoencoders: encoder, decoder y bottleneck",
+   "detalle": "Se describe la red que comprime x en un z de menor dimensión y lo reconstruye, entrenada por reconstrucción sin etiquetas y con backpropagation.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 707,
+   "fin_s": 1232
+  },
+  {
+   "inicio": "20:32",
+   "tema": "Autoencoders frente a PCA y denoising",
+   "detalle": "Se compara el autoencoder con PCA, señalando que la transformación puede ser no lineal, y se mencionan los denoising autoencoders.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1232,
+   "fin_s": 1581
+  },
+  {
+   "inicio": "26:21",
+   "tema": "Repaso de EM y MCMC EM",
+   "detalle": "Se recuerdan los pasos E y M y se muestra cómo estimar el paso M con Monte Carlo cuando el posterior no tiene forma cerrada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1581,
+   "fin_s": 2370
+  },
+  {
+   "inicio": "39:30",
+   "tema": "Variational inference como alternativa al muestreo",
+   "detalle": "Se presentan tres opciones para el posterior y se muestra que la diferencia entre log P(x) y el ELBO es una divergencia KL(Q || P(z|x)).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2370,
+   "fin_s": 2787
+  },
+  {
+   "inicio": "46:27",
+   "tema": "Trade-offs entre muestreo y optimización",
+   "detalle": "Se comparan Monte Carlo y variational inference en convergencia, calidad de la aproximación y criterio de parada, y se introduce variational EM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2787,
+   "fin_s": 3151
+  },
+  {
+   "inicio": "52:31",
+   "tema": "Mean-field assumption y burn-in en MCMC",
+   "detalle": "Se explica la factorización independiente de Q llamada mean-field y se comenta la dificultad de detectar el fin del burn-in en MCMC.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3151,
+   "fin_s": 3442
+  },
+  {
+   "inicio": "57:22",
+   "tema": "Coordinate ascent y paso a gradient descent",
+   "detalle": "Se describe EM como coordinate ascent sobre el ELBO y se propone maximizar el ELBO completo por gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3442,
+   "fin_s": 3664
+  },
+  {
+   "inicio": "1:01:04",
+   "tema": "Modelo generativo del VAE: prior y likelihood",
+   "detalle": "Se define z con prior gaussiano estándar y x dado z como gaussiana con media dada por una red g parametrizada por theta.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3664,
+   "fin_s": 3857
+  },
+  {
+   "inicio": "1:04:17",
+   "tema": "Amortized inference con redes para media y varianza",
+   "detalle": "Se usa una red q(x; phi) y otra v(x; psi) para producir la media y la varianza diagonal de Q para cada ejemplo, compartiendo parámetros entre ejemplos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3857,
+   "fin_s": 4876
+  },
+  {
+   "inicio": "1:21:16",
+   "tema": "ELBO amortizado y reglas de actualización",
+   "detalle": "Se escribe el ELBO en función de phi, psi y theta y se plantean las actualizaciones por gradiente hasta convergencia, con SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4876,
+   "fin_s": 5282
+  },
+  {
+   "inicio": "1:28:02",
+   "tema": "Gradiente respecto a theta del decoder",
+   "detalle": "Se muestra que el gradiente respecto a theta se obtiene metiendo el gradiente dentro de la esperanza, y que equivale a la log-verosimilitud del decoder.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 5282,
+   "fin_s": 5481
+  },
+  {
+   "inicio": "1:31:21",
+   "tema": "Reparameterization trick para gradientes de phi",
+   "detalle": "Como la esperanza depende de phi, se reescribe z = mu + sigma * epsilon con epsilon estándar para poder pasar el gradiente dentro de la esperanza.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5481,
+   "fin_s": 5930
+  },
+  {
+   "inicio": "1:38:50",
+   "tema": "Estimación Monte Carlo del gradiente y arquitectura completa",
+   "detalle": "Se aproxima la esperanza restante con una muestra de z, que pasa por el decoder, y se arma la red completa encoder-decoder con el ELBO como objetivo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5930,
+   "fin_s": 6533
+  },
+  {
+   "inicio": "1:48:53",
+   "tema": "VAE como alternativa a EM y no convexidad",
+   "detalle": "Se aclara que el VAE no es EM sino una alternativa que cambia coordinate ascent por gradient descent, y que tiene óptimos locales.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 6533,
+   "fin_s": 6597
+  },
+  {
+   "inicio": "1:49:57",
+   "tema": "Pérdida del VAE y relación con el autoencoder",
+   "detalle": "Con varianza constante la pérdida se reduce al error cuadrático, y el VAE se parece a un autoencoder con ruido agregado en la capa z.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 6597,
+   "fin_s": 6693
+  },
+  {
+   "inicio": "1:51:33",
+   "tema": "Cierre y próximas clases",
+   "detalle": "Se cierra el bloque de aprendizaje no supervisado y se anuncia que el viernes habrá métricas de evaluación y consejos prácticos, y el lunes el repaso para el final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6693,
+   "fin_s": 6756
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

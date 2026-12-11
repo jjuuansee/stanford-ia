@@ -1,0 +1,202 @@
+{
+ "resumen": "Clase introductoria para profesionales de la salud sobre qué es un modelo de lenguaje grande (LLM) y cómo funciona: desde la historia de la IA en medicina, pasando por tokens, embeddings y self-attention, hasta el preentrenamiento, el post-entrenamiento y las leyes de escalado. Los presentadores explican que el objetivo es entender los fundamentos antes de aprender a hacer prompting.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "NLP y embeddings",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Tokenización",
+  "Embeddings estáticos y contextuales",
+  "Similitud coseno",
+  "Self-attention",
+  "Temperatura y muestreo del siguiente token",
+  "Pérdida (loss) y gradient descent",
+  "Backpropagation",
+  "Leyes de escalado (scaling laws)",
+  "Supervised fine-tuning e instruction tuning",
+  "RLHF y reward model",
+  "Test-time compute y modelos de razonamiento",
+  "Benchmark ARC-AGI"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación, objetivos y advertencias del curso",
+   "detalle": "Los presentadores se presentan, declaran conflictos de interés y aclaran que la charla es una visión general simplificada pensada para clínicos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Por qué el prompting es difícil para clínicos",
+   "detalle": "Se explican tres obstáculos: la literatura técnica es densa, faltan recursos adecuados para salud y el ritmo de publicaciones sobre IA es enorme.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 165,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Las tres épocas de la IA en salud",
+   "detalle": "Se presenta el marco de Google (sistemas basados en reglas, machine learning y LLMs) y se explica por qué cada época tiene entradas, salidas y usos distintos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 417,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Época 1: IA basada en reglas",
+   "detalle": "Se describen sistemas con lógica if-then como Clippy, TurboTax y las alertas de sistemas de decisión clínica en las EHR.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 511,
+   "fin_s": 604
+  },
+  {
+   "inicio": "10:04",
+   "tema": "Época 2: machine learning y deep learning",
+   "detalle": "Se explica el aprendizaje supervisado a partir de grandes datasets etiquetados, con ejemplos como ECG, detección de sepsis y radiología, y el problema de la caja negra.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 604,
+   "fin_s": 818
+  },
+  {
+   "inicio": "13:38",
+   "tema": "Época 3: IA generativa y LLMs en salud",
+   "detalle": "Se caracterizan los modelos generativos de propósito general, multimodales y preentrenados, con aplicaciones como búsqueda clínica, resúmenes de historia clínica y dictado ambiental.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 818,
+   "fin_s": 1007
+  },
+  {
+   "inicio": "16:47",
+   "tema": "Del asistente de voz al LLM: qué cambió",
+   "detalle": "Se comparan asistentes como Siri o Alexa con los LLMs actuales y se plantea la pregunta de qué hay dentro de la caja negra.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1007,
+   "fin_s": 1100
+  },
+  {
+   "inicio": "18:20",
+   "tema": "Tokenización y embeddings estáticos",
+   "detalle": "El prompt se divide en tokens y cada token se convierte en un vector de alta dimensión aprendido durante el entrenamiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1100,
+   "fin_s": 1354
+  },
+  {
+   "inicio": "22:34",
+   "tema": "Geometría del significado: similitud coseno y analogías",
+   "detalle": "Con ejemplos de gato, perro y humano, y de word2vec (rey, reina, hombre, mujer), se muestra cómo las relaciones semánticas aparecen como direcciones en el espacio vectorial.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1354,
+   "fin_s": 1634
+  },
+  {
+   "inicio": "27:14",
+   "tema": "Embeddings aprendidos y self-attention",
+   "detalle": "Los embeddings estáticos se ajustan en el preentrenamiento y self-attention los transforma en embeddings contextuales según la oración completa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1634,
+   "fin_s": 1758
+  },
+  {
+   "inicio": "29:18",
+   "tema": "Predicción del siguiente token y temperatura",
+   "detalle": "El modelo produce una distribución de probabilidad sobre los próximos tokens, y la temperatura controla qué tan conservador o creativo es el resultado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1758,
+   "fin_s": 1852
+  },
+  {
+   "inicio": "30:52",
+   "tema": "Generación token a token y razonamiento paso a paso",
+   "detalle": "Cada token generado se agrega al contexto, por lo que el modelo 'piensa hablando' y conviene pedirle que razone por pasos, base de chain of thought.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1852,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Historia del entrenamiento: Transformer y GPT-1",
+   "detalle": "Se repasa el paper 'Attention is all you need' y el primer GPT de OpenAI, con 117 millones de parámetros entrenado con libros.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2100,
+   "fin_s": 2194
+  },
+  {
+   "inicio": "36:34",
+   "tema": "Entrenamiento: loss, backpropagation y GPT-2",
+   "detalle": "Se explica el ciclo de cálculo de pérdida, backpropagation y gradient descent con un ejemplo clínico, y se muestra la evolución de GPT-1 a GPT-2 probado localmente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2194,
+   "fin_s": 2448
+  },
+  {
+   "inicio": "40:48",
+   "tema": "Scaling laws y GPT-3",
+   "detalle": "Se presenta el paper de scaling laws (cómputo, datos y parámetros escalan en conjunto) y cómo GPT-3 llevó esa idea a 175 mil millones de parámetros.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2448,
+   "fin_s": 2604
+  },
+  {
+   "inicio": "43:24",
+   "tema": "De GPT-3 a ChatGPT: el salto del post-entrenamiento",
+   "detalle": "Se muestra que la mejora de GPT-3.5 viene sobre todo de supervised fine-tuning, instruction tuning y RLHF, no de más escala, con ejemplo de antibióticos para neumonía.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2604,
+   "fin_s": 2880
+  },
+  {
+   "inicio": "48:00",
+   "tema": "Revisores humanos, reward model y LM as judge",
+   "detalle": "Se explica cómo se rankean respuestas por humanos, luego se entrena un reward model y finalmente otros LLMs evalúan según principios tipo constitución.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2880,
+   "fin_s": 2973
+  },
+  {
+   "inicio": "49:33",
+   "tema": "Tres leyes de escalado y test-time compute",
+   "detalle": "Se describe la transición del preentrenamiento, que se acerca a su límite por falta de datos, al post-entrenamiento y al escalado de cómputo en inferencia con modelos de razonamiento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2973,
+   "fin_s": 3158
+  },
+  {
+   "inicio": "52:38",
+   "tema": "Benchmark ARC-AGI frente a la memorización",
+   "detalle": "Se explica por qué los benchmarks tradicionales pueden estar contaminados por datos de entrenamiento y cómo ARC-AGI, con tareas inéditas, muestra el salto de los modelos de razonamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3158,
+   "fin_s": 3220
+  },
+  {
+   "inicio": "53:40",
+   "tema": "AGI y la dirección de la industria",
+   "detalle": "Se discute si ya se llegó a la inteligencia artificial general, el consenso de que todavía no, y el giro de la industria hacia escalar el razonamiento en inferencia.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3220,
+   "fin_s": 3282
+  },
+  {
+   "inicio": "54:42",
+   "tema": "Qué es físicamente un LLM: datos comprimidos en pesos",
+   "detalle": "Se estima que un modelo como GPT-4 comprime unos 100 billones de GB de datos en unos 3,5 TB de parámetros, con un costo de entrenamiento de unos 100 millones de dólares.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3282,
+   "fin_s": 3470
+  },
+  {
+   "inicio": "57:50",
+   "tema": "Cierre y anticipo de la parte 2",
+   "detalle": "Se resume que un LLM es una representación comprimida del conocimiento humano y se anuncia que la próxima clase tratará prompting basado en evidencia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3470,
+   "fin_s": 3515
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

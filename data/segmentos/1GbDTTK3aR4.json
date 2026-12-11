@@ -1,0 +1,170 @@
+{
+ "resumen": "La charla de Stanford CS25 recorre la historia de la IA desde la conferencia de Dartmouth (1956) hasta el transformer: cómo las redes neuronales reemplazaron los pipelines de NLP, por qué la atención permitió paralelizar el procesamiento y qué mejoras (codificaciones posicionales, atención eficiente, FlashAttention) se consolidaron. Cierra con preguntas sobre LLMs, agentes y la motivación del ponente para fundar una startup.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "self-attention",
+  "seq2seq",
+  "LSTM y cuello de botella",
+  "embeddings de palabras",
+  "multi-head attention",
+  "positional encodings",
+  "pre-LayerNorm",
+  "FlashAttention",
+  "grouped-query attention",
+  "speculative decoding",
+  "in-context learning",
+  "scaling laws"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Dartmouth 1956 y la visión original de la IA",
+   "detalle": "Se repasan los objetivos de la conferencia de Dartmouth, la idea de un sistema único que simule la inteligencia y por qué los enfoques basados en reglas fracasaron.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Pipelines de traducción y auge de redes neuronales",
+   "detalle": "Se describe cómo los sistemas de traducción de 2009 eran cadenas de muchas etapas y cómo las redes neuronales, desde los modelos de lenguaje de Bengio, empezaron a reemplazarlas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 225,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Embeddings de palabras y representaciones en contexto",
+   "detalle": "Se explica el paso de word2vec a representaciones que dependen del contexto y la formulación sequence-to-sequence como marco general para tareas de lenguaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 415,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Attention y límites de LSTM y seq2seq",
+   "detalle": "Se presenta attention como forma de resumir información según su contenido y se muestran las limitaciones de los LSTM: procesamiento secuencial, cuello de botella y falta de paralelismo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 510,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Convoluciones, non-local means y self-attention",
+   "detalle": "Se comparan las convoluciones con la atención para capturar interacciones de largo alcance y se muestra cómo la atención basada en contenido aparece también en visión por computadora.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 761,
+   "fin_s": 1137
+  },
+  {
+   "inicio": "18:57",
+   "tema": "Arquitectura del transformer: Q, K, V y multi-head",
+   "detalle": "Se explica la formulación de self-attention con queries, keys y values, el escalado del producto punto, la máscara causal, multi-head attention y la diferencia entre post-LayerNorm y pre-LayerNorm.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1137,
+   "fin_s": 1701
+  },
+  {
+   "inicio": "28:21",
+   "tema": "Resultados en WMT e interpretabilidad de heads",
+   "detalle": "Se muestran los resultados de WMT, donde un modelo único supera a los ensambles previos, y se discuten los heads de atención interpretables y los induction heads en relación con el in-context learning.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1701,
+   "fin_s": 1948
+  },
+  {
+   "inicio": "32:28",
+   "tema": "Codificaciones posicionales: sinusoides, relativas y RoPE",
+   "detalle": "Se comparan las codificaciones posicionales absolutas, las relativas y la rotary embedding, que combina información absoluta con efectos relativos en la atención.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1948,
+   "fin_s": 2202
+  },
+  {
+   "inicio": "36:42",
+   "tema": "Demo de Music Transformer y atención relativa",
+   "detalle": "Se escuchan ejemplos de generación musical que muestran cómo la atención relativa captura motivos repetidos a lo largo de toda la pieza, mejor que el transformer vanilla.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2202,
+   "fin_s": 2406
+  },
+  {
+   "inicio": "40:06",
+   "tema": "Contexto largo: atención dispersa y recuperación",
+   "detalle": "Se revisan enfoques para secuencias largas como ventanas locales, atención dispersa estructurada y no estructurada, y el uso de retrieval como herramienta, como en el memorizing transformer.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2406,
+   "fin_s": 2818
+  },
+  {
+   "inicio": "46:58",
+   "tema": "Memoria GPU, FlashAttention, MQA/GQA y decodificación especulativa",
+   "detalle": "Se explica el cuello de botella de movimiento de memoria entre HBM y SRAM, el cálculo online del softmax en FlashAttention, las variantes multi-query y grouped-query, y la decodificación especulativa.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2818,
+   "fin_s": 3260
+  },
+  {
+   "inicio": "54:20",
+   "tema": "LLMs, escalado y el futuro de la arquitectura",
+   "detalle": "Se analiza cómo el preentrenamiento autosupervisado a gran escala permite resolver tareas por prompt y por qué las scaling laws del transformer siguen siendo difíciles de superar.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3260,
+   "fin_s": 3549
+  },
+  {
+   "inicio": "59:09",
+   "tema": "Herramientas, agentes y cuantización a pocos bits",
+   "detalle": "Se habla del uso de herramientas externas por parte de los modelos, de cómo el cómputo en inferencia podría mejorar el razonamiento y de la reducción de precisión a INT8 y FP8.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3549,
+   "fin_s": 3737
+  },
+  {
+   "inicio": "1:02:17",
+   "tema": "Startup del ponente y automatización de workflows",
+   "detalle": "El ponente cuenta que cofundó una startup para automatizar workflows de datos empresariales, aprovechando el feedback de los usuarios para mejorar los modelos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3737,
+   "fin_s": 3832
+  },
+  {
+   "inicio": "1:03:52",
+   "tema": "Q&A: herramientas externas y decodificación paralela",
+   "detalle": "Se discute qué debe hacer el modelo y qué debe delegarse en herramientas, y por qué falló la generación no autorregresiva, ya que aprender el orden de generación es difícil.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3832,
+   "fin_s": 4080
+  },
+  {
+   "inicio": "1:08:00",
+   "tema": "Q&A: world models, generalización y modularidad",
+   "detalle": "Se debate si el lenguaje alcanza para aprender un modelo del mundo, si los LLM generalizan más allá de sus datos y si la modularidad y los mixture of experts ayudan a coordinar sistemas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4080,
+   "fin_s": 4591
+  },
+  {
+   "inicio": "1:16:31",
+   "tema": "Q&A: espacio latente e independencia condicional",
+   "detalle": "Se analiza si un espacio latente permite generar salidas condicionalmente independientes, con el ejemplo de la cuantización vectorial y la distilación en traducción.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4591,
+   "fin_s": 4747
+  },
+  {
+   "inicio": "1:19:07",
+   "tema": "Motivación personal y valor de la interacción humano-IA",
+   "detalle": "El ponente explica por qué le interesa construir productos que generen un ciclo de feedback entre personas y modelos, y cierra con sus motivaciones personales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4747,
+   "fin_s": 4838
+  }
+ ],
+ "modelo": "haiku"
+}

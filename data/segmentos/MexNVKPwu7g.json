@@ -1,0 +1,114 @@
+{
+ "resumen": "Se introducen las redes neuronales recurrentes (RNN) para modelar datos secuenciales, donde el orden importa, y se explica su arquitectura con estados ocultos y pesos compartidos. Luego se aplican al problema de sentiment en reseñas de IMDB, comparando una RNN simple, word embeddings preentrenados y una LSTM con métodos más simples como glmnet.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "RNN (redes neuronales recurrentes)",
+  "Datos secuenciales",
+  "Estado oculto (hidden state)",
+  "Pesos compartidos entre pasos",
+  "Padding de secuencias",
+  "One-hot encoding",
+  "Word embeddings preentrenados",
+  "word2vec y GloVe",
+  "LSTM (memoria de corto y largo plazo)",
+  "Sentiment analysis en IMDB",
+  "Función de pérdida recursiva",
+  "Comparación con métodos simples"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: datos que llegan como secuencias",
+   "detalle": "Se presentan ejemplos de secuencias como documentos, series de tiempo, habla y escritura, donde el orden de los elementos tiene significado y las RNN construyen una memoria del pasado.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Notación de secuencias y de la respuesta",
+   "detalle": "Se define la observación como una secuencia de vectores X1 a Xl y la respuesta Y, que puede ser un valor único o también una secuencia como en la traducción.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 64,
+   "fin_s": 124
+  },
+  {
+   "inicio": "02:04",
+   "tema": "Arquitectura de la RNN simple y pesos compartidos",
+   "detalle": "Se muestra el diagrama con la entrada, la secuencia de activaciones A que se transmiten paso a paso y la salida, usando los mismos pesos en cada paso, de ahí el nombre recurrente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 124,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Parámetros B, U y W y ecuación de activación",
+   "detalle": "Se identifican los parámetros a aprender (B, U y W) y se escribe la ecuación de la activación con sesgo, combinación lineal de la entrada y del estado anterior, y una no linealidad como ReLU.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 320,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Diferencias con el modelo bag of words",
+   "detalle": "Se responde una pregunta sobre cómo la RNN tiene en cuenta el orden de las palabras, a diferencia del modelo bag of words, y se mencionan variantes con más capas ocultas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 415,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Pérdida y dependencia recursiva de los pasos",
+   "detalle": "Se plantea la pérdida de error cuadrático usando solo la última activación, y se explica que las activaciones se definen recursivamente, por lo que al estimar los parámetros hay que considerar toda la secuencia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 481,
+   "fin_s": 544
+  },
+  {
+   "inicio": "09:04",
+   "tema": "Preparación de reseñas IMDB con padding",
+   "detalle": "Se fija la longitud de cada reseña en 500 palabras mediante truncado o padding, y se representa cada palabra con un vector one-hot de dimensión 10.000, muy esparso.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 544,
+   "fin_s": 608
+  },
+  {
+   "inicio": "10:08",
+   "tema": "Word embeddings como representación densa",
+   "detalle": "Se reemplaza el one-hot por embeddings preentrenados de dimensión mucho menor, que capturan relaciones semánticas y sinónimos, disponibles en word2vec y GloVe.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 608,
+   "fin_s": 767
+  },
+  {
+   "inicio": "12:47",
+   "tema": "Resultados de la RNN simple y de la LSTM",
+   "detalle": "La RNN con embeddings da 76% de accuracy, decepcionante frente al 89% previo, y una LSTM con memoria de corto y largo plazo mejora a 87%, cerca del 88% de glmnet pero con entrenamiento mucho más lento.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 767,
+   "fin_s": 829
+  },
+  {
+   "inicio": "13:49",
+   "tema": "IMDB como benchmark y leaderboard de RNN",
+   "detalle": "Se aclara que estas reseñas son un benchmark habitual para nuevas arquitecturas RNN, que el mejor resultado reportado ronda el 95% con redes mucho más complejas, y se remite a la sección 10.5.1 del libro.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 829,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "Redes profundas versus métodos más simples",
+   "detalle": "Se advierte que las redes profundas no siempre superan a métodos más simples, que suelen ser igual de buenos y mucho más fáciles de entender, y que estos resultados se publican menos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 859,
+   "fin_s": 885
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,138 @@
+{
+ "resumen": "Episodio de un podcast de Stanford sobre IA en salud, con Seth Hayne, SVP de I+D de Epic. Conversan sobre las primeras impresiones de GPT-5, los límites de los benchmarks, la distancia entre un modelo y un producto confiable, y el modelo de lenguaje entrenado sobre eventos clínicos de Cosmos. También tratan el riesgo de deskilling y la interacción entre pacientes y equipos de cuidado.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "GPT-5 y modelos de razonamiento (thinking/pro)",
+  "Benchmarks de opción múltiple y sus límites",
+  "Software de salud confiable vs. LLM puro",
+  "Guardrails, citas y monitoreo",
+  "Herramientas deterministas y agentes",
+  "Modelo tipo transformer sobre eventos clínicos",
+  "Cosmos y scaling laws en salud",
+  "Predicción longitudinal de eventos clínicos",
+  "Deskilling por dependencia de la IA",
+  "Asimetría de información médico-paciente",
+  "Previsita y visita en tiempo real con IA",
+  "Latencia y escalado en despliegues clínicos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del podcast e invitado de Epic",
+   "detalle": "Los anfitriones presentan a Seth Hayne, SVP de I+D de Epic, y plantean el temario del episodio.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 79
+  },
+  {
+   "inicio": "01:19",
+   "tema": "Primeras impresiones de GPT-5 y selección de modelos",
+   "detalle": "Comentan su uso de GPT-5 en modos thinking y pro, la existencia de modelos especializados y la idea de ruteo entre modelos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 79,
+   "fin_s": 298
+  },
+  {
+   "inicio": "04:58",
+   "tema": "Límites de los benchmarks para evaluar LLMs",
+   "detalle": "Discuten que los benchmarks basados en educación médica y las preguntas de opción múltiple pierden poder para medir el desempeño clínico real, citando un estudio de Stanford.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 298,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Del modelo al software confiable en salud",
+   "detalle": "Explican que resumir una historia clínica requiere checks, citas al registro y pipelines de validación, algo que la literatura académica replica poco.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 483,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Diseño de soluciones, pipelines y UX con razonamiento lento",
+   "detalle": "Destacan la necesidad de inmersión con médicos, loops de monitoreo y nuevos patrones de UX donde esperar una respuesta más lenta puede valer la pena.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 639,
+   "fin_s": 919
+  },
+  {
+   "inicio": "15:19",
+   "tema": "Herramientas deterministas, agentes y cuándo no usar IA",
+   "detalle": "Proponen que los agentes llamen a herramientas tradicionales de cálculo y scoring de riesgo, y que saber no usar IA es tan importante como saber usarla.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 919,
+   "fin_s": 981
+  },
+  {
+   "inicio": "16:21",
+   "tema": "Lenguaje de salud y modelos predictivos de eventos",
+   "detalle": "Plantean que el lenguaje clínico difiere del texto general y que un modelo tipo GPT aplicado a eventos con intervalos temporales podría predecir la trayectoria de los pacientes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 981,
+   "fin_s": 1103
+  },
+  {
+   "inicio": "18:23",
+   "tema": "Cosmos, historia del nombre Epic y scaling laws",
+   "detalle": "Explican el origen del nombre Chronicles, el entrenamiento sobre cerca de 8 mil millones de encuentros y las scaling laws que sugieren mejoras al crecer el modelo y los datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1103,
+   "fin_s": 1324
+  },
+  {
+   "inicio": "22:04",
+   "tema": "Deskilling: dependencia de la IA y pérdida de habilidades",
+   "detalle": "Analizan un estudio de colonoscopías donde los médicos rindieron peor sin la ayuda de IA, comparándolo con el GPS y la pérdida de habilidades manuales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1324,
+   "fin_s": 1542
+  },
+  {
+   "inicio": "25:42",
+   "tema": "Visión a 20 años y prototipos en lugar de slides",
+   "detalle": "Coinciden en que la calidad de la atención mejorará, pero el camino intermedio es el reto, y comparan el paso de slides a prototipos funcionales con el vibe coding.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1542,
+   "fin_s": 1732
+  },
+  {
+   "inicio": "28:52",
+   "tema": "Portal del paciente, asimetría de información y handoff",
+   "detalle": "Describen un portal que responde preguntas de los pacientes con su historia clínica y deriva a enfermería o a un proveedor cuando hace falta.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1732,
+   "fin_s": 1951
+  },
+  {
+   "inicio": "32:31",
+   "tema": "Demo de UGM: previsita y visita en tiempo real",
+   "detalle": "Presentan una agenda de visita generada a partir de la conversación previa del paciente y actualizada en el consultorio con evidencia del mundo real de Cosmos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1951,
+   "fin_s": 2078
+  },
+  {
+   "inicio": "34:38",
+   "tema": "Latencia, escalado y falta de médicos",
+   "detalle": "Señalan que los pasos incrementales aportan valor cuanto antes, que la latencia debe bajar para escalar, y que el envejecimiento y la escasez de médicos presionan el sistema.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2078,
+   "fin_s": 2234
+  },
+  {
+   "inicio": "37:14",
+   "tema": "Cierre del episodio y agradecimientos",
+   "detalle": "Repasan el impacto de la conferencia UGM de Epic y agradecen a Seth Hayne por su participación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2234,
+   "fin_s": 2293
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

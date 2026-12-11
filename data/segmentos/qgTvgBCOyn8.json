@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase continúa con los flujos normalizadores: modelos de variable latente con transformaciones invertibles que permiten calcular la verosimilitud exacta con la fórmula de cambio de variable, sin variational inference. Se analizan los requisitos de diseño (invertibilidad y Jacobiano con estructura triangular) y variantes como NICE, RealNVP, MAF e IAF, junto con la destilación de Parallel WaveNet. Cierra con la perspectiva de gaussianization.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Normalizing flows",
+  "Fórmula de cambio de variable",
+  "Determinante del Jacobiano",
+  "Transformaciones invertibles",
+  "Verosimilitud exacta",
+  "Coupling layers (NICE / RealNVP)",
+  "Jacobiano triangular",
+  "Masked autoregressive flow (MAF)",
+  "Inverse autoregressive flow (IAF)",
+  "Destilación teacher-student (Parallel WaveNet)",
+  "Gaussianization"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de flujos normalizadores y variables latentes",
+   "detalle": "Se retoma el modelo de variable latente con relación determinista e invertible, que permite evaluar likelihoods exactas sin depender de un encoder.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Mapeo invertible y fórmula de cambio de variable",
+   "detalle": "Se explica cómo calcular la probabilidad de un dato invirtiendo el mapeo, evaluando el prior y corrigiendo con el valor absoluto del determinante del Jacobiano.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 67,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Composición de capas invertibles y planar flows",
+   "detalle": "Se muestra que X y Z deben tener la misma dimensión y que apilar capas invertibles da una transformación flexible, ilustrada con planar flows en 2D.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 284,
+   "fin_s": 823
+  },
+  {
+   "inicio": "13:43",
+   "tema": "Invertibilidad por diseño y costo del determinante",
+   "detalle": "Se discute que la arquitectura debe ser invertible por construcción y que calcular el determinante de un Jacobiano n×n de forma naive cuesta orden n³.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 823,
+   "fin_s": 1008
+  },
+  {
+   "inicio": "16:48",
+   "tema": "Entrenamiento por máxima verosimilitud y muestreo",
+   "detalle": "Se optimizan los parámetros maximizando la log-verosimilitud del dataset, y se explica que el muestreo va del prior al dato y la inferencia de Z se hace invirtiendo el mapeo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1008,
+   "fin_s": 1296
+  },
+  {
+   "inicio": "21:36",
+   "tema": "Parametrizar F o su inversa",
+   "detalle": "Se analizan los trade-offs de parametrizar la dirección de muestreo o la de inferencia, y si las Z de un flow pueden considerarse variables latentes útiles dado que no comprimen.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1296,
+   "fin_s": 1419
+  },
+  {
+   "inicio": "23:39",
+   "tema": "Requisitos del flow y Jacobiano triangular",
+   "detalle": "Se fijan los requisitos: prior muestreable, inversas eficientes y Jacobiano triangular, cuyo determinante se obtiene como producto de la diagonal en tiempo lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1419,
+   "fin_s": 1711
+  },
+  {
+   "inicio": "28:31",
+   "tema": "NICE: coupling aditivo, rescaling y resultados",
+   "detalle": "Se describe NICE con capas que dejan fijas unas variables y desplazan el resto con una red arbitraria, luego la capa de escalado diagonal, y se muestran muestras en MNIST, SVHN, CIFAR-10 y caras.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1711,
+   "fin_s": 2350
+  },
+  {
+   "inicio": "39:10",
+   "tema": "RealNVP: traslación y escala por capa",
+   "detalle": "RealNVP generaliza NICE aplicando traslación y escala elemento a elemento, con un log-determinante igual a la suma de los log-factores de escala.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2350,
+   "fin_s": 2774
+  },
+  {
+   "inicio": "46:14",
+   "tema": "Resultados de RealNVP e interpolación latente",
+   "detalle": "Se muestran muestras de mejor calidad en dormitorios y caras, y se ven interpolaciones suaves entre vectores Z obtenidos de imágenes reales.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2774,
+   "fin_s": 2933
+  },
+  {
+   "inicio": "48:53",
+   "tema": "Modelos autorregresivos continuos como flujos",
+   "detalle": "Se muestra que un autorregresivo con condicionales gaussianas puede interpretarse como flow, al muestrear mediante transformaciones de ruido normal independiente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2933,
+   "fin_s": 3413
+  },
+  {
+   "inicio": "56:53",
+   "tema": "MAF vs IAF: trade-off entre muestreo y verosimilitud",
+   "detalle": "MAF evalúa verosimilitudes en paralelo pero muestrea de forma secuencial, mientras IAF hace lo opuesto; ambos son el mismo modelo con X y Z intercambiados.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3413,
+   "fin_s": 3922
+  },
+  {
+   "inicio": "1:05:22",
+   "tema": "Parallel WaveNet: destilación de MAF a IAF",
+   "detalle": "Se explica cómo entrenar un teacher autorregresivo por máxima verosimilitud y destilar un student IAF minimizando una KL divergence, aprovechando que se puede evaluar la verosimilitud de muestras propias.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3922,
+   "fin_s": 4331
+  },
+  {
+   "inicio": "1:12:11",
+   "tema": "Límite con datos discretos y preguntas del público",
+   "detalle": "Se aclara que los flows solo aplican a densidades continuas, por lo que no pueden usarse directamente para modelos de lenguaje con datos discretos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4331,
+   "fin_s": 4428
+  },
+  {
+   "inicio": "1:13:48",
+   "tema": "Convoluciones enmascaradas invertibles",
+   "detalle": "Se muestra cómo usar convoluciones con máscara tipo PixelCNN, incluyendo canales de color, para construir capas invertibles con Jacobiano triangular a costa de un campo receptivo más chico.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4428,
+   "fin_s": 4648
+  },
+  {
+   "inicio": "1:17:28",
+   "tema": "Gaussianization: CDF, copulas y cierre",
+   "detalle": "Entrenar un flow equivale a volver los datos cada vez más gaussianos, lo que se ilustra con la CDF de los datos seguida de la inversa de la CDF normal, y se mencionan los copula models como caso de una sola capa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4648,
+   "fin_s": 4978
+  }
+ ],
+ "modelo": "haiku"
+}

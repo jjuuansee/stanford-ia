@@ -1,0 +1,177 @@
+{
+ "resumen": "El Dr. Steve Baccus presenta cómo modelar la retina con redes convolucionales mínimas ajustadas a respuestas a escenas naturales, y muestra que estos modelos son precisos y también interpretables mecanísticamente. Con integrated gradients y análisis de caminos se descubren fenómenos nuevos, se generan hipótesis sobre circuitos y se plantea cómo extender el enfoque a redes artificiales. La clase cierra con preguntas sobre estímulos, tipos celulares y datos disponibles.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Seguridad, interpretabilidad y robustez",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "retina",
+  "linear-nonlinear (LN) model",
+  "CNN mínima",
+  "inductive bias",
+  "escenas naturales",
+  "object motion sensitivity",
+  "integrated gradients",
+  "contribuciones vs activaciones",
+  "omitted stimulus response",
+  "path contributions",
+  "cancelación excitación-inhibición",
+  "neuropixels"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Qué significa entender un sistema neuronal",
+   "detalle": "Se plantea la retina como banco de pruebas para relacionar función, mecanismos y teoría mediante modelos computacionales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "La retina: funciones y anatomía básica",
+   "detalle": "Se describen la codificación en spikes, las funciones de la retina y su organización en capas, tipos celulares y mosaicos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 134,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Enfoque clásico vs. enfoque con escenas naturales",
+   "detalle": "Se contrasta el abordaje tradicional con estímulos artificiales con el nuevo método que parte de un modelo preciso entrenado con estímulos naturales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 323,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Por qué las escenas naturales son difíciles",
+   "detalle": "Filtros espacio-temporales y umbrales tipo ReLU en bipolares hacen que los receptive fields efectivos cambien con cada estímulo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 481,
+   "fin_s": 671
+  },
+  {
+   "inicio": "11:11",
+   "tema": "Del modelo LN a las CNN",
+   "detalle": "Se mapean filtros, umbrales, mosaicos y tipos celulares a capas convolucionales y canales de una CNN.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 671,
+   "fin_s": 827
+  },
+  {
+   "inicio": "13:47",
+   "tema": "Elegir la complejidad del modelo e inductive bias",
+   "detalle": "Se discute el compromiso entre modelos simples, CNN mínimas interpretables y modelos enormes que requieren muchos datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 827,
+   "fin_s": 988
+  },
+  {
+   "inicio": "16:28",
+   "tema": "Experimentos con registros de ganglionares",
+   "detalle": "Se explica el registro con multielectrode array y el ajuste del modelo para predecir spikes a partir de estímulos naturales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 988,
+   "fin_s": 1111
+  },
+  {
+   "inicio": "18:31",
+   "tema": "Precisión del modelo y correspondencia con interneuronas",
+   "detalle": "El modelo se acerca al noise ceiling y sus unidades internas coinciden con interneuronas reales no usadas en el ajuste.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1111,
+   "fin_s": 1365
+  },
+  {
+   "inicio": "22:45",
+   "tema": "Reproducción de fenómenos clásicos",
+   "detalle": "El modelo, sin entrenarse para ello, reproduce adaptación al contraste, respuestas predictivas y object motion sensitivity cuando el training set lo permite.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1365,
+   "fin_s": 1712
+  },
+  {
+   "inicio": "28:32",
+   "tema": "Corteza visual y descubrimiento in silico",
+   "detalle": "Con modelos de corteza de ratón se predicen y luego se verifican tipos de celdas sensibles al movimiento diferencial distintas a las de la retina.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1712,
+   "fin_s": 1994
+  },
+  {
+   "inicio": "33:14",
+   "tema": "Attribution e integrated gradients",
+   "detalle": "Se plantea cómo medir la contribución de cada interneurona a la salida usando integrated gradients y la regla de la cadena.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1994,
+   "fin_s": 2250
+  },
+  {
+   "inicio": "37:30",
+   "tema": "Hipótesis de circuito: omitted stimulus response",
+   "detalle": "El análisis de contribuciones revela tres vías de bipolares que explican la respuesta al estímulo omitido y genera una hipótesis testeable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2250,
+   "fin_s": 2379
+  },
+  {
+   "inicio": "39:39",
+   "tema": "Contribuciones vs activaciones y cancelación",
+   "detalle": "Las contribuciones son mucho más dispersas que las activaciones, por cancelación de excitación e inhibición, también en ResNet.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2379,
+   "fin_s": 2571
+  },
+  {
+   "inicio": "42:51",
+   "tema": "Análisis de caminos individuales",
+   "detalle": "Se aplica path contribution a redes de dígitos y a la retina para medir cancelación y explicar cambios dinámicos de receptive fields.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2571,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Conclusiones",
+   "detalle": "Se resume que los modelos son precisos, generalizables e interpretables y sirven para generar hipótesis sobre redes biológicas y artificiales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2791,
+   "fin_s": 2890
+  },
+  {
+   "inicio": "48:10",
+   "tema": "Preguntas: movimiento diferencial y correlación",
+   "detalle": "Se aclara que el fallo del modelo se resolvió con estímulos distintos y que la correlación de interneuronas refleja variabilidad biológica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2890,
+   "fin_s": 3019
+  },
+  {
+   "inicio": "50:19",
+   "tema": "Preguntas: estímulo suficiente, intensidad y espectro",
+   "detalle": "Se discute qué es un estímulo natural suficiente y el rol de intensidad, cromaticidad y régimen de bastones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3019,
+   "fin_s": 3208
+  },
+  {
+   "inicio": "53:28",
+   "tema": "Preguntas: tipos celulares, conectoma y eye tracking",
+   "detalle": "Se habla de recuperar subtipos celulares, restringir con el conectoma y la precisión del seguimiento ocular.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3208,
+   "fin_s": 3400
+  },
+  {
+   "inicio": "56:40",
+   "tema": "Especies, datos disponibles y cierre",
+   "detalle": "Se comenta la transferencia salamandra-ratón-primate, la disponibilidad de datos y modelos publicados y la próxima charla de Yamins.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3400,
+   "fin_s": 3601
+  }
+ ],
+ "modelo": "sonnet"
+}

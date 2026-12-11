@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS224N (2024) sobre dos arquitecturas de redes neuronales menos usadas hoy en NLP: las CNNs aplicadas a texto, desde la convolución 1D y el max pooling hasta los modelos de Yoon Kim y VDCNN a nivel de caracteres. La segunda mitad presenta las tree RNNs y la Recursive Neural Tensor Network, con ejemplos de composicionalidad y negación en análisis de sentimiento, y cierra con por qué los transformers las reemplazaron.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "NLP y embeddings",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "Convolución 1D sobre n-gramas",
+  "Max pooling y average pooling",
+  "Padding, stride y dilated convolution",
+  "k-max pooling",
+  "CNN para sentiment analysis (Yoon Kim, 2014)",
+  "Fine-tuning de word vectors y canales duplicados",
+  "VDCNN: CNN profunda a nivel de caracteres",
+  "Layer normalization vs batch normalization",
+  "Tree RNN y composicionalidad",
+  "Recursive Neural Tensor Network",
+  "Stanford Sentiment Treebank",
+  "Negación en análisis de sentimiento"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "El profesor anuncia que hoy va a ver dos técnicas de redes neuronales para lenguaje que hoy se usan poco: CNNs y tree recursive neural networks.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Logística del curso: encuestas, office hours y cómputo",
+   "detalle": "Se comentan los resultados de las encuestas de mitad de curso, los problemas con office hours y las opciones para tener acceso a GPUs (Colab Pro, créditos de GCP, Kaggle y Modal).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 98,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Motivación: CNNs frente a RNNs para representar frases",
+   "detalle": "Se explica que las RNNs codifican la frase de izquierda a derecha, mientras que las CNNs construyen representaciones de n-gramas de palabras, como un modelo n-gram pero con vectores.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 257,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Convolución 1D sobre n-gramas y max pooling",
+   "detalle": "Se explica cómo funciona la convolución en visión y su versión 1D para texto, con filtros de trigramas, padding, bias, no linealidad y max pooling como detector de features.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 384,
+   "fin_s": 837
+  },
+  {
+   "inicio": "13:57",
+   "tema": "Stride, dilation y k-max pooling en conv1d",
+   "detalle": "Se ven los parámetros de conv1d en PyTorch (output channels, kernel size) y variantes como stride, pooling local, k-max pooling y dilated convolutions.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 837,
+   "fin_s": 1093
+  },
+  {
+   "inicio": "18:13",
+   "tema": "Yoon Kim (2014): arquitectura CNN para sentiment",
+   "detalle": "Se presenta el modelo de Yoon Kim para clasificar sentimiento: filtros de bigramas, trigramas y 4-gramas, max pooling por filtro y un softmax final.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1093,
+   "fin_s": 1285
+  },
+  {
+   "inicio": "21:25",
+   "tema": "Fine-tuning de word vectors y canales duplicados",
+   "detalle": "Se explica el problema de hacer backprop sobre word vectors preentrenados (palabras fuera del entrenamiento quedan mal ubicadas) y la solución de Kim con dos canales, uno fijo y otro ajustado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1285,
+   "fin_s": 1620
+  },
+  {
+   "inicio": "27:00",
+   "tema": "Resultados de Kim y comparación de familias de modelos",
+   "detalle": "Se revisan los resultados de Kim en varios datasets de clasificación, el efecto de dropout en la comparación y un repaso de ventana, CNN, RNN y transformers.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1620,
+   "fin_s": 1810
+  },
+  {
+   "inicio": "30:10",
+   "tema": "Layer norm, batch norm y convoluciones de tamaño 1",
+   "detalle": "Se comparan layer normalization y batch normalization por la dimensión sobre la que calculan estadísticas, y se explica que una convolución de tamaño 1 equivale a una capa fully connected por posición.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1810,
+   "fin_s": 2002
+  },
+  {
+   "inicio": "33:22",
+   "tema": "VDCNN: CNN profunda a nivel de caracteres",
+   "detalle": "Se describe la arquitectura de Conneau et al. (2017), una CNN profunda con residual connections y pooling que procesa caracteres crudos para clasificación de texto, con resultados competitivos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2002,
+   "fin_s": 2553
+  },
+  {
+   "inicio": "42:33",
+   "tema": "Recursión del lenguaje y motivación de tree RNNs",
+   "detalle": "Se presenta la idea de Chomsky sobre la recursión como propiedad central del lenguaje humano y se muestra un árbol del Penn Treebank con frases verbales anidadas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2553,
+   "fin_s": 2909
+  },
+  {
+   "inicio": "48:29",
+   "tema": "Composicionalidad y parser greedy con una matriz W",
+   "detalle": "Se explica cómo componer vectores de palabras según la estructura de frases para representar significados de frases, y cómo un parser greedy arma el árbol usando una única matriz W y un score de constituyente.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2909,
+   "fin_s": 3199
+  },
+  {
+   "inicio": "53:19",
+   "tema": "Recursive Neural Tensor Network y neural tensor layer",
+   "detalle": "Se explican las limitaciones de una única W y se introduce la neural tensor layer, que permite interacciones multiplicativas distintas según el tipo de par de palabras (adjetivo-sustantivo frente a verbo-objeto).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3199,
+   "fin_s": 3561
+  },
+  {
+   "inicio": "59:21",
+   "tema": "Stanford Sentiment Treebank: anotaciones por frase y resultados",
+   "detalle": "Se describe el Stanford Sentiment Treebank, con sentimiento anotado en cada nodo del árbol, y se comparan los resultados de bigram Naive Bayes con las tree RNNs.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3561,
+   "fin_s": 3783
+  },
+  {
+   "inicio": "1:03:03",
+   "tema": "Ejemplos de composición y negación en sentimiento",
+   "detalle": "Se muestran ejemplos donde la RNTN captura bien cómo modifican las palabras (por ejemplo, incredibly dull o not dull) y cómo la negación cambia el sentimiento de una frase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3783,
+   "fin_s": 4201
+  },
+  {
+   "inicio": "1:10:01",
+   "tema": "Limitaciones de las tree RNNs frente a transformers y cierre",
+   "detalle": "Se explica que las tree RNNs perdieron porque su flujo de información sigue un backbone libre de contexto, a diferencia de la atención de los transformers, y se plantea la pregunta de combinar ambas ideas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4201,
+   "fin_s": 4316
+  }
+ ],
+ "modelo": "haiku"
+}

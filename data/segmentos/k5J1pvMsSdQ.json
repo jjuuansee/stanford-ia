@@ -1,0 +1,121 @@
+{
+ "resumen": "Repaso del Quiz 4 de CS312 sobre estabilidad de arquitecturas a lo largo de la profundidad y el tiempo. Se analizan pre-norm, post-norm y residuals en transformers vs. RNN/GRU, la sensibilidad a la longitud del contexto, y experimentos como fijar normas de activación, variantes de residuals y gates en el GRU. Cierra anticipando la próxima unidad sobre capacidad del modelo.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Transformers y atención",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "pre-norm vs post-norm",
+  "residual stream",
+  "activation norm growth",
+  "gradient statistics por capa",
+  "RNN vs transformer",
+  "GRU gates",
+  "vanishing gradients en el tiempo",
+  "attention sink",
+  "attention residuals",
+  "pinning de activation norms",
+  "rope",
+  "residuals across time"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Normas de activación en profundidad",
+   "detalle": "Se comparan arquitecturas sin pre-norm, con post-norm y sin residuals, y por qué el post-norm mantiene la norma plana mientras sin residuals crece sin control.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Estadísticas de gradientes por bloque",
+   "detalle": "Se explica por qué las primeras capas reciben más gradiente con residuals y por qué el post-norm lo reduce en las capas tempranas al acumular factores de shrink.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 130,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Crecimiento del residual stream: transformer vs RNN",
+   "detalle": "Se muestra que las normas de activación crecen de forma similar en ambos modelos, ligado al mecanismo de residuals y no al tipo de capa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 222,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "Qué intervenciones ayudan más a cada modelo",
+   "detalle": "Pre-norm y rope ayudan más al transformer, post-norm lo daña, y el RNN casi no cambia porque la tanh ya acota las salidas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 316,
+   "fin_s": 531
+  },
+  {
+   "inicio": "08:51",
+   "tema": "Recorte de contexto: transformer, GRU y RNN",
+   "detalle": "Se asocia cada curva de loss al remover tokens del contexto: el transformer depende más del contexto previo, y el GRU aprovecha mejor tokens lejanos que la tanh RNN.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 531,
+   "fin_s": 654
+  },
+  {
+   "inicio": "10:54",
+   "tema": "Gradientes respecto de hidden states",
+   "detalle": "El gradiente de la loss del último token decae exponencialmente en el RNN, mientras que el de la loss de secuencia completa es plano; se menciona el attention sink.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 654,
+   "fin_s": 875
+  },
+  {
+   "inicio": "14:35",
+   "tema": "Pinear normas de activación a mitad del entrenamiento",
+   "detalle": "Fijar las normas al valor medido a mitad del entrenamiento casi no afecta la loss, pero hacerlo desde la inicialización impide entrenar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 875,
+   "fin_s": 1128
+  },
+  {
+   "inicio": "18:48",
+   "tema": "Una sola residual por bloque",
+   "detalle": "Tener una residual por bloque en vez de dos genera un daño moderado de loss (~0.1), muy lejos del caso sin residuals.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1128,
+   "fin_s": 1189
+  },
+  {
+   "inicio": "19:49",
+   "tema": "Attention residuals sobre la profundidad",
+   "detalle": "Las capas finales prestan más atención a capas recientes; se discuten attention sinks, QK norm y transferencia de ideas entre profundidad y tiempo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1189,
+   "fin_s": 1434
+  },
+  {
+   "inicio": "23:54",
+   "tema": "Residuals a través del tiempo en RNNs",
+   "detalle": "Agregar residuals en la dimensión temporal sin gates perjudica el entrenamiento por acumulación de norma y gradientes explosivos; agregar norm solo lo rescata parcialmente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1434,
+   "fin_s": 1652
+  },
+  {
+   "inicio": "27:32",
+   "tema": "Gate del GRU dependiente de la entrada",
+   "detalle": "Reemplazar el write gate por un valor fijo optimizado es catastrófico porque los gates varían por capa y son mayormente 0 o 1.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1652,
+   "fin_s": 1777
+  },
+  {
+   "inicio": "29:37",
+   "tema": "Cierre y próxima unidad",
+   "detalle": "Se anuncia que la siguiente unidad trata sobre capacidad del modelo, el assignment sale esta noche y no hay clase el martes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1777,
+   "fin_s": 1799
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,218 @@
+{
+ "resumen": "Stanford CS229 explica cómo se construyen los Large Language Models (LLMs) en una clase introductoria. Recorre el preentrenamiento como modelado autorregresivo del lenguaje, con tokenización, perplexity y leyes de escalado, y después el post-entrenamiento para convertir el modelo en asistente, con SFT, RLHF, DPO y evaluación. Remarca que datos, evaluación y sistemas pesan más en la práctica que la arquitectura.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Modelado autorregresivo del lenguaje",
+  "Predicción del siguiente token",
+  "Cross-entropy loss",
+  "Tokenización y Byte Pair Encoding (BPE)",
+  "Perplexity",
+  "Pipeline de datos y deduplicación",
+  "Scaling laws",
+  "Chinchilla: tokens por parámetro",
+  "Supervised fine-tuning (SFT)",
+  "RLHF con reward model y PPO",
+  "DPO (Direct Preference Optimization)",
+  "LLM-as-judge y sesgo de longitud"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Introducción: componentes para entrenar LLMs",
+   "detalle": "Se presentan los cinco componentes clave (arquitectura, loss, datos, evaluación y sistemas) y se explica que la clase se enfoca en todo lo que no es arquitectura.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 5,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Modelado de lenguaje autorregresivo",
+   "detalle": "Se define el language modeling como distribución de probabilidad sobre secuencias y se descompone con la regla de la cadena en predicción del siguiente token.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 220,
+   "fin_s": 403
+  },
+  {
+   "inicio": "06:43",
+   "tema": "Predicción del siguiente token y cross-entropy",
+   "detalle": "Se describe el pipeline de un forward pass: tokenizar, embeber, pasar por el Transformer, aplicar softmax y entrenar con cross-entropy, que equivale a maximizar la likelihood.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 403,
+   "fin_s": 650
+  },
+  {
+   "inicio": "10:50",
+   "tema": "Tokenizers y Byte Pair Encoding",
+   "detalle": "Se explica por qué hace falta tokenizar en subpalabras y cómo BPE fusiona pares frecuentes para construir el vocabulario, con ejemplos de espacios, código y números.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 650,
+   "fin_s": 1152
+  },
+  {
+   "inicio": "19:12",
+   "tema": "Perplexity y benchmarks académicos",
+   "detalle": "Se define perplexity como exponencial de la loss promedio por token y se muestran benchmarks como MMLU y HELM, junto con cómo se evalúa por likelihood de respuestas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1152,
+   "fin_s": 1712
+  },
+  {
+   "inicio": "28:32",
+   "tema": "Inconsistencias en benchmarks y contaminación",
+   "detalle": "Se muestran diferencias de resultados según el método de evaluación y se propone una forma de detectar contaminación del test set en los datos de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1712,
+   "fin_s": 2146
+  },
+  {
+   "inicio": "35:46",
+   "tema": "Pipeline de datos: crawling, filtrado y deduplicación",
+   "detalle": "Se describe cómo pasar de Common Crawl a un corpus limpio con extracción de texto, filtros de contenido, deduplicación y filtrado heurístico y basado en modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2146,
+   "fin_s": 2461
+  },
+  {
+   "inicio": "41:01",
+   "tema": "Mezcla de dominios, datasets y escala de datos",
+   "detalle": "Se explican el ponderado de dominios como código o libros, el fine-tuning final sobre datos de alta calidad y ejemplos de datasets como The Pile, Llama 2 y Llama 3.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2461,
+   "fin_s": 2708
+  },
+  {
+   "inicio": "45:08",
+   "tema": "Scaling laws: pérdida vs cómputo, datos y parámetros",
+   "detalle": "Se muestra que la loss de validación baja de forma predecible en escala log-log al aumentar cómputo, datos y parámetros, sin señales claras de sobreajuste ni de meseta.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2708,
+   "fin_s": 2992
+  },
+  {
+   "inicio": "49:52",
+   "tema": "Uso de scaling laws para diseñar experimentos",
+   "detalle": "Se propone tunear hiperparámetros en modelos chicos, ajustar una scaling law y extrapolar, comparando por ejemplo Transformers contra LSTMs.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2992,
+   "fin_s": 3178
+  },
+  {
+   "inicio": "52:58",
+   "tema": "Chinchilla: asignación óptima de cómputo",
+   "detalle": "Se resume el resultado de Chinchilla de unos 20 tokens por parámetro y el ajuste práctico a unos 150 tokens por parámetro al considerar el costo de inferencia.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3178,
+   "fin_s": 3336
+  },
+  {
+   "inicio": "55:36",
+   "tema": "Cálculo aproximado de costo de Llama 3 400B",
+   "detalle": "Se estiman los FLOPs con la fórmula 6ND, los GPU-hours y el costo en dólares y en emisiones de CO2 de entrenar un modelo de esa escala.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3336,
+   "fin_s": 3591
+  },
+  {
+   "inicio": "59:51",
+   "tema": "Post-training: por qué alinear un modelo",
+   "detalle": "Se explica que un modelo solo preentrenado completa texto como una página de internet y no responde preguntas, por lo que hace falta alinearlo para que siga instrucciones y sea seguro.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3591,
+   "fin_s": 3746
+  },
+  {
+   "inicio": "1:02:26",
+   "tema": "SFT: fine-tuning con respuestas humanas",
+   "detalle": "Se describe el supervised fine-tuning con pares pregunta-respuesta, el caso de Alpaca con datos generados por LLM y el argumento de que aprende formato más que conocimiento nuevo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3746,
+   "fin_s": 4187
+  },
+  {
+   "inicio": "1:09:47",
+   "tema": "RLHF: reward model y PPO",
+   "detalle": "Se explica el pipeline de RLHF que entrena un reward model con preferencias humanas tipo Bradley-Terry y optimiza el LLM con PPO con regularización contra la sobreoptimización.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4187,
+   "fin_s": 4784
+  },
+  {
+   "inicio": "1:19:44",
+   "tema": "DPO como alternativa simple sin reinforcement learning",
+   "detalle": "Se presenta DPO, que maximiza la probabilidad de las respuestas preferidas frente a las no preferidas, logrando resultados similares a PPO con una pérdida de máxima verosimilitud.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4784,
+   "fin_s": 4968
+  },
+  {
+   "inicio": "1:22:48",
+   "tema": "Anotación humana: costos, sesgos y ética",
+   "detalle": "Se discuten los problemas de los anotadores humanos como baja concordancia, sesgos hacia la longitud, distribución de anotadores y condiciones laborales de los crowdworkers.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4968,
+   "fin_s": 5188
+  },
+  {
+   "inicio": "1:26:28",
+   "tema": "LLMs como anotadores de preferencias",
+   "detalle": "Se muestra que LLMs pueden reemplazar a humanos como anotadores, con más concordancia con la moda humana y unas 50 veces menos costo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5188,
+   "fin_s": 5281
+  },
+  {
+   "inicio": "1:28:01",
+   "tema": "Evaluación de post-training: Chatbot Arena y AlpacaEval",
+   "detalle": "Se presentan Chatbot Arena, con preferencias de usuarios reales, y AlpacaEval, que usa un LLM como juez con alta correlación con humanos a bajo costo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5281,
+   "fin_s": 5626
+  },
+  {
+   "inicio": "1:33:46",
+   "tema": "Sesgo de longitud en evaluación con LLM-as-judge",
+   "detalle": "Se muestra que los jueces basados en LLM prefieren respuestas más largas, con grandes variaciones según el prompt, y se propone controlar esa variable con análisis de regresión.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5626,
+   "fin_s": 5657
+  },
+  {
+   "inicio": "1:34:17",
+   "tema": "Fine-tuning en la práctica: pesos, LoRA y learning rate",
+   "detalle": "Se aclara que la industria actualiza todos los pesos, que LoRA modifica solo algunas partes y que el preentrenamiento funciona como inicialización del modelo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5657,
+   "fin_s": 5817
+  },
+  {
+   "inicio": "1:36:57",
+   "tema": "Sistemas: GPUs, cuellos de botella y precisión mixta",
+   "detalle": "Se explican las limitaciones de comunicación y memoria de las GPUs, la métrica MFU y el uso de precisión mixta de 16 y 32 bits para acelerar el entrenamiento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5817,
+   "fin_s": 6128
+  },
+  {
+   "inicio": "1:42:08",
+   "tema": "Operator fusion y torch.compile",
+   "detalle": "Se explica por qué fusionar operaciones reduce los viajes entre memoria global y cómputo, y cómo torch.compile puede acelerar un modelo alrededor de dos veces.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6128,
+   "fin_s": 6191
+  },
+  {
+   "inicio": "1:43:11",
+   "tema": "Temas no cubiertos y cursos recomendados",
+   "detalle": "Se mencionan temas no tratados como inferencia, arquitecturas, multimodalidad y legalidad de los datos, y se recomiendan cursos como CS224N, CS324 y CS336.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6191,
+   "fin_s": 6271
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

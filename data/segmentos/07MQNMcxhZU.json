@@ -1,0 +1,153 @@
+{
+ "resumen": "Sesión de tutoría de CS224R sobre Q-Learning: repasa MDPs, funciones de valor, Q y advantage en un GridWorld tabular con dynamic programming. Luego pasa a Q-learning paramétrico, comparando TD con Monte Carlo y n-step (trade-off bias/varianza), y cierra con detalles prácticos como target networks, gradient clipping, Huber loss, replay buffer y overestimation con ensembles.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "MDP",
+  "Value function y Q function",
+  "Advantage",
+  "Bellman equation",
+  "Dynamic programming",
+  "TD vs Monte Carlo",
+  "n-step returns",
+  "Stitching",
+  "Target network y Polyak averaging",
+  "Huber loss",
+  "Replay buffer",
+  "Overestimation y double Q-learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y agenda de la sesión",
+   "detalle": "Se presenta el plan: MDPs, fitted Q iteration tabular, Q-learning paramétrico con bias/varianza y detalles prácticos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Repaso de MDPs y GridWorld",
+   "detalle": "Se define el framework agente-entorno con estados, acciones, transiciones, reward, discount factor y horizonte, usando un GridWorld como ejemplo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 69,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Value function, Q function y advantage",
+   "detalle": "Se definen V pi, Q pi y la advantage como la diferencia entre Q y V, y cómo se relacionan.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 161,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Bellman equation y dynamic programming tabular",
+   "detalle": "Se convierte la Bellman equation en una iteración que propaga valor desde los estados terminales a toda la grilla.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 260,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Preguntas: Bellman, Monte Carlo e inicialización",
+   "detalle": "Se aclara la diferencia entre la ecuación óptima y la iteración, cómo distinguir DP de Monte Carlo, y que Q0 se inicializa en cero.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 481,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Valores y políticas óptimas en GridWorld",
+   "detalle": "Se muestran V, Q star y la política óptima como argmax de Q, y se discute cuándo conviene aprender Q frente a solo la política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 674,
+   "fin_s": 896
+  },
+  {
+   "inicio": "14:56",
+   "tema": "Advantage óptima y política subóptima",
+   "detalle": "Se explica que la advantage de la política óptima es cero o negativa y se contrasta Q star con Q pi para actor-critic.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 896,
+   "fin_s": 1087
+  },
+  {
+   "inicio": "18:07",
+   "tema": "De tabular a Q functions paramétricas",
+   "detalle": "Se motiva el uso de redes neuronales por generalización y se comparan las parametrizaciones de V, Q continua y Q discreta.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1087,
+   "fin_s": 1281
+  },
+  {
+   "inicio": "21:21",
+   "tema": "Q-learning como regresión: Monte Carlo vs TD",
+   "detalle": "Se deriva en la pizarra la estimación Monte Carlo de V y se la convierte en un target TD de un paso, con su sesgo y menor varianza.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1281,
+   "fin_s": 1650
+  },
+  {
+   "inicio": "27:30",
+   "tema": "n-step returns y trade-off bias/varianza",
+   "detalle": "Se generaliza la expansión a n pasos y se compara visualmente el backup TD con los rollouts Monte Carlo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1650,
+   "fin_s": 1930
+  },
+  {
+   "inicio": "32:10",
+   "tema": "Stitching con dynamic programming",
+   "detalle": "Se muestra cómo DP combina trayectorias parciales en un entorno maze para hallar caminos óptimos no vistos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1930,
+   "fin_s": 1996
+  },
+  {
+   "inicio": "33:16",
+   "tema": "Semi-gradient y target networks",
+   "detalle": "Se explica el stop gradient en el target y los updates hard o soft (Polyak averaging) para estabilizar la regresión.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1996,
+   "fin_s": 2306
+  },
+  {
+   "inicio": "38:26",
+   "tema": "Gradient clipping y Huber loss",
+   "detalle": "Se presentan técnicas para estabilizar el entrenamiento: clipping de gradientes y Huber loss como mezcla de L1 y L2.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2306,
+   "fin_s": 2401
+  },
+  {
+   "inicio": "40:01",
+   "tema": "Replay buffer",
+   "detalle": "Se explica el almacenamiento de transiciones para romper correlaciones temporales, evitar recency bias y mejorar la eficiencia de muestras.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2401,
+   "fin_s": 2557
+  },
+  {
+   "inicio": "42:37",
+   "tema": "Overestimation por el operador max",
+   "detalle": "Se muestra que ruido de media cero en Q produce sobreestimación positiva tras el max y se propaga con el bootstrapping.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2557,
+   "fin_s": 2872
+  },
+  {
+   "inicio": "47:52",
+   "tema": "Ensembles de críticos y double Q-learning",
+   "detalle": "Se mitiga la sobreestimación con un mínimo sobre un ensemble de críticos, con aplicaciones en RL offline y reward modeling.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2872,
+   "fin_s": 3039
+  }
+ ],
+ "modelo": "sonnet"
+}

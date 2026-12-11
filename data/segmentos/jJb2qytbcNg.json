@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase presenta las redes neuronales desde sus orígenes hasta el deep learning: primero explica la arquitectura de una red feedforward con una capa oculta, las funciones de activación y el entrenamiento por mínimos cuadrados. Después aplica el modelo al dataset MNIST de dígitos manuscritos, con softmax y cross-entropy, y compara su rendimiento con regresión logística y LDA.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "red neuronal feedforward",
+  "capa oculta (hidden layer)",
+  "función de activación ReLU",
+  "función sigmoid",
+  "no linealidad",
+  "MNIST",
+  "softmax",
+  "cross-entropy",
+  "one-hot encoding",
+  "sobreajuste (overfitting)",
+  "dropout",
+  "regularización ridge"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Del nombre deep learning a sus raíces de los 80",
+   "detalle": "Se presenta el curso y se explica que deep learning es un nuevo nombre para las redes neuronales, populares desde los 80 y con conferencias como NeurIPS y Snowbird.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Auge, olvido y resurgimiento de las redes",
+   "detalle": "Se describe cómo las SVM, random forests y boosting relegaron a las redes, hasta que reaparecieron alrededor de 2010 por el cómputo, los datos y el software.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 30,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Pioneros de la disciplina y anécdotas personales",
+   "detalle": "Se mencionan LeCun, Hinton y Bengio, premio Turing 2019, y los relatos de los presentadores sobre Bell Labs y Toronto.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 93,
+   "fin_s": 156
+  },
+  {
+   "inicio": "02:36",
+   "tema": "Red feedforward de una capa y su diagrama",
+   "detalle": "Se introduce la red de una capa oculta con capa de entrada, activaciones ocultas y salida, y se aclara que las activaciones no son observadas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 156,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Activaciones ocultas y funciones sigmoid y ReLU",
+   "detalle": "Las activaciones son transformaciones no lineales de combinaciones lineales de las entradas, y se comparan la sigmoid, usada antes, y la ReLU, más popular hoy.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 222,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Por qué la no linealidad es necesaria",
+   "detalle": "Si las activaciones fueran lineales, toda la red colapsaría en un único modelo lineal, por lo que las activaciones funcionan como features aprendidas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 321,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Entrenamiento: suma de cuadrados y muchos parámetros",
+   "detalle": "El ajuste minimiza la suma de cuadrados como en regresión, y se destaca que las redes tienen una gran cantidad de parámetros entre capas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 353,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Dataset MNIST y normalización de imágenes",
+   "detalle": "Se presenta MNIST como banco de prueba clásico: imágenes de 28x28 en escala de grises, con píxeles alineados para que tengan el mismo significado.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 419,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Clasificación multiclase y red 256-128-10",
+   "detalle": "Se define el problema de 10 clases con 784 entradas, una red de 256 y 128 unidades ocultas y 235.146 parámetros, lo que genera dudas sobre el sobreajuste.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 513,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Parámetros, sobreajuste y conexiones totales",
+   "detalle": "Se comenta que hay más parámetros que observaciones y se dibuja el diagrama de la red totalmente conectada, con pesos entre cada par de capas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 574,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "Historia: una capa oculta vs. redes profundas",
+   "detalle": "Se cuenta cómo los teoremas de aproximación llevaron a usar una sola capa oculta durante décadas, y se defiende el uso de redes profundas con más capas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 635,
+   "fin_s": 728
+  },
+  {
+   "inicio": "12:08",
+   "tema": "Capa de salida con softmax",
+   "detalle": "La capa de salida transforma las 10 activaciones en probabilidades entre 0 y 1 que suman 1, usando la misma función que la regresión logística multiclase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 728,
+   "fin_s": 791
+  },
+  {
+   "inicio": "13:11",
+   "tema": "One-hot encoding y cross-entropy",
+   "detalle": "Las etiquetas se codifican como vectores one-hot (dummy variables), y el ajuste minimiza la log-verosimilitud negativa, también llamada cross-entropy.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 791,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Resultados comparados con métodos clásicos",
+   "detalle": "Las redes logran 2,3% y 1,8% de error, frente a 7,2% de la regresión logística multinomial y 12,7% de LDA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 855,
+   "fin_s": 887
+  },
+  {
+   "inicio": "14:47",
+   "tema": "Regularización y riesgo de sobreentrenar el test",
+   "detalle": "Se mencionan la regularización ridge y dropout como claves del buen rendimiento, y se advierte que MNIST está muy trabajado y el test set podría estar sobreajustado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 887,
+   "fin_s": 931
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,136 @@
+{
+ "resumen": "La clase introduce la recuperación de información (IR) como el campo dedicado a la búsqueda de material no estructurado a gran escala, y explica por qué se relaciona con NLU. Luego compara enfoques closed book y open book para open-domain question answering, con la arquitectura retrieve-and-read, y menciona otras tareas que combinan retrieval con NLU.",
+ "temas": [
+  "RAG y recuperación de información",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Information retrieval (IR)",
+  "Information need y consultas",
+  "Vocabulary mismatch",
+  "Head queries y long tail",
+  "Precisión vs. recall",
+  "Open-domain question answering",
+  "Closed book vs. open book",
+  "Retrieve-and-read",
+  "Retriever y reader",
+  "KILT (Knowledge Intensive Language Tasks)",
+  "Entity linking",
+  "Fact-checking"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos y presentación de la clase",
+   "detalle": "Se presentan los dos objetivos del screencast: introducir el área de IR y mostrar cómo puede interactuar con NLU.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Definición de IR y búsqueda a gran escala",
+   "detalle": "Se define IR como la búsqueda de material en grandes colecciones de documentos no estructurados, según la definición de Manning et al.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 36,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Necesidad de información y rol del usuario",
+   "detalle": "Se explica que el objetivo del sistema es satisfacer la information need del usuario, que las consultas pueden ser ambiguas y que los sistemas deben apoyarse en el contexto de la tarea.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 133,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Ejemplos de tareas de IR y sus diferencias",
+   "detalle": "Se recorren búsqueda web, de papers, recomendación, patentes y compras en e-commerce, mostrando que cada tarea tiene desafíos propios.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 196,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Desafíos de la web search frente a otros dominios",
+   "detalle": "Se analiza por qué la web search es más tratable (head queries, documentos redundantes, estructura de links) y cómo otros dominios, como Slack, carecen de esas ventajas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 328,
+   "fin_s": 456
+  },
+  {
+   "inicio": "07:36",
+   "tema": "Comprensión de consultas y vocabulary mismatch",
+   "detalle": "Se muestra cómo consultas y documentos usan términos distintos para lo mismo, lo que motiva entender el significado más allá del matching léxico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 456,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Tres aportes de la recuperación a NLU",
+   "detalle": "Se enumeran tres formas en que retrieval ayuda a NLU: crear tareas desafiantes, mejorar modelos existentes y evaluar sistemas con salidas de dominio grande.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 583,
+   "fin_s": 679
+  },
+  {
+   "inicio": "11:19",
+   "tema": "De SQuAD a open-domain question answering",
+   "detalle": "Se parte de SQuAD, donde el pasaje con la respuesta es dado, y se pasa a responder preguntas sobre todo Wikipedia sin ese pasaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 679,
+   "fin_s": 773
+  },
+  {
+   "inicio": "12:53",
+   "tema": "Enfoques closed book frente a open book",
+   "detalle": "Se contrasta un modelo seq2seq que memoriza hechos en sus parámetros con un enfoque que busca información externa, usando la analogía de examen a libro cerrado y abierto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 773,
+   "fin_s": 836
+  },
+  {
+   "inicio": "13:56",
+   "tema": "Arquitectura retrieve-and-read",
+   "detalle": "Se describe el pipeline en el que un retriever busca pasajes relevantes y un reader extrae la respuesta, reduciendo el problema a un QA estándar.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 836,
+   "fin_s": 931
+  },
+  {
+   "inicio": "15:31",
+   "tema": "Ventajas y costos del enfoque open book",
+   "detalle": "Se discuten la eficiencia de modelos más chicos, la actualización del conocimiento cambiando la colección, la explicabilidad y la complejidad de coordinar retriever y reader.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 931,
+   "fin_s": 1031
+  },
+  {
+   "inicio": "17:11",
+   "tema": "Otras tareas con componente de conocimiento",
+   "detalle": "Se presentan fact-checking, query-focused summarization, informative dialogue y entity linking como tareas que se benefician de una gran colección de hechos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1031,
+   "fin_s": 1127
+  },
+  {
+   "inicio": "18:47",
+   "tema": "KILT y si retrieval mejora tareas NLU clásicas",
+   "detalle": "Se presenta KILT como colección de datasets para NLP basado en retrieval y se plantea como pregunta abierta si el conocimiento externo ayuda a tareas como sentiment analysis o NLI.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1127,
+   "fin_s": 1159
+  },
+  {
+   "inicio": "19:19",
+   "tema": "Hoja de ruta de la unidad",
+   "detalle": "Se anticipa el recorrido de los próximos screencasts: métodos y métricas tradicionales de IR, neural IR con BERT y open-domain question answering en profundidad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1159,
+   "fin_s": 1202
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

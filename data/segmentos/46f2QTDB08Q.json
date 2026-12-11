@@ -1,0 +1,153 @@
+{
+ "resumen": "Segunda clase de post-training de CS336. Cierra RLHF (DPO, variantes, overoptimization y calibración) y pasa a RL con recompensas verificables: PPO, GRPO y sus correcciones, y tres casos de estudio de modelos de razonamiento (DeepSeek R1, Kimi K1.5 y Qwen 3).",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "DPO",
+  "SimPO",
+  "overoptimization",
+  "calibración",
+  "PPO",
+  "policy gradient",
+  "baseline",
+  "GRPO",
+  "verifiable rewards",
+  "outcome vs process rewards",
+  "long CoT",
+  "thinking mode fusion"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de DPO y sus variantes",
+   "detalle": "Se recapitula DPO como supervised learning sobre preferencias pairwise y se comentan SimPO y DPO con length normalization, junto con la advertencia de que las conclusiones empíricas dependen mucho del setting.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Overoptimization y calibración en RLHF",
+   "detalle": "Al optimizar el reward model proxy la calidad real se estanca o cae, y los modelos RLHF quedan peor calibrados que los preentrenados.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 350,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Preguntas sobre RLHF y train-test gap",
+   "detalle": "Se aclaran los ejes del gráfico de overoptimization, el motivo de la forma con ratios en DPO y la diferencia entre reward proxy y reward verdadero.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 540,
+   "fin_s": 720
+  },
+  {
+   "inicio": "12:00",
+   "tema": "Motivación: RL con recompensas verificables",
+   "detalle": "Dado que la preferencia humana es difícil de escalar y fácil de hackear, se propone usar dominios con reward verdadero y barato de evaluar, y se presenta el plan de la clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 720,
+   "fin_s": 870
+  },
+  {
+   "inicio": "14:30",
+   "tema": "De policy gradient a PPO",
+   "detalle": "Se pasa de policy gradient a TRPO con importance sampling y a PPO con clipping, usando una value function para calcular el advantage.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 870,
+   "fin_s": 1110
+  },
+  {
+   "inicio": "18:30",
+   "tema": "Detalles de implementación de PPO",
+   "detalle": "Se recorre un código de PPO: rollouts, reward shaping con KL por token, generalized advantage estimation y el costo de mantener un value model del tamaño de la policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1110,
+   "fin_s": 1680
+  },
+  {
+   "inicio": "28:00",
+   "tema": "GRPO: advantage por grupo",
+   "detalle": "GRPO elimina la value function y usa el z-score de las recompensas dentro de un grupo de respuestas a la misma pregunta, con un estimador de KL con control variate.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1680,
+   "fin_s": 2145
+  },
+  {
+   "inicio": "35:45",
+   "tema": "Correcciones a GRPO: std y longitud",
+   "detalle": "Se analiza por qué dividir por la desviación estándar y por la longitud rompe el policy gradient y sesga hacia respuestas largas, y se discute el efecto curriculum.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2145,
+   "fin_s": 2550
+  },
+  {
+   "inicio": "42:30",
+   "tema": "DeepSeek R1-Zero: RL puro sobre el modelo base",
+   "detalle": "R1-Zero aplica GRPO con reward de accuracy y de formato sobre DeepSeek V3, y se cuestiona la interpretación del crecimiento de CoT y del aha moment.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2550,
+   "fin_s": 2940
+  },
+  {
+   "inicio": "49:00",
+   "tema": "Pipeline completo de R1 y destilación",
+   "detalle": "R1 suma SFT con long CoT, reward de consistencia de idioma, un segundo RL y RLHF, y destila sus chains of thought a modelos Qwen más chicos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2940,
+   "fin_s": 3330
+  },
+  {
+   "inicio": "55:30",
+   "tema": "Resultados negativos: PRMs y MCTS",
+   "detalle": "DeepSeek concluye que los process reward models y la búsqueda no funcionaron mejor que los outcome rewards, y se debate sobre legibilidad versus performance del CoT.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3330,
+   "fin_s": 3570
+  },
+  {
+   "inicio": "59:30",
+   "tema": "Kimi K1.5: curación de datos y algoritmo",
+   "detalle": "Kimi filtra problemas por dificultad con best-of-8 y usa un objetivo con squared loss derivado como DPO, que termina pareciéndose a GRPO.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3570,
+   "fin_s": 3900
+  },
+  {
+   "inicio": "1:05:00",
+   "tema": "Kimi: length reward, curriculum e infraestructura",
+   "detalle": "Se explican el reward de longitud activado tarde, el curriculum por dificultad, el reward model para verificar matemática y la infraestructura de rollouts con vLLM.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3900,
+   "fin_s": 4290
+  },
+  {
+   "inicio": "1:11:30",
+   "tema": "Preguntas sobre sync de pesos y rewards",
+   "detalle": "Se discute la dificultad de pasar pesos del trainer a vLLM y cómo se combinan con pesos empíricos las distintas recompensas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4290,
+   "fin_s": 4430
+  },
+  {
+   "inicio": "1:13:50",
+   "tema": "Qwen 3 y thinking mode fusion",
+   "detalle": "Qwen 3 hace RL con unos 4000 ejemplos y fusiona modos think y no_think en un solo modelo, permitiendo controlar el presupuesto de tokens de razonamiento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4430,
+   "fin_s": 4760
+  },
+  {
+   "inicio": "1:19:20",
+   "tema": "Conclusiones de la clase",
+   "detalle": "Se resume que RL en dominios con reward verificable, junto con GRPO y buenos baselines, es una receta simple y efectiva para modelos de razonamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4760,
+   "fin_s": 4832
+  }
+ ],
+ "modelo": "sonnet"
+}

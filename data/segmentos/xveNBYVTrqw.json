@@ -1,0 +1,145 @@
+{
+ "resumen": "Primera clase de reinforcement learning del curso: se introducen el marco de Markov decision processes (estados, acciones, dinámicas de transición, reward, discount factor), la value function y la ecuación de Bellman. Al final se deriva el algoritmo policy gradient (REINFORCE) con el truco del log-derivative, que es la base para entrenar LLMs con RL.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "sequential decision making",
+  "exploration vs exploitation",
+  "Markov decision process",
+  "transition dynamics",
+  "reward y reward shaping",
+  "discount factor",
+  "policy",
+  "value function",
+  "ecuación de Bellman",
+  "policy gradient (REINFORCE)",
+  "log-derivative trick",
+  "reducción de varianza"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al reinforcement learning",
+   "detalle": "Se presenta el plan: RL básico hoy con robótica como ejemplo y RL para LLMs la semana próxima, con policy gradient como algoritmo central.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Decisiones secuenciales y exploración vs explotación",
+   "detalle": "Se explica qué significa tomar decisiones secuenciales con consecuencias futuras y el trade-off entre exploration y exploitation.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 68,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Aprender de reward sin supervisión",
+   "detalle": "En RL no hay acciones óptimas etiquetadas: se aprende de un reward escalar y de datos que el propio agente recolecta por prueba y error.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 286,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "MDP: estados y acciones",
+   "detalle": "Se introduce el Markov decision process con el ejemplo de un robot en una cinta 1D, definiendo el conjunto de estados y de acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 442,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Transition dynamics e interacción con el entorno",
+   "detalle": "Se define la distribución de probabilidad del próximo estado dado estado y acción, y el ciclo de interacción agente-entorno.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 729,
+   "fin_s": 1090
+  },
+  {
+   "inicio": "18:10",
+   "tema": "Función de reward y reward shaping",
+   "detalle": "Se define el reward como función del estado, cómo codificar una meta y los riesgos y beneficios del reward shaping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1090,
+   "fin_s": 1527
+  },
+  {
+   "inicio": "25:27",
+   "tema": "Trayectorias, return y discount factor",
+   "detalle": "Se define el return de una trayectoria como suma de rewards descontados con gamma, que además acota el payoff en horizontes infinitos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1527,
+   "fin_s": 1779
+  },
+  {
+   "inicio": "29:39",
+   "tema": "MDP completo y preguntas sobre el estado",
+   "detalle": "Se resume el MDP como tupla y se discute cómo definir el espacio de estados en casos reales como drones, incluso continuos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1779,
+   "fin_s": 1941
+  },
+  {
+   "inicio": "32:21",
+   "tema": "Propiedad de Markov y policy",
+   "detalle": "Por la propiedad de Markov la acción óptima depende solo del estado actual, lo que lleva al concepto de policy determinística y aleatorizada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1941,
+   "fin_s": 2389
+  },
+  {
+   "inicio": "39:49",
+   "tema": "Value function y política óptima",
+   "detalle": "Se definen V^pi, V* y la política óptima como el argmax del return esperado desde cada estado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2389,
+   "fin_s": 2592
+  },
+  {
+   "inicio": "43:12",
+   "tema": "Ecuación de Bellman",
+   "detalle": "Se deriva la recursión de V^pi con la idea de la suma geométrica y se ve que es un sistema lineal de ecuaciones resoluble.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2592,
+   "fin_s": 3344
+  },
+  {
+   "inicio": "55:44",
+   "tema": "Policy gradient: parametrización de la política",
+   "detalle": "Se presenta REINFORCE, que usa una policy estocástica parametrizada por una red neuronal y maximiza el return esperado eta(theta).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3344,
+   "fin_s": 3671
+  },
+  {
+   "inicio": "1:01:11",
+   "tema": "Truco del log-derivative para el gradiente",
+   "detalle": "Como theta aparece en la distribución de muestreo y no en la función, se reescribe el gradiente con el log-derivative trick como una esperanza estimable por sampling.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3671,
+   "fin_s": 4155
+  },
+  {
+   "inicio": "1:09:15",
+   "tema": "Estimador final y simplificación del gradiente",
+   "detalle": "Se aplica la fórmula a las trayectorias, se descartan los términos de transition dynamics que no dependen de theta y queda un estimador computable.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4155,
+   "fin_s": 4448
+  },
+  {
+   "inicio": "1:14:08",
+   "tema": "Preguntas: sampling y varianza",
+   "detalle": "Se aclara que no se enumeran todas las trayectorias sino que se samplean algunas, y que la varianza se reducirá la próxima clase.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4448,
+   "fin_s": 4585
+  }
+ ],
+ "modelo": "sonnet"
+}

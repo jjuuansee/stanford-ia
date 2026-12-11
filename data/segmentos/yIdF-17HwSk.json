@@ -1,0 +1,176 @@
+{
+ "resumen": "La clase trata sobre question answering sobre texto, una de las aplicaciones de deep learning en NLP con mayor uso comercial. Recorre la historia del área (desde los sistemas clásicos y TREC hasta SQuAD), las métricas de evaluación y la evolución de las arquitecturas, con foco en el Stanford Attentive Reader, BiDAF y FusionNet, y cierra con la llegada de BERT y los modelos de contextual embeddings.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "Datos y evaluación",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "Reading comprehension",
+  "Open-domain question answering",
+  "Extractive QA (span)",
+  "SQuAD 1.1 y 2.0",
+  "Exact match y F1",
+  "Stanford Attentive Reader",
+  "Atención bilineal",
+  "BiDAF y attention flow",
+  "FusionNet",
+  "Contextual embeddings (ELMo, BERT)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del tema y plan de la clase",
+   "detalle": "Se anuncia que la clase va a tratar question answering sobre texto y se describe la estructura: motivación, historia, SQuAD y modelos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Recordatorios sobre el proyecto final",
+   "detalle": "Se repasan la encuesta de mitad de cuarter, el mecanismo de propuesta de proyecto, los materiales del proyecto default y la importancia del informe final.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 36,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Motivación del question answering y casos reales",
+   "detalle": "Se muestran ejemplos de preguntas en buscadores y se explica por qué la recuperación de documentos completos no alcanza para dar respuestas directas.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 390,
+   "fin_s": 616
+  },
+  {
+   "inicio": "10:16",
+   "tema": "Reading comprehension: definición e historia temprana",
+   "detalle": "Se describe la tarea de reading comprehension, sus antecedentes en los 70 (Yale, Shank) y la propuesta de Burges de machine comprehension con el corpus MCTest.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 616,
+   "fin_s": 878
+  },
+  {
+   "inicio": "14:38",
+   "tema": "Cambio a deep learning y nacimiento de datasets grandes",
+   "detalle": "Se explica por qué el aprendizaje supervisado necesita datasets grandes y se mencionan CNN/Daily Mail y SQuAD como hitos que impulsaron el área.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 878,
+   "fin_s": 973
+  },
+  {
+   "inicio": "16:13",
+   "tema": "Historia del open-domain QA: TREC y DeepQA",
+   "detalle": "Se repasan los primeros sistemas de QA sobre enciclopedias, la competencia TREC de 1999 y el sistema DeepQA de IBM que compitió en Jeopardy.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 973,
+   "fin_s": 1202
+  },
+  {
+   "inicio": "20:02",
+   "tema": "Sistemas clásicos complejos y factoid QA",
+   "detalle": "Se describe la arquitectura multietapa de los sistemas tradicionales (parsing, clasificación del tipo de pregunta, NER, prueba lógica) y el caso de las preguntas factoid.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1202,
+   "fin_s": 1487
+  },
+  {
+   "inicio": "24:47",
+   "tema": "Formato de SQuAD y respuestas como spans",
+   "detalle": "Se presenta SQuAD con un ejemplo de Super Bowl 50 y se explica que la respuesta siempre es una subsecuencia de palabras del pasaje.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1487,
+   "fin_s": 1679
+  },
+  {
+   "inicio": "27:59",
+   "tema": "Métricas de evaluación: exact match y F1",
+   "detalle": "Se explican el exact match, el F1 a nivel de palabras con precisión y recall, y la razón por la que el F1 es la métrica principal.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1679,
+   "fin_s": 1867
+  },
+  {
+   "inicio": "31:07",
+   "tema": "Leaderboard de SQuAD 1.1 y evolución de los modelos",
+   "detalle": "Se comparan la baseline de regresión logística, los primeros modelos neuronales, BiDAF y los ensembles, y se discute que el rendimiento humano tiene matices en su medición.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1867,
+   "fin_s": 2185
+  },
+  {
+   "inicio": "36:25",
+   "tema": "SQuAD 2.0: preguntas sin respuesta",
+   "detalle": "Se introduce la versión 2.0, donde la mitad de las preguntas no tiene respuesta en el pasaje, y se describe el scoring con un token especial de no answer.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2185,
+   "fin_s": 2443
+  },
+  {
+   "inicio": "40:43",
+   "tema": "Limitaciones de SQuAD y errores de comprensión",
+   "detalle": "Se muestran errores de los modelos en preguntas sin respuesta y se discuten los límites del formato span, el solapamiento léxico y la aplicación práctica en industria.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2443,
+   "fin_s": 2926
+  },
+  {
+   "inicio": "48:46",
+   "tema": "Stanford Attentive Reader: arquitectura base",
+   "detalle": "Se describe el modelo con encoders bi-LSTM para pregunta y pasaje, atención bilineal sobre el pasaje y predicción independiente de inicio y fin del span.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2926,
+   "fin_s": 3308
+  },
+  {
+   "inicio": "55:08",
+   "tema": "Importancia de los hiperparámetros en modelos simples",
+   "detalle": "Se argumenta que un modelo simple bien optimizado puede superar a modelos más complejos y se compara el Attentive Reader con los sistemas de la época.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3308,
+   "fin_s": 3433
+  },
+  {
+   "inicio": "57:13",
+   "tema": "Stanford Attentive Reader++: mejoras",
+   "detalle": "Se presentan las mejoras: uso de todos los estados del LSTM, un sentinel vector, LSTM profundo, features NER, POS, frecuencia de palabra y features de matching.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3433,
+   "fin_s": 3821
+  },
+  {
+   "inicio": "1:03:41",
+   "tema": "Resultados y análisis de error de Reader++",
+   "detalle": "Se muestra la ganancia de rendimiento frente a la baseline tradicional y se explica que la mayor parte de la mejora viene de un mejor matching semántico entre pregunta y pasaje.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3821,
+   "fin_s": 3951
+  },
+  {
+   "inicio": "1:05:51",
+   "tema": "Preguntas sobre atención y arquitectura BiDAF",
+   "detalle": "Se responde una pregunta sobre atención con redes no lineales y luego se presenta BiDAF con sus capas de embeddings, LSTM y bidirectional attention flow.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3951,
+   "fin_s": 4519
+  },
+  {
+   "inicio": "1:15:19",
+   "tema": "FusionNet: variantes de atención y costo computacional",
+   "detalle": "Se describen las distintas formas de atención (bilineal, factorizada, ReLU) y el diseño de FusionNet, que combina varios tipos de atención en capas profundas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4519,
+   "fin_s": 4772
+  },
+  {
+   "inicio": "1:19:32",
+   "tema": "Contextual embeddings: ELMo, BERT y el leaderboard actual",
+   "detalle": "Se introducen los embeddings contextuales entrenados con language modeling y se señala que los mejores sistemas de SQuAD 2.0 usan BERT como submódulo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4772,
+   "fin_s": 4861
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

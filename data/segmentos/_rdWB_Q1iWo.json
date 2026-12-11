@@ -1,0 +1,169 @@
+{
+ "resumen": "Segunda clase del curso CS330 de Stanford sobre multi-task learning: define qué es una tarea, muestra las opciones de diseño para condicionar redes en un descriptor de tarea (arquitectura, objetivo y optimización) y discute desafíos como el negative transfer. Cierra con un caso de estudio del sistema de recomendación de YouTube con objetivos en conflicto y una arquitectura Multi-gate Mixture-of-Experts.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Multi-task learning",
+  "Task descriptor (condicionamiento en z)",
+  "Concatenación vs. condicionamiento aditivo y multiplicativo",
+  "Parámetros compartidos vs. específicos por tarea",
+  "Multi-head / shared-bottom",
+  "Negative transfer",
+  "Soft parameter sharing",
+  "Ponderación de pérdidas y worst-case task loss",
+  "Mini-batches estratificados",
+  "Task affinity",
+  "Mixture-of-Experts (Multi-gate)",
+  "Caso de estudio: recomendador de YouTube"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: tareas, guidelines del proyecto y créditos de Azure",
+   "detalle": "Se recuerdan la fecha de entrega del homework 0, la sesión de repaso de PyTorch, las guidelines del proyecto y los créditos de cloud de Microsoft Azure para los homeworks 1 y 2.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Objetivos de la clase y notación de redes",
+   "detalle": "Se presentan los objetivos de la clase sobre multi-task learning y la notación que se usará en todo el curso (x, y, theta y f) junto con el setup de single-task learning.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 131,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Definición formal de tarea como distribuciones y pérdida",
+   "detalle": "Una tarea se define como una tupla con la distribución sobre x, la distribución condicional de y dado x y una función de pérdida, lo que permite muestrear datasets de entrenamiento y test.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 287,
+   "fin_s": 378
+  },
+  {
+   "inicio": "06:18",
+   "tema": "Tipos de problemas multitarea y ejemplos",
+   "detalle": "Se muestran casos donde cambian la distribución de datos (idiomas, spam personalizado), el espacio de etiquetas (multi-label, scene understanding) o la pérdida y las métricas, con preguntas sobre cómo combinar pérdidas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 378,
+   "fin_s": 563
+  },
+  {
+   "inicio": "09:23",
+   "tema": "Task descriptors y objetivo multitarea vanilla",
+   "detalle": "Se explica por qué hace falta un descriptor de la tarea (one-hot, metadata o lenguaje natural tipo prompting) y cómo el objetivo vanilla suma las pérdidas de todas las tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 563,
+   "fin_s": 842
+  },
+  {
+   "inicio": "14:02",
+   "tema": "Espacio de diseño y qué significa condicionar en z",
+   "detalle": "Se plantea que el diseño tiene tres decisiones (arquitectura de condicionamiento, objetivo y optimización) y se aclara que condicionar en z es pasar el descriptor de tarea junto con x a la red.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 842,
+   "fin_s": 1102
+  },
+  {
+   "inicio": "18:22",
+   "tema": "Extremos: redes separadas vs. compartir todos los pesos",
+   "detalle": "Se comparan dos extremos: usar una subred por tarea con gating por el one-hot, que equivale a entrenar independientemente, y concatenar z tarde en la red, que comparte casi todos los parámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1102,
+   "fin_s": 1578
+  },
+  {
+   "inicio": "26:18",
+   "tema": "Parámetros compartidos y equivalencia entre concatenación y aditivo",
+   "detalle": "Se separan parámetros compartidos y específicos de tarea, y se muestra que concatenar z con x y sumar una proyección lineal de z son equivalentes si la proyección se aplica como capa lineal.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1578,
+   "fin_s": 2034
+  },
+  {
+   "inicio": "33:54",
+   "tema": "Multi-head y condicionamiento multiplicativo",
+   "detalle": "Se describen las arquitecturas multi-head para etiquetas heterogéneas y el condicionamiento multiplicativo, que es más expresivo por capa y puede representar el gating entre subredes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2034,
+   "fin_s": 2386
+  },
+  {
+   "inicio": "39:46",
+   "tema": "Ponderación de tareas y objetivo worst-case",
+   "detalle": "Se discute cómo elegir los pesos de cada pérdida (tamaño de datos, incertidumbre, escala, prioridad) y el objetivo de peor caso que optimiza la tarea con mayor pérdida, útil para fairness y robustez.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2386,
+   "fin_s": 2893
+  },
+  {
+   "inicio": "48:13",
+   "tema": "Optimización con mini-batches estratificados y normalización",
+   "detalle": "Se explica cómo muestrear tareas y datos por batch para ponderar tareas de forma equitativa con menor varianza, y por qué conviene normalizar las etiquetas de regresión.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2893,
+   "fin_s": 3057
+  },
+  {
+   "inicio": "50:57",
+   "tema": "Negative transfer y overfitting en multitarea",
+   "detalle": "Se muestra con un ejemplo en CIFAR que el entrenamiento independiente puede superar a multitarea, se listan sus causas y se propone compartir menos o usar soft parameter sharing, además de ver el multitarea como regularización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3057,
+   "fin_s": 3715
+  },
+  {
+   "inicio": "1:01:55",
+   "tema": "Similitud entre tareas y task affinity",
+   "detalle": "Se explica que la similitud entre tareas depende de muchos factores, que no existe una solución cerrada y que se puede aproximar la task affinity con un único entrenamiento conjunto en lugar de probar todas las combinaciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3715,
+   "fin_s": 3938
+  },
+  {
+   "inicio": "1:05:38",
+   "tema": "Recap de multi-task learning",
+   "detalle": "Se resumen la definición de tarea, las opciones de arquitectura y de condicionamiento, la ponderación de objetivos y el uso de mini-batches estratificados antes de pasar al caso de estudio.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3938,
+   "fin_s": 3968
+  },
+  {
+   "inicio": "1:06:08",
+   "tema": "Caso de estudio YouTube: planteo y objetivos en conflicto",
+   "detalle": "Se presenta el recomendador de YouTube que rankea cientos de candidatos según engagement y satisfacción, con inputs de video actual, video candidato y features del usuario.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3968,
+   "fin_s": 4277
+  },
+  {
+   "inicio": "1:11:17",
+   "tema": "Discusión sobre si los objetivos son razonables",
+   "detalle": "Se debate qué tan buenos son los objetivos elegidos (tiempo de visualización, comentarios, dislikes, ingresos por ads y bienestar del usuario) y el sesgo que genera el feedback del propio sistema.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4277,
+   "fin_s": 4402
+  },
+  {
+   "inicio": "1:13:22",
+   "tema": "Shared-bottom vs. Multi-gate Mixture-of-Experts",
+   "detalle": "Se explica que la arquitectura multi-head original dañaba el aprendizaje cuando las tareas correlacionaban poco, y que la solución usada fue Multi-gate Mixture-of-Experts, con gating dependiente del input.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4402,
+   "fin_s": 4529
+  },
+  {
+   "inicio": "1:15:29",
+   "tema": "Entrenamiento, A/B test y dropout en experts",
+   "detalle": "Se describe el entrenamiento en streaming con TensorFlow y TPUs, la evaluación offline y el A/B test con mejoras de engagement y satisfacción, y el uso de dropout en los experts para evitar que los gates se polaricen.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4529,
+   "fin_s": 4727
+  }
+ ],
+ "modelo": "haiku"
+}

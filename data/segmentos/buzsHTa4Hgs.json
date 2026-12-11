@@ -1,0 +1,136 @@
+{
+ "resumen": "La clase presenta cómo describir la estructura de un grafo completo mediante graph kernels, que miden similitud entre grafos y se combinan con modelos como kernel SVM. Explica el graphlet kernel, con sus límites de costo exponencial, y el kernel Weisfeiler-Lehman, basado en color refinement, que es eficiente y muy competitivo. Cierra con un repaso de los tres enfoques tradicionales de ML sobre grafos: features de nodos, de enlaces y de grafos completos.",
+ "temas": [
+  "Grafos y GNNs",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Graph-level features",
+  "Graph kernel",
+  "Kernel matrix positive semi-definite",
+  "Feature vector Phi (bag-of-words)",
+  "Degree kernel",
+  "Graphlet kernel",
+  "Normalización del conteo de graphlets",
+  "Complejidad exponencial de conteo de graphlets",
+  "Weisfeiler-Lehman (color refinement)",
+  "Kernel Weisfeiler-Lehman",
+  "Kernel SVM",
+  "Complejidad lineal en número de aristas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: features para grafos completos",
+   "detalle": "Se plantea la necesidad de describir la estructura de un grafo entero, como sus dos partes conectadas por una sola arista, en vez de nodos o enlaces individuales.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Qué es un kernel y sus propiedades",
+   "detalle": "Se define el kernel como medida de similitud, la kernel matrix y su condición de ser positive semi-definite, junto con la representación Phi que equivale a un producto punto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 34,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Kernels con SVM y graph kernels a estudiar",
+   "detalle": "Se explica que los kernels permiten usar modelos como kernel SVM y se anuncian el graphlet kernel y el Weisfeiler-Lehman kernel, junto con otros kernels mencionados sin desarrollar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 160,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Idea de bag-of-words aplicada a grafos",
+   "detalle": "Se traslada la representación bag-of-words de texto a grafos, mostrando que usar nodos como palabras no distingue grafos distintos y que el degree kernel mejora esto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 223,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Graphlet kernel: definición de graphlets",
+   "detalle": "Se definen graphlets para kernels como no rooted y no necesariamente conectados, a diferencia de los graphlets de features de nodos, y se muestran ejemplos para k=3 y k=4.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 351,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Vector de conteo de graphlets con ejemplo",
+   "detalle": "Se construye el vector de conteo de graphlets de un grafo de ejemplo y se define el kernel como el producto punto entre los vectores de dos grafos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 443,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Normalización del vector de graphlets",
+   "detalle": "Se explica que los conteos crudos dependen del tamaño del grafo, por lo que se normalizan dividiendo por el total de graphlets para capturar frecuencias y densidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 510,
+   "fin_s": 576
+  },
+  {
+   "inicio": "09:36",
+   "tema": "Limitación: costo exponencial del conteo",
+   "detalle": "Se muestra que contar graphlets de tamaño k cuesta del orden de n^k, que el problema de isomorfismo de subgrafos es NP-hard y que por eso solo se pueden contar graphlets chicos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 576,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "Weisfeiler-Lehman y el algoritmo de color refinement",
+   "detalle": "Se presenta el test de isomorfismo Weisfeiler-Lehman como un método eficiente que generaliza el grado a vecindarios multi-hop mediante hashing iterativo de colores.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 669,
+   "fin_s": 733
+  },
+  {
+   "inicio": "12:13",
+   "tema": "Ejemplo paso a paso de color refinement",
+   "detalle": "Se recorre un ejemplo con dos grafos casi iguales: se asignan colores iniciales, se agregan colores de vecinos, se aplica la función hash y se recolorean los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 733,
+   "fin_s": 920
+  },
+  {
+   "inicio": "15:20",
+   "tema": "Kernel WL: conteo de colores y producto punto",
+   "detalle": "Tras k iteraciones se cuenta cuántos nodos tiene cada color para formar el vector de features del grafo, y el kernel es el producto punto entre estos vectores, con un valor de ejemplo de 49.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 920,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Complejidad lineal del kernel Weisfeiler-Lehman",
+   "detalle": "Se argumenta que cada iteración es lineal en el número de aristas, que la cantidad de colores está acotada por el número de nodos y que el kernel completo es lineal, por lo que es muy rápido en la práctica.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1015,
+   "fin_s": 1110
+  },
+  {
+   "inicio": "18:30",
+   "tema": "Comparación: graphlets vs. Weisfeiler-Lehman",
+   "detalle": "Se contrastan ambos enfoques: el conteo de graphlets es exponencial, mientras que WL es eficiente, se relaciona con las redes neuronales de grafos y suele ser difícil de superar.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1110,
+   "fin_s": 1175
+  },
+  {
+   "inicio": "19:35",
+   "tema": "Cierre: repaso de features de ML en grafos",
+   "detalle": "Se resumen los tres enfoques tradicionales: features de nodos (grado, centralidad, clustering, graphlets), features de enlaces por distancia y overlap de vecindarios, y graph kernels.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1175,
+   "fin_s": 1210
+  }
+ ],
+ "modelo": "haiku"
+}

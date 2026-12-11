@@ -1,0 +1,154 @@
+{
+ "resumen": "Christopher Manning abre el curso CS224N (primavera 2024) con la logística, los objetivos y las políticas de evaluación, y después introduce el significado de las palabras, desde WordNet hasta los word vectors. La parte técnica de la clase explica word2vec: la función objetivo, el softmax y cómo se optimizan los vectores con gradiente descendente.",
+ "temas": [
+  "NLP y embeddings",
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "word vectors",
+  "embeddings",
+  "word2vec",
+  "hipótesis distribucional",
+  "one-hot vectors",
+  "WordNet",
+  "softmax",
+  "negative log likelihood",
+  "gradiente descendente",
+  "regla de la cadena",
+  "GPT-2",
+  "foundation models"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y plan de la clase",
+   "detalle": "Se presenta el plan de la sesión: logística del curso, lenguaje y significado de las palabras, y el algoritmo word2vec.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Staff, Ed y primera tarea del curso",
+   "detalle": "Se presentan los TAs, el uso de Ed en lugar del email, la primera tarea y los tutoriales de Python y NumPy del viernes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 162,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Evaluación, políticas y final project",
+   "detalle": "Se explican el peso de los assignments y del final project, las políticas de colaboración y de uso de IA, y cómo se asignan los mentores.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 418,
+   "fin_s": 700
+  },
+  {
+   "inicio": "11:40",
+   "tema": "Lenguaje, inteligencia y comunicación humana",
+   "detalle": "Se discute el papel del lenguaje en la inteligencia humana, como herramienta de comunicación, de pensamiento y de escritura, y su carácter social y cambiante.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 700,
+   "fin_s": 1045
+  },
+  {
+   "inicio": "17:25",
+   "tema": "Historia del NLP y traducción automática",
+   "detalle": "Se repasa la historia del NLP desde los años 50 y el salto que produjeron las redes neuronales en la traducción automática hacia 2014-2016.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1045,
+   "fin_s": 1208
+  },
+  {
+   "inicio": "20:08",
+   "tema": "Búsqueda con redes neuronales y GPT-2",
+   "detalle": "Se muestra cómo los buscadores pasaron a responder preguntas con redes neuronales y cómo GPT-2 mostró la generación de texto fluido.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1208,
+   "fin_s": 1466
+  },
+  {
+   "inicio": "24:26",
+   "tema": "ChatGPT, foundation models y generación de imágenes",
+   "detalle": "Se muestran asistentes que siguen instrucciones, modelos multimodales como foundation models y la generación de imágenes con DALL-E.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1466,
+   "fin_s": 1715
+  },
+  {
+   "inicio": "28:35",
+   "tema": "Significado: denotacional, WordNet y one-hot",
+   "detalle": "Se comparan la semántica denotacional con los recursos tipo WordNet y las limitaciones de las representaciones one-hot, que no capturan similitud.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1715,
+   "fin_s": 2099
+  },
+  {
+   "inicio": "34:59",
+   "tema": "Semántica distribucional y espacios de embeddings",
+   "detalle": "Se introduce la hipótesis distribucional, los word vectors densos y cómo se visualizan y se interpretan en espacios de alta dimensión.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2099,
+   "fin_s": 2477
+  },
+  {
+   "inicio": "41:17",
+   "tema": "Preguntas sobre contexto y dimensionalidad",
+   "detalle": "Se responden preguntas sobre polisemia y un único embedding por palabra, la reducción de dimensionalidad con t-SNE, el tamaño de los vectores y su normalización.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2477,
+   "fin_s": 2827
+  },
+  {
+   "inicio": "47:07",
+   "tema": "Word2vec: corpus, ventana y probabilidades",
+   "detalle": "Se describe el algoritmo word2vec sobre un corpus, con una ventana de contexto fija y la probabilidad de que cada palabra de contexto aparezca cerca del centro.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2827,
+   "fin_s": 3142
+  },
+  {
+   "inicio": "52:22",
+   "tema": "Función objetivo, parámetros y softmax",
+   "detalle": "Se deriva la función objetivo como negative log likelihood promedio, se definen los parámetros del modelo y se introduce el softmax sobre el producto punto.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3142,
+   "fin_s": 3624
+  },
+  {
+   "inicio": "1:00:24",
+   "tema": "Dónde salen los vectores: gradiente descendente",
+   "detalle": "Se explica que los vectores se aprenden partiendo de valores aleatorios y minimizando la función objetivo con gradientes, y se calcula la cantidad de parámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3624,
+   "fin_s": 3873
+  },
+  {
+   "inicio": "1:04:33",
+   "tema": "Derivadas de la función objetivo",
+   "detalle": "Se calculan las derivadas parciales respecto del vector del centro, separando el logaritmo del numerador y del denominador del softmax.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3873,
+   "fin_s": 4334
+  },
+  {
+   "inicio": "1:12:14",
+   "tema": "Regla de la cadena y observed minus expected",
+   "detalle": "Se aplica la regla de la cadena al denominador y el gradiente queda como observado menos el promedio esperado ponderado por probabilidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4334,
+   "fin_s": 4764
+  },
+  {
+   "inicio": "1:19:24",
+   "tema": "Cierre y adelanto de la próxima clase",
+   "detalle": "Se cierra la clase señalando que las computadoras calculan estas derivadas automáticamente y se anuncia que el tema seguirá el jueves.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4764,
+   "fin_s": 4817
+  }
+ ],
+ "modelo": "haiku"
+}

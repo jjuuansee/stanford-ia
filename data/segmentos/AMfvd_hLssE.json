@@ -1,0 +1,112 @@
+{
+ "resumen": "En este video, el profesor explica la validación cruzada de k pliegues (k-fold cross-validation) como una forma más robusta de estimar el error de predicción que la validación simple. Compara leave-one-out con k=5 o 10, muestra por qué k=5 o 10 suele ser una buena compromiso entre sesgo y varianza, y cierra mencionando el error estándar y por qué la validación cruzada separa datos de entrenamiento y validación, a diferencia del bootstrap.",
+ "temas": [
+  "Datos y evaluación",
+  "Teoría del aprendizaje",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "k-fold cross-validation",
+  "validación cruzada",
+  "leave-one-out cross-validation",
+  "error de predicción",
+  "trade-off sesgo-varianza",
+  "hat matrix",
+  "mean squared error",
+  "error de clasificación",
+  "error estándar de la validación cruzada",
+  "suavizado con splines",
+  "bootstrap"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la validación cruzada de k pliegues",
+   "detalle": "Se presenta k-fold cross-validation como una técnica central y flexible para estimar el error de predicción y la complejidad del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Mecánica del k-fold con k=5",
+   "detalle": "Se explica cómo se dividen los datos en k partes, se entrena con k-1 y se valida en la parte restante, repitiendo el proceso y promediando los errores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 34,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Formulación matemática del error de CV",
+   "detalle": "Se formaliza el error de validación cruzada como promedio ponderado de los errores de mean squared error por pliegue.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 159,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Leave-one-out cross-validation y su atajo computacional",
+   "detalle": "Se define LOOCV como caso especial con n pliegues y se muestra que, en mínimos cuadrados, puede calcularse sin reajustar el modelo usando la hat matrix.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 225,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Por qué elegir k igual a 5 o 10",
+   "detalle": "Se explica el trade-off sesgo-varianza: LOOCV tiene poco sesgo pero alta varianza porque los conjuntos de entrenamiento se parecen mucho entre sí.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 350,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Comparación de LOOCV y 10-fold en datos Auto",
+   "detalle": "Se muestran curvas de error sobre el dataset Auto y cómo 10-fold da resultados más consistentes que dividir en dos mitades.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 414,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Simulación con smoothing splines y error de prueba real",
+   "detalle": "Se comparan las curvas de CV con el error de prueba verdadero en datos simulados, mostrando que los mínimos son cercanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 508,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Sesgo y varianza en la validación cruzada",
+   "detalle": "Se resume que el error de CV tiene sesgo hacia arriba por usar menos datos y que k=5 o 10 es un buen compromiso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 631,
+   "fin_s": 662
+  },
+  {
+   "inicio": "11:02",
+   "tema": "CV para clasificación con error de clasificación",
+   "detalle": "Se explica que el procedimiento es igual pero usando misclassification error y una media ponderada por el tamaño de cada pliegue.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 662,
+   "fin_s": 724
+  },
+  {
+   "inicio": "12:04",
+   "tema": "Error estándar de la validación cruzada",
+   "detalle": "Se explica cómo calcular el error estándar del promedio de CV y por qué conviene graficarlo como banda alrededor de la curva, aunque no sea estrictamente válido.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 724,
+   "fin_s": 755
+  },
+  {
+   "inicio": "12:35",
+   "tema": "Independencia de pliegues y diferencia con bootstrap",
+   "detalle": "Se aclara que los errores por pliegue no son independientes, pero el estimador funciona bien, y que CV separa entrenamiento y validación a diferencia del bootstrap.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 755,
+   "fin_s": 814
+  }
+ ],
+ "modelo": "haiku"
+}

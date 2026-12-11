@@ -1,0 +1,127 @@
+{
+ "resumen": "Clase de CS336 sobre cómo escribir código de alto rendimiento para GPUs. Se repasa la arquitectura de la GPU, se muestra cómo hacer benchmarking y profiling (PyTorch profiler y Nsight Systems), y se implementa GELU como kernel en CUDA/C++, en Triton y con torch.compile, comparando tiempos. Cierra con un kernel de softmax en Triton que opera sobre filas completas.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "kernel fusion",
+  "thread blocks y warps",
+  "arithmetic intensity",
+  "benchmarking con warm-up",
+  "torch.cuda.synchronize",
+  "PyTorch profiler",
+  "Nsight Systems",
+  "kernel CUDA en C++",
+  "Triton",
+  "PTX",
+  "torch.compile",
+  "softmax fused"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta el objetivo de escribir código de alto rendimiento para GPUs, el plan (benchmarking, profiling, kernels en CUDA, Triton y torch.compile) y novedades de las tareas 1 y 2.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Repaso del modelo de ejecución de GPUs",
+   "detalle": "Se repasan SMs, jerarquía de memoria, thread blocks, warps, waves y la importancia de la arithmetic intensity y de los kernels memory-bound.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 131,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Por qué hacer benchmarking y profiling",
+   "detalle": "Se insiste en medir antes de optimizar, porque la teoría tiene límites y el rendimiento real depende de librerías y hardware.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 412,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Benchmarking: warm-up y synchronize",
+   "detalle": "Se escribe una función de benchmark con warm-up y torch.cuda.synchronize, y se miden matmuls y un MLP al escalar tamaño, pasos y capas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 507,
+   "fin_s": 1065
+  },
+  {
+   "inicio": "17:45",
+   "tema": "Profiling con el profiler de PyTorch",
+   "detalle": "Se perfilan add, matmul, cdist, GELU y softmax para ver qué kernels de CUDA se lanzan por debajo, incluyendo el lanzamiento y la sincronización.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1065,
+   "fin_s": 1935
+  },
+  {
+   "inicio": "32:15",
+   "tema": "Nsight Systems: CPU vs GPU",
+   "detalle": "Se analiza un MLP con anotaciones NVTX y se ve que la CPU corre adelantada a la GPU, y que un print del loss fuerza sincronización.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1935,
+   "fin_s": 2666
+  },
+  {
+   "inicio": "44:26",
+   "tema": "Kernel fusion y GELU manual vs PyTorch",
+   "detalle": "Se compara un GELU escrito con operaciones sueltas (8 ms) contra el fused de PyTorch (1,1 ms) y se ve el costo de lanzar muchos kernels.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2666,
+   "fin_s": 2885
+  },
+  {
+   "inicio": "48:05",
+   "tema": "Escribiendo un kernel CUDA en C++",
+   "detalle": "Se recorre el wrapper y el kernel de GELU en C++, con cálculo del índice global, chequeo de límites y compilación inline desde Python.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2885,
+   "fin_s": 3548
+  },
+  {
+   "inicio": "59:08",
+   "tema": "Preguntas sobre contigüidad y block size",
+   "detalle": "Se responde por qué se exige memoria contigua, qué pasa con otros block sizes y por qué la versión manual es lenta.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3548,
+   "fin_s": 3735
+  },
+  {
+   "inicio": "1:02:15",
+   "tema": "Kernel de GELU en Triton",
+   "detalle": "Se escribe el mismo kernel en Triton pensando en bloques con operaciones vectorizadas, máscaras, load y store.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3735,
+   "fin_s": 4079
+  },
+  {
+   "inicio": "1:07:59",
+   "tema": "Inspeccionando el código PTX",
+   "detalle": "Se mira el PTX generado para ver registros, cargas de cuatro valores a la vez y operaciones de punto flotante, y se comparan los tiempos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4079,
+   "fin_s": 4305
+  },
+  {
+   "inicio": "1:11:45",
+   "tema": "torch.compile y cuándo escribir kernels",
+   "detalle": "torch.compile genera Triton fusionado con rendimiento similar o mejor, y se discute cuándo vale la pena escribir kernels a mano.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4305,
+   "fin_s": 4525
+  },
+  {
+   "inicio": "1:15:25",
+   "tema": "Softmax en Triton con reducciones",
+   "detalle": "Se implementa softmax con un bloque por fila, restando el máximo, exponenciando y normalizando, y se comparan manual, compile, PyTorch y Triton.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4525,
+   "fin_s": 4822
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,137 @@
+{
+ "resumen": "Primera clase del curso CME295 de Stanford: presenta la logística del curso y repasa las tareas de NLP, la tokenización y las representaciones de tokens (one-hot, Word2vec). Luego recorre RNNs y LSTMs con su problema de vanishing gradient, introduce attention y detalla la arquitectura Transformer (encoder-decoder, multi-head attention, label smoothing) con un ejemplo de traducción paso a paso.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "tokenización",
+  "one-hot encoding",
+  "cosine similarity",
+  "Word2vec",
+  "RNN y LSTM",
+  "vanishing gradient",
+  "self-attention",
+  "query, key y value",
+  "multi-head attention",
+  "encoder-decoder",
+  "position embeddings",
+  "label smoothing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los profesores y del curso",
+   "detalle": "Los instructores cuentan su trayectoria, por qué dan la clase y qué se puede esperar de ella.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Prerrequisitos, evaluación y materiales",
+   "detalle": "Se detallan los prerrequisitos, el formato de exámenes (midterm y final al 50%), el libro de texto y las preguntas de logística.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 194,
+   "fin_s": 646
+  },
+  {
+   "inicio": "10:46",
+   "tema": "Tipos de tareas de NLP y métricas",
+   "detalle": "Se clasifican las tareas de NLP en clasificación, multi-clasificación y generación, con sus métricas (F1, BLEU, ROUGE, perplexity).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 646,
+   "fin_s": 1246
+  },
+  {
+   "inicio": "20:46",
+   "tema": "Breve historia de los LLMs",
+   "detalle": "Un repaso de hitos desde los modelos de los '80 y los LSTM hasta Word2vec, el Transformer de 2017 y el escalado actual.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1246,
+   "fin_s": 1373
+  },
+  {
+   "inicio": "22:53",
+   "tema": "Tokenización: palabra, subword y carácter",
+   "detalle": "Se comparan las formas de dividir el texto en tokens, con sus pros y contras, incluyendo el problema de out-of-vocabulary.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1373,
+   "fin_s": 1821
+  },
+  {
+   "inicio": "30:21",
+   "tema": "One-hot encoding y cosine similarity",
+   "detalle": "Se muestra por qué el one-hot no sirve para representar tokens y se introduce la similitud coseno.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1821,
+   "fin_s": 2269
+  },
+  {
+   "inicio": "37:49",
+   "tema": "Word2vec y proxy tasks para embeddings",
+   "detalle": "Se explica cómo aprender embeddings con una tarea proxy (CBOW y skip-gram) usando una red simple y backpropagation.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2269,
+   "fin_s": 3197
+  },
+  {
+   "inicio": "53:17",
+   "tema": "RNNs y LSTMs",
+   "detalle": "Se presentan las redes recurrentes para representar secuencias y su uso en cada tipo de tarea.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3197,
+   "fin_s": 3645
+  },
+  {
+   "inicio": "1:00:45",
+   "tema": "Vanishing gradient y límites de las RNN",
+   "detalle": "Se explica por qué las RNN olvidan información lejana y son lentas de entrenar, y se recapitula la representación de texto.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3645,
+   "fin_s": 3862
+  },
+  {
+   "inicio": "1:04:22",
+   "tema": "Idea de attention y self-attention",
+   "detalle": "Se introduce attention como conexión directa a todo el texto, el paper de 2017 y la terminología query, key y value.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3862,
+   "fin_s": 4428
+  },
+  {
+   "inicio": "1:13:48",
+   "tema": "Arquitectura encoder-decoder del Transformer",
+   "detalle": "Se describe el flujo del Transformer para traducción: self-attention, cross-attention, masked attention, feedforward y position encodings.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4428,
+   "fin_s": 5004
+  },
+  {
+   "inicio": "1:23:24",
+   "tema": "Multi-head attention y label smoothing",
+   "detalle": "Se aclara qué son los heads y se presenta label smoothing como truco de entrenamiento del paper original.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5004,
+   "fin_s": 5361
+  },
+  {
+   "inicio": "1:29:21",
+   "tema": "Ejemplo end-to-end: inputs y encoder",
+   "detalle": "Se recorre paso a paso tokenización, embeddings con posición y el cálculo de self-attention con Q, K, V y multi-head.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5361,
+   "fin_s": 5907
+  },
+  {
+   "inicio": "1:38:27",
+   "tema": "Decoder y generación del siguiente token",
+   "detalle": "Se explica la pila de decoders, el arranque con BOS, la cross-attention, la proyección lineal con softmax y el corte con EOS.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5907,
+   "fin_s": 6119
+  }
+ ],
+ "modelo": "sonnet"
+}

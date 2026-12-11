@@ -1,0 +1,130 @@
+{
+ "resumen": "Clase 10 de CS234 (Stanford, 2024) sobre aprendizaje offline por refuerzo: se parte de la pregunta de si se puede superar a imitation learning usando datos históricos. Después se cubre la evaluación de políticas fuera de la política (model-based, fitted Q evaluation, importance sampling) y, por último, la optimización offline con pesimismo ante la incertidumbre y la falta de cobertura de los datos.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Offline RL",
+  "Imitation learning",
+  "Policy evaluation",
+  "Importance sampling",
+  "Fitted Q evaluation",
+  "Model misspecification",
+  "Coverage / overlap",
+  "Pesimismo bajo incertidumbre",
+  "Confounding oculto",
+  "Behavior policy",
+  "Concentrability coefficient",
+  "BCQ"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de DPO, RLHF y generalización",
+   "detalle": "Se corrige un quiz sobre DPO y RLHF y se discute cuánto puede superar una política a sus datos de preferencias, con el caso de ChatGPT.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 305
+  },
+  {
+   "inicio": "05:05",
+   "tema": "Motivación: aprender de datos pasados",
+   "detalle": "Se introduce la idea de aprender de datos históricos generados por humanos o robots y se plantea si se puede superar a la imitation learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 305,
+   "fin_s": 428
+  },
+  {
+   "inicio": "07:08",
+   "tema": "Casos: Refraction, salud y educación",
+   "detalle": "Ejemplos de políticas adaptativas en el juego Refraction de fracciones y en medicina, donde las decisiones humanas dejan margen para mejorar.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 428,
+   "fin_s": 926
+  },
+  {
+   "inicio": "15:26",
+   "tema": "Off-policy, counterfactuals y por qué Q-learning falla",
+   "detalle": "Se define el problema counterfactual offline, el deadly triad y se muestra con BCQ que los métodos estándar pueden fallar con datos fijos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 926,
+   "fin_s": 1179
+  },
+  {
+   "inicio": "19:39",
+   "tema": "Evaluación de políticas con modelos y su sesgo",
+   "detalle": "Se aprende un modelo de dinámica a partir de datos y se muestra que, al mejorar el ajuste del modelo, la política óptima obtenida empeora por misspecification.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1179,
+   "fin_s": 1904
+  },
+  {
+   "inicio": "31:44",
+   "tema": "Fitted Q evaluation y sus garantías",
+   "detalle": "Se explica la evaluación de Q sin max sobre una política fija, sus garantías teóricas y la necesidad de realizabilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1904,
+   "fin_s": 2305
+  },
+  {
+   "inicio": "38:25",
+   "tema": "Importance sampling: idea y supuestos",
+   "detalle": "Se deriva importance sampling para estimar valores bajo otra política, con sus supuestos de soporte y ausencia de confounding oculto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2305,
+   "fin_s": 3213
+  },
+  {
+   "inicio": "53:33",
+   "tema": "Ejercicio de bandits y cobertura parcial",
+   "detalle": "Se resuelve el check-your-understanding con tres acciones y se discute por qué sin cobertura completa no hay estimador insesgado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3213,
+   "fin_s": 3531
+  },
+  {
+   "inicio": "58:51",
+   "tema": "Importance sampling en RL y su varianza",
+   "detalle": "Se extiende importance sampling a trayectorias, se ve que la dinámica se cancela y se discuten per-decision IS y la alta varianza en horizontes largos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3531,
+   "fin_s": 3850
+  },
+  {
+   "inicio": "01:04:10",
+   "tema": "Extensiones: doubly robust y estados",
+   "detalle": "Se mencionan variantes como per-decision IS, estimación doubly robust y el uso de distribuciones de estados en lugar de trayectorias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3850,
+   "fin_s": 3942
+  },
+  {
+   "inicio": "01:05:42",
+   "tema": "Optimización offline y pesimismo",
+   "detalle": "Se plantea optimizar políticas con datos de cobertura parcial, penalizando estados-acción poco visitados (MBS-PO) y comparando con BCQ y CQL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3942,
+   "fin_s": 4576
+  },
+  {
+   "inicio": "01:16:16",
+   "tema": "Métodos model-based pesimistas y comparación",
+   "detalle": "Se comparan enfoques model-based y model-free con pesimismo en D4RL, y el caso de restricciones de rendimiento en simulación de insulina.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4576,
+   "fin_s": 4705
+  },
+  {
+   "inicio": "01:18:25",
+   "tema": "Restricciones de seguridad y cierre de la clase",
+   "detalle": "Se mencionan políticas con restricciones de rendimiento en un simulador de diabetes aprobado por la FDA y se resumen los objetivos y el próximo tema sobre exploración de datos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4705,
+   "fin_s": 4802
+  }
+ ],
+ "modelo": "haiku"
+}

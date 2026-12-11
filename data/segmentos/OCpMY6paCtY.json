@@ -1,0 +1,234 @@
+{
+ "resumen": "La charla de Stanford presenta el trabajo de investigación en sistemas interactivos centrados en humanos para catalizar avances de la IA. El expositor muestra herramientas como Forte (diseño mecánico con sketches y optimización), GANzilla y su trabajo de desentrelazado en GANs, junto con ideas futuras sobre descubrimiento de fármacos, theory of mind y comunicación mediada por IA.",
+ "temas": [
+  "Interacción humano-IA",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA aplicada (salud, ciencia, robótica)",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Diseño centrado en humanos",
+  "Explicabilidad vs. caja negra",
+  "Topology optimization",
+  "Método de elementos finitos (FEM)",
+  "GAN y espacio latente",
+  "Direcciones de edición",
+  "Intenciones implícitas",
+  "Information foraging y scatter/gather",
+  "Entanglement (sesgo en generación)",
+  "Desentrelazado guiado por usuarios",
+  "Theory of mind en IA",
+  "Alineación con valores humanos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Apertura: la IA cambia la humanidad y definición de IA",
+   "detalle": "El expositor plantea que la IA está transformando la sociedad y define el término a partir de la idea de algoritmos que requieren inteligencia humana.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 105
+  },
+  {
+   "inicio": "01:45",
+   "tema": "Brecha entre rendimiento de la IA y utilidad real",
+   "detalle": "Se presenta el caso de médicos que prefieren modelos basados en reglas por su explicabilidad, frente a redes neuronales de mejor rendimiento pero opacas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 105,
+   "fin_s": 169
+  },
+  {
+   "inicio": "02:49",
+   "tema": "Diseño centrado en humanos para patología digital",
+   "detalle": "Se describe un estudio con patólogos de UCLA que lleva al diseño de una interfaz donde la IA funciona como un residente que reporta a un experto humano.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 169,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Tres niveles de objetivos humano-céntricos",
+   "detalle": "El expositor organiza su investigación en augmentar habilidades, asimilar intenciones y alinear valores humanos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 387,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Forte: diseño de estructuras con sketches",
+   "detalle": "Se muestra cómo un usuario dibuja una pata de robot cuaticóptero, define cargas y dominio, y genera estructuras con un control deslizante de similitud.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 419,
+   "fin_s": 737
+  },
+  {
+   "inicio": "12:17",
+   "tema": "Optimización topológica y FEM bajo el capó",
+   "detalle": "Se explica que Forte usa el método de elementos finitos como caja negra y modifica sus valores por iteración para incorporar los sketches del usuario.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 737,
+   "fin_s": 994
+  },
+  {
+   "inicio": "16:34",
+   "tema": "Edición directa del resultado y estudio con usuarios",
+   "detalle": "Se describe cómo el usuario borra o agrega estructura mediante máscaras que se aplican en cada iteración, y los resultados de un estudio y la publicación open source.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 994,
+   "fin_s": 1120
+  },
+  {
+   "inicio": "18:40",
+   "tema": "Intenciones humanas explícitas e implícitas",
+   "detalle": "Se argumenta que muchas intenciones no se expresan en un prompt de texto y que hay que descubrirlas de manera natural.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1120,
+   "fin_s": 1212
+  },
+  {
+   "inicio": "20:12",
+   "tema": "GANs y direcciones de edición en el espacio latente",
+   "detalle": "Se explica que en un GAN cada punto del espacio latente es una imagen y un vector entre dos puntos representa una edición como envejecer un rostro.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1212,
+   "fin_s": 1274
+  },
+  {
+   "inicio": "21:14",
+   "tema": "Information foraging y GANzilla",
+   "detalle": "Se presenta la teoría de information foraging y la técnica scatter/gather aplicada a clusters de direcciones de edición para descubrir la intención del usuario.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1274,
+   "fin_s": 1432
+  },
+  {
+   "inicio": "23:52",
+   "tema": "Evaluación de GANzilla con tareas cerradas y abiertas",
+   "detalle": "Se reportan resultados donde los participantes acercan imágenes al objetivo y logran cambios medidos en edad, felicidad y sorpresa, comparados con direcciones aleatorias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1432,
+   "fin_s": 1715
+  },
+  {
+   "inicio": "28:35",
+   "tema": "Por qué los prompts de texto no alcanzan",
+   "detalle": "Se argumenta que describir con texto rasgos faciales precisos es difícil, y que el enfoque basado en GAN sigue siendo relevante frente a los modelos text-to-image.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1715,
+   "fin_s": 1748
+  },
+  {
+   "inicio": "29:08",
+   "tema": "Entanglement y sesgos en la generación de imágenes",
+   "detalle": "Se muestra cómo un modelo genera CEO masculinos por atributos entrelazados y se plantea que esto causa desalineación con valores humanos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1748,
+   "fin_s": 1811
+  },
+  {
+   "inicio": "30:11",
+   "tema": "Límites de la alineación algorítmica y desentrelazado por usuarios",
+   "detalle": "Se critican los enfoques algorítmicos por la dificultad de predefinir valores y se propone que el usuario sea la última línea de defensa en la interfaz.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1811,
+   "fin_s": 2075
+  },
+  {
+   "inicio": "34:35",
+   "tema": "Cómo funciona el desentrelazado global y local",
+   "detalle": "Se explica que se pondera un vector de edición con ejemplos elegidos por el usuario y se usan máscaras para restringir cambios locales.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2075,
+   "fin_s": 2170
+  },
+  {
+   "inicio": "36:10",
+   "tema": "Resultados del estudio de desentrelazado",
+   "detalle": "Se informa que los participantes logran una calidad de desentrelazado comparable o mejor que los métodos algorítmicos existentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2170,
+   "fin_s": 2201
+  },
+  {
+   "inicio": "36:41",
+   "tema": "Síntesis y transición a direcciones futuras",
+   "detalle": "El expositor resume los tres proyectos y presenta líneas de trabajo futuras sobre aumento de capacidades, intenciones y valores.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2201,
+   "fin_s": 2264
+  },
+  {
+   "inicio": "37:44",
+   "tema": "Descubrimiento científico y de fármacos",
+   "detalle": "Se señala que el proceso de descubrimiento de fármacos casi no cambió, con altos costos y tiempos, y se propone diseñar herramientas de IA para acelerarlo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2264,
+   "fin_s": 2420
+  },
+  {
+   "inicio": "40:20",
+   "tema": "Theory of mind para asistentes de IA",
+   "detalle": "Se explica el test de falsa creencia y se argumenta que los modelos actuales ven al humano solo como un cuadro de texto, por lo que deberían inferir intenciones no dichas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2420,
+   "fin_s": 2541
+  },
+  {
+   "inicio": "42:21",
+   "tema": "Visual Captions: IA que media la comunicación",
+   "detalle": "Se presenta una extensión para videollamadas que sugiere visuales automáticamente, con modos de proactividad y resultados de 26 participantes.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2541,
+   "fin_s": 2666
+  },
+  {
+   "inicio": "44:26",
+   "tema": "Cierre de la charla y resumen general",
+   "detalle": "El expositor resume que la brecha entre lo que la IA puede hacer y cómo sirve a la humanidad debe cerrarse con sistemas interactivos centrados en humanos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2666,
+   "fin_s": 2731
+  },
+  {
+   "inicio": "45:31",
+   "tema": "Preguntas: medir el desentrelazado y el rol del usuario",
+   "detalle": "Se discute cómo medir cuánto desentrelazado necesita un usuario y la falta de registros de comportamiento en la herramienta.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2731,
+   "fin_s": 2824
+  },
+  {
+   "inicio": "47:04",
+   "tema": "Ética del reconocimiento facial y responsabilidad",
+   "detalle": "Se debate cómo equilibrar ética y capacidad en sistemas de reconocimiento facial, proponiendo cuidado en los datos, verificación y model cards.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2824,
+   "fin_s": 2961
+  },
+  {
+   "inicio": "49:21",
+   "tema": "Niveles de proactividad de la IA y valor de la intervención humana",
+   "detalle": "Se explican los niveles de proactividad elegidos por el usuario en Visual Captions y se responde por qué conviene que el humano intervenga en lugar de automatizar todo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2961,
+   "fin_s": 3085
+  },
+  {
+   "inicio": "51:25",
+   "tema": "Optimización conjunta con modelos cognitivos humanos",
+   "detalle": "Se discute si sería posible entrenar modelos con noción de similitud humana y cómo esto se diferencia de los enfoques algorítmicos de control semántico.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3085,
+   "fin_s": 3209
+  },
+  {
+   "inicio": "53:29",
+   "tema": "Generalización de la interfaz y público de GANzilla",
+   "detalle": "Se explica que la interfaz depende solo del concepto de dirección de edición, por lo que se pasó de GAN vanilla a StyleGAN, y se identifican los usuarios que más se benefician.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3209,
+   "fin_s": 3359
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

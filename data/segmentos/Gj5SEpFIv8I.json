@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase repasa el problema de meta-learning y presenta la optimización basada en gradiente (MAML): en lugar de usar una red recurrente como black-box, se meta-entrena una inicialización de parámetros para que unos pocos pasos de gradient descent generalicen bien a tareas nuevas. Después deriva el meta-gradiente con Hessian-vector products, compara el enfoque con black-box (incluido el distribution shift y la expresividad) y cierra con desafíos prácticos y un caso de estudio de clasificación de cobertura de suelo en imágenes satelitales.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "meta-learning",
+  "few-shot learning",
+  "MAML (model-agnostic meta-learning)",
+  "inner loop y outer loop",
+  "meta-gradiente",
+  "Hessian-vector product",
+  "black-box meta-learning",
+  "fine-tuning",
+  "distribution shift",
+  "first-order MAML",
+  "learning rate interna",
+  "expresividad de la inner loop"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y repaso del problema de meta-learning",
+   "detalle": "Se recuerda el setup de meta-learning con tareas de entrenamiento y de test, usando como ejemplo la clasificación 5-way con pocos ejemplos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Del black-box a la optimización anidada",
+   "detalle": "Se plantea reemplazar la red recurrente por gradient descent dentro del proceso de meta-entrenamiento, motivado por el fine-tuning y el objetivo de buscar una buena inicialización.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 163,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Algoritmo de MAML paso a paso",
+   "detalle": "Se recorre el algoritmo con el ejemplo de 3-way 1-shot: muestreo de tareas, inner loop con un paso de gradiente y actualización de theta desde el error en el test set.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 477,
+   "fin_s": 715
+  },
+  {
+   "inicio": "11:55",
+   "tema": "Preguntas sobre meta-entrenamiento e intuición geométrica",
+   "detalle": "Se aclara la relación entre phi_i y theta, la diferencia con black-box, el olvido entre tareas y la intuición del paisaje de parámetros con el learning rate grande.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 715,
+   "fin_s": 1183
+  },
+  {
+   "inicio": "19:43",
+   "tema": "Preguntas sobre learning rate, labels y regularización",
+   "detalle": "Se discute si se pueden usar hiperparámetros optimizados, cómo entran las labels en la loss del inner loop, la elección del learning rate por capa y si conviene regularizar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1183,
+   "fin_s": 1599
+  },
+  {
+   "inicio": "26:39",
+   "tema": "Meta-test, nombre de MAML y resultados empíricos",
+   "detalle": "En meta-test se hace fine-tuning desde theta con la misma cantidad de pasos que en meta-entrenamiento; se explica por qué se llama model-agnostic y se muestran resultados en miniImageNet.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1599,
+   "fin_s": 2000
+  },
+  {
+   "inicio": "33:20",
+   "tema": "Hessian-vector products y costo de segundo orden",
+   "detalle": "Se explica cómo aproximar un Hessian-vector product con dos evaluaciones de gradiente, evitando construir la Hessiana completa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2000,
+   "fin_s": 2291
+  },
+  {
+   "inicio": "38:11",
+   "tema": "Derivación del meta-gradiente y múltiples pasos internos",
+   "detalle": "Se deriva el meta-gradiente de MAML con la regla de la cadena, se ve que aparecen Hessian-vector products y se analiza cómo cambia el cálculo con varios pasos de gradiente en la inner loop.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2291,
+   "fin_s": 2877
+  },
+  {
+   "inicio": "47:57",
+   "tema": "Preguntas sobre labels y diferencias con black-box",
+   "detalle": "Se aclara que black-box también usa labels, que en tareas de clasificación conviene randomizar la asignación de labels entre tareas y que en regresión se mantienen.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2877,
+   "fin_s": 3096
+  },
+  {
+   "inicio": "51:36",
+   "tema": "Comparación conceptual y distribution shift en Omniglot",
+   "detalle": "Se ve a ambos métodos como grafos de cómputo similares y, en experimentos con digitos deformados, MAML generaliza mejor que SNAIL y MetaNetworks porque incluye gradient descent.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3096,
+   "fin_s": 3534
+  },
+  {
+   "inicio": "58:54",
+   "tema": "Expresividad teórica de MAML",
+   "detalle": "Se presenta el resultado que dice que una red profunda con un paso de gradiente puede aproximar cualquier algoritmo de aprendizaje, junto con sus supuestos y la idea de que la loss debe conservar información sobre el label.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3534,
+   "fin_s": 3725
+  },
+  {
+   "inicio": "1:02:05",
+   "tema": "Desafíos de inestabilidad y costo, y trucos para resolverlos",
+   "detalle": "Se revisan la inestabilidad del bi-level optimization, el aprendizaje del learning rate, la aproximación first-order, optimizar solo la última capa, el implicit function theorem y BOIL.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3725,
+   "fin_s": 4204
+  },
+  {
+   "inicio": "1:10:04",
+   "tema": "Pros y contras frente a black-box",
+   "detalle": "Se destacan el buen sesgo inductivo inicial, la buena extrapolación y la model-agnosticism de MAML, frente a su costo de cómputo y memoria por el segundo orden.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4204,
+   "fin_s": 4299
+  },
+  {
+   "inicio": "1:11:39",
+   "tema": "Caso de estudio: cobertura de suelo en imágenes satelitales",
+   "detalle": "Se presenta un caso real donde cada región del mundo es una tarea, y MAML supera a random init y a pre-training en segmentación con pocos datos del target.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4299,
+   "fin_s": 4591
+  },
+  {
+   "inicio": "1:16:31",
+   "tema": "Cierre y logística de la semana",
+   "detalle": "Se resume lo visto, se anuncian los temas de los próximos días (meta-learning no paramétrico, unsupervised pre-training) y se recuerda entregar el formulario del proyecto y el homework el miércoles.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4591,
+   "fin_s": 4623
+  }
+ ],
+ "modelo": "haiku"
+}

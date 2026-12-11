@@ -1,0 +1,145 @@
+{
+ "resumen": "Arranca la segunda parte del curso: el pasaje del control óptimo con modelo conocido al control basado en aprendizaje. Se presentan las estrategias para lidiar con incertidumbre, los tres regímenes de aprendizaje (0, 1 y múltiples episodios), system identification con least squares y una introducción a adaptive control con un ejemplo de MRAC analizado con Lyapunov.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "system identification",
+  "linear regression / least squares",
+  "persistent excitation",
+  "adaptive control",
+  "MRAC",
+  "MIAC",
+  "estabilidad de Lyapunov",
+  "reference model",
+  "adaptation gain",
+  "best linear unbiased estimator",
+  "regímenes de 0, 1 y múltiples episodios",
+  "tracking error"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: de control óptimo a aprendizaje",
+   "detalle": "Se repasa la primera parte (métodos open loop, dynamic programming, MPC) y se plantea que ahora se relaja el supuesto de conocer la dinámica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Tres estrategias ante la incertidumbre",
+   "detalle": "Se plantea el lazo de control con incertidumbre y se comparan feedback simple, control robusto min-max y métodos data-driven.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 166,
+   "fin_s": 459
+  },
+  {
+   "inicio": "07:39",
+   "tema": "Qué se aprende: controlador o modelo",
+   "detalle": "Se distinguen las dos familias de aprendizaje: mejorar el controlador directamente o aprender un modelo de la dinámica y usarlo para mejorarlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 459,
+   "fin_s": 555
+  },
+  {
+   "inicio": "09:15",
+   "tema": "Regímenes: 0, 1 y múltiples episodios",
+   "detalle": "Se explican los tres modos de experiencia (offline, adaptación online y episodios repetibles como en RL) con ejemplos del drone y del ajedrez, y preguntas de la clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 555,
+   "fin_s": 969
+  },
+  {
+   "inicio": "16:09",
+   "tema": "System identification y least squares",
+   "detalle": "Se plantea la regresión lineal como herramienta de identificación y se deriva la solución de mínimos cuadrados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 969,
+   "fin_s": 1321
+  },
+  {
+   "inicio": "22:01",
+   "tema": "Aprendizaje de dinámica lineal desde datos",
+   "detalle": "Se mapea el problema x_{t+1}=Ax_t+Bu_t+ruido a una regresión sobre tuplas (x_t,u_t,x_{t+1}) y se mencionan formas recursivas y optimalidad del estimador.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1321,
+   "fin_s": 1654
+  },
+  {
+   "inicio": "27:34",
+   "tema": "Sesgo, covarianza y persistent excitation",
+   "detalle": "Se analiza el estimador como variable aleatoria: es insesgado y su covarianza tiende a cero si el sistema se excita persistentemente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1654,
+   "fin_s": 2169
+  },
+  {
+   "inicio": "36:09",
+   "tema": "Limitaciones de system identification",
+   "detalle": "Se discuten el desajuste entre precisión del modelo y desempeño de control, la recolección segura de datos y la expresividad de la familia de modelos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2169,
+   "fin_s": 2432
+  },
+  {
+   "inicio": "40:32",
+   "tema": "Adaptive control: MRAC y MIAC",
+   "detalle": "Se introduce el control adaptativo online y su énfasis en probar la estabilidad del sistema acoplado más que en optimizar un costo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2432,
+   "fin_s": 2565
+  },
+  {
+   "inicio": "42:45",
+   "tema": "Repaso del teorema de Lyapunov",
+   "detalle": "Se repiten las condiciones de estabilidad global asintótica, incluyendo la radial unboundedness.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2565,
+   "fin_s": 2816
+  },
+  {
+   "inicio": "46:56",
+   "tema": "Ejemplo Lyapunov: masa-resorte-amortiguador",
+   "detalle": "Se usa la energía como función de Lyapunov y se muestra que su derivada es negativa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2816,
+   "fin_s": 3067
+  },
+  {
+   "inicio": "51:07",
+   "tema": "MRAC: ingredientes y masa conocida",
+   "detalle": "Se definen planta, reference model, ley de control y mecanismo de adaptación, y se muestra convergencia del tracking error con masa conocida.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3067,
+   "fin_s": 3717
+  },
+  {
+   "inicio": "1:01:57",
+   "tema": "MRAC con masa desconocida y adaptación",
+   "detalle": "Se derivan las dinámicas en lazo cerrado con estimado m hat y se propone una ley de adaptación para la masa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3717,
+   "fin_s": 4031
+  },
+  {
+   "inicio": "1:07:11",
+   "tema": "Prueba de estabilidad con Lyapunov",
+   "detalle": "Con una función candidata se muestra que V dot es negativa, s converge a cero y por lo tanto el tracking error también.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4031,
+   "fin_s": 4581
+  },
+  {
+   "inicio": "1:16:21",
+   "tema": "Preguntas: de dónde salen las funciones",
+   "detalle": "Se aclara que el análisis es específico de cada caso, que los gains se tunean y que el diseño de referencia, ley y Lyapunov es parte del trabajo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4581,
+   "fin_s": 4805
+  }
+ ],
+ "modelo": "sonnet"
+}

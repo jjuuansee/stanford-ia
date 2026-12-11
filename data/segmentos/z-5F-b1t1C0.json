@@ -1,0 +1,227 @@
+{
+ "resumen": "Rodney Brooks (MIT, Boston Dynamics) habla sobre por qué las personas tienden a sobrestimar o malinterpretar las capacidades de la IA, sobre todo cuando pasa del mundo virtual al físico. Repasa su trabajo en robots con actuación directa (MIT Cheetah), las limitaciones de RL y MPC para locomoción, y la necesidad de una representación intermedia entre el lenguaje y la acción robótica.",
+ "temas": [
+  "Interacción humano-IA",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "Sesgos cognitivos hacia la IA",
+  "Antropomorfismo",
+  "Paradoja de Moravec",
+  "Actuación proactiva (proactuation)",
+  "Control de impedancia",
+  "MPC (Model Predictive Control)",
+  "Reinforcement learning",
+  "Behavior cloning",
+  "Funciones de costo",
+  "Incertidumbre de ejecución",
+  "Control jerárquico",
+  "Representación intermedia lenguaje-acción",
+  "Escasez de mano de obra",
+  "Teleoperación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación personal y plan de la charla",
+   "detalle": "El orador saluda, presenta su trayectoria (defensa, robótica, Boston Dynamics) y anuncia que hablará de los sesgos cognitivos hacia la IA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Sesgos cognitivos y diferencia física vs virtual",
+   "detalle": "Explica que el problema no es el sesgo de los datos sino la percepción humana de las capacidades de la IA, y que el razonamiento virtual no se traslada directamente al mundo físico.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 134,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Servicios virtuales frente a servicios físicos",
+   "detalle": "Compara los servicios de información con los físicos esenciales (alimentos, transporte, plomería) y advierte sobre la escasez de mano de obra, especialmente en Corea.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 195,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Robots industriales: precisión sin inteligencia",
+   "detalle": "Muestra que los robots de fábrica son muy precisos pero no se adaptan, y que la automatización en autos sigue en torno al 20 por ciento.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 288,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Cheetah, actuación directa e historia hidráulica",
+   "detalle": "Describe el diseño de motores eléctricos con actuación proactiva y control de fuerza sin sensores, y cómo el MIT Cheetah llevó a abandonar los robots hidráulicos en la industria.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 475,
+   "fin_s": 756
+  },
+  {
+   "inicio": "12:36",
+   "tema": "RL frente a MPC en locomoción humanoide",
+   "detalle": "Compara el RL, que destila datos en una red neuronal pero es frágil y difícil de controlar, con el MPC basado en modelos, que es más interpretable pero se rompe si los supuestos fallan.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 756,
+   "fin_s": 941
+  },
+  {
+   "inicio": "15:41",
+   "tema": "Combinar MPC con RL y acelerar QP en GPU",
+   "detalle": "Propone inicializar el RL con una política basada en MPC y paralelizar la resolución de QP en GPU para ejecutar optimización de cuerpo completo en tiempo real.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 941,
+   "fin_s": 1003
+  },
+  {
+   "inicio": "16:43",
+   "tema": "Juzgamos la IA con estándares humanos",
+   "detalle": "Explica que nuestra tendencia a antropomorfizar y el sesgo de patrones sociales hacen que sobrevaloremos un backflip de robot, mientras subestimamos la complejidad sensomotora, como lo plantea la paradoja de Moravec.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1003,
+   "fin_s": 1227
+  },
+  {
+   "inicio": "20:27",
+   "tema": "Qué consideramos inteligencia y qué subestimamos",
+   "detalle": "Contrasta las habilidades cognitivas que la humanidad valora (ajedrez, lectura, matemática) con las motoras y perceptuales que evolucionaron hace cientos de millones de años y que casi no notamos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1227,
+   "fin_s": 1320
+  },
+  {
+   "inicio": "22:00",
+   "tema": "Acciones inconscientes: comer, agarrar y pollo sin cabeza",
+   "detalle": "Muestra ejemplos de control motor que no recordamos (masticar, tomar algo del bolsillo, el pollo Miracle) para argumentar que gran parte de la acción ocurre fuera de la conciencia.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1320,
+   "fin_s": 1694
+  },
+  {
+   "inicio": "28:14",
+   "tema": "Lenguaje abstracto, neuronas espejo y acciones",
+   "detalle": "Sostiene que el lenguaje es demasiado abstracto para describir acciones físicas detalladas (como untar mantequilla de maní) y que las neuronas espejo ayudan a aprender por simulación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1694,
+   "fin_s": 1942
+  },
+  {
+   "inicio": "32:22",
+   "tema": "Funciones de costo y lo que no sabemos cuantificar",
+   "detalle": "Discute que el RL y el control necesitan funciones de costo explícitas, que son difíciles de definir para tareas como limpiar o servir agua, y que las personas decidimos por criterios de suficiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1942,
+   "fin_s": 2195
+  },
+  {
+   "inicio": "36:35",
+   "tema": "Del mundo virtual al físico: incertidumbre de ejecución",
+   "detalle": "Argumenta que los modelos virtuales se alimentan de datos web y humanos en el loop, mientras que en manipulación la incertidumbre de ejecución es alta y la planificación no alcanza sin retroalimentación local.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2195,
+   "fin_s": 2384
+  },
+  {
+   "inicio": "39:44",
+   "tema": "Behavior cloning y sus límites",
+   "detalle": "Presenta el trabajo de Stanford con behavior cloning sobre Yumi y explica por qué es una imitación de escenarios exitosos que no sabe qué hacer cuando el escenario se desvía.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2384,
+   "fin_s": 2667
+  },
+  {
+   "inicio": "44:27",
+   "tema": "Brecha entre lenguaje y acción física",
+   "detalle": "Plantea que los modelos de lenguaje y visión-lenguaje pueden planificar en alto nivel pero no bajan al detalle de contacto, lo que deja un problema de last mile, como en la entrega de paquetes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2667,
+   "fin_s": 2853
+  },
+  {
+   "inicio": "47:33",
+   "tema": "Reflejos intermedios y control jerárquico",
+   "detalle": "Propone una representación intermedia basada en reflejos como el de pegado o el de deslizamiento, con control local rápido bajo una planificación lenta, y cierra con la diferencia entre imitar lenguaje e imitar acciones físicas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2853,
+   "fin_s": 3041
+  },
+  {
+   "inicio": "50:41",
+   "tema": "Escasez de mano de obra y cierre de la charla",
+   "detalle": "Advierte que la escasez de trabajadores es un problema de décadas y da paso a las preguntas de la audiencia.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3041,
+   "fin_s": 3103
+  },
+  {
+   "inicio": "51:43",
+   "tema": "Preguntas sobre abstracción y costo suficientemente bueno",
+   "detalle": "Responde sobre la abstracción intermedia entre lenguaje y robot, y explica que la optimización se detiene cuando se alcanza un umbral suficiente, comparándolo con la evolución.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3103,
+   "fin_s": 3229
+  },
+  {
+   "inicio": "53:49",
+   "tema": "Hardware y software como problema acoplado",
+   "detalle": "Compara el diseño de hardware con la construcción de una casa: si la estructura está mal elegida hay que empezar de nuevo, por lo que la elección del hardware es crítica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3229,
+   "fin_s": 3294
+  },
+  {
+   "inicio": "54:54",
+   "tema": "Benchmarks para inteligencia física y grasping general",
+   "detalle": "Se pregunta por un problema mínimo que sirva como test de inteligencia física y concluye que todavía no existe un algoritmo general de agarre.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3294,
+   "fin_s": 3416
+  },
+  {
+   "inicio": "56:56",
+   "tema": "Startups frente a grandes empresas en robótica",
+   "detalle": "Comenta que las startups deben apostar por una hipótesis y correr contra el tiempo, mientras las grandes empresas pueden pivotar si tienen recursos, aunque el costo es alto.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3416,
+   "fin_s": 3481
+  },
+  {
+   "inicio": "58:01",
+   "tema": "Datos etiquetados y tokenización de acciones",
+   "detalle": "Señala que los datos de acción no tienen significado semántico ni etiquetas, a diferencia de las imágenes y el lenguaje, y que todavía no sabemos tokenizar acciones de forma significativa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3481,
+   "fin_s": 3605
+  },
+  {
+   "inicio": "1:00:05",
+   "tema": "Autos autónomos, teleoperación e hipótesis para emprender",
+   "detalle": "Opina sobre el horizonte de quince años para autos autónomos, critica la idea de 10x en teleoperación frente a la escala de datos necesaria y sostiene que emprender requiere una hipótesis fuerte.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3605,
+   "fin_s": 3858
+  },
+  {
+   "inicio": "1:04:18",
+   "tema": "Picking no estructurado y ROI industrial",
+   "detalle": "Explica que muchas tareas fabriles manuales podrían automatizarse, pero no se hace por el retorno de inversión, y que la flexibilidad y la robustez del 99,9 por ciento son los desafíos reales, junto con el desgaste y el polvo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3858,
+   "fin_s": 4017
+  },
+  {
+   "inicio": "1:06:57",
+   "tema": "Modelos del mundo y cierre de la sesión",
+   "detalle": "Opina que los world models sirven a nivel de lenguaje y visión para planificar, pero no resuelven todo, y cierra la sesión invitando a seguir las preguntas en el happy hour.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4017,
+   "fin_s": 4108
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,185 @@
+{
+ "resumen": "Charla de Melvin (equipo de Google Translate) sobre GNMT, el sistema de traducción neuronal multilingüe de Google, con el repaso histórico de la traducción automática y la motivación del proyecto. Explica cómo un único modelo traduce entre muchos idiomas, cómo logra zero-shot translation y qué muestran las visualizaciones sobre una posible representación interlingua.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Traducción automática neuronal (NMT)",
+  "Encoder-decoder",
+  "Attention (soft vs. hard)",
+  "RNN y LSTM",
+  "Word pieces (subword segmentation)",
+  "Token de idioma destino",
+  "Zero-shot translation",
+  "Bridging por inglés",
+  "Interlingua",
+  "Evaluación humana 0-6 y BLEU",
+  "Sobremuestreo de datos por idioma",
+  "TPUs y latencia de decodificación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación y alcance de Google Translate",
+   "detalle": "Se presenta el proyecto y se muestra por qué importa la traducción, con datos sobre el peso del inglés en la web y el volumen de uso del servicio.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 138
+  },
+  {
+   "inicio": "02:18",
+   "tema": "Historia de la traducción automática hasta NMT",
+   "detalle": "Se repasa la evolución desde Weaver y los sistemas estadísticos basados en frases hasta los primeros modelos neuronales y su rápido avance entre 2014 y 2017.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 138,
+   "fin_s": 357
+  },
+  {
+   "inicio": "05:57",
+   "tema": "Modelado de secuencias, RNN y LSTM",
+   "detalle": "Se define el modelado de secuencias como estimar probabilidades de texto y se introducen las RNN y las LSTM para manejar secuencias de longitud variable, junto con sus problemas de gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 357,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Encoder-decoder y mecanismo de attention",
+   "detalle": "Se explica la arquitectura seq2seq con encoder y decoder, el cuello de botella del vector único y cómo el attention suave permite mirar toda la entrada al generar cada palabra.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 573,
+   "fin_s": 851
+  },
+  {
+   "inicio": "14:11",
+   "tema": "Arquitectura GNMT y segmentación en word pieces",
+   "detalle": "Se describe la arquitectura profunda de GNMT paralelizada en GPUs y el problema del vocabulario grande, resuelto con segmentación estadística en subpalabras.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 851,
+   "fin_s": 1072
+  },
+  {
+   "inicio": "17:52",
+   "tema": "Latencia, TPUs y primer despliegue en producción",
+   "detalle": "Se muestra cómo los TPUs redujeron el tiempo de decodificación y por qué la latencia era un bloqueo, lo que llevó a reemplazar el sistema phrase-based.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1072,
+   "fin_s": 1321
+  },
+  {
+   "inicio": "22:01",
+   "tema": "Lanzamiento silencioso y resultados en Japón",
+   "detalle": "Se cuenta el lanzamiento en japonés, el caso del texto de Hemingway y cómo la mejora de calidad generó repercusión pública.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1321,
+   "fin_s": 1510
+  },
+  {
+   "inicio": "25:10",
+   "tema": "Evaluación humana y métricas de calidad",
+   "detalle": "Se describe el protocolo de evaluación con bilingües en escala 0-6, los sesgos de presentación detectados y las ganancias frente al sistema anterior.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1510,
+   "fin_s": 1698
+  },
+  {
+   "inicio": "28:18",
+   "tema": "Modelo multilingüe con token de idioma destino",
+   "detalle": "Se presenta la idea de un único modelo para todos los pares de idiomas, agregando un token al inicio que indica el idioma de salida, con vocabulario y datos balanceados.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1698,
+   "fin_s": 1979
+  },
+  {
+   "inicio": "32:59",
+   "tema": "Datos web, BLEU y contaminación por traducciones automáticas",
+   "detalle": "Se explica cómo se minan oraciones paralelas de la web, se usa BLEU como métrica y se discuten los problemas de textos generados por traductores automáticos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1979,
+   "fin_s": 2074
+  },
+  {
+   "inicio": "34:34",
+   "tema": "Multilingüismo: tipos, resultados y escalado",
+   "detalle": "Se comparan configuraciones many-to-one, one-to-many y many-to-many, se muestran los resultados frente a modelos individuales y el efecto de aumentar el tamaño del modelo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2074,
+   "fin_s": 2476
+  },
+  {
+   "inicio": "41:16",
+   "tema": "Zero-shot translation, bridging y fine-tuning",
+   "detalle": "Se muestra que el modelo traduce pares nunca vistos en el entrenamiento, se compara con bridging por inglés y se evalúa un ajuste fino con pocos ejemplos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2476,
+   "fin_s": 2788
+  },
+  {
+   "inicio": "46:28",
+   "tema": "Visualización del espacio interlingua",
+   "detalle": "Se analizan las representaciones internas del modelo mediante t-SNE, mostrando clusters de oraciones con el mismo significado en distintos idiomas y su relación con la calidad zero-shot.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2788,
+   "fin_s": 3070
+  },
+  {
+   "inicio": "51:10",
+   "tema": "Mezcla de idiomas en origen y en destino",
+   "detalle": "Se muestra que el modelo procesa oraciones con code-switching en el origen y cómo la interpolación de tokens de idioma produce salidas intermedias entre dos idiomas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3070,
+   "fin_s": 3290
+  },
+  {
+   "inicio": "54:50",
+   "tema": "Mantenimiento del modelo y bucle de retroalimentación",
+   "detalle": "Se discute cómo actualizar los modelos con datos nuevos, el riesgo de que el sistema aprenda de sus propias traducciones y el control de formalidad y género mediante tokens.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3290,
+   "fin_s": 3570
+  },
+  {
+   "inicio": "59:30",
+   "tema": "Decodificación con beam search y errores típicos",
+   "detalle": "Se responde sobre la función de costo, la normalización por longitud, la omisión de artículos y los problemas de dominio y estabilidad en la traducción de ida y vuelta.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3570,
+   "fin_s": 3817
+  },
+  {
+   "inicio": "1:03:37",
+   "tema": "Idiomas intermedios, datos y correcciones de usuarios",
+   "detalle": "Se debate si conviene usar otro idioma como puente, se explica por qué no se usa Google Books y cómo las correcciones de la comunidad alimentan el entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3817,
+   "fin_s": 4130
+  },
+  {
+   "inicio": "1:08:50",
+   "tema": "Embeddings, palabras raras y dialectos",
+   "detalle": "Se discuten la representación con embeddings frente a one-hot, el tratamiento de palabras raras con subwords y las limitaciones con dialectos, emojis y lenguas con poco dato.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4130,
+   "fin_s": 4386
+  },
+  {
+   "inicio": "1:13:06",
+   "tema": "Conclusiones y preguntas sobre calidad y poesía",
+   "detalle": "Se resumen los logros de GNMT y la hipótesis de un interlingua, y se responde sobre comparaciones con otros sistemas, Esperanto y la traducción de poesía.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4386,
+   "fin_s": 4571
+  },
+  {
+   "inicio": "1:16:11",
+   "tema": "Debate sobre comprensión, dominios y aplicaciones",
+   "detalle": "Se discute si el sistema realmente entiende el lenguaje a partir del argumento de la habitación china, el valor de los dominios específicos y la posible aplicación a otras secuencias como genes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4571,
+   "fin_s": 4764
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

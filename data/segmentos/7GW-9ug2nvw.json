@@ -1,0 +1,153 @@
+{
+ "resumen": "Charla invitada de Alex Shaw y Ryan Marten (Laude Institute) sobre Terminal-Bench y Harbor. Parten de la historia de la ingeniería de software —de lo deductivo a lo inductivo— para argumentar que la evaluación empírica se vuelve la fuente de verdad en el desarrollo de agentes. Luego explican cómo diseñar tareas, verifiers, entornos y la infraestructura de evals, cómo evitar reward hacking, y responden preguntas.",
+ "temas": [
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Terminal-Bench",
+  "Harbor",
+  "desarrollo deductivo vs inductivo",
+  "eval-driven development",
+  "task / trial / trajectory",
+  "verifier",
+  "reward hacking",
+  "alineación instrucción-verifier",
+  "Oracle agent",
+  "separate verifier mode",
+  "versionado de tareas",
+  "QA de tareas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación e introducción a la charla",
+   "detalle": "Se presenta a los invitados, Terminal-Bench y Harbor, y su relación con la homework 2 sobre evals de agentes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Historia del software: de código máquina a Fortran",
+   "detalle": "Recorrido desde instrucciones numéricas y assembly hasta lenguajes de alto nivel, con citas sobre programación como ciencia deductiva.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 67,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Del software deductivo al ML inductivo",
+   "detalle": "Se contrasta el ciclo de vida lineal de SWE con el iterativo de ML, basado en datos, evaluación y experimentos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 328,
+   "fin_s": 546
+  },
+  {
+   "inicio": "09:06",
+   "tema": "LLMs y agentes como software inductivo",
+   "detalle": "Desde scaling laws y ChatGPT hasta agentes que ejecutan programas, y la tesis de que todo el software será inductivo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 546,
+   "fin_s": 802
+  },
+  {
+   "inicio": "13:22",
+   "tema": "Los outputs como fuente de verdad",
+   "detalle": "Con el ejemplo del extractor de teléfonos, se muestra que el rol humano pasa de especificar a evaluar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 802,
+   "fin_s": 1052
+  },
+  {
+   "inicio": "17:32",
+   "tema": "Por qué la terminal y qué es Terminal-Bench",
+   "detalle": "Bash como herramienta universal para LLMs, la adopción del benchmark en model cards y su comunidad de contribuidores.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1052,
+   "fin_s": 1244
+  },
+  {
+   "inicio": "20:44",
+   "tema": "Orígenes de Terminal-Bench y estructura de una tarea",
+   "detalle": "Del K Prize y SWE-bench a un benchmark general, con instrucción, entorno Docker y tests como componentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1244,
+   "fin_s": 1468
+  },
+  {
+   "inicio": "24:28",
+   "tema": "Harbor y eval-driven development",
+   "detalle": "Harbor como framework de evals, definiciones de task, trial, verifier y trajectory, y formato agnóstico de agente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1468,
+   "fin_s": 1784
+  },
+  {
+   "inicio": "29:44",
+   "tema": "Diseño de tareas: instrucción y entorno",
+   "detalle": "Instrucciones concisas, completas y naturales, y entornos realistas, aislados y con poca flakiness.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1784,
+   "fin_s": 2230
+  },
+  {
+   "inicio": "37:10",
+   "tema": "Diseño de verifiers y reward hacking",
+   "detalle": "Verifiers como clasificadores, programáticos vs LLM judge, modo de verifier separado y soluciones tipo Oracle.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2230,
+   "fin_s": 2612
+  },
+  {
+   "inicio": "43:32",
+   "tema": "Infraestructura de evaluación y rollouts",
+   "detalle": "Metas de confiabilidad, reproducibilidad, velocidad y portabilidad, y la similitud entre datos de train y test para agentes.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2612,
+   "fin_s": 2832
+  },
+  {
+   "inicio": "47:12",
+   "tema": "Mantenimiento: QA, versionado y reporte",
+   "detalle": "Checks estáticos y con agentes, Oracle y red teaming, versionado semántico de tareas y publicación de resultados completos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2832,
+   "fin_s": 3401
+  },
+  {
+   "inicio": "56:41",
+   "tema": "Evals offline vs online y hill climbing",
+   "detalle": "Se sitúan los evals automatizados offline frente a producción y manual, como lazo más ajustado para mejorar agentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3401,
+   "fin_s": 3465
+  },
+  {
+   "inicio": "57:45",
+   "tema": "Preguntas: simulación de usuarios y SWE-bench",
+   "detalle": "Agentes que simulan usuarios con entornos multicontainer, y relación entre SWE-bench y Terminal-Bench.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3465,
+   "fin_s": 3656
+  },
+  {
+   "inicio": "1:00:56",
+   "tema": "Preguntas: realismo, cobertura y futuro",
+   "detalle": "Cómo lograr entornos realistas, qué tareas construir y la visión a futuro de benchmarks y Harbor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3656,
+   "fin_s": 4160
+  },
+  {
+   "inicio": "1:09:20",
+   "tema": "Preguntas: generar evals desde observación y traces",
+   "detalle": "Crear evals desde datos online, el valor humano en el verifier y la importancia de publicar todos los traces.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4160,
+   "fin_s": 4404
+  }
+ ],
+ "modelo": "sonnet"
+}

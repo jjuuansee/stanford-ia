@@ -1,0 +1,95 @@
+{
+ "resumen": "El video muestra una sesión en RStudio para aplicar linear discriminant analysis (LDA) con el dataset Smarket: se intenta predecir si el mercado sube o baja un día usando los retornos de los dos días previos. Después se ajusta el modelo con datos anteriores a 2005, se generan predicciones para ese año y se evalúa la tasa de clasificación correcta con una matriz de confusión.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Linear discriminant analysis (LDA)",
+  "lda.fit y paquete MASS",
+  "Dataset Smarket (ISLR)",
+  "Prior probabilities",
+  "Posterior probabilities",
+  "Función predict()",
+  "Subset de datos por año",
+  "Matriz de confusión",
+  "Tasa de clasificación correcta",
+  "Predicción de dirección del mercado"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y carga de paquetes ISLR y MASS",
+   "detalle": "Se presenta la sesión en RStudio y se cargan los paquetes ISLR (datasets) y MASS (con la función de LDA), consultando la ayuda de la función.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Planteo: predecir la dirección del mercado",
+   "detalle": "Se define la variable respuesta Direction y los predictores basados en los retornos de los dos días anteriores, con la idea de que el mercado es casi un random walk.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 65,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Ajuste de lda.fit con datos anteriores a 2005",
+   "detalle": "Se ajusta el modelo con lda.fit usando una fórmula y un subset de years menores a 2005, reservando 2005 para la evaluación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 99,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Interpretación del resumen y del gráfico LDA",
+   "detalle": "Se leen las prior probabilities, las medias de grupo y los coeficientes LDA, y se observa en el gráfico que los histogramas de Up y Down casi se superponen.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 161,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Subset de 2005 y predicciones con predict",
+   "detalle": "Se crea un data frame de test con las observaciones de 2005 usando subset() y se llama al método predict sobre el modelo ajustado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 225,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Depuración del error y estructura de la lista predict",
+   "detalle": "El primer intento de imprimir las predicciones falla por suponer un formato matriz; se revisa la clase del objeto, que es una lista que puede verse como data frame.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 322,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Posterior probabilities, clase predicha y score LDA",
+   "detalle": "Se analizan las componentes del objeto predicho: la clase, la matriz de probabilidades posteriores Up/Down y los valores del score LDA, quedándose con la columna class.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 384,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Matriz de confusión y tasa de aciertos",
+   "detalle": "Se arma una tabla entre la clase predicha y la real, y se calcula la tasa de clasificación correcta como la media de los aciertos, cerca de 0.56.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 414,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Cierre y referencias al libro",
+   "detalle": "Se cierra la sesión remarcando que en la industria cualquier pequeña ventaja cuenta y se recomienda revisar más ejemplos y otros métodos en el libro.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 476,
+   "fin_s": 503
+  }
+ ],
+ "modelo": "haiku"
+}

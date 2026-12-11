@@ -1,0 +1,178 @@
+{
+ "resumen": "Clase de CS329A sobre planificación y razonamiento multi-step en agentes de lenguaje. Se revisan tres papers: LATs (Monte Carlo tree search aplicado a LLMs con acciones y reflexión), SPRINT (planificación y ejecución en paralelo del razonamiento) y SWiRL (RL multi-step con datos sintéticos y tool use sin ejecutar herramientas durante el entrenamiento).",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Búsqueda, planificación y lógica",
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Language Agent Tree Search (LATs)",
+  "Monte Carlo tree search",
+  "UCT (exploración vs explotación)",
+  "LLM-as-a-Judge",
+  "self-consistency",
+  "reflection",
+  "backpropagation de valores en el árbol",
+  "SPRINT: plan y ejecución en paralelo",
+  "DAG de pasos de razonamiento",
+  "SWiRL",
+  "process reward vs outcome reward",
+  "generalización entre herramientas y dominios"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Intro: razonar, actuar y buscar",
+   "detalle": "Se presenta la clase y el problema de tareas multi-step donde el modelo debe razonar, actuar y buscar, con el ejemplo de planear un viaje.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Motivación de LATs y comparación con trabajos previos",
+   "detalle": "LATs trae MCTS al razonamiento de LLMs para diversificar planes e incorporar feedback del entorno, y se diferencia de Math-Shepherd y ReAct.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 131,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Las seis etapas de LATs con un ejemplo",
+   "detalle": "Selección, expansión, evaluación, simulación, backpropagation y reflexión, ilustradas con el ejemplo del laberinto con puertas y puntaje que combina LLM-as-a-Judge y self-consistency.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 446,
+   "fin_s": 795
+  },
+  {
+   "inicio": "13:15",
+   "tema": "UCT y backpropagation de valores",
+   "detalle": "Se explican la fórmula UCT que balancea exploración y explotación, la actualización de valores al final de la trayectoria y la reflexión del modelo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 795,
+   "fin_s": 1020
+  },
+  {
+   "inicio": "17:00",
+   "tema": "Resultados y límites de LATs",
+   "detalle": "Resultados en HotPotQA y WebShop con más compute en test time, y limitaciones como el costo y las acciones irreversibles.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1020,
+   "fin_s": 1242
+  },
+  {
+   "inicio": "20:42",
+   "tema": "Discusión sobre LATs",
+   "detalle": "Preguntas del público sobre alternativas a UCT (multi-armed bandits) y sobre el manejo de acciones repetidas en el árbol.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1242,
+   "fin_s": 1400
+  },
+  {
+   "inicio": "23:20",
+   "tema": "SPRINT: motivación del razonamiento paralelo",
+   "detalle": "Los modelos de razonamiento piensan más en problemas difíciles, pero muchos pasos son independientes y podrían ejecutarse en paralelo mediante planners y executors.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1400,
+   "fin_s": 1624
+  },
+  {
+   "inicio": "27:04",
+   "tema": "Datos de SPRINT: anotación y DAG",
+   "detalle": "Se usa un LLM para anotar trazas de razonamiento en planes y ejecuciones, armar un DAG de dependencias y empaquetar pasos paralelos para el fine-tuning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1624,
+   "fin_s": 1913
+  },
+  {
+   "inicio": "31:53",
+   "tema": "Inferencia paralela y preguntas",
+   "detalle": "Cómo el modelo emite tags de plan y ejecución que se corren en paralelo, reduciendo latencia; el público pregunta por replanificación y arquitectura.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1913,
+   "fin_s": 2205
+  },
+  {
+   "inicio": "36:45",
+   "tema": "Resultados de SPRINT y generalización",
+   "detalle": "Fine-tuning de R1 Distill-Qwen-7B en MATH reduce tokens secuenciales, mejora accuracy y generaliza a Countdown y GPQA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2205,
+   "fin_s": 2375
+  },
+  {
+   "inicio": "39:35",
+   "tema": "Preguntas sobre SPRINT: contradicciones y balance",
+   "detalle": "Se discuten contradicciones entre ramas paralelas, balanceo de carga, ancho del árbol y más ahorro en problemas difíciles.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2375,
+   "fin_s": 2790
+  },
+  {
+   "inicio": "46:30",
+   "tema": "Tool use extensivo y oportunidades con RL",
+   "detalle": "Se menciona el uso masivo de herramientas en Sonnet 4.5, aclaraciones sobre inferencia y posibles extensiones de SPRINT con RL y GRPO.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2790,
+   "fin_s": 3020
+  },
+  {
+   "inicio": "50:20",
+   "tema": "SWiRL: motivación y objetivos de diseño",
+   "detalle": "Los desafíos de errores acumulados y de usar herramientas durante el entrenamiento, y las metas: saber cuándo llamar tools, recuperarse de errores y generalizar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3020,
+   "fin_s": 3271
+  },
+  {
+   "inicio": "54:31",
+   "tema": "SWiRL: generación sintética multi-step y filtrado",
+   "detalle": "Se generan trayectorias paso a paso con tool calls offline, se puntúa cada paso con LLM-as-a-Judge y se filtra por proceso o por resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3271,
+   "fin_s": 3494
+  },
+  {
+   "inicio": "58:14",
+   "tema": "SWiRL: entrenamiento RL sin ejecutar herramientas",
+   "detalle": "El RL optimiza la recompensa de cada acción dado el contexto previo, juzgando la calidad de la query sin ejecutar la herramienta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3494,
+   "fin_s": 3851
+  },
+  {
+   "inicio": "1:04:11",
+   "tema": "SWiRL: inferencia iterativa con tools",
+   "detalle": "En inferencia se le pide al modelo paso a paso que use la herramienta o emita la respuesta final dentro de tags.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3851,
+   "fin_s": 3976
+  },
+  {
+   "inicio": "1:06:16",
+   "tema": "Setup experimental y efecto del filtrado",
+   "detalle": "Datos sintéticos con Gemma-2-27b sobre HotPotQA y GSM8k; el filtrado solo por proceso rinde mejor en RL que exigir también outcome correcto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3976,
+   "fin_s": 4103
+  },
+  {
+   "inicio": "1:08:23",
+   "tema": "Generalización entre herramientas y dominios",
+   "detalle": "Entrenar con calculadora mejora HotPotQA y viceversa, con mejoras al escalar los datos sintéticos, lo que sugiere que se aprende a pensar por pasos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4103,
+   "fin_s": 4265
+  },
+  {
+   "inicio": "1:11:05",
+   "tema": "RL vs SFT y conclusiones",
+   "detalle": "La recompensa de proceso por paso mejora tras el RL, el RL supera al SFT, y se resumen las conclusiones de la clase.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4265,
+   "fin_s": 4496
+  }
+ ],
+ "modelo": "sonnet"
+}

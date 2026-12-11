@@ -1,0 +1,162 @@
+{
+ "resumen": "La clase final de CS330 (Stanford, 2020) trata sobre los frentes de multi-task learning y meta-learning: cómo adaptarse rápido al distribution shift, usando equivariancias y datos no etiquetados, y por qué es difícil entrenar con tareas muy distintas. Cierra con desafíos abiertos, la técnica PCGrad para gradientes en conflicto y una reflexión sobre sistemas generalistas.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Seguridad, interpretabilidad y robustez",
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "distribution shift",
+  "meta-learning",
+  "MAML",
+  "equivariancia e invarianza",
+  "reparametrización de pesos (MSR)",
+  "group shift",
+  "group DRO",
+  "adaptive risk minimization (ARM)",
+  "datos no etiquetados en test",
+  "Meta-World",
+  "gradientes en conflicto",
+  "PCGrad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y objetivos de la clase",
+   "detalle": "Se presentan los frentes de multi-task y meta-learning que se van a cubrir: distribution shift, tareas muy distintas y desafíos abiertos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Motivación: distribution shift en producción",
+   "detalle": "Se explica la brecha entre el paradigma de investigación (entrenar y evaluar una vez) y la realidad de un mundo que cambia, citando a Chip Huyen sobre concept drift.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 100,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Equivariancias y límites de MAML",
+   "detalle": "Se propone descubrir estructura equivariante vía meta-learning y se muestra que el gradient update de MAML puede destruir las features equivariantes aprendidas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 257,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Reparametrización de pesos para capturar simetrías (MSR)",
+   "detalle": "Se descompone la matriz de pesos en una matriz de simetrías (U) y un vector de parámetros compartidos (v), actualizando solo v en el inner loop y ambos en el outer loop.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 513,
+   "fin_s": 1221
+  },
+  {
+   "inicio": "20:21",
+   "tema": "Experimentos de MSR y augmentación en meta-entrenamiento",
+   "detalle": "Con datos sintéticos de convoluciones 1D, MSR logra el desempeño de una CNN partiendo de una red fully connected, y luego se usa data augmentation en el conjunto de validación para aprender invarianzas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1221,
+   "fin_s": 1691
+  },
+  {
+   "inicio": "28:11",
+   "tema": "Group shift y group DRO",
+   "detalle": "Se formaliza el group shift con una variable de grupo categórica y se contrasta con group DRO, que optimiza el peor grupo a costa del promedio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1691,
+   "fin_s": 1914
+  },
+  {
+   "inicio": "31:54",
+   "tema": "Adaptive risk minimization con datos no etiquetados",
+   "detalle": "Se entrena un meta-learner para adaptarse a un grupo nuevo usando solo inputs sin etiquetar, mediante un loss aprendido, un enfoque tipo caja negra o estadísticas de batch norm.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1914,
+   "fin_s": 2325
+  },
+  {
+   "inicio": "38:45",
+   "tema": "Resultados de ARM en FEMNIST y CIFAR-C",
+   "detalle": "ARM mejora el accuracy promedio y sobre todo el worst-case accuracy en FEMNIST, y también mejora en corrupciones de imágenes no vistas durante el entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2325,
+   "fin_s": 2739
+  },
+  {
+   "inicio": "45:39",
+   "tema": "Meta-World: tareas muy distintas y benchmark",
+   "detalle": "Se discute que los benchmarks clásicos (Atari, OpenAI Gym) tienen tareas poco relacionadas, y se presenta Meta-World con 50 tareas de manipulación con espacio de estados y acciones unificado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2739,
+   "fin_s": 3027
+  },
+  {
+   "inicio": "50:27",
+   "tema": "Diagnóstico: por qué fallan los métodos en Meta-World",
+   "detalle": "Los algoritmos de meta y multitarea fallan incluso en las tareas de entrenamiento, y entrenar modelos independientes da mejor resultado que compartir pesos, lo que sugiere un problema de optimización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3027,
+   "fin_s": 3247
+  },
+  {
+   "inicio": "54:07",
+   "tema": "Gradientes en conflicto y curvatura",
+   "detalle": "Se plantea la hipótesis de que los gradientes de distintas tareas se contradicen y que la alta curvatura hace que el daño real sea mayor que el predicho por el gradiente de primer orden.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3247,
+   "fin_s": 3626
+  },
+  {
+   "inicio": "1:00:26",
+   "tema": "PCGrad: proyección de gradientes en conflicto",
+   "detalle": "Si dos gradientes tienen coseno negativo, se proyecta cada uno sobre el plano normal del otro, lo que mejora el entrenamiento multitarea y el tragic triad (conflicto, curvatura y diferencia de magnitudes) lo justifica teóricamente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3626,
+   "fin_s": 3753
+  },
+  {
+   "inicio": "1:02:33",
+   "tema": "Desafíos abiertos: supuestos, OOD y multimodalidad",
+   "detalle": "Se listan problemas no resueltos: tareas fuera de distribución y long-tail, aprender priors entre modalidades distintas y entender cuándo conviene entrenar de forma independiente.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3753,
+   "fin_s": 4034
+  },
+  {
+   "inicio": "1:07:14",
+   "tema": "Benchmarks realistas y mejoras algorítmicas",
+   "detalle": "Se mencionan Meta-Dataset, Meta-World, VTAB y Taskonomy, y se plantea la necesidad de benchmarks más realistas, de teoría más sólida y de encadenar tareas en secuencia en RL.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4034,
+   "fin_s": 4159
+  },
+  {
+   "inicio": "1:09:19",
+   "tema": "Reflexión: de especialistas a sistemas generalistas",
+   "detalle": "Los hitos de la IA (TD-Gammon, Watson, Go, Atari) son sistemas muy especializados, y el curso aporta piezas hacia generalistas como multitarea, reutilización de experiencia y aprendizaje continuo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4159,
+   "fin_s": 4321
+  },
+  {
+   "inicio": "1:12:01",
+   "tema": "Logística final y evaluaciones del curso",
+   "detalle": "Se recuerdan las fechas de los proyectos finales y del reporte, y se pide completar la evaluación del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4321,
+   "fin_s": 4384
+  },
+  {
+   "inicio": "1:13:04",
+   "tema": "Teoría de PCGrad y preguntas finales",
+   "detalle": "A pedido de un alumno se repasa el análisis de PCGrad (dirección versus magnitud del gradiente, tragic triad) y se responde sobre la diferenciabilidad de la operación condicional.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4384,
+   "fin_s": 4785
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,76 @@
+{
+ "resumen": "La clase explica cómo aplicar resolución en lógica de primer orden cuando las fórmulas no son cláusulas de Horn. Para eso, primero se convierte la fórmula a forma CNF usando funciones de Skolem y luego se aplica la regla de resolución con unificación y sustitución.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Resolución en lógica de primer orden",
+  "Cláusulas de Horn y no Horn",
+  "Forma normal conjuntiva (CNF)",
+  "Funciones de Skolem",
+  "Cuantificador existencial como disyunción",
+  "Estandarización de variables",
+  "Unificación",
+  "Sustitución (theta)",
+  "Regla de resolución con unificación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a resolución en primer orden",
+   "detalle": "Se presenta el módulo opcional y la idea de extender la resolución a fórmulas que no son cláusulas de Horn.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Cláusulas no Horn y estrategia general",
+   "detalle": "Se muestra por qué el cuantificador existencial genera una disyunción que vuelve no Horn a una fórmula, y se describe el plan: convertir a CNF y aplicar resolución repetidamente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 35,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Forma CNF en primer orden y funciones de Skolem",
+   "detalle": "Se explica qué forma tiene una fórmula en CNF de primer orden, qué son las funciones de Skolem y por qué las variables quedan implícitamente universales.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 164,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Ejemplo de conversión: implicaciones y negaciones",
+   "detalle": "Sobre la fórmula 'quien ama a todos los animales es amado por alguien' se eliminan implicaciones, se mueven las negaciones hacia adentro y se estandarizan las variables.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 259,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Reemplazo por Skolem y distribución de or",
+   "detalle": "Los cuantificadores existenciales se reemplazan por funciones de Skolem de x, se descarta el para todo x y se distribuye el or para obtener cláusulas CNF.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 417,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Regla de resolución con unificación y sustitución",
+   "detalle": "Se define la regla de resolución para átomos que deben unificarse, obteniendo una sustitución theta que se aplica a las cláusulas resultantes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 481,
+   "fin_s": 577
+  },
+  {
+   "inicio": "09:37",
+   "tema": "Ejemplo de resolución y cierre",
+   "detalle": "Se resuelve un par de cláusulas con loves y feeds usando la sustitución theta y se resume el procedimiento de inferencia en primer orden.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 577,
+   "fin_s": 653
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

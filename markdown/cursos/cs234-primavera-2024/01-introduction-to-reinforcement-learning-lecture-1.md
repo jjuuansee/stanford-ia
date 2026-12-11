@@ -1,0 +1,36 @@
+# Introduction to Reinforcement Learning · Lecture 1
+
+**CS234 — Reinforcement Learning (Primavera 2024)** · Clase 1 de 16 · 1 h 19 min · [Ver en YouTube](https://www.youtube.com/watch?v=WsvFL-LjA6U)
+
+## Resumen
+
+Clase introductoria de CS234 (Stanford, 2024) donde Emma Brunskill explica qué es el reinforcement learning, por qué importa y dónde ya dio resultados, desde Go y ChatGPT. Presenta los cuatro desafíos centrales (optimización, consecuencias retardadas, exploración y generalización), compara el RL con otras áreas de ML y arranca con los procesos de decisión de Markov (MDP), las cadenas de Markov con recompensa y el factor de descuento. Incluye también la logística del curso y un ejercicio en vivo para modelar un tutor de sumas y restas como MDP.
+
+**Temas:** [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md) · [LLMs: fine-tuning, RLHF y alineación](../../temas/llms-fine-tuning-rlhf-y-alineacion.md) · [Logística del curso](../../temas/logistica-del-curso.md)
+
+**Conceptos:** Reinforcement learning, Markov decision process (MDP), Propiedad de Markov, Imitation learning y behavior cloning, RLHF, Reward hacking, Exploración vs explotación, Consecuencias retardadas y temporal credit assignment, Observabilidad parcial, Markov reward process, Factor de descuento (gamma), Política determinística y estocástica
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=WsvFL-LjA6U) | **Motivación y definición del reinforcement learning** | Se presenta el RL como aprendizaje por experiencia para tomar buenas decisiones y se explica por qué es parte de la inteligencia general. |
+| [02:42](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=162s) | **Aplicaciones exitosas: Go, fusión y COVID** | Se repasan casos donde el RL logró resultados notables, como AlphaGo, el control de plasma en fusión y la asignación de tests de COVID en Grecia. |
+| [06:21](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=381s) | **RLHF en ChatGPT: imitación, reward model y RL** | Se describe el entrenamiento de ChatGPT en tres pasos: behavior cloning, aprendizaje de un modelo de recompensa con preferencias humanas y RL sobre esa recompensa. |
+| [09:32](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=572s) | **Crecimiento del campo y el debate con LeCun** | Se muestra el aumento de papers de RL desde los éxitos en Atari y AlphaGo, junto con la crítica de LeCun que lo ubica como la cereza del pastel de ML. |
+| [12:39](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=759s) | **Encuesta inicial de motivación de los alumnos** | Los estudiantes responden en Poll Everywhere por qué toman el curso y la docente comenta que muchas razones se verán en las clases. |
+| [16:15](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=975s) | **Cuatro desafíos del RL: optimización, consecuencias, exploración y generalización** | Se definen los cuatro pilares del RL, incluyendo la dificultad de planear y de asignar crédito temporal, la información censurada al explorar y la necesidad de generalizar en espacios enormes. |
+| [22:36](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=1356s) | **RL frente a planning, supervised y unsupervised learning** | Se compara qué comparte y qué no el RL con AI planning, el aprendizaje supervisado y el no supervisado según optimización, consecuencias retardadas, exploración y generalización. |
+| [23:42](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=1422s) | **Imitation learning como reducción a supervised learning** | Se explica que el imitation learning reduce el RL a aprendizaje supervisado usando trayectorias expertas, con preguntas de los alumnos sobre la diferencia con RLHF y con la optimización. |
+| [30:27](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=1827s) | **Cuándo RL supera a la imitación y caso AlphaTensor** | Se analiza en qué situaciones el RL puede superar al humano, como cuando no hay datos o se busca ir más allá del desempeño humano, y se muestra AlphaTensor como reducción de planning a RL. |
+| [33:03](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=1983s) | **Temario, objetivos y formato de evaluación del curso** | Se presenta el temario (MDPs, evaluación y control, policy search, offline RL y RLHF), los objetivos de aprendizaje y la estructura de homeworks, midterm, quiz y proyecto final. |
+| [36:14](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=2174s) | **Estrategias de estudio y nivel teórico del curso** | La docente recomienda practicar con problemas y recuperación activa en lugar de rever videos, y aclara que el curso tiene teoría pero no requiere experiencia previa en demostraciones. |
+| [39:55](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=2395s) | **Ejercicio: formular un tutor de sumas y restas como MDP** | Se plantea a los alumnos modelar un tutor que da ejercicios de suma y resta, definiendo estados, acciones, recompensa, modelo de dinámica y política. |
+| [50:14](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=3014s) | **Discusión del ejercicio y reward hacking** | Se comparten formas de definir el estado, las acciones y la dinámica, y se muestra cómo un agente que maximiza recompensa puede dar solo preguntas fáciles, lo que es reward hacking. |
+| [56:02](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=3362s) | **Decisión secuencial bajo incertidumbre e historia** | Se define el ciclo agente-mundo con acciones, observaciones y recompensas, y se introduce la historia como secuencia de experiencias pasadas. |
+| [1:00:11](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=3611s) | **Propiedad de Markov y diferencia entre estado y observación** | Se explica que un estado es Markov si resume toda la historia relevante, con ejemplos de Atari usando cuatro frames para capturar velocidad y tradeoffs entre sesgo y varianza. |
+| [1:03:21](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=3801s) | **Observabilidad parcial, dinámica estocástica y bandits** | Se contrastan entornos parcialmente observables como el robot con láser, dinámicas deterministas y estocásticas, y bandits donde la acción solo afecta la recompensa inmediata. |
+| [1:07:37](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=4057s) | **Ejemplo del Mars rover como MDP** | Se modela un rover en siete ubicaciones con acciones de izquierda y derecha, dinámica estocástica, recompensas en sitios de interés y políticas deterministas o estocásticas. |
+| [1:12:17](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=4337s) | **Evaluación vs control y plan del curso** | Se distingue evaluar una política fija de encontrar la mejor mediante prueba y error, y se anticipa que el curso avanza de planning a aprendizaje con funciones de aproximación. |
+| [1:14:49](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=4489s) | **Procesos de Markov, cadenas y MRP** | Se introducen las cadenas de Markov con matriz de transición, luego los Markov reward processes con función de recompensa y muestreo de episodios. |
+| [1:17:01](https://www.youtube.com/watch?v=WsvFL-LjA6U&t=4621s) | **Retorno, horizonte y factor de descuento** | Se define el retorno descontado y el valor esperado, y se justifica el factor gamma por conveniencia matemática, comportamiento humano y acotamiento en horizontes infinitos. |

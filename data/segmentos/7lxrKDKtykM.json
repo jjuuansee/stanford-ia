@@ -1,0 +1,153 @@
+{
+ "resumen": "Jiajun Wu repasa cómo se representan los objetos 3D (point clouds, meshes, representaciones paramétricas, implícitas y voxels) y cómo el deep learning se fue adaptando a cada una. Recorre la evolución desde las CNN sobre voxels y PointNet hasta las funciones implícitas profundas, NeRF y Gaussian splats, junto con los datasets 3D y las tareas típicas. Cierra con la estructura de las formas (partes, jerarquías, programas) y el rol emergente de los LLMs.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "point cloud",
+  "polygon mesh",
+  "representaciones explícitas vs implícitas",
+  "signed distance function",
+  "voxels y octrees",
+  "ShapeNet y Objaverse",
+  "PointNet (permutation invariance)",
+  "Chamfer distance",
+  "AtlasNet",
+  "NeRF y volume rendering",
+  "3D Gaussian splats",
+  "jerarquías y programas de formas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del invitado y arranque",
+   "detalle": "Se presenta a Jiajun Wu y se plantea el panorama de la clase: representaciones 3D y su integración con deep learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Por qué representar 3D es difícil",
+   "detalle": "A diferencia de los píxeles, los objetos 3D tienen geometría, texturas y materiales, y hay representaciones explícitas e implícitas con distintos trade-offs en edición, rendering y animación.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 65,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Point clouds y surface normals",
+   "detalle": "Las nubes de puntos son una matriz 3 por n sin conectividad, salen de sensores y escáneres, pero no capturan topología ni son fáciles de muestrear de forma pareja.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 283,
+   "fin_s": 501
+  },
+  {
+   "inicio": "08:21",
+   "tema": "Polygon meshes y sus operaciones",
+   "detalle": "Las meshes agregan conectividad entre puntos, son estándar en gráficos y juegos, y permiten subdivisión, simplificación y regularización, aunque cuesta integrarlas con redes neuronales.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 501,
+   "fin_s": 690
+  },
+  {
+   "inicio": "11:30",
+   "tema": "Representaciones paramétricas y Bézier",
+   "detalle": "Curvas y superficies se describen con funciones de pocas variables (círculo, esfera, Bézier), lo que facilita muestrear puntos pero dificulta saber si un punto está adentro o afuera.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 690,
+   "fin_s": 1037
+  },
+  {
+   "inicio": "17:17",
+   "tema": "Representaciones implícitas y composición",
+   "detalle": "Una forma se define como el conjunto donde f(x,y,z)=0, lo que simplifica el test de adentro/afuera, permite operaciones booleanas y blending con distance functions, pero complica el muestreo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1037,
+   "fin_s": 1442
+  },
+  {
+   "inicio": "24:02",
+   "tema": "Level sets y voxels",
+   "detalle": "Se precalcula la función implícita en una grilla para obtener level sets, y al binarizarla se llega a los voxels, el análogo 3D de los píxeles.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1442,
+   "fin_s": 1661
+  },
+  {
+   "inicio": "27:41",
+   "tema": "Deep learning en 3D y datasets",
+   "detalle": "Se explica por qué se empezó con voxels y convoluciones 3D, y se repasan datasets como Princeton Shape Benchmark, ShapeNet, Objaverse, escaneos reales y de escenas, con la brecha de escala frente a 2D.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1661,
+   "fin_s": 2132
+  },
+  {
+   "inicio": "35:32",
+   "tema": "Tareas de 3D vision y modelado conjunto 2D-3D",
+   "detalle": "Se listan tareas como generación, reconstrucción, completado y clasificación, y la importancia de aprovechar foundation models 2D mediante rendering diferenciable y multimodalidad.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2132,
+   "fin_s": 2319
+  },
+  {
+   "inicio": "38:39",
+   "tema": "Multi-view CNNs y redes sobre voxels",
+   "detalle": "Primero se renderizan vistas 2D para usar CNNs preentrenadas, luego aparecen CNNs 3D, GANs sobre voxels y generación conjunta de forma y textura, además de octrees para más resolución.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2319,
+   "fin_s": 2726
+  },
+  {
+   "inicio": "45:26",
+   "tema": "PointNet y distancias entre point clouds",
+   "detalle": "PointNet logra invarianza a permutaciones con embeddings por punto y una función simétrica (max o suma), y se presentan Chamfer y Earth Mover distance como losses para comparar nubes de puntos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2726,
+   "fin_s": 3073
+  },
+  {
+   "inicio": "51:13",
+   "tema": "AtlasNet y mapeos paramétricos aprendidos",
+   "detalle": "Una red neuronal aprende funciones que pliegan parches 2D al espacio 3D, produciendo superficies más suaves que voxels o puntos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3073,
+   "fin_s": 3270
+  },
+  {
+   "inicio": "54:30",
+   "tema": "Deep implicit functions",
+   "detalle": "Se argumenta que una red es una función implícita natural: dado un punto 3D, predice si está adentro, su signed distance, o su densidad, idea de 2019 aún vigente.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3270,
+   "fin_s": 3522
+  },
+  {
+   "inicio": "58:42",
+   "tema": "NeRF y volume rendering diferenciable",
+   "detalle": "NeRF consulta densidad y color según posición y dirección de vista, y con volume rendering diferenciable aprende directamente desde imágenes 2D, lo que también habilita GANs 3D más realistas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3522,
+   "fin_s": 3838
+  },
+  {
+   "inicio": "1:03:58",
+   "tema": "3D Gaussian splats",
+   "detalle": "Al combinar blobs gaussianos explícitos con rendering implícito se evita muestrear espacio vacío, logrando calidad similar a NeRF pero a cientos de cuadros por segundo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3838,
+   "fin_s": 4031
+  },
+  {
+   "inicio": "1:07:11",
+   "tema": "Estructura, jerarquías, programas y LLMs",
+   "detalle": "Se discuten partes, simetrías, relaciones y jerarquías de formas, su generación con redes y programas, y la tendencia reciente de usar LLMs para producir esos programas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4031,
+   "fin_s": 4310
+  }
+ ],
+ "modelo": "sonnet"
+}

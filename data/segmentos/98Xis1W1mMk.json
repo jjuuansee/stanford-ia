@@ -1,0 +1,153 @@
+{
+ "resumen": "Stuart Overman, vicepresidente de ingeniería de GPU ASIC en NVIDIA, recorre la evolución de la GPU desde los gráficos 3D para PC gaming hasta el cómputo paralelo y el deep learning. Repasa arquitecturas como G80, Fermi, Kepler, Pascal y Volta, con foco en la eficiencia energética, los tensor cores y la plataforma para entrenamiento, inferencia y conducción autónoma.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Redes neuronales y backpropagation",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "GPU computing",
+  "Throughput vs latencia",
+  "Shader unificado",
+  "CUDA",
+  "Eficiencia energética (performance por watt)",
+  "Mixed precision (FP16/FP32)",
+  "Tensor cores",
+  "NVLink",
+  "Deep learning e ImageNet",
+  "TensorRT",
+  "Drive PX 2 y DLA",
+  "Pipeline gráfico clásico"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y agenda de la charla",
+   "detalle": "Stuart Overman se presenta, relaciona su paso por Stanford con NVIDIA y anuncia el recorrido desde gaming hasta deep learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Negocio de NVIDIA y el mercado de gaming",
+   "detalle": "Se describen las líneas de negocio (GeForce, Quadro, Tesla, Tegra), el modelo de plataforma y el peso del PC gaming, GeForce Now y las consolas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 104,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Computación de alto rendimiento y Tesla V100",
+   "detalle": "Se muestran las aplicaciones de simulación y visualización en HPC y las cifras del chip Volta V100: transistores, TFLOPS y ancho de banda.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 384,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "Historia de los gráficos 3D y el pipeline clásico",
+   "detalle": "Se explica cómo la GPU nació para renderizar triángulos en tiempo real y cómo funcionaban los vertex y pixel shaders y los formatos numéricos de esa época.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 512,
+   "fin_s": 836
+  },
+  {
+   "inicio": "13:56",
+   "tema": "G80, shader unificado y nacimiento de CUDA",
+   "detalle": "La G80 unifica los shaders en un mismo hardware, agrega soporte para cómputo general y da origen a CUDA como interfaz en C/C++.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 836,
+   "fin_s": 1052
+  },
+  {
+   "inicio": "17:32",
+   "tema": "Throughput computing frente a latency computing",
+   "detalle": "Se contrasta el diseño de la CPU, orientado a minimizar la latencia, con el de la GPU, orientado a maximizar el trabajo por unidad de tiempo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1052,
+   "fin_s": 1210
+  },
+  {
+   "inicio": "20:10",
+   "tema": "Fermi, Kepler y el giro hacia la eficiencia energética",
+   "detalle": "Se comparan Fermi y Kepler, el cambio de diseño ancho y lento para mejorar el performance por watt y el supercomputador Titan.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1210,
+   "fin_s": 1715
+  },
+  {
+   "inicio": "28:35",
+   "tema": "Pascal, FP16 y demo de gaming con GTX 1080 Ti",
+   "detalle": "Se presentan Pascal con FP16 nativo, NVLink y HBM2, seguidos de una demostración de gráficos fotorrealistas en tiempo real.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1715,
+   "fin_s": 1948
+  },
+  {
+   "inicio": "32:28",
+   "tema": "Volta V100 y tensor cores para matrix multiplication",
+   "detalle": "Se detallan las mejoras de Volta frente a Pascal y cómo los tensor cores calculan productos de matrices 4x4 en precisión mixta.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1948,
+   "fin_s": 2309
+  },
+  {
+   "inicio": "38:29",
+   "tema": "NVLink, DGX-1 y supercomputadoras Summit y Sierra",
+   "detalle": "Se explica por qué el ancho de banda entre GPUs importa tanto como el cómputo y se presentan las configuraciones DGX-1 y las supercomputadoras basadas en Volta.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2309,
+   "fin_s": 2586
+  },
+  {
+   "inicio": "43:06",
+   "tema": "Fin de la Ley de Moore y motivación del deep learning",
+   "detalle": "Se plantea que el rendimiento de un solo hilo se estancó y que la combinación de big data, algoritmos y GPUs hizo viable el deep learning, con una introducción a las redes densas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2586,
+   "fin_s": 2778
+  },
+  {
+   "inicio": "46:18",
+   "tema": "Convergencia de gráficos y cómputo en la plataforma",
+   "detalle": "Se explica que la GPU se volvió un motor de cómputo general con algo de hardware fijo y que NVIDIA vende un ciclo completo de entrenamiento, inferencia y telemetría.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2778,
+   "fin_s": 2930
+  },
+  {
+   "inicio": "48:50",
+   "tema": "Hitos del deep learning y crecimiento de los modelos",
+   "detalle": "Se repasan AlexNet en ImageNet 2012, AlphaGo, el reconocimiento de voz y lectura de labios, y el aumento de parámetros y FLOPs de los modelos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2930,
+   "fin_s": 3117
+  },
+  {
+   "inicio": "51:57",
+   "tema": "DGX-1, frameworks y optimización con TensorRT",
+   "detalle": "Se presentan los sistemas DGX con frameworks preinstalados y TensorRT como runtime de inferencia, con ejemplos de aceleración sobre ResNet-50.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3117,
+   "fin_s": 3480
+  },
+  {
+   "inicio": "58:00",
+   "tema": "Automotriz: Drive PX 2, Xavier, DLA y conducción autónoma",
+   "detalle": "Se describe la plataforma de conducción autónoma y el SoC Xavier con el acelerador DLA, y se usan casos límite como un colectivo o un peatón para justificar el deep learning.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3480,
+   "fin_s": 3920
+  },
+  {
+   "inicio": "1:05:20",
+   "tema": "Cierre y llamado a internships y empleos",
+   "detalle": "Se cierra la charla invitando a sumarse a NVIDIA, con mención a la feria de empleo de la semana siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3920,
+   "fin_s": 3977
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

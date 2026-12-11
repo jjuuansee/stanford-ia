@@ -1,0 +1,41 @@
+# Fireside Talks: State of Robotics
+
+**CS221 — Artificial Intelligence: Principles and Techniques (Otoño 2021)** · Clase 53 de 60 · 1 h 25 min · [Ver en YouTube](https://www.youtube.com/watch?v=hVsR9DdR3qE)
+
+## Resumen
+
+Dorsa Sadigh presenta una introducción informal a la robótica en la clase de CS221 de Stanford: repasa la historia desde la palabra 'robot' y Shakey hasta los robots actuales, y muestra cómo se conectan con búsqueda, MDPs, juegos, lógica y machine learning. También discute el desafío de definir objetivos, la responsabilidad legal, las armas autónomas y las aplicaciones de robots bioinspirados, humanoides y domésticos. Cierra con preguntas del público y un video histórico sobre 50 años de robótica.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Búsqueda, planificación y lógica](../../temas/busqueda-planificacion-y-logica.md) · [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md)
+
+**Conceptos:** Sense-plan-act, Función de recompensa, Alineación de objetivos, Shakey (primer robot inteligente móvil), Active perception, A* y RRT*, MDPs y juegos multiagente, SLAM y redes bayesianas, Lógica temporal (LTL), Aprendizaje por demostración (apprenticeship learning), Co-diseño hardware-software, Armas autónomas letales (LAWS), Verificación de redes neuronales
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=hVsR9DdR3qE) | **Plan del curso y cronograma de clases invitadas** | Dorsa presenta el plan del curso, los temas de las próximas semanas y los oradores invitados de los lunes. |
+| [04:15](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=255s) | **Robots que bailan y debate sobre qué es un robot** | Se muestra un video de Spot bailando y se plantea a los estudiantes en grupos si un martillo o un asistente de voz son robots. |
+| [07:59](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=479s) | **Origen de la palabra robot y leyes de Asimov** | Se explica que 'robot' viene de la obra de Čapek de 1921 y se analizan las tres leyes de la robótica de Asimov y por qué son difíciles de cumplir. |
+| [10:37](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=637s) | **Función de recompensa y alineación con preferencias humanas** | Con el ejemplo del Roomba y el castillo de naipes, se muestra la dificultad de definir una función objetivo que capture lo que los humanos realmente quieren. |
+| [13:12](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=792s) | **Armas autónomas letales y debate ético** | Se discuten los sistemas de armas autónomas letales (LAWS), las posturas a favor y en contra de su prohibición y su relación con la regulación. |
+| [15:19](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=919s) | **Turing, Deep Blue y la dificultad de la manipulación** | Se recuerda la visión de Turing sobre robots con cámaras y motores y cómo Deep Blue jugaba al ajedrez mientras las piezas las movían humanos. |
+| [16:57](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=1017s) | **Shakey, el primer robot inteligente móvil** | Se muestra un video sobre Shakey (SRI, 1966-1972), su arquitectura de software por capas y su legado en navegación como el algoritmo A*. |
+| [22:19](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=1339s) | **Arquitectura sense-plan-act y percepción activa** | Se explica el ciclo sensar, planificar y actuar, y la tendencia actual a intercalar percepción y acción o a pasar directamente de imágenes a control con redes neuronales. |
+| [24:55](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=1495s) | **Búsqueda, MDPs y juegos aplicados a robots** | Se conecta A* y RRT* con la planificación de trayectorias, y los MDPs y juegos con la interacción entre robots, mostrando ejemplos de coordinación y air hockey. |
+| [27:30](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=1650s) | **Redes bayesianas, filtros y SLAM** | Se presenta SLAM como ejemplo de estimación de estado con redes bayesianas y se anticipa el uso de filtros de partículas en la tarea. |
+| [28:32](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=1712s) | **Lógica temporal para planificar y verificar robots** | Se describe LTLMoP, donde un robot sigue especificaciones en lógica temporal, lo que permite demostrar propiedades de seguridad y mejora la transparencia. |
+| [30:04](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=1804s) | **Percepción con machine learning y control clásico** | Se explica que la percepción usa cada vez más deep learning para reconocer objetos, mientras que el control de trayectorias sigue apoyado en teoría de control y optimización. |
+| [32:10](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=1930s) | **Aprendizaje por demostración y end-to-end** | Se muestra el helicóptero autónomo de Abbeel y Ng que aprende de pilotos humanos, aprendizaje por preferencias y robots que aprenden de imágenes, con la granja de brazos de Google. |
+| [36:20](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=2180s) | **Diseño y co-diseño mecánico de robots** | Se muestran diseños como el tensegrity resistente a impactos, el Stickybot con patas tipo gecko y el robot serpiente inflable, destacando la importancia del diseño. |
+| [39:58](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=2398s) | **Preguntas sobre carrera, startups y control con IA** | Se responde sobre cómo formarse en robótica, qué áreas tienen potencial comercial como conducción autónoma y robots domésticos, y la combinación de control y aprendizaje. |
+| [45:12](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=2712s) | **Datos versus algoritmos y simulación** | Se discute si el cuello de botella es la cantidad de datos o los algoritmos, con los casos extremos de conducción y el problema de la brecha entre simulación y realidad. |
+| [47:20](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=2840s) | **Responsabilidad legal y verificación de redes neuronales** | Se plantea quién es responsable ante accidentes de sistemas estadísticos, y se mencionan técnicas de verificación formal y garantías estadísticas. |
+| [50:27](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=3027s) | **Co-diseño de hardware y algoritmo en tiempo real** | Se analiza cómo equilibrar algoritmos costosos con hardware simple, usando como ejemplo la robótica asistiva y los dispositivos sip-and-puff. |
+| [52:28](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=3148s) | **Historia de la robótica en Stanford y DARPA** | Se muestran videos de Juliet y Romeo del laboratorio de Khatib y del vehículo Stanley, ganador del DARPA Grand Challenge de 2005. |
+| [55:41](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=3341s) | **Profesores de robótica en Stanford** | Se presentan docentes de CS, Aero/Astro y Mecánica con sus áreas de trabajo, como manipulación, interacción, aprendizaje robótico y diseño. |
+| [58:49](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=3529s) | **Aplicaciones bioinspiradas, soft robotics y robots domésticos** | Se presenta una clasificación de aplicaciones y se muestran robots inspirados en cucarachas, anguilas, saltamontes y el simulador MuJoCo. |
+| [1:04:38](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=3878s) | **Humanoides, Ocean One y Atlas de Boston Dynamics** | Se revisan humanoides como ASIMO, el robot submarino Ocean One con retroalimentación háptica y los saltos y caídas de Atlas. |
+| [1:09:39](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=4179s) | **Preguntas sobre materiales de robots y NLP** | Se responde sobre el diseño de materiales de Atlas y se explica cómo el procesamiento de lenguaje natural ayuda a seguir instrucciones y aprender de texto. |
+| [1:12:19](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=4339s) | **Usos militares, neutralidad tecnológica y adversarial** | Se discute cómo la tecnología puede usarse para violar derechos humanos y se menciona que siempre existen ejemplos adversariales para redes neuronales. |
+| [1:17:32](https://www.youtube.com/watch?v=hVsR9DdR3qE&t=4652s) | **Incertidumbre, integración de sistemas y cierre** | Se cierra con la dificultad de manejar la incertidumbre y las fallas de integración de hardware y software, y se muestra un video histórico de 50 años de robótica. |

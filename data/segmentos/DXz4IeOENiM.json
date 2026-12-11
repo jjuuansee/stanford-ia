@@ -1,0 +1,98 @@
+{
+ "resumen": "La clase presenta métricas de evaluación para generación de texto, partiendo de la dificultad de que hay muchas formas válidas de decir lo mismo y de definir qué se quiere medir. Recorre perplexity, word error rate, BLEU y sus variantes basadas en referencias, luego métricas para NLG a partir de imágenes como CLIPScore, y cierra con la propuesta de métricas orientadas a la tarea.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "perplexity",
+  "cross-entropy loss",
+  "media geométrica de probabilidades",
+  "word error rate",
+  "distancia de edición entre strings",
+  "BLEU score",
+  "modified n-gram precision",
+  "brevity penalty",
+  "métricas basadas en referencias (ROUGE, METEOR)",
+  "CIDEr y TF-IDF",
+  "BERTScore y weighted MaxSim",
+  "CLIPScore para NLG de imágenes",
+  "métricas orientadas a la tarea"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Qué medir en generación de texto",
+   "detalle": "Se plantea que hay más de una forma efectiva de decir lo mismo, por lo que antes de elegir métricas hay que aclarar si se busca fluidez, veracidad o efectividad comunicativa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Perplexity: definición y propiedades",
+   "detalle": "Se define perplexity como la media geométrica de las probabilidades por paso, su rango de 1 a infinito, y su equivalencia con la exponenciación del cross-entropy loss.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 67,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Limitaciones de perplexity al comparar",
+   "detalle": "Se muestra que perplexity depende del vocabulario (mapear todo a UNK da perplexity perfecta) y que no sirve para comparar datasets ni modelos sin mantener constantes la tokenización y los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 159,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Word error rate y distancia entre textos",
+   "detalle": "Se presenta word error rate como familia de métricas parametrizada por una distancia entre strings, normalizada por la longitud de la referencia y promediada sobre el corpus.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 221,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "BLEU: precisión modificada y brevity penalty",
+   "detalle": "Con un ejemplo de siete \"the\", se explica la modified n-gram precision contra múltiples referencias y cómo la brevity penalty equilibra la precisión con el recall.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 344,
+   "fin_s": 466
+  },
+  {
+   "inicio": "07:46",
+   "tema": "BLEU: propiedades, debilidades y dominio",
+   "detalle": "Se revisan el rango de 0 a 1, la correlación débil con juicios humanos en traducción, la sensibilidad al orden de n-gramas y la inadecuación para diálogo según Liu et al. 2016.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 466,
+   "fin_s": 560
+  },
+  {
+   "inicio": "09:20",
+   "tema": "Métricas basadas en referencias: ROUGE, METEOR, CIDEr",
+   "detalle": "Se describen ROUGE y METEOR (con stemming y sinónimos) y se pasa a espacios vectoriales con CIDEr usando TF-IDF y BERTScore usando weighted MaxSim a nivel token.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 560,
+   "fin_s": 624
+  },
+  {
+   "inicio": "10:24",
+   "tema": "Métricas para NLG a partir de imágenes",
+   "detalle": "Se explica por qué las métricas de referencia no alcanzan para image captioning, se presenta CLIPScore como métrica sin referencias humanas y se critica por ignorar propósito y contexto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 624,
+   "fin_s": 754
+  },
+  {
+   "inicio": "12:34",
+   "tema": "Métricas orientadas a la tarea y comunicación",
+   "detalle": "Se propone evaluar según el objetivo de la generación, midiendo si un agente usa el texto para resolver la tarea, extrae la información esperada o toma la acción deseada.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 754,
+   "fin_s": 844
+  }
+ ],
+ "modelo": "haiku"
+}

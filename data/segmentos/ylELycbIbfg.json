@@ -1,0 +1,225 @@
+{
+ "resumen": "Hilary Ferrel... no, la charla presenta las \"just-in-time (JIT) objectives\", una forma de inducir automáticamente, en el momento de la interacción, qué objetivo específico persigue el usuario para que los sistemas de IA dejen de dar respuestas genéricas (los \"sporks\"). La autora muestra cómo aplicar esta idea a asistentes de LLM, a herramientas de análisis de texto como LOOM y a feeds de redes sociales para reducir la animosidad partidaria, y cierra con una visión de IA de propiedad del usuario.",
+ "temas": [
+  "Interacción humano-IA",
+  "IA y sociedad, ética y economía",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "just-in-time objectives",
+  "sporks (respuestas genéricas de IA)",
+  "objetivos inducidos por observación de la interacción",
+  "arquitectura generador-evaluador steerable",
+  "fine-tuning con pocos ejemplos (Ditto)",
+  "concept induction y LOOM",
+  "operadores distill, cluster, synthesize, score y seed",
+  "objective functions societales",
+  "animosidad partidaria",
+  "re-ranking de feeds con LLM",
+  "IA de propiedad del usuario"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "El problema de los sporks en la interacción con IA",
+   "detalle": "Se plantea que un LLM cumple muchos roles a la vez con una interfaz idéntica, lo que produce resultados genéricos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Por qué existen los sporks: supuestos del entrenamiento",
+   "detalle": "Se explica que el preentrenamiento y el post-training apuntan a múltiples objetivos y valores, lo que empuja a respuestas genéricas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 137,
+   "fin_s": 202
+  },
+  {
+   "inicio": "03:22",
+   "tema": "Just-in-time objectives: idea y desafíos centrales",
+   "detalle": "Se propone definir objetivos en tiempo de interacción y se listan los dos desafíos: decidir qué objetivo perseguir y cómo incorporarlo al sistema.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 202,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Inducir objetivos observando al usuario en pantalla",
+   "detalle": "A partir de capturas de pantalla se infieren objetivos concretos y se muestran ejemplos de herramientas generadas en Figma y en diagramas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 390,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Precisión de los objetivos inducidos y experimento con participantes",
+   "detalle": "Con más de 200 participantes se evalúa si los objetivos inducidos son precisos y cuánto los eligen frente a alternativas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 545,
+   "fin_s": 700
+  },
+  {
+   "inicio": "11:40",
+   "tema": "Arquitectura generador-evaluador dirigida por objetivos",
+   "detalle": "Se muestra cómo un objetivo JIT reemplaza el prompt del usuario y se agrega a los generadores y evaluadores existentes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 700,
+   "fin_s": 824
+  },
+  {
+   "inicio": "13:44",
+   "tema": "Fine-tuning con pocos ejemplos: proyecto Ditto",
+   "detalle": "Se presenta un método para ajustar un modelo a un estilo de usuario con unos cinco textos de muestra.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 824,
+   "fin_s": 917
+  },
+  {
+   "inicio": "15:17",
+   "tema": "Generadores y evaluadores JIT: preferencias de usuarios",
+   "detalle": "Los outputs JIT se prefieren en cerca del 70% de los casos y los evaluadores JIT mejoran la selección de candidatos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 917,
+   "fin_s": 1011
+  },
+  {
+   "inicio": "16:51",
+   "tema": "Poppins: generación de UI bajo demanda en el navegador",
+   "detalle": "Se demuestra una extensión que induce un objetivo, sugiere herramientas y genera código interactivo sin que el usuario escriba prompts.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1011,
+   "fin_s": 1075
+  },
+  {
+   "inicio": "17:55",
+   "tema": "Estudio en laboratorio con 17 participantes",
+   "detalle": "Se evalúan tareas reales de escritura y se reportan calidad superior frente a un chatbot base y menor esfuerzo del usuario.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1075,
+   "fin_s": 1169
+  },
+  {
+   "inicio": "19:29",
+   "tema": "Cambios en los procesos del usuario y agentes de largo plazo",
+   "detalle": "Se comenta que los usuarios aumentan sus capacidades y se extiende la idea a agentes que infieren motivaciones de largo plazo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1169,
+   "fin_s": 1264
+  },
+  {
+   "inicio": "21:04",
+   "tema": "Topic modeling y concept induction para analistas",
+   "detalle": "Se critican los tópicos genéricos de los topic models y se propone concept induction con conceptos en lenguaje natural definidos por criterios de inclusión.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1264,
+   "fin_s": 1327
+  },
+  {
+   "inicio": "22:07",
+   "tema": "Operadores de LOOM: distill, cluster, synthesize y score",
+   "detalle": "Se explica cómo LOOM extrae puntos clave, los agrupa con embeddings y HDBSCAN, sintetiza conceptos y verifica su aparición en los documentos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1327,
+   "fin_s": 1482
+  },
+  {
+   "inicio": "24:42",
+   "tema": "Operador seed y herramienta de análisis con conceptos steerables",
+   "detalle": "El operador seed permite guiar cada paso con un término, y se muestra un caso de análisis de posteos políticos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1482,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Comparación con métodos existentes y usos en investigación",
+   "detalle": "Se comparan los conceptos de LOOM con keywords y LLM directo, y se mencionan trabajos publicados con la herramienta.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1574,
+   "fin_s": 1669
+  },
+  {
+   "inicio": "27:49",
+   "tema": "Redes sociales, democracia y el objetivo de engagement",
+   "detalle": "Se argumenta que el engagement no captura daños a la democracia como la animosidad partidaria.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1669,
+   "fin_s": 1793
+  },
+  {
+   "inicio": "29:53",
+   "tema": "Constructos de ciencias sociales como objetivos de IA",
+   "detalle": "Se usa el constructo de actitudes antidemocráticas y animosidad partidaria, con sus dimensiones y codebooks, como base para objetivos de IA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1793,
+   "fin_s": 1885
+  },
+  {
+   "inicio": "31:25",
+   "tema": "Pipeline de re-ranking de feeds con LLM",
+   "detalle": "Un LLM puntúa cada variable del constructo para cada post y luego reordena el feed según el puntaje total.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1885,
+   "fin_s": 1947
+  },
+  {
+   "inicio": "32:27",
+   "tema": "Experimentos de reducción de animosidad en feeds",
+   "detalle": "Se comparan feeds por engagement con feeds re-rankeados manual y algorítmicamente, y ambos reducen la animosidad en demócratas y republicanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1947,
+   "fin_s": 2038
+  },
+  {
+   "inicio": "33:58",
+   "tema": "Validación en el mundo real y escalado de la intervención",
+   "detalle": "Se mencionan estudios de campo con extensión de navegador que confirman el efecto y la extensión a más valores.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2038,
+   "fin_s": 2130
+  },
+  {
+   "inicio": "35:30",
+   "tema": "Visión: IA de propiedad del usuario y observatorio de interacciones",
+   "detalle": "Se propone una IA que muestra solo la herramienta necesaria y un observatorio que agrupe objetivos de usuarios para guiar la investigación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2130,
+   "fin_s": 2316
+  },
+  {
+   "inicio": "38:36",
+   "tema": "Gobernanza, fine-tuning local y objetivos colectivos",
+   "detalle": "Se plantea que los usuarios necesitan infraestructura para poseer y gobernar sus modelos, con jurados ciudadanos para metas sociales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2316,
+   "fin_s": 2468
+  },
+  {
+   "inicio": "41:08",
+   "tema": "Cierre y primera pregunta sobre contextos adversariales",
+   "detalle": "Se resume la propuesta y se responde sobre la fidelidad de la interfaz para decisiones humanas en contextos como seguridad o derecho.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2468,
+   "fin_s": 2654
+  },
+  {
+   "inicio": "44:14",
+   "tema": "Preguntas sobre la recolección de tareas y el re-ranking algorítmico",
+   "detalle": "Se aclara que los participantes no fueron instruidos sobre IA y se discute por qué el ranking algorítmico rindió algo mejor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2654,
+   "fin_s": 2810
+  },
+  {
+   "inicio": "46:50",
+   "tema": "Pregunta sobre la homogeneización a nivel de grupos",
+   "detalle": "Se discute el riesgo de que los JIT objectives induzcan sesgos y la necesidad de que los usuarios controlen el proceso de inducción.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2810,
+   "fin_s": 2879
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

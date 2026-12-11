@@ -1,0 +1,81 @@
+{
+ "resumen": "La clase compara modelos para clasificar reseñas de películas de IMDb como positivas o negativas. Empieza con un bag of words y un perceptrón multicapa, lo contrasta con regresión logística con LASSO y termina con una red recurrente LSTM con embeddings. La conclusión es que los modelos más complejos no siempre rinden mejor que los lineales.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "bag of words",
+  "clasificación binaria",
+  "IMDb sentiment",
+  "red neuronal con una capa oculta",
+  "LASSO",
+  "matrices sparse",
+  "solution path",
+  "regularización",
+  "embeddings",
+  "one-hot encoding",
+  "padding y truncado de secuencias",
+  "LSTM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Problema IMDb y representación bag of words",
+   "detalle": "Se presenta la clasificación de reseñas de películas usando un bag of words con un diccionario de 10.000 palabras.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Red neuronal con una capa oculta",
+   "detalle": "Se especifica una red de una capa oculta con 16 unidades y entrada de 10.000 features, adaptada a clasificación binaria en Torch.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 63,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Resultados del bag of words y matrices sparse",
+   "detalle": "El modelo alcanza unos 85% de accuracy y se explica por qué conviene usar matrices sparse con datos anchos y mayormente en cero.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 161,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "LASSO frente a la red neuronal según lambda",
+   "detalle": "Se compara el solution path del LASSO con la curva de épocas de la red, mostrando que la red no siempre aporta una mejora clara.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 255,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Introducción a LSTM y representación secuencial",
+   "detalle": "Se presenta la LSTM como red recurrente y se explica que los documentos deben representarse como secuencias de 500 palabras con padding o truncado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 351,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Embedding y LSTM implementados en código",
+   "detalle": "Se describe la capa de embedding de 10.000 a 32 dimensiones, con unos 320.000 parámetros, seguida de la LSTM y la salida binaria.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 446,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Resultados de la LSTM y conclusión sobre complejidad",
+   "detalle": "La LSTM logra unos 85% de accuracy en test, similar al bag of words, y se concluye que los modelos complejos no siempre superan a los lineales.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 508,
+   "fin_s": 571
+  }
+ ],
+ "modelo": "haiku"
+}

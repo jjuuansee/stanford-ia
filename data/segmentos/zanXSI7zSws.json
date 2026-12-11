@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Stanford AA203 sobre métodos de aprendizaje por refuerzo basados en valor (model-free). Se pasa de Monte Carlo control a Sarsa y Q-learning, se discute la diferencia entre on-policy y off-policy con ejemplos de gridworld, y se introduce value function approximation hasta llegar a DQN con experience replay y target networks.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Monte Carlo vs TD learning",
+  "Generalized policy iteration",
+  "Sarsa",
+  "Q-learning",
+  "On-policy vs off-policy",
+  "Epsilon-greedy",
+  "Behavior policy y target policy",
+  "Value function approximation",
+  "Fitted Q iteration",
+  "Deep Q-Networks (DQN)",
+  "Experience replay",
+  "Target network y Polyak averaging"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: prediction, control y aprendizaje por interacción",
+   "detalle": "Se recuerdan dynamic programming, Monte Carlo y TD learning como formas de estimar valores sin conocer la dinámica, y se presenta el plan de la clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Generalized policy iteration y Monte Carlo control",
+   "detalle": "Se retoma el esquema que alterna policy evaluation y policy improvement, instanciado como Monte Carlo control con política epsilon-greedy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 386,
+   "fin_s": 541
+  },
+  {
+   "inicio": "09:01",
+   "tema": "Ventajas de TD sobre Monte Carlo",
+   "detalle": "TD tiene menor varianza, permite updates online de un paso y funciona con secuencias incompletas, lo que motiva reemplazar Monte Carlo por TD en el control.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 541,
+   "fin_s": 705
+  },
+  {
+   "inicio": "11:45",
+   "tema": "Algoritmo Sarsa y su pseudocódigo",
+   "detalle": "Se define el TD backup para Q functions usando la quíntupla (s, a, r, s', a') y se recorre el pseudocódigo con política epsilon-greedy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 705,
+   "fin_s": 1003
+  },
+  {
+   "inicio": "16:43",
+   "tema": "Ejemplo del windy gridworld",
+   "detalle": "Se analiza la política óptima en un gridworld con viento, las curvas de entrenamiento de Sarsa y por qué Monte Carlo puede fallar sin episodios terminados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1003,
+   "fin_s": 1414
+  },
+  {
+   "inicio": "23:34",
+   "tema": "On-policy vs off-policy y por qué importa",
+   "detalle": "Se definen behavior y target policy y se justifica el off-policy: aprender de otros agentes, reusar datos viejos y separar exploración de explotación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1414,
+   "fin_s": 1769
+  },
+  {
+   "inicio": "29:29",
+   "tema": "Del Sarsa off-policy a Q-learning",
+   "detalle": "Se deriva Q-learning usando como target la acción greedy, de modo que el TD target pasa a usar el máximo de Q en el estado siguiente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1769,
+   "fin_s": 2090
+  },
+  {
+   "inicio": "34:50",
+   "tema": "Pseudocódigo de Q-learning y aclaraciones",
+   "detalle": "Se repasa el algoritmo y se aclara qué acciones genera la behavior policy y cuál se usa de forma ficticia para el target.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2090,
+   "fin_s": 2250
+  },
+  {
+   "inicio": "37:30",
+   "tema": "Cliff walking: Sarsa frente a Q-learning",
+   "detalle": "Se compara en un gridworld con precipicio cómo Sarsa converge a una política epsilon-greedy más segura y Q-learning a la óptima, aunque rinda peor durante el entrenamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2250,
+   "fin_s": 2762
+  },
+  {
+   "inicio": "46:02",
+   "tema": "Escalar con value function approximation",
+   "detalle": "Se explica el problema de memoria y curse of dimensionality de las tablas y se propone aproximar V y Q con funciones paramétricas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2762,
+   "fin_s": 3059
+  },
+  {
+   "inicio": "50:59",
+   "tema": "Arquitecturas para aproximar V y Q",
+   "detalle": "Se comparan tres formas de representar la función (estado→V, estado-acción→Q, estado→Q de todas las acciones) y sus implicancias computacionales para el argmax.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3059,
+   "fin_s": 3348
+  },
+  {
+   "inicio": "55:48",
+   "tema": "Regresión con targets MC y TD",
+   "detalle": "Se plantea el aprendizaje de parámetros como regresión con gradient descent usando el return o el TD target como etiqueta, y se llega a fitted Q iteration.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3348,
+   "fin_s": 3873
+  },
+  {
+   "inicio": "1:04:33",
+   "tema": "Fitted Q-learning en el esquema general de RL",
+   "detalle": "Se ubica fitted Q-learning dentro del esqueleto de generar muestras, ajustar el Q y mejorar la política.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3873,
+   "fin_s": 3938
+  },
+  {
+   "inicio": "1:05:38",
+   "tema": "Deep Q-Networks (DQN) en Atari",
+   "detalle": "Se presenta DQN, que usa redes convolucionales sobre imágenes para producir un valor Q por cada acción posible.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3938,
+   "fin_s": 4102
+  },
+  {
+   "inicio": "1:08:22",
+   "tema": "Experience replay y target network fija",
+   "detalle": "Se explican los dos trucos que estabilizan DQN: decorrelacionar transiciones con un replay buffer y fijar un target network actualizado con retraso o con Polyak averaging.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4102,
+   "fin_s": 4660
+  }
+ ],
+ "modelo": "sonnet"
+}

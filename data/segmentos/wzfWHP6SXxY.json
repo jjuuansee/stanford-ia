@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de CS224N sobre traducción automática: recorre la historia desde los sistemas basados en reglas hasta la traducción estadística, y de ahí a la traducción neuronal con arquitecturas seq2seq (encoder-decoder). Cierra con decodificación (greedy y beam search), evaluación con BLEU, problemas abiertos y la introducción de la atención como solución al cuello de botella de un único estado oculto.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "traducción automática (MT)",
+  "modelo de traducción y modelo de lenguaje (regla de Bayes)",
+  "alineamiento (alignment) en traducción estadística",
+  "sequence-to-sequence (seq2seq)",
+  "encoder-decoder con RNN/LSTM",
+  "modelo de lenguaje condicional",
+  "entrenamiento end-to-end y teacher forcing",
+  "greedy decoding vs. beam search",
+  "normalización por longitud",
+  "BLEU",
+  "cuello de botella del estado oculto",
+  "attention"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Organización de la semana y del assignment 4",
+   "detalle": "Se presenta el plan de la clase, la entrega del assignment 3 y los detalles del assignment 4, con dos días extra de plazo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Prehistoria de la traducción automática",
+   "detalle": "Se define la tarea de traducción y se repasan los primeros intentos de los años 50 con motivación de la Guerra Fría, el fracaso de los sistemas basados en reglas y el informe ALPAC.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 136,
+   "fin_s": 425
+  },
+  {
+   "inicio": "07:05",
+   "tema": "Traducción estadística: modelo de traducción y alineamientos",
+   "detalle": "Se explica la descomposición con la regla de Bayes en modelo de traducción y modelo de lenguaje, el uso de corpus paralelos y los alineamientos como variables latentes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 425,
+   "fin_s": 894
+  },
+  {
+   "inicio": "14:54",
+   "tema": "Decodificación en traducción estadística",
+   "detalle": "Se muestra por qué enumerar todas las traducciones es inviable y cómo se construye la traducción por piezas con una búsqueda guiada por el modelo de lenguaje.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 894,
+   "fin_s": 1155
+  },
+  {
+   "inicio": "19:15",
+   "tema": "Auge de la traducción estadística y su reemplazo",
+   "detalle": "Se describe la complejidad de los sistemas estadísticos de 1997 a 2013, sus componentes separados y el estancamiento de las mejoras antes del salto a redes neuronales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1155,
+   "fin_s": 1248
+  },
+  {
+   "inicio": "20:48",
+   "tema": "Neural machine translation y arquitectura seq2seq",
+   "detalle": "Se presenta la NMT como un único modelo end-to-end con un encoder RNN que alimenta el estado inicial de un decoder RNN que genera la traducción.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1248,
+   "fin_s": 1502
+  },
+  {
+   "inicio": "25:02",
+   "tema": "Usos de seq2seq y modelos de lenguaje condicionales",
+   "detalle": "Se muestran aplicaciones fuera de la traducción como resúmenes, diálogo, parsing y generación de código, y se explica por qué la perplejidad condicional es tan baja.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1502,
+   "fin_s": 1791
+  },
+  {
+   "inicio": "29:51",
+   "tema": "Entrenamiento end-to-end del modelo seq2seq",
+   "detalle": "Se describe el entrenamiento con corpus paralelo mediante teacher forcing, la pérdida por palabra y la propagación del gradiente hasta el encoder.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1791,
+   "fin_s": 1951
+  },
+  {
+   "inicio": "32:31",
+   "tema": "RNN multicapa y profundidad en NMT",
+   "detalle": "Se explica por qué apilar capas de LSTM da representaciones más ricas, con reglas prácticas de profundidad y una pregunta de estudiante sobre features de bajo y alto nivel.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1951,
+   "fin_s": 2374
+  },
+  {
+   "inicio": "39:34",
+   "tema": "Decodificación: greedy y beam search",
+   "detalle": "Se contrasta la decodificación greedy, que no permite deshacer decisiones, con beam search, que mantiene k hipótesis parciales y define el criterio de parada.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2374,
+   "fin_s": 2976
+  },
+  {
+   "inicio": "49:36",
+   "tema": "Normalización por longitud en beam search",
+   "detalle": "Se justifica dividir el log-probability por la longitud porque las hipótesis largas quedan penalizadas de forma sistemática.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2976,
+   "fin_s": 3100
+  },
+  {
+   "inicio": "51:40",
+   "tema": "Ventajas y limitaciones de NMT frente a SMT",
+   "detalle": "Se comparan la fluidez, el uso de contexto, la menor ingeniería manual y la optimización end-to-end con la menor interpretabilidad y el difícil control del sistema.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3100,
+   "fin_s": 3292
+  },
+  {
+   "inicio": "54:52",
+   "tema": "Evaluación de traducciones con BLEU",
+   "detalle": "Se explica la evaluación humana frente a la automática, y BLEU como medida basada en n-gramas con penalización por traducciones cortas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3292,
+   "fin_s": 3449
+  },
+  {
+   "inicio": "57:29",
+   "tema": "Historia del salto a la traducción neuronal",
+   "detalle": "Se cuenta cómo en 2014 una investigación incipiente superó en pocos años a sistemas construidos durante una década, y cómo Google migró a NMT.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3449,
+   "fin_s": 3738
+  },
+  {
+   "inicio": "1:02:18",
+   "tema": "Problemas abiertos y sesgos en traducción automática",
+   "detalle": "Se revisan los desafíos pendientes como out-of-vocabulary, cambios de dominio, pronombres y sesgos de género, con ejemplos de errores de Google Translate.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3738,
+   "fin_s": 4023
+  },
+  {
+   "inicio": "1:07:03",
+   "tema": "Assignment 4: traducción cherokee-inglés",
+   "detalle": "Se presenta el assignment 4 con un idioma de bajos recursos, el uso de traducciones bíblicas como corpus paralelo y la estructura silábica de la escritura cherokee.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4023,
+   "fin_s": 4375
+  },
+  {
+   "inicio": "1:12:55",
+   "tema": "Atención: motivación y mecanismo básico",
+   "detalle": "Se plantea el cuello de botella de un único estado oculto y se describe la atención como pesos softmax sobre los estados del encoder que generan un contexto promedio para cada paso del decoder.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4375,
+   "fin_s": 4735
+  }
+ ],
+ "modelo": "haiku"
+}

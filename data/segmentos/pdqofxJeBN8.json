@@ -1,0 +1,130 @@
+{
+ "resumen": "Clase introductoria sobre clasificación de imágenes con enfoques data-driven. Se explican los desafíos de la clasificación, el algoritmo k-nearest neighbor con hiperparámetros y cross-validation, y luego los clasificadores lineales con la loss softmax / cross-entropy.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "image classification",
+  "semantic gap",
+  "data-driven approach",
+  "nearest neighbor",
+  "distancia L1 y L2",
+  "hiperparámetros",
+  "cross-validation",
+  "CIFAR10",
+  "linear classifier",
+  "matriz de pesos W y bias",
+  "softmax",
+  "cross-entropy / KL divergence"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se repasa el syllabus y se anuncian los temas de hoy: data-driven approaches, k-nearest neighbor y linear classification.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "La tarea de image classification",
+   "detalle": "Se define la tarea de asignar una etiqueta predefinida a una imagen y se muestra que una imagen es un tensor de números (800x600x3).",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 103,
+   "fin_s": 270
+  },
+  {
+   "inicio": "04:30",
+   "tema": "Semantic gap y desafíos de variación",
+   "detalle": "Cambios de punto de vista, iluminación, clutter, escala, oclusión, deformación y variación intraclase hacen difícil reconocer objetos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 270,
+   "fin_s": 692
+  },
+  {
+   "inicio": "11:32",
+   "tema": "De reglas hard-coded al enfoque data-driven",
+   "detalle": "Se contrasta el intento de codificar reglas con edge detectors con el paradigma de recolectar datos, entrenar y predecir.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 692,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Nearest neighbor y distancia L1",
+   "detalle": "Se implementa train/predict de nearest neighbor con distancia L1 y se analiza su costo: O(1) en train y O(n) en predicción.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1015,
+   "fin_s": 1555
+  },
+  {
+   "inicio": "25:55",
+   "tema": "k-NN, regiones de decisión y L1 vs L2",
+   "detalle": "Se visualizan las particiones del espacio, el efecto del voto mayoritario con k y las diferencias geométricas entre L1 y L2.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1555,
+   "fin_s": 2133
+  },
+  {
+   "inicio": "35:33",
+   "tema": "Hiperparámetros, validación y cross-validation",
+   "detalle": "Se discuten malas y buenas formas de elegir hiperparámetros: train, test, validation set y cross-validation de cinco folds.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2133,
+   "fin_s": 2487
+  },
+  {
+   "inicio": "41:27",
+   "tema": "k-NN en CIFAR10 y sus limitaciones",
+   "detalle": "Se muestran resultados en CIFAR10 (~28% con k=7) y por qué las distancias sobre píxeles no son buenas opciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2487,
+   "fin_s": 2777
+  },
+  {
+   "inicio": "46:17",
+   "tema": "Linear classifier: enfoque paramétrico",
+   "detalle": "Se introduce f(x)=Wx+b con W de 10x3072, y se explica que es el bloque base de las redes neuronales.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2777,
+   "fin_s": 3000
+  },
+  {
+   "inicio": "50:00",
+   "tema": "Viewpoints algebraico, visual y geométrico",
+   "detalle": "Se interpreta el clasificador lineal como scores, templates por clase e hiperplanos, y se muestran casos no separables linealmente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3000,
+   "fin_s": 3327
+  },
+  {
+   "inicio": "55:27",
+   "tema": "Loss function y softmax",
+   "detalle": "Se plantea la necesidad de una loss para elegir W y se convierten los scores (logits) en probabilidades con softmax.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3327,
+   "fin_s": 3654
+  },
+  {
+   "inicio": "1:00:54",
+   "tema": "Negative log likelihood, KL y cross-entropy",
+   "detalle": "Se define la loss como -log de la probabilidad de la clase correcta y se conecta con maximum likelihood, KL divergence y cross-entropy.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3654,
+   "fin_s": 3911
+  },
+  {
+   "inicio": "1:05:11",
+   "tema": "Preguntas sobre valores de la loss",
+   "detalle": "Se analiza el rango de la loss (de 0 a infinito) y que al inicializar vale log C, unos 2.3 para 10 clases.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3911,
+   "fin_s": 4022
+  }
+ ],
+ "modelo": "sonnet"
+}

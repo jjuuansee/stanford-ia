@@ -1,0 +1,90 @@
+{
+ "resumen": "Introducción a las Bayesian networks como modelos generativos que definen una distribución conjunta mediante distribuciones condicionales locales, a diferencia de las Markov networks, que usan preferencias. Se muestran aplicaciones como topic modeling, visión como inversa de gráficos, códigos de corrección de errores y matching de ADN, y se discuten sus ventajas frente al aprendizaje supervisado y sus límites. Cierra con el plan de los próximos módulos: inferencia, HMMs, filtrado de partículas y aprendizaje.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Fundamentos de ML",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Bayesian networks",
+  "Modelos generativos",
+  "Factor graph",
+  "Distribuciones condicionales locales",
+  "Markov networks",
+  "Latent Dirichlet Allocation (LDA)",
+  "Visión como inversa de gráficos",
+  "Códigos de paridad de baja densidad",
+  "Inferencia bayesiana",
+  "Herencia mendeliana",
+  "Razonamiento causal e intervenciones",
+  "Datos faltantes heterogéneos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a Bayesian networks y repaso previo",
+   "detalle": "Se recuerdan los CSP y las Markov networks como modelos basados en variables, y se presenta Bayesian networks como una forma de definir distribuciones con un factor graph cuyos factores tienen significado especial.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Origen de Bayesian networks y comparación con Markov networks",
+   "detalle": "Se explica que Judea Pearl las desarrolló en los 80 y que, mientras las Markov networks codifican preferencias, las Bayesian networks modelan un proceso generativo con condicionales locales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 37,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Aplicaciones: topic modeling y visión como inversa de gráficos",
+   "detalle": "Se describe LDA para descubrir temas ocultos en documentos y la idea de recuperar descripciones semánticas de imágenes invirtiendo un motor gráfico, aunque con escalado limitado.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 131,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Comunicaciones y corrección de errores con inferencia",
+   "detalle": "Se muestra cómo una Bayesian network modela la relación entre bits originales y bits con ruido para que el receptor recupere la información mediante inferencia bayesiana.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 197,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Matching de ADN: forense y víctimas de desastres",
+   "detalle": "Se explica cómo, usando el árbol familiar y la herencia mendeliana, se puede identificar a una persona a partir de familiares, con sus implicancias éticas de privacidad y su uso en desastres aéreos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 261,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "Ventajas frente al aprendizaje supervisado tradicional",
+   "detalle": "Se destaca que las Bayesian networks manejan datos faltantes heterogéneos, incorporan conocimiento previo, aprenden con pocas muestras, son interpretables y permiten introspección de variables intermedias.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 359,
+   "fin_s": 487
+  },
+  {
+   "inicio": "08:07",
+   "tema": "Modelos causales y límites de las Bayesian networks",
+   "detalle": "Se introducen las preguntas de intervención y contrafactuales, que quedan fuera del curso, y se reconoce que en visión, habla y lenguaje el deep learning las ha reemplazado por tener mucho más datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 487,
+   "fin_s": 548
+  },
+  {
+   "inicio": "09:08",
+   "tema": "Plan de los próximos módulos sobre Bayesian networks",
+   "detalle": "Se anticipa el recorrido: formalización, probabilistic programming, inferencia exacta con forward-backward en HMMs, particle filtering, aprendizaje con Laplace smoothing y el algoritmo EM.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 548,
+   "fin_s": 643
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

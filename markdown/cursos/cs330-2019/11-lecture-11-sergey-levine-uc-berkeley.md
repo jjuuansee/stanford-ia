@@ -1,0 +1,35 @@
+# Lecture 11 - Sergey Levine (UC Berkeley)
+
+**CS330 — Deep Multi-Task and Meta Learning (2019)** · Clase 11 de 14 · 1 h 23 min · [Ver en YouTube](https://www.youtube.com/watch?v=uPhvBxjiFE4)
+
+## Resumen
+
+Sergey Levine presenta cómo aprender habilidades diversas sin función de recompensa, usando maximum entropy RL, inferencia variacional e información mutua. Muestra métodos como soft actor-critic, skew-fit y DIAYN, y cierra con cómo usar estas habilidades no supervisadas para meta-learning.
+
+**Temas:** [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md) · [Probabilidad, estadística y matemática](../../temas/probabilidad-estadistica-y-matematica.md) · [Meta-learning, multitarea y transfer](../../temas/meta-learning-multitarea-y-transfer.md)
+
+**Conceptos:** Entropía y su relación con la amplitud de una distribución, Información mutua como medida de dependencia, Empowerment, Maximum entropy RL, Inferencia variacional en modelos de decisión, Soft actor-critic (SAC), Skew-fit y ponderación de estados raros, Marginal matching de estados, Información mutua entre skill y estado (DIAYN), Meta-overfitting, Aprendizaje de skills sin recompensa
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=uPhvBxjiFE4) | **Presentación del orador y del tema de la charla** | Se presenta a Sergey Levine y se anuncia que la charla trata exploración basada en teoría de la información y aprendizaje por refuerzo no supervisado. |
+| [00:35](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=35s) | **Problemas del aprendizaje por refuerzo clásico** | Se muestran las limitaciones del RL: tiempos de entrenamiento largos, soluciones distintas en cada corrida, dificultad para diseñar funciones de recompensa y mínimos locales. |
+| [03:09](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=189s) | **Motivación del aprendizaje no supervisado en RL** | Se propone inspirarse en cómo humanos y animales adquieren habilidades mediante interacción no estructurada, que puede mitigar mínimos locales, reducir la necesidad de recompensas detalladas y servir de preentrenamiento. |
+| [05:13](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=313s) | **Para qué sirve preentrenar habilidades sin supervisión** | Se explica la utilidad de aprender skills sin supervisión para usarlos después con objetivos específicos, con el ejemplo de un robot doméstico que se prepara en la cocina para tareas futuras. |
+| [07:22](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=442s) | **Repaso de entropía e información mutua** | Se definen distribuciones, entropía como medida de amplitud y la información mutua como diferencia de entropías, con intuición sobre cuánto predice una variable a la otra. |
+| [12:05](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=725s) | **Información mutua en control: empowerment** | Se aplica la información mutua a MDPs mediante la entropía de la distribución de estados de una política y el concepto de empowerment como control sobre el mundo. |
+| [14:51](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=891s) | **Exploración con Q-functions y maximum entropy RL** | Se muestra por qué el RL greedy se engancha en un camino de un laberinto y se propone usar políticas proporcionales a exp(Q), que lleva al objetivo de maximum entropy. |
+| [21:11](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=1271s) | **RL como inferencia probabilística aproximada** | Se construye un modelo gráfico con variables de optimalidad y se muestra que la cota variacional coincide con el objetivo de maximum entropy RL. |
+| [28:59](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=1739s) | **Soft actor-critic y pretraining de políticas** | Se describe SAC como un procedimiento de actualización de Q y de política que resuelve el problema de inferencia, y se muestra cómo las políticas preentrenadas con entropía se ajustan mejor a tareas específicas. |
+| [33:13](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=1993s) | **Demostraciones de robots con maximum entropy** | Se presentan videos de un brazo Sawyer apilando bloques de Lego, un cuadrúpedo aprendiendo a caminar y su robustez ante perturbaciones y pendientes. |
+| [34:47](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=2087s) | **Aprendizaje de objetivos sin función de recompensa** | Se plantea un robot que propone sus propios objetivos muestreando de un VAE entrenado con su experiencia, y se identifica el problema de que siempre elige metas fáciles. |
+| [40:01](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=2401s) | **Skew-fit: ponderar estados raros para diversificar** | Se introduce la ponderación de la máxima verosimilitud con potencias negativas de la densidad para dar más peso a estados poco visitados, lo que aumenta la entropía de los objetivos. |
+| [46:51](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=2811s) | **Maximizar información mutua entre estado y objetivo** | Se muestra que el procedimiento equivale a maximizar la información mutua entre el estado final y el objetivo, y se ilustra con un robot que aprende a abrir una puerta en distintos ángulos. |
+| [48:26](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=2906s) | **Exploración por emparejamiento de distribuciones de estados** | Se contrasta la motivación intrínseca con el state marginal matching, que minimiza KL entre la distribución de estados de la política y una distribución deseada, con resultados en un cuadrúpedo. |
+| [55:49](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=3349s) | **¿Por qué maximizar la entropía de estados?** | Se discute el argumento de Eysenbach de que maximizar la entropía de estados es óptimo frente al peor objetivo posible, con referencias teóricas a la exploración de máxima entropía. |
+| [58:32](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=3512s) | **Aprendizaje de skills diversas con discriminador** | Se define una skill como un índice latente z que condiciona la política, y se usa un clasificador p(z\|s) para recompensar estados distinguibles, lo que especializa las skills en regiones distintas del espacio de estados. |
+| [1:08:03](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=4083s) | **Resultados con HalfCheetah, Ant y jerarquía** | Se muestran las skills aprendidas en HalfCheetah, Ant y MountainCar, su uso como acciones para una política jerárquica, y se conecta el método con la maximización de información mutua entre z y s. |
+| [1:11:11](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=4271s) | **Meta-learning no supervisado y meta-overfitting** | Se explica que el meta-learning necesita distribuciones de tareas, que diseñarlas a mano es delicado y puede causar meta-overfitting, y se propone generar tareas automáticamente con skills no supervisadas. |
+| [1:16:25](https://www.youtube.com/watch?v=uPhvBxjiFE4&t=4585s) | **Preguntas y discusión final** | Se responde sobre la elección del número de skills, la relación entre curiosidad y mutua información, la clusterización como alternativa, la dificultad de definir priors útiles y la generalización para evitar cubrir todo el espacio. |

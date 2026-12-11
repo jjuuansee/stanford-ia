@@ -1,0 +1,169 @@
+{
+ "resumen": "La clase introduce la clasificación booleana, donde las etiquetas se codifican como ±1 y se usa regularized empirical risk minimization con distintas funciones de pérdida. Se comparan la pérdida ideal de Neyman-Pearson, sus sustitutas convexas (logística, hinge, sigmoid) y los clasificadores que resultan, y se cierra con un caso práctico de predicción de lluvia en Australia.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "clasificación booleana",
+  "embedding de etiquetas en ±1",
+  "regularized empirical risk minimization",
+  "métrica Neyman-Pearson con kappa",
+  "pérdida de Neyman-Pearson",
+  "pérdida logística",
+  "hinge loss",
+  "regularización L2",
+  "support vector machine",
+  "regresión logística",
+  "curva ROC",
+  "predicción de lluvia con regresión logística"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: embedding ±1 y métrica Neyman-Pearson",
+   "detalle": "Se recuerda que las etiquetas booleanas se embeben como ±1, que se usa ERM regularizado y que la métrica Neyman-Pearson con kappa pondera falsos negativos y falsos positivos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Forma de las funciones de pérdida booleanas",
+   "detalle": "Como y solo toma dos valores, la pérdida se reduce a dos funciones de y hat, una para cada clase, que se construyen a partir de una penalidad p y un factor kappa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 68,
+   "fin_s": 408
+  },
+  {
+   "inicio": "06:48",
+   "tema": "Square loss y sus limitaciones",
+   "detalle": "Se analiza la pérdida cuadrática, que es fácil de optimizar por mínimos cuadrados, pero penaliza predicciones correctas con valores de y hat muy grandes en la dirección equivocada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 408,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Pérdida ideal de Neyman-Pearson y su dificultad",
+   "detalle": "La pérdida de Neyman-Pearson iguala la métrica deseada, pero tiene discontinuidades y derivada cero en casi todo punto, lo que impide optimizarla con métodos basados en gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 575,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Por qué usar pérdidas convexas y suaves",
+   "detalle": "Se explica que conviene reemplazar la pérdida de Neyman-Pearson por funciones convexas y diferenciables, porque los problemas convexos se resuelven de forma eficiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 811,
+   "fin_s": 841
+  },
+  {
+   "inicio": "14:01",
+   "tema": "Sigmoid, logística, hinge y Huber-logística",
+   "detalle": "Se presentan la pérdida sigmoid como aproximación suave de Neyman-Pearson, la logística (convexa y diferenciable), la hinge loss y una pérdida propia que combina Huber con logística.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 841,
+   "fin_s": 1108
+  },
+  {
+   "inicio": "18:28",
+   "tema": "Nombres de los clasificadores según pérdida y regularizador",
+   "detalle": "Se definen least squares classifier, regresión logística y support vector machine según la combinación de pérdida y regularizador usada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1108,
+   "fin_s": 1141
+  },
+  {
+   "inicio": "19:01",
+   "tema": "Comparación empírica de pérdidas en un ejemplo de juguete",
+   "detalle": "En un dataset sintético, la pérdida logística y la cuadrática dan tasas de error casi iguales (16% y 15%), y la diferencia solo se decide por validación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1141,
+   "fin_s": 1273
+  },
+  {
+   "inicio": "21:13",
+   "tema": "SVM con datos perfectamente separables y margen",
+   "detalle": "Con clases linealmente separables, el SVM elige el theta de menor norma que mantiene pérdida cero, lo que define un margen cuyo ancho es 1/||theta||; es un caso poco frecuente en la práctica.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1273,
+   "fin_s": 1595
+  },
+  {
+   "inicio": "26:35",
+   "tema": "Dataset de lluvia en Australia y limpieza",
+   "detalle": "Se presenta el dataset diario de 44 estaciones meteorológicas de 2007 a 2017, con unos 142.000 registros, y se eliminan los registros con campos faltantes, quedando unos 112.000.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1595,
+   "fin_s": 1753
+  },
+  {
+   "inicio": "29:13",
+   "tema": "Campos del dataset y tipos de variables",
+   "detalle": "Se describen las variables numéricas de temperatura, viento, humedad y presión medidas a las 9:00 y 15:00, y las categóricas como ubicación, dirección del viento y lluvia del día.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1753,
+   "fin_s": 1849
+  },
+  {
+   "inicio": "30:49",
+   "tema": "Exploración visual de una muestra de datos",
+   "detalle": "Se grafica una muestra aleatoria del 2% comparando temperaturas mínima y máxima, y presión y temperatura de la tarde, coloreando los días con lluvia al día siguiente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1849,
+   "fin_s": 1911
+  },
+  {
+   "inicio": "31:51",
+   "tema": "Embedding de features y dimensión final de x",
+   "detalle": "Las variables numéricas se usan tal cual, la dirección del viento se codifica en one-hot y la lluvia del día como ±1; ubicación y fecha se descartan porque no mejoraban la validación, dando x de 62 dimensiones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1911,
+   "fin_s": 2005
+  },
+  {
+   "inicio": "33:25",
+   "tema": "Entrenamiento logístico con regularización fija",
+   "detalle": "Se entrena un predictor lineal con pérdida logística y regularización L2 con lambda muy chico (10^-5) sobre un split 80/20, porque el error de train y test son casi idénticos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2005,
+   "fin_s": 2071
+  },
+  {
+   "inicio": "34:31",
+   "tema": "Curva ROC y comparación con predictor trivial",
+   "detalle": "El punto de mínima probabilidad de error da alrededor de 16%, mejor que el 22% de un predictor que siempre dice que no llueve, aunque el modelo lineal parece el máximo alcanzable.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2071,
+   "fin_s": 2204
+  },
+  {
+   "inicio": "36:44",
+   "tema": "Parámetros theta y features relevantes",
+   "detalle": "Se interpretan los coeficientes: la diferencia de presión entre las 9:00 y las 15:00 es el predictor más fuerte, en línea con el conocimiento meteorológico de que la caída de presión anticipa tormentas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2204,
+   "fin_s": 2366
+  },
+  {
+   "inicio": "39:26",
+   "tema": "Reentrenamiento con seis features y cierre",
+   "detalle": "Usando solo seis variables el error de test queda en unos 16.5%, casi igual que con todas, y se plantea que modelos más complejos como redes neuronales o feature engineering podrían mejorar el resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2366,
+   "fin_s": 2433
+  },
+  {
+   "inicio": "40:33",
+   "tema": "Adelanto: clasificación multiclase y sus pérdidas",
+   "detalle": "Se anuncia que la siguiente sección tratará clasificación con más de dos clases y las pérdidas apropiadas para ese caso.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2433,
+   "fin_s": 2448
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

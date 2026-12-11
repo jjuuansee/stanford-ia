@@ -1,0 +1,36 @@
+# Self Attention and Non-parametric transformers (NPTs)
+
+**CS25 — Transformers United** · Clase 7 de 50 · 1 h 05 min · [Ver en YouTube](https://www.youtube.com/watch?v=zejXBg-2Vpk)
+
+## Resumen
+
+Aidan repasa la arquitectura del Transformer (self-attention, multi-head attention y decoding autoregresivo con masking) y cuenta la historia de su desarrollo en Google. Después Jannik y Neil presentan las Non-Parametric Transformers (NPTs), que predicen usando interacciones entre todos los datapoints del dataset, con resultados en datos tabulares e imágenes y experimentos que prueban si el modelo realmente usa esas relaciones.
+
+**Temas:** [Transformers y atención](../../temas/transformers-y-atencion.md) · [Teoría del aprendizaje](../../temas/teoria-del-aprendizaje.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** self-attention, multi-head attention, decoding autoregresivo en paralelo (teacher forcing), masking causal, predicción paramétrica vs. no paramétrica, Non-Parametric Transformer (NPT), atención entre datapoints, masking estocástico de features y targets, datos tabulares vs. XGBoost/CatBoost, experimento de corrupción, experimento de lookup semi-sintético, k-NN y deep kernel learning
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=zejXBg-2Vpk) | **Repaso de self-attention y multi-head attention** | Aidan explica la diferencia entre atención source-target y self-attention, y cómo multi-head attention permite que cada cabeza aprenda un patrón distinto dentro de la secuencia. |
+| [02:39](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=159s) | **Decoding autoregresivo en paralelo y masking causal** | Se muestra cómo entrenar alimentando los targets correctos para paralelizar el cálculo, y por qué hace falta una máscara para que la atención no mire al futuro. |
+| [06:55](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=415s) | **Historia del desarrollo del paper Transformer en Google** | Aidan cuenta cómo el proyecto se armó en unos tres meses, con componentes que ya venían activados por defecto en Tensor2Tensor y que resultaron cruciales, como el learning rate warm-up y LayerNorm. |
+| [12:44](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=764s) | **Presentación de NPTs y motivación del enfoque** | Jannik introduce la idea de dejar de pensar solo en predicción paramétrica y de usar el dataset de entrenamiento directamente al predecir, con NPTs como arquitectura general. |
+| [17:26](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=1046s) | **NPTs frente a modelos no paramétricos clásicos** | Se comparan NPTs con métodos como Gaussian processes, k-NN y kernel methods, y se argumenta que NPTs son más versátiles y fáciles de usar. |
+| [19:31](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=1171s) | **Diferencias entre NPTs y meta-learning** | En el Q&A se discute si el problema es meta-learning: la conclusión es que aquí se entrena un solo modelo sobre un dataset fijo, mientras que meta-learning apunta a múltiples tareas o datasets. |
+| [23:45](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=1425s) | **Dataset completo como input y masking de entradas** | Neil describe las tres piezas de NPT: el dataset completo como matriz con una máscara binaria, atención entre datapoints en mini-batches y un objetivo de masking estilo BERT. |
+| [26:52](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=1612s) | **Embeddings por atributo y atención entre datapoints** | Se explica el embedding lineal por atributo con encodings de posición y de tipo de columna, y cómo la atención entre datapoints y entre atributos se alterna en capas apiladas. |
+| [31:04](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=1864s) | **Objetivo de entrenamiento con masking estocástico** | Se detalla la pérdida con masking de features, que funciona como regularizador, y el masking de targets, que permite al modelo aprender lookups usando los targets de otros datapoints. |
+| [33:40](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=2020s) | **Mini-batching, escalabilidad y tamaño de datasets** | Se aclara que para datasets grandes se usa mini-batching como aproximación, que sin él se llega a unos 8.000 puntos, y se discute la eficiencia muestral en datasets chicos. |
+| [36:17](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=2177s) | **Benchmarks tabulares contra XGBoost, CatBoost y LightGBM** | Se presentan los datasets elegidos y los baselines, y se muestra que NPT es el mejor modelo en 4 de los 10 datasets, usando rankings promedio. |
+| [40:33](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=2433s) | **Por qué k-NN rinde peor y deep kernel learning** | Se explica que k-NN falla por necesitar razonamiento sobre las features, y se compara NPT con deep kernel learning, que no aprende las relaciones entre datapoints. |
+| [45:15](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=2715s) | **Test-time y por qué el masking evita hacer trampa** | Se aclara que a test se agregan los datos de prueba al dataset con el mismo masking, y que nunca se hace backprop sobre valores visibles en el input. |
+| [48:51](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=2931s) | **Cómo leer los rankings y las métricas reportadas** | Se aclara que los números de la tabla son rankings relativos entre métodos y no AUROC, accuracy o RMSE promedio; los valores completos están en el apéndice. |
+| [50:24](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=3024s) | **Experimento de corrupción: ¿usa NPT otros datapoints?** | Al permutar cada atributo entre los otros datapoints se rompen las interacciones: en protein el rendimiento cae desde el primer puesto al último, mientras que en algunos datasets no cambia nada. |
+| [53:04](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=3184s) | **Experimento de lookup semi-sintético con filas duplicadas** | Se arma un dataset con copias de cada fila con el target revelado, y se muestra con mapas de atención y correlación de Pearson que NPT aprende a copiar el target de la fila duplicada. |
+| [57:15](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=3435s) | **Intervenciones en test y el desafío del +1** | Se modifican los targets duplicados en test y el modelo ajusta sus predicciones con alta correlación; luego se suma +1 para mostrar que NPT aprende a restar 1, algo que k-NN no puede hacer. |
+| [1:00:23](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=3623s) | **Conclusiones y trabajo futuro de NPTs** | Neil resume que NPTs usan atención sobre todo el dataset con buenos resultados en tabular e imágenes, y que el trabajo futuro incluye escalar sin mini-batching y aplicar few-shot, domain adaptation y semi-supervised learning. |
+| [1:01:55](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=3715s) | **Relación con GNNs y extensión a lenguaje** | Se compara NPT con graph neural networks tratando cada datapoint como nodo de un grafo completo con relaciones aprendidas, y se discute si el enfoque sirve para lenguaje, ya que tabular generaliza datos categóricos. |
+| [1:04:31](https://www.youtube.com/watch?v=zejXBg-2Vpk&t=3871s) | **Datasets chicos vs. grandes y memorización en GPT** | En el cierre se plantea que los datasets grandes obligan a intercambiar cómputo de búsqueda por almacenamiento, y se pregunta si los parámetros de un modelo como GPT se usan para memorizar datos. |

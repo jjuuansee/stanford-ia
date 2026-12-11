@@ -1,0 +1,161 @@
+{
+ "resumen": "Rex Ying presenta una clase sobre explainability (XAI) para redes neuronales de grafos (GNNs), dentro del tema más amplio de trustworthy graph learning. Explica el método post-hoc GNNExplainer, basado en máscaras optimizadas con información mutua, y cómo evaluar explicaciones cuando no hay ground truth, con métricas de fidelidad, estabilidad y complejidad.",
+ "temas": [
+  "Grafos y GNNs",
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "explainability (XAI)",
+  "post-hoc vs ante-hoc",
+  "GNNExplainer",
+  "mutual information",
+  "máscaras continuas sobre aristas y features",
+  "fidelity+ y fidelity-",
+  "sufficiency y necessity",
+  "estabilidad de la explicación",
+  "saliency y gradientes",
+  "atención como explicación",
+  "PGExplainer",
+  "explicaciones counterfactual y model-level"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de Rex Ying y contexto del curso",
+   "detalle": "Leskovec presenta al ponente y ubica sus trabajos previos (GraphSAGE, sistemas de recomendación, generación de grafos) dentro del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Trustworthy graph learning y mapa de la charla",
+   "detalle": "Se plantea el panorama de trustworthy AI (robustez, explainability, fairness, privacidad) y el desafío específico de la topología en grafos, junto con el plan de la charla.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 99,
+   "fin_s": 324
+  },
+  {
+   "inicio": "05:24",
+   "tema": "Qué es XAI y el problema de la caja negra",
+   "detalle": "Se define explainability como la necesidad de entender qué partes del input determinan una predicción, y por qué eso genera confianza en los usuarios.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 324,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Modelos clásicos explicables como punto de partida",
+   "detalle": "Se repasan linear regression, dimension reduction con fronteras de decisión y decision trees como modelos que ya son interpretables, para intentar trasladar esas ideas a deep learning.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 447,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Principio común de explicación en CV, NLP y grafos",
+   "detalle": "Se muestra con ejemplos de saliency en imágenes y análisis de sentimiento que siempre se busca un subconjunto del input que explique la predicción, y que en grafos hay que sumar la estructura.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 800,
+   "fin_s": 957
+  },
+  {
+   "inicio": "15:57",
+   "tema": "Por qué explicar: fenómeno científico vs modelo",
+   "detalle": "Se distingue entre explicar el fenómeno real (toxicidad de moléculas) y explicar por qué el modelo predice algo (aprobación de préstamos, fairness, transferencia y causalidad).",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 957,
+   "fin_s": 1303
+  },
+  {
+   "inicio": "21:43",
+   "tema": "Settings: instancia vs modelo, post-hoc vs ante-hoc",
+   "detalle": "Se describen las formulaciones de explicación por instancia o por modelo, intrínseca o post-hoc, y agnóstica o específica al modelo, con una pregunta del público sobre explicar el explainer.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1303,
+   "fin_s": 1645
+  },
+  {
+   "inicio": "27:25",
+   "tema": "GNNExplainer: formulación post-hoc y objetivos",
+   "detalle": "Se presentan ejemplos de fraude, recomendación y clasificación de moléculas, y se fijan los objetivos: explicar cualquier red de message passing, con estructura y features.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1645,
+   "fin_s": 1930
+  },
+  {
+   "inicio": "32:10",
+   "tema": "Objetivo de información mutua para explicar predicciones",
+   "detalle": "Se define la explicación como un subgrafo y un subconjunto de features que maximizan la información mutua con la predicción, y se simplifica a minimizar la entropía condicional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1930,
+   "fin_s": 2716
+  },
+  {
+   "inicio": "45:16",
+   "tema": "Máscaras continuas, baseline y regularización de tamaño",
+   "detalle": "Se relaja la búsqueda discreta con máscaras sigmoideas optimizadas por gradiente, se trata el caso de features con baseline y se agregan regularizadores para que la explicación sea concisa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2716,
+   "fin_s": 3194
+  },
+  {
+   "inicio": "53:14",
+   "tema": "Explicación por instancia y aplicación a node, link y graph",
+   "detalle": "Se aclara que la máscara es específica de cada instancia, se menciona PGExplainer como alternativa con red profunda, y se adapta el método a tareas de nodo, enlace y clasificación de grafos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3194,
+   "fin_s": 3386
+  },
+  {
+   "inicio": "56:26",
+   "tema": "Baselines: gradientes y atención",
+   "detalle": "Se comparan saliency basado en gradientes respecto del input y explicaciones por atención de GAT y transformers, señalando sus limitaciones como explicaciones desconectadas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3386,
+   "fin_s": 3511
+  },
+  {
+   "inicio": "58:31",
+   "tema": "Evaluación con ground truth en datos sintéticos",
+   "detalle": "Se usan datasets sintéticos con motifs conocidos (house, ciclos, grids) para medir si el método recupera la estructura correcta, y se observa que coincide con el ground truth.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3511,
+   "fin_s": 3698
+  },
+  {
+   "inicio": "1:01:38",
+   "tema": "Evaluación sin ground truth: fidelidad, estabilidad y complejidad",
+   "detalle": "Se proponen las métricas fidelity+ y fidelity- para necesidad y suficiencia, se suman estabilidad y concisión, y se combinan en una media armónica con pesos ajustables.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3698,
+   "fin_s": 4264
+  },
+  {
+   "inicio": "1:11:04",
+   "tema": "Resultados comparativos y dependencia del dataset",
+   "detalle": "Se muestran los trade-offs entre métodos en datasets de moléculas y de e-commerce, donde los rankings cambian según la tarea y los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4264,
+   "fin_s": 4391
+  },
+  {
+   "inicio": "1:13:11",
+   "tema": "Direcciones abiertas: counterfactual y model-level",
+   "detalle": "Se presentan explicaciones counterfactual para entender fronteras entre clases y explicaciones a nivel de modelo como áreas de investigación activa con pocos métodos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4391,
+   "fin_s": 4580
+  },
+  {
+   "inicio": "1:16:20",
+   "tema": "Conclusión y preguntas del público",
+   "detalle": "Se resumen los vínculos de explainability con robustez y fairness, y se discuten retos abiertos como la integración de feedback de expertos de dominio y la explicación de grafos dinámicos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4580,
+   "fin_s": 4886
+  }
+ ],
+ "modelo": "haiku"
+}

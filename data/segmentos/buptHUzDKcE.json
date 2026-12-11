@@ -1,0 +1,185 @@
+{
+ "resumen": "La clase introduce la aproximación de funciones de valor (value function approximation) en aprendizaje por refuerzo, para reemplazar las tablas por funciones paramétricas que generalizan a espacios de estados enormes. Repasa gradient descent y SGD para evaluación de políticas con aproximación lineal, compara Monte Carlo y TD learning, y muestra con el ejemplo de Baird por qué combinar función de valor, bootstrapping y aprendizaje off-policy puede volver inestable el entrenamiento.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Value function approximation",
+  "Aproximación lineal de la función de valor",
+  "Trade-off entre capacidad de representación y datos",
+  "Gradient descent y SGD",
+  "Monte Carlo con aproximación de funciones",
+  "TD learning con bootstrapping",
+  "Distribución estacionaria y MSVE",
+  "Ejemplo de Baird",
+  "Aliasing de estados y propiedad de Markov",
+  "Deadly triad",
+  "Contracción vs. expansión del operador de Bellman",
+  "Aprendizaje off-policy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística de la clase y tareas",
+   "detalle": "Se anuncian la entrega del homework 1, el lanzamiento del homework 2 y el tutorial de TensorFlow, junto con los prerrequisitos de deep learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Por qué usar funciones en lugar de tablas",
+   "detalle": "Se explica que en problemas con espacios enormes, como los pixeles de Atari, no alcanza con tablas y hace falta generalizar desde la experiencia previa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 66,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Representación paramétrica y trade-off de capacidad",
+   "detalle": "Se presenta la función de valor parametrizada por un vector w y el compromiso entre expresividad, memoria, cómputo y cantidad de datos necesarios.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 193,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Elección del aproximador y interpretabilidad",
+   "detalle": "Se comparan redes neuronales, árboles de decisión y otros aproximadores, y se justifica enfocarse en funciones diferenciables y en la aproximación lineal.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 511,
+   "fin_s": 671
+  },
+  {
+   "inicio": "11:11",
+   "tema": "Repaso de gradient descent y SGD",
+   "detalle": "Se repasa el descenso por gradiente para minimizar una función objetivo diferenciable y su versión estocástica muestreando un punto a la vez.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 671,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Evaluación de políticas con oráculo y SGD",
+   "detalle": "Se plantea ajustar la función de valor a pares estado-valor verdadero minimizando el error cuadrático medio, mostrando que el SGD converge al gradiente completo en esperanza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 828,
+   "fin_s": 1119
+  },
+  {
+   "inicio": "18:39",
+   "tema": "Features de estado y aliasing parcial",
+   "detalle": "Con el ejemplo del robot y el laser range finder se muestra cómo la elección de features puede generar aliasing y romper la propiedad de Markov.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1119,
+   "fin_s": 1409
+  },
+  {
+   "inicio": "23:29",
+   "tema": "Aproximación lineal del valor y su gradiente",
+   "detalle": "Se define la función de valor como producto punto entre w y las features, y se deriva la regla de actualización como error de predicción ponderado por las features.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1409,
+   "fin_s": 1760
+  },
+  {
+   "inicio": "29:20",
+   "tema": "Monte Carlo con aproximación lineal",
+   "detalle": "Se reemplaza el valor verdadero por el retorno Monte Carlo como estimador insesgado y se describe el algoritmo de evaluación por episodios con first visit.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1760,
+   "fin_s": 2173
+  },
+  {
+   "inicio": "36:13",
+   "tema": "Ejemplo de Baird y su motivación",
+   "detalle": "Se introduce el MDP de Baird con siete estados y features sobrepuestas como caso que ilustra los desafíos de combinar aproximación y control.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2173,
+   "fin_s": 2652
+  },
+  {
+   "inicio": "44:12",
+   "tema": "Distribución estacionaria y error MSVE",
+   "detalle": "Se define la distribución estacionaria de la cadena de Markov inducida por la política y se usa como ponderación del error cuadrático medio de valor.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2652,
+   "fin_s": 3002
+  },
+  {
+   "inicio": "50:02",
+   "tema": "Convergencia de MC lineal y batch Monte Carlo",
+   "detalle": "Se enuncia que Monte Carlo lineal converge al mínimo MSVE posible y se presenta la versión por lotes, que se resuelve analíticamente como regresión lineal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3002,
+   "fin_s": 3224
+  },
+  {
+   "inicio": "53:44",
+   "tema": "TD learning con aproximación lineal",
+   "detalle": "Se introduce TD(0) combinando bootstrapping y muestreo, con el target de recompensa más el valor estimado del siguiente estado, y su regla de actualización lineal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3224,
+   "fin_s": 3632
+  },
+  {
+   "inicio": "60:32",
+   "tema": "Comparación de MC y TD en el ejemplo de Baird",
+   "detalle": "Se calcula a mano la actualización de pesos en el ejemplo de Baird y se observa que TD cambia los pesos menos que Monte Carlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3632,
+   "fin_s": 3857
+  },
+  {
+   "inicio": "64:17",
+   "tema": "Error MSVE con representación tabular y factor 1/(1-γ)",
+   "detalle": "Se discute que con representación tabular ambos métodos convergen al valor correcto y que TD queda dentro de un factor 1/(1-γ) del mínimo error.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3857,
+   "fin_s": 4202
+  },
+  {
+   "inicio": "70:02",
+   "tema": "Control con aproximación y deadly triad",
+   "detalle": "Se extienden SARSA y Q-learning a funciones Q lineales sobre features de estado-acción y se advierte que la combinación de aproximación, bootstrapping y off-policy puede fallar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4202,
+   "fin_s": 4424
+  },
+  {
+   "inicio": "73:44",
+   "tema": "Operador de Bellman como contracción o expansión",
+   "detalle": "Se explica que el backup de Bellman es una contracción, pero que la proyección sobre el espacio de funciones representables puede volverlo una expansión.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4424,
+   "fin_s": 4584
+  },
+  {
+   "inicio": "76:24",
+   "tema": "Divergencia off-policy en el ejemplo de Baird",
+   "detalle": "Se muestra que descartar datos inconsistentes con la política objetivo produce una distribución de estados distinta y los pesos pueden divergir.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4584,
+   "fin_s": 4774
+  },
+  {
+   "inicio": "79:34",
+   "tema": "Resumen de convergencia: tabular, lineal y no lineal",
+   "detalle": "Se resume que el caso tabular converge, el lineal puede oscilar o divergir en off-policy y el no lineal tiene pocas garantías, aunque hay trabajos recientes.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4774,
+   "fin_s": 4866
+  },
+  {
+   "inicio": "81:06",
+   "tema": "Proyección del error y cierre con homework 2",
+   "detalle": "Con la figura de Sutton y Barto se muestra la proyección de los backups sobre el plano de funciones lineales y se cierra indicando qué implementar en el homework 2.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4866,
+   "fin_s": 4947
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

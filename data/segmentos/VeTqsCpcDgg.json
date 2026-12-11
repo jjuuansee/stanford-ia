@@ -1,0 +1,211 @@
+{
+ "resumen": "Amin Vahdat, responsable de la infraestructura interna de Google, habla sobre cómo se mide el valor que entrega la infraestructura de IA, no solo la cantidad de gigawatts. Explica los problemas de confiabilidad, balance de sistema, compras y energía, y cómo las TPUs y las redes ópticas intentan resolverlos. La charla también incluye preguntas del público sobre carrera, competencia, sociedad y el impacto de los datacenters en las comunidades.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "IA y sociedad, ética y economía",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "gigawatt de capacidad",
+  "MFU (model FLOPs utilization)",
+  "goodput",
+  "confiabilidad 99.9% vs 99.999%",
+  "redundancia 2N de energía",
+  "entrenamiento síncrono y all-reduce",
+  "system balance",
+  "ley de Amdahl",
+  "lead time de infraestructura",
+  "TPUs especializadas (8i y 8T)",
+  "optical circuit switches y topología torus",
+  "demand response",
+  "PUE (power usage efficiency)",
+  "bitter lesson"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de Amin Vahdat y contexto del curso",
+   "detalle": "El moderador presenta a Amin Vahdat como responsable de la infraestructura interna de Google y destaca la importancia de su aporte para las TPUs que hacen posible Gemini.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Escala de cómputo de Google y costo por gigawatt",
+   "detalle": "Se discute cuánta capacidad tiene Google, que el costo de un gigawatt ronda los 40 000 millones de dólares y que la utilización de clusters de otras empresas es baja.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 136,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Valor entregado por dólar y métricas de negocio",
+   "detalle": "Vahdat sostiene que la métrica útil no es cuántos gigawatts se tienen sino cuánto valor se entrega por dólar, y propone medir inteligencia por dólar o usuarios activos diarios por gigawatt.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 229,
+   "fin_s": 599
+  },
+  {
+   "inicio": "09:59",
+   "tema": "Confiabilidad y sobreaprovisionamiento eléctrico",
+   "detalle": "Se explica que pasar de 99.9% a 99.999% de disponibilidad es muy costoso, porque exige redundancia 2N que deja la mitad de la energía sin usar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 599,
+   "fin_s": 722
+  },
+  {
+   "inicio": "12:02",
+   "tema": "Clientes que priorizan acceso sobre confiabilidad",
+   "detalle": "Los laboratorios de frontera aceptan días de caída al año a cambio de más capacidad, porque el entrenamiento es sincrónico y la falla de un nodo detiene todo el cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 722,
+   "fin_s": 845
+  },
+  {
+   "inicio": "14:05",
+   "tema": "System balance, ley de Amdahl y utilización de MFU",
+   "detalle": "Vahdat explica que escalar flops es fácil pero el balance con memoria, almacenamiento y red es lo difícil, y que la baja MFU viene de esa falta de equilibrio.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 845,
+   "fin_s": 1190
+  },
+  {
+   "inicio": "19:50",
+   "tema": "Compras, lead time y permisos de energía",
+   "detalle": "Se describe que un gigawatt nuevo tarda entre dos y tres años en concretarse por terrenos, permisos, contratos con utilities y compra de chips.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1190,
+   "fin_s": 1466
+  },
+  {
+   "inicio": "24:26",
+   "tema": "Red eléctrica y capacidad varada de 100 MW",
+   "detalle": "Se analiza por qué la red no alcanza para demanda de gran escala y cómo los sitios chicos de 100 MW quedan sin usar, con el cambio de demanda hacia serving.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1466,
+   "fin_s": 1528
+  },
+  {
+   "inicio": "25:28",
+   "tema": "Consejos a estudiantes y preguntas de la clase",
+   "detalle": "Vahdat recomienda elegir el problema que más apasiona, porque predecir el futuro es muy difícil, y comenta la calidad de las preguntas del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1528,
+   "fin_s": 1684
+  },
+  {
+   "inicio": "28:04",
+   "tema": "Historia del TPU v2 y la decisión contra Ethernet",
+   "detalle": "Vahdat cuenta cómo el equipo debatió usar Ethernet o una memoria compartida distribuida para el supercomputador, y reconoce que se equivocó y aprendió de eso.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1684,
+   "fin_s": 1807
+  },
+  {
+   "inicio": "30:07",
+   "tema": "Code red de ChatGPT y reorganización en Google",
+   "detalle": "Se habla de la reorganización que unió Brain y DeepMind y de cómo cambió la cultura de la empresa después de la aparición de ChatGPT.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1807,
+   "fin_s": 1900
+  },
+  {
+   "inicio": "31:40",
+   "tema": "Optical circuit switches y topología torus",
+   "detalle": "Se explica que las redes ópticas con espejos reprogramables permiten reemplazar racks que fallan y crear topologías torus, con un uso complementario de switches eléctricos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1900,
+   "fin_s": 2270
+  },
+  {
+   "inicio": "37:50",
+   "tema": "Depreciación de hardware y planificación bajo incertidumbre",
+   "detalle": "Google deprecia su hardware en 6 años y replanifica cada día la capacidad, porque los pedidos de chips deben hacerse con mucha anticipación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2270,
+   "fin_s": 2424
+  },
+  {
+   "inicio": "40:24",
+   "tema": "Robótica: latencia, seguridad y escalado",
+   "detalle": "Vahdat sostiene que en robótica la latencia y la seguridad pesan más que el cómputo masivo remoto, y usa Waymo como ejemplo de robótica avanzada.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2424,
+   "fin_s": 2517
+  },
+  {
+   "inicio": "41:57",
+   "tema": "Demanda de inferencia y trayectoria personal de Amin",
+   "detalle": "Se comenta el explosivo crecimiento de los coding agents y los acuerdos de cómputo, y Vahdat cuenta cómo pasó de profesor a Google.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2517,
+   "fin_s": 2763
+  },
+  {
+   "inicio": "46:03",
+   "tema": "TPUs vs GPUs y especialización de hardware",
+   "detalle": "Se presentan las TPUs 8i para inferencia y 8T para entrenamiento, y se argumenta que la especialización es necesaria porque las CPUs ya no mejoran tan rápido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2763,
+   "fin_s": 2981
+  },
+  {
+   "inicio": "49:41",
+   "tema": "Supply chain, TSMC y mentalidad de suma cero",
+   "detalle": "Vahdat explica que los proveedores necesitan diversificar clientes y que el enfoque de ganadores y perdedores limita el análisis del ecosistema.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2981,
+   "fin_s": 3196
+  },
+  {
+   "inicio": "53:16",
+   "tema": "Responsabilidad social y riesgos de la transición",
+   "detalle": "Se plantea que los tecnólogos deben construir salvaguardas y pensar cómo la IA transforma el trabajo, el aprendizaje y la vida cotidiana.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3196,
+   "fin_s": 3291
+  },
+  {
+   "inicio": "54:51",
+   "tema": "Cuellos de botella reales y energía como límite",
+   "detalle": "Vahdat sostiene que el cuello de botella cambia día a día, pero que la energía abundante y asequible es el mayor desafío de innovación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3291,
+   "fin_s": 3447
+  },
+  {
+   "inicio": "57:27",
+   "tema": "Solar, eólica, baterías y datacenters en el espacio",
+   "detalle": "Se comparan las energías probadas con propuestas de datacenters orbitales, que son prometedoras pero tienen riesgos y horizontes de 5 a 10 años.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3447,
+   "fin_s": 3540
+  },
+  {
+   "inicio": "59:00",
+   "tema": "Bitter lesson y el cómputo como cuello de botella",
+   "detalle": "Vahdat cita a Rich Sutton y argumenta que, incluso con mejoras algorítmicas como los transformers, el cómputo seguirá limitando el escalado en los próximos años.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3540,
+   "fin_s": 3603
+  },
+  {
+   "inicio": "1:00:03",
+   "tema": "Equidad, agua, PUE y demand response con la comunidad",
+   "detalle": "Se explica que los datacenters deben aportar a la comunidad local, con decisiones sobre agua y energía y un programa de demand response con la red eléctrica.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3603,
+   "fin_s": 3789
+  },
+  {
+   "inicio": "1:03:09",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "Vahdat resume que el objetivo es una escala óptima y eficiente que sea un activo para la comunidad, y el moderador agradece la charla.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3789,
+   "fin_s": 3863
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,200 @@
+{
+ "resumen": "Clase de cierre del curso CS224U de Stanford que trata sobre cómo escribir y presentar un paper de NLP, desde la estructura del texto y el proceso de revisión en conferencias hasta el armado de slides y el video final. Luego, dos mini-clases invitadas cubren data augmentation para texto (EDA y back translation) y probing, una técnica para entender qué información codifican los embeddings de modelos black-box.",
+ "temas": [
+  "Logística del curso",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Authorship statement",
+  "Estructura convencional de un paper de NLP",
+  "Narrativa del paper: problema, enfoque, evaluación y limitaciones",
+  "Rational reconstruction (Stuart Shieber)",
+  "Proceso de revisión: keywords, bids y scores",
+  "Abstract como anuncio del paper",
+  "Slides minimalistas vs. maximalistas",
+  "Data augmentation con EDA y back translation",
+  "Probing de embeddings",
+  "Sentence embeddings vs. contextual word embeddings",
+  "Capas de ELMo: sintaxis y semántica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: authorship statement y agenda de la clase",
+   "detalle": "Se explica que el paper final debe incluir una declaración de autoría que refleje las contribuciones de cada integrante, y se responden preguntas sobre proyectos individuales y la última sesión regular.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Por qué comunicar bien el trabajo científico",
+   "detalle": "Se argumenta que el trabajo valioso no se sostiene solo, usando el caso de Gell-Mann y Zweig para mostrar el peso del marketing y la comunicación de las ideas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 290,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "Impacto del trabajo y proyección profesional",
+   "detalle": "Se plantea que los proyectos del curso pueden tener impacto en la comunidad y que presentar investigación es clave para carreras académicas e industriales, incluidas las charlas de entrevista.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 551,
+   "fin_s": 736
+  },
+  {
+   "inicio": "12:16",
+   "tema": "Convenciones de estructura de un paper de NLP",
+   "detalle": "Se describe el esquema típico de un paper de conferencias como ACL o EMNLP y se explica por qué seguir estas convenciones facilita la lectura.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 736,
+   "fin_s": 927
+  },
+  {
+   "inicio": "15:27",
+   "tema": "Narrativa del paper: problema, enfoque y evaluación",
+   "detalle": "Se detallan los elementos que debe tener el arco narrativo, desde la motivación y el trabajo previo hasta los resultados, su significado, las limitaciones y el trabajo futuro.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 927,
+   "fin_s": 1125
+  },
+  {
+   "inicio": "18:45",
+   "tema": "Estilos de escritura: continental, histórico y rational reconstruction",
+   "detalle": "Se comparan tres formas de contar la investigación y se recomienda la rational reconstruction, que presenta el enfoque como una consecuencia lógica del problema, junto con algunos consejos sobre matemática en papers.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1125,
+   "fin_s": 1475
+  },
+  {
+   "inicio": "24:35",
+   "tema": "Proceso de envío y asignación de revisores",
+   "detalle": "Se explica cómo funcionan los keywords, las áreas, los bids de los revisores y el período de respuesta de los autores en una conferencia de NLP.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1475,
+   "fin_s": 1926
+  },
+  {
+   "inicio": "32:06",
+   "tema": "Criterios de evaluación y recomendación global",
+   "detalle": "Se repasan los criterios de score usados en ACL (appropriateness, clarity, replicability, originality, soundness, comparaciones, thoroughness, impacto y recomendación general).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1926,
+   "fin_s": 2183
+  },
+  {
+   "inicio": "36:23",
+   "tema": "Formatos oral, poster, best paper y reproducibilidad",
+   "detalle": "Se diferencian las presentaciones orales y en poster, la nominación a best paper y se destaca que publicar el código en GitHub es lo más importante para la reproducibilidad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2183,
+   "fin_s": 2350
+  },
+  {
+   "inicio": "39:10",
+   "tema": "Conferencias de NLP y cómo escribir el abstract",
+   "detalle": "Se mencionan las principales conferencias del área y se explica que el abstract de unas 100 palabras debe resumir problema, contribución y resultado más importante.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2350,
+   "fin_s": 2516
+  },
+  {
+   "inicio": "41:56",
+   "tema": "Consejos para dar charlas: ser abogado, no acusado",
+   "detalle": "Se recomienda no tomarse personalmente las críticas, presentar el trabajo con honestidad sobre sus limitaciones y tratar las preguntas como oportunidades.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2516,
+   "fin_s": 2641
+  },
+  {
+   "inicio": "44:01",
+   "tema": "Slides: estilo minimalista frente a maximalista",
+   "detalle": "Se comparan los slides con pocas palabras, que son más dinámicos en vivo, con los slides llenos de texto, que se entienden mejor fuera de la presentación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2641,
+   "fin_s": 2771
+  },
+  {
+   "inicio": "46:11",
+   "tema": "Preparación técnica y manejo de la sesión de preguntas",
+   "detalle": "Se aconseja probar el equipo antes de hablar, cuidar lo que aparece en pantalla y ver las preguntas como señal de interés, admitiendo cuando no se sabe la respuesta.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2771,
+   "fin_s": 2902
+  },
+  {
+   "inicio": "48:22",
+   "tema": "Formato del video final y estrategias de lectura",
+   "detalle": "Se explica que el video debe durar cuatro minutos, mostrar los slides con audio y subirse a YouTube, y se responde cómo leer papers densos en varias sesiones.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2902,
+   "fin_s": 3065
+  },
+  {
+   "inicio": "51:05",
+   "tema": "Data augmentation en NLP: motivación y experimento base",
+   "detalle": "Se presenta la idea de generar más ejemplos de entrenamiento a partir de los existentes y se muestra que, con 1.000 ejemplos, un logistic regression sobre reseñas de IMDB llega a unos 79% de accuracy.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3065,
+   "fin_s": 3165
+  },
+  {
+   "inicio": "52:45",
+   "tema": "EDA: cuatro operaciones simples de augmentation",
+   "detalle": "Se explican synonym replacement, random insertion, random swap y random deletion con ejemplos sobre una oración, y se reporta una mejora de alrededor de 1,2% de accuracy.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3165,
+   "fin_s": 3392
+  },
+  {
+   "inicio": "56:32",
+   "tema": "Back translation y combinación con EDA",
+   "detalle": "Se traduce el texto a otro idioma y de vuelta al inglés para obtener parafrasis con ruido, y se reporta que combinar EDA y back translation sube el accuracy a cerca de 81%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3392,
+   "fin_s": 3612
+  },
+  {
+   "inicio": "1:00:12",
+   "tema": "Probing: introspección de modelos black-box",
+   "detalle": "Se define el probing como una clasificación sobre propiedades lingüísticas simples, usando probes superficiales para entender qué codifican embeddings contextualizados y sentence embeddings.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3612,
+   "fin_s": 3810
+  },
+  {
+   "inicio": "1:03:30",
+   "tema": "Probes para sentence embeddings",
+   "detalle": "Se describen probes de información superficial, de contenido de palabras, sintáctica (bigram shift) y semántica (tiempo verbal y Semantic Odd Man Out).",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3810,
+   "fin_s": 3968
+  },
+  {
+   "inicio": "1:06:08",
+   "tema": "Probes para contextual word embeddings",
+   "detalle": "Se listan tareas a nivel de token como POS tagging, NER, dependencias, constituyentes, semántica y dependencias de largo alcance, para ver qué información capturan BERT y similares.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3968,
+   "fin_s": 4100
+  },
+  {
+   "inicio": "1:08:20",
+   "tema": "Capas de los modelos y qué información codifican",
+   "detalle": "Se plantea que las capas bajas de modelos como ELMo tienden a codificar más sintaxis y las altas más semántica, y que conviene usar un promedio ponderado de capas en tareas downstream.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4100,
+   "fin_s": 4292
+  },
+  {
+   "inicio": "1:11:32",
+   "tema": "Preguntas sobre probing, GloVe y random init",
+   "detalle": "En la sesión de preguntas se discute que los encoders con pesos aleatorios funcionan como baseline sorprendentemente fuerte, que GloVe codifica sobre todo frecuencia y que ELMo se destaca en sintaxis más que en semántica.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4292,
+   "fin_s": 4512
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

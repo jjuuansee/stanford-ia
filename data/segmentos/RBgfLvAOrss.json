@@ -1,0 +1,165 @@
+{
+ "resumen": "La charla hace un recorrido histórico por la IA y el machine learning, desde Turing hasta AlphaGo, y explica desde la intuición matemática cómo funcionan el perceptrón, la clasificación, el gradiente descendente y la backpropagation. Luego muestra cómo el deep learning transformó el reconocimiento de voz (DNN, GPUs, datos masivos) y cierra con aplicaciones reales como Siri, la detección de \"hey Siri\" y la síntesis de voz.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "perceptrón",
+  "función sigmoide",
+  "KL divergence / cross-entropy",
+  "gradient descent y SGD",
+  "mini-batch",
+  "backpropagation",
+  "softmax",
+  "modelo acústico vs. modelo de lenguaje",
+  "HMM y GMM",
+  "n-gramas y smoothing",
+  "DNN para reconocimiento de voz",
+  "pre-training no supervisado",
+  "MFCC y filterbanks",
+  "mixture density networks",
+  "detección de wake word en el dispositivo",
+  "síntesis concatenativa y unit selection"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Historia de la IA y expectativas cambiantes",
+   "detalle": "Se repasan hitos desde Turing y Dartmouth hasta Eugene Goostman, AlphaGo y los ciclos de entusiasmo y de invierno de la IA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Definición de machine learning y ejemplos",
+   "detalle": "Se definen ML según Samuel y Mitchell (tarea, métrica, experiencia) y se dan ejemplos como detección de spam y reconocimiento de escritura.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 570,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Clasificación binaria, separabilidad lineal y features",
+   "detalle": "Con el ejemplo del tumor benigno o maligno se muestra por qué un clasificador lineal no alcanza y cómo agregar features ayuda.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 759,
+   "fin_s": 884
+  },
+  {
+   "inicio": "14:44",
+   "tema": "Perceptrón y derivación desde probabilidad",
+   "detalle": "Se presenta el perceptrón de Rosenblatt y se deriva la regla de actualización desde un modelo log-lineal con sigmoide.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 884,
+   "fin_s": 1163
+  },
+  {
+   "inicio": "19:23",
+   "tema": "KL divergence, gradiente descendente y softmax",
+   "detalle": "Se deriva el gradiente de la cross-entropy, que resulta ser la diferencia entre predicción y target, y se extiende al caso multiclase con softmax.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1163,
+   "fin_s": 1448
+  },
+  {
+   "inicio": "24:08",
+   "tema": "Perceptrón multicapa, backpropagation y mini-batches",
+   "detalle": "Se explica cómo apilar capas permite fronteras no lineales, cómo la regla de la cadena propaga los errores y por qué el SGD usa mini-batches.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1448,
+   "fin_s": 1790
+  },
+  {
+   "inicio": "29:50",
+   "tema": "Modelo estadístico del reconocimiento de voz",
+   "detalle": "Se plantea el reconocimiento como maximizar P(W|A) con Bayes, separando modelo acústico y modelo de lenguaje, con n-gramas, smoothing, HMM y GMM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1790,
+   "fin_s": 2234
+  },
+  {
+   "inicio": "37:14",
+   "tema": "Benchmarks de DARPA y el invierno de las redes",
+   "detalle": "Se muestra cómo los datasets y las competencias de DARPA impulsaron el progreso y por qué las redes neuronales quedaron rezagadas en los 90 y 2000.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2234,
+   "fin_s": 2457
+  },
+  {
+   "inicio": "40:57",
+   "tema": "Preentrenamiento de Hinton y primeros DNN para habla",
+   "detalle": "Se describe el autoencoder con preentrenamiento no supervisado de 2006 y los primeros experimentos de deep neural networks para reconocimiento de voz, con una reducción de error de alrededor del 30%.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2457,
+   "fin_s": 2678
+  },
+  {
+   "inicio": "44:38",
+   "tema": "Arquitectura DNN, GPUs y volumen de datos",
+   "detalle": "Se detalla la entrada de ventanas de espectrograma, la salida de 8000 estados y el rol de las GPUs y de las 1000 horas de datos en el resurgimiento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2678,
+   "fin_s": 2995
+  },
+  {
+   "inicio": "49:55",
+   "tema": "Features de audio: filterbanks y MFCC",
+   "detalle": "Se explica cómo se calculan los filterbanks, la DCT y los MFCC, y por qué las DNN ya no necesitan la decorrelación que exigían los GMM.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2995,
+   "fin_s": 3090
+  },
+  {
+   "inicio": "51:30",
+   "tema": "Visualización de CNNs en imágenes y mejoras recientes",
+   "detalle": "Se muestran las features que aprenden las capas de una red de imágenes (bordes, partes, rostros) y luego se pasa a las mejoras del reconocimiento de voz de los últimos años.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3090,
+   "fin_s": 3152
+  },
+  {
+   "inicio": "52:32",
+   "tema": "Mejoras recientes: MMI, regularización y otras arquitecturas",
+   "detalle": "Se comentan el entrenamiento a nivel de secuencia (MMI), batch normalization, entrenamiento distribuido, CNN, CTC y LSTM, y el valor de tener más datos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3152,
+   "fin_s": 3412
+  },
+  {
+   "inicio": "56:52",
+   "tema": "Aplicaciones en productos y arquitectura de Siri",
+   "detalle": "Se listan usos cotidianos como reconocimiento de escenas, modo retrato y dictado, y se describe la arquitectura de Siri con ASR, NLU y diálogo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3412,
+   "fin_s": 3700
+  },
+  {
+   "inicio": "1:01:40",
+   "tema": "Detección de \"hey Siri\" en el dispositivo",
+   "detalle": "Se explica el detector de wake word en dos etapas, con un procesador always-on y una DNN chica, para cuidar la batería en el reloj y el teléfono.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3700,
+   "fin_s": 3931
+  },
+  {
+   "inicio": "1:05:31",
+   "tema": "Síntesis de voz: unit selection y redes neuronales",
+   "detalle": "Se recorre la síntesis paramétrica y concatenativa, y cómo las mixture density networks y las varianzas y deltas mejoran la costura entre unidades.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3931,
+   "fin_s": 4315
+  },
+  {
+   "inicio": "1:11:55",
+   "tema": "Evaluación de la nueva voz y cierre",
+   "detalle": "Se comparan audios de la voz nueva con la anterior en iOS 9 y 10, se muestra una variante más expresiva y termina la charla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4315,
+   "fin_s": 4384
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

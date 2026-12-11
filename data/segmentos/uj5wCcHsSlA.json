@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase formaliza los problemas de satisfacción de restricciones (CSP) y los factor graphs, usando un ejemplo de votación de tres personas y el coloreo de mapas de Australia. Define variables, dominios, factores, scope, aridad y el peso de una asignación, y explica que el objetivo es encontrar la asignación de peso máximo. Cierra con una comparación de familias de CSP como SAT y la programación lineal.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "factor graph",
+  "variables y dominios",
+  "factores no negativos",
+  "scope de un factor",
+  "aridad y factores unarios, binarios y restricciones",
+  "peso de una asignación",
+  "asignación consistente",
+  "maximización (arg max) del peso",
+  "satisfacibilidad",
+  "CSP como caso general",
+  "SAT y NP-completitud",
+  "programación lineal entera y mixta"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Planteo del ejemplo de votación",
+   "detalle": "Se presentan tres personas que votan rojo o azul, con preferencias entre ellas y sobre sus votos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 73
+  },
+  {
+   "inicio": "01:13",
+   "tema": "Modelado de factores para la votación",
+   "detalle": "Se escriben como tablas y funciones indicadoras los factores de preferencia individual y de acuerdo entre las personas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 73,
+   "fin_s": 300
+  },
+  {
+   "inicio": "05:00",
+   "tema": "Coloreo de mapas de Australia",
+   "detalle": "Cada provincia es una variable con colores como valores, y los factores impiden que vecinas tengan el mismo color.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 300,
+   "fin_s": 393
+  },
+  {
+   "inicio": "06:33",
+   "tema": "Definición formal de factor graph",
+   "detalle": "Se define un factor graph como un conjunto de variables con dominios y un conjunto de factores que devuelven números no negativos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 393,
+   "fin_s": 459
+  },
+  {
+   "inicio": "07:39",
+   "tema": "Terminología: scope, aridad y tipos de factor",
+   "detalle": "Se explican el scope y la aridad de un factor, y la diferencia entre factores unarios, binarios y restricciones de 0 o 1.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 459,
+   "fin_s": 522
+  },
+  {
+   "inicio": "08:42",
+   "tema": "Cálculo del peso de una asignación en la votación",
+   "detalle": "Se multiplican las salidas de todos los factores para una asignación concreta y se usa la demo para listar las asignaciones con peso distinto de cero.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 522,
+   "fin_s": 679
+  },
+  {
+   "inicio": "11:19",
+   "tema": "Peso de asignaciones en el coloreo de mapas",
+   "detalle": "Se calcula el peso de una coloración válida y de otra con un conflicto, mostrando que un solo factor en 0 anula toda la asignación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 679,
+   "fin_s": 772
+  },
+  {
+   "inicio": "12:52",
+   "tema": "Definición general de peso y consistencia",
+   "detalle": "Se define el peso como producto de todos los factores y se dice que una asignación es consistente si su peso es mayor que cero.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 772,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Objetivo del CSP y satisfacibilidad",
+   "detalle": "El objetivo es hallar la asignación de peso máximo, y el problema es satisfacible si existe una asignación consistente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 866,
+   "fin_s": 897
+  },
+  {
+   "inicio": "14:57",
+   "tema": "Pesos de CSP frente a pesos de machine learning",
+   "detalle": "Se aclara que los pesos de los factores deben ser no negativos, a diferencia de los pesos de ML, y que el CSP generaliza los valores 0 o 1.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 897,
+   "fin_s": 929
+  },
+  {
+   "inicio": "15:29",
+   "tema": "SAT y su dificultad computacional",
+   "detalle": "Se presenta la satisfacibilidad booleana como caso particular de CSP, NP-completa en el peor caso, pero resoluble en la práctica gracias a los avances en solvers.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 929,
+   "fin_s": 1025
+  },
+  {
+   "inicio": "17:05",
+   "tml": "",
+   "tema": "Programación lineal, entera y mixta",
+   "detalle": "Se comparan las programaciones lineales, enteras y mixtas, señalando que las variables enteras vuelven el problema muy difícil.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1025,
+   "fin_s": 1055
+  },
+  {
+   "inicio": "17:35",
+   "tema": "Resumen: especificar local y optimizar global",
+   "detalle": "Los factores modelan preferencias de forma local, pero la búsqueda del peso máximo requiere razonamiento global sobre todos los factores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1055,
+   "fin_s": 1152
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

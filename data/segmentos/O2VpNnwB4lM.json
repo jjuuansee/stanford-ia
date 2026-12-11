@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de Stanford CS224R sobre RL para razonamiento en LLMs, aplicado a problemas de matemática. Se plantea el razonamiento como un MDP con reward esparso, y se comparan SFT, rejection fine-tuning, RL offline (DPO con credit assignment por paso) y RL online (PPO/GRPO, process advantage verifiers). Cierra explicando que los thinking models actuales usan las mismas recetas, pero con base models que pueden samplear steps más ricos.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Next token prediction",
+  "MDP con reward esparso",
+  "Rejection fine-tuning (RFT)",
+  "Spurious steps",
+  "Q function y advantage por paso",
+  "Process reward model (PRM)",
+  "DPO con preference pairs por prefijo",
+  "GRPO / PPO",
+  "Process advantage verifiers",
+  "Pass@n",
+  "Thinking models (DeepSeek-R1)",
+  "Eficiencia de datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: razonamiento en LLMs con matemática",
+   "detalle": "Se presenta el objetivo de resolver problemas tipo AIME con un LLM que escriba una solución en lenguaje natural y llegue a la respuesta correcta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Límites del next token prediction",
+   "detalle": "Se explica por qué el entrenamiento supervisado no alcanza nivel experto por falta de datos de calidad, y cómo produce soluciones que parecen válidas pero con lógica errónea.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 129,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Estructura de la clase: antes y después de R1",
+   "detalle": "Se divide el contenido en técnicas clásicas (imitation learning, offline RL, online RL) y extensiones modernas a thinking models.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 377,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Razonamiento como MDP con reward esparso",
+   "detalle": "El problema es el estado inicial, los steps son acciones con dinámica determinística y el reward es 1 o 0 según la respuesta final.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 503,
+   "fin_s": 727
+  },
+  {
+   "inicio": "12:07",
+   "tema": "Setup del análisis de escalado de datos",
+   "detalle": "Se plantea comparar métodos de entrenamiento según la cantidad de problemas y soluciones disponibles, con tres ejes: SFT, rejection fine-tuning y RL.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 727,
+   "fin_s": 852
+  },
+  {
+   "inicio": "14:12",
+   "tema": "Rejection fine-tuning (RFT)",
+   "detalle": "Se sampean soluciones del propio modelo, se filtran las correctas y se hace imitation learning sobre ellas, con preguntas sobre verbosidad y sesgo a problemas fáciles.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 852,
+   "fin_s": 1331
+  },
+  {
+   "inicio": "22:11",
+   "tema": "Resultados: SFT vs RFT y sobreajuste on-policy",
+   "detalle": "RFT es 2x más eficiente en datos que SFT, pero escalar demasiadas soluciones correctas por pregunta termina empeorando la generalización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1331,
+   "fin_s": 1681
+  },
+  {
+   "inicio": "28:01",
+   "tema": "Spurious steps y causal confusion",
+   "detalle": "Se muestra cómo trazas con respuesta correcta pueden contener pasos innecesarios o incorrectos que el modelo aprende por error.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1681,
+   "fin_s": 1961
+  },
+  {
+   "inicio": "32:41",
+   "tema": "Credit assignment con rollouts y Q function",
+   "detalle": "Se estima el valor de cada prefijo con rollouts desde una policy auxiliar, definiendo una Q function y advantages por paso (similar a un PRM).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1961,
+   "fin_s": 2655
+  },
+  {
+   "inicio": "44:15",
+   "tema": "Filtrado por advantage para entrenar",
+   "detalle": "Se entrena solo con los steps de advantage positivo, de forma similar a advantage-weighted regression, y se discute cómo se condicionan los steps al prefijo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2655,
+   "fin_s": 3063
+  },
+  {
+   "inicio": "51:03",
+   "tema": "DPO offline con preference pairs por paso",
+   "detalle": "Se construyen pares de preferencia con prefijo compartido a partir de rollouts correctos e incorrectos, logrando hasta 8x más eficiencia de datos que SFT.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3063,
+   "fin_s": 3697
+  },
+  {
+   "inicio": "1:01:37",
+   "tema": "RL online: policy gradient, GRPO y PAV",
+   "detalle": "Se pasa de filtrar a entrenar on-policy con reward 0/1, GRPO y rewards densos por paso con process advantage verifiers, que mejoran eficiencia y performance.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3697,
+   "fin_s": 4045
+  },
+  {
+   "inicio": "1:07:25",
+   "tema": "Thinking models modernos: qué cambió",
+   "detalle": "Las recetas de RL son las mismas, pero los base models ahora pueden verificar, retroceder y generar steps más ricos con presupuesto de tokens largo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4045,
+   "fin_s": 4230
+  }
+ ],
+ "modelo": "sonnet"
+}

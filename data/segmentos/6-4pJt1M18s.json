@@ -1,0 +1,130 @@
+{
+ "resumen": "La clase arranca con anuncios sobre el bake-off y proyectos, y una charla de Moritz Sudhof que muestra cómo usar métodos de espacio vectorial para analizar encuestas políticas. Después retoma el análisis de sentimiento sobre el Stanford Sentiment Treebank: hyperparameter search, tests de comparación de clasificadores, features basadas en árboles y modelos neuronales como RNN y tree-structured networks. Cierra con las consignas del homework y del bake-off.",
+ "temas": [
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Análisis de sentimiento",
+  "Stanford Sentiment Treebank",
+  "Hyperparameter search",
+  "Grid search con cross-validation",
+  "Test de Wilcoxon signed-rank",
+  "Test de McNemar",
+  "Bag of bigrams y features de frases",
+  "Alcance de la negación en árboles",
+  "Selección de features y correlación",
+  "Embeddings combinados (suma, promedio)",
+  "RNN y LSTM",
+  "Tree-structured networks"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios sobre bake-off, datasets y proyectos",
+   "detalle": "Se comentan los envíos al bake-off, dos oportunidades de proyecto (datos de Gridspace y el proyecto de Vinay Chaudhri) y se presenta a Moritz Sudhof.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Encuestas políticas y análisis de opiniones",
+   "detalle": "Moritz describe el trabajo con datos de encuestas electorales y cómo entender por qué los votantes apoyan a un candidato.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 196,
+   "fin_s": 579
+  },
+  {
+   "inicio": "09:39",
+   "tema": "VSM como punto de partida y preguntas de la audiencia",
+   "detalle": "Se argumenta que el código de vector space models es una buena primera herramienta para datasets nuevos, y se responde sobre la confiabilidad de las respuestas de encuestas, el estilo y el rendimiento de GloVe frente a PMI.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 579,
+   "fin_s": 772
+  },
+  {
+   "inicio": "12:52",
+   "tema": "Repaso del framework de sst.py",
+   "detalle": "Se resume la unidad anterior: el flujo de sst_experiment, las feature functions sobre árboles, los model wrappers y el uso de dict vectorizers.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 772,
+   "fin_s": 996
+  },
+  {
+   "inicio": "16:36",
+   "tema": "Motivación de la búsqueda de hiperparámetros",
+   "detalle": "Se distingue entre parámetros e hiperparámetros y se explica por qué cada modelo debe evaluarse con sus mejores configuraciones para evitar selección oportunista.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 996,
+   "fin_s": 1375
+  },
+  {
+   "inicio": "22:55",
+   "tema": "Grid search con cross-validation en scikit-learn",
+   "detalle": "Se muestra cómo definir un param grid para logistic regression (C, tipo de regularización) y ejecutar fit_classifier_with_cross_validation.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1375,
+   "fin_s": 1564
+  },
+  {
+   "inicio": "26:04",
+   "tema": "Comparación de clasificadores: Wilcoxon y McNemar",
+   "detalle": "Se explica cuándo usar el test de Wilcoxon sobre corridas repetidas, cuándo McNemar con una sola corrida y cómo interpretar la significancia práctica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1564,
+   "fin_s": 1911
+  },
+  {
+   "inicio": "31:51",
+   "tema": "Feature functions: bigramas, frases y negación",
+   "detalle": "Se presentan bag of bigrams, features de frases a partir de los árboles, el alcance de la negación y otras ideas como hedges, thwarted expectations e hipérbole.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1911,
+   "fin_s": 2296
+  },
+  {
+   "inicio": "38:16",
+   "tema": "Selección de features y riesgo de correlaciones",
+   "detalle": "Se advierte que evaluar features por separado con chi-cuadrado puede sobrestimar algunas, y se discute el uso de PCA y ablation en el contexto del modelo completo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2296,
+   "fin_s": 2546
+  },
+  {
+   "inicio": "42:26",
+   "tema": "Embeddings como features: combinación por suma",
+   "detalle": "Se propone representar cada oración sumando o promediando sus vectores de GloVe como entrada densa de 50 a 300 dimensiones para un clasificador.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2546,
+   "fin_s": 2867
+  },
+  {
+   "inicio": "47:47",
+   "tema": "RNN y LSTM para clasificar sentimiento",
+   "detalle": "Se describe el RNN que procesa la secuencia de embeddings, por qué captura el contexto como la negación y por qué se usan LSTM para secuencias largas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2867,
+   "fin_s": 3280
+  },
+  {
+   "inicio": "54:40",
+   "tema": "Tree-structured networks sobre el SST",
+   "detalle": "Se explica cómo combinar recursivamente los nodos hijos hasta la raíz, las variantes de Socher et al. y Tai et al., y la supervisión en los subárboles.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3280,
+   "fin_s": 3608
+  },
+  {
+   "inicio": "1:00:08",
+   "tema": "Consignas del homework y del bake-off",
+   "detalle": "Se describen las tres partes del homework (sentiment words, vector summing y sistema personalizado), la evaluación en ternary class con dev y test, y el informe informal que deben entregar.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3608,
+   "fin_s": 3804
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

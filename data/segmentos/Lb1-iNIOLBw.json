@@ -1,0 +1,209 @@
+{
+ "resumen": "La clase de CS229 (Stanford, verano 2019) explica las métricas de evaluación para clasificadores binarios, desde la matriz de confusión y el umbral hasta ROC, precision-recall, log-loss y calibración. También cubre cómo elegir métricas según la aplicación y cómo tratar problemas con desbalance de clases.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Métricas de evaluación vs. función de pérdida",
+  "Matriz de confusión (TP, TN, FP, FN)",
+  "Umbral de clasificación sobre scores",
+  "Precision (PPV) y recall (sensibilidad)",
+  "Especificidad y F1 / G-score",
+  "Curva ROC y AUROC",
+  "Curva precision-recall y AUPRC",
+  "Prevalencia y class imbalance",
+  "Log-loss como proper scoring rule",
+  "Calibración y Brier score",
+  "Log-likelihood para sobreajuste en modelos no supervisados",
+  "Elección de métrica según restricciones de la aplicación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y temario de la clase",
+   "detalle": "Se presenta la lectura 21 sobre métricas de evaluación y consejos prácticos para despliegue en producción.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Por qué importan las métricas de evaluación",
+   "detalle": "Se explica que la loss no siempre refleja el objetivo de negocio y que las métricas sirven para organizar al equipo, medir brechas con el baseline y depurar el modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 37,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Clasificación binaria y modelos basados en scores",
+   "detalle": "Se definen las salidas de los clasificadores (clase directa o score real como probabilidad o margen) y cómo el umbral convierte un score en clasificador.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 322,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Prevalencia y desbalance de clases",
+   "detalle": "Se define la prevalencia como fracción de positivos en los datos reales y se discute cuándo un problema tiene class imbalance.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 509,
+   "fin_s": 672
+  },
+  {
+   "inicio": "11:12",
+   "tema": "Umbral y matriz de confusión",
+   "detalle": "Se muestra cómo, al fijar un umbral (0.5), los ejemplos se clasifican en cuatro celdas y se explica qué cambia y qué permanece fijo en la matriz.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 672,
+   "fin_s": 925
+  },
+  {
+   "inicio": "15:25",
+   "tema": "Tipos de error: TP, TN, FP y FN",
+   "detalle": "Se describen los cuatro resultados posibles, los errores tipo 1 y 2, y por qué el costo de falsos positivos y falsos negativos suele ser asimétrico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 925,
+   "fin_s": 1183
+  },
+  {
+   "inicio": "19:43",
+   "tema": "Accuracy, 0-1 loss y precisión",
+   "detalle": "Se define accuracy como la fracción de aciertos, se relaciona con el 0-1 loss y se introduce la precisión como fracción de predichos positivos que son realmente positivos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1183,
+   "fin_s": 1379
+  },
+  {
+   "inicio": "22:59",
+   "tema": "Recall, sensibilidad y especificidad",
+   "detalle": "Se explica el recall como fracción de positivos recuperados, su par con la especificidad (negative recall) y cómo se puede maximizar trivialmente cada una por separado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1379,
+   "fin_s": 1792
+  },
+  {
+   "inicio": "29:52",
+   "tema": "F1 y G-score como combinación de métricas",
+   "detalle": "Se combinan precision y recall con la media armónica (F1) y la geométrica (G-score), que penalizan fuertemente cuando una de las dos es baja.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1792,
+   "fin_s": 2090
+  },
+  {
+   "inicio": "34:50",
+   "tema": "Métricas por umbral y tabla de trade-offs",
+   "detalle": "Se muestra cómo cambian TP, FP, recall, precision y F1 al variar el umbral, y que algunas métricas son monótonas mientras otras tienen máximos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2090,
+   "fin_s": 2417
+  },
+  {
+   "inicio": "40:17",
+   "tema": "Curva ROC: sensibilidad frente a especificidad",
+   "detalle": "Se construye la curva ROC barriendo el umbral y se explica cómo se lee el trade-off entre sensibilidad y especificidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2417,
+   "fin_s": 2774
+  },
+  {
+   "inicio": "46:14",
+   "tema": "Interpretación del AUROC y clasificador aleatorio",
+   "detalle": "Se muestra que un clasificador aleatorio da AUROC 0.5, que el AUROC equivale a la probabilidad de que un positivo tenga mayor score que un negativo, y que es independiente de la prevalencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2774,
+   "fin_s": 3124
+  },
+  {
+   "inicio": "52:04",
+   "tema": "Curva precision-recall y AUPRC",
+   "detalle": "Se traza la curva precision-recall barriendo el umbral, se describen sus caídas verticales y subidas lentas, y se explica que termina en la prevalencia y tiene un área mínima gratuita.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3124,
+   "fin_s": 3503
+  },
+  {
+   "inicio": "58:23",
+   "tema": "Dos modelos con el mismo ranking",
+   "detalle": "Se comparan dos modelos con distribuciones de probabilidad distintas pero igual orden, y se concluye que todas las métricas basadas en ranking los tratan igual.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3503,
+   "fin_s": 3694
+  },
+  {
+   "inicio": "1:01:34",
+   "tema": "Log-loss y proper scoring rules",
+   "detalle": "Se presenta el log-loss como log-likelihood del modelo, que premia las predicciones correctas confiadas y castiga fuerte los errores confiados, con la analogía de la apuesta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3694,
+   "fin_s": 4239
+  },
+  {
+   "inicio": "1:10:39",
+   "tema": "Calibración y Brier score",
+   "detalle": "Se explica que un modelo está calibrado si sus probabilidades coinciden con las frecuencias reales, se leen curvas de calibración junto con histogramas y se introduce el Brier score.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4239,
+   "fin_s": 4880
+  },
+  {
+   "inicio": "1:21:20",
+   "tema": "Log-likelihood para detectar sobreajuste no supervisado",
+   "detalle": "Se usa la diferencia de log p(x) entre train y test para detectar sobreajuste en GMM o análisis factorial, comparando la brecha con la del caso supervisado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4880,
+   "fin_s": 5105
+  },
+  {
+   "inicio": "1:25:05",
+   "tema": "Distorsión de k-means y sus limitaciones",
+   "detalle": "Se discute por qué la función de distorsión de k-means no sirve bien para detectar sobreajuste y se recurre a visualización y revisión manual de clusters.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 5105,
+   "fin_s": 5299
+  },
+  {
+   "inicio": "1:28:19",
+   "tema": "Métricas frente al desbalance de clases",
+   "detalle": "Se muestra cómo accuracy, log-loss y AUROC pueden engañar cuando la clase positiva es muy rara, con el ejemplo de detección de fraude.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5299,
+   "fin_s": 5743
+  },
+  {
+   "inicio": "1:35:43",
+   "tema": "Muestreo para balancear clases y validación",
+   "detalle": "Se aclara que el upsampling o downsampling se aplica solo al entrenamiento, mientras que la validación debe conservar la prevalencia real.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5743,
+   "fin_s": 5868
+  },
+  {
+   "inicio": "1:37:48",
+   "tema": "Extensión a multiclase y aprendizaje sensible al costo",
+   "detalle": "Se extiende la matriz de confusión a k clases, se mencionan micro y macro promedios y se introduce el cost-sensitive learning para pesar errores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5868,
+   "fin_s": 6055
+  },
+  {
+   "inicio": "1:40:55",
+   "tema": "Elegir la métrica según la aplicación",
+   "detalle": "Se presentan plantillas de problemas: precision con recall como restricción, recall fijo con maximizar precision y capacidad top-K, con ejemplos de búsqueda y diagnóstico médico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 6055,
+   "fin_s": 6368
+  },
+  {
+   "inicio": "1:46:08",
+   "tema": "Cierre de la clase y preguntas finales",
+   "detalle": "Se resume el contenido, se responden preguntas del público y se anuncia el descanso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6368,
+   "fin_s": 6417
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

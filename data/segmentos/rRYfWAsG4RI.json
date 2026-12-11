@@ -1,0 +1,97 @@
+{
+ "resumen": "El video presenta el C-index (concordance index de Harrell) como una medida de evaluación para modelos de supervivencia, en especial el modelo de Cox sobre un conjunto de test, y lo compara con el AUC de clasificación. Después repasa temas complementarios como otros tipos de censura, escalas de tiempo, covariables dependientes del tiempo, el supuesto de riesgos proporcionales y el software disponible.",
+ "temas": [
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "C-index (concordance index)",
+  "AUC",
+  "Modelo de Cox",
+  "Risk score",
+  "Censura a derecha",
+  "Pares comparables",
+  "Censura por izquierda e intervalo",
+  "Escala temporal",
+  "Covariables dependientes del tiempo",
+  "Supuesto de riesgos proporcionales",
+  "Paquete survival",
+  "scikit-survival"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "C-index como análogo del AUC en supervivencia",
+   "detalle": "Se introduce el C-index como una medida de precisión para modelos de supervivencia, análoga al AUC usado en clasificación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Risk score por individuo y pares ordenados",
+   "detalle": "Se calcula el risk score estimado con el modelo de Cox para cada observación de test y se mide si el orden de riesgos coincide con el orden de los tiempos de supervivencia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 30,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Manejo de la censura en pares comparables",
+   "detalle": "Solo se cuentan los pares cuyo orden de eventos se puede determinar, y la censura (indicador delta) define cuáles son esos pares.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 94,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Interpretación del C-index y resultado de 0.773",
+   "detalle": "El C-index se interpreta como la proporción de pares que el modelo ordena correctamente, y en el ejemplo de los datos de publicaciones da 0.773 en el conjunto de test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 155,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "Censura por izquierda e intervalo",
+   "detalle": "Además de la censura a derecha, existen censura por izquierda y por intervalo, que los métodos vistos (curvas de supervivencia, log-rank y Cox) también pueden manejar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 188,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Elección de la escala temporal",
+   "detalle": "Normalmente se usa el tiempo calendario, pero en algunos casos conviene indexar el tiempo por edad u otra escala.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 220,
+   "fin_s": 250
+  },
+  {
+   "inicio": "04:10",
+   "tema": "Covariables dependientes del tiempo en Cox",
+   "detalle": "Se explican las covariables medidas repetidamente en el tiempo (como la presión arterial), y cómo el modelo de Cox las incorpora usando el valor actual en cada risk set.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 250,
+   "fin_s": 312
+  },
+  {
+   "inicio": "05:12",
+   "tema": "Riesgos proporcionales y otros métodos de supervivencia",
+   "detalle": "Se menciona la importancia de verificar el supuesto de riesgos proporcionales y que random forest, boosting y redes neuronales tienen sus propias formas de trabajar con datos de supervivencia, algunas sin ese supuesto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 312,
+   "fin_s": 343
+  },
+  {
+   "inicio": "05:43",
+   "tema": "Software para análisis de supervivencia",
+   "detalle": "Se nombran los paquetes survival y glmnet en R, que cubren estos temas, y scikit-survival como opción en Python.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 343,
+   "fin_s": 373
+  }
+ ],
+ "modelo": "haiku"
+}

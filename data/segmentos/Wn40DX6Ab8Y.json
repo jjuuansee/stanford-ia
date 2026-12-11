@@ -1,0 +1,154 @@
+{
+ "resumen": "Colin Raffel explica por qué el preentrenamiento autosupervisado con modelos de lenguaje (word vectors, ELMo, BERT, T5, GPT-3) termina produciendo modelos que se adaptan rápido a muchas tareas, algo parecido a meta-learning sin usar sus mecanismos. Discute qué aprenden estos modelos (lenguaje, conocimiento del mundo, memorización y tareas) y cómo el escalado y, sobre todo, los datos de entrenamiento explican esas capacidades.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Meta-learning, multitarea y transfer",
+  "NLP y embeddings",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "preentrenamiento autosupervisado",
+  "transfer learning y fine-tuning",
+  "T5 y formato texto-a-texto",
+  "word vectors (skip-gram)",
+  "ELMo y embeddings contextualizados",
+  "BERT y self-attention",
+  "conocimiento paramétrico en LMs",
+  "closed-book question answering",
+  "memorización en GPT-2",
+  "zero-shot y few-shot con GPT-3",
+  "T0 y multitarea supervisada con prompts",
+  "calidad e inauditabilidad de los datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y objetivo de la charla",
+   "detalle": "Se presenta a Colin Raffel y se anuncia que la charla trata sobre modelos de lenguaje y por qué son relevantes para una clase de meta-learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 72
+  },
+  {
+   "inicio": "01:12",
+   "tema": "Preentrenamiento autosupervisado y transfer learning",
+   "detalle": "Se explica el flujo de preentrenar con texto no etiquetado y luego hacer fine-tuning en tareas downstream, con el ejemplo de análisis de sentimiento y la mejora en SQuAD.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 72,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Escala, datos no etiquetados y mejora con el tamaño",
+   "detalle": "Se muestra que el rendimiento en GLUE mejora al aumentar el tamaño del modelo y los datos, y que el texto no etiquetado es fácil de conseguir.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 291,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "T5 como interfaz texto-a-texto multitarea",
+   "detalle": "Se describe T5, que recibe el input y una instrucción en texto y produce la salida también como texto, aplicado a traducción, clasificación y regresión.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 355,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Conexión con meta-learning y pregunta central",
+   "detalle": "Se relaciona el resultado con la idea de MAML de encontrar parámetros que se adapten rápido a muchas tareas, y se plantea por qué el modelado de lenguaje logra esto sin mecanismos de meta-learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 417,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Word vectors y skip-gram: significado por contexto",
+   "detalle": "Se explica cómo skip-gram aprende vectores fijos por palabra a partir de co-ocurrencias, con ejemplos de similitud (frog, toad) y relaciones lineales entre adjetivos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 510,
+   "fin_s": 928
+  },
+  {
+   "inicio": "15:28",
+   "tema": "ELMo: representaciones contextualizadas con RNNs",
+   "detalle": "Se describe ELMo, que usa LSTMs bidireccionales para generar representaciones dependientes del contexto, con el ejemplo de la palabra play.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 928,
+   "fin_s": 1181
+  },
+  {
+   "inicio": "19:41",
+   "tema": "BERT, self-attention y sintaxis aprendida",
+   "detalle": "Se presenta BERT con enmascaramiento de palabras y self-attention, y se muestra que sus patrones de atención capturan relaciones gramaticales como correferencias.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1181,
+   "fin_s": 1435
+  },
+  {
+   "inicio": "23:55",
+   "tema": "Conocimiento del mundo y closed-book QA con T5",
+   "detalle": "Se argumenta que los LMs guardan hechos en sus parámetros y se evalúa T5 respondiendo preguntas sin contexto, donde el rendimiento sube con el tamaño del modelo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1435,
+   "fin_s": 2033
+  },
+  {
+   "inicio": "33:53",
+   "tema": "Salient span masking y mejora de conocimiento",
+   "detalle": "Se muestra que enmascarar entidades en el preentrenamiento adicional mejora el closed-book QA, acercando el resultado al estado del arte de open-domain.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2033,
+   "fin_s": 2095
+  },
+  {
+   "inicio": "34:55",
+   "tema": "Memorización de texto específico en GPT-2",
+   "detalle": "Se muestran ejemplos de datos personales memorizados por GPT-2, el método de detección comparando perplejidad con zlib y el hallazgo de que los modelos grandes memorizan con menos repeticiones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2095,
+   "fin_s": 2349
+  },
+  {
+   "inicio": "39:09",
+   "tema": "Preguntas sobre evaluación y conocimiento en parámetros",
+   "detalle": "Se responden preguntas sobre las preguntas sin respuesta en la evaluación de T5, la anotación manual, el aprendizaje de reglas aritméticas y la localización del conocimiento en el modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2349,
+   "fin_s": 2570
+  },
+  {
+   "inicio": "42:50",
+   "tema": "Zero-shot con GPT-3 y multitarea accidental",
+   "detalle": "Se presenta la evaluación zero-shot con prompts, los resultados de GPT-3 en TriviaQA y NLI, y la hipótesis de que GPT-3 vio datos supervisados de muchas tareas en su preentrenamiento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2570,
+   "fin_s": 2951
+  },
+  {
+   "inicio": "49:11",
+   "tema": "T0: multitarea supervisada con prompts y templates",
+   "detalle": "Se describe T0, entrenado de forma explícita con tareas convertidas en prompts y templates creados colaborativamente, y evaluado en tareas no vistas frente a GPT-3 de 175B parámetros.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2951,
+   "fin_s": 3235
+  },
+  {
+   "inicio": "53:55",
+   "tema": "Recap: datos como factor clave de las capacidades",
+   "detalle": "Se resume que conocimiento, memorización y tareas aprendidas dependen sobre todo de los datos, y se advierte que los datasets de gran escala son difíciles de auditar y tienen riesgos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3235,
+   "fin_s": 3551
+  },
+  {
+   "inicio": "59:11",
+   "tema": "Preguntas finales: conocimiento paramétrico vs recuperación",
+   "detalle": "Se discute si guardar conocimiento en parámetros es mejor que usar recuperación explícita, el valor del grounded language learning y la transferencia entre idiomas, y se cierra la charla.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3551,
+   "fin_s": 3856
+  }
+ ],
+ "modelo": "haiku"
+}

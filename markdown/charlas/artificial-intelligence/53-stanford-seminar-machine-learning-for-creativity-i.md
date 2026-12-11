@@ -1,0 +1,38 @@
+# Stanford Seminar - Machine Learning for Creativity, Interaction, and Inclusion
+
+**Artificial Intelligence** · Clase 53 de 58 · 55 min · [Ver en YouTube](https://www.youtube.com/watch?v=9e3TGcAFHx0)
+
+## Resumen
+
+Rebecca Fiebrink, investigadora en HCI y creadora de Wekinator, explica cómo el machine learning puede servir a artistas y creadores como herramienta de apoyo y no como reemplazo, con foco en el aprendizaje supervisado interactivo a partir de sensores y ejemplos. Muestra demos en vivo, proyectos musicales y hallazgos sobre cómo cambian los datos de entrenamiento el proceso creativo, y cierra con temas de inclusión, accesibilidad y educación en ML.
+
+**Temas:** [Interacción humano-IA](../../temas/interaccion-humano-ia.md) · [Regresión y clasificación](../../temas/regresion-y-clasificacion.md) · [Modelos generativos (difusión, VAE, GAN, flujos)](../../temas/modelos-generativos-difusion-vae-gan-flujos.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md)
+
+**Conceptos:** Aprendizaje supervisado, Clasificación y regresión en tiempo real, Aprendizaje interactivo (human-in-the-loop), Wekinator, Sensores y entradas de movimiento, Datos de entrenamiento como interfaz, Datos no i.i.d., Overfitting intencional, Prototipado rápido con ML, Modelos generativos (WaveNet, texto, imágenes), RapidMix API, Accesibilidad y personalización, Predicción de golpes de baqueta con latencia cero
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=9e3TGcAFHx0) | **Introducción y ML como detección de patrones** | Se presenta la charla y se explica el machine learning como herramienta para encontrar patrones en datos, con ejemplos de una tienda online. |
+| [02:16](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=136s) | **Generación de contenido: gatos, audio y texto** | Se muestran modelos generativos que producen imágenes de gatos, piano con WaveNet y nombres de disfraces de Halloween. |
+| [03:52](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=232s) | **Límites del botón creativo y mirada crítica** | Se cuestiona la idea de un botón que genera contenido creativo, señalando la necesidad de muchos datos, expertise técnico y una interacción limitada. |
+| [05:59](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=359s) | **ML para apoyar, no reemplazar, la práctica creativa** | Se plantea la agenda de investigación de diez años enfocada en apoyar prácticas creativas existentes y en hacer herramientas usables por no programadores. |
+| [07:01](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=421s) | **Fuentes de datos para creadores y predicción con sensores** | Se describen fuentes de datos como sensores, cámaras, historiales de edición y redes sociales, y se introduce la predicción de sonido a partir de movimiento. |
+| [09:38](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=578s) | **Wekinator: arquitectura modular para instrumentos** | Se presenta el software que permite conectar sensores, un modelo predictivo y un motor de sonido, con construcción del modelo por usuarios sin conocimientos de programación. |
+| [10:41](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=641s) | **Demo: clasificador con webcam y batería** | Se entrena un clasificador con ejemplos de la webcam para disparar sonidos de batería, corrigiendo errores agregando más datos en vivo. |
+| [14:25](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=865s) | **Demo: regresión con Leap Motion para controlar audio** | Se usa la posición y forma de la mano captada con Leap Motion para controlar en forma continua el pitch y otros parámetros de una muestra de audio. |
+| [16:00](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=960s) | **Preguntas sobre algoritmos y defaults de Wekinator** | Se responde sobre la elección de algoritmos, la configuración por defecto definida con compositores y el estudio continuo del uso real del software. |
+| [18:04](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=1084s) | **Hallazgos: proyectos creativos con sensores** | Se muestran hallazgos de investigación y ejemplos de obras musicales, instrumentos con sensores de luz hechos con corteza de árbol, y proyectos inesperados de otros creadores. |
+| [23:36](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=1416s) | **ML interactivo: los datos como interfaz, no ground truth** | Se explica que en contextos creativos la precisión es un objetivo subjetivo y que modificar los datos de entrenamiento suele ser más efectivo que cambiar el algoritmo. |
+| [27:14](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=1634s) | **Datos no i.i.d., overfitting y aprendizaje eficiente** | Se muestra que las personas dan ejemplos no i.i.d. y funcionan como un active learning implícito, lo que reduce datos necesarios pero exige no evitar demasiado el overfitting. |
+| [29:48](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=1788s) | **Prototipado rápido y exploración de hipótesis** | Se describe cómo los usuarios modifican los datos para probar ideas de diseño, tratando el entrenamiento como un diálogo experimental con el material. |
+| [31:20](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=1880s) | **Herramientas para desarrolladores: RapidMix y API** | Se presenta el proyecto RapidMix, con una API para C++ y otros entornos, y los desafíos de diseñar APIs de ML comprensibles para desarrolladores creativos. |
+| [34:27](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=2067s) | **Programación por ejemplos y predicción de golpes de baqueta** | Se argumenta que la programación basada en ejemplos evita el salto cognitivo entre el movimiento y la ecuación, y se muestra la predicción del próximo golpe para colaboración con latencia casi nula. |
+| [36:30](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=2190s) | **Herramientas generativas para no expertos y artistas** | Se analizan generadores comerciales de música y de imágenes como herramientas para creadores sin formación, junto con artistas que usan redes neuronales como curadores. |
+| [41:52](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=2512s) | **Usos artísticos: instrumentos impredecibles y mapeos sorpresivos** | Se discute a una música que busca instrumentos un poco salvajes que se adapten, y un proyecto que genera mapeos sorpresivos a partir de sensores. |
+| [43:56](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=2636s) | **Inclusión: nuevos creadores, terapia musical y accesibilidad** | Se presentan talleres con estudiantes, instrumentos personalizados para niños con discapacidad con musicoterapeutas y un proyecto de visión por computadora para personas ciegas. |
+| [46:31](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=2791s) | **Datos personales, empoderamiento y educación en ML** | Se reflexiona sobre cómo dar valor a los datos de las personas, se describe un MOOC sobre ML para practicantes creativos y el proyecto Teachable Machine de Google. |
+| [49:08](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=2948s) | **Preguntas: creatividad, novedad y rol humano** | Se debate si las máquinas pueden generar novedad real, si siempre harán falta humanos y el papel de las heurísticas humanas en productos como Jukedeck. |
+| [51:16](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=3076s) | **Preguntas: enseñanza de ML y diseño de sistemas** | Se explica el modelo de entrada-salida que se enseña en talleres, la dificultad de imaginar qué es factible y la importancia de la documentación educativa. |
+| [53:22](https://www.youtube.com/watch?v=9e3TGcAFHx0&t=3202s) | **Preguntas: detección de datos mal etiquetados** | Se responde si el software ayuda a detectar datos mal etiquetados o solapados en el espacio de features, y se mencionan trabajos relacionados de otros investigadores. |

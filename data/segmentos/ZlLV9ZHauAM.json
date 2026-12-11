@@ -1,0 +1,169 @@
+{
+ "resumen": "Conversación de un podcast sobre IA en salud con Sandeep Dadlani, CEO de Optum Insight, y los hosts. Discuten cómo los agentes de IA pasan de tareas simples a flujos largos, por qué las empresas de salud tienen dificultades para rediseñar sus procesos, y cómo manejar costos, dependencia de proveedores y la velocidad con que cambian los modelos. Cierran con la idea de que la IA debe ser una forma de trabajar y no un proyecto aislado.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Prompting, razonamiento y agentes",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "agentes de IA",
+  "tareas de largo horizonte",
+  "harness (capa de orquestación de modelos)",
+  "lock-in con un proveedor",
+  "consumo de tokens y costos",
+  "modelos open weight",
+  "benchmarks y decisiones de modelo",
+  "build vs. buy",
+  "commoditización de modelos",
+  "OCR vs. LLMs multimodales",
+  "reimaginación de workflows",
+  "gobernanza de agentes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del invitado y anécdota de compras con Gemini",
+   "detalle": "Los hosts presentan a Sandeep Dadlani y él cuenta cómo usó Gemini para resolver una compra del Día del Padre, desde encontrar talle y color hasta hacer el pedido.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 138
+  },
+  {
+   "inicio": "02:18",
+   "tema": "Agentes en tareas largas de ocho horas",
+   "detalle": "Se comenta un paper de OpenAI que muestra agentes encadenando tareas de hasta ocho horas fuera de ingeniería, y el desafío de dividir el trabajo para aprovecharlo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 138,
+   "fin_s": 296
+  },
+  {
+   "inicio": "04:56",
+   "tema": "Agentes en silos, gobernanza y exceso de marketing",
+   "detalle": "Sandeep explica que en United Health los agentes funcionan en silos y que falta gobernanza, guardrails y imaginación, y critica que todo se llame agente aunque sea una API.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 296,
+   "fin_s": 422
+  },
+  {
+   "inicio": "07:02",
+   "tema": "Reimaginar workflows frente a automatizar tareas aisladas",
+   "detalle": "Se plantea que automatizar un paso suelto genera poco impacto y que lo valioso es rediseñar el flujo completo, algo difícil porque es un problema de personas más que técnico.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 422,
+   "fin_s": 544
+  },
+  {
+   "inicio": "09:04",
+   "tema": "Costos de tokens y dependencia de un solo modelo",
+   "detalle": "Discuten el costo impredecible de los agentes que consumen tokens y el riesgo de quedar atados a un proveedor o API cuando cambian los modelos o aparecen problemas de seguridad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 544,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "United AI Studio: harness, 117 modelos y 92 agentes",
+   "detalle": "Sandeep describe la plataforma interna con 117 modelos, un gateway de tokens, unos 10 a 25 mil millones de tokens diarios, 92 agentes registrados y el cambio semanal de estrategia según nuevos modelos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 640,
+   "fin_s": 795
+  },
+  {
+   "inicio": "13:15",
+   "tema": "Modelos abiertos chinos, costos y límites de benchmarks",
+   "detalle": "Se analiza GLM 5.2 como alternativa más barata de código abierto, su alto consumo de tokens y por qué los benchmarks públicos no alcanzan para decidir qué modelo usar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 795,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Alfabetización en IA para decidir qué modelo usar",
+   "detalle": "Argumentan que cuando una organización conoce bien su caso de uso puede evaluar en pocos días si un nuevo modelo le conviene, sin depender solo de los rankings.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1015,
+   "fin_s": 1077
+  },
+  {
+   "inicio": "17:57",
+   "tema": "Modelos generales vs. herramientas clínicas y build vs. buy",
+   "detalle": "Comentan un estudio que compara LLMs generales con herramientas médicas especializadas, la lección amarga de que más datos y cómputo superan el conocimiento codificado, y por qué prefieren un harness que permita cambiar de modelo en lugar de entrenar uno propio.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1077,
+   "fin_s": 1299
+  },
+  {
+   "inicio": "21:39",
+   "tema": "Commoditización de modelos y valor por encima de la capa del modelo",
+   "detalle": "Sostienen que los modelos se están commoditizando y que el valor está en el contexto de negocio, los casos de uso y el harness, no en el modelo base.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1299,
+   "fin_s": 1393
+  },
+  {
+   "inicio": "23:13",
+   "tema": "Desfase de los papers revisados por pares frente a la práctica",
+   "detalle": "Señalan que los papers de evaluación llegan a comparar modelos de hace 18 meses por la demora del peer review, mientras el valor real se mide en los casos de uso cotidianos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1393,
+   "fin_s": 1454
+  },
+  {
+   "inicio": "24:14",
+   "tema": "Nueve mil millones de faxes y OCR frente a LLMs multimodales",
+   "detalle": "Sandeep cuenta que la industria sigue procesando miles de millones de faxes y que algunos equipos todavía usan OCR porque está integrado al flujo, aunque los LLMs multimodales podrían reemplazarlo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1454,
+   "fin_s": 1546
+  },
+  {
+   "inicio": "25:46",
+   "tema": "Velocidad: problem solvers a distancia cero del usuario",
+   "detalle": "Describen la idea de llevar ingenieros y product managers cerca del paciente y del usuario, con tiger teams sobre procesos concretos, para avanzar hasta 100 veces más rápido en organizaciones grandes y fragmentadas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1546,
+   "fin_s": 1801
+  },
+  {
+   "inicio": "30:01",
+   "tema": "Reunión mensual de liderazgo y presión por resultados de IA",
+   "detalle": "Sandeep explica que cada mes el CEO, CTO, CFO, CIO y CMO de cada negocio revisan durante seis horas el valor, los tokens y el NPS de los casos de IA, lo que genera presión pero también foco.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1801,
+   "fin_s": 1895
+  },
+  {
+   "inicio": "31:35",
+   "tema": "IA como tema de CEO y adopción temprana en salud",
+   "detalle": "Se discute que en muchas organizaciones la IA se delega a TI o innovación y que la adopción temprana históricamente no fue ventajosa en salud, aunque esta vez podría serlo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1895,
+   "fin_s": 1987
+  },
+  {
+   "inicio": "33:07",
+   "tema": "La IA como cambio de forma de trabajar, no un proyecto",
+   "detalle": "El tercer host sostiene que en dos años la IA será el negocio o seguirá siendo un proyecto, y que es un cambio en la manera de trabajar más que una herramienta más.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1987,
+   "fin_s": 2112
+  },
+  {
+   "inicio": "35:12",
+   "tema": "De herramientas internas a productos hacia afuera",
+   "detalle": "Sandeep describe el enfoque inside-out, donde lo que se aprende internamente se convierte en productos como Optum Real, Crimson y Digital Prior Analytics para el resto del sistema de salud.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2112,
+   "fin_s": 2174
+  },
+  {
+   "inicio": "36:14",
+   "tema": "Cierre del episodio y agradecimientos",
+   "detalle": "Los hosts agradecen al invitado, destacan la misión de transformar la salud con IA y cierran con comentarios informales sobre la anécdota de los regalos del Día del Padre.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2174,
+   "fin_s": 2210
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

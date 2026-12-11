@@ -1,0 +1,146 @@
+{
+ "resumen": "Dan Boneh entrevista a Nicholas Carlini, investigador de seguridad en IA, sobre ataques y defensas en modelos de machine learning y LLMs. Se recorren ejemplos adversariales, prompt injection, extracción de modelos y datos de entrenamiento, y el impacto de la IA generativa en la programación y la formación profesional.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "IA y sociedad, ética y economía",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "adversarial examples",
+  "FGSM",
+  "transferabilidad",
+  "jailbreak",
+  "prompt injection",
+  "model extraction",
+  "distillation",
+  "membership inference",
+  "differential privacy",
+  "data poisoning",
+  "filtros de seguridad (classifiers)",
+  "generación de código y seguridad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del invitado y su trayectoria",
+   "detalle": "Boneh presenta a Carlini, su trabajo en ataques a sistemas de IA y su paso por Google DeepMind y Anthropic.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Historia de los ejemplos adversariales",
+   "detalle": "Carlini cuenta cómo llegó a la seguridad en IA y cómo el área creció desde unos pocos papers de 2013-2014.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 64,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Ocultar pesos del modelo y transferabilidad",
+   "detalle": "Se discute si ocultar los pesos sirve como defensa, dado que los ejemplos adversariales se transfieren entre modelos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 158,
+   "fin_s": 438
+  },
+  {
+   "inicio": "07:18",
+   "tema": "Impacto real de los ataques y clasificadores de abuso",
+   "detalle": "Se analiza si engañar a un clasificador (cat vs guacamole) importa en la práctica, y cómo cambian las amenazas con los LLMs.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 438,
+   "fin_s": 533
+  },
+  {
+   "inicio": "08:53",
+   "tema": "Jailbreaks y entrenamiento contra respuestas dañinas",
+   "detalle": "Se explica por qué un LLM rechaza preguntas como fabricar una bomba, cómo se entrena esa negativa y por qué se puede burlar con prompts o sufijos adversariales.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 533,
+   "fin_s": 1088
+  },
+  {
+   "inicio": "18:08",
+   "tema": "Filtros de entrada y salida basados en modelos",
+   "detalle": "Se evalúan clasificadores externos (constitutional classifiers) que filtran lo que entra y sale del modelo, y sus límites frente a ataques automatizados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1088,
+   "fin_s": 1274
+  },
+  {
+   "inicio": "21:14",
+   "tema": "Envenenamiento de datos para proteger rostros y arte",
+   "detalle": "Se discute usar ejemplos adversariales para proteger imágenes personales o estilos artísticos frente a entrenamientos no autorizados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1274,
+   "fin_s": 1582
+  },
+  {
+   "inicio": "26:22",
+   "tema": "Prompt injection en agentes",
+   "detalle": "Se explica por qué la inyección de prompts es el principal riesgo para agentes que actúan en nombre del usuario y por qué las soluciones actuales son limitadas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1582,
+   "fin_s": 2048
+  },
+  {
+   "inicio": "34:08",
+   "tema": "Carrera en seguridad de IA y demanda laboral",
+   "detalle": "Se reflexiona sobre si la seguridad de IA es un campo duradero y cuánta demanda de expertos existe en la industria.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2048,
+   "fin_s": 2202
+  },
+  {
+   "inicio": "36:42",
+   "tema": "Extracción de modelos y destilación",
+   "detalle": "Se explica cómo consultar un modelo remoto permite reconstruir sus pesos o copiar su comportamiento, y qué es la destilación.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2202,
+   "fin_s": 2820
+  },
+  {
+   "inicio": "47:00",
+   "tema": "Defensas contra la extracción de modelos",
+   "detalle": "Se revisan medidas como restringir la API (top-k, logit bias), agregar ruido y limitar la cantidad de bits que salen del modelo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2820,
+   "fin_s": 2975
+  },
+  {
+   "inicio": "49:35",
+   "tema": "Extracción de datos de entrenamiento y memorización",
+   "detalle": "Se muestra cómo un modelo puede revelar datos de entrenamiento privados, cómo influye el tamaño del modelo y qué ofrece differential privacy.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2975,
+   "fin_s": 3438
+  },
+  {
+   "inicio": "57:18",
+   "tema": "Generación de código con IA y su seguridad",
+   "detalle": "Se analiza la calidad y seguridad del código generado por LLMs, y el riesgo de que el software funcione pero sea inseguro.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3438,
+   "fin_s": 3904
+  },
+  {
+   "inicio": "1:05:04",
+   "tema": "Futuro del programador y de la formación en CS",
+   "detalle": "Se discute si el trabajo pasará de escribir código a auditarlo, qué enseñar en la carrera y por qué sigue valiendo entender cómo funciona la computadora.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3904,
+   "fin_s": 4462
+  },
+  {
+   "inicio": "1:14:22",
+   "tema": "Consejos finales para quienes entran a la IA",
+   "detalle": "Carlini aconseja seguir las novedades sin prejuicios y estudiar la seguridad de las tecnologías que la gente realmente usa.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4462,
+   "fin_s": 4628
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

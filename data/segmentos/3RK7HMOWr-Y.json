@@ -1,0 +1,178 @@
+{
+ "resumen": "La charla presenta la associative processing unit (APU), una arquitectura que realiza cómputo dentro de la propia memoria SRAM usando solo operaciones de lectura y escritura sobre las bitlines. Se muestran aplicaciones como búsqueda por similitud, top-K en tiempo casi constante, multiplicación de matrices dispersas, softmax y atención para NLP, y few-shot learning, junto con el estado del chip y una hoja de ruta hacia memorias no volátiles.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Búsqueda, planificación y lógica",
+  "Transformers y atención",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Associative processing unit (APU)",
+  "Cómputo en memoria (compute-in-memory)",
+  "Cuello de botella von Neumann",
+  "Operaciones NOR/NAND sobre bitlines",
+  "Ley de De Morgan",
+  "Búsqueda exacta con don't care",
+  "Top-K en O(1)",
+  "K-nearest neighbor en memoria asociativa",
+  "Multiplicación de matrices dispersas",
+  "Softmax en memoria asociativa",
+  "Few-shot learning por búsqueda de similitud",
+  "Memorias no volátiles (RRAM, STT-RAM)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y límites de la multiplicación de matrices",
+   "detalle": "Se presenta la agenda y se argumenta que los requisitos de ML actuales (precisión variable, escalado lineal, operaciones seriales como top-K y no linealidades) superan lo que resuelve solo la multiplicación de matrices en GPUs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Arquitectura von Neumann y el problema de la memoria",
+   "detalle": "Se repasa la evolución de CPU y memoria desde los 80, el estancamiento de la frecuencia y el aumento del tamaño de caches, y por qué mover datos a la CPU consume mucha más energía que computar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 136,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Memoria estándar que computa: lectura y escritura",
+   "detalle": "Se explica que una memoria convencional puede realizar operaciones lógicas activando varias filas a la vez, de modo que la bitline funciona como una compuerta NOR y el cómputo ocurre en el lugar donde están los datos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 290,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Construcción de funciones lógicas con NOR y NAND",
+   "detalle": "Usando tablas de Karnaugh y De Morgan se muestra cómo implementar cualquier función combinando lecturas y escrituras en celdas temporales, con cada bitline como un procesador de punto flotante simple.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 448,
+   "fin_s": 698
+  },
+  {
+   "inicio": "11:38",
+   "tema": "Suma masiva en memoria y rendimiento en peta-ops",
+   "detalle": "Se estima el costo de sumar 32 millones de números con un full adder bit a bit (32 ciclos) y se concluye que el paralelismo de millones de bitlines da del orden de peta-ops por segundo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 698,
+   "fin_s": 790
+  },
+  {
+   "inicio": "13:10",
+   "tema": "Búsqueda exacta y por patrón con don't care",
+   "detalle": "Se explica cómo buscar una clave en toda la memoria activando las líneas de lectura según los bits, y cómo extender la búsqueda con celdas ternarias que admiten bits don't care, tipo TCAM.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 790,
+   "fin_s": 983
+  },
+  {
+   "inicio": "16:23",
+   "tema": "Comparación de rendimiento con GPU, FPGA y CPU",
+   "detalle": "Se comparan TFLOPS y TFLOPS por vatio del chip asociativo frente a GPU, FPGA y CPU, y se argumenta que la ventaja está en la búsqueda, el conteo y la multiprecisión más que en el pico de punto flotante.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 983,
+   "fin_s": 1171
+  },
+  {
+   "inicio": "19:31",
+   "tema": "Arquitectura interna: bancos, secciones y desplazamientos",
+   "detalle": "Se describe la organización en bancos y secciones con switches que conectan y desconectan bitlines, permitiendo operaciones de vecindad como shifts izquierda y derecha, y se muestra la idea de bloques MLB (memory logic block) programables.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1171,
+   "fin_s": 1358
+  },
+  {
+   "inicio": "22:38",
+   "tema": "Aplicación de K-nearest neighbor en memoria asociativa",
+   "detalle": "Se explica KNN con un ejemplo 2D y luego se escala a miles de millones de vectores de alta dimensión, cargando los vectores en la memoria y distribuyendo la consulta en dos ciclos de reloj.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1358,
+   "fin_s": 1548
+  },
+  {
+   "inicio": "25:48",
+   "tema": "Top-K con complejidad O(1) bit a bit",
+   "detalle": "Se describe el algoritmo que recorre los bits más significativos a menos significativos, usando máscaras y conteos en paralelo para descartar candidatos, con una complejidad que depende de la precisión y no del tamaño del conjunto.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1548,
+   "fin_s": 1799
+  },
+  {
+   "inicio": "29:59",
+   "tema": "Búsqueda por similitud sobre features de imagen, texto y voz",
+   "detalle": "Se propone convertir imágenes (features de convoluciones), texto (word embeddings) o voz en vectores almacenados en la memoria, para luego hacer búsqueda de similitud en tiempo real.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1799,
+   "fin_s": 1891
+  },
+  {
+   "inicio": "31:31",
+   "tema": "Multiplicación de matrices dispersas por índices",
+   "detalle": "Se representa la matriz dispersa como una tabla de índices y valores, se usa búsqueda exacta para agrupar elementos por fila y columna, y se muestra que la complejidad depende de la cantidad de no ceros y no del tamaño de la matriz.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1891,
+   "fin_s": 2174
+  },
+  {
+   "inicio": "36:14",
+   "tema": "Modelo de programación en Python y TensorFlow",
+   "detalle": "Se aclara que el chip se programa desde Python y TensorFlow, y que se están desarrollando funciones propias como multiplicación dispersa para TensorFlow, invitando a investigadores a colaborar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2174,
+   "fin_s": 2205
+  },
+  {
+   "inicio": "36:45",
+   "tema": "Softmax en memoria asociativa",
+   "detalle": "Se argumenta que softmax es difícil por la exponenciación, el rango dinámico y las dependencias globales, y que la memoria asociativa permite precisión a medida y una implementación eficiente con alta exactitud.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2205,
+   "fin_s": 2391
+  },
+  {
+   "inicio": "39:51",
+   "tema": "Atención tipo key-value para preguntas y traducción",
+   "detalle": "Se muestra por qué las RNN no alcanzan para contextos largos, y cómo la atención (producto punto, softmax y suma ponderada) puede ejecutarse dentro de la memoria asociativa, con referencia a una arquitectura tipo memory network.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2391,
+   "fin_s": 2671
+  },
+  {
+   "inicio": "44:31",
+   "tema": "Few-shot learning basado en similitud",
+   "detalle": "Se contrasta el aprendizaje con gradiente que necesita muchos datos con el aprendizaje humano, y se presenta un enfoque de zero-shot con features de VGG, reducción de dimensión y entrenamiento por similitud coseno, con resultados en Omniglot.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2671,
+   "fin_s": 3015
+  },
+  {
+   "inicio": "50:15",
+   "tema": "Flujo de ejecución y estado del chip",
+   "detalle": "Se describe cómo el grafo de TensorFlow se descarga a la memoria del dispositivo y un controlador ARC lo ejecuta, y se detalla el estado de la fabricación, la placa de evaluación con cuatro chips y las cifras de operaciones y ancho de banda.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3015,
+   "fin_s": 3171
+  },
+  {
+   "inicio": "52:51",
+   "tema": "Memorias no volátiles y hoja de ruta",
+   "detalle": "Se analiza la viabilidad de llevar la computación asociativa a memorias no volátiles como RRAM, PCRAM, flash y STT-RAM según su durabilidad, y se plantea que en unos cinco o seis años podría aplicarse a esas tecnologías.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3171,
+   "fin_s": 3327
+  },
+  {
+   "inicio": "55:27",
+   "tema": "Resumen final y oportunidades de colaboración",
+   "detalle": "Se resume que el procesador es programable, extiende la ley de Moore con tecnologías de memoria avanzadas, y se invita a estudiantes de maestría y doctorado a colaborar en proyectos de investigación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3327,
+   "fin_s": 3385
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

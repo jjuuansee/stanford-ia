@@ -1,0 +1,153 @@
+{
+ "resumen": "Rob y Trevor introducen los modelos no lineales como extensión de los lineales, con polinomios, step functions, splines y GAMs. Muestran cómo ajustar polinomios con bandas de error (incluido el caso logístico) y cómo las step functions dividen una variable en tramos con constantes, y la clase cierra con interacciones mediante variables dummy y la elección de los knots.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "regresión polinómica",
+  "bandas de error estándar puntuales",
+  "leverage",
+  "regresión logística polinómica",
+  "logit inverso para intervalos de confianza",
+  "rug plot",
+  "step functions",
+  "knots",
+  "variables dummy",
+  "interacciones con dummies",
+  "cross-validation para el grado d",
+  "extrapolación y colas del polinomio"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: la verdad rara vez es lineal",
+   "detalle": "Se plantea que la linealidad es una aproximación útil, pero que muchas veces hay que ir más allá de ella.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Mapa de métodos no lineales por complejidad",
+   "detalle": "Se enumeran polinomios, step functions, splines, regresión local y GAMs, y se anticipa que se verán con una variable y luego con varias.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 65,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Regresión polinómica y bandas de error sobre wage",
+   "detalle": "Se ajusta un polinomio a la edad sobre los datos de wage, que es lineal en los coeficientes aunque no lo sea en x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 127,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Leverage y la cola del polinomio en los extremos",
+   "detalle": "Las bandas se ensanchan en los bordes por el leverage de pocos datos y por la flexibilidad del polinomio, lo que se describe como wagging the tail of the dog.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 193,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Regresión logística polinómica y rug plot",
+   "detalle": "Se modela la probabilidad de wage mayor a 250k, se discute la escala vertical del gráfico y se usa el rug plot para mostrar la distribución de ceros y unos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 225,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Varianza puntual de la función ajustada",
+   "detalle": "El polinomio se trata como regresión lineal múltiple con variables derivadas, y el error estándar en x0 sale de la matriz de covarianza de los coeficientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 320,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Elección del grado d por cross-validation",
+   "detalle": "El grado se fija en un valor chico como 2, 3 o 4, o se elige por cross-validation como parámetro de ajuste.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 418,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Intervalos de confianza en logística vía logit inverso",
+   "detalle": "Para no salirse de [0,1], se calculan los intervalos sobre el logit ajustado y luego se transforman con el logit inverso.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 448,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Polinomios con varias variables",
+   "detalle": "Se generan transformaciones de cada variable, se apilan en una matriz grande y se ajusta un modelo lineal, anticipando que los GAMs lo hacen de forma más simple.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 510,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Limitaciones de los polinomios: colas y extrapolación",
+   "detalle": "Los polinomios tienen un comportamiento de colas muy malo, por lo que no conviene confiar en predicciones fuera o cerca de los bordes de los datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 543,
+   "fin_s": 574
+  },
+  {
+   "inicio": "09:34",
+   "tema": "Ajuste de polinomios en R con poly()",
+   "detalle": "Se muestra la fórmula de modelo y la función poly() que genera las transformaciones, y se anticipa su uso en el lab.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 574,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Step functions: tramos con constantes por intervalo",
+   "detalle": "La variable continua se corta en subrangos, como edad 35, 50 y 65, y se ajusta una constante en cada tramo, lo que da una función constante por partes útil para resúmenes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 605,
+   "fin_s": 698
+  },
+  {
+   "inicio": "11:38",
+   "tema": "Step functions son locales; polinomios no",
+   "detalle": "Un punto afecta solo a su tramo en una step function, mientras que en un polinomio cualquier cambio puede modificar el ajuste en todo el rango.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 698,
+   "fin_s": 764
+  },
+  {
+   "inicio": "12:44",
+   "tema": "Interacciones con variables dummy",
+   "detalle": "Se crea una dummy de año (antes o después de 2005) y se multiplica por la edad para obtener un modelo lineal distinto en cada grupo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 764,
+   "fin_s": 826
+  },
+  {
+   "inicio": "13:46",
+   "tema": "Dummies en R con I() y cut()",
+   "detalle": "Se explica cómo generar indicadores con la función I() para una condición y cómo cortar una variable en varios tramos con cut(), indicando los puntos de borde.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 826,
+   "fin_s": 857
+  },
+  {
+   "inicio": "14:17",
+   "tema": "Elección de knots y alternativas suaves",
+   "detalle": "Elegir mal los puntos de corte puede ocultar la no linealidad, por lo que las funciones por tramos sirven sobre todo cuando hay cortes naturales, y se anticipan splines.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 857,
+   "fin_s": 900
+  }
+ ],
+ "modelo": "haiku"
+}

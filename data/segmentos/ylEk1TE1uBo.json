@@ -1,0 +1,140 @@
+{
+ "resumen": "Clase de Stanford CS25 (Transformers United) con dos partes. Juan Lee/el primer expositor cubre las habilidades emergentes de los LLM, el razonamiento guiado por pasos intermedios (Chain-of-Thought y variantes) y el desafío BabyLM de entrenar modelos con datos de nivel infantil. Luego Div presenta los agentes de IA: por qué construirlos, sus componentes, memoria, personalización, comunicación multiagente, y los problemas de confiabilidad, seguridad y observabilidad.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "habilidades emergentes",
+  "phase transition",
+  "Chain-of-Thought",
+  "Tree of Thought",
+  "Program-of-Thought",
+  "BabyLM",
+  "pre-training con datos limitados",
+  "agentes de IA",
+  "niveles de autonomía",
+  "memoria de agentes y embeddings",
+  "personalización y user-agent alignment",
+  "sistemas multiagente",
+  "reflexión y verificación",
+  "permisos y sandboxing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Habilidades emergentes en modelos de lenguaje grandes",
+   "detalle": "Se explica qué es una emergent ability, la transición de fase según la escala, ejemplos de few-shot prompting y riesgos de escalar modelos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Razonamiento con pasos intermedios y sus extensiones",
+   "detalle": "Se presenta Chain-of-Thought, sus límites en modelos chicos y en tareas no matemáticas, y variantes como Tree of Thought, Socratic Questioning y PoT.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 447,
+   "fin_s": 917
+  },
+  {
+   "inicio": "15:17",
+   "tema": "Desafío BabyLM: entrenar con datos de niño",
+   "detalle": "Se describe la motivación de entrenar modelos chicos con unas 100 millones de palabras, el dataset mixto de habla transcripta y sus beneficios para eficiencia e interpretabilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 917,
+   "fin_s": 1167
+  },
+  {
+   "inicio": "19:27",
+   "tema": "Por qué construir agentes de IA",
+   "detalle": "Div plantea la tesis de que las personas se comunicarán con la IA en lenguaje natural, y compara al LLM con un CPU y al agente con una computadora completa.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1167,
+   "fin_s": 1519
+  },
+  {
+   "inicio": "25:19",
+   "tema": "Demos de agentes: navegador, compras y examen de manejo",
+   "detalle": "Se muestran demos de un agente que reserva vuelos, pide comida desde el celular y aprueba el examen de manejo de California controlando el navegador.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1519,
+   "fin_s": 1659
+  },
+  {
+   "inicio": "27:39",
+   "tema": "Agente como extensión digital y niveles de autonomía",
+   "detalle": "Se describe el agente como asistente personal sin barreras programáticas y una escala de autonomía de L0 a L5 tomada de los autos autónomos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1659,
+   "fin_s": 1786
+  },
+  {
+   "inicio": "29:46",
+   "tema": "Interacción con computadoras: APIs versus teclado y mouse",
+   "detalle": "Se comparan los dos caminos para que un agente opere computadoras: APIs, más seguras y controlables, y control directo de teclado y mouse, más libre pero riesgoso.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1786,
+   "fin_s": 1986
+  },
+  {
+   "inicio": "33:06",
+   "tema": "Analogía del agente como computadora: LLM, memoria y SO",
+   "detalle": "Se traza el paralelo entre el LLM como CPU, la memoria como disco, la context window como RAM y la arquitectura de sistema operativo propuesta por Karpathy.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1986,
+   "fin_s": 2150
+  },
+  {
+   "inicio": "35:50",
+   "tema": "Memoria a largo plazo y desafíos de embeddings",
+   "detalle": "Se discuten las limitaciones de la memoria basada en embeddings: escala, coherencia temporal, datos estructurados y adaptación en tiempo real.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2150,
+   "fin_s": 2276
+  },
+  {
+   "inicio": "37:56",
+   "tema": "Personalización y alineación usuario-agente",
+   "detalle": "Se plantea cómo aprender preferencias del usuario de forma explícita e implícita, el aprendizaje online por fases día/noche y los riesgos de privacidad e inyección de prompts.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2276,
+   "fin_s": 2532
+  },
+  {
+   "inicio": "42:12",
+   "tema": "Multiagente: paralelismo, especialización y comunicación",
+   "detalle": "Se compara un agente único con multi-threading, se explica la especialización por tareas, la jerarquía de managers y la necesidad de protocolos de comunicación entre agentes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2532,
+   "fin_s": 3035
+  },
+  {
+   "inicio": "50:35",
+   "tema": "Confiabilidad, loops y observabilidad de agentes",
+   "detalle": "Se discuten los problemas de confiabilidad, divergencia de la tarea, falta de feedback (caso AutoGPT), testing, deploy y observabilidad de agentes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3035,
+   "fin_s": 3316
+  },
+  {
+   "inicio": "55:16",
+   "tema": "Arquitectura de un asistente tipo Jarvis",
+   "detalle": "Se propone una arquitectura con capa de chat, motor de tareas, reglas de seguridad, routing a agentes especializados y reflexión para corregir errores.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3316,
+   "fin_s": 3509
+  },
+  {
+   "inicio": "58:29",
+   "tema": "Seguridad, permisos y sandboxing de agentes",
+   "detalle": "Se cierra con la necesidad de corrección de errores, permisos por capas, sandboxing y control de acciones irreversibles con riesgo financiero.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3509,
+   "fin_s": 3614
+  }
+ ],
+ "modelo": "haiku"
+}

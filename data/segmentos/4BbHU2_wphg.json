@@ -1,0 +1,185 @@
+{
+ "resumen": "Cierre del bloque de aprendizaje por refuerzo: se repasan los MDP, las funciones de política y de valor, y los algoritmos value iteration y policy iteration. Después se extienden los métodos a casos sin modelo conocido (aprendizaje de Psa), a estados continuos (discretización, aproximación de funciones y fitted value iteration) y se presenta un mapa general de enfoques como Q-learning, TD learning y deep RL.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Markov decision process (MDP)",
+  "Política y función de valor",
+  "Ecuación de Bellman",
+  "Factor de descuento gamma",
+  "Value iteration y operador de Bellman",
+  "Policy iteration",
+  "Estimación de Psa por máxima verosimilitud",
+  "Discretización y maldición de la dimensionalidad",
+  "Modelo lineal con ruido gaussiano",
+  "Fitted value iteration",
+  "Q-learning y TD learning",
+  "Model-based vs model-free"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se anuncia que se cierra el bloque de RL, con modelos aprendidos y extensiones a estados continuos, y que luego habrá un panorama general del campo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Repaso de MDP, política y función de valor",
+   "detalle": "Se repasan los cinco elementos de un MDP (estados, acciones, transiciones, descuento y recompensa) y las nociones de política y función de valor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 63,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Ecuación de Bellman y cota del factor gamma",
+   "detalle": "Se explica la recursión de Bellman para el valor esperado y por qué gamma menor que 1 hace que la función de valor esté acotada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 257,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Valor óptimo y política óptima",
+   "detalle": "Se define V* como el mejor valor posible sobre todas las políticas, con la ecuación recursiva con max y la política óptima asociada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 448,
+   "fin_s": 614
+  },
+  {
+   "inicio": "10:14",
+   "tema": "Relación entre política y valor",
+   "detalle": "Se muestra cómo una política induce una función de valor (evaluación de política) y cómo un valor induce una política greedy, con la sutileza de que no siempre se recupera el mismo valor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 614,
+   "fin_s": 745
+  },
+  {
+   "inicio": "12:25",
+   "tema": "Value iteration y contracción de Bellman",
+   "detalle": "Se describe el algoritmo iterativo de value iteration y se argumenta su convergencia porque el operador de Bellman es una contraction mapping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 745,
+   "fin_s": 902
+  },
+  {
+   "inicio": "15:02",
+   "tema": "Policy iteration",
+   "detalle": "Se presenta el algoritmo que alterna evaluación de la política y mejora greedy hasta que la política converge a pi*.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 902,
+   "fin_s": 1059
+  },
+  {
+   "inicio": "17:39",
+   "tema": "Aprendizaje de Psa cuando el modelo no es dado",
+   "detalle": "Se introduce la distinción model-based vs model-free y se estiman las probabilidades de transición con conteos tipo máxima verosimilitud a partir de trayectorias de un simulador.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1059,
+   "fin_s": 1527
+  },
+  {
+   "inicio": "25:27",
+   "tema": "Algoritmo de aprendizaje de modelo con value iteration",
+   "detalle": "Se describe el loop que alterna ejecutar la política, estimar Psa con los datos acumulados, correr value iteration sobre el modelo estimado y actualizar la política, con preguntas sobre exploración exhaustiva.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1527,
+   "fin_s": 2246
+  },
+  {
+   "inicio": "37:26",
+   "tema": "Discretización de estados continuos y maldición de la dimensionalidad",
+   "detalle": "Se propone discretizar el espacio de estados y se muestran sus problemas: mala generalización frente a regresión lineal y explosión combinatoria en espacios de muchas dimensiones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2246,
+   "fin_s": 2921
+  },
+  {
+   "inicio": "48:41",
+   "tema": "Modelo lineal del simulador con estados continuos",
+   "detalle": "Se plantea aprender un simulador con forma St+1 = A St + B at, ajustado por mínimos cuadrados sobre tuplas (s, a, s') de múltiples trayectorias.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2921,
+   "fin_s": 3804
+  },
+  {
+   "inicio": "1:03:24",
+   "tema": "Modelo estocástico con ruido gaussiano",
+   "detalle": "Se agrega un término de ruido epsilon con media cero y covarianza Sigma estimada por MLE a partir de los residuos, para representar mejor la incertidumbre del sistema.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3804,
+   "fin_s": 4226
+  },
+  {
+   "inicio": "1:10:26",
+   "tema": "Función de valor continua y aproximación lineal",
+   "detalle": "Se escribe la ecuación de Bellman con integral sobre estados continuos y se aproxima V(s) = theta^T phi(s) con un feature map definido por el problema.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4226,
+   "fin_s": 4587
+  },
+  {
+   "inicio": "1:16:27",
+   "tema": "Algoritmo de fitted value iteration",
+   "detalle": "Se detalla el procedimiento: muestrear estados, estimar Q por Monte Carlo con el modelo aprendido, tomar el máximo como etiqueta Y_i y ajustar theta por mínimos cuadrados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4587,
+   "fin_s": 5484
+  },
+  {
+   "inicio": "1:31:24",
+   "tema": "Interpretación de fitted value iteration y falta de convergencia",
+   "detalle": "Se compara con value iteration exacta: el ajuste proyecta el valor objetivo sobre el subespacio de funciones parametrizadas, lo que puede impedir la convergencia garantizada.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 5484,
+   "fin_s": 6101
+  },
+  {
+   "inicio": "1:41:41",
+   "tema": "Mapa de enfoques: basados en valor vs en política",
+   "detalle": "Se ubican value iteration, policy iteration y fitted value iteration, y se distingue entre métodos model-based y model-free, donde en los segundos se aprende la función Q sin modelar las transiciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 6101,
+   "fin_s": 6306
+  },
+  {
+   "inicio": "1:45:06",
+   "tema": "Función Q, Q-learning y deep RL",
+   "detalle": "Se explica por qué conocer V* no alcanza sin el modelo, por qué se aprende Q(s, a) y cómo usar redes neuronales como aproximadores, lo que da lugar a deep RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 6306,
+   "fin_s": 6493
+  },
+  {
+   "inicio": "1:48:13",
+   "tema": "Métodos exactos, Monte Carlo y TD learning",
+   "detalle": "Se comparan la evaluación exacta, los métodos Monte Carlo que siguen la política hasta el final y TD learning, que combina ambos y es el más usado en la práctica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 6493,
+   "fin_s": 6593
+  },
+  {
+   "inicio": "1:49:53",
+   "tema": "On-policy vs off-policy y conexión con causal inference",
+   "detalle": "Se diferencia aprender con la misma política que genera los datos de aprender sobre una política distinta, y se relaciona con la pregunta contrafáctica de la inferencia causal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 6593,
+   "fin_s": 6657
+  },
+  {
+   "inicio": "1:50:57",
+   "tema": "Historia del campo y cierre de la clase",
+   "detalle": "Se menciona el origen del RL en el control óptimo, el uso de redes neuronales para aproximar valor o política, y se anuncia que la próxima clase empieza aprendizaje no supervisado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 6657,
+   "fin_s": 6726
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

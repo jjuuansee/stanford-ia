@@ -1,0 +1,134 @@
+{
+ "resumen": "La clase explica dos enfoques de clasificación colectiva sobre grafos: la clasificación relacional, que propaga probabilidades de etiquetas solo con la estructura de la red, y la clasificación iterativa, que combina atributos de los nodos con las etiquetas de sus vecinos. Ilustra ambos con ejemplos numéricos y con un caso de clasificación de páginas web enlazadas.",
+ "temas": [
+  "Grafos y GNNs",
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Clasificación colectiva",
+  "Clasificación relacional probabilística",
+  "Supuesto de homofilia",
+  "Promedio ponderado de probabilidades de vecinos",
+  "Clasificación iterativa",
+  "Clasificadores Phi1 y Phi2",
+  "Vector resumen de etiquetas z",
+  "Grafos dirigidos (in y out)",
+  "Convergencia y número máximo de iteraciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase sobre clasificación relacional",
+   "detalle": "Se presentan los tres temas que se verán: clasificación relacional, clasificación iterativa y belief propagation.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Clasificación relacional probabilística: idea y fórmula",
+   "detalle": "Se define la probabilidad de clase de un nodo como el promedio ponderado de las probabilidades de sus vecinos, fijando las etiquetas conocidas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 36,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Supuesto de homofilia y límites del método",
+   "detalle": "Se explica que nodos conectados comparten etiqueta, que la convergencia no está garantizada y que el método no usa atributos de los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 164,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Ejemplo numérico de propagación de etiquetas",
+   "detalle": "Se recorre paso a paso la actualización de probabilidades de los nodos no etiquetados en varias iteraciones hasta que convergen.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 229,
+   "fin_s": 578
+  },
+  {
+   "inicio": "09:38",
+   "tema": "Motivación para incorporar atributos de nodos",
+   "detalle": "Se resume que el enfoque relacional solo usa estructura y etiquetas, y se plantea la necesidad de usar también las features de los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 578,
+   "fin_s": 643
+  },
+  {
+   "inicio": "10:43",
+   "tema": "Idea de la clasificación iterativa con Phi1 y Phi2",
+   "detalle": "Se describe entrenar un clasificador base sobre atributos (Phi1) y otro que recibe atributos y el resumen de vecinos (Phi2).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 643,
+   "fin_s": 739
+  },
+  {
+   "inicio": "12:19",
+   "tema": "Construcción del vector resumen de etiquetas z",
+   "detalle": "Se explica cómo representar las etiquetas de los vecinos con histogramas o fracciones que resumen su distribución alrededor de un nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 739,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Algoritmo en dos fases y criterio de convergencia",
+   "detalle": "Se detalla la fase de entrenamiento y aplicación de Phi1 y Phi2, y la iteración hasta que las etiquetas se estabilizan o se alcanza un máximo de iteraciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 866,
+   "fin_s": 1023
+  },
+  {
+   "inicio": "17:03",
+   "tema": "Ejemplo de clasificación de páginas web",
+   "detalle": "Se presenta un grafo dirigido de páginas enlazadas, donde cada nodo tiene features de palabras y el objetivo es predecir su tópico.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1023,
+   "fin_s": 1122
+  },
+  {
+   "inicio": "18:42",
+   "tema": "Clasificador base Phi1 sobre atributos de páginas",
+   "detalle": "Se muestra cómo Phi1 predice el tópico de cada página usando solo sus palabras, y dónde se equivoca.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1122,
+   "fin_s": 1250
+  },
+  {
+   "inicio": "20:50",
+   "tema": "Vector z para grafos dirigidos (incoming y outgoing)",
+   "detalle": "Se define un vector de cuatro dimensiones que cuenta, para entrantes y salientes, si hay vecinos de cada clase, y se ejemplifica en los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1250,
+   "fin_s": 1444
+  },
+  {
+   "inicio": "24:04",
+   "tema": "Entrenamiento y aplicación de Phi2 sobre el grafo",
+   "detalle": "Se entrena Phi2 con features y z en el conjunto etiquetado, y luego se usa para reactualizar predicciones en los nodos no etiquetados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1444,
+   "fin_s": 1571
+  },
+  {
+   "inicio": "26:11",
+   "tema": "Iteración de Phi2 hasta converger",
+   "detalle": "Se explica que al cambiar una predicción cambian los z de los vecinos, por lo que hay que reaplicar Phi2 hasta que no cambien etiquetas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1571,
+   "fin_s": 1635
+  },
+  {
+   "inicio": "27:15",
+   "tema": "Resumen comparativo de ambos enfoques",
+   "detalle": "Se repasa que la clasificación relacional usa solo estructura y etiquetas, mientras que la iterativa suma atributos mediante dos clasificadores.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1635,
+   "fin_s": 1760
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

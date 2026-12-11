@@ -1,0 +1,41 @@
+# Stanford Seminar - New Chip Technologies for AI and for Asia: the Edge is Where the Action is!
+
+**Videos sueltos de IA** · Clase 66 de 98 · 1 h 18 min · [Ver en YouTube](https://www.youtube.com/watch?v=kFL0knSBMgo)
+
+## Resumen
+
+Gary Brown, director de marketing de IA para IoT en Intel, explica por qué los chips de IA para edge computing son cada vez más importantes frente a la nube. Repasa los requisitos de latencia, potencia y privacidad, la arquitectura de chips como Movidius y ejemplos de uso en Asia y Estados Unidos.
+
+**Temas:** [Sistemas, GPUs y eficiencia](../../temas/sistemas-gpus-y-eficiencia.md) · [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md)
+
+**Conceptos:** edge computing, inference vs. training, deep neural networks, TOPS por watt, latencia y privacidad en el edge, movimiento de datos en chip, VPU (Movidius), AI boxes y edge servers, workload consolidation, ecosistema de partners y dev kits, Ley de Moore, OpenVINO
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=kFL0knSBMgo) | **Bienvenida y presentación de Gary Brown** | Richard Dasher presenta la serie sobre edge computing, a los sponsors del programa y la trayectoria profesional del speaker en Intel. |
+| [03:20](https://www.youtube.com/watch?v=kFL0knSBMgo&t=200s) | **Encuadre: visión humana, neurociencia y origen de la IA** | Gary plantea la importancia de la visión en el cerebro, cómo las neurociencias inspiraron los modelos de neuronas y por qué la IA se volvió viable solo recientemente. |
+| [06:26](https://www.youtube.com/watch?v=kFL0knSBMgo&t=386s) | **Chips IP y definición de edge computing** | Se explica el modelo de licenciamiento de IP en semiconductores y se define el edge como la red donde están los sensores, distinguiéndolo del edge de telecom y del data center. |
+| [11:08](https://www.youtube.com/watch?v=kFL0knSBMgo&t=668s) | **Volumen de datos y casos de uso en edge** | Se muestran estimaciones de datos generados en el edge y ejemplos como predicción de demanda en comida rápida, smart cities, detección de defectos industriales y autos autónomos. |
+| [15:46](https://www.youtube.com/watch?v=kFL0knSBMgo&t=946s) | **Crecimiento económico de la IA y por qué ahora** | Se presentan proyecciones de crecimiento del mercado de IA y se explica que la potencia de cómputo accesible en dispositivos pequeños hizo viable hoy algoritmos precisos. |
+| [16:49](https://www.youtube.com/watch?v=kFL0knSBMgo&t=1009s) | **Deep learning, entrenamiento e inferencia** | Se describe cómo funcionan las redes neuronales profundas por capas, la diferencia entre entrenar en el data center y hacer inferencia en el dispositivo, y las métricas de inferencia. |
+| [23:03](https://www.youtube.com/watch?v=kFL0knSBMgo&t=1383s) | **Mercado de chips edge vs data center** | Gary compara el crecimiento proyectado de silicio para inferencia en endpoints y edge frente al de entrenamiento en data centers. |
+| [24:37](https://www.youtube.com/watch?v=kFL0knSBMgo&t=1477s) | **Requisitos del edge: cómputo, latencia, potencia y privacidad** | Se detallan las exigencias de operaciones por segundo, baja latencia, eficiencia energética para evitar calor y la ventaja de mantener los datos on premise. |
+| [27:44](https://www.youtube.com/watch?v=kFL0knSBMgo&t=1664s) | **Innovación en chips y Hot Chips 2019** | Se analizan los desafíos de memoria, arquitectura y Ley de Moore, y se relata la cantidad de chips de inferencia y entrenamiento anunciados en Hot Chips 2019. |
+| [30:19](https://www.youtube.com/watch?v=kFL0knSBMgo&t=1819s) | **Dev kits y ecosistema de socios en Asia** | Se presentan kits de desarrollo con aceleradores de IA, como el Vision Seed de Tencent, y el canal de socios de hardware, software e integradores en Taiwán, Japón, Corea e India. |
+| [34:28](https://www.youtube.com/watch?v=kFL0knSBMgo&t=2068s) | **Demo de 16 cámaras para seguridad y tráfico** | Se muestra un servidor de borde que procesa 16 canales de video con modelos de reconocimiento de patentes, clasificación de autos y seguimiento de personas para seguridad pública. |
+| [37:06](https://www.youtube.com/watch?v=kFL0knSBMgo&t=2226s) | **Productos Intel y arquitectura Movidius** | Se repasa la línea de productos de dispositivos, servidores edge y AI boxes, y se explica que el chip Movidius logra eficiencia minimizando el movimiento de datos con scratch pad memory y núcleos heterogéneos. |
+| [43:18](https://www.youtube.com/watch?v=kFL0knSBMgo&t=2598s) | **Empresas japonesas: Leap Mind y Morpho** | Se describen Leap Mind, que comprime redes convolucionales para hardware pequeño, y Morpho, que aplica IA a fotografía computacional en celulares. |
+| [45:24](https://www.youtube.com/watch?v=kFL0knSBMgo&t=2724s) | **Tendencias: software, cloud y consolidación de cargas** | Se habla de herramientas como OpenVINO, el desarrollo en la nube y la tendencia a consolidar múltiples cargas de trabajo en una sola placa o PC industrial. |
+| [50:35](https://www.youtube.com/watch?v=kFL0knSBMgo&t=3035s) | **Clima de la industria y geopolítica** | Se discute el renacer del financiamiento a startups de chips por la IA y cómo las tensiones comerciales entre Estados Unidos y China afectan la industria. |
+| [56:48](https://www.youtube.com/watch?v=kFL0knSBMgo&t=3408s) | **Privacidad, reconocimiento facial y diferencias regionales** | Se debate cómo cambian las normas de privacidad entre regiones y cómo se despliega el reconocimiento de patentes y facial según la cultura y las decisiones locales. |
+| [57:18](https://www.youtube.com/watch?v=kFL0knSBMgo&t=3438s) | **Economía de escala: smartphones vs chips dedicados** | Se responde por qué no reutilizar los procesadores de celulares en el edge, señalando que su costo, sus funciones específicas y la necesidad de personalización los hacen poco directos. |
+| [1:00:24](https://www.youtube.com/watch?v=kFL0knSBMgo&t=3624s) | **Aceleración real, fotónica y neuromórfico** | Se explica que la ganancia de un acelerador depende de la línea base y el algoritmo, y se mencionan la fotónica de silicio y la computación neuromórfica como líneas experimentales. |
+| [1:03:28](https://www.youtube.com/watch?v=kFL0knSBMgo&t=3808s) | **Fin de la Ley de Moore y arquitectura** | Gary sostiene que todavía hay mejoras por el lado de los transistores y, sobre todo, de la arquitectura, con memoria cerca de los motores de cómputo. |
+| [1:05:36](https://www.youtube.com/watch?v=kFL0knSBMgo&t=3936s) | **CPU vs VPU y motivos de consolidación** | Se diferencia el procesador VPU especializado en visión de las CPU y GPU generales, y se explica que la consolidación responde al costo total de propiedad, la eficiencia y la latencia. |
+| [1:06:38](https://www.youtube.com/watch?v=kFL0knSBMgo&t=3998s) | **Diferencias regionales de uso en Asia** | Se comparan casos de uso por país: cámaras de tráfico en China, automatización industrial y robótica en Japón, placas y ODMs en Taiwán, y dev kits desde India. |
+| [1:08:42](https://www.youtube.com/watch?v=kFL0knSBMgo&t=4122s) | **Decoupling, competencia china y fabs TSMC** | Se analiza si las restricciones a empresas chinas impulsarán más competidores locales y se aclara que los chips se fabrican en fundiciones como TSMC además de en Intel. |
+| [1:10:46](https://www.youtube.com/watch?v=kFL0knSBMgo&t=4246s) | **Impacto social y caso de conservación con National Geographic** | Se pregunta cómo medir que la IA mejora la vida y se presenta un proyecto de cámaras con visión computacional para detectar cazadores furtivos antes de que maten animales. |
+| [1:14:25](https://www.youtube.com/watch?v=kFL0knSBMgo&t=4465s) | **Métricas: rendimiento por watt y benchmarks** | Se explica que no hay una única métrica y que conviene medir energía total por tarea, inferencias por segundo y benchmarks como ResNet-50, según precisión y formato numérico. |
+| [1:16:27](https://www.youtube.com/watch?v=kFL0knSBMgo&t=4587s) | **Startups coreanas, dev kits caseros y pasantía** | Se mencionan fuentes para startups coreanas, se pregunta por un mercado hogareño de cajas edge y Gary cierra ofreciendo una pasantía de marketing en Intel. |

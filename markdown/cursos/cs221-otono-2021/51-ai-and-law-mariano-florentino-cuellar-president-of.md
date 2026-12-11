@@ -1,0 +1,33 @@
+# AI and Law · Mariano-Florentino Cuéllar, President of the Carnegie Endowment for International Peace
+
+**CS221 — Artificial Intelligence: Principles and Techniques (Otoño 2021)** · Clase 51 de 60 · 1 h 15 min · [Ver en YouTube](https://www.youtube.com/watch?v=_-hBu3_Jz-0)
+
+## Resumen
+
+Mariano-Florentino Cuéllar, presidente del Carnegie Endowment y juez de la Corte Suprema de California, argumenta que el impacto de la IA depende de las leyes y las organizaciones que la median, y que muchas reglas jurídicas ya existentes pueden aplicarse a estos sistemas. Usa el caso de Robert Williams, arrestado por un error de reconocimiento facial, para analizar responsabilidad, sesgos, decisiones automatizadas y los dilemas de la IA en la sociedad y la política pública.
+
+**Temas:** [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Interacción humano-IA](../../temas/interaccion-humano-ia.md) · [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** Técnicas de IA vs. sistemas de IA, Reconocimiento facial y caso Robert Williams, Decision support vs. decisión automatizada, Sesgo racial en algoritmos (COMPAS), Racionalidad acotada (bounded rationality), Sistemas expertos, Responsabilidad civil (tort law) y least cost avoider, Agency law y contract law aplicados a IA, Riesgo catastrófico vs. riesgos presentes, Datos como propiedad y privacidad, Equal Protection y strict scrutiny, Sistemas sociotécnicos y relaciones de poder
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=_-hBu3_Jz-0) | **Presentación del orador y objetivos de la charla** | Se presenta a Cuéllar y se explica que la charla busca mostrar por qué la IA es relevante para la política, el derecho y las relaciones internacionales. |
+| [01:38](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=98s) | **Tesis: la IA está mediada por leyes y organizaciones** | Se distingue entre técnicas de IA y sistemas de IA, y se sostiene que el impacto social depende de reglas jurídicas e instituciones que ya existen. |
+| [06:53](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=413s) | **Beneficios de la IA: nutrición, educación y justicia** | Se muestran aplicaciones positivas como la eficiencia en la distribución de alimentos, el acceso a la educación, el control ambiental con imágenes satelitales y la ayuda a personas sin abogado. |
+| [10:38](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=638s) | **Caso Robert Williams y otros dominios de riesgo** | Se analiza el arresto injusto de Robert Williams por reconocimiento facial y se extiende el problema a exámenes, vigilancia remota y seguros. |
+| [14:48](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=888s) | **La burocracia según Max Weber** | Se usa la teoría de Weber sobre la burocracia como máquina de decisión racional para entender la tensión entre eficiencia, reglas y automatización. |
+| [16:58](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=1018s) | **Recomendación vs. decisión automatizada y responsabilidad** | Se discute cómo es difícil distinguir un sistema que asiste una decisión de uno que en la práctica la toma, y qué implica eso para auditorías y responsabilidad. |
+| [19:02](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=1142s) | **Cognición humana vs. IA: percepción y errores** | Se comparan los límites de la percepción y la motivación humanas con las fallas de los sistemas de visión, incluyendo sesgos por raza y vulnerabilidades como el hacking. |
+| [23:17](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=1397s) | **Ramas del derecho aplicables a la IA** | Se repasan agency law, derecho administrativo y tort law como marcos ya existentes para atribuir responsabilidad por acciones de agentes automatizados y decisiones de gobierno. |
+| [27:28](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=1648s) | **Historia de la IA: de la lógica a los sistemas expertos e internet** | Se recorre el aporte de Herbert Simon, la racionalidad acotada, la good old fashioned AI, los sistemas expertos de Feigenbaum y el impacto de los datos masivos de internet. |
+| [32:14](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=1934s) | **Sistemas sociotécnicos, poder y lenguaje** | Se explica que la IA es un sistema inserto en instituciones con relaciones de poder, y se advierte que los modelos de lenguaje a gran escala pueden persuadir y ser difíciles de auditar. |
+| [36:54](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=2214s) | **Riesgos presentes vs. riesgos catastróficos y nuevos conflictos** | Se argumenta que los daños actuales son más urgentes que los riesgos existenciales, y se analizan la responsabilidad por autos autónomos, el poder en empresas y armas autónomas, y la dificultad de traducir valores humanos a código. |
+| [42:06](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=2526s) | **Bien social: lo que la gente quiere vs. su bienestar** | Se plantea la tensión entre diseñar sistemas que satisfagan preferencias declaradas o reveladas y sistemas que mejoren el bienestar real de las personas. |
+| [44:14](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=2654s) | **Preguntas: normas existentes, contratos y peritos** | Se responde sobre contract law y tort law aplicados a transacciones entre sistemas, y sobre cómo los jueces manejan peritos y sistemas opacos, con el riesgo de que la IA genere una ilusión de comprensión. |
+| [53:05](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=3185s) | **Cooperación internacional, rivalidad y privacidad** | Se discute cómo equilibrar la competencia geopolítica en IA con la colaboración científica, y el peso de las diferencias de valores sobre privacidad y acceso a datos. |
+| [58:56](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=3536s) | **Datos, propiedad y normas de uso** | Se analiza si el control de datos equivale a propiedad, el marco regulatorio cruzado de leyes estaduales y federales, y el dilema entre minar datos públicos y exigir borrado al cumplir su propósito. |
+| [1:04:12](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=3852s) | **Fallas fuera del laboratorio y responsabilidad legal** | Se explican tres vías jurídicas para el riesgo de la IA en el mundo real: tort law por negligencia, contract law por garantías implícitas y regulación administrativa tipo FDA. |
+| [1:08:53](https://www.youtube.com/watch?v=_-hBu3_Jz-0&t=4133s) | **Sesgo racial en COMPAS, estándares de desempeño y cierre** | Se analiza cómo tratar sesgos raciales en algoritmos sin clasificación explícita, las compensaciones de recalibrar modelos y qué nivel de error social es tolerable, antes de cerrar la charla y el Q&A. |

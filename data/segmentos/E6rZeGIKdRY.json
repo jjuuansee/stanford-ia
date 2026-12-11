@@ -1,0 +1,144 @@
+{
+ "resumen": "La clase continúa el aprendizaje no supervisado con el método de momentos: se calcula el tercer momento de una mezcla de Gaussianas y se reduce el problema a tensor decomposition. Después se introduce el clustering espectral, usando un modelo de bloques estocásticos (SBM) para mostrar por qué los autovectores de la matriz de adyacencia revelan la estructura de comunidades.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Grafos y GNNs"
+ ],
+ "conceptos": [
+  "método de momentos",
+  "tercer momento de una Gaussiana",
+  "mezcla de Gaussianas",
+  "tensor decomposition",
+  "descomposición CP y rango de un tensor",
+  "condiciones undercomplete y overcomplete",
+  "ICA, HMM y topic models",
+  "clustering espectral",
+  "matriz de adyacencia y autovectores",
+  "stochastic block model (SBM)",
+  "perturbación espectral y Davis-Kahan"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de la clase anterior y motivación del tercer momento",
+   "detalle": "Se recuerda la mezcla de Gaussianas y por qué el segundo momento no alcanza para recuperar las medias, lo que motiva usar el tercer momento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 139
+  },
+  {
+   "inicio": "02:19",
+   "tema": "Demostración del tercer momento de una Gaussiana",
+   "detalle": "Se calcula entrada por entrada la esperanza de z⊗z⊗z para una Gaussiana con media a y covarianza identidad, expandiendo los términos y usando la independencia de las coordenadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 139,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Verificación tensorial del lema",
+   "detalle": "Se comprueba que la fórmula entrada por entrada coincide con la forma tensorial, observando qué coordenadas del vector v contribuyen en cada caso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 828,
+   "fin_s": 1237
+  },
+  {
+   "inicio": "20:37",
+   "tema": "Tercer momento de la mezcla y reducción a tensor decomposition",
+   "detalle": "Se aplica el lema a cada componente de la mezcla, se eliminan los términos extra con el primer momento y el problema queda como descomponer un tensor en componentes rango-1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1237,
+   "fin_s": 1432
+  },
+  {
+   "inicio": "23:52",
+   "tema": "Definición de rango CP y unicidad de la descomposición",
+   "detalle": "Se define tensor rango-1 y el rango de un tensor como la mínima cantidad de términos rango-1 que lo suman, y se discute por qué tensores y matrices difieren en simetría y rotaciones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1432,
+   "fin_s": 1870
+  },
+  {
+   "inicio": "31:10",
+   "tema": "Casos ortogonal, independiente y overcomplete",
+   "detalle": "Se revisan cuándo la descomposición se puede hacer en tiempo polinomial: componentes ortogonales, linealmente independientes, y el caso overcomplete con tensores de orden más alto o componentes aleatorias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1870,
+   "fin_s": 2429
+  },
+  {
+   "inicio": "40:29",
+   "tema": "ICA, HMM, topic models y robustez al error",
+   "detalle": "Se listan otros modelos latentes que se resuelven con el mismo método (ICA, hidden Markov models, topic models) y se discute por qué los algoritmos deben tolerar errores de estimación del momento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2429,
+   "fin_s": 2841
+  },
+  {
+   "inicio": "47:21",
+   "tema": "Clustering espectral: marco general y matriz de similitud",
+   "detalle": "Se introduce el enfoque de clustering espectral a partir de una matriz de similitud entre puntos, con ejemplos de imágenes y de redes sociales.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2841,
+   "fin_s": 3243
+  },
+  {
+   "inicio": "54:03",
+   "tema": "Particiones de grafos y eigendescomposición",
+   "detalle": "Se plantea que particionar un grafo en componentes muy conectadas se relaciona con la eigendescomposición de su matriz de adyacencia, algo combinatorio que se vuelve algebraico.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3243,
+   "fin_s": 3447
+  },
+  {
+   "inicio": "57:27",
+   "tema": "Stochastic block model: definición del modelo",
+   "detalle": "Se define el SBM con dos comunidades ocultas, donde las aristas dentro de cada grupo tienen probabilidad p y entre grupos q, con p mayor que q.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3447,
+   "fin_s": 3673
+  },
+  {
+   "inicio": "1:01:13",
+   "tema": "Caso trivial con p=0.5 y q=0",
+   "detalle": "Cuando los grupos están desconectados, se puede recuperar cada comunidad con un recorrido por vecinos, lo que motiva una solución algebraica más general.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3673,
+   "fin_s": 3829
+  },
+  {
+   "inicio": "1:03:49",
+   "tema": "Autovectores de la esperanza G bar del SBM",
+   "detalle": "Se muestra que el autovector principal de G bar es el vector de unos y el segundo tiene signos opuestos en cada bloque, así que basta leerlo para obtener la pertenencia a cada comunidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3829,
+   "fin_s": 4381
+  },
+  {
+   "inicio": "1:13:01",
+   "tema": "Intuición de bloques, permutaciones y autovectores",
+   "detalle": "Se explica por qué los autovectores siguen la estructura por bloques aunque se permuten los nodos, y por qué el vector de unos se destaca como autovector principal al agregar ruido de fondo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4381,
+   "fin_s": 4944
+  },
+  {
+   "inicio": "1:22:24",
+   "tema": "Perturbación: G cerca de su esperanza y Davis-Kahan",
+   "detalle": "Se plantea que G es la esperanza más un ruido, y que si el ruido en norma de operador es chico, el autovector de G se parece al de la esperanza, según el teorema de Davis-Kahan.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4944,
+   "fin_s": 5230
+  },
+  {
+   "inicio": "1:27:10",
+   "tema": "Múltiples clusters, ruido y preguntas finales",
+   "detalle": "Se discute cómo el ruido afecta a varios autovectores a la vez, se responden preguntas sobre controlar el ruido en todas las direcciones y se anuncia el tema de la próxima clase.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 5230,
+   "fin_s": 5431
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,161 @@
+{
+ "resumen": "Andrew Ng conversa con Chelsea Finn (Stanford) sobre por qué la robótica es difícil de generalizar: las demos impresionantes suelen funcionar solo en entornos controlados. Finn explica sus líneas de trabajo en datos diversos, simulación, meta-learning y reinforcement learning, y comenta cómo es trabajar en un laboratorio de robótica y qué recursos sirven para empezar.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "Generalización en robótica",
+  "Robustez ante cambios del entorno",
+  "Datos diversos recolectados por robots",
+  "Simulación y brecha sim-to-real",
+  "Robots en entornos no controlados (hogares)",
+  "Meta-learning",
+  "Optimización bilevel",
+  "Debugging de hardware y software",
+  "Reward function aprendida",
+  "Reinforcement learning end-to-end desde pixeles",
+  "Datasets compartidos para robótica",
+  "ROS (Robot Operating System)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y elección de la carrera",
+   "detalle": "Finn cuenta por qué eligió computer science y machine learning por su flexibilidad y su interés en que las computadoras perciban y actúen.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Demos de robots y robustez ante cambios",
+   "detalle": "Se discute qué pueden hacer realmente los robots, por qué los videos impresionantes suelen estar ajustados a un entorno particular y qué preguntas hacerse ante una demo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 163,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Datos diversos para generalizar en robótica",
+   "detalle": "Finn propone replicar el éxito de los grandes datasets en robótica usando datos recolectados por los propios robots, demostraciones y videos de humanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 319,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "Simulación y sus límites",
+   "detalle": "Se analiza por qué la simulación ayuda pero no alcanza: la física imprecisa, el costo computacional y el trabajo manual de crear contenido realista.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 444,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Robots en hogares y cocinas",
+   "detalle": "Finn explica que los entornos controlados como las fábricas funcionan bien, y que el objetivo a largo plazo es llevar robots a hogares y oficinas recolectando datos allí.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 602,
+   "fin_s": 668
+  },
+  {
+   "inicio": "11:08",
+   "tema": "Cuántas cocinas necesita un robot",
+   "detalle": "Ng pregunta cuántos ejemplos hacen falta para que un robot haga una tarea en una cocina nueva, y Finn estima decenas o miles según la complejidad, con límites aun así.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 668,
+   "fin_s": 764
+  },
+  {
+   "inicio": "12:44",
+   "tema": "Meta-learning: aprender a aprender",
+   "detalle": "Se explica cómo el meta-learning optimiza la capacidad de adaptarse rápido a nuevas situaciones, desde ajustar un learning rate hasta optimizar todo el algoritmo, con el enfoque bilevel de la tesis de Finn.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 764,
+   "fin_s": 893
+  },
+  {
+   "inicio": "14:53",
+   "tema": "Trabajo diario en un laboratorio de robótica",
+   "detalle": "Finn describe el flujo de trabajo: simulación, control del robot real, recolección de datos con VR y evaluación de modelos corriendo en hardware.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 893,
+   "fin_s": 1024
+  },
+  {
+   "inicio": "17:04",
+   "tema": "Debugging de hardware y software",
+   "detalle": "Se compara depurar software y machine learning con depurar robots, donde los fallos pueden venir de motores, cámaras o datos, y se habla de la dificultad de reemplazar piezas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1024,
+   "fin_s": 1189
+  },
+  {
+   "inicio": "19:49",
+   "tema": "Desafíos del reinforcement learning en robots",
+   "detalle": "Se analiza que el mundo real no da score, por lo que hay que aprender la reward function (con demostraciones o inverse RL) y automatizar el reseteo entre intentos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1189,
+   "fin_s": 1347
+  },
+  {
+   "inicio": "22:27",
+   "tema": "Primeros trabajos end-to-end de píxeles a torques",
+   "detalle": "Finn relata cómo una red neuronal mapeó directamente imágenes de cámara a torques de articulaciones, un enfoque que al principio fue resistido por la comunidad robótica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1347,
+   "fin_s": 1476
+  },
+  {
+   "inicio": "24:36",
+   "tema": "Futuro: end-to-end y datasets más grandes",
+   "detalle": "Finn predice que crecerá el uso de redes neuronales en robótica y que la mayoría de los proyectos deberían reutilizar datasets mucho más grandes, como ImageNet en visión.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1476,
+   "fin_s": 1605
+  },
+  {
+   "inicio": "26:45",
+   "tema": "Estandarizar plataformas para compartir datos",
+   "detalle": "Se propone empezar con una plataforma robótica común y datos diversos sobre ella, y luego diversificar gradualmente hardware, controladores y entornos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1605,
+   "fin_s": 1671
+  },
+  {
+   "inicio": "27:51",
+   "tema": "Reinforcement learning fuera de la robótica",
+   "detalle": "Finn cuenta un trabajo de meta-RL que da feedback a estudiantes de programación analizando bugs en juegos como Breakout, y Ng comenta anécdotas sobre soldadura.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1671,
+   "fin_s": 1766
+  },
+  {
+   "inicio": "29:26",
+   "tema": "Consejos para empezar en RL y robótica",
+   "detalle": "Finn recomienda construir algo propio, empezar en simulación o con hardware barato como LEGO o un smartphone, y aclara que la robótica es muy difícil pero gratificante.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1766,
+   "fin_s": 1897
+  },
+  {
+   "inicio": "31:37",
+   "tema": "Recursos para aprender RL y robótica",
+   "detalle": "Se mencionan cursos, el libro de Sutton y Barto, el motor de física MuJoCo y ROS como herramienta para interactuar con robots.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1897,
+   "fin_s": 1961
+  },
+  {
+   "inicio": "32:41",
+   "tema": "Cierre y presentación de la invitada",
+   "detalle": "Ng y Finn cierran reconociendo que el campo se vuelve más accesible cada año y se despiden.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1961,
+   "fin_s": 1999
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,209 @@
+{
+ "resumen": "Última clase de CS230 (Stanford, otoño 2018), donde se construye paso a paso un chatbot para inscribir alumnos y consultar cursos, usando intent detection, slot filling con etiquetas BIO, entrenamiento conjunto y redes de memoria para manejar contexto. Después se repasan la evaluación de chatbots, los asistentes por voz, consejos para el proyecto final, próximos pasos y un cierre de Andrew Ng sobre el impacto de la IA fuera de la industria del software.",
+ "temas": [
+  "Interacción humano-IA",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Intent detection",
+  "Slot filling",
+  "Etiquetado BIO",
+  "Entrenamiento conjunto (joint training)",
+  "Data augmentation con plantillas",
+  "End-to-end memory networks",
+  "Manejo de contexto multi-turn",
+  "Knowledge graph",
+  "Evaluación con precision, recall y F1",
+  "Mean Opinion Score",
+  "Speech-to-text y text-to-speech",
+  "Aprendizaje por refuerzo para elegir respuestas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida, repaso del curso y concurso de Menti",
+   "detalle": "Se repasan los temas vistos en diez semanas y se anuncia un concurso con créditos de GPU como premio.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Caso de estudio: chatbot para inscribirse en cursos",
+   "detalle": "Se presentan dos objetivos del asistente, inscribir alumnos y consultar oferta de materias, acotados a un dominio restringido.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 131,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Lluvia de ideas de métodos para el chatbot",
+   "detalle": "Los alumnos proponen RNN, transfer learning, attention, RL y embeddings, y el docente comenta cuáles tienen sentido.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 230,
+   "fin_s": 397
+  },
+  {
+   "inicio": "06:37",
+   "tema": "Vocabulario: utterance, intent, slots y turns",
+   "detalle": "Se definen los términos básicos de los asistentes conversacionales y la diferencia entre diálogos de un turno y de varios turnos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 397,
+   "fin_s": 553
+  },
+  {
+   "inicio": "09:13",
+   "tema": "Detección de intención: datos y arquitectura",
+   "detalle": "Se analiza qué datos hacen falta (pares de frases e intención) y si conviene usar RNN o CNN para clasificar la intención.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 553,
+   "fin_s": 740
+  },
+  {
+   "inicio": "12:20",
+   "tema": "Slot filling y etiquetado BIO",
+   "detalle": "Se explica cómo etiquetar cada palabra con B, I y O para detectar slots de varias palabras, usando el ejemplo de vuelos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 740,
+   "fin_s": 929
+  },
+  {
+   "inicio": "15:29",
+   "tema": "Entrenamiento conjunto de intención y slots",
+   "detalle": "Se propone compartir las capas iniciales y sumar dos funciones de pérdida, una para la intención y otra para los slots.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 929,
+   "fin_s": 1091
+  },
+  {
+   "inicio": "18:11",
+   "tema": "Cómo conseguir datos etiquetados",
+   "detalle": "Se discuten opciones como Mechanical Turk, etiquetado manual, uso de datasets existentes y taggers ya entrenados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1091,
+   "fin_s": 1314
+  },
+  {
+   "inicio": "21:54",
+   "tema": "Data augmentation con plantillas y bases de datos",
+   "detalle": "Se generan frases nuevas insertando ciudades, fechas, cursos y códigos en plantillas, con etiquetas automáticas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1314,
+   "fin_s": 1440
+  },
+  {
+   "inicio": "24:00",
+   "tema": "Ejemplos de inscripción completa y con slots faltantes",
+   "detalle": "Se muestra cómo el sistema detecta la intención, identifica slots y decide cuándo pedir más información al usuario.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1440,
+   "fin_s": 1566
+  },
+  {
+   "inicio": "26:06",
+   "tema": "Manejo de contexto con memory networks",
+   "detalle": "Se describe una arquitectura que guarda el historial de mensajes y usa atención para resolver slots como el cuatrimestre o el año.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1566,
+   "fin_s": 1787
+  },
+  {
+   "inicio": "29:47",
+   "tema": "Recap del flujo de diálogo con slots faltantes",
+   "detalle": "Se repasa paso a paso cómo el bot pide el cuatrimestre, recibe la respuesta, completa los slots y realiza la inscripción.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1787,
+   "fin_s": 1850
+  },
+  {
+   "inicio": "30:50",
+   "tema": "Escalar el chatbot con knowledge graphs",
+   "detalle": "Se plantea que sin límites de intenciones y slots conviene usar un grafo de conocimiento que guíe qué preguntar después.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1850,
+   "fin_s": 1979
+  },
+  {
+   "inicio": "32:59",
+   "tema": "Evaluación del chatbot: métricas y juicio humano",
+   "detalle": "Se mencionan precision, recall y F1 por módulo, y evaluaciones humanas con escalas de puntaje como en un paper de RL de 2017.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1979,
+   "fin_s": 2208
+  },
+  {
+   "inicio": "36:48",
+   "tema": "Asistentes por voz: speech-to-text y text-to-speech",
+   "detalle": "Se indica qué módulos hacen falta para pasar de texto a voz y se citan papers como Deep Speech 2, Tacotron 2 y WaveNet.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2208,
+   "fin_s": 2242
+  },
+  {
+   "inicio": "37:22",
+   "tema": "Consejos y rúbrica para el proyecto final",
+   "detalle": "Se detallan los criterios de evaluación: abstract, tuning de hiperparámetros, redacción, justificación de decisiones, código y límite de cinco páginas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2242,
+   "fin_s": 2463
+  },
+  {
+   "inicio": "41:03",
+   "tema": "Próximos pasos después de CS230",
+   "detalle": "Se recomiendan materias de Stanford como NLP, visión, modelos generativos, grafos probabilísticos, CS229 y reinforcement learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2463,
+   "fin_s": 2562
+  },
+  {
+   "inicio": "42:42",
+   "tema": "Historia de las GPUs y el impacto de los estudiantes",
+   "detalle": "Andrew Ng cuenta el origen del primer servidor con GPU construido en un dormitorio y destaca que el trabajo de los alumnos puede importar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2562,
+   "fin_s": 2723
+  },
+  {
+   "inicio": "45:23",
+   "tema": "Ejemplos de aplicación: tostado de café y radiografías",
+   "detalle": "Se mencionan la optimización del tostado de café con machine learning y una app que diagnostica radiografías para zonas con poco acceso a radiólogos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2723,
+   "fin_s": 2882
+  },
+  {
+   "inicio": "48:02",
+   "tema": "Oportunidades de impacto social de la IA",
+   "detalle": "Se plantea que las habilidades en deep learning son escasas y pueden aplicarse a salud, clima, educación y manufactura.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2882,
+   "fin_s": 3009
+  },
+  {
+   "inicio": "50:09",
+   "tema": "Anécdota del tractor y disfrutar del trabajo",
+   "detalle": "Ng cuenta su experiencia manejando un tractor como metáfora de que el trabajo con IA también debe ser divertido.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3009,
+   "fin_s": 3106
+  },
+  {
+   "inicio": "51:46",
+   "tema": "Oportunidades de IA fuera de la industria del software",
+   "detalle": "Se argumenta que la mayor parte de la actividad económica y las oportunidades para la IA están fuera del sector software.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3106,
+   "fin_s": 3171
+  },
+  {
+   "inicio": "52:51",
+   "tema": "Agradecimientos y cierre del curso",
+   "detalle": "El equipo docente agradece el trabajo de los alumnos, invita a ver los proyectos en la sesión de posters y despide la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3171,
+   "fin_s": 3292
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

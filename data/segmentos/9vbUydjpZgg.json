@@ -1,0 +1,155 @@
+{
+ "resumen": "La clase trata sobre cómo definir tareas para que el meta-learning funcione bien, en especial el problema de la memorización (meta-overfitting), que aparece cuando las etiquetas son consistentes entre tareas. Luego presenta una solución basada en meta-regularización y métodos de meta-learning no supervisado que construyen tareas automáticamente a partir de datos sin etiquetar.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Teoría del aprendizaje",
+  "NLP y embeddings",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "Meta-learning",
+  "Memorización (meta-overfitting)",
+  "Tareas mutuamente excluyentes",
+  "Black-box meta-learning",
+  "MAML",
+  "Métodos no paramétricos (prototypical networks)",
+  "Meta-regularización",
+  "Bayes by Backprop",
+  "Divergencia KL",
+  "Flujo de información hacia theta",
+  "CACTUS (clustering para tareas)",
+  "UMTRA (aumentos de datos para tareas)",
+  "Enmascarado de palabras"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presentan los objetivos: entender cuándo ocurre la memorización en meta-learning y cómo construir tareas automáticamente.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Recap de enfoques de meta-learning y construcción de tareas",
+   "detalle": "Se repasan los enfoques black-box, optimization-based y no paramétricos, junto con las formas de construir tareas a partir de datos etiquetados.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 130,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Tareas mutuamente excluyentes y etiquetas consistentes",
+   "detalle": "Se explica que asignar etiquetas aleatorias por tarea obliga al modelo a usar el training set, mientras que etiquetas consistentes permiten una única función que resuelve todas las tareas, incluida una encuesta a la clase.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 351,
+   "fin_s": 1059
+  },
+  {
+   "inicio": "17:39",
+   "tema": "Memorización en Omniglot y preguntas de la clase",
+   "detalle": "Se muestra la caída de rendimiento de MAML con etiquetas consistentes, se discute si ocurre en modelos no paramétricos y se responden preguntas sobre el ignorar del training set.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1059,
+   "fin_s": 1623
+  },
+  {
+   "inicio": "27:03",
+   "tema": "Ejemplos de memorización en robótica y pose de objetos",
+   "detalle": "Se presentan casos de robótica con Meta-World y de predicción de orientación de objetos donde el modelo memoriza en lugar de adaptarse con datos, y se introduce el concepto de meta-overfitting.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1623,
+   "fin_s": 1908
+  },
+  {
+   "inicio": "31:48",
+   "tema": "Flujo de información y meta-regularización con ruido en pesos",
+   "detalle": "Se plantea que la información puede venir de theta o del training set, y se propone penalizar la información en theta con ruido en los pesos y una KL contra un prior normal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1908,
+   "fin_s": 2667
+  },
+  {
+   "inicio": "44:27",
+   "tema": "Preguntas sobre dropout, data augmentation y theta",
+   "detalle": "Se discute si dropout o augmentation ayudan a evitar la memorización y qué representan la media y varianza de theta.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2667,
+   "fin_s": 3016
+  },
+  {
+   "inicio": "50:16",
+   "tema": "Resultados de meta-regularización y garantías PAC-Bayes",
+   "detalle": "Se muestran mejoras de MAML y de conditional neural processes con meta-regularización, y se menciona la cota de generalización PAC-Bayes que la justifica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3016,
+   "fin_s": 3143
+  },
+  {
+   "inicio": "52:23",
+   "tema": "Meta-learning sin tareas: planteo y propuesta de tareas",
+   "detalle": "Se presenta el problema de meta-entrenar solo con datos sin etiquetar y se discute qué distribución de tareas conviene proponer (diversas pero estructuradas).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3143,
+   "fin_s": 3589
+  },
+  {
+   "inicio": "59:49",
+   "tema": "CACTUS: clustering en espacio latente para crear tareas",
+   "detalle": "Se generan embeddings no supervisados, se agrupan con k-means y cada par de clusters define una tarea de clasificación para meta-learning.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3589,
+   "fin_s": 3841
+  },
+  {
+   "inicio": "1:04:01",
+   "tema": "UMTRA: aumentos de datos con conocimiento de dominio",
+   "detalle": "Se construyen tareas muestreando imágenes y usando transformaciones que preservan la clase como ejemplos adicionales, con resultados en Omniglot y miniImageNet.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3841,
+   "fin_s": 4091
+  },
+  {
+   "inicio": "1:08:11",
+   "tema": "Preguntas sobre tareas no supervisadas y sus límites",
+   "detalle": "Se aclara que el objetivo no es un clasificador final sino few-shot en test, y se señalan fallas como muestrear imágenes de la misma clase.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4091,
+   "fin_s": 4378
+  },
+  {
+   "inicio": "1:12:58",
+   "tema": "Texto no etiquetado: language modeling y enmascarado de palabras",
+   "detalle": "Se comparan el enfoque de language modeling tipo GPT-3 y la construcción de tareas enmascarando palabras, con resultados frente a BERT y métodos supervisados.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4378,
+   "fin_s": 4662
+  },
+  {
+   "inicio": "1:17:42",
+   "tema": "Preguntas sobre dificultad de tareas, beta y resultados",
+   "detalle": "Se discute cómo elegir pares de palabras de dificultad adecuada, si conviene decaer beta en la regularización y por qué el enfoque no supervisado supera al supervisado en algunas tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4662,
+   "fin_s": 5004
+  },
+  {
+   "inicio": "1:23:24",
+   "tema": "Regresión de pose y combinación de tareas",
+   "detalle": "Se aclara que la pose se trata como regresión, que los modelos black-box y MAML combinan información de varios ejemplos, y se menciona combinar tareas supervisadas y no supervisadas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 5004,
+   "fin_s": 5210
+  },
+  {
+   "inicio": "1:26:50",
+   "tema": "BERT como baseline fuerte y cierre",
+   "detalle": "Se señala que BERT es una baseline fuerte aunque el método propuesto mejora en varios casos, y se cierra la clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 5210,
+   "fin_s": 5261
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

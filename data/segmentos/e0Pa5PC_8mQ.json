@@ -1,0 +1,176 @@
+{
+ "resumen": "La clase introduce los clasificadores probabilísticos, que devuelven una distribución de probabilidad sobre las clases en lugar de una única predicción, y los compara con los clasificadores de lista y los puntuales. Luego define la log-verosimilitud negativa promedio como métrica de evaluación y muestra que el mejor predictor constante es la distribución empírica, usando cross entropy y divergencia de Kullback-Leibler.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "clasificador probabilístico",
+  "clasificador de lista",
+  "distribución de probabilidad sobre clases",
+  "k-nearest neighbors probabilístico",
+  "maximum likelihood",
+  "log-verosimilitud negativa promedio",
+  "distribución empírica",
+  "cross entropy",
+  "entropía",
+  "divergencia de Kullback-Leibler",
+  "evaluación por log-likelihood en test"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "De clasificadores puntuales a predicciones más generales",
+   "detalle": "Se presenta la idea de extender el clasificador puntual, que da una sola predicción, hacia predicciones más generales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Clasificadores que devuelven listas ordenadas de guesses",
+   "detalle": "Se explica que un clasificador puede devolver un ranking de las mejores opciones, con ejemplos como la detección de peatones desde una cámara.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 37,
+   "fin_s": 264
+  },
+  {
+   "inicio": "04:24",
+   "tema": "Ejemplos de listas: recomendación y kNN con embeddings",
+   "detalle": "Se muestran sistemas de recomendación que devuelven un top 10 y cómo kNN sobre embeddings puede devolver los k representantes más cercanos como lista.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 264,
+   "fin_s": 367
+  },
+  {
+   "inicio": "06:07",
+   "tema": "Repaso de distribuciones de probabilidad sobre conjuntos finitos",
+   "detalle": "Se repasan las condiciones de una distribución (no negativa y suma uno), su notación funcional y su versión como vector K-dimensional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 367,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "El clasificador probabilístico como función que devuelve distribuciones",
+   "detalle": "Se define G(u) como una función que devuelve una distribución p-hat sobre V, lo que implica funciones que retornan funciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 566,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Relación entre clasificadores puntuales y probabilísticos",
+   "detalle": "Se muestra que un puntual es un caso particular de probabilístico y que se puede convertir un probabilístico en puntual por máxima verosimilitud, con el ejemplo del paraguas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 759,
+   "fin_s": 951
+  },
+  {
+   "inicio": "15:51",
+   "tema": "Formas de construir clasificadores probabilísticos",
+   "detalle": "Se enumeran árboles de decisión con hojas que contienen distribuciones, kNN probabilístico y predictores lineales o redes neuronales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 951,
+   "fin_s": 1016
+  },
+  {
+   "inicio": "16:56",
+   "tema": "Ejemplo visual de kNN probabilístico con k=8",
+   "detalle": "Se muestra en el plano cómo se calcula la probabilidad de cada color a partir de los ocho vecinos más cercanos de un punto de consulta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1016,
+   "fin_s": 1152
+  },
+  {
+   "inicio": "19:12",
+   "tema": "Evaluación de clasificadores de lista",
+   "detalle": "Se proponen métricas como el error por rango (top-1, top-2, top-3) y un sistema de puntaje ponderado por posición.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1152,
+   "fin_s": 1315
+  },
+  {
+   "inicio": "21:55",
+   "tema": "Intuición para evaluar clasificadores probabilísticos",
+   "detalle": "Se plantea que un buen predictor asigna alta probabilidad al resultado que efectivamente ocurrió, con el ejemplo de lluvia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1315,
+   "fin_s": 1416
+  },
+  {
+   "inicio": "23:36",
+   "tema": "Verosimilitud de los datos bajo distribuciones predichas",
+   "detalle": "Se define la probabilidad conjunta de la secuencia de datos como producto de las probabilidades predichas, asumiendo independencia, y se la llama verosimilitud al verla como función de las distribuciones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1416,
+   "fin_s": 1613
+  },
+  {
+   "inicio": "26:53",
+   "tema": "Log-verosimilitud negativa promedio como métrica",
+   "detalle": "Se pasa al logaritmo para convertir productos en sumas, se toma el negativo para minimizar y se normaliza por N para comparar datasets de distinto tamaño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1613,
+   "fin_s": 1744
+  },
+  {
+   "inicio": "29:04",
+   "tema": "El mejor clasificador constante minimiza la NLL",
+   "detalle": "Se plantea encontrar la distribución constante p-hat que minimiza la log-verosimilitud negativa promedio, análogo a la media en square loss y la mediana en absolute loss.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1744,
+   "fin_s": 1917
+  },
+  {
+   "inicio": "31:57",
+   "tema": "Cross entropy y reagrupación por categorías",
+   "detalle": "Se reescribe la suma sobre datos como suma sobre clases ponderada por la distribución empírica Q, obteniendo la cross entropy H(Q, p-hat).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1917,
+   "fin_s": 2139
+  },
+  {
+   "inicio": "35:39",
+   "tema": "Entropía y cross entropy",
+   "detalle": "Se definen la cross entropy y la entropía de una distribución, y se mencionan sus usos en teoría de la información y machine learning.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2139,
+   "fin_s": 2266
+  },
+  {
+   "inicio": "37:46",
+   "tema": "Divergencia de Kullback-Leibler como objetivo",
+   "detalle": "Se introduce la KL divergence como H(q, p) menos la entropía de q, lo que permite minimizar la cross entropy de forma equivalente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2266,
+   "fin_s": 2360
+  },
+  {
+   "inicio": "39:20",
+   "tema": "Prueba de no negatividad de la divergencia KL",
+   "detalle": "Se demuestra que la KL es mayor o igual que cero usando la desigualdad log x menor o igual que x menos 1, con valor cero cuando las distribuciones coinciden.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2360,
+   "fin_s": 2529
+  },
+  {
+   "inicio": "42:09",
+   "tema": "Conclusión: la distribución empírica es el mejor constante",
+   "detalle": "Como la KL es mínima cuando p-hat es igual a q, el mejor predictor constante es la distribución empírica y la cross entropy resultante es la entropía de q.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2529,
+   "fin_s": 2593
+  },
+  {
+   "inicio": "43:13",
+   "tema": "Resumen: puntual, probabilístico y evaluación por log-likelihood",
+   "detalle": "Se resume que un clasificador puntual da una sola predicción, uno probabilístico da una distribución, y los probabilísticos se evalúan con log-likelihood en test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2593,
+   "fin_s": 2625
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

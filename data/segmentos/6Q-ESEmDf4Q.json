@@ -1,0 +1,185 @@
+{
+ "resumen": "Clase de Stanford CS336 sobre scaling laws: arranca con su historia y fundamentos teóricos (data scaling, power laws en log-log), sigue con cómo usar scaling laws para decidir arquitectura, optimizador, hiperparámetros, batch size y learning rate, y termina con el análisis de Chinchilla (compute óptimo entre tokens y parámetros) y la tendencia actual a entrenar con muchos más tokens por parámetro.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "scaling laws",
+  "power law en log-log",
+  "data scaling",
+  "excess error / irreducible error",
+  "intrinsic dimensionality",
+  "critical batch size",
+  "muP (parametrización estable del learning rate)",
+  "joint data-model scaling",
+  "Chinchilla (20 tokens por parámetro)",
+  "IsoFLOP analysis",
+  "cosine learning rate schedule",
+  "tokens por parámetro e inference cost"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: construir el mejor LM con 100k H100",
+   "detalle": "Se plantea el escenario de tener mucho cómputo y la necesidad de ir más allá de copiar a otros, usando scaling laws para extrapolar desde modelos chicos a grandes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Historia y contexto de las scaling laws",
+   "detalle": "Desde las cotas de generalización de ML teórico y el paper de Bell Labs de 1993, pasando por Banko y Brill, hasta Hestness 2017 con sus tres regiones de comportamiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 162,
+   "fin_s": 629
+  },
+  {
+   "inicio": "10:29",
+   "tema": "Preguntas: ¿siempre hay scaling? Inverse scaling",
+   "detalle": "Se discute cuándo no se observa scaling, como en el inverse scaling prize y en situaciones fuera de distribución.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 629,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Data scaling: power laws en log-log",
+   "detalle": "Se muestran las relaciones lineales en log-log para compute, datos y parámetros según Kaplan, definiendo el excess error y la región de power law.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 725,
+   "fin_s": 943
+  },
+  {
+   "inicio": "15:43",
+   "tema": "Por qué polinomial: estimación de la media y dimensión intrínseca",
+   "detalle": "Con el ejemplo de estimar la media (pendiente -1) y un regresor no paramétrico en cajas (pendiente -1/D) se explica por qué las pendientes empíricas son tan chicas y su relación con la intrinsic dimensionality.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 943,
+   "fin_s": 1257
+  },
+  {
+   "inicio": "20:57",
+   "tema": "Usos del data scaling: mezclas y multi-epoch",
+   "detalle": "Se usan las data scaling laws para elegir composición de datos, entender rendimientos decrecientes al repetir datos y decidir entre repetir datos buenos o sumar datos nuevos de menor calidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1257,
+   "fin_s": 1483
+  },
+  {
+   "inicio": "24:43",
+   "tema": "Preguntas sobre el tamaño del modelo en data scaling",
+   "detalle": "Se aclara que en los plots de data scaling se usa un modelo muy grande para no saturar, y que en compute scaling modelo y datos crecen juntos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1483,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Scaling de arquitectura y optimizador",
+   "detalle": "Se comparan Transformers vs LSTMs, otras arquitecturas (GLU y mixture of experts ganan) y SGD vs Adam, viendo offsets constantes de compute.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1574,
+   "fin_s": 1791
+  },
+  {
+   "inicio": "29:51",
+   "tema": "Depth vs width y parámetros de embedding",
+   "detalle": "El aspect ratio tiene una cuenca amplia de valores buenos, y se advierte que los parámetros de embedding no escalan igual que los no-embedding ni los parámetros de MoE.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1791,
+   "fin_s": 1945
+  },
+  {
+   "inicio": "32:25",
+   "tema": "Hiperparámetros conscientes de la escala",
+   "detalle": "Si las curvas no se cruzan, se pueden analizar hiperparámetros a una escala chica y transferirlos, con ejemplos de aspect ratio, feedforward ratio y attention head dimension.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1945,
+   "fin_s": 2072
+  },
+  {
+   "inicio": "34:32",
+   "tema": "Batch size y critical batch size",
+   "detalle": "Se explica el noise scale, el critical batch size donde aparecen rendimientos decrecientes y cómo crece al bajar el loss objetivo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2072,
+   "fin_s": 2322
+  },
+  {
+   "inicio": "38:42",
+   "tema": "Learning rate y muP",
+   "detalle": "El learning rate óptimo cambia con el ancho del modelo, y la reparametrización muP busca que el óptimo se transfiera estable entre escalas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2322,
+   "fin_s": 2511
+  },
+  {
+   "inicio": "41:51",
+   "tema": "Preguntas sobre batch size y noise scale",
+   "detalle": "Se aclara la intuición de por qué un loss objetivo menor admite batch sizes mayores y qué es el noise scale.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2511,
+   "fin_s": 2605
+  },
+  {
+   "inicio": "43:25",
+   "tema": "Cuidado: perplexity vs tareas downstream",
+   "detalle": "El scaling es limpio para log loss pero mucho menos predecible en benchmarks downstream, con el caso de state space models.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2605,
+   "fin_s": 2734
+  },
+  {
+   "inicio": "45:34",
+   "tema": "Procedimiento de diseño basado en scaling laws",
+   "detalle": "Se resume la receta: entrenar varios modelos chicos, ajustar la ley y extrapolar decisiones, con excepciones como el learning rate.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2734,
+   "fin_s": 2829
+  },
+  {
+   "inicio": "47:09",
+   "tema": "Scaling conjunto de datos y modelo",
+   "detalle": "Se presentan las formas funcionales de Rosenfeld y Kaplan que modelan el error en función de datos y parámetros, y su buena extrapolación.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2829,
+   "fin_s": 3047
+  },
+  {
+   "inicio": "50:47",
+   "tema": "Chinchilla: métodos 1 y 2 (envelope e IsoFLOP)",
+   "detalle": "Se explica el objetivo del compute óptimo, la razón de unos 20 tokens por parámetro, el problema del cosine learning rate truncado en Kaplan y los métodos de lower envelope e IsoFLOP.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3047,
+   "fin_s": 3492
+  },
+  {
+   "inicio": "58:12",
+   "tema": "Método 3 y la replicación de Epoch AI",
+   "detalle": "El ajuste de curva conjunto daba estimaciones distintas, y la replicación de Epoch AI mostró que era un error de curve fitting que al corregirse coincide con los otros métodos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3492,
+   "fin_s": 3677
+  },
+  {
+   "inicio": "1:01:17",
+   "tema": "Más allá de Chinchilla: costo de inferencia",
+   "detalle": "Los tokens por parámetro subieron de 2 a 20 y mucho más, porque en productos importa el costo de inferencia y se prefiere modelos chicos entrenados con muchos datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3677,
+   "fin_s": 3770
+  },
+  {
+   "inicio": "1:02:50",
+   "tema": "Caso de diffusion y cierre",
+   "detalle": "El mismo análisis IsoFLOP funciona para modelos de difusión de texto, y se cierra resumiendo que log-linearidad sirve para hiperparámetros y trade-offs entre modelo y datos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3770,
+   "fin_s": 3918
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,122 @@
+{
+ "resumen": "El video es la primera clase de recuperación de información (IR) del curso XCS224U de Stanford, dictada por Christopher Potts. Explica por qué los transformers están cambiando los buscadores, cómo el paso de QA estándar a OpenQA vuelve el problema más difícil y realista, y por qué la evidencia verificable importa cuando los LLM fabrican respuestas. Cierra introduciendo la idea de conectar recuperación e in-context learning en la tarea del curso.",
+ "temas": [
+  "RAG y recuperación de información",
+  "NLP y embeddings",
+  "Prompting, razonamiento y agentes",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "recuperación de información (IR)",
+  "BERT en buscadores",
+  "OpenQA",
+  "QA estándar (SQuAD)",
+  "tareas intensivas en conocimiento",
+  "IR clásica: índice y ranking",
+  "IR neuronal con representaciones densas",
+  "retrieve-then-read",
+  "in-context learning con demostraciones",
+  "alucinaciones y evidencia fabricada",
+  "proveniencia y ground truth",
+  "búsqueda web con LLM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Transformers y BERT en los buscadores comerciales",
+   "detalle": "Se repasa cómo Google, Microsoft Bing, You.com y Morgan Stanley incorporaron modelos de lenguaje en sus sistemas de búsqueda.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "La IR como problema difícil de NLU",
+   "detalle": "Un ejemplo sin solapamiento léxico muestra que relacionar consulta y documento exige comprensión semántica profunda.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 127,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "De QA estándar (SQuAD) a OpenQA",
+   "detalle": "Se contrasta QA con contexto dado y respuesta como substring garantizada con OpenQA, donde el contexto debe recuperarse de un corpus grande.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 188,
+   "fin_s": 311
+  },
+  {
+   "inicio": "05:11",
+   "tema": "Tareas intensivas en conocimiento",
+   "detalle": "Se propone extender tareas cerradas como summarization y NLI aumentando su entrada con información recuperada.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 311,
+   "fin_s": 404
+  },
+  {
+   "inicio": "06:44",
+   "tema": "IR clásica: términos, índice y ranking",
+   "detalle": "Se describe el flujo tradicional de búsqueda con índice invertido, scoring de documentos y lista ordenada que el usuario debe revisar.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 404,
+   "fin_s": 466
+  },
+  {
+   "inicio": "07:46",
+   "tema": "La tendencia de LLMs para todo y sus riesgos",
+   "detalle": "Se presenta la idea de que un LLM responda directamente la consulta, y se advierte que no se sabe de dónde sale la respuesta.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 466,
+   "fin_s": 528
+  },
+  {
+   "inicio": "08:48",
+   "tema": "IR neuronal con representaciones densas",
+   "detalle": "Se explica cómo un LLM puede indexar documentos y consultas como vectores densos, manteniendo el esquema de ranking clásico en un espacio semántico más rico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 528,
+   "fin_s": 656
+  },
+  {
+   "inicio": "10:56",
+   "tema": "Puente hacia in-context learning y retrieve-then-read",
+   "detalle": "Se muestra cómo recuperar contextos y demostraciones de un train set para mejorar los prompts de un LLM en QA abierto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 656,
+   "fin_s": 782
+  },
+  {
+   "inicio": "13:02",
+   "tema": "Riesgos: evidencia inventada y caso de Google",
+   "detalle": "Se comenta la caída bursátil de Google por un error factual y ejemplos de evidencia con URLs falsas que devuelven 404.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 782,
+   "fin_s": 876
+  },
+  {
+   "inicio": "14:36",
+   "tema": "El paper del grupo citado mal por Bing",
+   "detalle": "Se cuenta cómo Bing citó el paper Demonstrate-Search-Predict como evidencia para una pregunta de su figura, lo que muestra que tener búsqueda no equivale a buena búsqueda.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 876,
+   "fin_s": 940
+  },
+  {
+   "inicio": "15:40",
+   "tema": "Biografía falsa generada por ChatGPT",
+   "detalle": "Se muestra una biografía del propio Potts donde casi todos los datos son falsos, y se advierte sobre los efectos sociales de estas alucinaciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 940,
+   "fin_s": 1004
+  },
+  {
+   "inicio": "16:44",
+   "tema": "Cierre: proveniencia y visión de búsqueda con IA",
+   "detalle": "Se mencionan dos blog posts de 2021 sobre modelos con retrieval y se plantea la proveniencia como eje de la búsqueda web futura que guía la unidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1004,
+   "fin_s": 1068
+  }
+ ],
+ "modelo": "haiku"
+}

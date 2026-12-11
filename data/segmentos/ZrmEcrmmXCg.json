@@ -1,0 +1,122 @@
+{
+ "resumen": "Chris Potts presenta la unidad sobre representaciones contextuales de palabras y da un panorama conceptual del tema. Explica por qué el significado de una palabra depende del contexto, cómo funcionan la atención, los word pieces y los positional encodings en Transformers como BERT, y discute los límites de costo y eficiencia de los modelos grandes junto con algunas variantes.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "representaciones contextuales",
+  "Transformer",
+  "BERT",
+  "RoBERTa",
+  "ELECTRA",
+  "atención (attention)",
+  "sesgo inductivo (inductive bias)",
+  "word pieces",
+  "positional encoding",
+  "fine-tuning",
+  "diminishing returns en GLUE",
+  "costo ambiental del entrenamiento"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos y materiales de la unidad",
+   "detalle": "Presenta el objetivo de la unidad, el notebook de fine-tuning y los materiales recomendados: el paper Attention is All You Need, The Annotated Transformer, Hugging Face, BERT, RoBERTa y ELECTRA.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Sentido de las palabras según el contexto",
+   "detalle": "Muestra con ejemplos (break, flat, throw, crane, any) cómo el significado de una palabra cambia según el contexto lingüístico y el conocimiento del mundo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 158,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Sesgos inductivos de distintas arquitecturas",
+   "detalle": "Compara modelos con mucho sesgo (suma de embeddings) con RNN, modelos de árbol y RNN bidireccionales con atención, según cuántas decisiones se fijan de antemano.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 344,
+   "fin_s": 501
+  },
+  {
+   "inicio": "08:21",
+   "tema": "Mecanismo de atención sobre estados ocultos",
+   "detalle": "Explica cómo calcular scores de atención con productos punto, normalizarlos con softmax, armar un vector de contexto y combinarlo con el estado final para clasificar.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 501,
+   "fin_s": 592
+  },
+  {
+   "inicio": "09:52",
+   "tema": "Word pieces y tokenización por subpalabras",
+   "detalle": "Muestra cómo el tokenizador de BERT divide palabras en piezas, qué ventajas tiene para vocabularios chicos y palabras desconocidas, y por qué el modelo puede reconstruir su unidad conceptual.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 592,
+   "fin_s": 686
+  },
+  {
+   "inicio": "11:26",
+   "tema": "Positional encoding y sensibilidad al contexto",
+   "detalle": "Explica que el embedding de entrada suma un embedding estático de palabra con un embedding posicional aprendido, de modo que la misma palabra cambia de representación según su posición.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 686,
+   "fin_s": 747
+  },
+  {
+   "inicio": "12:27",
+   "tema": "Rendimientos decrecientes en benchmarks como GLUE",
+   "detalle": "Analiza con el gráfico del paper de ELECTRA cómo la mejora en GLUE se achica al pasar de BERT a modelos más grandes como RoBERTa, pese a usar miles de veces más operaciones de punto flotante.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 747,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Costos económicos y ambientales de modelos grandes",
+   "detalle": "Discute los costos de dinero, energía y medio ambiente de entrenar modelos cada vez más grandes y menciona el estudio sobre la huella ambiental de entrenar Transformers desde cero.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 811,
+   "fin_s": 875
+  },
+  {
+   "inicio": "14:35",
+   "tema": "Reutilizar modelos preentrenados versus entrenar desde cero",
+   "detalle": "Argumenta que el costo de preentrenar se compensa en parte porque la mayoría usa modelos públicos, y que Hugging Face aumentó el acceso y reduce el costo agregado.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 875,
+   "fin_s": 906
+  },
+  {
+   "inicio": "15:06",
+   "tema": "Compresión de BERT y recursos sobre BERTology",
+   "detalle": "Repasa esfuerzos para achicar BERT (reducción de dimensiones, destilación) y recomienda compendios de técnicas y el paper A Primer in BERTology sobre qué se sabe del modelo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 906,
+   "fin_s": 938
+  },
+  {
+   "inicio": "15:38",
+   "tema": "Variantes del Transformer: SBERT, GPT, XLNet, T5",
+   "detalle": "Presenta brevemente SBERT para similitud de oraciones, GPT y GPT-3 como modelos condicionales, XLNet para secuencias largas y T5 y BART para generación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 938,
+   "fin_s": 1000
+  },
+  {
+   "inicio": "16:40",
+   "tema": "Cuándo elegir BERT o RoBERTa frente a modelos generativos",
+   "detalle": "Concluye que BERT y RoBERTa son mejores para obtener buenas representaciones para fine-tuning en clasificación, mientras que los modelos condicionales sirven para generar lenguaje, y cierra señalando que hay que seguir la evolución del área.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1000,
+   "fin_s": 1040
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

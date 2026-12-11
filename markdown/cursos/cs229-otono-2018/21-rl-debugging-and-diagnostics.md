@@ -1,0 +1,34 @@
+# RL Debugging and Diagnostics
+
+**CS229 — Machine Learning (Andrew Ng) (Otoño 2018)** · Clase 21 de 21 · 1 h 12 min · [Ver en YouTube](https://www.youtube.com/watch?v=pLhPQynL0tY)
+
+## Resumen
+
+Andrew Ng cierra el curso con la última clase de reinforcement learning, enfocada en diagnósticos para decidir qué corregir en un sistema de control (simulador, función de recompensa o algoritmo). Después presenta los métodos de policy search directa, como REINFORCE, con su derivación del gradiente, sus ventajas frente a value function approximation y ejemplos de aplicación, y cierra con una reflexión sobre el uso responsable de la IA.
+
+**Temas:** [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md) · [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md)
+
+**Conceptos:** Diagnósticos de RL (simulador, recompensa, algoritmo), Comparación del payoff del piloto humano vs. el policy aprendido, Direct policy search, Política estocástica parametrizada con sigmoide, Gradiente de la recompensa esperada, Algoritmo REINFORCE, Gradient ascent estocástico, POMDP y observaciones parciales, Varianza alta del gradiente en REINFORCE, Control de bajo nivel vs. razonamiento multi-paso, Aplicaciones de RL en robótica y salud, Ataques adversarios
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:03](https://www.youtube.com/watch?v=pLhPQynL0tY&t=3s) | **Apertura y video del helicóptero autónomo de Stanford** | Se presenta la última clase y se muestran videos del helicóptero autónomo que vuela maniobras acrobáticas, con anécdotas del proyecto. |
+| [02:42](https://www.youtube.com/watch?v=pLhPQynL0tY&t=162s) | **Recap del debugging de un controlador con RL** | Se retoma el ejemplo del helicóptero: el controlador aprendido vuela peor que el piloto humano y hay que decidir si corregir el modelo, la recompensa o el algoritmo. |
+| [04:17](https://www.youtube.com/watch?v=pLhPQynL0tY&t=257s) | **Diagnósticos para elegir qué mejorar en RL** | Se explican las tres afirmaciones que deben cumplirse para que el controlador vuele bien, con pruebas concretas (vuelo en simulación vs. real, payoff humano vs. payoff del RL) y el criterio de juicio del equipo. |
+| [15:06](https://www.youtube.com/watch?v=pLhPQynL0tY&t=906s) | **RL en robótica y el robot perro que sube obstáculos** | Ng argumenta que la robótica será un área clave del RL y muestra un robot cuadrúpedo que aprende una función de valor aproximada para elegir dónde apoyar las patas. |
+| [18:19](https://www.youtube.com/watch?v=pLhPQynL0tY&t=1099s) | **Introducción a direct policy search** | Se contrasta el enfoque indirecto (estimar V* y derivar la política) con buscar la política directamente, usando el péndulo invertido como ejemplo. |
+| [21:00](https://www.youtube.com/watch?v=pLhPQynL0tY&t=1260s) | **Política parametrizada y políticas estocásticas** | Se define una política estocástica con función sigmoide sobre el vector de estado, y se muestran ejemplos de parámetros que priorizan el ángulo del péndulo o la posición del carro. |
+| [29:23](https://www.youtube.com/watch?v=pLhPQynL0tY&t=1763s) | **Objetivo de maximizar la recompensa esperada** | Se plantea el objetivo de encontrar theta que maximice el payoff esperado desde un estado inicial fijo o una distribución inicial, en horizonte finito y con T=1 para simplificar. |
+| [31:34](https://www.youtube.com/watch?v=pLhPQynL0tY&t=1894s) | **Expansión de la recompensa esperada como suma sobre trayectorias** | Se escribe el valor esperado como suma sobre secuencias de estados y acciones, ponderadas por sus probabilidades, para preparar la derivación. |
+| [34:58](https://www.youtube.com/watch?v=pLhPQynL0tY&t=2098s) | **Algoritmo REINFORCE y su interpretación** | Se describe el algoritmo: correr un episodio con la política actual, calcular el payoff y actualizar theta con el gradiente estimado, que es ruidoso pero correcto en esperanza. |
+| [40:05](https://www.youtube.com/watch?v=pLhPQynL0tY&t=2405s) | **Derivación del gradiente de la recompensa esperada** | Se aplica la regla del producto y un truco de multiplicar y dividir por la probabilidad para mostrar que el valor esperado de la actualización de REINFORCE es el gradiente del objetivo. |
+| [48:36](https://www.youtube.com/watch?v=pLhPQynL0tY&t=2916s) | **Preguntas sobre políticas y acciones continuas** | Se aclara que el resultado vale para cualquier política diferenciable y se muestra cómo usar acciones continuas con ruido gaussiano. |
+| [52:15](https://www.youtube.com/watch?v=pLhPQynL0tY&t=3135s) | **Cuándo conviene policy search: POMDP y observaciones parciales** | Se explica que con sensores incompletos y ruidosos (un POMDP) el policy search se aplica directamente sobre las observaciones, mientras que los métodos basados en valor son muy complejos. |
+| [58:12](https://www.youtube.com/watch?v=pLhPQynL0tY&t=3492s) | **Desventajas de REINFORCE y control de bajo nivel** | Se señala que REINFORCE tiene gradientes de alta varianza y requiere muchas iteraciones, y que el policy search funciona mejor en tareas de control de bajo nivel, mientras que juegos como el ajedrez requieren razonamiento multi-paso. |
+| [1:02:01](https://www.youtube.com/watch?v=pLhPQynL0tY&t=3721s) | **Combinar policy search y value functions (AlphaGo)** | Se comenta que el helicóptero del video usó policy search, que las maniobras complejas requieren métodos de valor, y que AlphaGo combina ambas ideas. |
+| [1:03:32](https://www.youtube.com/watch?v=pLhPQynL0tY&t=3812s) | **Aplicaciones actuales de RL: juegos, robótica, salud y trading** | Se repasan aplicaciones de RL en juegos, robots industriales, optimización de fábricas, planificación médica por pasos y trading con ejecución de órdenes grandes en dark pools. |
+| [1:08:19](https://www.youtube.com/watch?v=pLhPQynL0tY&t=4099s) | **Recap del curso y pregunta sobre ataques adversarios** | Se repasan los temas del curso, de supervised learning a RL, y se responde sobre el aprendizaje adversario, con ejemplos de perturbaciones imperceptibles usadas para engañar sistemas de spam y fraude. |
+| [1:09:52](https://www.youtube.com/watch?v=pLhPQynL0tY&t=4192s) | **Reflexión final sobre el uso responsable de la IA** | Ng pide a los estudiantes usar sus habilidades en proyectos significativos, respetando la privacidad y la transparencia, en un contexto de pérdida de confianza en Silicon Valley. |
+| [1:11:29](https://www.youtube.com/watch?v=pLhPQynL0tY&t=4289s) | **Agradecimientos y cierre del curso** | Ng agradece al equipo docente y a los estudiantes por su trabajo, y cierra la clase. |

@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de CS231N sobre regularización y optimización. Se recapitula el clasificador lineal y la loss, se explican la regularización L1/L2 y el descenso por gradiente, y se desarrollan SGD, momentum, RMSProp, Adam/AdamW, learning rate schedules y optimización de segundo orden.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Fundamentos de ML",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Regularización L1 y L2",
+  "Softmax / cross-entropy loss",
+  "Loss landscape",
+  "Gradiente numérico vs analítico",
+  "Stochastic gradient descent",
+  "Momentum",
+  "RMSProp",
+  "Adam y AdamW",
+  "Learning rate schedules (cosine, warmup)",
+  "Linear scaling rule",
+  "Saddle points y condition number",
+  "Optimización de segundo orden (Hessian)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap: clasificación de imágenes y k-NN",
+   "detalle": "Se repasan la tarea de image classification, el semantic gap, los desafíos (iluminación, oclusión, intraclass variation) y k-nearest neighbors con distancias L1/L2 y validation set.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Recap: clasificador lineal y sus tres vistas",
+   "detalle": "Se retoma el clasificador lineal con imagen aplanada de 3072 valores, matriz W y bias, visto desde lo algebraico, como templates y geométricamente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 323,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Loss function y data loss",
+   "detalle": "Se explica cómo medir qué tan bueno es un W mediante la loss promedio sobre el dataset y la loss Softmax/cross-entropy.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 570,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "Regularización: intuición y Occam's razor",
+   "detalle": "Se introduce el término de regularización y el hiperparámetro lambda para rendir peor en train pero mejor en datos no vistos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 703,
+   "fin_s": 926
+  },
+  {
+   "inicio": "15:26",
+   "tema": "Regularización L1 vs L2",
+   "detalle": "Se comparan L2 (pesos pequeños y repartidos) y L1 (pesos esparsos), con un ejercicio con pesos W1 y W2 y el resumen del uso de Softmax más regularización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 926,
+   "fin_s": 1462
+  },
+  {
+   "inicio": "24:22",
+   "tema": "Optimización y loss landscape",
+   "detalle": "Se presenta la analogía del paisaje de la loss y se descarta la búsqueda aleatoria frente a seguir la pendiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1462,
+   "fin_s": 1654
+  },
+  {
+   "inicio": "27:34",
+   "tema": "Gradientes: numérico vs analítico",
+   "detalle": "Se define la derivada y el gradiente, se comparan el gradiente numérico y el analítico y se menciona el gradient check.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1654,
+   "fin_s": 2028
+  },
+  {
+   "inicio": "33:48",
+   "tema": "Gradient descent y SGD",
+   "detalle": "Se explica el algoritmo de gradient descent, los criterios de parada y la versión estocástica con mini batches y epochs.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2028,
+   "fin_s": 2282
+  },
+  {
+   "inicio": "38:02",
+   "tema": "Problemas de SGD: valles, saddle points y ruido",
+   "detalle": "Se muestran la mala condición (high condition number), los mínimos locales, los saddle points en alta dimensión y el ruido del muestreo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2282,
+   "fin_s": 2597
+  },
+  {
+   "inicio": "43:17",
+   "tema": "SGD con momentum",
+   "detalle": "Se introduce la velocidad como promedio de gradientes pasados y cómo ayuda con mínimos locales, saddle points y ruido.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2597,
+   "fin_s": 2977
+  },
+  {
+   "inicio": "49:37",
+   "tema": "RMSProp y escalado por elemento",
+   "detalle": "Se explica el escalado elemento a elemento dividiendo por la raíz del gradiente al cuadrado acumulado, con pasos más cortos en direcciones empinadas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2977,
+   "fin_s": 3229
+  },
+  {
+   "inicio": "53:49",
+   "tema": "Adam, bias correction y AdamW",
+   "detalle": "Se combinan momentum y RMSProp en Adam, se explica la corrección de bias del primer paso y la diferencia con AdamW (weight decay).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3229,
+   "fin_s": 3538
+  },
+  {
+   "inicio": "58:58",
+   "tema": "Learning rate y schedules",
+   "detalle": "Se discuten learning rates altos y bajos, step decay, cosine decay, decay lineal, linear warmup y la linear scaling rule con el batch size.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3538,
+   "fin_s": 3819
+  },
+  {
+   "inicio": "1:03:39",
+   "tema": "Optimización de segundo orden y consejos",
+   "detalle": "Se presenta la aproximación cuadrática con el Hessian, por qué no se usa en redes grandes y recomendaciones prácticas (Adam/AdamW con warmup y cosine).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3819,
+   "fin_s": 4042
+  },
+  {
+   "inicio": "1:07:22",
+   "tema": "Adelanto: redes neuronales y no linealidades",
+   "detalle": "Se anticipa la próxima clase con dos matrices de pesos y una no linealidad ReLU para separar datos no linealmente separables.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4042,
+   "fin_s": 4119
+  }
+ ],
+ "modelo": "sonnet"
+}

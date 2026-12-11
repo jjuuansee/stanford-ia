@@ -1,0 +1,112 @@
+{
+ "resumen": "Segunda parte de la serie sobre representaciones contextuales de palabras, dedicada a la arquitectura transformer. Se explica cómo se combinan embeddings de palabras y posiciones, el mecanismo de self-attention (incluido multi-head), los bloques con feed-forward, residual connections y layer normalization, y cómo se apilan los bloques y se usa la máscara en el decoder.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Transformer",
+  "Self-attention",
+  "Embeddings posicionales",
+  "Producto punto escalado",
+  "Multi-head attention",
+  "Residual connection",
+  "Layer normalization",
+  "Dropout",
+  "Feed-forward layer",
+  "Apilado de bloques",
+  "Encoder-decoder",
+  "Máscara causal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y embeddings de palabras y posiciones",
+   "detalle": "Se presenta el transformer como pieza central y se muestra cómo se suman los embeddings de palabras con los posicionales para formar la entrada del modelo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Self-attention con productos punto escalados",
+   "detalle": "Se explica cómo cada posición atiende a las demás mediante productos punto normalizados por la raíz de dk, softmax y suma ponderada.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 65,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Conexiones residuales, dropout y normalización",
+   "detalle": "Se describe cómo la salida de atención se suma a la entrada original con dropout y luego pasa por layer normalization para ayudar a la optimización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 163,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Capas feed-forward dentro del bloque",
+   "detalle": "Se muestra la red densa de dos capas con no linealidad aplicada tras la normalización, seguida de otra residual connection y normalización.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 196,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Resumen del bloque: atención seguida de feed-forward",
+   "detalle": "Se interpreta el bloque como una secuencia de atención y feed-forward repetida, con dropout y normalización intercalados como ayuda al entrenamiento.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 260,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "El orden de las palabras solo vía posiciones",
+   "detalle": "Se aclara que la atención es simétrica entre posiciones, por lo que el orden de la secuencia solo se conserva por los embeddings posicionales.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 325,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Cálculo matricial y ejemplos trabajados de atención",
+   "detalle": "Se conecta la formulación vista con la versión matricial del paper y se remite a ejemplos detallados para verificar que dan los mismos valores.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 356,
+   "fin_s": 420
+  },
+  {
+   "inicio": "07:00",
+   "tema": "Multi-head attention y concatenación de cabezas",
+   "detalle": "Se introducen parámetros aprendidos por cabeza para dar diversidad, reduciendo la dimensión a un tercio de dk y concatenando los resultados.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 420,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Apilado de bloques y hidden states en Hugging Face",
+   "detalle": "Se explica que un modelo usa muchos bloques apilados (12, 24 o más) y que los hidden states de salida de cada bloque se pueden obtener en Hugging Face.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 543,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Repaso del diagrama del paper de Vaswani",
+   "detalle": "Se relaciona el diagrama original con los componentes vistos: embeddings, atención, normalización, feed-forward y repetición por posición.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 605,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Encoder-decoder y máscara para generación",
+   "detalle": "Se describe cómo el decoder atiende a estados del encoder y, en generación, usa una máscara que impide atender a palabras futuras.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 667,
+   "fin_s": 713
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

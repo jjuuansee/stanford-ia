@@ -1,0 +1,210 @@
+{
+ "resumen": "La clase introduce los predictores lineales como base de los modelos de reflex, explicando feature vectors, weight vectors y el score que determina la clasificación. Después plantea el aprendizaje como minimización de una loss function y desarrolla gradient descent y stochastic gradient descent (SGD), con una implementación en Python sobre datos sintéticos.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Predictor lineal",
+  "Feature vector (Phi)",
+  "Weight vector",
+  "Score (producto punto)",
+  "Decision boundary",
+  "Margin",
+  "Residual",
+  "Zero-one loss",
+  "Squared loss",
+  "Hinge loss",
+  "Gradient descent",
+  "Stochastic gradient descent (SGD)",
+  "Step size"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de la clase anterior y plan de la sesión",
+   "detalle": "Se repasan los tipos de modelos del curso y se presenta el plan: predictores lineales, loss minimization y SGD.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Tipos de problemas de predicción y ejemplo de spam",
+   "detalle": "Se define el problema de clasificación de spam y se distinguen binary classification, regresión, multi-class, ranking y structured prediction.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 65,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "Datos de entrenamiento y modelado, inferencia y aprendizaje",
+   "detalle": "Se explican los ejemplos (x, y), el training set como especificación parcial del comportamiento y la diferencia entre modelar, inferir y aprender.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 188,
+   "fin_s": 313
+  },
+  {
+   "inicio": "05:13",
+   "tema": "Extracción de features para detectar direcciones de email",
+   "detalle": "Se usa como ejemplo predecir si un string es un email y se muestra cómo distintas propiedades del input se convierten en pares nombre-valor de features.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 313,
+   "fin_s": 538
+  },
+  {
+   "inicio": "08:58",
+   "tema": "Feature vector y notación Phi de x",
+   "detalle": "Se formaliza el feature map Phi(x) como un vector de d dimensiones, visto como un punto en un espacio de alta dimensión.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 538,
+   "fin_s": 636
+  },
+  {
+   "inicio": "10:36",
+   "tema": "Weight vector y score como producto punto",
+   "detalle": "Se interpreta cada peso como la contribución de una feature y se calcula el score como w · Phi(x), con preguntas sobre extracción manual e interpretación de pesos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 636,
+   "fin_s": 927
+  },
+  {
+   "inicio": "15:27",
+   "tema": "Clasificador lineal: signo del score",
+   "detalle": "Se define el predictor lineal f(w) como el signo del score, con el caso de cero tratado por convención.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 927,
+   "fin_s": 1054
+  },
+  {
+   "inicio": "17:34",
+   "tema": "Interpretación geométrica y decision boundary",
+   "detalle": "Con un ejemplo en dos dimensiones se muestra que el vector de pesos define una frontera de decisión perpendicular, y que su magnitud no cambia la clasificación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1054,
+   "fin_s": 1419
+  },
+  {
+   "inicio": "23:39",
+   "tema": "Aprendizaje como optimización de una loss",
+   "detalle": "Se separa qué se quiere computar (el problema de optimización definido por la loss) de cómo se computa (el algoritmo de optimización).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1419,
+   "fin_s": 1516
+  },
+  {
+   "inicio": "25:16",
+   "tema": "Margin y zero-one loss en clasificación binaria",
+   "detalle": "Se define el margin como score por y, se establece que hay error cuando el margin es menor o igual a cero y se grafica la zero-one loss.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1516,
+   "fin_s": 2028
+  },
+  {
+   "inicio": "33:48",
+   "tema": "Regresión lineal: residual y pérdidas cuadrática y absoluta",
+   "detalle": "Se define el residual como la diferencia entre predicción y target, y se comparan la squared loss, la absolute deviation loss y la Huber loss.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2028,
+   "fin_s": 2344
+  },
+  {
+   "inicio": "39:04",
+   "tema": "Train loss y trade-offs entre ejemplos",
+   "detalle": "Se promedia la loss sobre el training set para obtener la train loss, se discuten los trade-offs entre ejemplos y se responden preguntas sobre el origen histórico de la regresión.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2344,
+   "fin_s": 2571
+  },
+  {
+   "inicio": "42:51",
+   "tema": "Gradient descent: idea general y level curves",
+   "detalle": "Se visualiza la train loss en dos dimensiones con level curves y se explica que el gradiente apunta a la dirección de mayor aumento, por lo que se avanza en sentido opuesto.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2571,
+   "fin_s": 2833
+  },
+  {
+   "inicio": "47:13",
+   "tema": "Gradient descent y gradiente de least squares",
+   "detalle": "Se escribe el pseudocódigo de gradient descent con step size y se deriva el gradiente de la least squares regression, donde el residual controla la actualización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2833,
+   "fin_s": 3026
+  },
+  {
+   "inicio": "50:26",
+   "tema": "Implementación de gradient descent en NumPy",
+   "detalle": "Se separan la función objetivo de los algoritmos y se pasa el código a vectores con NumPy para trabajar con dimensión d.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3026,
+   "fin_s": 3185
+  },
+  {
+   "inicio": "53:05",
+   "tema": "Datos sintéticos para validar el algoritmo",
+   "detalle": "Se generan datos artificiales a partir de un vector de pesos conocido (1, 2, 3, 4, 5) con ruido, para comprobar que el algoritmo recupera esos pesos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3185,
+   "fin_s": 3575
+  },
+  {
+   "inicio": "59:35",
+   "tema": "Costo de gradient descent con muchos datos",
+   "detalle": "Se muestra que calcular el gradiente completo en cada iteración es caro cuando hay cientos de miles de ejemplos, lo que motiva SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3575,
+   "fin_s": 3637
+  },
+  {
+   "inicio": "1:00:37",
+   "tema": "SGD: actualizar con un ejemplo por paso",
+   "detalle": "Se presenta la idea de usar el gradiente de un solo ejemplo en cada paso, la redundancia de los datos y el schedule de step size decreciente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3637,
+   "fin_s": 3861
+  },
+  {
+   "inicio": "1:04:21",
+   "tema": "Implementación de SGD y bug de división",
+   "detalle": "Se implementa stochastic gradient descent sobre el mismo dataset y se depura en vivo un error por división entera en Python 2.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3861,
+   "fin_s": 4212
+  },
+  {
+   "inicio": "1:10:12",
+   "tema": "Comparación de velocidad entre GD y SGD",
+   "detalle": "Se muestra que SGD converge mucho más rápido en el mismo tiempo y se introducen los mini-batches como punto intermedio.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4212,
+   "fin_s": 4335
+  },
+  {
+   "inicio": "1:12:15",
+   "tema": "Zero-one loss no sirve para gradient descent",
+   "detalle": "Se explica que el gradiente de la zero-one loss es cero casi en todas partes, por lo que los pesos no se actualizan.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4335,
+   "fin_s": 4464
+  },
+  {
+   "inicio": "1:14:24",
+   "tema": "Hinge loss y su gradiente",
+   "detalle": "Se introduce la hinge loss como cota superior convexa de la zero-one loss, se calcula su gradiente por casos y se menciona que la logistic regression es un caso particular del framework.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4464,
+   "fin_s": 4779
+  },
+  {
+   "inicio": "1:19:39",
+   "tema": "Resumen de la clase y adelanto de la próxima",
+   "detalle": "Se resumen score, loss, SGD y se anticipa que la próxima clase verá cómo aprender features y si el objetivo real es optimizar la training loss.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4779,
+   "fin_s": 4834
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

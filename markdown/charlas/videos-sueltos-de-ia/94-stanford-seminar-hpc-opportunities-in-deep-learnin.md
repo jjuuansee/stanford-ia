@@ -1,0 +1,39 @@
+# Stanford Seminar: HPC Opportunities in Deep Learning - Greg Diamos, Baidu
+
+**Videos sueltos de IA** · Clase 94 de 98 · 1 h 23 min · [Ver en YouTube](https://www.youtube.com/watch?v=gao_oc3gXqc)
+
+## Resumen
+
+Charla técnica de Greg Diamos (Baidu) sobre por qué el rendimiento computacional importa para el deep learning. Repasa los éxitos recientes en visión y reconocimiento de voz, la relación entre tamaño de datos y error, y las trampas al medir eficiencia. Luego describe las técnicas de hardware, comunicación y software para acelerar el entrenamiento, y cierra con problemas abiertos de investigación.
+
+**Temas:** [Sistemas, GPUs y eficiencia](../../temas/sistemas-gpus-y-eficiencia.md) · [Optimización y entrenamiento](../../temas/optimizacion-y-entrenamiento.md) · [Redes neuronales y backpropagation](../../temas/redes-neuronales-y-backpropagation.md)
+
+**Conceptos:** Deep learning y rendimiento computacional, Stochastic gradient descent (SGD), Data parallelism y model parallelism, Ley de potencia entre datos y error, Eficiencia de trabajo vs. throughput, Speed of light del hardware, All-reduce y ancho de banda en MPI, Asynchronous SGD y no determinismo, Recomputación de activaciones (memory-efficient backprop), Precisión baja y mixed precision, Requisitos de I/O para mini-batches, Entrenamiento disperso (sparse)
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=gao_oc3gXqc) | **Éxitos recientes del deep learning en visión y voz** | Se repasan los avances en ImageNet, el reconocimiento de voz Deep Speech y el caso de AlphaGo como ejemplos de la expansión del deep learning. |
+| [04:21](https://www.youtube.com/watch?v=gao_oc3gXqc&t=261s) | **Deep Speech 2: arquitectura y entrenamiento supervisado** | Se describe la red convolucional-recurrente con función de costo CTC, entrenada con grandes datasets de audio y etiquetas de referencia. |
+| [06:24](https://www.youtube.com/watch?v=gao_oc3gXqc&t=384s) | **Costo de cómputo del entrenamiento y necesidad de más performance** | Se explica que los modelos se entrenan durante semanas en los sistemas más grandes disponibles, lo que motiva acelerar el cómputo. |
+| [07:27](https://www.youtube.com/watch?v=gao_oc3gXqc&t=447s) | **Ley de potencia entre tamaño de datos y error** | Se muestra con datos reales que el error baja como ley de potencia al aumentar el dataset, y que el límite es poder mapear los algoritmos a máquinas más grandes. |
+| [09:32](https://www.youtube.com/watch?v=gao_oc3gXqc&t=572s) | **Brecha de 10.000x entre una GPU y supercomputadoras** | Se compara una GPU de alta gama con el supercomputador público más grande y se plantea la oportunidad de mejorar el rendimiento del entrenamiento. |
+| [11:08](https://www.youtube.com/watch?v=gao_oc3gXqc&t=668s) | **Anatomía del entrenamiento: datos, acceso aleatorio y SGD** | Se modela el flujo de entrenamiento con datos en disco, muestreo aleatorio, mini-batches y pasos de gradiente, junto con el paralelismo de datos y de modelo. |
+| [20:06](https://www.youtube.com/watch?v=gao_oc3gXqc&t=1206s) | **Trampas al medir eficiencia: trabajo, batch size y baselines** | Se advierte que aumentar el throughput puede aumentar el trabajo total necesario, y que hay que medir contra el speed of light del hardware y no contra implementaciones arbitrarias. |
+| [24:49](https://www.youtube.com/watch?v=gao_oc3gXqc&t=1489s) | **Hardware denso: GPUs y nodos de alta densidad** | Se presentan las tendencias hacia procesadores de máximo throughput y nodos con muchas GPUs juntas, para minimizar el movimiento de datos. |
+| [26:54](https://www.youtube.com/watch?v=gao_oc3gXqc&t=1614s) | **Interconexiones rápidas y all-reduce con MPI** | Se argumenta por qué hacen falta interconexiones de alto ancho de banda y algoritmos de reducción tipo ring, con atención a la topología física de la red. |
+| [33:42](https://www.youtube.com/watch?v=gao_oc3gXqc&t=2022s) | **Reducción de comunicación: async SGD, butterfly y cuantización** | Se revisan técnicas algorítmicas que reducen el ancho de banda usando información desactualizada, con la asincronía como caso más común y sus riesgos de no determinismo. |
+| [38:54](https://www.youtube.com/watch?v=gao_oc3gXqc&t=2334s) | **Kernels optimizados y persistent RNNs** | Se muestra cómo mejorar los bloques básicos como convoluciones y multiplicaciones de matrices, y el caso de las RNN persistentes que evitan recargar pesos. |
+| [40:29](https://www.youtube.com/watch?v=gao_oc3gXqc&t=2429s) | **Requisitos de I/O y almacenamiento para entrenar** | Se calcula el ancho de banda de lectura aleatoria necesario para alimentar a cientos de GPUs y las alternativas de almacenamiento local o en red. |
+| [45:46](https://www.youtube.com/watch?v=gao_oc3gXqc&t=2746s) | **Backpropagation eficiente en memoria con recomputación** | Se propone recalcular activaciones en lugar de guardarlas, cambiando cómputo extra por memoria, con un esquema divide y conquista de costo logarítmico en memoria. |
+| [50:32](https://www.youtube.com/watch?v=gao_oc3gXqc&t=3032s) | **Model parallelism y jerarquía de memoria** | Se analiza qué tamaño de capa es necesario para saturar cada nivel de la jerarquía de memoria, desde el thread hasta el rack, y por qué se usa poco el paralelismo de modelo. |
+| [57:51](https://www.youtube.com/watch?v=gao_oc3gXqc&t=3471s) | **Precisión baja (16 bits) y entrenamiento mixto** | Se compara el impacto de reducir la precisión numérica en el rendimiento del hardware y se explican los problemas de acumulación de errores y la solución de mixed precision. |
+| [1:04:00](https://www.youtube.com/watch?v=gao_oc3gXqc&t=3840s) | **Software: API acotada y bibliotecas para hardware nuevo** | Se argumenta que el mayor obstáculo para nuevo hardware es el software, porque la API del deep learning es pequeña (convoluciones, multiplicaciones de matrices) y debería implementarse eficientemente. |
+| [1:05:33](https://www.youtube.com/watch?v=gao_oc3gXqc&t=3933s) | **Límites del hardware y desafíos abiertos de performance** | Se plantea hasta dónde pueden llegar la miniaturización y la integración 3D, y la necesidad de mejoras de órdenes de magnitud y no solo de 2x. |
+| [1:08:08](https://www.youtube.com/watch?v=gao_oc3gXqc&t=4088s) | **Entrenamiento disperso (sparse) como problema abierto** | Se discute si se puede entrenar con representaciones dispersas, dado que la poda funciona en inferencia pero el soporte de hardware y software todavía no lo aprovecha. |
+| [1:11:11](https://www.youtube.com/watch?v=gao_oc3gXqc&t=4271s) | **Optimizadores que toleran batches más grandes** | Se busca un algoritmo que tolere más data parallelism que SGD, aprovechando que el batch size puede crecer durante el entrenamiento sin perder eficiencia de trabajo. |
+| [1:12:13](https://www.youtube.com/watch?v=gao_oc3gXqc&t=4333s) | **Selección de datos: hard mining, curriculum y active learning** | Se presentan estrategias para enfocar el entrenamiento en ejemplos difíciles, ordenar de fácil a difícil y elegir qué datos etiquetar a continuación. |
+| [1:14:17](https://www.youtube.com/watch?v=gao_oc3gXqc&t=4457s) | **Desafío: sistema de 20 petaflops con 300 vatios** | Se propone como reto construir un sistema con 20 petaflops, 32 TB de RAM y 300 W, y se discute el valor de resolver reconocimiento de voz y visión. |
+| [1:16:24](https://www.youtube.com/watch?v=gao_oc3gXqc&t=4584s) | **Preguntas: potencia, utilización de red y asincronía** | Se responde sobre el límite de potencia por procesador, la utilización real del ancho de banda y la conveniencia de usar asincronía según el modelo. |
+| [1:21:05](https://www.youtube.com/watch?v=gao_oc3gXqc&t=4865s) | **Solapamiento de comunicación y cómputo** | Se explica cómo programar la sincronización de pesos durante el backpropagation para solapar comunicación y cómputo, y cómo depende del balance del modelo. |

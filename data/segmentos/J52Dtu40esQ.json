@@ -1,0 +1,162 @@
+{
+ "resumen": "Es la segunda parte de la presentación del curso XCS224U (Stanford, primavera 2023). Repasa la logística y la web del curso, la unidad nueva sobre generalización composicional (COGS y ReCOGS), la importancia de los benchmarks y la evaluación multidimensional, y el enfoque de explainability. Cierra con la primera tarea de análisis de sentimiento y una introducción histórica a las representaciones contextuales, los transformers, la atención y la tokenización por subpalabras.",
+ "temas": [
+  "Logística del curso",
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "COGS y ReCOGS (generalización composicional)",
+  "Benchmarks y calidad de datasets",
+  "Dynascoring (leaderboards multidimensionales)",
+  "Ley de Strathern (Goodhart) y obsesión por el performance",
+  "Explainability: probing, atribución e intervención activa",
+  "Embeddings estáticos vs. representaciones contextuales",
+  "Sesgo inductivo (high-bias vs. low-bias)",
+  "Self-attention",
+  "Tokenización por subpalabras (WordPiece, BPE)",
+  "Positional encoding",
+  "Preentrenamiento y fine-tuning de BERT",
+  "Bake off y tarea de sentimiento multidominio"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Sitio del curso, herramientas y preguntas iniciales",
+   "detalle": "Se recorre la web del curso, los sistemas (Ed, Canvas, Gradescope, GitHub) y los materiales, y se responden preguntas sobre quizzes, proyectos pasados y servicios de cómputo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Repaso de la clase anterior y unidad COGS",
+   "detalle": "Se resume la clase previa sobre transformers y RAG, y se presenta la unidad de generalización composicional con COGS y su variante ReCOGS.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 607
+  },
+  {
+   "inicio": "10:07",
+   "tema": "Benchmarks, datasets y saturación de evaluaciones",
+   "detalle": "Se argumenta que los datasets son instrumentos de medición críticos, se discuten la saturación de benchmarks y la evaluación basada en screenshots de redes sociales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 607,
+   "fin_s": 835
+  },
+  {
+   "inicio": "13:55",
+   "tema": "Evaluación significativa: Dynascoring y expertos",
+   "detalle": "Se discute la ley de Strathern, los valores que refleja la investigación en ML, cómo los leaderboards multidimensionales cambian el ranking y el rol de expertos de dominio y el costo de las etiquetas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 835,
+   "fin_s": 1523
+  },
+  {
+   "inicio": "25:23",
+   "tema": "Explainability: testing conductual, probing y atribución",
+   "detalle": "Se explica por qué el testing conductual no alcanza, se comparan probing, métodos de atribución y manipulación activa de estados internos, y se pide que las explicaciones sean interpretables y fieles al modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1523,
+   "fin_s": 1900
+  },
+  {
+   "inicio": "31:40",
+   "tema": "Preguntas sobre COGS, prompting y multilingüismo",
+   "detalle": "Se responde si conviene hacer prompting de LLMs para COGS y se debate si el énfasis en inglés limita el progreso en otros idiomas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1900,
+   "fin_s": 2025
+  },
+  {
+   "inicio": "33:45",
+   "tema": "Mecánica del curso y evaluación continua",
+   "detalle": "Se repasan la evaluación continua (tres tareas, quizzes y proyecto), la ausencia de examen final, el equipo docente, las políticas y los pasos iniciales recomendados.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2025,
+   "fin_s": 2181
+  },
+  {
+   "inicio": "36:21",
+   "tema": "Tarea 1: sentimiento multidominio y bake off",
+   "detalle": "Se presentan los datasets DynaSent y SST, las dos preguntas de la tarea (modelo lineal disperso y fine-tuning de transformers), el uso de Colab, los tests y el bake off con premios.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2181,
+   "fin_s": 2656
+  },
+  {
+   "inicio": "44:16",
+   "tema": "De representaciones dispersas a embeddings densos",
+   "detalle": "Se recorre la historia de las representaciones de palabras: features hechas a mano, PMI y TF-IDF, reducción de dimensión con SVD y LDA, y embeddings aprendidos como Word2Vec y GloVe.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2656,
+   "fin_s": 2978
+  },
+  {
+   "inicio": "49:38",
+   "tema": "Representaciones contextuales y polisemia",
+   "detalle": "Se muestra con ejemplos (break, flat, crane, any) que el sentido de una palabra depende del contexto, lo que motiva usar representaciones a nivel de token, y se responde una pregunta sobre one-hot de vocabularios.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2978,
+   "fin_s": 3353
+  },
+  {
+   "inicio": "55:53",
+   "tema": "Historia del preentrenamiento contextual",
+   "detalle": "Se repasan los hitos de CoVe, ELMo, GPT y BERT, y cómo la comunidad reorientó su investigación hacia estos modelos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3353,
+   "fin_s": 3446
+  },
+  {
+   "inicio": "57:26",
+   "tema": "Sesgo inductivo: de sumas de vectores a atención",
+   "detalle": "Se compara la progresión de modelos con mucho sesgo inductivo (suma de vectores, RNN, redes de árboles) hacia arquitecturas casi sin sesgo que conectan todo con todo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3446,
+   "fin_s": 3635
+  },
+  {
+   "inicio": "1:00:35",
+   "tema": "Atención y subpalabras con ELMo y WordPiece",
+   "detalle": "Se explica la atención como conexiones con estados previos, el paper Attention is All You Need, el modelado de subpartes de palabras con CNN de caracteres y la tokenización por subpalabras de BERT.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3635,
+   "fin_s": 3954
+  },
+  {
+   "inicio": "1:05:54",
+   "tema": "Positional encoding y preentrenamiento a escala",
+   "detalle": "Se explica por qué el positional encoding importa para que la misma palabra tenga representaciones distintas según su posición, y se vincula con el preentrenamiento masivo de GPT.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3954,
+   "fin_s": 4049
+  },
+  {
+   "inicio": "1:07:29",
+   "tema": "Fine-tuning de BERT y qué cambia en los pesos",
+   "detalle": "Se explica que el fine-tuning propaga el error por todos los parámetros, se discuten variantes con capas congeladas y riesgos de overfitting, y se responde una pregunta sobre morfología en la tokenización.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4049,
+   "fin_s": 4430
+  },
+  {
+   "inicio": "1:13:50",
+   "tema": "Árboles sintácticos y tokenización de números",
+   "detalle": "Se discute por qué las estructuras sintácticas no ayudaron a los modelos y que la estructura puede inducirse desde la atención, y se plantea cómo tokenizar números afecta la aritmética.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4430,
+   "fin_s": 4588
+  },
+  {
+   "inicio": "1:16:28",
+   "tema": "Self-attention y cierre de la clase",
+   "detalle": "Se responde por qué la atención compara cada token con todos los demás (self-attention) y se anticipa que la próxima clase entrará en la arquitectura del transformer.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4588,
+   "fin_s": 4636
+  }
+ ],
+ "modelo": "haiku"
+}

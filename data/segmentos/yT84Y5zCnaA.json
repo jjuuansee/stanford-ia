@@ -1,0 +1,144 @@
+{
+ "resumen": "Segunda clase de CME295: repasa self-attention y multi-head attention, y recorre las variaciones modernas del transformer original (position embeddings, normalización, variantes de attention). Después clasifica los modelos en encoder-decoder (T5), encoder-only y decoder-only, con un deep dive en BERT y sus variantes DistilBERT y RoBERTa.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "multi-head attention",
+  "position embeddings sinusoidales",
+  "RoPE (rotary position embeddings)",
+  "LayerNorm y RMSNorm (pre-norm)",
+  "sliding window attention",
+  "MQA y GQA",
+  "T5 y span corruption",
+  "BERT (MLM y NSP)",
+  "token CLS y fine-tuning",
+  "destilación (DistilBERT)",
+  "RoBERTa"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística y recap de self-attention",
+   "detalle": "Avisos sobre el audio y la fecha del examen final, y repaso de queries, keys, values y la arquitectura encoder-decoder del transformer.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Multi-head attention y attention maps",
+   "detalle": "Se explica qué hace cada head, con proyecciones propias que luego se concatenan, y se interpretan los attention maps del paper original.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 192,
+   "fin_s": 546
+  },
+  {
+   "inicio": "09:06",
+   "tema": "Position embeddings: aprendidos vs sinusoidales",
+   "detalle": "Se motiva la necesidad de inyectar posición y se comparan embeddings aprendidos con la fórmula de seno y coseno, cuyo producto punto depende de la distancia relativa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 546,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "Position bias en la capa de attention",
+   "detalle": "Se mueve la información de posición dentro del softmax con el relative position bias de T5 y ALiBi.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1579,
+   "fin_s": 1861
+  },
+  {
+   "inicio": "31:01",
+   "tema": "RoPE: rotary position embeddings",
+   "detalle": "Se rotan query y key con una matriz de rotación según su posición, de modo que el score depende de la distancia relativa y decae con ella.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1861,
+   "fin_s": 2602
+  },
+  {
+   "inicio": "43:22",
+   "tema": "Layer normalization: post-norm, pre-norm y RMSNorm",
+   "detalle": "Se explica para qué sirve normalizar activaciones, el cambio de posición de la norm, la variante RMSNorm y la diferencia con BatchNorm.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2602,
+   "fin_s": 3023
+  },
+  {
+   "inicio": "50:23",
+   "tema": "Variantes de attention: local, MQA y GQA",
+   "detalle": "Se reduce el costo O(n²) con sliding window attention y se comparten matrices de key y value entre heads para achicar el KV cache.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3023,
+   "fin_s": 3758
+  },
+  {
+   "inicio": "1:02:38",
+   "tema": "Familias de modelos: encoder-decoder y T5",
+   "detalle": "Se presentan T5, mT5 y ByT5, con la tarea de span corruption y sentinel tokens en lugar de next token prediction.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3758,
+   "fin_s": 4080
+  },
+  {
+   "inicio": "1:08:00",
+   "tema": "Encoder-only y decoder-only",
+   "detalle": "Los encoder-only sirven para clasificación, y los LLMs actuales son decoder-only porque next-word prediction escala mejor.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4080,
+   "fin_s": 4301
+  },
+  {
+   "inicio": "1:11:41",
+   "tema": "BERT: arquitectura, bidireccionalidad y contexto",
+   "detalle": "Se desarma el acrónimo BERT, se contrasta con GPT y ELMo, y se describe el esquema de pre-training más fine-tuning con tokens CLS y SEP.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4301,
+   "fin_s": 4947
+  },
+  {
+   "inicio": "1:22:27",
+   "tema": "Input embeddings y tareas MLM y NSP",
+   "detalle": "Se detallan el tokenizer WordPiece, los segment embeddings, el masking 80/10/10 del MLM y la tarea de next-sentence prediction.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4947,
+   "fin_s": 5475
+  },
+  {
+   "inicio": "1:31:15",
+   "tema": "Hiperparámetros de BERT y fine-tuning",
+   "detalle": "Se ven la notación del paper, los tamaños del modelo y cómo se hace fine-tuning para sentiment y question answering.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5475,
+   "fin_s": 5699
+  },
+  {
+   "inicio": "1:34:59",
+   "tema": "Ejemplo paso a paso con BERT",
+   "detalle": "Se sigue una oración desde la tokenización hasta el embedding del CLS que alimenta una capa de clasificación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 5699,
+   "fin_s": 6092
+  },
+  {
+   "inicio": "1:41:32",
+   "tema": "Limitaciones de BERT y DistilBERT",
+   "detalle": "Se discuten el contexto limitado y la latencia, y se explica la destilación con KL divergence y su uso en DistilBERT.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6092,
+   "fin_s": 6377
+  },
+  {
+   "inicio": "1:46:17",
+   "tema": "RoBERTa y cierre",
+   "detalle": "RoBERTa elimina NSP, usa masking dinámico y entrena con más datos, mejorando el rendimiento en los mismos benchmarks.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 6377,
+   "fin_s": 6440
+  }
+ ],
+ "modelo": "sonnet"
+}

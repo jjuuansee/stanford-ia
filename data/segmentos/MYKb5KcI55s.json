@@ -1,0 +1,95 @@
+{
+ "resumen": "Explica el problema de los valores faltantes en matrices de datos y cómo rellenarlos (imputar) con matrix completion usando componentes principales. Lo ilustra con sistemas de recomendación, el Netflix Prize y un ejemplo con el dataset USArrests, y muestra cómo elegir el número de componentes con un esquema tipo validación.",
+ "temas": [
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "matrix completion",
+  "valores faltantes (NA)",
+  "imputación por la media",
+  "missing at random (MAR)",
+  "sistemas de recomendación",
+  "componentes principales (PCA)",
+  "aproximación matricial de rango M",
+  "algoritmo iterativo de imputación",
+  "selección de M con valores ocultos",
+  "softImpute"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Valores faltantes y limitaciones de la imputación por media",
+   "detalle": "Se presenta el problema de las matrices con NA, por qué molestan a muchos métodos y por qué la imputación por media ignora las correlaciones entre variables y exige supuestos de missingness.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Sistemas de recomendación y el Netflix Prize",
+   "detalle": "Se muestra una matriz de ratings de clientes y películas, muy dispersa, y la historia del concurso de Netflix de 2005, cuyo primer paso es el método que se va a explicar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 96,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "PCA como aproximación matricial de bajo rango",
+   "detalle": "Se interpreta PCA como la mejor aproximación de la matriz X por el producto de dos matrices A y B de rango M, con su ambigüedad de escala.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 288,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Extender la aproximación a datos con faltantes",
+   "detalle": "El criterio de suma de cuadrados se restringe a los pares observados, y las matrices A y B completas permiten estimar los valores faltantes y recuperar los componentes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 417,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Por qué funciona: correlaciones entre clientes y películas",
+   "detalle": "Se explica que la imputación aprovecha correlaciones como una regresión entre columnas, y que se explotan a la vez similitudes entre clientes y entre películas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 511,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Algoritmo iterativo de componentes principales",
+   "detalle": "Se describe el procedimiento: partir de una matriz completada con medias, calcular PCA, reemplazar los faltantes por las nuevas estimaciones y repetir hasta que el objetivo se estabilice.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 637,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Ejemplo con USArrests: faltantes simulados",
+   "detalle": "Se oculta al azar un valor por estado en el dataset USArrests, se imputa con M igual a 1 y se compara el valor imputado con el original, logrando una correlación de 0.63.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 741,
+   "fin_s": 868
+  },
+  {
+   "inicio": "14:28",
+   "tema": "Elegir M con valores conocidos ocultos",
+   "detalle": "Se explica que M se elige ocultando elementos observados adicionales y midiendo qué tan bien se recuperan, en un esquema similar al de validación y a una curva de cross-validation.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 868,
+   "fin_s": 933
+  },
+  {
+   "inicio": "15:33",
+   "tema": "softImpute y cierre del tema",
+   "detalle": "Se menciona el paquete softImpute de R, que maneja problemas de escala tipo Netflix, y se cierra el tema de matrix completion.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 933,
+   "fin_s": 952
+  }
+ ],
+ "modelo": "haiku"
+}

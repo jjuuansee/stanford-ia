@@ -1,0 +1,161 @@
+{
+ "resumen": "Segunda clase sobre RL para modelos de lenguaje: se profundiza en la mecánica de policy gradient y GRPO, con derivaciones (baselines, advantages) y código en una tarea toy de ordenar números. Se muestran las decisiones prácticas de implementación: rewards con crédito parcial, centrado y normalización, clipping, KL penalty y los loops de entrenamiento, además de los desafíos de escalar sistemas de RL.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "policy gradient",
+  "outcome rewards",
+  "sparse rewards",
+  "baseline",
+  "advantage function",
+  "GRPO",
+  "centrado y normalización de rewards",
+  "clipping del ratio",
+  "KL penalty",
+  "pi_old y pi_ref",
+  "reward hacking / crédito parcial",
+  "varianza del gradiente"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Contexto y setup de RL para LMs",
+   "detalle": "Se repasa cómo mapear estado, acción, reward y policy en language models con outcome rewards verificables, y qué cambia respecto del RL clásico (transiciones conocidas, estados inventados).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Policy gradient ingenuo y su intuición",
+   "detalle": "Se deriva el gradiente del expected reward con el truco del log y se interpreta como SFT ponderado por el reward, con el problema de sparse rewards.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 328,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Preguntas: dataset cambiante y rewards",
+   "detalle": "Se discute por qué el dataset cambia en cada iteración, la diferencia con RLHF con reward model, process rewards y cómo se computa el reward verificable.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 642,
+   "fin_s": 928
+  },
+  {
+   "inicio": "15:28",
+   "tema": "Varianza y baselines",
+   "detalle": "Con un ejemplo de dos estados se muestra el alto variance del gradiente y cómo restar un baseline B(S) preserva el objetivo y reduce la varianza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 928,
+   "fin_s": 1342
+  },
+  {
+   "inicio": "22:22",
+   "tema": "Baseline óptimo y congelar parámetros",
+   "detalle": "Se responde sobre usar una política vieja como baseline y se presenta la forma cerrada del baseline óptimo, con la heurística del expected reward dado S.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1342,
+   "fin_s": 1575
+  },
+  {
+   "inicio": "26:15",
+   "tema": "Advantage function y forma general delta",
+   "detalle": "Se conecta el baseline con la advantage function y se unifica PPO, GRPO y otros como gradiente del log-policy por un delta basado en el reward.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1575,
+   "fin_s": 1871
+  },
+  {
+   "inicio": "31:11",
+   "tema": "GRPO y la estructura de grupo",
+   "detalle": "Se explica por qué GRPO surge naturalmente en LMs: varias respuestas por prompt forman un grupo cuyo promedio sirve de baseline.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1871,
+   "fin_s": 2030
+  },
+  {
+   "inicio": "33:50",
+   "tema": "Tarea toy: ordenar números y rewards",
+   "detalle": "Se define el entorno de sorting con distintas funciones de reward (coincidencia por posición, inclusión más pares ordenados) y sus loopholes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2030,
+   "fin_s": 2255
+  },
+  {
+   "inicio": "37:35",
+   "tema": "Modelo simple y sampling de respuestas",
+   "detalle": "Se recorre el código de un modelo mínimo con embeddings y matrices por posición, que decodifica cada posición de forma independiente y muestrea respuestas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2255,
+   "fin_s": 2601
+  },
+  {
+   "inicio": "43:21",
+   "tema": "Cálculo de deltas: centrar y normalizar",
+   "detalle": "Se implementan las variantes de delta: reward crudo, centrado, normalizado por desvío estándar (GRPO) y quedarse solo con el máximo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2601,
+   "fin_s": 2856
+  },
+  {
+   "inicio": "47:36",
+   "tema": "Log probs y loss de policy gradient",
+   "detalle": "Se calculan los log probs de las respuestas muestreadas y se arma el loss ingenuo, con el delta broadcasteado a todas las posiciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2856,
+   "fin_s": 3015
+  },
+  {
+   "inicio": "50:15",
+   "tema": "Ratios, no_grad y discounting",
+   "detalle": "Se muestra por qué hay que congelar p_old con no_grad al calcular el ratio, y se discute por qué no se descuenta con outcome rewards.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3015,
+   "fin_s": 3208
+  },
+  {
+   "inicio": "53:28",
+   "tema": "Loss de GRPO con clipping y KL penalty",
+   "detalle": "Se implementa el loss con ratio clippeado entre 1-ε y 1+ε y el KL penalty con un estimador insesgado de menor varianza.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3208,
+   "fin_s": 3496
+  },
+  {
+   "inicio": "58:16",
+   "tema": "Algoritmo completo y loops de entrenamiento",
+   "detalle": "Se junta todo en el loop externo de sampling y el loop interno de pasos de gradiente, con modelo de referencia, old model y su costo de memoria.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3496,
+   "fin_s": 3885
+  },
+  {
+   "inicio": "1:04:45",
+   "tema": "Preguntas sobre KL y pi_old",
+   "detalle": "Se discute por qué el KL penalty es contra el modelo de referencia y no contra el old, y qué pasa en la primera iteración del inner loop.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3885,
+   "fin_s": 4082
+  },
+  {
+   "inicio": "1:08:02",
+   "tema": "Resultados experimentales del toy",
+   "detalle": "Se muestran las corridas con rewards crudos, centrados y normalizados, el efecto del crédito parcial y por qué la loss no es una buena métrica a monitorear.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4082,
+   "fin_s": 4392
+  },
+  {
+   "inicio": "1:13:12",
+   "tema": "Cierre: reward design y sistemas de RL",
+   "detalle": "Se concluye que RL permite superar datos etiquetados, que diseñar rewards no hackeables es clave y que escalar sistemas de RL (inferencia, múltiples modelos) es más complejo que el pretraining.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4392,
+   "fin_s": 4569
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,159 @@
+{
+ "resumen": "Clase de Stanford CS221 sobre algoritmos de búsqueda exactos para problemas con ciclos. Se presenta Uniform Cost Search (Dijkstra) con su demostración de correctitud, y luego A-star como UCS con costos modificados por una heurística. Se explica cómo construir heurísticas consistentes mediante relajación de problemas.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "past cost",
+  "future cost",
+  "Uniform Cost Search",
+  "Dijkstra",
+  "priority queue",
+  "frontier y explored",
+  "A-star",
+  "heurística",
+  "consistencia",
+  "admisibilidad",
+  "relajación",
+  "back pointers"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de search problems y algoritmos",
+   "detalle": "Se repasa la definición formal de un search problem y los cuatro algoritmos vistos: exhaustive search, dynamic programming, best-of-n y beam search.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Past cost, future cost y el problema de los ciclos",
+   "detalle": "Se definen past cost y future cost, y se explica que dynamic programming no funciona con ciclos porque no hay orden topológico.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 134,
+   "fin_s": 367
+  },
+  {
+   "inicio": "06:07",
+   "tema": "Idea general de Uniform Cost Search",
+   "detalle": "UCS (Dijkstra) procesa estados en orden creciente de past cost, con costos no negativos, y divide los estados en explored, frontier y unexplored.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 367,
+   "fin_s": 496
+  },
+  {
+   "inicio": "08:16",
+   "tema": "UCS paso a paso en un ejemplo",
+   "detalle": "Se recorre el algoritmo con una priority queue, actualizando la frontier y los back pointers hasta reconstruir la solución de costo 3.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 496,
+   "fin_s": 1057
+  },
+  {
+   "inicio": "17:37",
+   "tema": "Ejemplo de grilla y visualización de UCS",
+   "detalle": "Se aplica UCS a una grilla con paredes y se muestra un video de cómo explora uniformemente en todas direcciones desde el inicio.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1057,
+   "fin_s": 1309
+  },
+  {
+   "inicio": "21:49",
+   "tema": "Demostración de correctitud de UCS",
+   "detalle": "Se prueba por inducción que la prioridad de un estado al pasar a explored es su past cost, usando que los costos son no negativos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1309,
+   "fin_s": 1740
+  },
+  {
+   "inicio": "29:00",
+   "tema": "Resumen de UCS y motivación de A-star",
+   "detalle": "Se resume UCS y se muestra su ineficiencia al explorar sin saber dónde está el estado final, motivando A-star con garantías de optimalidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1740,
+   "fin_s": 1970
+  },
+  {
+   "inicio": "32:50",
+   "tema": "A-star: costos modificados con heurística",
+   "detalle": "A-star corre UCS con costos modificados (costo más h del sucesor menos h del estado actual), aproximando el future cost con una heurística.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1970,
+   "fin_s": 2158
+  },
+  {
+   "inicio": "35:58",
+   "tema": "Ejemplo de A-star en búsqueda lineal",
+   "detalle": "Se muestra en un problema de línea cómo la heurística inclina los costos hacia la derecha y A-star encuentra la solución directa.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2158,
+   "fin_s": 2674
+  },
+  {
+   "inicio": "44:34",
+   "tema": "Consistencia de una heurística",
+   "detalle": "Se muestra que una mala heurística genera costos negativos y se define consistencia: costos modificados no negativos y h(end)=0.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2674,
+   "fin_s": 2900
+  },
+  {
+   "inicio": "48:20",
+   "tema": "Correctitud y eficiencia de A-star",
+   "detalle": "Con sumas telescópicas se prueba que A-star es correcto con heurística consistente, y se discute cómo una h mayor explora menos estados; también admisibilidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2900,
+   "fin_s": 3397
+  },
+  {
+   "inicio": "56:37",
+   "tema": "Construir heurísticas con relajación",
+   "detalle": "Se propone relajar el problema eliminando restricciones y usar su future cost como heurística, como la distancia Manhattan en la grilla sin paredes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3397,
+   "fin_s": 3749
+  },
+  {
+   "inicio": "1:02:29",
+   "tema": "Relajación reduciendo estados: problema del tram",
+   "detalle": "Se relaja el problema del tram sin contar tickets, se resuelve con dynamic programming y A-star explora menos estados incluso sumando el costo de la relajación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3749,
+   "fin_s": 4167
+  },
+  {
+   "inicio": "1:09:27",
+   "tema": "Problema reverso para ciclos en la relajación",
+   "detalle": "Se explica que invirtiendo el problema relajado, el past cost de UCS equivale al future cost buscado, reutilizando cómputos intermedios.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4167,
+   "fin_s": 4359
+  },
+  {
+   "inicio": "1:12:39",
+   "tema": "Subproblemas independientes y 8-puzzle",
+   "detalle": "Al permitir que las fichas se superpongan, el puzzle se descompone en subproblemas independientes con solución cerrada.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4359,
+   "fin_s": 4453
+  },
+  {
+   "inicio": "1:14:13",
+   "tema": "Marco formal de relajación y consistencia",
+   "detalle": "Se define relajación como reducir costos de acciones y se prueba con desigualdad triangular que el future cost relajado es consistente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4453,
+   "fin_s": 4681
+  },
+  {
+   "inicio": "1:18:01",
+   "tema": "Combinar heurísticas y cierre",
+   "detalle": "Se indica que el máximo de dos heurísticas consistentes es consistente, se resume la clase y se adelantan los Markov Decision Processes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4681,
+   "fin_s": 4792
+  }
+ ],
+ "modelo": "sonnet"
+}

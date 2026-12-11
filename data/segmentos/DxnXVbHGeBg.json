@@ -1,0 +1,88 @@
+{
+ "resumen": "Christopher Potts presenta el Stanford Sentiment Treebank (SST), un corpus de oraciones de reseñas de películas de Rotten Tomatoes con etiquetas de sentimiento para cada subconstituyente del árbol sintáctico. Explica por qué estas anotaciones son útiles para entrenar modelos, cómo se pasa de cinco niveles a una formulación ternaria o binaria, y qué opciones hay para entrenar solo con oraciones completas o con todos los nodos.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Stanford Sentiment Treebank (SST)",
+  "Análisis de sentimiento supervisado",
+  "Anotación por subconstituyentes",
+  "Parse sintáctico (constituency parse)",
+  "Etiquetas de 5 niveles (0 a 4)",
+  "Clasificación ternaria",
+  "Clasificación binaria",
+  "Evaluación a nivel root vs. all nodes",
+  "Composicionalidad del sentimiento",
+  "Crowdsourcing de etiquetas",
+  "Deduplicación de ejemplos",
+  "Costo computacional del entrenamiento"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación general del corpus SST",
+   "detalle": "Potts ubica el SST como parte de una serie sobre análisis de sentimiento supervisado, menciona el paper de Socher et al. 2013 y el sitio con código, datos y API.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Origen de las oraciones y anotación por subconstituyentes",
+   "detalle": "Explica que las oraciones vienen de Pang y Lee (2005) y que el SST amplía el corpus etiquetando, con crowdsourcing, todos los subconstituyentes según un parse sintáctico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 34,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Etiquetas de 5 niveles obtenidas de sliders",
+   "detalle": "Describe cómo las respuestas de los trabajadores en sliders se agregan en cinco etiquetas y cómo luego se colapsan a una formulación más simple.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 65,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Ejemplo de árbol con etiquetas en 'NLU is enlightening'",
+   "detalle": "Muestra un parse constituyente con etiquetas por palabra y por frase, y cómo 'is enlightening' resulta positivo aunque 'NLU' sea neutral.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 97,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Composición del sentimiento en casos difíciles",
+   "detalle": "Analiza ejemplos como 'they said it would be great' y 'they were wrong' para mostrar que el modelo capta cómo el sentimiento se desplaza o se impone por la cláusula final.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 160,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Formulaciones de 5 clases, ternaria y binaria",
+   "detalle": "Discute los problemas de la escala de 5 niveles (no es totalmente ordenada, no da crédito parcial) y justifica la formulación ternaria por sobre la binaria, que descarta datos y fuerza una polaridad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 223,
+   "fin_s": 348
+  },
+  {
+   "inicio": "05:48",
+   "tema": "Tareas root y all nodes, y protocolo de evaluación",
+   "detalle": "Diferencia evaluar solo la predicción en la raíz de evaluar todos los nodos, y fija que dev y test se hacen sobre oraciones completas con etiquetas ternarias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 348,
+   "fin_s": 409
+  },
+  {
+   "inicio": "06:49",
+   "tema": "Entrenamiento con subconstituyentes, duplicados y cierre",
+   "detalle": "Explica que por defecto se entrena solo con oraciones completas, que entrenar con subconstituyentes da más ejemplos y costo computacional, y cierra recomendando el notebook enlazado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 409,
+   "fin_s": 496
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,129 @@
+{
+ "resumen": "Primera clase del bloque de closed loop optimal control: se motiva por qué conviene una política en lazo cerrado frente a una secuencia open loop, se enuncia el principio de optimalidad y se deriva dynamic programming, con un ejemplo de shortest path. Cierra aplicando dynamic programming al LQR, donde la recursión se reduce a las ecuaciones de Riccati sobre las matrices de ganancia y de costo.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "closed loop policy",
+  "open loop vs closed loop",
+  "principio de optimalidad",
+  "dynamic programming",
+  "cost to go",
+  "backward recursion",
+  "curse of dimensionality",
+  "shortest path",
+  "LQR",
+  "ecuación de Riccati",
+  "linear feedback",
+  "discretización de Euler"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: métodos directos e indirectos",
+   "detalle": "Se recapitula la rama open loop del roadmap (métodos indirectos y directos) y por qué hoy dominan los directos en robótica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Control óptimo en lazo cerrado: motivación",
+   "detalle": "Se introduce la política closed loop, su robustez ante disturbios y errores de modelo, y cómo MPC busca combinar lo mejor de ambos mundos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 193,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Formulación en tiempo discreto",
+   "detalle": "Se discretizan dinámica, restricciones y costo aditivo (Euler) y se define el objetivo como encontrar una política pi en función del estado y la etapa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 455,
+   "fin_s": 807
+  },
+  {
+   "inicio": "13:27",
+   "tema": "Principio de optimalidad y su demostración",
+   "detalle": "Se enuncia que las colas de una secuencia óptima son óptimas para los subproblemas y se prueba por contradicción gracias al costo aditivo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 807,
+   "fin_s": 1462
+  },
+  {
+   "inicio": "24:22",
+   "tema": "Reutilizar cómputo: la idea detrás de DP",
+   "detalle": "Con un ejemplo de caminos de b a f se muestra cómo concatenar tramos iniciales con colas óptimas evita recalcular todo, y por qué se resuelve hacia atrás.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1462,
+   "fin_s": 1941
+  },
+  {
+   "inicio": "32:21",
+   "tema": "Ejemplo a mano: shortest path",
+   "detalle": "Se resuelve un problema de camino más corto de a a h calculando el cost to go hacia atrás y luego recuperando el camino óptimo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1941,
+   "fin_s": 2373
+  },
+  {
+   "inicio": "39:33",
+   "tema": "Algoritmo general y modelado del problema",
+   "detalle": "Se generaliza la recursión de DP y se discute que lo difícil es mapear problemas (shortest path, DNA sequencing) al formalismo canónico.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2373,
+   "fin_s": 2599
+  },
+  {
+   "inicio": "43:19",
+   "tema": "Curse of dimensionality",
+   "detalle": "Se muestra con un conteo que la cantidad de recursiones crece como 10^d con la dimensión del estado, lo que motiva el approximate dynamic programming.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2599,
+   "fin_s": 2829
+  },
+  {
+   "inicio": "47:09",
+   "tema": "Ecuación de Bellman e intuición",
+   "detalle": "Se construye la política óptima y se interpreta la recursión como un balance entre costo inmediato y cost to go, base del policy learning moderno.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2829,
+   "fin_s": 2992
+  },
+  {
+   "inicio": "49:52",
+   "tema": "Preguntas y comentarios sobre DP",
+   "detalle": "Se aclara cómo se llega a la condición inicial, el orden de las etapas, el rol de las restricciones, y se cita la frase 'la vida se vive hacia adelante pero se entiende hacia atrás'.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2992,
+   "fin_s": 3417
+  },
+  {
+   "inicio": "56:57",
+   "tema": "Planteo del problema LQR",
+   "detalle": "Se define el regulador lineal cuadrático: dinámica lineal, costo cuadrático con matrices Q, R y H, y por qué es útil para tracking y linealizaciones sucesivas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3417,
+   "fin_s": 3672
+  },
+  {
+   "inicio": "1:01:12",
+   "tema": "DP aplicado a LQR: un paso hacia atrás",
+   "detalle": "Se resuelve la minimización cuadrática en u, obteniendo un control lineal en el estado y un costo cuadrático para el problema cola.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3672,
+   "fin_s": 4223
+  },
+  {
+   "inicio": "1:10:23",
+   "tema": "Recursión de Riccati y cierre",
+   "detalle": "El patrón cuadrático se repite y la recursión se reduce a las matrices de ganancia F y de costo P (ecuación de Riccati); se resume la clase y se anticipa la próxima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4223,
+   "fin_s": 4515
+  }
+ ],
+ "modelo": "sonnet"
+}

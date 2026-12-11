@@ -1,0 +1,160 @@
+{
+ "resumen": "Es la primera sesión de un curso introductorio a TeX (TEX) dictado por Donald Knuth en Stanford en 1981, con la organización práctica del curso, la diferencia entre tipear y obtener una tipografía de calidad, y los primeros comandos para escribir texto corrido. No es una clase de machine learning, así que las etiquetas de IA de la lista se usan solo como aproximación.",
+ "temas": [
+  "Logística del curso",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "TeX (sistema de composición tipográfica)",
+  "Compilación indirecta del manuscrito",
+  "Control sequences (secuencias de control con backslash)",
+  "Comillas de apertura y cierre",
+  "Guiones cortos, medios y largos",
+  "Espacio controlado tras abreviaturas",
+  "Saltos de línea psicológicamente malos",
+  "hbox para unidades indivisibles",
+  "Ligaduras y separación silábica manual",
+  "Archivos de salida y errores (errors.temp)",
+  "input basic, vskip, vfill y end",
+  "Fuentes y negritas con llaves"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida, objetivo del curso y niveles",
+   "detalle": "Se presenta el curso de TeX para principiantes, se pide trabajar en grupos por falta de cuentas y se aclara que habrá otra clase más avanzada la semana siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 249
+  },
+  {
+   "inicio": "04:09",
+   "tema": "Asistente, ayuda presencial y libro de texto",
+   "detalle": "Se presenta a Jim Boyce como asistente, se explica cómo se va a ayudar a los alumnos y cómo está organizado el libro de TeX en tres partes con índice en el medio.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 249,
+   "fin_s": 378
+  },
+  {
+   "inicio": "06:18",
+   "tema": "Tipear en TeX no es ver el resultado directo",
+   "detalle": "Se explica que lo que se tipea es un archivo con instrucciones que el programa convierte después en la página impresa, a diferencia de una máquina de escribir.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 378,
+   "fin_s": 502
+  },
+  {
+   "inicio": "08:22",
+   "tema": "Historia de la composición por computadora",
+   "detalle": "Se repasa cómo las computadoras pasaron de números a mayúsculas, minúsculas y espaciado variable, hasta permitir una calidad tipográfica casi profesional.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 502,
+   "fin_s": 595
+  },
+  {
+   "inicio": "09:55",
+   "tema": "Por qué importa la tipografía fina",
+   "detalle": "Se comenta que muchos usuarios descubren un interés por el detalle tipográfico al tener el poder de controlarlo, aunque eso también aumenta su insatisfacción con lo impreso.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 595,
+   "fin_s": 749
+  },
+  {
+   "inicio": "12:29",
+   "tema": "TeX frente a Scribe y objetivo de calidad",
+   "detalle": "Se compara TeX con Scribe, que es más fácil para reportes simples, y se explica que TeX apunta a una calidad superior con algo más de esfuerzo en los detalles.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 749,
+   "fin_s": 811
+  },
+  {
+   "inicio": "13:31",
+   "tema": "Logo, pronunciación y nombre del sistema",
+   "detalle": "Se explica por qué el logo tiene la E bajada, cómo se pronuncia TeX y se aclara que no se trata de otros sistemas homónimos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 811,
+   "fin_s": 872
+  },
+  {
+   "inicio": "14:32",
+   "tema": "Handout, impresora XGP y archivos generados",
+   "detalle": "Se explican los cambios temporales para imprimir con la XGP en lugar de la impresora DO, el comando para correr TeX y los archivos paper.teex, errors.temp y paper.xgp.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 872,
+   "fin_s": 1185
+  },
+  {
+   "inicio": "19:45",
+   "tema": "Primer ejercicio y expectativas de la semana",
+   "detalle": "Se explica que los principiantes primero aprenderán a escribir archivos, que el primer ejercicio será un documento de cuatro o cinco páginas y que habrá ayuda por las noches.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1185,
+   "fin_s": 1310
+  },
+  {
+   "inicio": "21:50",
+   "tema": "Preguntas sobre alcance, cajas y diagramas",
+   "detalle": "Se responde que se verán muchas cosas útiles durante la semana, pero no todas las posibilidades de la tipografía, y que los casos complejos se verán en privado.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1310,
+   "fin_s": 1403
+  },
+  {
+   "inicio": "23:23",
+   "tema": "Micrófono, salas y acceso a terminales",
+   "detalle": "Se dan indicaciones para usar el micrófono, ubicar la impresora XGP en el cuarto piso y conseguir cuentas antes de las 5 p.m.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1403,
+   "fin_s": 1621
+  },
+  {
+   "inicio": "27:01",
+   "tema": "Escritura básica, comandos y espacios",
+   "detalle": "Se explica que las secuencias de control empiezan con backslash y terminan en el primer carácter que no es letra, y cómo forzar espacios con backslash espacio.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1621,
+   "fin_s": 1997
+  },
+  {
+   "inicio": "33:17",
+   "tema": "Comillas, guiones y espacios tras puntos",
+   "detalle": "Se muestra cómo escribir comillas de apertura y cierre, cómo diferenciar guion, guion medio y guion largo, y cómo controlar el espacio después de abreviaturas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1997,
+   "fin_s": 2877
+  },
+  {
+   "inicio": "47:57",
+   "tema": "Evitar cortes de línea psicológicamente malos",
+   "detalle": "Se muestra cómo usar hbox y espacios que no permiten salto para que no se separen números de figura, nombres o unidades de medida.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2877,
+   "fin_s": 3252
+  },
+  {
+   "inicio": "54:12",
+   "tema": "Centrado, negrita, tamaño de página y fuentes",
+   "detalle": "Se analiza el handout línea por línea: centrado con CenterLine, negritas dentro de llaves, vsize, vskip y el uso de una fuente tipo máquina de escribir.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3252,
+   "fin_s": 3501
+  },
+  {
+   "inicio": "58:21",
+   "tema": "Ligaduras y separación silábica manual",
+   "detalle": "Se explica por qué la ligadura fi confunde al algoritmo de separación silábica y se justifica la separación manual de la palabra modification.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3501,
+   "fin_s": 3626
+  },
+  {
+   "inicio": "60:26",
+   "tema": "Párrafos, cierre del archivo y preguntas finales",
+   "detalle": "Se aclara que las líneas en blanco separan párrafos y que el archivo debe cerrar con vfill y end para que TeX no siga esperando más texto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3626,
+   "fin_s": 3719
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

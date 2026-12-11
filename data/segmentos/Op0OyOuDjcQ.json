@@ -1,0 +1,89 @@
+{
+ "resumen": "La clase presenta las support vector machines como un enfoque directo de clasificación que busca un hiperplano que separe las clases en el feature space. Explica qué es un hiperplano, cómo medir distancias con signo, cómo codificar las clases como ±1 y cómo se define el clasificador de margen máximo como un problema de optimización. Cierra anticipando que no siempre existe un hiperplano separador, tema de la próxima sección.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "support vector machines",
+  "hiperplano separador",
+  "feature space",
+  "vector normal",
+  "intercept (beta 0)",
+  "distancia euclidiana con signo",
+  "codificación de clases en ±1",
+  "clasificador de margen máximo",
+  "maximal margin classifier",
+  "optimización con restricciones",
+  "overfitting",
+  "datos no separables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a support vector machines y su origen",
+   "detalle": "Se presenta SVM como un método directo de clasificación y se cuenta su origen con Vapnik y Cortes en Bell Labs.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 92
+  },
+  {
+   "inicio": "01:32",
+   "tema": "Idea central: separar clases con un plano",
+   "detalle": "Se explica que el método busca un plano que separe las clases en el feature space, suavizando la separación y agrandando el espacio cuando hace falta.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 92,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Definición y geometría de un hiperplano",
+   "detalle": "Se define el hiperplano como ecuación lineal igualada a cero, con intercept y vector normal, y se muestra su interpretación geométrica en dos dimensiones.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 126,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Distancia con signo al hiperplano",
+   "detalle": "Con un vector normal unitario, el valor de la función en un punto coincide con su distancia euclidiana al hiperplano, con signo según el lado en que esté.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 220,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Hiperplanos separadores y clasificación por signo",
+   "detalle": "Se muestra que varios hiperplanos pueden separar las clases y se codifican las clases como ±1 para clasificar según el signo del producto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 344,
+   "fin_s": 470
+  },
+  {
+   "inicio": "07:50",
+   "tema": "Elegir el hiperplano con mayor margen",
+   "detalle": "Se introduce el clasificador de margen máximo, que elige el hiperplano con el mayor gap entre clases, y se discute el riesgo de overfitting.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 470,
+   "fin_s": 564
+  },
+  {
+   "inicio": "09:24",
+   "tema": "Formulación de optimización del margen máximo",
+   "detalle": "Se plantea el problema fijando la norma de los betas, maximizando M como distancia mínima de cada punto, y se menciona la función svm de R para resolverlo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 564,
+   "fin_s": 661
+  },
+  {
+   "inicio": "11:01",
+   "tema": "Limitaciones del margen máximo y próxima sección",
+   "detalle": "Se advierte que el margen máximo no alcanza cuando no hay separación posible y se anuncia que la siguiente sección trata datos ruidosos y casos no separables.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 661,
+   "fin_s": 696
+  }
+ ],
+ "modelo": "haiku"
+}

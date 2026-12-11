@@ -1,0 +1,42 @@
+# Stanford Seminar - Catalyzing AI Advances with Human-Centered Interactive systems
+
+**Videos sueltos de IA** · Clase 36 de 98 · 55 min · [Ver en YouTube](https://www.youtube.com/watch?v=OCpMY6paCtY)
+
+## Resumen
+
+La charla de Stanford presenta el trabajo de investigación en sistemas interactivos centrados en humanos para catalizar avances de la IA. El expositor muestra herramientas como Forte (diseño mecánico con sketches y optimización), GANzilla y su trabajo de desentrelazado en GANs, junto con ideas futuras sobre descubrimiento de fármacos, theory of mind y comunicación mediada por IA.
+
+**Temas:** [Interacción humano-IA](../../temas/interaccion-humano-ia.md) · [Modelos generativos (difusión, VAE, GAN, flujos)](../../temas/modelos-generativos-difusion-vae-gan-flujos.md) · [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md)
+
+**Conceptos:** Diseño centrado en humanos, Explicabilidad vs. caja negra, Topology optimization, Método de elementos finitos (FEM), GAN y espacio latente, Direcciones de edición, Intenciones implícitas, Information foraging y scatter/gather, Entanglement (sesgo en generación), Desentrelazado guiado por usuarios, Theory of mind en IA, Alineación con valores humanos
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=OCpMY6paCtY) | **Apertura: la IA cambia la humanidad y definición de IA** | El expositor plantea que la IA está transformando la sociedad y define el término a partir de la idea de algoritmos que requieren inteligencia humana. |
+| [01:45](https://www.youtube.com/watch?v=OCpMY6paCtY&t=105s) | **Brecha entre rendimiento de la IA y utilidad real** | Se presenta el caso de médicos que prefieren modelos basados en reglas por su explicabilidad, frente a redes neuronales de mejor rendimiento pero opacas. |
+| [02:49](https://www.youtube.com/watch?v=OCpMY6paCtY&t=169s) | **Diseño centrado en humanos para patología digital** | Se describe un estudio con patólogos de UCLA que lleva al diseño de una interfaz donde la IA funciona como un residente que reporta a un experto humano. |
+| [06:27](https://www.youtube.com/watch?v=OCpMY6paCtY&t=387s) | **Tres niveles de objetivos humano-céntricos** | El expositor organiza su investigación en augmentar habilidades, asimilar intenciones y alinear valores humanos. |
+| [06:59](https://www.youtube.com/watch?v=OCpMY6paCtY&t=419s) | **Forte: diseño de estructuras con sketches** | Se muestra cómo un usuario dibuja una pata de robot cuaticóptero, define cargas y dominio, y genera estructuras con un control deslizante de similitud. |
+| [12:17](https://www.youtube.com/watch?v=OCpMY6paCtY&t=737s) | **Optimización topológica y FEM bajo el capó** | Se explica que Forte usa el método de elementos finitos como caja negra y modifica sus valores por iteración para incorporar los sketches del usuario. |
+| [16:34](https://www.youtube.com/watch?v=OCpMY6paCtY&t=994s) | **Edición directa del resultado y estudio con usuarios** | Se describe cómo el usuario borra o agrega estructura mediante máscaras que se aplican en cada iteración, y los resultados de un estudio y la publicación open source. |
+| [18:40](https://www.youtube.com/watch?v=OCpMY6paCtY&t=1120s) | **Intenciones humanas explícitas e implícitas** | Se argumenta que muchas intenciones no se expresan en un prompt de texto y que hay que descubrirlas de manera natural. |
+| [20:12](https://www.youtube.com/watch?v=OCpMY6paCtY&t=1212s) | **GANs y direcciones de edición en el espacio latente** | Se explica que en un GAN cada punto del espacio latente es una imagen y un vector entre dos puntos representa una edición como envejecer un rostro. |
+| [21:14](https://www.youtube.com/watch?v=OCpMY6paCtY&t=1274s) | **Information foraging y GANzilla** | Se presenta la teoría de information foraging y la técnica scatter/gather aplicada a clusters de direcciones de edición para descubrir la intención del usuario. |
+| [23:52](https://www.youtube.com/watch?v=OCpMY6paCtY&t=1432s) | **Evaluación de GANzilla con tareas cerradas y abiertas** | Se reportan resultados donde los participantes acercan imágenes al objetivo y logran cambios medidos en edad, felicidad y sorpresa, comparados con direcciones aleatorias. |
+| [28:35](https://www.youtube.com/watch?v=OCpMY6paCtY&t=1715s) | **Por qué los prompts de texto no alcanzan** | Se argumenta que describir con texto rasgos faciales precisos es difícil, y que el enfoque basado en GAN sigue siendo relevante frente a los modelos text-to-image. |
+| [29:08](https://www.youtube.com/watch?v=OCpMY6paCtY&t=1748s) | **Entanglement y sesgos en la generación de imágenes** | Se muestra cómo un modelo genera CEO masculinos por atributos entrelazados y se plantea que esto causa desalineación con valores humanos. |
+| [30:11](https://www.youtube.com/watch?v=OCpMY6paCtY&t=1811s) | **Límites de la alineación algorítmica y desentrelazado por usuarios** | Se critican los enfoques algorítmicos por la dificultad de predefinir valores y se propone que el usuario sea la última línea de defensa en la interfaz. |
+| [34:35](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2075s) | **Cómo funciona el desentrelazado global y local** | Se explica que se pondera un vector de edición con ejemplos elegidos por el usuario y se usan máscaras para restringir cambios locales. |
+| [36:10](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2170s) | **Resultados del estudio de desentrelazado** | Se informa que los participantes logran una calidad de desentrelazado comparable o mejor que los métodos algorítmicos existentes. |
+| [36:41](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2201s) | **Síntesis y transición a direcciones futuras** | El expositor resume los tres proyectos y presenta líneas de trabajo futuras sobre aumento de capacidades, intenciones y valores. |
+| [37:44](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2264s) | **Descubrimiento científico y de fármacos** | Se señala que el proceso de descubrimiento de fármacos casi no cambió, con altos costos y tiempos, y se propone diseñar herramientas de IA para acelerarlo. |
+| [40:20](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2420s) | **Theory of mind para asistentes de IA** | Se explica el test de falsa creencia y se argumenta que los modelos actuales ven al humano solo como un cuadro de texto, por lo que deberían inferir intenciones no dichas. |
+| [42:21](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2541s) | **Visual Captions: IA que media la comunicación** | Se presenta una extensión para videollamadas que sugiere visuales automáticamente, con modos de proactividad y resultados de 26 participantes. |
+| [44:26](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2666s) | **Cierre de la charla y resumen general** | El expositor resume que la brecha entre lo que la IA puede hacer y cómo sirve a la humanidad debe cerrarse con sistemas interactivos centrados en humanos. |
+| [45:31](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2731s) | **Preguntas: medir el desentrelazado y el rol del usuario** | Se discute cómo medir cuánto desentrelazado necesita un usuario y la falta de registros de comportamiento en la herramienta. |
+| [47:04](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2824s) | **Ética del reconocimiento facial y responsabilidad** | Se debate cómo equilibrar ética y capacidad en sistemas de reconocimiento facial, proponiendo cuidado en los datos, verificación y model cards. |
+| [49:21](https://www.youtube.com/watch?v=OCpMY6paCtY&t=2961s) | **Niveles de proactividad de la IA y valor de la intervención humana** | Se explican los niveles de proactividad elegidos por el usuario en Visual Captions y se responde por qué conviene que el humano intervenga en lugar de automatizar todo. |
+| [51:25](https://www.youtube.com/watch?v=OCpMY6paCtY&t=3085s) | **Optimización conjunta con modelos cognitivos humanos** | Se discute si sería posible entrenar modelos con noción de similitud humana y cómo esto se diferencia de los enfoques algorítmicos de control semántico. |
+| [53:29](https://www.youtube.com/watch?v=OCpMY6paCtY&t=3209s) | **Generalización de la interfaz y público de GANzilla** | Se explica que la interfaz depende solo del concepto de dirección de edición, por lo que se pasó de GAN vanilla a StyleGAN, y se identifican los usuarios que más se benefician. |

@@ -1,0 +1,88 @@
+{
+ "resumen": "La clase es el segundo video del lab de Statistical Learning en Python. Se saltean varias partes del lab por falta de tiempo y se enfoca en los data frames de Pandas: cómo leer un CSV, manejar valores faltantes, indexar filas y columnas, y graficar desde un data frame.",
+ "temas": [
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Data frame",
+  "Pandas",
+  "CSV",
+  "Arrays vs. data frames",
+  "Tipos de columna (float, object)",
+  "Valores faltantes",
+  "dropna",
+  "Indexación por columnas",
+  "Slices",
+  "Filtro booleano",
+  "Método plot de un data frame",
+  "Exception"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Salteo de partes del lab y tabla de contenidos",
+   "detalle": "Se explica que varias partes del lab no se verán por falta de tiempo y cómo usar la tabla de contenidos para encontrarlas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Data frames, Pandas y el formato CSV",
+   "detalle": "Se presenta el data frame como estructura para datos no numéricos, a diferencia de los arrays, y se muestra el archivo CSV de autos con sus columnas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 31,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Lectura del archivo y tipos de columna",
+   "detalle": "Pandas lee el CSV, infiere columnas float y de texto, y se destaca que en un data frame las columnas pueden tener tipos distintos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 166,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Valores faltantes marcados con signos de pregunta",
+   "detalle": "La columna de caballos de fuerza se lee como object por los signos de pregunta, y se le indica a Pandas qué strings representan datos faltantes para que la convierta a float.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 261,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Eliminación de filas con dropna",
+   "detalle": "Se usa dropna para quitar las filas con datos faltantes, pasando de 397 a 392 entradas, y se explica que en este caso es razonable porque solo son cinco.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 352,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Indexación de columnas, slices y filtros booleanos",
+   "detalle": "Se seleccionan columnas por nombre, filas con slices y filas con un vector booleano (autos posteriores a 1980), y también varias columnas a la vez.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 384,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Lab para principiantes y paso a graficar",
+   "detalle": "Se aclara que el lab es largo porque está pensado para quienes aprenden Python por primera vez, y se introduce el tema de graficar desde un data frame.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 482,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Graficar con el método plot de un data frame",
+   "detalle": "Se muestra que buscar una columna inexistente genera una exception, y luego se grafica un scatter de horsepower contra MPG usando el método plot del data frame, que devuelve un axis para personalizarlo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 514,
+   "fin_s": 620
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,177 @@
+{
+ "resumen": "Anna Bethke, data scientist de Salesforce, presenta un seminario sobre ética en IA aplicada al trabajo práctico. Recorre principios como fairness, accountability, transparencia y privacidad, y propone herramientas como el consequence scanning, las model cards y los checklists. También discute sesgos en los datos, definiciones de fairness, explicabilidad y el rol de la academia frente a la industria.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Principios de ethical AI (fairness, accountability, transparency, privacy)",
+  "Dual use de la tecnología",
+  "Consequence scanning",
+  "Sesgo algorítmico vs. sesgo societal",
+  "Definiciones de fairness (statistical parity)",
+  "Fuentes de sesgo en los datos",
+  "Model cards y data cards",
+  "Explicabilidad (LIME, SHAP, attention)",
+  "Impact statements en conferencias",
+  "Bias testing en pipelines",
+  "Trade-off entre precisión y fairness",
+  "Acceptable use policy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:11",
+   "tema": "Principios de ethical AI y contexto por organización",
+   "detalle": "Se presentan los principios de la ética en IA (fairness, accountability, transparency, privacy, security, human rights) y cómo cada organización prioriza distintos valores según su rubro.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 11,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Por qué importa la ética en IA",
+   "detalle": "Se muestran casos de tecnología mal usada, como el etiquetado racista de imágenes y el monitoreo de personas, y se plantea que los algoritmos deben funcionar para todos sin perpetuar sesgos sistémicos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 195,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Dual use: reconocimiento de personas",
+   "detalle": "Se analiza cómo la identificación personal sirve tanto para desbloquear dispositivos o encontrar víctimas de trata como para hacer tracking, quitar anonimato o negar servicios.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 286,
+   "fin_s": 348
+  },
+  {
+   "inicio": "05:48",
+   "tema": "Consequence scanning con caso de monitoreo en fábrica",
+   "detalle": "Se propone un ejercicio de pensamiento sobre pose estimation en una planta industrial, listando consecuencias intencionadas y no intencionadas, positivas y negativas, y estrategias de mitigación como consentimiento y anonimizar rostros.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 348,
+   "fin_s": 721
+  },
+  {
+   "inicio": "12:01",
+   "tema": "Preguntas sobre consequence scanning y privacidad de datos",
+   "detalle": "Se responde sobre la adopción de este workshop en Salesforce y sobre cómo proteger datos sensibles con control de acceso, blurring de rostros y contratos legales de uso.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 721,
+   "fin_s": 999
+  },
+  {
+   "inicio": "16:39",
+   "tema": "Política de uso de Salesforce y regulación (GDPR)",
+   "detalle": "Se explica cómo Salesforce limita usos de su tecnología a través de una acceptable use policy, y cómo el GDPR impone requisitos de consentimiento, derecho al olvido y transparencia a los dueños de los datos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 999,
+   "fin_s": 1247
+  },
+  {
+   "inicio": "20:47",
+   "tema": "Tipos de sesgo y definición de fairness",
+   "detalle": "Se distingue sesgo algorítmico (errores sistemáticos del modelo) de sesgo societal (preconcepciones que generan ventajas o desventajas), y cómo la fairness se mide sobre subpoblaciones definidas por variables protegidas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1247,
+   "fin_s": 1371
+  },
+  {
+   "inicio": "22:51",
+   "tema": "Dilema del tranvía y fuentes de sesgo en datos",
+   "detalle": "Se usa el dilema del tranvía para mostrar que no hay acuerdo sobre qué es justo, y se enumeran fuentes de sesgo como los datos de entrenamiento, la representación y el sesgo histórico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1371,
+   "fin_s": 1556
+  },
+  {
+   "inicio": "25:56",
+   "tema": "Testeo de sesgo en pipelines y checklists",
+   "detalle": "Se describe cómo Einstein Discovery incorpora chequeos de representatividad y sesgo, y por qué muchos problemas de fairness no se pueden testear con unit tests sino con checklists y revisión de datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1556,
+   "fin_s": 1680
+  },
+  {
+   "inicio": "28:00",
+   "tema": "Herramientas open source y definiciones de fairness",
+   "detalle": "Se mencionan toolkits como AIF360 y explainability 360 de IBM, y se explica que existen muchas definiciones de fairness, como statistical parity, que deben elegirse según el contexto de daño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1680,
+   "fin_s": 1838
+  },
+  {
+   "inicio": "30:38",
+   "tema": "Accountability y caso de estudio Shark Eye",
+   "detalle": "Se discute quién es responsable del sistema y cómo apelar decisiones, y se presenta el proyecto Shark Eye, que detecta tiburones blancos desde drones para mejorar la seguridad en playas, definiendo roles humanos y riesgos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1838,
+   "fin_s": 2122
+  },
+  {
+   "inicio": "35:22",
+   "tema": "Transparencia y model cards",
+   "detalle": "Se explica que la documentación debe adaptarse a distintas audiencias y que las model cards resumen cuándo, cómo y para qué se entrenó un modelo, junto con sus consideraciones éticas y usos no recomendados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2122,
+   "fin_s": 2277
+  },
+  {
+   "inicio": "37:57",
+   "tema": "Explicabilidad: feature importance, LIME, SHAP y attention",
+   "detalle": "Se presentan técnicas para entender modelos complejos como LIME, SHAP y attention layers, y se muestra cómo el tipo de transparencia requerido puede llevar a elegir un modelo de segmentación en lugar de un clasificador simple.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2277,
+   "fin_s": 2370
+  },
+  {
+   "inicio": "39:30",
+   "tema": "Ética como carrera e impact statements en conferencias",
+   "detalle": "Se mencionan startups y empresas que contratan especialistas en ética, y se explica que NeurIPS e ICML empezaron a exigir impact statements en los papers enviados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2370,
+   "fin_s": 2463
+  },
+  {
+   "inicio": "41:03",
+   "tema": "Recursos: checklist DIVE, AI360 y cursos",
+   "detalle": "Se recomienda el checklist DIVE para revisar consentimiento, PII y sesgo de recolección a lo largo del deployment, junto con AI360, cursos de Stanford sobre ética y política tecnológica, y los cursos Trailhead de Salesforce.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2463,
+   "fin_s": 2623
+  },
+  {
+   "inicio": "43:43",
+   "tema": "Preguntas sobre la utilidad real de la explicabilidad",
+   "detalle": "Se discute si las herramientas de transparencia se usan en la práctica, concluyendo que sirven sobre todo para analizar casos de falla, aunque mirar los datos directamente suele ser más útil.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2623,
+   "fin_s": 2779
+  },
+  {
+   "inicio": "46:19",
+   "tema": "Daños de la investigación y uso ético de modelos",
+   "detalle": "Se analizan investigaciones riesgosas como la predicción de orientación sexual o edad y raza a partir de imágenes, y ejemplos de filtros que alteran la piel, con la recomendación de pensar cómo podría malinterpretarse el trabajo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2779,
+   "fin_s": 3065
+  },
+  {
+   "inicio": "51:05",
+   "tema": "Rol de la academia frente a la industria",
+   "detalle": "Se plantea que la academia puede desarrollar algoritmos y marcos matemáticos para medir sesgo sin acceder a metadatos sensibles, mientras la industria los aplica en productos, en un contexto de tensión entre privacidad y auditoría.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3065,
+   "fin_s": 3220
+  },
+  {
+   "inicio": "53:40",
+   "tema": "Mitigación de sesgo y trade-off con la precisión",
+   "detalle": "Se presentan algoritmos de mitigación que reponderan datos de entrenamiento o resultados, y se advierte que mejorar la fairness para un grupo minoritario puede bajar la precisión global del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3220,
+   "fin_s": 3278
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

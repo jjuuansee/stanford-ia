@@ -1,0 +1,114 @@
+{
+ "resumen": "Clase introductoria del curso CS25 de Stanford sobre Transformers: presenta a los instructores y los objetivos del ciclo, y repasa cómo surgió el mecanismo de atención desde RNNs y LSTMs hasta la arquitectura de 2017. Después explica self-attention, multi-head attention, positional encodings, masking y la arquitectura encoder-decoder, y cierra con GPT, BERT y sus ventajas y limitaciones.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "self-attention",
+  "multi-head attention",
+  "query, key y value",
+  "scaled dot-product",
+  "positional encodings",
+  "masking",
+  "encoder-decoder",
+  "complejidad cuadrática",
+  "in-context learning",
+  "GPT (decoder-only)",
+  "BERT (encoder-only)",
+  "Masked Language Modeling"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del curso CS25 y objetivos",
+   "detalle": "Los instructores se presentan y explican que el curso trata sobre modelos de deep learning como los Transformers, y los tres objetivos de la charla.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Historia: de RNNs y LSTMs a la atención",
+   "detalle": "Se repasa la línea de tiempo desde RNNs, LSTMs y GRUs hasta el paper Attention is All you Need de 2017, junto con sus limitaciones para contexto largo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 164,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Aplicaciones actuales y futuro de los Transformers",
+   "detalle": "Se muestran usos en AlphaFold, offline RL, generación de texto e imágenes, y se plantean los desafíos abiertos como la memoria externa y la complejidad de la atención.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 257,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Mecanismos de atención previos: soft, hard, global y local",
+   "detalle": "Se explican las variantes de atención antes de self-attention, como soft y hard attention sobre imágenes y global y local attention sobre secuencias, con sus costos y problemas de diferenciabilidad.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 352,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Self-attention: query, key, value y multi-head",
+   "detalle": "Se presenta self-attention como un problema de búsqueda y recuperación con queries, keys y values, la similitud scaled dot-product y multi-head attention, apoyado en una animación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 479,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Positional encodings, no linealidades y masking",
+   "detalle": "Se explica por qué hacen falta los positional encodings para recuperar el orden, las capas no lineales (MLP) para aprender mapeos complejos y el masking para evitar la fuga de información del futuro.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 701,
+   "fin_s": 798
+  },
+  {
+   "inicio": "13:18",
+   "tema": "Arquitectura encoder-decoder del paper de 2017",
+   "detalle": "Se describen los subcomponentes del encoder (self-attention, feed-forward, layer norm y residual connections) y del decoder, que suma la atención cruzada sobre la salida del encoder.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 798,
+   "fin_s": 955
+  },
+  {
+   "inicio": "15:55",
+   "tema": "Ventajas y desventajas de los Transformers",
+   "detalle": "Se destacan el camino de longitud constante entre posiciones y la paralelización en GPUs, frente al costo cuadrático de la atención y los modelos como Big Bird, Linformer y Reformer que intentan reducirlo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 955,
+   "fin_s": 1084
+  },
+  {
+   "inicio": "18:04",
+   "tema": "GPT: decoder-only y in-context learning",
+   "detalle": "Se presenta GPT como modelo solo con decoder entrenado con language modeling, y la capacidad de in-context learning de GPT-3 para resolver tareas con pocos ejemplos sin actualizar gradientes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1084,
+   "fin_s": 1215
+  },
+  {
+   "inicio": "20:15",
+   "tema": "BERT: encoder-only y Masked Language Modeling",
+   "detalle": "Se explica BERT como modelo solo con encoder, entrenado con Masked Language Modeling y Next Sentence Prediction, y su fine-tuning con una capa de clasificación para tareas posteriores.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1215,
+   "fin_s": 1314
+  },
+  {
+   "inicio": "21:54",
+   "tema": "Otros modelos y cierre de la charla",
+   "detalle": "Se mencionan variantes como ELECTRA y DeBERTa y se anticipa que el resto de la serie tratará otras modalidades y aplicaciones de los Transformers.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1314,
+   "fin_s": 1364
+  }
+ ],
+ "modelo": "haiku"
+}

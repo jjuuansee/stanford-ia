@@ -1,0 +1,113 @@
+{
+ "resumen": "La clase presenta la vista funcional de neural IR y dos paradigmas para rankear documentos: la interacción entre query y documento, y el uso de BERT como ranker de alta calidad. Muestra el costo de latencia que implican estos modelos y plantea cómo reducirlo precomputando representaciones de documentos o aprendiendo term weights con BERT.",
+ "temas": [
+  "RAG y recuperación de información",
+  "Transformers y atención",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Neural IR",
+  "Re-ranking de top 1000 con BM25",
+  "Interacción query-documento",
+  "Matriz de similitud coseno",
+  "BERT ranker",
+  "Fine-tuning de BERT para ranking",
+  "MRR",
+  "Latencia por query",
+  "Precomputación de representaciones de documentos",
+  "Inverted index",
+  "DeepCT",
+  "doc2query"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de la vista funcional de neural IR",
+   "detalle": "Se recuerda que el modelo recibe una query y un documento, devuelve un score de relevancia y los documentos se ordenan por ese score para obtener el top K.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Paradigma de interacción query-documento",
+   "detalle": "Se explica cómo tokenizar, embeber con vectores estáticos, construir la matriz de similitud coseno entre palabras y reducirla a un score con capas neuronales.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 37,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Costo moderado y uso como re-ranker",
+   "detalle": "Se señala que estos modelos mejoran sobre BM25 con un aumento moderado de costo y que se usan como última etapa para re-rankear los top 1000 recuperados.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 134,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "BERT como clasificador para ranking",
+   "detalle": "Se describe cómo se alimenta BERT con query y documento como dos segmentos, se usa el token [CLS] con una cabeza lineal y se hace fine-tuning antes de rankear.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 166,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Primeros resultados de BERT en MS MARCO",
+   "detalle": "Se cuenta cómo Nogueira y Cho lograron grandes mejoras en el leaderboard de MS MARCO y cómo Google y Bing adoptaron BERT en búsqueda en 2019.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 261,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Trade-off entre calidad y latencia de BERT",
+   "detalle": "Se comparan los modelos BERT con Duet y ConvKNRM: BERT sube el MRR más de 8 puntos pero lleva la latencia a varios segundos por query, y se plantea la pregunta de cómo lograr ambas cosas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 294,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "Redundancia en el cómputo de BERT rankers",
+   "detalle": "Se observa que BERT recalcula la representación de la query para cada documento y codifica cada documento en cada query, lo que es redundante.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 359,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Precomputar representaciones de documentos offline",
+   "detalle": "Se propone precalcular y cachear representaciones de documentos con modelos como BERT antes de recibir queries, como pregunta guía del resto de la clase, sin saber aún si se pierde calidad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 390,
+   "fin_s": 457
+  },
+  {
+   "inicio": "07:37",
+   "tema": "Aprender term weights con BERT",
+   "detalle": "Se toma la idea de BM25 de sumar pesos término-documento y se propone usar BERT con una capa lineal para predecir un peso por token del documento, guardándolo en el inverted index.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 457,
+   "fin_s": 521
+  },
+  {
+   "inicio": "08:41",
+   "tema": "DeepCT y doc2query: ganancias y limitaciones",
+   "detalle": "Se muestra que DeepCT y doc2query superan a BM25 en MRR con latencia comparable, pero la query vuelve a ser un bag-of-words y se pierde comprensión profunda de la consulta.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 521,
+   "fin_s": 554
+  },
+  {
+   "inicio": "09:14",
+   "tema": "Cierre y adelanto de los próximos paradigmas",
+   "detalle": "Se plantea la meta de lograr alto MRR y bajo costo a la vez y se anuncia que el próximo video verá dos paradigmas de neural IR que se acercan a ese objetivo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 554,
+   "fin_s": 576
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

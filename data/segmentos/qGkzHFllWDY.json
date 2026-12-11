@@ -1,0 +1,170 @@
+{
+ "resumen": "La clase de Stanford CS25 repasa la evolución de los modelos de lenguaje, desde RNN y LSTM hasta GPT-2 y GPT-3, y explica por qué el preentrenamiento no supervisado con Transformers funciona. Después muestra cómo la misma arquitectura sirve para imágenes (iGPT) y texto-imagen (DALL-E), y cierra con Codex, el modelo entrenado sobre código y evaluado con unit tests.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Modelos autorregresivos",
+  "Aprendizaje no supervisado (preentrenamiento)",
+  "Fine-tuning downstream",
+  "Zero-shot y few-shot learning",
+  "Meta-learning en contexto",
+  "Scaling laws",
+  "iGPT: píxeles como secuencia",
+  "DALL-E: texto e imagen como secuencia",
+  "Codex y fine-tuning sobre código",
+  "HumanEval y pass@k",
+  "Unit tests como métrica funcional",
+  "Sampling y reranking"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Evolución de los modelos de lenguaje hasta 2018",
+   "detalle": "Se muestran muestras de n-gram, RNN, LSTM y primeros Transformers autorregresivos, mostrando cómo mejora la coherencia del texto generado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "GPT-2 y el criterio de muestras elegidas",
+   "detalle": "Se explica la coherencia de GPT-2 en prompts inventados y se aclara que las muestras mostradas son las mejores de 10, juzgadas por humanos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 134,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "GPT-3: estilo, tamaño y scaling laws",
+   "detalle": "Se compara GPT-3 (175.000 millones de parámetros) con GPT-2 (1.500 millones) y se discute si las mejoras siguen las predicciones de las scaling laws.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 259,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Detección de noticias generadas por GPT-3",
+   "detalle": "Se presentan resultados donde los humanos no distinguen noticias reales de falsas generadas por GPT-3 al aumentar los parámetros, junto con preguntas sobre los prompts usados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 384,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Motivación: aprendizaje no supervisado y modelos generativos",
+   "detalle": "Se argumenta por qué el lenguaje es buen dominio para aprendizaje no supervisado (internet como datos sin etiquetar) y por qué conviene usar modelos generativos autorregresivos, citando a Feynman y el análisis por síntesis.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 508,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Neurona de sentimiento y GPT-1 con fine-tuning",
+   "detalle": "Se describe cómo un LSTM entrenado solo para predecir el siguiente carácter de reseñas de Amazon aprendió una neurona de sentimiento, y cómo GPT-1 se adaptó a tareas downstream con una cabeza de clasificación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 759,
+   "fin_s": 915
+  },
+  {
+   "inicio": "15:15",
+   "tema": "GPT-2: tareas zero-shot como lenguaje natural",
+   "detalle": "Se muestran comprensión lectora, resumen con TLDR y traducción zero-shot, y cómo estas capacidades mejoran con la escala del modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 915,
+   "fin_s": 1075
+  },
+  {
+   "inicio": "17:55",
+   "tema": "GPT-3: meta-learning y few-shot en contexto",
+   "detalle": "Se explica el entrenamiento como meta-learning con un bucle interno de inferencia, y se muestran resultados few-shot en suma, resta y desencriptado de palabras con saltos de rendimiento al escalar el modelo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1075,
+   "fin_s": 1361
+  },
+  {
+   "inicio": "22:41",
+   "tema": "Transformers sobre imágenes: iGPT",
+   "detalle": "Se propone aplicar la misma arquitectura GPT a píxeles como si fueran palabras, con completados de imágenes y evaluación con linear probes en CIFAR.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1361,
+   "fin_s": 1731
+  },
+  {
+   "inicio": "28:51",
+   "tema": "DALL-E: texto e imagen como una sola secuencia",
+   "detalle": "Se entrena un Transformer sobre la concatenación de caption e imagen, mostrando generación de imágenes desde texto y transformaciones zero-shot como colorear o agregar objetos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1731,
+   "fin_s": 1919
+  },
+  {
+   "inicio": "31:59",
+   "tema": "Codex: por qué entrenar modelos con código",
+   "detalle": "Se presentan tres motivos para entrenar con código: GPT-3 ya escribía Python sin mucho entrenamiento, el código tiene correctitud verificable y permite resolver problemas que el autor no puede resolver.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1919,
+   "fin_s": 2015
+  },
+  {
+   "inicio": "33:35",
+   "tema": "Benchmark HumanEval y sandbox de ejecución",
+   "detalle": "Se describe el dataset de 164 problemas escritos a mano con unit tests, y el uso de un sandbox para ejecutar código generado de forma segura.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2015,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Métrica pass@k y entrenamiento sobre GitHub",
+   "detalle": "Se define pass@k con un estimador insesgado basado en muestras, se describe el entrenamiento sobre 160 GB de código con tokens de espacios, y se muestran ejemplos de problemas fáciles y difíciles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2200,
+   "fin_s": 2389
+  },
+  {
+   "inicio": "39:49",
+   "tema": "BLEU frente a la correctitud funcional",
+   "detalle": "Se muestra que BLEU no distingue bien soluciones correctas de incorrectas, lo que justifica usar unit tests como métrica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2389,
+   "fin_s": 2487
+  },
+  {
+   "inicio": "41:27",
+   "tema": "Sampling, temperatura y reranking por significado",
+   "detalle": "Se analiza cómo la temperatura afecta pass@k, la efectividad de muestrear muchas soluciones y heurísticas para elegir una sin unit tests, como reordenar por significado en lugar de probabilidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2487,
+   "fin_s": 2678
+  },
+  {
+   "inicio": "44:38",
+   "tema": "Fine-tuning con problemas de funciones curadas",
+   "detalle": "Se describe un fine-tuning adicional con problemas de programación competitiva y proyectos con CI, donde se conocen entradas y salidas correctas para entrenar sobre soluciones confiables.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2678,
+   "fin_s": 2773
+  },
+  {
+   "inicio": "46:13",
+   "tema": "Resultados progresivos de Codex y limitaciones",
+   "detalle": "Se compara pass@1 de GPT-3, Codex, Codex con supervised fine-tuning y reranking con oráculo, y se mencionan limitaciones como el binding de variables y la composición de operaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2773,
+   "fin_s": 2866
+  },
+  {
+   "inicio": "47:46",
+   "tema": "Conclusiones y agradecimientos",
+   "detalle": "Se resumen cuatro puntos: el avance rápido del modelado de lenguaje, la universalidad del modelado autorregresivo, el código como fine-tuning de GPT-3 y la efectividad del sampling.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2866,
+   "fin_s": 2919
+  }
+ ],
+ "modelo": "haiku"
+}

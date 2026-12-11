@@ -1,0 +1,121 @@
+{
+ "resumen": "Clase 15 de CS234: primero se repasan preguntas de quiz sobre DPO, RLHF, Monte Carlo tree search y AlphaZero. Después Dan Webber introduce value alignment, mostrando que alinear una IA con la intención, las preferencias, el interés objetivo o la moral del usuario son problemas distintos, con ejemplos de chatbots personalizados y teorías morales.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "DPO",
+  "RLHF",
+  "Bradley-Terry model",
+  "Monte Carlo tree search",
+  "AlphaZero",
+  "Value alignment",
+  "Paperclip AI",
+  "Intención vs. preferencias vs. interés objetivo",
+  "Paternalismo",
+  "Consecuencialismo y deontología",
+  "Prioritarismo",
+  "Moral de sentido común"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de quiz sobre DPO y RLHF",
+   "detalle": "Se revisan preguntas sobre el modelo de Bradley-Terry, las recompensas directas y por qué pedir comparaciones de estados intermedios en juegos como el ajedrez no es lo mejor.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "Introducción a MCTS y AlphaZero",
+   "detalle": "Se presenta el repaso de Monte Carlo tree search y AlphaZero, con referencias a Watson en Jeopardy y a AlphaGo contra Lee Sedol.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 199,
+   "fin_s": 523
+  },
+  {
+   "inicio": "08:43",
+   "tema": "Respuestas del quiz y aclaraciones sobre AlphaZero",
+   "detalle": "Se explica que MCTS usa sampling para el state branching factor, que AlphaZero usa una sola red con dos cabezas, y se aclaran las estadísticas por nodo y la política en la raíz con el parámetro tau.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 523,
+   "fin_s": 900
+  },
+  {
+   "inicio": "15:00",
+   "tema": "Juegos con información oculta y preguntas sobre reglas",
+   "detalle": "Se mencionan variantes como MuZero y juegos como el póker con información oculta, y se responde si un agente que no conoce las reglas aprende igual de bien, con énfasis en el impacto de la arquitectura.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 900,
+   "fin_s": 993
+  },
+  {
+   "inicio": "16:33",
+   "tema": "Presentación de Dan Webber y su enfoque ético",
+   "detalle": "Dan presenta su perfil como postdoc en HAI y EIS, con formación en filosofía moral y el rol de integrar ética en cursos de ciencias de la computación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 993,
+   "fin_s": 1184
+  },
+  {
+   "inicio": "19:44",
+   "tema": "Value alignment y el ejemplo de paperclip AI",
+   "detalle": "Se define value alignment como diseñar agentes que hagan lo que realmente queremos, y se analiza por qué instrucciones como maximizar la producción de clips pueden salir muy mal.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1184,
+   "fin_s": 1687
+  },
+  {
+   "inicio": "28:07",
+   "tema": "Intención, preferencias e interés objetivo del usuario",
+   "detalle": "Se distinguen tres formas de alinear: con lo que el usuario intenta, lo que prefiere (revealed preferences, IRL, RLHF) y lo que es objetivamente bueno para él, junto con los problemas filosóficos de cada una.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1687,
+   "fin_s": 2481
+  },
+  {
+   "inicio": "41:21",
+   "tema": "Chatbots personalizados y el caso de las noticias",
+   "detalle": "Se muestran los personajes de character.ai y se plantea a los alumnos diseñar un chatbot de noticias alineado a las preferencias o al interés del usuario, con una discusión en grupos pequeños.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2481,
+   "fin_s": 2788
+  },
+  {
+   "inicio": "46:28",
+   "tema": "Discusión grupal sobre personalización y paternalismo",
+   "detalle": "Los alumnos comparten ideas sobre optimizar preferencias frente a interés objetivo, el riesgo de paternalismo y de burbujas de información, y la posibilidad de combinar ambos enfoques.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2788,
+   "fin_s": 3519
+  },
+  {
+   "inicio": "58:39",
+   "tema": "Alinear con lo moralmente correcto: qué falta",
+   "detalle": "Se introduce la idea de alinear con lo que es moralmente correcto para la sociedad y no solo con el usuario que da las instrucciones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3519,
+   "fin_s": 3615
+  },
+  {
+   "inicio": "1:00:15",
+   "tema": "Teorías morales: consecuencialismo, prioritarismo y deontología",
+   "detalle": "Se explican el consecuencialismo y el utilitarismo, el prioritarismo y el maximin con un ejemplo numérico, y la deontología, que pone reglas y derechos por encima de las consecuencias.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3615,
+   "fin_s": 4141
+  },
+  {
+   "inicio": "1:09:01",
+   "tema": "Moral de sentido común, riesgos y cierre",
+   "detalle": "Se contrapone alinear a una teoría moral con alinear a la moral de sentido común, usando el ejemplo del cirujano que mataría a un paciente para salvar cinco, y se cierra preguntando qué tan malo sería que la IA dude ante casos moralmente difíciles.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4141,
+   "fin_s": 4434
+  }
+ ],
+ "modelo": "haiku"
+}

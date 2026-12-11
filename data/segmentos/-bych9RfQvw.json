@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Stanford CS329H sobre modelos de elección discretos (choice models) como base técnica para aprender de preferencias humanas. Se presenta el supuesto de una utilidad latente, su conexión con logistic/probit regression, multi-class, ordered logit y Plackett-Luce, y se discuten supuestos como la racionalidad y la diferencia entre preferencias reveladas y declaradas.",
+ "temas": [
+  "Interacción humano-IA",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Choice models",
+  "Utilidad latente",
+  "Invarianza a transformaciones monótonas",
+  "Logistic regression",
+  "Probit",
+  "Ruido extreme value",
+  "Multi-class logit",
+  "Ordered logit",
+  "Plackett-Luce",
+  "Transitividad / racionalidad",
+  "Preferencias reveladas vs declaradas",
+  "Overfitting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivo de la clase y qué son los choice models",
+   "detalle": "Se presenta el objetivo de predecir elecciones de individuos o grupos a partir de datos observados y la importancia de revisar los supuestos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Aplicaciones: autos, rutas, actividades y lenguaje",
+   "detalle": "Ejemplos de uso en marketing, transporte, planificación logística, energía, secuencias de actividades y preferencias sobre documentos o texto.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 130,
+   "fin_s": 419
+  },
+  {
+   "inicio": "06:59",
+   "tema": "Historia de los modelos de elección",
+   "detalle": "Recorrido desde Thurstone y Luce hasta McFadden y sus aplicaciones en economía, marketing y planificación del BART.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 419,
+   "fin_s": 583
+  },
+  {
+   "inicio": "09:43",
+   "tema": "Setup general y featurización en ML",
+   "detalle": "Se explica cómo se combinan elecciones observadas con features, y cómo en ML moderno la featurización puede ser implícita (texto crudo).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 583,
+   "fin_s": 745
+  },
+  {
+   "inicio": "12:25",
+   "tema": "Utilidad latente y formalización del modelo",
+   "detalle": "Se define la utilidad no observable, las observaciones binarias Y, las features Z y la función H (por ejemplo lineal) que mapea a utilidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 745,
+   "fin_s": 1033
+  },
+  {
+   "inicio": "17:13",
+   "tema": "Preguntas: features, no-elección y estimación",
+   "detalle": "Discusión sobre qué incluye Z, cómo manejar la opción de abstenerse y qué significa ajustar beta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1033,
+   "fin_s": 1389
+  },
+  {
+   "inicio": "23:09",
+   "tema": "Invarianza de escala y comparabilidad entre contextos",
+   "detalle": "La utilidad solo se identifica hasta shifts y transformaciones monótonas, lo que impide comparar modelos entre contextos sin normalización.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1389,
+   "fin_s": 1646
+  },
+  {
+   "inicio": "27:26",
+   "tema": "Caso binario: logistic y probit regression",
+   "detalle": "Con ruido logístico el modelo binario es logistic regression, y con ruido normal se obtiene probit; se discuten múltiples individuos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1646,
+   "fin_s": 1999
+  },
+  {
+   "inicio": "33:19",
+   "tema": "Reducción de dos opciones a una sola utilidad",
+   "detalle": "Se aclara que con dos alternativas solo importa la diferencia de utilidades, por lo que se colapsa a un único modelo binario.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1999,
+   "fin_s": 2285
+  },
+  {
+   "inicio": "38:05",
+   "tema": "Ruido extreme value IID y diferencia de features",
+   "detalle": "Se deriva la probabilidad de elección con ruido IID extreme value, y se discute si el supuesto IID es realista y cómo ajustar con logistic regression.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2285,
+   "fin_s": 2880
+  },
+  {
+   "inicio": "48:00",
+   "tema": "Evaluación del ajuste y extensiones del modelo",
+   "detalle": "Se habla de train-test splits, cambiar featurización, noise model o clase de función, ruido correlacionado y multi-class logit.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2880,
+   "fin_s": 3200
+  },
+  {
+   "inicio": "53:20",
+   "tema": "Resumen de ajuste, overfitting e individuos",
+   "detalle": "Se resume que cualquier clase de modelo sirve con fitting estándar, con tradeoffs de bias-variance, y se comenta el pooling entre individuos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3200,
+   "fin_s": 3430
+  },
+  {
+   "inicio": "57:10",
+   "tema": "Ordered logit y Plackett-Luce para rankings",
+   "detalle": "Se presentan preferencias tipo Likert con umbrales y el modelo Plackett-Luce para ordenar J ítems como probabilidades secuenciales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3430,
+   "fin_s": 3778
+  },
+  {
+   "inicio": "1:02:58",
+   "tema": "Racionalidad, transitividad y preferencias circulares",
+   "detalle": "Se discute que estos modelos suponen preferencias transitivas y qué hacer cuando los datos las violan.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3778,
+   "fin_s": 4060
+  },
+  {
+   "inicio": "1:07:40",
+   "tema": "Preferencias reveladas vs declaradas",
+   "detalle": "Se contrastan elecciones reales con hipotéticas, sus sesgos, problemas de cobertura y cómo interactúan con la elección del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4060,
+   "fin_s": 4768
+  }
+ ],
+ "modelo": "sonnet"
+}

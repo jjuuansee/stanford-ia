@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase invitada sobre cómo avanzar la inteligencia de los robots con reinforcement learning on-policy entrenado en simulación y transferido al mundo real (sim-to-real). Se presentan RMA (Rapid Motor Adaptation) para locomoción ciega, la extensión con visión directa desde depth, aplicaciones en manipulación diestra y drones, y los desafíos pendientes en manipulación y humanoides.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "imitation learning vs RL",
+  "on-policy",
+  "well-specified rewards",
+  "sim-to-real",
+  "domain randomization",
+  "extrinsics",
+  "Rapid Motor Adaptation",
+  "PPO",
+  "DAgger",
+  "proprioception history",
+  "egocentric depth",
+  "bitter lesson"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Imitation learning vs reinforcement learning",
+   "detalle": "Se contrastan los casos exitosos de imitation learning (off-policy, generalistas) con los de RL (on-policy, especialistas que aprenden de datos positivos y negativos).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Ingredientes del éxito de RL: rewards y escala",
+   "detalle": "AlphaGo, reasoning en LLMs y robótica comparten rewards bien especificados y la posibilidad de correr políticas a escala, por lo que simulación es la aproximación para robots.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 191,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Resultados reales de locomoción zero-shot",
+   "detalle": "Demos de un robot cuadrúpedo ciego caminando sobre rocas, escaleras, pasto, arena y barro con exactamente los mismos pesos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 410,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Entrenar en simulación con extrinsics y PPO",
+   "detalle": "Se randomizan parámetros físicos, la política los recibe comprimidos como extrinsics y se entrena con PPO y una reward de 10 términos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 505,
+   "fin_s": 659
+  },
+  {
+   "inicio": "10:59",
+   "tema": "Adaptation module y distilación con DAgger",
+   "detalle": "Se estiman los extrinsics online a partir del historial de observaciones y acciones, entrenando un student con DAgger supervisado por el teacher.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 659,
+   "fin_s": 815
+  },
+  {
+   "inicio": "13:35",
+   "tema": "Evaluación en el mundo real y ablaciones",
+   "detalle": "Pruebas con aceite, payloads, espuma y tablones, mostrando qué pasa al apagar la adaptación y qué capturan las variables Z.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 815,
+   "fin_s": 1102
+  },
+  {
+   "inicio": "18:22",
+   "tema": "Comparación con baselines",
+   "detalle": "RMA se compara contra política robusta, system identification, fine-tuning en inferencia y sin adaptación, con analogía a in-context learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1102,
+   "fin_s": 1290
+  },
+  {
+   "inicio": "21:30",
+   "tema": "Preguntas: mejora online y fase 2",
+   "detalle": "Se discute aprender continuamente del mundo real, usar más contexto, entrenar la fase 2 directo, balancear rewards y explicar DAgger.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1290,
+   "fin_s": 1736
+  },
+  {
+   "inicio": "28:56",
+   "tema": "Agregar visión sin mapas explícitos",
+   "detalle": "Se argumenta contra construir mapas del terreno y se propone acoplar directamente depth egocéntrico y control, con teacher entrenado con terreno perfecto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1736,
+   "fin_s": 1860
+  },
+  {
+   "inicio": "31:00",
+   "tema": "Demos y política final con depth y RNN",
+   "detalle": "El robot cruza stepping stones, escaleras irregulares y terreno resbaloso, con pasos emergentes sin gait predefinido.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1860,
+   "fin_s": 2241
+  },
+  {
+   "inicio": "37:21",
+   "tema": "Baselines de visión: ciego, mapa, depth",
+   "detalle": "La política directa desde depth supera a la ciega y a la basada en mapa ruidoso, sobre todo en terrenos difíciles.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2241,
+   "fin_s": 2304
+  },
+  {
+   "inicio": "38:24",
+   "tema": "Manipulación diestra y drones",
+   "detalle": "El mismo enfoque con proprioceptive history permite rotar objetos en la mano y controlar drones de distinta morfología.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2304,
+   "fin_s": 2525
+  },
+  {
+   "inicio": "42:05",
+   "tema": "Humanoides y desafíos de manipulación",
+   "detalle": "Progreso en Tesla con humanoides y manipulación desde video; la manipulación se complica por falta de simulación y rewards generales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2525,
+   "fin_s": 2778
+  },
+  {
+   "inicio": "46:18",
+   "tema": "Apuesta por cómputo, reward models y más allá de humanos",
+   "detalle": "Se plantea apostar a la bitter lesson, a reward models generales y a que los robots superen la capacidad humana como AlphaGo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2778,
+   "fin_s": 2989
+  }
+ ],
+ "modelo": "sonnet"
+}

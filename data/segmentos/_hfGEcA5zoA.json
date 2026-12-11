@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase introduce la clasificación como problema de predecir una variable objetivo categórica, a diferencia de la regresión. Explica el error rate, la matriz de confusión, las métricas derivadas y la métrica Neyman-Pearson para comparar clasificadores binarios y multiclase, con la noción de Pareto optimality y la curva ROC. Aún no se explica cómo construir los clasificadores, lo que queda para la próxima sección.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Clasificación: variable objetivo categórica",
+  "Label set y clases mutuamente excluyentes",
+  "Clasificación binaria vs. multiclase",
+  "Clasificador como partición del espacio de entrada",
+  "Error rate",
+  "Matriz de confusión",
+  "Falsos positivos y falsos negativos",
+  "Tasa de falsos positivos y falsos negativos",
+  "Métrica Neyman-Pearson",
+  "Pareto optimality",
+  "Curva ROC",
+  "Clases desbalanceadas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Transición de regresión a clasificación",
+   "detalle": "Se anuncia el cambio de tema y se señala que la clasificación se trata de forma similar a la regresión, pero con métricas y pérdidas distintas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Definición de clasificación y label set",
+   "detalle": "Se define la variable objetivo categórica, el label set y la diferencia entre clasificación binaria y multiclase, con ejemplos de categorías posibles.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 35,
+   "fin_s": 239
+  },
+  {
+   "inicio": "03:59",
+   "tema": "Clasificador como mapa y ejemplo en 2D",
+   "detalle": "Se formaliza el clasificador G como función de U a V y se ilustra con un conjunto de 100 puntos en el plano, mostrando regiones de decisión y errores en entrenamiento.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 239,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Aplicaciones típicas de clasificación",
+   "detalle": "Se repasan ejemplos como diagnóstico médico, publicidad, detección de fraude, clasificación de imágenes, filtro de spam, pronósticos deportivos, detección de temas y parsing de oraciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 702,
+   "fin_s": 1097
+  },
+  {
+   "inicio": "18:17",
+   "tema": "Error rate como métrica de desempeño",
+   "detalle": "Se define la tasa de error como fracción de predicciones incorrectas, aplicable tanto al conjunto de entrenamiento como al de prueba.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1097,
+   "fin_s": 1192
+  },
+  {
+   "inicio": "19:52",
+   "tema": "Clases positivas, negativas y tipos de error",
+   "detalle": "Se introducen los términos true positive, true negative, false positive (type I) y false negative (type II) para clasificación binaria.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1192,
+   "fin_s": 1293
+  },
+  {
+   "inicio": "21:33",
+   "tema": "Matriz de confusión binaria",
+   "detalle": "Se describe la matriz de confusión 2x2, cómo se arma con las predicciones y cómo se interpretan sus filas, columnas y diagonal.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1293,
+   "fin_s": 1454
+  },
+  {
+   "inicio": "24:14",
+   "tema": "Métricas derivadas de la matriz de confusión",
+   "detalle": "Se definen tasas como false positive rate, false negative rate, sensibilidad, specificity y precisión, y se aclara cuáles se usan en machine learning.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1454,
+   "fin_s": 1617
+  },
+  {
+   "inicio": "26:57",
+   "tema": "Clases desbalanceadas y elección de métrica",
+   "detalle": "Se muestra con el ejemplo de control de calidad que minimizar el error puede dar un clasificador inútil cuando la clase positiva es rara, y que conviene enfocarse en falsos positivos o falsos negativos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1617,
+   "fin_s": 1778
+  },
+  {
+   "inicio": "29:38",
+   "tema": "Métrica Neyman-Pearson y trade-off FNR-FPR",
+   "detalle": "Se define la métrica Neyman-Pearson como combinación ponderada de tasas de error con parámetro kappa, y se compara clasificadores en el plano FNR-FPR hasta llegar a la noción de Pareto optimality y la curva ROC.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1778,
+   "fin_s": 2170
+  },
+  {
+   "inicio": "36:10",
+   "tema": "Interpretación geométrica del parámetro kappa",
+   "detalle": "Se interpreta la métrica Neyman-Pearson como una proyección sobre un vector en el plano de tasas de error, mostrando cómo kappa desplaza la preferencia entre falsos negativos y falsos positivos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2170,
+   "fin_s": 2448
+  },
+  {
+   "inicio": "40:48",
+   "tema": "Ejemplo comparativo con tres clasificadores binarios",
+   "detalle": "Se comparan tres clasificadores sobre el mismo conjunto de 100 puntos, con sus matrices de confusión, tasas de error y cuál domina a cuál en FNR y FPR.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2448,
+   "fin_s": 2886
+  },
+  {
+   "inicio": "48:06",
+   "tema": "Matriz de confusión multiclase y tasas de error",
+   "detalle": "Se extiende la matriz de confusión a K por K, se define la tasa de error por par de clases y la tasa de error total como suma de todos los errores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2886,
+   "fin_s": 3077
+  },
+  {
+   "inicio": "51:17",
+   "tema": "Ejemplo de clasificación con tres clases",
+   "detalle": "Se analiza un clasificador de tres clases sobre el plano, contando aciertos y errores por tipo, y calculando la matriz de tasas de error.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3077,
+   "fin_s": 3211
+  },
+  {
+   "inicio": "53:31",
+   "tema": "Neyman-Pearson multiclase y cierre de la sección",
+   "detalle": "Se generaliza la métrica Neyman-Pearson a multiclase con pesos kappa por clase verdadera, y se cierra la sección anunciando que el próximo tema será cómo construir clasificadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3211,
+   "fin_s": 3353
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

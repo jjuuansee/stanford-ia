@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase introduce meta-reinforcement learning: aprender a resolver rápido una tarea nueva de RL a partir de pocos episodios de experiencia en tareas previas. Después compara dos familias de métodos: black box, con una policy recurrente que infiere la tarea desde su historial, y optimization-based, como MAML, que usa gradientes en el loop interno. Los ejemplos incluyen laberintos, locomoción de un cuadrúpedo y control por modelo en un robot real.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "Meta-RL",
+  "MDP como tarea",
+  "Exploración vs adaptación",
+  "Support y query set",
+  "Black box meta-RL",
+  "RNN con hidden state entre episodios",
+  "RL²",
+  "MAML",
+  "Policy gradients en el inner loop",
+  "Model-based RL adaptativo",
+  "Off-policy vs on-policy",
+  "Rewards dispersos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística: entregas y preguntas por Zoom",
+   "detalle": "Recordatorios sobre homework 3 y la opcional homework 4, y cómo hacer preguntas verbales por Zoom levantando la mano.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Repaso de RL y de multitarea",
+   "detalle": "Se recuerda el ciclo de RL (recolectar datos, estimar el return y mejorar el comportamiento) y cómo se relaciona con el meta-learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 37,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Definición del problema de meta-RL",
+   "detalle": "Se plantea aprender una tarea nueva con k episodios usando MDPs como tareas, la necesidad de explorar y adaptarse, y el ejemplo del laberinto con la variante online por time steps.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 194,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "Por qué no usar métodos no paramétricos",
+   "detalle": "Los métodos no paramétricos están pensados para clasificación, así que con acciones continuas o sin una noción de clase no se aplican directamente a meta-RL.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 703,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Black box meta-RL: RNN sobre el historial",
+   "detalle": "Una policy recurrente recibe estados y rewards, mantiene el hidden state entre episodios y solo lo resetea al cambiar de tarea, lo que la diferencia del RL estándar.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 828,
+   "fin_s": 1348
+  },
+  {
+   "inicio": "22:28",
+   "tema": "Entrenamiento black box con mini-batch de tareas",
+   "detalle": "Se recolectan rollouts por tarea, se guardan en un replay buffer y se optimiza con policy gradients o Q-learning, cuidando que las magnitudes de reward sean similares entre tareas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1348,
+   "fin_s": 1543
+  },
+  {
+   "inicio": "25:43",
+   "tema": "Arquitecturas: RL², attention y embeddings promediados",
+   "detalle": "Se comparan una RNN tipo RL² con TRPO y A3C, una arquitectura con attention y 1D convolutions, y una feedforward que promedia transiciones y usa SAC.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1543,
+   "fin_s": 1861
+  },
+  {
+   "inicio": "31:01",
+   "tema": "Experimentos en laberintos: meta-test y generalización",
+   "detalle": "Se muestran videos del agente explorando y luego yendo directo a la meta en laberintos no vistos, con comparación frente a LSTM y una política aleatoria.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1861,
+   "fin_s": 2269
+  },
+  {
+   "inicio": "37:49",
+   "tema": "Support y query set, y políticas de exploración distintas",
+   "detalle": "Se aclara que support y query se construyen sobre time steps y que la exploración puede requerir una política distinta, por ejemplo mirar un mapa antes de resolver la tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2269,
+   "fin_s": 2382
+  },
+  {
+   "inicio": "39:42",
+   "tema": "Off-policy vs on-policy en meta-training",
+   "detalle": "Se explica por qué los métodos value-based como SAC son mucho más eficientes en muestras que los policy gradients durante el meta-training, con resultados en control continuo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2382,
+   "fin_s": 2570
+  },
+  {
+   "inicio": "42:50",
+   "tema": "Multitarea, goals y diseño de rewards en black box",
+   "detalle": "Se relaciona black box meta-RL con multitask policies y goal-conditioned RL, y se discute cómo usar rewards densos en meta-training para aprender a resolver tareas con rewards dispersos, cerrando el bloque black box.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2570,
+   "fin_s": 2890
+  },
+  {
+   "inicio": "48:10",
+   "tema": "Optimization-based meta-RL: elegir la inner loop",
+   "detalle": "Se introduce MAML en RL y se analizan las opciones para el loop interno: policy gradients, Q-learning o model-based RL.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2890,
+   "fin_s": 3037
+  },
+  {
+   "inicio": "50:37",
+   "tema": "Trade-offs de policy gradients, Q-learning y model-based",
+   "detalle": "Policy gradients son ineficientes y fallan con rewards dispersos, Q-learning propaga poca información por paso, y model-based RL es un problema supervisado y eficiente cuando cambian las dinámicas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3037,
+   "fin_s": 3385
+  },
+  {
+   "inicio": "56:25",
+   "tema": "MAML con policy gradients: algoritmo y cuadrúpedo",
+   "detalle": "Se describe el algoritmo de recolección en dos pasos, la discusión sobre cómo aprender a explorar en el outer loop (ProMP) y el ejemplo de correr en distintas direcciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3385,
+   "fin_s": 3908
+  },
+  {
+   "inicio": "1:05:08",
+   "tema": "MAML con model-based RL en adaptación online",
+   "detalle": "El modelo se adapta con las últimas k time steps y se replanifica en cada paso, con resultados en terrenos distintos y en un robot real con una pata deshabilitada.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3908,
+   "fin_s": 4455
+  },
+  {
+   "inicio": "1:14:15",
+   "tema": "Recap final y adelanto de la clase de exploración",
+   "detalle": "Se comparan black box y optimization-based, y se adelanta la clase del miércoles sobre aprender a explorar, junto con recordatorios de homework 3 y 4.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4455,
+   "fin_s": 4580
+  }
+ ],
+ "modelo": "haiku"
+}

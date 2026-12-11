@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase final de la serie sobre métodos y métricas de NLU, enfocada en cómo evaluar modelos de forma rigurosa para el proyecto final. Cubre baselines, optimización de hiperparámetros, comparación estadística de clasificadores, convergencia en deep learning y la variabilidad por inicialización aleatoria.",
+ "temas": [
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "baselines",
+  "ablations",
+  "hypothesis-only baseline",
+  "hyperparameter optimization",
+  "grid search y explosión combinatoria",
+  "random y guided sampling",
+  "Wilcoxon signed-rank test",
+  "McNemar's test",
+  "early stopping",
+  "incremental dev-set testing",
+  "inicialización aleatoria",
+  "XOR y fallas por inicialización"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y agenda de la clase",
+   "detalle": "Se anuncian los temas: baselines, hiperparámetros, comparación de clasificadores, convergencia y inicialización, orientados al proyecto final.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Por qué las métricas necesitan baselines",
+   "detalle": "Un F1 solo tiene sentido si se compara con baselines simples y con el desempeño humano como referencia superior.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 36,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Ablations y baselines aleatorios",
+   "detalle": "Las ablations quitan componentes para estimar su importancia, y los baselines aleatorios sirven como cota inferior y para depurar el sistema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 163,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Baselines específicos de tarea en NLU",
+   "detalle": "Los hypothesis-only baselines en NLI y los baselines de solo final en Story Cloze muestran que los benchmarks pueden tener sesgos explotables.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 226,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Motivación de la optimización de hiperparámetros",
+   "detalle": "Se explora el espacio de hiperparámetros para dar a cada modelo su mejor chance en la comparación y para medir la estabilidad de la arquitectura, siempre sin usar datos de test.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 349,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "El costo exponencial del grid search",
+   "detalle": "El producto cartesiano de hiperparámetros con validación cruzada crece tan rápido que puede volver inviable el protocolo completo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 444,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Compromisos prácticos para reducir el costo",
+   "detalle": "Se revisan alternativas como random y guided sampling, búsqueda con pocas épocas o subconjuntos de datos, heurísticas y reutilizar hiperparámetros de otros trabajos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 601,
+   "fin_s": 764
+  },
+  {
+   "inicio": "12:44",
+   "tema": "Herramientas para búsqueda de hiperparámetros",
+   "detalle": "Scikit-Learn ofrece utilidades básicas y Scikit-Optimize permite una búsqueda guiada por modelo con presupuesto fijo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 764,
+   "fin_s": 795
+  },
+  {
+   "inicio": "13:15",
+   "tema": "Cómo comparar dos clasificadores",
+   "detalle": "Se presentan diferencias prácticas, intervalos de confianza, el test de Wilcoxon signed-rank y el test de McNemar cuando solo hay una corrida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 795,
+   "fin_s": 890
+  },
+  {
+   "inicio": "14:50",
+   "tema": "Modelos que no convergen y criterios de parada",
+   "detalle": "Las redes rara vez llegan a loss cero, y la pérdida baja no siempre implica mejor desempeño en test, por lo que el criterio de parada debe pensarse con cuidado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 890,
+   "fin_s": 984
+  },
+  {
+   "inicio": "16:24",
+   "tema": "Incremental dev-set testing y early stopping",
+   "detalle": "Se evalúa el dev set periódicamente durante el entrenamiento, porque la curva de loss puede esconder overfitting mientras el desempeño empeora.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 984,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Mirar curvas completas en vez de tablas",
+   "detalle": "Los gráficos de F1 por época muestran que las diferencias entre modelos pueden desaparecer con entrenamiento largo, algo que una tabla de puntos no revela.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1049,
+   "fin_s": 1113
+  },
+  {
+   "inicio": "18:33",
+   "tema": "Variabilidad por inicialización aleatoria",
+   "detalle": "Distintas inicializaciones pueden producir diferencias estadísticamente significativas, y en el ejemplo XOR una red simple falla en 2 de cada 10 corridas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1113,
+   "fin_s": 1209
+  },
+  {
+   "inicio": "20:09",
+   "tema": "Conexión con el protocolo del proyecto final",
+   "detalle": "Todas las lecciones apuntan a que los estudiantes piensen críticamente su protocolo y definan una base sólida para el proyecto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1209,
+   "fin_s": 1241
+  },
+  {
+   "inicio": "20:41",
+   "tema": "Innovación en métricas, evaluación y tareas",
+   "detalle": "Se argumenta que la innovación debería enfocarse más en métricas, evaluaciones y tareas que en arquitecturas, y que la búsqueda exhaustiva de hiperparámetros debe pesarse frente a los costos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1241,
+   "fin_s": 1315
+  }
+ ],
+ "modelo": "haiku"
+}

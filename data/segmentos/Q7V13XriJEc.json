@@ -1,0 +1,128 @@
+{
+ "resumen": "Introducción a la lógica proposicional como lenguaje para representar conocimiento y razonar. Se definen sintaxis, semántica (modelos, interpretación, knowledge base), entailment/contradicción/contingencia, las operaciones ask y tell, la relación con redes bayesianas y satisfiability, y finalmente las inference rules con soundness y completeness.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "propositional logic",
+  "syntax vs semantics",
+  "modelo (world)",
+  "interpretation function",
+  "knowledge base",
+  "entailment",
+  "contradiction",
+  "contingency",
+  "ask y tell",
+  "satisfiability (SAT)",
+  "modus ponens",
+  "soundness y completeness"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: la lógica como lenguaje",
+   "detalle": "Se introduce el razonamiento lógico frente a la búsqueda y el razonamiento probabilístico, con el ejemplo algebraico de A+B=10, y por qué estudiar lógica pese a la historia de la IA.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Lenguaje natural vs lenguajes formales",
+   "detalle": "Se muestra que el lenguaje natural es ambiguo (el ejemplo del penny y la paz mundial) y se presentan los tres ingredientes de una lógica: syntax, semantics e inference rules.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 222,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Syntax versus semantics",
+   "detalle": "Se distingue qué expresiones son válidas de qué significan, con ejemplos como 2+3 vs 3+2 y la división en Python 2.7 vs Python 3.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 411,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Sintaxis de la lógica proposicional",
+   "detalle": "Se definen los propositional symbols y los conectivos (not, and, or, implies, equivalencia) para construir fórmulas recursivamente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 505,
+   "fin_s": 726
+  },
+  {
+   "inicio": "12:06",
+   "tema": "Modelos y función de interpretación",
+   "detalle": "Un modelo es una asignación de valores de verdad a los símbolos, y la interpretation function evalúa recursivamente una fórmula contra un modelo, con ejemplo en código.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 726,
+   "fin_s": 1243
+  },
+  {
+   "inicio": "20:43",
+   "tema": "Models de una fórmula y knowledge base",
+   "detalle": "La semántica de una fórmula es el conjunto de modelos que la satisfacen; una knowledge base es un conjunto de fórmulas cuyo conjunto de modelos se achica al agregar hechos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1243,
+   "fin_s": 1865
+  },
+  {
+   "inicio": "31:05",
+   "tema": "Entailment, contradicción y contingencia",
+   "detalle": "Según cuánto se achica el conjunto de modelos al agregar una fórmula a la KB, hay tres casos: entailment, contradiction o contingency.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1865,
+   "fin_s": 2344
+  },
+  {
+   "inicio": "39:04",
+   "tema": "Operaciones ask y tell",
+   "detalle": "Se implementan consultas y agregado de información a la KB mapeando los tres casos a respuestas (yes/no/I don't know; already knew/don't buy/learned something).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2344,
+   "fin_s": 2890
+  },
+  {
+   "inicio": "48:10",
+   "tema": "Preguntas: contradicciones y monotonicidad",
+   "detalle": "Se discute qué hacer cuando la KB contradice nueva información, la naturaleza monotónica de la lógica y por qué ask y tell son operaciones separadas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2890,
+   "fin_s": 3078
+  },
+  {
+   "inicio": "51:18",
+   "tema": "Conexión con redes bayesianas",
+   "detalle": "Se mapean variables aleatorias a símbolos proposicionales y evidencia/query a KB/fórmula, destacando que la lógica admite queries más expresivas y las probabilidades generalizan el sí/no.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3078,
+   "fin_s": 3432
+  },
+  {
+   "inicio": "57:12",
+   "tema": "Satisfiability y model checking",
+   "detalle": "Se reducen entailment, contradicción y contingencia a una o dos llamadas a un SAT solver, usando Z3 y comentando que SAT es NP-completo pero muy optimizado en la práctica.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3432,
+   "fin_s": 3818
+  },
+  {
+   "inicio": "1:03:38",
+   "tema": "Inference rules y modus ponens",
+   "detalle": "Se presentan reglas de inferencia que operan sobre la sintaxis, el algoritmo que las aplica iterativamente a la KB y el ejemplo rain, wet, slippery.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3818,
+   "fin_s": 4105
+  },
+  {
+   "inicio": "1:08:25",
+   "tema": "Soundness y completeness",
+   "detalle": "Con la analogía del vaso se relacionan derivación sintáctica y entailment semántico, se verifica que modus ponens es sound y que la inferencia inversa no lo es, y se resume la clase.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4105,
+   "fin_s": 4406
+  }
+ ],
+ "modelo": "sonnet"
+}

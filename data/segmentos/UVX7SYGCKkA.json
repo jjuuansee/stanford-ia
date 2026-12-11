@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS224N sobre cómo entrenar modelos grandes en GPUs sin que se acabe la memoria. Cubre mixed precision training (FP16, BF16), paralelismo de datos con DDP y los estados de ZeRO y FSDP, y cierra con parameter efficient fine-tuning, en particular LoRA, junto con un flowchart práctico para proyectos finales.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "FP32, FP16 y BFloat16",
+  "mixed precision training",
+  "master weights",
+  "gradient scaling",
+  "DistributedDataParallel (DDP)",
+  "all-reduce, reduce-scatter y all-gather",
+  "ZeRO stages 1, 2 y 3",
+  "FSDP",
+  "activation checkpointing",
+  "parameter efficient fine-tuning (PEFT)",
+  "LoRA (low-rank adaptation)",
+  "rank y alpha en LoRA"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios y milestone del proyecto final",
+   "detalle": "Se avisa que salen las notas de la propuesta y se describe el milestone del proyecto, que vale 5% y tiene dos páginas de máximo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Representación numérica: FP32 y FP16",
+   "detalle": "Se repasa cómo se guardan los números en la computadora, cuántos bytes ocupa cada parámetro en FP32 y qué cambia al pasar a FP16 en rango y precisión.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 100,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Problemas de rango y precisión en FP16",
+   "detalle": "Se explica que FP16 lleva a gradientes que se redondean a cero o a NaN por su rango chico y a errores de redondeo por la menor precisión, con ejemplos de epsilon y smallest normal.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 260,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Mixed precision con master weights y gradient scaling",
+   "detalle": "Se presenta el esquema de mantener una copia FP32 de los pesos para las actualizaciones y escalar la loss para que los gradientes no caigan a cero, con la implementación en PyTorch.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 385,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "BFloat16 como alternativa sin gradient scaling",
+   "detalle": "Se muestra que BFloat16 mantiene el rango de FP32 con menos precisión, lo que elimina el scaling, y se comparan tiempos y memoria al fine-tunear DistilBERT.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 575,
+   "fin_s": 833
+  },
+  {
+   "inicio": "13:53",
+   "tema": "Memoria en GPU y DDP con all-reduce",
+   "detalle": "Se desglosa la memoria de parámetros, gradientes y estados de Adam, y se explica DDP: cada GPU procesa un slice de datos y sincroniza gradientes con all-reduce.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 833,
+   "fin_s": 1092
+  },
+  {
+   "inicio": "18:12",
+   "tema": "ZeRO etapas 1 y 2: sharding de optimizer y gradientes",
+   "detalle": "Se muestra cómo cada GPU guarda solo una parte del estado del optimizador y de los gradientes usando reduce-scatter y all-gather, con el mismo costo de comunicación que DDP.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1092,
+   "fin_s": 1699
+  },
+  {
+   "inicio": "28:19",
+   "tema": "ZeRO etapa 3 y FSDP: sharding de parámetros",
+   "detalle": "Se explica cómo fragmentar también los parámetros del modelo, lo que obliga a hacer all-gather en cada forward y backward y agrega overhead de comunicación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1699,
+   "fin_s": 2113
+  },
+  {
+   "inicio": "35:13",
+   "tema": "Activaciones y flowchart para fine-tuning con GPUs",
+   "detalle": "Se agregan las activaciones a la cuenta de memoria, que escalan con el batch size, y se presenta el flowchart de decisión: mixed precision, batch size 1, ZeRO 2 o 3 y, si no alcanza, PEFT.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2113,
+   "fin_s": 2271
+  },
+  {
+   "inicio": "37:51",
+   "tema": "Motivación de PEFT: costo, ambiente y concentración",
+   "detalle": "Se argumenta a favor de la eficiencia por el costo de entrenar modelos grandes, su impacto ambiental y el riesgo de que pocos actores definan los modelos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2271,
+   "fin_s": 2557
+  },
+  {
+   "inicio": "42:37",
+   "tema": "Full fine-tuning frente a PEFT",
+   "detalle": "Se recapitula el fine-tuning completo y la idea de PEFT: actualizar solo un subconjunto chico de parámetros, almacenar ese delta en disco y mantener buena generalización.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2557,
+   "fin_s": 2711
+  },
+  {
+   "inicio": "45:11",
+   "tema": "LoRA: matrices de bajo rango A y B",
+   "detalle": "Se presenta LoRA como una actualización W0 más el producto BA de matrices de rango R, con alpha como balance entre conocimiento previo y nuevo, y se muestra cómo se implementa en el forward.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2711,
+   "fin_s": 3020
+  },
+  {
+   "inicio": "50:20",
+   "tema": "Comparación de métodos PEFT y dónde aplicar LoRA",
+   "detalle": "Se comparan LoRA, adapters y BitFit en accuracy y cantidad de parámetros, y se recomienda aplicar LoRA a las matrices de query y value con rank 8 y alpha 1.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3020,
+   "fin_s": 3149
+  },
+  {
+   "inicio": "52:29",
+   "tema": "Recap y reglas prácticas para proyectos",
+   "detalle": "Se resume el flowchart completo: mixed precision siempre, batch size 1, ZeRO 2 por defecto, ZeRO 3 y LoRA cuando no alcanza la memoria, con la aclaración de que aplica solo con varias GPUs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3149,
+   "fin_s": 3303
+  },
+  {
+   "inicio": "55:03",
+   "tema": "Overlap de comunicación y unidades de sharding en FSDP",
+   "detalle": "Se explica con un diagrama cómo se solapan los all-gather con forward y backward, y por qué el sharding policy depende de la arquitectura.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3303,
+   "fin_s": 3682
+  },
+  {
+   "inicio": "61:22",
+   "tema": "Caching de parámetros en FSDP y cierre",
+   "detalle": "Se responde una pregunta sobre si FSDP guarda en caché los pesos entre forward y backward, y se cierra la clase con agradecimientos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3682,
+   "fin_s": 3752
+  }
+ ],
+ "modelo": "haiku"
+}

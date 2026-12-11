@@ -1,0 +1,120 @@
+{
+ "resumen": "La clase introduce los modelos generativos de grafos, que buscan producir redes sintéticas realistas (sociales, económicas, de comunicación) para entender cómo se forman y para tener un punto de referencia con el que comparar datos reales. Antes de presentar los modelos tradicionales, el profesor define cuatro propiedades para caracterizar un grafo y las mide sobre una red real de mensajería con 180 millones de usuarios.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "generación de grafos sintéticos",
+  "degree distribution",
+  "clustering coefficient",
+  "componente conexa gigante",
+  "diámetro y average shortest path length",
+  "ley de potencia (power law) o cola pesada",
+  "small world phenomenon",
+  "null model como punto de referencia",
+  "triadic closure",
+  "BFS para medir alcance"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación de la generación de grafos",
+   "detalle": "Se plantea el problema de generar grafos sintéticos realistas y se explica para qué sirven: entender procesos de formación, predecir evolución, hacer datasets y detectar anomalías.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Hoja de ruta y propiedades a medir",
+   "detalle": "Se presenta el plan de la clase, la diferencia con los enfoques de machine learning puro y las cuatro propiedades que se usarán para caracterizar grafos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 161,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Degree distribution",
+   "detalle": "Se define la distribución de grados como la fracción de nodos con cada grado, es decir, un histograma normalizado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 286,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Clustering coefficient",
+   "detalle": "Se define el coeficiente de clustering de un nodo como la proporción de pares de vecinos conectados entre sí, y se explica su relación con el triadic closure.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 351,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Conectividad y componente gigante",
+   "detalle": "Se explica cómo medir la conectividad con componentes conexas usando BFS y qué significa que exista una componente gigante con más de la mitad de los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 446,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Diámetro y longitud promedio de camino corto",
+   "detalle": "Se define el diámetro como el máximo de los caminos más cortos y se propone la longitud promedio como medida más robusta para redes reales.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 508,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Dataset: red de mensajería Microsoft Messenger",
+   "detalle": "Se presenta la red real a analizar: usuarios como nodos, aristas entre quienes intercambiaron al menos un mensaje, con 180 millones de nodos y 1.3 mil millones de aristas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 601,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Distribución de grados en escala logarítmica",
+   "detalle": "En escala lineal el histograma no revela nada, pero en escala log-log aparece una cola pesada con forma de ley de potencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 701,
+   "fin_s": 895
+  },
+  {
+   "inicio": "14:55",
+   "tema": "Clustering de la red y necesidad de comparación",
+   "detalle": "Se mide un clustering coefficient de 0.11, que parece bajo pero es alto por la presencia de nodos de grado muy grande, y se anticipa que solo un null model permite juzgarlo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 895,
+   "fin_s": 959
+  },
+  {
+   "inicio": "15:59",
+   "tema": "Componentes conexas de la red de mensajería",
+   "detalle": "Casi el 99.9% de los nodos pertenece a la componente gigante, con pocas islas pequeñas y algunos nodos aislados.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 959,
+   "fin_s": 1025
+  },
+  {
+   "inicio": "17:05",
+   "tema": "Caminos cortos y fenómeno small world",
+   "detalle": "La longitud promedio del camino más corto es de 6.6 saltos y el 90% de los nodos está a menos de 8, lo que ilustra el fenómeno small world mostrando el crecimiento del BFS desde un nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1025,
+   "fin_s": 1179
+  },
+  {
+   "inicio": "19:39",
+   "tema": "Resumen de propiedades y necesidad de null models",
+   "detalle": "Se resumen los valores medidos (grado promedio ~14, clustering 0.11, componente gigante, camino promedio 6.6) y se concluye que hay que compararlos con modelos nulos para saber si son interesantes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1179,
+   "fin_s": 1228
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Stanford CS230 sobre robustez adversarial y modelos generativos. Primero se ven ataques adversariales (ejemplos adversariales, FGSM, backdoor, prompt injection) y sus defensas; después se explican las GANs y los modelos de difusión, incluyendo latent diffusion y generación de video.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "adversarial examples",
+  "fast gradient sign method",
+  "white box vs black box",
+  "adversarial training",
+  "backdoor attacks / data poisoning",
+  "prompt injection",
+  "GAN: generator y discriminator",
+  "mode collapse",
+  "non-saturating loss",
+  "forward diffusion y denoising",
+  "latent diffusion",
+  "conditioning con texto",
+  "video como tokens espacio-temporales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y panorama de la clase",
+   "detalle": "Se presentan los dos ejes de la clase, robustez adversarial y modelos generativos (GANs y difusión), y su relevancia actual.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 137
+  },
+  {
+   "inicio": "02:17",
+   "tema": "Tipos de ataques a modelos de IA",
+   "detalle": "Los estudiantes dan ejemplos de ataques y se repasan las tres olas: ejemplos adversariales, backdoor/data poisoning y prompt injection.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 137,
+   "fin_s": 485
+  },
+  {
+   "inicio": "08:05",
+   "tema": "Forjar un ejemplo adversarial: el iguana",
+   "detalle": "Se plantea como optimización sobre los píxeles de entrada con el modelo fijo, y se explica por qué la imagen resultante no parece un iguana.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 485,
+   "fin_s": 964
+  },
+  {
+   "inicio": "16:04",
+   "tema": "Ataques imperceptibles y adversarial patches",
+   "detalle": "Se agrega un término que mantiene la imagen cerca de un gato, y se muestran ejemplos reales como el patch contra YOLO y ataques black box.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 964,
+   "fin_s": 1477
+  },
+  {
+   "inicio": "24:37",
+   "tema": "Por qué las redes son vulnerables: linealidad y dimensión",
+   "detalle": "Con el ejemplo de regresión logística se muestra que las perturbaciones se acumulan en alta dimensión, lo que lleva al fast gradient sign method.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1477,
+   "fin_s": 2016
+  },
+  {
+   "inicio": "33:36",
+   "tema": "Defensas contra ataques adversariales",
+   "detalle": "Se discuten white box vs black box, input sanitization, adversarial training, red teaming, RLHF y constitutional AI.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2016,
+   "fin_s": 2338
+  },
+  {
+   "inicio": "38:58",
+   "tema": "Backdoor attacks y data poisoning",
+   "detalle": "Se explica cómo insertar un trigger con etiquetas falsas en el dataset para abrir una puerta trasera, y cómo se intenta defenderse.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2338,
+   "fin_s": 2679
+  },
+  {
+   "inicio": "44:39",
+   "tema": "Prompt injection y preguntas",
+   "detalle": "Ataques directos e indirectos a LLMs con una plantilla de prompt, el ejemplo de la abuela, y preguntas sobre jailbreaking.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2679,
+   "fin_s": 2975
+  },
+  {
+   "inicio": "49:35",
+   "tema": "Introducción a modelos generativos y casos de uso",
+   "detalle": "Diferencia entre modelos discriminativos y generativos, aplicaciones como super resolution e inpainting, y el objetivo de igualar distribuciones.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2975,
+   "fin_s": 3363
+  },
+  {
+   "inicio": "56:03",
+   "tema": "GANs: generador y discriminador",
+   "detalle": "Se explica el juego entre generator y discriminator y cómo fluyen los gradientes hacia ambos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3363,
+   "fin_s": 3811
+  },
+  {
+   "inicio": "1:03:31",
+   "tema": "Funciones de costo y trucos de entrenamiento de GANs",
+   "detalle": "Se derivan las losses del discriminador y el generador, el problema del costo saturante, mode collapse y la aritmética en el espacio de códigos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3811,
+   "fin_s": 4523
+  },
+  {
+   "inicio": "1:15:23",
+   "tema": "Difusión: motivación frente a GANs",
+   "detalle": "Se muestran las ventajas de difusión en variedad de muestras y estabilidad, y la idea central de agregar y quitar ruido.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4523,
+   "fin_s": 4880
+  },
+  {
+   "inicio": "1:21:20",
+   "tema": "Forward diffusion, loss y entrenamiento",
+   "detalle": "Se construye el dataset agregando ruido gaussiano, se entrena la red para predecir el ruido acumulado con loss L2 y se menciona el noise schedule.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4880,
+   "fin_s": 5641
+  },
+  {
+   "inicio": "1:34:01",
+   "tema": "Sampling a test time y latent diffusion",
+   "detalle": "Se genera una imagen denoising progresivamente desde ruido, y se hace más barato operando en un espacio latente con encoder/decoder y conditioning con texto.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5641,
+   "fin_s": 6178
+  },
+  {
+   "inicio": "1:42:58",
+   "tema": "Generación de video (Sora, Veo) y cierre",
+   "detalle": "El video agrega una dimensión temporal tratada como cubos o tokens, con conditioning por prompt, y se muestran ejemplos generados.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 6178,
+   "fin_s": 6437
+  }
+ ],
+ "modelo": "sonnet"
+}

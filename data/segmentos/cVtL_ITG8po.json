@@ -1,0 +1,130 @@
+{
+ "resumen": "El video muestra cómo construir una red convolucional (CNN) en R con Keras para clasificar las 100 clases de imágenes de CIFAR-100, y discute el accuracy de unos 46% y el estado del arte cercano al 75%. Después usa ResNet-50, un modelo preentrenado con ImageNet, para clasificar fotos propias y analiza sus aciertos y errores.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Meta-learning, multitarea y transfer",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "CNN (red convolucional)",
+  "CIFAR-100",
+  "One-hot encoding",
+  "Filtros convolucionales 3x3",
+  "Max pooling",
+  "Dropout",
+  "Softmax",
+  "Accuracy",
+  "Modelos preentrenados",
+  "ResNet-50",
+  "ImageNet",
+  "Top-k predicciones",
+  "Keras Sequential"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Carga de CIFAR-100 y dimensiones de los datos",
+   "detalle": "Se cargan las 50.000 imágenes de entrenamiento de CIFAR-100, de 32x32 pixeles con tres canales de color, y se revisa la estructura del array de entrada.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "One-hot encoding de la variable respuesta",
+   "detalle": "La respuesta categórica se convierte en una matriz binaria de 100 columnas, y se explica el término one-hot frente a las variables dummy de estadística.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 67,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Visualización de imágenes de entrenamiento",
+   "detalle": "Se muestran 25 imágenes aleatorias de CIFAR-100 con el paquete JPEG y plot as raster, y se describen las clases como plantas, animales y objetos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 98,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Filtros convolucionales y max pooling en Keras",
+   "detalle": "Se define la arquitectura secuencial con capas convolucionales de filtros 3x3 y capas de max pooling que reducen a la mitad cada dimensión.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 161,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Capas apiladas, dropout y cantidad de parámetros",
+   "detalle": "Se repiten bloques de convolución y pooling, se suman capas de dropout como regularización y el modelo llega a cerca de un millón de parámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 256,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Capas densas finales y salida softmax",
+   "detalle": "La red termina con capas densas de 1.024 y 512 unidades y una salida de 100 neuronas con softmax para las 100 clases.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 321,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Entrenamiento lento y corte antes de terminar",
+   "detalle": "El entrenamiento tarda mucho por la cantidad de capas y parámetros, así que el docente lo detiene durante la primera época y explica que con 30 épocas se llegaría a un resultado mejor.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 352,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Accuracy de 46% y comparación con el estado del arte",
+   "detalle": "Se comenta que el accuracy de unos 46% es razonable para 100 clases frente al 1% de un clasificador al azar, mientras que el estado del arte ronda el 75%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 382,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Modelos preentrenados y la red ResNet",
+   "detalle": "Se presenta ImageNet, con millones de imágenes y 1.000 clases, y la red ResNet, que puede usarse tal cual o como base de una red nueva con capas adicionales.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 481,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Preparación de fotos propias para ResNet",
+   "detalle": "Se muestran seis fotos del álbum personal (un Lhasa Apso, un gato, un weaver bird, un halcón, flamencos) y se las transforma a 224x224 pixeles con tres canales para el modelo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 514,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Carga de ResNet-50 y sus 1.000 clases",
+   "detalle": "Se carga ResNet-50, una red de 50 capas entrenada con ImageNet, y se aclara que sus 1.000 clases incluyen muchas razas de perros y especies de aves.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 642,
+   "fin_s": 707
+  },
+  {
+   "inicio": "11:47",
+   "tema": "Predicciones top-3 y errores del modelo",
+   "detalle": "Se decodifican las top-3 predicciones de cada imagen: acierta el flamenco aunque lo llama kite, confunde la fuente con un fountain y clasifica al gato como Old English Sheepdog.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 707,
+   "fin_s": 768
+  },
+  {
+   "inicio": "12:48",
+   "tema": "Balance del modelo preentrenado sobre fotos propias",
+   "detalle": "Se concluye que el modelo preentrenado tuvo un desempeño razonable en las imágenes propias, aunque se equivoca en algunos casos parecidos como el Lhasa Apso y el Tibetan Terrier.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 768,
+   "fin_s": 800
+  }
+ ],
+ "modelo": "haiku"
+}

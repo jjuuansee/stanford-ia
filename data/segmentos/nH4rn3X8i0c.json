@@ -1,0 +1,193 @@
+{
+ "resumen": "La clase continúa el tema de modelos de espacio vectorial para word vectors, con foco en la reducción de dimensionalidad. Se revisan reweightings como PMI, PPMI y TF-IDF, la comparación de vectores con métricas de distancia, subword information, visualización con t-SNE, y los métodos LSA, autoencoders y GloVe. También se dan anuncios logísticos sobre la homework 1, el bake-off y los notebooks.",
+ "temas": [
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Vector space models",
+  "Pointwise mutual information (PMI)",
+  "Positive PMI (PPMI)",
+  "TF-IDF",
+  "Observed over expected",
+  "Distancias métricas y desigualdad triangular",
+  "Subword information con n-gramas de caracteres",
+  "t-SNE",
+  "Latent Semantic Analysis (truncated SVD)",
+  "Autoencoders",
+  "GloVe",
+  "Retrofitting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Plan y ritmo de la clase",
+   "detalle": "El profesor presenta la agenda de la clase sobre reducción de dimensionalidad y cómo organizar el tiempo para el trabajo práctico de la semana.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "Charlas invitadas del equipo docente",
+   "detalle": "Se anuncian charlas de miembros del equipo docente sobre lifelong learning, métricas, representaciones contextuales, data augmentation e interpretabilidad de modelos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 103,
+   "fin_s": 265
+  },
+  {
+   "inicio": "04:25",
+   "tema": "Sesión de Python, NumPy y PyTorch",
+   "detalle": "Se menciona la sesión sobre Python y Jupyter Notebooks ya grabada y la futura sesión sobre NumPy y PyTorch como framework recomendado.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 265,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Rol de los notebooks en el curso",
+   "detalle": "Se explica que los notebooks complementan la clase como guía para responder preguntas propias mediante código, sin que sea un requisito de lectura línea por línea.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 327,
+   "fin_s": 424
+  },
+  {
+   "inicio": "07:04",
+   "tema": "Tests con PyTest y gradient checking",
+   "detalle": "Se recomienda usar PyTest para verificar el entorno y se presenta la herramienta de gradient checking para validar implementaciones de backprop en NumPy.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 424,
+   "fin_s": 520
+  },
+  {
+   "inicio": "08:40",
+   "tema": "Homework 1: PMI como baseline",
+   "detalle": "Se explica por qué PMI debe ser la primera fila de la tabla de resultados y cómo los siguientes ejercicios exploran LSA y GloVe.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 520,
+   "fin_s": 615
+  },
+  {
+   "inicio": "10:15",
+   "tema": "Interpretabilidad de matrices word-by-word",
+   "detalle": "Se discute qué significan las columnas y la ventana de co-ocurrencia, y se sostiene que la intuición se construye usando VSM.neighbors y comparando matrices.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 615,
+   "fin_s": 745
+  },
+  {
+   "inicio": "12:25",
+   "tema": "Reglas del bake-off y retrofitting",
+   "detalle": "Se aclara que no se pueden usar vectores externos como GloVe, BERT o ELMo en el bake-off, se discute la excepción del retrofitting y se corrige la función distfunc.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 745,
+   "fin_s": 1164
+  },
+  {
+   "inicio": "19:24",
+   "tema": "Implementaciones de modelos: NumPy, Torch y TensorFlow",
+   "detalle": "Se describen las tres familias de modelos del repositorio y se justifica por qué se prefiere la versión de PyTorch, mientras que la de árboles aparece sólo en PyTorch.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1164,
+   "fin_s": 1295
+  },
+  {
+   "inicio": "21:35",
+   "tema": "Repaso de comparación de vectores y métricas",
+   "detalle": "Se recapitulan métodos geométricos, de matching y probabilísticos, y se explica por qué el coseno tal como se definió no cumple la desigualdad triangular.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1295,
+   "fin_s": 1614
+  },
+  {
+   "inicio": "26:54",
+   "tema": "Reweighting y observed over expected",
+   "detalle": "Se introduce la idea de amplificar celdas según lo esperado dado fila y columna, con un ejemplo de toy space sobre 'keep tabs'.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1614,
+   "fin_s": 1935
+  },
+  {
+   "inicio": "32:15",
+   "tema": "PMI y PPMI",
+   "detalle": "Se presenta PMI como observed over expected en escala logarítmica, sus problemas con conteos pequeños y ceros, y la justificación de PPMI.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1935,
+   "fin_s": 2191
+  },
+  {
+   "inicio": "36:31",
+   "tema": "TF-IDF y su comportamiento en matrices densas",
+   "detalle": "Se explica term frequency, inverse document frequency y su producto, y por qué TF-IDF resulta problemático en matrices word-by-word densas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2191,
+   "fin_s": 2382
+  },
+  {
+   "inicio": "39:42",
+   "tema": "Otros reweightings y distribuciones de valores",
+   "detalle": "Se mencionan el t-test y variantes de TF-IDF, y se comparan las distribuciones y correlaciones de los valores resultantes frente a los conteos crudos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2382,
+   "fin_s": 2761
+  },
+  {
+   "inicio": "46:01",
+   "tema": "Generalizaciones sobre reweighting y ejemplo con 'bad'",
+   "detalle": "Se resumen las ideas comunes de los reweightings y se muestra cómo PPMI cambia los vecinos de 'bad' hacia palabras de sentimiento coherente.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2761,
+   "fin_s": 2885
+  },
+  {
+   "inicio": "48:05",
+   "tema": "Subword information con n-gramas de caracteres",
+   "detalle": "Se explica cómo construir vectores de palabras sumando n-gramas de caracteres para capturar morfología y manejar palabras fuera de vocabulario.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2885,
+   "fin_s": 3166
+  },
+  {
+   "inicio": "52:46",
+   "tema": "Visualización de espacios con t-SNE",
+   "detalle": "Se presenta t-SNE como herramienta de visualización aproximada de espacios de alta dimensión y se muestran ejemplos de clusters semánticos y de sentimiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3166,
+   "fin_s": 3509
+  },
+  {
+   "inicio": "58:29",
+   "tema": "LSA y truncated SVD",
+   "detalle": "Se explica la descomposición SVD y cómo LSA captura co-ocurrencia de segundo orden reduciendo dimensiones, con la dificultad de elegir k.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3509,
+   "fin_s": 4016
+  },
+  {
+   "inicio": "1:06:56",
+   "tema": "Autoencoders para reducción de dimensionalidad",
+   "detalle": "Se presenta el autoencoder como cuello de botella que reconstruye la entrada, se comparan entradas crudas y tras LSA, y se muestran resultados preliminares.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4016,
+   "fin_s": 4305
+  },
+  {
+   "inicio": "1:11:45",
+   "tema": "Introducción al modelo GloVe",
+   "detalle": "Se presenta GloVe como método que aprende vectores cuyo producto punto es proporcional a la probabilidad de co-ocurrencia, y se describe la implementación de mittens.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4305,
+   "fin_s": 4465
+  },
+  {
+   "inicio": "1:14:25",
+   "tema": "Objetivo de GloVe y relación con PMI",
+   "detalle": "Se deriva el objetivo de GloVe con sesgos y simetría de la matriz, mostrando que su núcleo coincide con la lógica de PMI aunque combine reweighting y reducción.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4465,
+   "fin_s": 4613
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

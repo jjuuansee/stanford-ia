@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase explica cómo estimar los coeficientes beta del modelo de riesgos proporcionales de Cox mediante la verosimilitud parcial (partial likelihood), que evita especificar el hazard basal. Luego compara el modelo con el log rank test, interpreta los coeficientes como riesgos relativos y muestra con un ejemplo de publicación de ensayos clínicos cómo el ajuste por confounding cambia la conclusión.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Modelo de riesgos proporcionales de Cox",
+  "Partial likelihood",
+  "Hazard basal h0(t)",
+  "Riesgo relativo (relative risk)",
+  "Datos censurados",
+  "Maximum likelihood",
+  "Score test",
+  "Log rank test",
+  "Tied failure times",
+  "Confounding",
+  "Curva de supervivencia ajustada"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Partial likelihood de Cox y cancelación del hazard basal",
+   "detalle": "Se construye la verosimilitud parcial por conjunto de riesgo, donde el hazard basal h0 se cancela en el cociente y no hace falta especificarlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Maximización de la verosimilitud parcial con ejemplo",
+   "detalle": "Se calcula la función de riesgo relativo en cada muerte, con los censurados en los denominadores, y se maximiza sobre beta con un algoritmo iterativo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 155,
+   "fin_s": 217
+  },
+  {
+   "inicio": "03:37",
+   "tema": "Inferencia: p-valores, errores estándar e intervalos",
+   "detalle": "La verosimilitud parcial permite testear beta_j = 0 y obtener errores estándar e intervalos de confianza, como en regresión lineal y logística.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 217,
+   "fin_s": 280
+  },
+  {
+   "inicio": "04:40",
+   "tema": "Analogía con el t-test en modelos lineales",
+   "detalle": "Con una covariable binaria en regresión, el test del coeficiente equivale a un t-test de dos muestras, y se espera la misma coherencia en el modelo de Cox.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 280,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Score test equivalente al log rank test",
+   "detalle": "Con una covariable binaria, el score test del modelo de Cox coincide exactamente con el log rank test.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 344,
+   "fin_s": 375
+  },
+  {
+   "inicio": "06:15",
+   "tema": "Por qué el modelo de Cox no tiene intercepto",
+   "detalle": "Un intercepto se absorbe en h0(t) y se cancela en los cocientes, así que no aporta información y no se incluye.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 375,
+   "fin_s": 406
+  },
+  {
+   "inicio": "06:46",
+   "tema": "Tied failure times y origen del nombre partial likelihood",
+   "detalle": "Los empates en los tiempos de falla se manejan con más complejidad, y la verosimilitud parcial es una buena aproximación a la verosimilitud completa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 406,
+   "fin_s": 469
+  },
+  {
+   "inicio": "07:49",
+   "tema": "Curva de supervivencia predicha para un individuo",
+   "detalle": "El modelo de Cox estima la curva de supervivencia completa S(t|x) según las features, no solo la media condicional como en regresión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 469,
+   "fin_s": 499
+  },
+  {
+   "inicio": "08:19",
+   "tema": "Modelo de Cox aplicado a datos de cáncer cerebral",
+   "detalle": "Se leen coeficientes, errores estándar, estadísticos z y p-valores de un modelo multivariado, destacando el índice de Karnofsky y el diagnóstico de glioma de alto grado.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 499,
+   "fin_s": 560
+  },
+  {
+   "inicio": "09:20",
+   "tema": "Interpretación de coeficientes como riesgo relativo",
+   "detalle": "Un beta de -0.5 implica un riesgo relativo de 0.95 por unidad, es decir, 5% menos riesgo, y el signo negativo es favorable en este contexto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 560,
+   "fin_s": 622
+  },
+  {
+   "inicio": "10:22",
+   "tema": "Datos de publicación de ensayos clínicos del NIH",
+   "detalle": "Se presenta el dataset de 244 ensayos donde 88 quedan censurados sin publicar, y el log rank univariado no muestra diferencia (p = 0.36).",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 622,
+   "fin_s": 684
+  },
+  {
+   "inicio": "11:24",
+   "tema": "Confounding: el ajuste multivariado revela el efecto",
+   "detalle": "Al ajustar por otros factores, el resultado positivo del ensayo aparece como fuertemente significativo para acelerar la publicación, lo que indica confounding.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 684,
+   "fin_s": 748
+  },
+  {
+   "inicio": "12:28",
+   "tema": "Curvas de supervivencia ajustadas por covariables",
+   "detalle": "Se fijan las demás covariables en sus medias y en la categoría más frecuente para comparar positivo contra negativo, y aparece una diferencia clara entre las curvas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 748,
+   "fin_s": 823
+  }
+ ],
+ "modelo": "haiku"
+}

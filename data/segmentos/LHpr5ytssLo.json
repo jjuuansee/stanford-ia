@@ -1,0 +1,145 @@
+{
+ "resumen": "Segunda clase de sistemas: paralelismo entre múltiples GPUs. Se repasan las operaciones colectivas (all_reduce, reduce_scatter, all_gather), su implementación en NCCL y torch.distributed con benchmarks de ancho de banda, y luego se implementan desde cero versiones mínimas de data, tensor y pipeline parallelism sobre MLPs profundos. Cierra con Jax/Levanter, trade-offs de cómputo vs. comunicación y preguntas sobre hardware.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "operaciones colectivas",
+  "all_reduce",
+  "reduce_scatter + all_gather",
+  "NCCL",
+  "torch.distributed",
+  "NVLink / NVSwitch",
+  "world size y rank",
+  "ancho de banda (benchmarking)",
+  "data parallelism (DDP)",
+  "tensor parallelism",
+  "pipeline parallelism y micro-batches",
+  "Jax y sharding declarativo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: jerarquía de memoria y comunicación",
+   "detalle": "Se plantea el objetivo de evitar cuellos de botella de transferencia de datos y se ordena la jerarquía desde L1 y HBM hasta NVLink y NVSwitch.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Plan de la clase",
+   "detalle": "Se anticipa que la clase baja a código los conceptos: bloques básicos (colectivas, NCCL, benchmarking) y luego entrenamiento distribuido.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 195,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Operaciones colectivas y terminología",
+   "detalle": "Se definen world size y rank, y se repasan broadcast, scatter, gather, reduce, all_gather, reduce_scatter y all_reduce.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 259,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Hardware: PCI-E, NVLink y NVSwitch",
+   "detalle": "Se compara la conexión clásica vía CPU y Ethernet con los enlaces directos de NVIDIA, con sus anchos de banda, y se inspecciona la topología real.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 480,
+   "fin_s": 797
+  },
+  {
+   "inicio": "13:17",
+   "tema": "NCCL y torch.distributed",
+   "detalle": "Se explica cómo NCCL traduce las colectivas a paquetes y kernels CUDA, y cómo PyTorch las expone con backends como NCCL y gloo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 797,
+   "fin_s": 957
+  },
+  {
+   "inicio": "15:57",
+   "tema": "Ejemplos de colectivas en código",
+   "detalle": "Se corren all_reduce, reduce_scatter y all_gather con cuatro procesos y se verifica que reduce_scatter más all_gather equivale a all_reduce.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 957,
+   "fin_s": 1445
+  },
+  {
+   "inicio": "24:05",
+   "tema": "Benchmark de ancho de banda",
+   "detalle": "Se miden all_reduce y reduce_scatter, calculando bytes transferidos y GB/s, y se discute por qué los resultados difieren.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1445,
+   "fin_s": 1966
+  },
+  {
+   "inicio": "32:46",
+   "tema": "Data parallelism desde cero",
+   "detalle": "Se parte el batch entre ranks y se agrega un all_reduce de gradientes al SGD para que todos los parámetros queden sincronizados.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1966,
+   "fin_s": 2420
+  },
+  {
+   "inicio": "40:20",
+   "tema": "Tensor parallelism",
+   "detalle": "Se parte el modelo por la dimensión oculta y se usa all_gather de las activaciones en cada capa, lo que exige interconexiones rápidas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2420,
+   "fin_s": 2775
+  },
+  {
+   "inicio": "46:15",
+   "tema": "Pipeline parallelism y micro-batches",
+   "detalle": "Se reparten capas entre ranks, se usan micro-batches y comunicación punto a punto send/receive para reducir las burbujas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2775,
+   "fin_s": 2998
+  },
+  {
+   "inicio": "49:58",
+   "tema": "Preguntas: overlap y sincronización",
+   "detalle": "Se discuten el solapamiento de comunicación y cómputo con envíos asíncronos, el orden de mensajes y el entrenamiento síncrono.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2998,
+   "fin_s": 3409
+  },
+  {
+   "inicio": "56:49",
+   "tema": "Limitaciones y Jax como alternativa",
+   "detalle": "Se señalan las simplificaciones de las implementaciones y se muestra cómo Jax/Levanter define el sharding de forma declarativa.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3409,
+   "fin_s": 3664
+  },
+  {
+   "inicio": "1:01:04",
+   "tema": "Resumen y trade-offs finales",
+   "detalle": "Se sintetiza que el paralelismo corta datos o modelo por alguna dimensión y que recomputar, almacenar o comunicar son compromisos permanentes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3664,
+   "fin_s": 3791
+  },
+  {
+   "inicio": "1:03:11",
+   "tema": "Preguntas: frameworks, hardware y entrenamiento continuo",
+   "detalle": "Se responde sobre batch norm, FSDP en PyTorch, activation checkpointing, hardware específico para transformers y continuar entrenando checkpoints.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3791,
+   "fin_s": 4345
+  },
+  {
+   "inicio": "1:12:25",
+   "tema": "Preguntas: grafo de cómputo y colectivas en CPU/GPU",
+   "detalle": "Se aclara dónde vive el grafo de cómputo y que la CPU orquesta las colectivas lanzando kernels de NCCL.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4345,
+   "fin_s": 4510
+  }
+ ],
+ "modelo": "sonnet"
+}

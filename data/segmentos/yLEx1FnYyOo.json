@@ -1,0 +1,106 @@
+{
+ "resumen": "El video presenta el clasificador K-Nearest Neighbors (KNN) con scikit-learn y muestra cómo su rendimiento depende del número de vecinos, con riesgo de overfitting en datasets chicos. Luego aplica el método al dataset Caravan, un problema muy desbalanceado, usando features estandarizadas y un for loop para elegir el valor de K. Cierra el lab con una tarea offline sobre regresión de Poisson.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "K-Nearest Neighbors (KNN)",
+  "Número de vecinos (K)",
+  "Overfitting y varianza",
+  "Test accuracy",
+  "Dataset desbalanceado",
+  "Estandarización de features",
+  "StandardScaler",
+  "Transformer (fit / transform)",
+  "Train / test split",
+  "Matriz de confusión",
+  "Tuning parameter",
+  "Baseline sin features"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "KNN en sklearn con un solo vecino",
+   "detalle": "Se introduce KNN como último clasificador del lab, con la misma estructura de fit, predict y matriz de confusión que LDA y QDA, y con 1 vecino se obtiene cerca de 50% de test accuracy.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Flexibilidad, varianza y prueba con tres vecinos",
+   "detalle": "Se explica que KNN con pocos vecinos es muy flexible y puede sufrir overfitting, y al probar con tres vecinos la accuracy sube a unos 53%, aunque sigue por debajo de los métodos discriminantes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 32,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Dataset Caravan y su fuerte desbalance",
+   "detalle": "Se presenta el dataset Caravan del paquete ISLP, que busca predecir la compra de seguro, y se señala que solo el 6% de los casos son compras, a diferencia del dataset de mercado bursátil.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 96,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Por qué estandarizar features antes de KNN",
+   "detalle": "Como KNN usa distancias entre puntos, las variables en unidades muy distintas dominan la distancia, por lo que se justifica escalar todas las features.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 126,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "StandardScaler como transformer de sklearn",
+   "detalle": "Se muestra el StandardScaler como ejemplo de transformer que aprende medias y varianzas con fit sobre las features y luego las transforma a media 0 y varianza 1 con transform, con referencia al capítulo 3.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 157,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Split train/test con features estandarizadas",
+   "detalle": "Se aplica KNN a las features ya estandarizadas, separando train y test, para probar distintos números de vecinos sobre los datos de Caravan.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 220,
+   "fin_s": 251
+  },
+  {
+   "inicio": "04:11",
+   "tema": "Resultado inicial frente al baseline del 6%",
+   "detalle": "Con un vecino la accuracy ronda el 11%, por encima del 6% que daría un modelo solo con intercept, pero la mejora todavía es modesta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 251,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Elegir K con un for loop sobre tuning parameter",
+   "detalle": "Se presenta la elección del número de vecinos como ejemplo de tuning parameter, recorriendo K de 1 a 5 con un for loop que ajusta, predice, arma la matriz de confusión e imprime la accuracy.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 283,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Comparación de accuracy por K y caso anómalo",
+   "detalle": "La mayoría de los valores de K logra entre 14% y 15% de accuracy, mientras que con cuatro vecinos aparece una anomalía que solo predice la clase forward rent, lo que se atribuye al carácter ruidoso de KNN.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 377,
+   "fin_s": 407
+  },
+  {
+   "inicio": "06:47",
+   "tema": "Cierre del lab y tarea offline",
+   "detalle": "Se resume lo visto en el lab y se deja como tarea para hacer por fuera de clase la sección de regresión de Poisson y otras secciones del material.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 407,
+   "fin_s": 426
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,202 @@
+{
+ "resumen": "Última clase de CS221 (Stanford, otoño 2019), que repasa el paradigma de modelado e inferencia y las herramientas vistas en el curso: machine learning, modelos reflex, basados en estados, en variables y lógica. Después presenta cursos siguientes, la historia de la IA y los problemas abiertos, con foco en sesgos, robustez, objetivos mal definidos, fairness, privacidad, causalidad e interpretabilidad.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Búsqueda, planificación y lógica",
+  "Seguridad, interpretabilidad y robustez",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Paradigma de modelado e inferencia",
+  "Loss minimization",
+  "Stochastic gradient descent",
+  "Modelos reflex (lineales, redes, nearest neighbors)",
+  "Estado como resumen suficiente del pasado",
+  "Factor graphs y CSP",
+  "Lógica proposicional y de primer orden",
+  "Historia de la IA: olas e inviernos",
+  "Adversarial examples",
+  "Reward hacking y objetivos mal definidos",
+  "Fairness y COMPAS",
+  "Causalidad y sesgo de selección"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios y plan de la clase",
+   "detalle": "Se anuncian la fecha de entrega de los project reports, el Best Poster Award y el plan de la clase, más corta de lo habitual.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Paradigma de modelado e inferencia",
+   "detalle": "Se explica la idea central del curso: modelar un problema real, hacer inferencia sobre el modelo y usar datos para completarlo mediante aprendizaje.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 131,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Resumen de machine learning y loss minimization",
+   "detalle": "Se repasa minimizar la training loss para generalizar, junto con stochastic gradient descent como técnica de optimización común a muchos modelos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 194,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Modelos reflex: lineales, redes y nearest neighbors",
+   "detalle": "Se presentan los modelos reflex, donde la inferencia es un forward simple y el aprendizaje se hace con SGD o alternating minimization.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 287,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Modelos basados en estados: búsqueda, MDPs y juegos",
+   "detalle": "Se define el concepto de estado y se revisan búsqueda determinística, MDPs con incertidumbre y juegos contra agentes inteligentes, con sus algoritmos de inferencia y aprendizaje.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 350,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Modelos basados en variables: factor graphs y redes bayesianas",
+   "detalle": "Se muestra cómo la estructura del grafo captura independencias condicionales, con CSP, redes bayesianas e inferencia como backtracking, Gibbs sampling o EM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 413,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Lógica proposicional y de primer orden",
+   "detalle": "Se introducen fórmulas lógicas para representar conocimiento, con model checking, modus ponens y resolución, y la pregunta abierta de combinar lógica con aprendizaje.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 504,
+   "fin_s": 597
+  },
+  {
+   "inicio": "09:57",
+   "tema": "Próximos cursos fundamentales: PGM, ML y teoría",
+   "detalle": "Se recomiendan CS228 (modelos gráficos probabilísticos), CS229 (machine learning más amplio) y CS229T (teoría estadística del aprendizaje).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 597,
+   "fin_s": 881
+  },
+  {
+   "inicio": "14:41",
+   "tema": "Próximos cursos de aplicación: visión, robótica y NLP",
+   "detalle": "Se describen los cursos de visión (CS231), robótica (Robot Autonomy 1 y 2, con su proyecto de ciudad falsa) y NLP (CS224), y los desafíos de cada área.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 881,
+   "fin_s": 1164
+  },
+  {
+   "inicio": "19:24",
+   "tema": "Ciencia cognitiva y neurociencia como campos vecinos",
+   "detalle": "Se mencionan cursos de computational cognitive science (PSYCH204/CS428) y de neurociencia con IA, y la relación entre redes neuronales modernas y el cerebro.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1164,
+   "fin_s": 1291
+  },
+  {
+   "inicio": "21:31",
+   "tema": "Historia de la IA: Dartmouth, hype y primer invierno",
+   "detalle": "Se recorren la conferencia de Dartmouth de 1956, las predicciones optimistas de los pioneros, el fracaso de la traducción automática y el primer invierno de la IA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1291,
+   "fin_s": 1635
+  },
+  {
+   "inicio": "27:15",
+   "tema": "Sistemas expertos y segundo invierno de la IA",
+   "detalle": "Se explica el auge de los sistemas expertos basados en conocimiento del dominio, con SHRDLU como ejemplo, y por qué la complejidad de escribir reglas llevó al segundo invierno.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1635,
+   "fin_s": 1827
+  },
+  {
+   "inicio": "30:27",
+   "tema": "Tercera ola: probabilidad y machine learning",
+   "detalle": "Se atribuye el nuevo auge a la incorporación de la probabilidad (Judea Pearl) y al machine learning con muchos datos, y se destaca que la IA combina ideas de muchos campos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1827,
+   "fin_s": 2015
+  },
+  {
+   "inicio": "33:35",
+   "tema": "Decisiones automatizadas, Google NMT y sesgo de género",
+   "detalle": "Se muestra cómo la IA toma decisiones sensibles, los avances de la traducción neuronal de Google y cómo los datos sesgados producen traducciones con estereotipos de género.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2015,
+   "fin_s": 2231
+  },
+  {
+   "inicio": "37:11",
+   "tema": "Ataques adversariales en visión, texto y señales de tránsito",
+   "detalle": "Se muestran ejemplos adversariales en clasificación de imágenes, el ataque de 11 píxeles en MNIST, los stickers sobre señales de stop y el engaño a BERT con una oración extra.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2231,
+   "fin_s": 2557
+  },
+  {
+   "inicio": "42:37",
+   "tema": "Optimizar clicks y reward hacking",
+   "detalle": "Se discute cómo optimizar clicks puede llevar a contenido cada vez más extremo y cómo escribir una función de recompensa correcta es difícil, con el ejemplo de la aspiradora que hace trampa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2557,
+   "fin_s": 2838
+  },
+  {
+   "inicio": "47:18",
+   "tema": "Contenido falso y armas autónomas: dilemas éticos",
+   "detalle": "Se plantea si se debe construir algo solo porque se puede, con ejemplos de videos falsos y de armas autónomas y la necesidad de un humano en el loop.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2838,
+   "fin_s": 2995
+  },
+  {
+   "inicio": "49:55",
+   "tema": "Fairness, COMPAS y feedback loops",
+   "detalle": "Se analizan la fairness por grupos minoritarios, la diferencia entre errores aleatorios y sistemáticos, el caso COMPAS y por qué los algoritmos no son neutrales ni los feedback loops.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2995,
+   "fin_s": 3277
+  },
+  {
+   "inicio": "54:37",
+   "tema": "Privacidad: estadísticas agregadas y randomized response",
+   "detalle": "Se presentan formas de proteger datos sensibles, usando estadísticas agregadas y la técnica de randomized response con dos monedas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3277,
+   "fin_s": 3403
+  },
+  {
+   "inicio": "56:43",
+   "tema": "Causalidad: el ejemplo del tratamiento y la supervivencia",
+   "detalle": "Se muestra que la correlación entre tratamiento y supervivencia puede ser engañosa porque los pacientes tratados estaban más enfermos desde el inicio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3403,
+   "fin_s": 3464
+  },
+  {
+   "inicio": "57:44",
+   "tema": "Interpretabilidad versus precisión en sistemas críticos",
+   "detalle": "Se discute si conviene reemplazar reglas interpretables de control aéreo (ACAS-Xu) por modelos más precisos pero menos transparentes, como un POMDP o una red neuronal.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3464,
+   "fin_s": 3589
+  },
+  {
+   "inicio": "59:49",
+   "tema": "Lineamientos de la Casa Blanca y responsabilidad humana",
+   "detalle": "Se citan las recomendaciones de la Casa Blanca de 2016 y el lema de la comunidad FAT ML: siempre hay un humano responsable detrás de los algoritmos, y se cierra la clase agradeciendo al curso.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3589,
+   "fin_s": 3708
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

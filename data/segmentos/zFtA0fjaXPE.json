@@ -1,0 +1,121 @@
+{
+ "resumen": "La clase plantea que los datasets son el recurso que sostiene todo el progreso en NLP, pero que muchos benchmarks se saturan rápido y pierden validez por artifacts, sesgos y vacíos. Luego discute tres preguntas centrales (datos naturalistas vs. crowdsourcing, casos adversariales vs. casos comunes, y benchmarks sintéticos vs. naturalistas) y sostiene que conviene combinar ambos enfoques, con ejemplos como DynaSent y MoNLI.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "datasets como instrumento central de NLP",
+  "saturación de benchmarks",
+  "artifacts y sesgos en datasets",
+  "crowdsourcing vs. datos naturalistas",
+  "DynaSent",
+  "adversarial filtering",
+  "adversarial testing y challenge sets",
+  "benchmarks sintéticos vs. naturalistas",
+  "incógnitas causales en la evaluación",
+  "negación en NLI",
+  "MoNLI",
+  "data sheets"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Datasets como base del progreso en NLP",
+   "detalle": "Presenta la idea de que los datasets sostienen casi todo el trabajo en NLP, usando la cita de Cousteau y el riesgo de que se conviertan en basura si no se construyen bien.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Datasets como telescopios y benchmarks que se saturan",
+   "detalle": "Retoma la metáfora de Aravind Joshi y muestra el gráfico de benchmarks que se saturan cada vez más rápido sin que los sistemas sean realmente superhumanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 97,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Limitaciones de Penn Treebank, SNLI, SQuAD e ImageNet",
+   "detalle": "Recorre cómo cada dataset recibió críticas por errores, artifacts, sesgos y vacíos, y cómo la popularidad atrae más papers que los señalan.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 192,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Tres preguntas guía sobre datasets",
+   "detalle": "Anticipa las tres preguntas centrales (naturalistas vs. crowdsourcing, adversariales vs. casos comunes, sintéticos vs. naturalistas) y la respuesta de que en cada caso conviene usar ambos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 315,
+   "fin_s": 378
+  },
+  {
+   "inicio": "06:18",
+   "tema": "Naturalistas vs. crowdsourcing y el caso DynaSent",
+   "detalle": "Compara abundancia, autenticidad y riesgos de ambos tipos de datos, y muestra que la condición de edición en DynaSent dio más naturalidad, longitud y vocabulario que escribir desde cero.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 378,
+   "fin_s": 628
+  },
+  {
+   "inicio": "10:28",
+   "tema": "Adversarial vs. casos comunes: crítica de Bowman y Dahl",
+   "detalle": "Discute el argumento de Bowman y Dahl 2021 contra el filtrado adversarial y defiende incluir tanto casos adversariales como casos típicos en train, dev y test.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 628,
+   "fin_s": 784
+  },
+  {
+   "inicio": "13:04",
+   "tema": "Cobertura de casos difíciles en sentiment",
+   "detalle": "Argumenta que un benchmark masivo no cubre todos los fenómenos difíciles, como cambios de perspectiva, lenguaje no literal y creatividad léxica, y que hace falta introducir adversarialidad sin filtrarla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 784,
+   "fin_s": 909
+  },
+  {
+   "inicio": "15:09",
+   "tema": "Lecciones del adversarial testing y autoevaluación",
+   "detalle": "Resume que los sistemas encuentran soluciones no sistemáticas, que entrenar con ejemplos adversariales no empeora el caso general, y que conviene ser el propio adversario antes del despliegue.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 909,
+   "fin_s": 1004
+  },
+  {
+   "inicio": "16:44",
+   "tema": "Sintéticos vs. naturalistas: dos incógnitas causales",
+   "detalle": "Explica por qué los datasets naturalistas introducen dos incógnitas (los datos y el modelo) que dificultan atribuir causas a un resultado, y cómo los sintéticos permiten controlar una de ellas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1004,
+   "fin_s": 1096
+  },
+  {
+   "inicio": "18:16",
+   "tema": "Negación en NLI y el benchmark MoNLI",
+   "detalle": "Muestra que BERT ignora la negación en MoNLI y que un fine-tuning leve con ejemplos negados mejora mucho su rendimiento, lo que indica un problema de cobertura de datos y no de capacidad del modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1096,
+   "fin_s": 1251
+  },
+  {
+   "inicio": "20:51",
+   "tema": "Lecciones analíticas de los benchmarks sintéticos",
+   "detalle": "Concluye que combinar un benchmark sintético controlado con datos naturalistas permite aprendizajes causales concretos sobre el modelo, cerrando así las tres preguntas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1251,
+   "fin_s": 1281
+  },
+  {
+   "inicio": "21:21",
+   "tema": "Otras cuestiones: data sheets, multilingüismo y sesgos",
+   "detalle": "Menciona otras preguntas abiertas: data sheets para documentar usos y límites, cobertura de lenguas más allá del inglés, poder estadístico y los sesgos sociales embebidos en los datos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1281,
+   "fin_s": 1321
+  }
+ ],
+ "modelo": "haiku"
+}

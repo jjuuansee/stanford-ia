@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS329A sobre cómo mejorar modelos mediante búsqueda. Primero se ven AlphaCode y AlphaCode 2, que muestrean masivamente soluciones de código y las filtran, agrupan y puntúan para elegir cuáles enviar. Después se presenta Search-o1, un agente de deep research que genera búsquedas sobre la marcha y razona sobre los documentos recuperados para cubrir los knowledge gaps de los modelos de razonamiento.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Repeated sampling",
+  "pass@k y n@k",
+  "Clustering de soluciones",
+  "Scoring model (reward model)",
+  "AlphaCode 2",
+  "Large reasoning models",
+  "Agentic RAG",
+  "Search-o1",
+  "Reason-in-documents",
+  "Knowledge gaps",
+  "Multi-hop QA",
+  "Calibración de confianza"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: mejorar modelos con búsqueda",
+   "detalle": "Se plantean dos tipos de búsqueda, el muestreo masivo en modelos de código y la búsqueda estilo deep research, relacionados con las homeworks 2 y 3.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "AlphaCode: el problema de programación competitiva",
+   "detalle": "Se explica por qué resolver problemas de competitive programming de punta a punta es mucho más difícil que el autocompletado o HumanEval, y qué logró AlphaCode.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 71,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Pipeline de AlphaCode: pre-training, sampling y filtrado",
+   "detalle": "Se recorre el pipeline con pre-training sobre GitHub, fine-tuning con regularización GOLD, un millón de muestras por problema, filtrado con tests y clustering.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 224,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Evaluación en Codeforces y variabilidad",
+   "detalle": "Resultados en 10 concursos con ranking promedio 54.3% y discusión de por qué varía el desempeño entre contests, incluyendo el cuello de botella de la selección.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 508,
+   "fin_s": 821
+  },
+  {
+   "inicio": "13:41",
+   "tema": "pass@k vs 10@k y escalado con muestras",
+   "detalle": "Se distingue pass@k de 10@k, se muestra la tendencia log-lineal con más muestras y tamaño de modelo, y el aporte del clustering.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 821,
+   "fin_s": 1172
+  },
+  {
+   "inicio": "19:32",
+   "tema": "Limitaciones de AlphaCode y preguntas",
+   "detalle": "Se discute si escalar muestras tiene límites, la importancia de la diversidad y las debilidades: loss como proxy pobre, costo y problemas difíciles.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1172,
+   "fin_s": 1488
+  },
+  {
+   "inicio": "24:48",
+   "tema": "AlphaCode 2: Gemini, scoring model y diversidad",
+   "detalle": "AlphaCode 2 reemplaza el pre-training por fine-tuning de Gemini Pro, usa una familia de modelos para diversidad y un scoring model aprendido para elegir candidatos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1488,
+   "fin_s": 1802
+  },
+  {
+   "inicio": "30:02",
+   "tema": "Resultados de AlphaCode 2 y costos del muestreo",
+   "detalle": "Con 100 muestras iguala a AlphaCode con un millón y llega a 43% de solve rate; se debate cómo reducir el desperdicio de muestras con refinamiento o RL.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1802,
+   "fin_s": 2154
+  },
+  {
+   "inicio": "35:54",
+   "tema": "Rol del scoring model y percentil humano",
+   "detalle": "Se aclara por qué el scoring model usa un dataset aparte y se compara AlphaCode 2 con humanos, cerca del percentil 85.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2154,
+   "fin_s": 2374
+  },
+  {
+   "inicio": "39:34",
+   "tema": "Discusión: complejidad de tareas y razonamiento embebido",
+   "detalle": "Ideas de los estudiantes para adaptar el muestreo a la dificultad, usar chain of thought, STaR, descomposición de tareas y tree search con backtracking.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2374,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Search-o1: motivación para deep research",
+   "detalle": "Se presentan los large reasoning models con knowledge cutoff y knowledge gaps, y por qué el RAG simple con una sola recuperación no alcanza en razonamiento multi-paso.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2791,
+   "fin_s": 3012
+  },
+  {
+   "inicio": "50:12",
+   "tema": "Ejemplo de química: razonamiento vanilla, RAG y Search-o1",
+   "detalle": "Con un problema de química se comparan guess del modelo, documentos crudos que saturan el contexto y extracción de información relevante con Search-o1.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3012,
+   "fin_s": 3299
+  },
+  {
+   "inicio": "54:59",
+   "tema": "Agentic RAG y módulo reason-in-documents",
+   "detalle": "Se explica cómo se disparan búsquedas con tokens especiales y cómo el módulo analiza y resume los documentos antes de volver a insertarlos en el razonamiento.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3299,
+   "fin_s": 3553
+  },
+  {
+   "inicio": "59:13",
+   "tema": "Resultados: GPQA y multi-hop QA",
+   "detalle": "Search-o1 mejora al aumentar la cantidad de documentos y compite con expertos humanos en GPQA, además de lograr los mejores números en HotpotQA, 2Wiki, MuSiQue y Bamboogle.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3553,
+   "fin_s": 3969
+  },
+  {
+   "inicio": "1:06:09",
+   "tema": "Conclusiones y Search-R1",
+   "detalle": "Se resume que reducir la incertidumbre y refinar documentos en múltiples turnos mejora el razonamiento, y se menciona Search-R1 que enseña a buscar con RL.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3969,
+   "fin_s": 4163
+  },
+  {
+   "inicio": "1:09:23",
+   "tema": "Calibración y confianza de los modelos",
+   "detalle": "Se discute la relación entre probabilidad de las respuestas y correctitud, la sobreconfianza de los modelos y la investigación sobre hallucinations.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4163,
+   "fin_s": 4347
+  }
+ ],
+ "modelo": "sonnet"
+}

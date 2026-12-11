@@ -1,0 +1,114 @@
+{
+ "resumen": "Clase 8 del curso CS224N de Stanford (primavera 2024) sobre self-attention y Transformers. Se explica por qué las RNN/LSTM tienen problemas de distancia lineal y paralelización, cómo funciona la atención query-key-value y qué bloques hacen falta (embeddings posicionales, feed-forward, masking, residual connections y layer norm). Cierra con las variantes decoder/encoder/encoder-decoder y las limitaciones de costo cuadrático.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "self-attention",
+  "query-key-value",
+  "linear interaction distance",
+  "paralelización vs recurrencia",
+  "embeddings posicionales",
+  "masking del futuro",
+  "multi-head attention",
+  "scaled dot-product attention",
+  "residual connections",
+  "layer normalization",
+  "transformer decoder/encoder",
+  "cross-attention",
+  "complejidad cuadrática"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y repaso de NLP previo",
+   "detalle": "Recordatorios sobre assignment 4, Colab, proyecto final y un repaso de bidireccionales LSTM con atención en traducción automática.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 234
+  },
+  {
+   "inicio": "03:54",
+   "tema": "Límites de las RNN: distancia lineal y paralelización",
+   "detalle": "Se explica por qué las RNN cuestan con dependencias de largo alcance y por qué no se pueden paralelizar en el eje temporal.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 234,
+   "fin_s": 614
+  },
+  {
+   "inicio": "10:14",
+   "tema": "Atención como lookup suave en clave-valor",
+   "detalle": "Se presenta la atención como una búsqueda difusa con query, keys y values, y se muestra el intuitivo ejemplo de 'learned'.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 614,
+   "fin_s": 903
+  },
+  {
+   "inicio": "15:03",
+   "tema": "Self-attention matemático con Q, K y V",
+   "detalle": "Se formalizan las proyecciones Q, K y V sobre embeddings, los scores por softmax y la salida como suma ponderada de values.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 903,
+   "fin_s": 1285
+  },
+  {
+   "inicio": "21:25",
+   "tema": "Codificación de posiciones y limitaciones del bloque mínimo",
+   "detalle": "Se explica por qué self-attention no tiene orden, se comparan embeddings posicionales sinusoidales y aprendidos, y se suma el feed-forward para no-linealidades.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1285,
+   "fin_s": 1983
+  },
+  {
+   "inicio": "33:03",
+   "tema": "Masking para no mirar al futuro",
+   "detalle": "Se muestra cómo enmascarar scores con negativo infinito para modelos autorregresivos, y en qué casos no conviene usarlo (encoders).",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1983,
+   "fin_s": 2420
+  },
+  {
+   "inicio": "40:20",
+   "tema": "Bloque mínimo de self-attention y su generalización",
+   "detalle": "Se resume la arquitectura mínima (embedding, posiciones, atención, feed-forward, masking) y se introduce el paso al Transformer completo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2420,
+   "fin_s": 2548
+  },
+  {
+   "inicio": "42:28",
+   "tema": "Multi-head attention y su implementación matricial",
+   "detalle": "Se explica por qué conviene tener varias cabezas de atención, su costo equivalente y la forma vectorizada en GPU con reshape.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2548,
+   "fin_s": 3408
+  },
+  {
+   "inicio": "56:48",
+   "tema": "Scaled dot-product, residual connections y layer norm",
+   "detalle": "Se justifica la división por la raíz de la dimensión para estabilizar softmax y se describen residual connections y layer normalization.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3408,
+   "fin_s": 4043
+  },
+  {
+   "inicio": "67:23",
+   "tema": "Armado del Transformer decoder, encoder y encoder-decoder",
+   "detalle": "Se ensamblan los bloques, se explica el padding con masking, la diferencia entre encoder y decoder y el cross-attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4043,
+   "fin_s": 4454
+  },
+  {
+   "inicio": "74:14",
+   "tema": "Resultados, costo cuadrático y cierre",
+   "detalle": "Se discuten los resultados del paper original, las limitaciones de costo cuadrático y las variantes, y se anuncia la clase de pre-entrenamiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4454,
+   "fin_s": 4624
+  }
+ ],
+ "modelo": "haiku"
+}

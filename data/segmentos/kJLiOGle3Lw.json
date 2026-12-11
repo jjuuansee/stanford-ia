@@ -1,0 +1,203 @@
+{
+ "resumen": "Charla de Inso (Stanford) que recorre la progresión del uso de language models: cómo se entrenan (preentrenamiento y posentrenamiento), las buenas prácticas de prompting y las limitaciones típicas como alucinaciones o falta de datos propios. Luego presenta RAG, tool usage y los patrones de agentic AI (reflection, planning, multi-agente), con ejemplos y una ronda de preguntas del público.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado",
+  "RAG y recuperación de información",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Next-token prediction",
+  "Preentrenamiento y posentrenamiento",
+  "Instruction tuning",
+  "RLHF",
+  "Prompt engineering",
+  "Chain of thought",
+  "Prompt chaining",
+  "Alucinaciones",
+  "RAG con embeddings y vector database",
+  "Tool usage / function calling",
+  "ReAct (razonamiento + acción)",
+  "Patrones de reflection, planning y multi-agente",
+  "LLM as a judge"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y agenda del webinar",
+   "detalle": "Presentación de la charla y del recorrido: overview de LLMs, limitaciones, métodos de mejora y agentic AI.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 42
+  },
+  {
+   "inicio": "00:42",
+   "tema": "Qué es un language model y cómo se entrena",
+   "detalle": "Se explica la predicción de la siguiente palabra, la probabilidad sobre el vocabulario y la etapa de preentrenamiento con corpus masivos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 42,
+   "fin_s": 200
+  },
+  {
+   "inicio": "03:20",
+   "tema": "Instruction following y RLHF",
+   "detalle": "Posentrenamiento con datasets de instrucciones (solo se calcula la pérdida sobre la respuesta) y alineación con preferencias humanas mediante reinforcement learning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 200,
+   "fin_s": 295
+  },
+  {
+   "inicio": "04:55",
+   "tema": "Uso de LLMs: aplicaciones y acceso por API",
+   "detalle": "Ejemplos de aplicaciones cotidianas (coding assistants, copilots, chatbots) y formas de usarlos: API en la nube o hosting local en modelos chicos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 295,
+   "fin_s": 357
+  },
+  {
+   "inicio": "05:57",
+   "tema": "Llamadas por API y manejo de la salida",
+   "detalle": "Cómo se arma el input en texto libre, se envía al proveedor y el software parsea la respuesta, pudiendo encadenar nuevas llamadas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 357,
+   "fin_s": 420
+  },
+  {
+   "inicio": "07:00",
+   "tema": "Buenas prácticas de prompting",
+   "detalle": "Instrucciones claras y descriptivas, ejemplos few-shot y un ejemplo de por qué el modelo no lee la mente.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 420,
+   "fin_s": 613
+  },
+  {
+   "inicio": "10:13",
+   "tema": "Contexto y referencias para evitar alucinaciones",
+   "detalle": "Se muestra un template que obliga al modelo a responder solo con la referencia provista y a decir cuando no encuentra la respuesta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 613,
+   "fin_s": 708
+  },
+  {
+   "inicio": "11:48",
+   "tema": "Chain of thought y encadenamiento de prompts",
+   "detalle": "Pedir al modelo que razone o resuelva su propia solución antes de comparar, y dividir tareas complejas en prompts encadenados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 708,
+   "fin_s": 867
+  },
+  {
+   "inicio": "14:27",
+   "tema": "Trazabilidad, logging y evaluación automática",
+   "detalle": "Importancia de registrar logs desde el inicio y de evaluar con pares pregunta-respuesta de referencia, usando LLM as a judge en lugar de humanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 867,
+   "fin_s": 1026
+  },
+  {
+   "inicio": "17:06",
+   "tema": "Prompt router según tipo de consulta",
+   "detalle": "Un router detecta la intención del input y lo deriva a un prompt y un modelo adecuados, bajando costos y mejorando la respuesta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1026,
+   "fin_s": 1090
+  },
+  {
+   "inicio": "18:10",
+   "tema": "Q&A: cantidad de datos para fine-tuning",
+   "detalle": "Respuesta sobre empezar con unas decenas de ejemplos, probar el comportamiento y sumar datos (incluso sintéticos) según los resultados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1090,
+   "fin_s": 1245
+  },
+  {
+   "inicio": "20:45",
+   "tema": "Limitaciones de los LLMs",
+   "detalle": "Alucinaciones, knowledge cutoff, falta de atribución, privacidad de datos propios y límite de longitud de contexto con su costo y latencia.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1245,
+   "fin_s": 1409
+  },
+  {
+   "inicio": "23:29",
+   "tema": "RAG: embeddings, búsqueda por vecinos y Graph RAG",
+   "detalle": "Indexar documentos en chunks con embeddings, buscar los K más cercanos a la consulta e inyectarlos en el prompt; también se mencionan alternativas como knowledge graphs.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1409,
+   "fin_s": 1630
+  },
+  {
+   "inicio": "27:10",
+   "tema": "Tool usage y function calling",
+   "detalle": "El modelo genera llamadas a funciones o código que el software ejecuta (por ejemplo una API de clima), y devuelve el resultado al modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1630,
+   "fin_s": 1784
+  },
+  {
+   "inicio": "29:44",
+   "tema": "LM agéntico, ReAct y planificación",
+   "detalle": "Definición de agentic LM como sistema que interactúa con el entorno, combinando razonamiento y acción, con un ejemplo de agente de soporte que descompone la consulta de reembolso.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1784,
+   "fin_s": 2133
+  },
+  {
+   "inicio": "35:33",
+   "tema": "Flujos iterativos y aplicaciones reales de agentes",
+   "detalle": "Llamadas iterativas al modelo con herramientas externas para research, asistentes de software que proponen pull requests, y por qué los agentes amplían lo que puede hacer un modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2133,
+   "fin_s": 2326
+  },
+  {
+   "inicio": "38:46",
+   "tema": "Patrones de diseño: planning, reflection, tools y multi-agente",
+   "detalle": "Se describen los patrones de diseño agénticos y se ejemplifica reflection con un refactor de código en dos pasos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2326,
+   "fin_s": 2517
+  },
+  {
+   "inicio": "41:57",
+   "tema": "Multi-agente, ejemplo de domótica y cierre de la progresión",
+   "detalle": "Varios agentes con distintos personajes coordinados por scaffolding (clima, luces) y resumen de que el uso agéntico extiende las prácticas simples de LLMs.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2517,
+   "fin_s": 2709
+  },
+  {
+   "inicio": "45:09",
+   "tema": "Q&A: evaluación de agentes con LLM as a judge",
+   "detalle": "Se propone evaluar con un patrón de reflexión, donde una segunda llamada revisa el juicio inicial, para mejorar la evaluación de agentes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2709,
+   "fin_s": 2869
+  },
+  {
+   "inicio": "47:49",
+   "tema": "Q&A: cuándo usar agentes y cómo empezar simple",
+   "detalle": "Recomendación de probar primero un uso simple del modelo y sumar llamadas iterativas o fine-tuning solo si el caso lo requiere.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2869,
+   "fin_s": 3030
+  },
+  {
+   "inicio": "50:30",
+   "tema": "Q&A: alucinaciones, ética y guardrails",
+   "detalle": "Las alucinaciones son inherentes a la generación probabilística; se mitigan con clasificadores y modelos chicos que filtran input y output.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3030,
+   "fin_s": 3189
+  },
+  {
+   "inicio": "53:09",
+   "tema": "Cómo empezar y recursos para seguir el campo",
+   "detalle": "Empezar en playgrounds de los proveedores, pasar luego a la API y seguir a expertos en X y YouTube, con un listado de cursos de referencia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3189,
+   "fin_s": 3426
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

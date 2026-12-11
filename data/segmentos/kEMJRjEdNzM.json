@@ -1,0 +1,196 @@
+{
+ "resumen": "Clase de Stanford CS224N sobre word vectors: se repasan analogías y visualizaciones con GloVe y el modelo Word2Vec (skip-gram, negative sampling y optimización por SGD). Luego se presentan los métodos basados en conteo (SVD, GloVe), cómo evaluar los embeddings de forma intrínseca y extrínseca, y el problema de la polisemia.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "word vectors",
+  "analogías vectoriales",
+  "Word2Vec",
+  "skip-gram",
+  "negative sampling",
+  "softmax",
+  "stochastic gradient descent",
+  "mini-batch",
+  "co-occurrence matrix",
+  "SVD / LSA",
+  "GloVe",
+  "evaluación intrínseca vs extrínseca",
+  "polisemia",
+  "sparse coding"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de analogías con word vectors",
+   "detalle": "Se muestran ejemplos de analogías (king - man + woman, Australia:beer, tall:tallest) y los problemas de ambigüedad como el caso de Clinton.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 426
+  },
+  {
+   "inicio": "07:06",
+   "tema": "Visualización PCA de embeddings y sus límites",
+   "detalle": "Se proyectan los vectores a 2D con PCA y se discute cuánta información se pierde en la proyección.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 426,
+   "fin_s": 626
+  },
+  {
+   "inicio": "10:26",
+   "tema": "Plan de la clase y objetivos del curso",
+   "detalle": "Se anuncia lo que se verá (Word2Vec, optimización, conteos, evaluación y word senses) y el objetivo de poder leer papers sobre word vectors.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 626,
+   "fin_s": 756
+  },
+  {
+   "inicio": "12:36",
+   "tema": "Repaso de Word2Vec y frecuencia de palabras",
+   "detalle": "Se explican las dos matrices de vectores (centro y contexto), la distribución de predicción con softmax y el efecto de las palabras muy frecuentes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 756,
+   "fin_s": 1104
+  },
+  {
+   "inicio": "18:24",
+   "tema": "Optimización: gradiente descendente",
+   "detalle": "Se explica el descenso por gradiente, el uso del gradiente de la función de costo y el rol del learning rate.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1104,
+   "fin_s": 1328
+  },
+  {
+   "inicio": "22:08",
+   "tema": "SGD, mini-batches y actualizaciones sparse",
+   "detalle": "Se justifica el uso de stochastic gradient descent y mini-batches (potencias de dos por la GPU) y por qué las actualizaciones son dispersas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1328,
+   "fin_s": 1552
+  },
+  {
+   "inicio": "25:52",
+   "tema": "Dos matrices de vectores y variantes de Word2Vec",
+   "detalle": "Se explica por qué hay dos vectores por palabra y se comparan skip-gram con CBOW y el naive softmax.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1552,
+   "fin_s": 1743
+  },
+  {
+   "inicio": "29:03",
+   "tema": "Negative sampling y función sigmoide",
+   "detalle": "Se reemplaza el softmax completo por regresiones logísticas binarias con muestras negativas y la distribución unigrama elevada a 3/4.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1743,
+   "fin_s": 2032
+  },
+  {
+   "inicio": "33:52",
+   "tema": "Preguntas sobre normalización, ventana y entrenamiento",
+   "detalle": "Se aclara la constante Z, el tamaño de ventana como hiperparámetro, y el shuffling de datos entre epochs.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2032,
+   "fin_s": 2322
+  },
+  {
+   "inicio": "38:42",
+   "tema": "Métodos basados en conteo y co-ocurrencia",
+   "detalle": "Se construye una matriz de co-ocurrencias palabra-palabra y se discuten sus problemas de tamaño y sparsity.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2322,
+   "fin_s": 2515
+  },
+  {
+   "inicio": "41:55",
+   "tema": "Reducción de dimensionalidad con SVD y LSA",
+   "detalle": "Se describe la singular value decomposition, el truncamiento a k dimensiones y la técnica LSA usada en recuperación de información.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2515,
+   "fin_s": 2777
+  },
+  {
+   "inicio": "46:17",
+   "tema": "Doug Rohde y transformaciones de conteos",
+   "detalle": "Se muestra cómo ajustar los conteos (log, ceiling, correlaciones de Pearson) produce espacios con direcciones semánticas lineales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2777,
+   "fin_s": 3064
+  },
+  {
+   "inicio": "51:04",
+   "tema": "Motivación de GloVe: unir conteos y predicción",
+   "detalle": "Se presentan las dos escuelas (conteo y predicción) y la idea de combinar sus ventajas en un mismo modelo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3064,
+   "fin_s": 3193
+  },
+  {
+   "inicio": "53:13",
+   "tema": "Ratios de co-ocurrencia y objetivo de GloVe",
+   "detalle": "Se usa el ejemplo ice/steam para mostrar cómo los ratios codifican significado y se presenta la función objetivo con sesgos y función de peso.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3193,
+   "fin_s": 3456
+  },
+  {
+   "inicio": "57:36",
+   "tema": "Evaluación intrínseca, extrínseca y analogías",
+   "detalle": "Se comparan evaluaciones intrínsecas y extrínsecas, el uso de distancia coseno en analogías y el dataset de Mikolov con resultados de GloVe.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3456,
+   "fin_s": 3805
+  },
+  {
+   "inicio": "1:03:25",
+   "tema": "Dimensionalidad, ventana y tamaño del corpus",
+   "detalle": "Se muestra cómo afectan a la performance la dimensión de los vectores, el tamaño de la ventana y la cantidad de texto de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3805,
+   "fin_s": 3900
+  },
+  {
+   "inicio": "1:05:00",
+   "tema": "Trabajos recientes: dimensionalidad y bias-variance",
+   "detalle": "Se presenta un paper que muestra que aumentar mucho la dimensionalidad no degrada el rendimiento, y el efecto de entrenar más tiempo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3900,
+   "fin_s": 4092
+  },
+  {
+   "inicio": "1:08:12",
+   "tema": "Corpus de entrenamiento: Wikipedia vs noticias",
+   "detalle": "Se comparan los corpus usados y por qué Wikipedia, con texto expositivo, genera mejores vectores que las noticias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4092,
+   "fin_s": 4220
+  },
+  {
+   "inicio": "1:10:20",
+   "tema": "Similitud humana y WordSim-353",
+   "detalle": "Se evalúa la correlación entre distancias en el espacio y juicios de similitud dados por humanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4220,
+   "fin_s": 4312
+  },
+  {
+   "inicio": "1:11:52",
+   "tema": "Polisemia, sentidos múltiples y superposición",
+   "detalle": "Se muestra el problema de palabras como pike o jaguar, el intento de crear múltiples sentidos y cómo sparse coding permite recuperar los sentidos a partir de un promedio.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4312,
+   "fin_s": 4789
+  },
+  {
+   "inicio": "1:19:49",
+   "tema": "Uso de embeddings en tareas extrínsecas",
+   "detalle": "Se muestra que agregar word vectors a sistemas como el reconocimiento de entidades nombradas mejora los resultados en casi cualquier tarea de NLP.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4789,
+   "fin_s": 4844
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,131 @@
+{
+ "resumen": "Div Garg, cofundador de AGI Incorporated y ex-MultiOn, presenta en esta clase de CS25 una visión de los agentes de IA centrados en interactuar con computadoras como lo hacen los humanos. Recorre arquitectura de agentes, evaluaciones en clones de sitios web reales, entrenamiento con MCTS y DPO (Agent Q), memoria y personalización, y protocolos de comunicación entre agentes (MCP, A2A), cerrando con los problemas de confiabilidad, loops y supervisión humana.",
+ "temas": [
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "AI agents",
+  "AGI",
+  "Human-like agents vs API agents",
+  "Agent Q",
+  "Monte Carlo Tree Search",
+  "DPO",
+  "Self-critic",
+  "Long-term memory y embeddings",
+  "Personalización explícita e implícita",
+  "MCP (Model Context Protocol)",
+  "A2A (Agent-to-Agent protocol)",
+  "Confiabilidad y looping",
+  "Niveles de autonomía L1-L5"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y objetivos de la charla",
+   "detalle": "Se presenta a Div Garg, su trayectoria en MultiOn y AGI Incorporated, y se plantean las preguntas abiertas sobre qué es AGI y cómo se aplicará.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Arquitectura de agentes: memoria, tools y planificación",
+   "detalle": "Se describe un diagrama de componentes de un agente (memoria, herramientas, planificación con reflexión y acciones) y el proyecto de demo de AGI Incorporated.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 129,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Demo del agente que aprobó el examen del DMV",
+   "detalle": "Se muestra un agente que completó el test online del DMV de California, como ejemplo de aplicación real de agentes.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 253,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Líneas de trabajo: evaluación, entrenamiento y comunicación",
+   "detalle": "Se mencionan los tres frentes del lab: benchmarks de agentes, entrenamiento con RL y protocolos de comunicación entre agentes como MCP y A2A.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 347,
+   "fin_s": 441
+  },
+  {
+   "inicio": "07:21",
+   "tema": "Por qué agentes: interfaz humana vs APIs",
+   "detalle": "Se argumenta que los agentes que usan teclado y mouse pueden operar el 100% de internet, frente a los agentes basados en APIs, y se comparan sus pros y contras.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 441,
+   "fin_s": 693
+  },
+  {
+   "inicio": "11:33",
+   "tema": "Niveles de autonomía de agentes (L1 a L5)",
+   "detalle": "Se clasifican los agentes desde copilotos (L2) hasta sistemas totalmente autónomos (L5), con ejemplos como Cursor y Waymo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 693,
+   "fin_s": 815
+  },
+  {
+   "inicio": "13:35",
+   "tema": "Benchmark de clones de sitios web (realevals)",
+   "detalle": "Se presentan los clones de los 20 sitios más usados y los resultados de GPT-4o, Operator, Claude 3.7 y otros frameworks, con tasas de éxito bajas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 815,
+   "fin_s": 1044
+  },
+  {
+   "inicio": "17:24",
+   "tema": "Agent Q: auto-mejora con MCTS, self-critic y DPO",
+   "detalle": "Se explica Agent Q, que combina búsqueda Monte Carlo sobre trayectorias, crítica propia del modelo y DPO, y se muestran resultados en reservas de OpenTable (de ~18% a 95.4%).",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1044,
+   "fin_s": 1588
+  },
+  {
+   "inicio": "26:28",
+   "tema": "Memoria, personalización y analogía con la computadora",
+   "detalle": "Se compara el modelo con un procesador de lenguaje y la memoria del agente con RAM y disco, y se discuten preferencias explícitas e implícitas del usuario.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1588,
+   "fin_s": 2286
+  },
+  {
+   "inicio": "38:06",
+   "tema": "Comunicación entre agentes y sistemas multiagente",
+   "detalle": "Se analizan la paralelización, especialización y la pérdida de información en la comunicación entre agentes, con jerarquías manager-worker.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2286,
+   "fin_s": 2608
+  },
+  {
+   "inicio": "43:28",
+   "tema": "MCP y A2A como protocolos de comunicación",
+   "detalle": "Se describe MCP como capa estándar sobre APIs y A2A como protocolo de Google para agentes, comparándolos con HTTPS.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2608,
+   "fin_s": 2766
+  },
+  {
+   "inicio": "46:06",
+   "tema": "Confiabilidad, loops y supervisión humana",
+   "detalle": "Se discuten los problemas de confiabilidad (99.9%), agentes atrapados en loops y la necesidad de monitoreo, audit trails y override humano.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2766,
+   "fin_s": 3014
+  },
+  {
+   "inicio": "50:14",
+   "tema": "Preguntas: captchas, automatización de agentes y SLMs",
+   "detalle": "En la sesión de preguntas se tratan captchas, identidad humana, automatizar la creación de agentes, alucinaciones, modelos chicos con razonamiento y memoria tipo disco.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3014,
+   "fin_s": 3661
+  }
+ ],
+ "modelo": "haiku"
+}

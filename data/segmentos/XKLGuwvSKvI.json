@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS224R sobre cómo pasar de un LLM preentrenado a un chatbot útil. Recorre instruction fine-tuning, RLHF con reward models aprendidos de preferencias (Bradley-Terry, policy gradient, penalización KL) y DPO como alternativa sin RL, y cierra con limitaciones como reward hacking, sycophancy y personalización.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "pre-training",
+  "instruction fine-tuning",
+  "RLHF",
+  "reward model",
+  "Bradley-Terry",
+  "policy gradient",
+  "log derivative trick",
+  "KL penalty",
+  "DPO",
+  "reward hacking",
+  "preferencias humanas",
+  "sycophancy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Escalado de modelos y pregunta de la clase",
+   "detalle": "Se plantea la tendencia de modelos y cómputo cada vez mayores y la pregunta de cómo pasar de LLMs preentrenados a chatbots.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Qué aprende el preentrenamiento",
+   "detalle": "Predecir el siguiente token implica aprender hechos, sintaxis e incluso algo de cómo funciona el mundo, con ejemplos de física, matemática y código.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 70,
+   "fin_s": 234
+  },
+  {
+   "inicio": "03:54",
+   "tema": "Del modelo de lenguaje al asistente",
+   "detalle": "Se presentan las tres técnicas del día (instruction fine-tuning, RLHF, DPO) y el desajuste entre modelar lenguaje y asistir a usuarios, con el ejemplo de GPT-3.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 234,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Instruction fine-tuning y su escalado",
+   "detalle": "Se afinan modelos con pares instrucción-salida, y la generalización mejora con el tamaño del modelo y muchas tareas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 328,
+   "fin_s": 517
+  },
+  {
+   "inicio": "08:37",
+   "tema": "Limitaciones del instruction fine-tuning",
+   "detalle": "Costo de recolectar datos, tareas creativas sin respuesta correcta, penalización pareja de errores, límite humano y desalineación del objetivo; además aporta sobre todo formato.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 517,
+   "fin_s": 770
+  },
+  {
+   "inicio": "12:50",
+   "tema": "RLHF: objetivo de recompensa esperada",
+   "detalle": "Se plantea el problema con summarization, el objetivo de maximizar la recompensa esperada y el pipeline de tres pasos de InstructGPT.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 770,
+   "fin_s": 931
+  },
+  {
+   "inicio": "15:31",
+   "tema": "Policy gradient y log derivative trick",
+   "detalle": "Se repasa cómo optimizar recompensas no diferenciables con el log derivative trick y estimaciones Monte Carlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 931,
+   "fin_s": 1283
+  },
+  {
+   "inicio": "21:23",
+   "tema": "Reward model a partir de preferencias",
+   "detalle": "Se explica por qué se piden preferencias en vez de puntajes y se entrena el reward model con la loss de Bradley-Terry.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1283,
+   "fin_s": 1540
+  },
+  {
+   "inicio": "25:40",
+   "tema": "Lazo de RL y por qué no backprop directo",
+   "detalle": "Se optimiza la recompensa del reward model con RL, ya que los tokens discretos impiden backpropagar hacia el modelo de lenguaje.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1540,
+   "fin_s": 1796
+  },
+  {
+   "inicio": "29:56",
+   "tema": "Penalización KL y resultados de RLHF",
+   "detalle": "Se agrega un KL penalty para no alejarse del modelo base y se muestran resultados de summarization donde RL supera a los resúmenes humanos, con preguntas sobre ruido en preferencias.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1796,
+   "fin_s": 2147
+  },
+  {
+   "inicio": "35:47",
+   "tema": "Motivación de DPO y derivación",
+   "detalle": "Se deriva la política óptima en forma cerrada del objetivo con KL y se reescribe el reward en términos del modelo de lenguaje.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2147,
+   "fin_s": 2660
+  },
+  {
+   "inicio": "44:20",
+   "tema": "Loss de DPO y preguntas",
+   "detalle": "La partition function se cancela y queda una loss de clasificación directa sobre preferencias; se discute el rol de beta y DPO frente a RLHF.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2660,
+   "fin_s": 3067
+  },
+  {
+   "inicio": "51:07",
+   "tema": "Resultados de DPO y resumen",
+   "detalle": "Se resume la comparación entre RLHF y DPO, sus costos y su uso en modelos open-source como Llama y Mistral.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3067,
+   "fin_s": 3319
+  },
+  {
+   "inicio": "55:19",
+   "tema": "Estilo de respuestas y feedback humano",
+   "detalle": "Se muestra cómo RLHF produce respuestas más largas y formateadas, y se discute la confiabilidad de preferencias, rankings y Plackett-Luce.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3319,
+   "fin_s": 3447
+  },
+  {
+   "inicio": "57:27",
+   "tema": "Incentivos y sycophancy",
+   "detalle": "Se discuten incentivos de engagement a corto plazo frente al largo plazo y el caso de GPT-4o sycophantic.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3447,
+   "fin_s": 3608
+  },
+  {
+   "inicio": "1:00:08",
+   "tema": "Reward hacking y problemas abiertos",
+   "detalle": "Se cierra con reward hacking, costo de los datos de preferencia, rewards verificables, personalización y alucinaciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3608,
+   "fin_s": 3771
+  }
+ ],
+ "modelo": "sonnet"
+}

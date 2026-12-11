@@ -1,0 +1,129 @@
+{
+ "resumen": "Charla introductoria de un workshop sobre explicabilidad en ML. Explica por qué hace falta entender los modelos cuando se usan en decisiones de alto impacto (salud, justicia, finanzas) y no tanto en recomendaciones de bajo riesgo, y muestra casos como debugging, detección de sesgos, recurso para personas afectadas y vetting regulatorio. Cierra presentando las dos grandes estrategias: modelos interpretables y explicaciones post-hoc.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "explicabilidad e interpretabilidad (XAI)",
+  "modelos inherentemente interpretables",
+  "explicaciones post-hoc",
+  "caja negra (black box)",
+  "trade-off accuracy-interpretabilidad",
+  "distribution shift entre train y test",
+  "fairness y sesgos",
+  "derecho a explicación (GDPR)",
+  "recurso (recourse)",
+  "debugging y features espurias",
+  "vetting regulatorio de modelos",
+  "frontera lineal vs no lineal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y organización del workshop",
+   "detalle": "El expositor presenta el programa del día en cuatro sesiones, con los horarios de cada bloque y los breaks.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Dónde se usa ML y cuándo hace falta entenderlo",
+   "detalle": "Se repasan aplicaciones de ML en salud, justicia, finanzas y redes sociales, y se discute si todas necesitan interpretabilidad, con el ejemplo de las recomendaciones de bajo impacto.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 133,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "Por qué la accuracy no alcanza",
+   "detalle": "Se explica que los datos de train y test pueden no representar el despliegue real y que criterios como fairness, derecho a explicación y fallas seguras son difíciles de cuantificar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 444,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Explicaciones para generar conocimiento científico",
+   "detalle": "Responde una pregunta sobre usar explicaciones para aprender del modelo en ciencia, advirtiendo que puede haber correlaciones espurias.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 666,
+   "fin_s": 794
+  },
+  {
+   "inicio": "13:14",
+   "tema": "Debugging: el husky y la nieve",
+   "detalle": "Un clasificador de perros acierta mirando el fondo nevado en lugar del animal, lo que muestra cómo la explicación permite detectar features espurias.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 794,
+   "fin_s": 894
+  },
+  {
+   "inicio": "14:54",
+   "tema": "Detección de sesgos en fianzas judiciales",
+   "detalle": "Un modelo que predice si liberar a un acusado usa raza y género, y la explicación permite al juez detectar ese sesgo, aclarando que no se respalda ese uso.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 894,
+   "fin_s": 988
+  },
+  {
+   "inicio": "16:28",
+   "tema": "Recurso para personas con préstamo denegado",
+   "detalle": "Se muestra que decirle a un solicitante qué cambiar para obtener el préstamo le da información accionable, y que esto aparece en legislaciones como GDPR.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 988,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Confianza clínica y vetting regulatorio",
+   "detalle": "Se explica cómo un médico o un regulador como la FDA puede usar la explicación para decidir cuándo confiar en un modelo o si está listo para desplegarse, y se resumen los stakeholders beneficiados.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1049,
+   "fin_s": 1205
+  },
+  {
+   "inicio": "20:05",
+   "tema": "Dos estrategias: modelos interpretables o post-hoc",
+   "detalle": "Se distinguen los modelos inherentemente interpretables, como regresiones y árboles chicos, de las explicaciones post-hoc aplicadas a modelos ya entrenados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1205,
+   "fin_s": 1360
+  },
+  {
+   "inicio": "22:40",
+   "tema": "Debate: interpretable vs post-hoc y su trade-off",
+   "detalle": "Con aportes de la audiencia se discute cuándo conviene cada enfoque, y se muestra que en datos complejos los modelos simples pierden accuracy frente a random forest o redes profundas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1360,
+   "fin_s": 1517
+  },
+  {
+   "inicio": "25:17",
+   "tema": "Cuándo alcanza un modelo simple: ejemplo 2D",
+   "detalle": "Con un dataset 2D casi linealmente separable un modelo lineal basta, mientras que una frontera muy curva justifica un modelo complejo con explicaciones post-hoc.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1517,
+   "fin_s": 1582
+  },
+  {
+   "inicio": "26:22",
+   "tema": "Falta de datos y modelos de caja negra de terceros",
+   "detalle": "Un hospital puede no tener datos propios para entrenar y depender de un modelo propietario, lo que deja solo las explicaciones post-hoc como opción.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1582,
+   "fin_s": 1647
+  },
+  {
+   "inicio": "27:27",
+   "tema": "Plan de temas de la charla",
+   "detalle": "Se anuncia el recorrido de la charla: modelos interpretables, métodos post-hoc, evaluación empírica y teórica, y direcciones de investigación futuras.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1647,
+   "fin_s": 1687
+  }
+ ],
+ "modelo": "haiku"
+}

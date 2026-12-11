@@ -1,0 +1,145 @@
+{
+ "resumen": "Charla de Q. Vera Liao sobre Explainable AI (XAI) centrada en las personas: cómo navegar la caja de herramientas de algoritmos de explicación, a partir de preguntas de usuarios y casos de diseño. Además, muestra estudios empíricos que revelan riesgos como el over-reliance, y propone explicaciones selectivas y evaluación contextualizada.",
+ "temas": [
+  "Interacción humano-IA",
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Explainable AI (XAI)",
+  "Over-reliance",
+  "Feature importance",
+  "Explicaciones contrafactuales",
+  "Explicaciones basadas en ejemplos",
+  "Modelo de decisión vs. decisión de la tarea",
+  "Explicaciones selectivas",
+  "Preguntas de usuario como boundary object",
+  "Evaluación contextualizada",
+  "Procesamiento cognitivo (sistema 1 y 2)",
+  "Diseño centrado en el usuario",
+  "Toolkits de XAI (AIX360, InterpretML)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: explicabilidad como enfoque centrado en personas",
+   "detalle": "Se define explicabilidad como hacer la IA comprensible para las personas y se presenta el foco en la interacción y el diseño, no solo en el modelo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 204
+  },
+  {
+   "inicio": "03:24",
+   "tema": "Panorama de algoritmos XAI y toolkits open source",
+   "detalle": "Se repasan modelos interpretables, explicaciones post-hoc, globales y locales, feature importance y contrafactuales, junto con toolkits como AIX360 e InterpretML.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 204,
+   "fin_s": 362
+  },
+  {
+   "inicio": "06:02",
+   "tema": "Metáfora de la caja de herramientas y contribuciones HCI",
+   "detalle": "Se propone ver los métodos técnicos como una caja de herramientas para practitioners y se organizan las contribuciones HCI en navegar, evaluar y expandir esa caja.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 362,
+   "fin_s": 454
+  },
+  {
+   "inicio": "07:34",
+   "tema": "Stakeholders, objetivos y preguntas de explicabilidad",
+   "detalle": "Se describe qué actores necesitan explicaciones (desarrolladores, decision makers, personas afectadas, reguladores) y cómo los objetivos y las preguntas definen la granularidad de las necesidades.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 454,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Banco de preguntas de usuarios y mapeo a técnicas",
+   "detalle": "Se presenta el estudio con diseñadores que recopiló más de 50 preguntas agrupadas en nueve categorías, se mapean a técnicas disponibles y se identifican brechas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 741,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Proceso de diseño XAI guiado por preguntas (caso Watson Health)",
+   "detalle": "Se explican los cuatro pasos del proceso de diseño xAI basado en preguntas y se muestra su aplicación con médicos en un sistema de predicción de hospitalizaciones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 958,
+   "fin_s": 1086
+  },
+  {
+   "inicio": "18:06",
+   "tema": "Over-reliance en decision support y sus riesgos",
+   "detalle": "Un experimento muestra que mostrar explicaciones de feature importance puede empeorar el desempeño y aumentar la confianza ciega en el modelo, incluso cuando se equivoca.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1086,
+   "fin_s": 1337
+  },
+  {
+   "inicio": "22:17",
+   "tema": "Procesamiento cognitivo, engagement y decision boundaries",
+   "detalle": "Se discuten el sistema 1 y el sistema 2, la falta de engagement cognitivo y la diferencia entre el decision boundary del modelo y el de la tarea.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1337,
+   "fin_s": 1553
+  },
+  {
+   "inicio": "25:53",
+   "tema": "Cómo las personas hacen override de la IA",
+   "detalle": "Un estudio con think-aloud compara explicaciones feature-based y example-based, identificando tres caminos de override y la complementariedad del segundo tipo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1553,
+   "fin_s": 2085
+  },
+  {
+   "inicio": "34:45",
+   "tema": "Causas raíz de los pitfalls de XAI",
+   "detalle": "Se atribuyen los problemas a la desconexión entre el output de la IA y los procesos de razonamiento humanos, y a que el desarrollo técnico ignora los casos de uso reales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2085,
+   "fin_s": 2147
+  },
+  {
+   "inicio": "35:47",
+   "tema": "Explicaciones selectivas basadas en creencias humanas",
+   "detalle": "Se propone filtrar explicaciones existentes según relevancia, anomalía y cambiabilidad aprendidas de anotaciones humanas, con el ejemplo de clasificación de sentimiento en reseñas de películas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2147,
+   "fin_s": 2462
+  },
+  {
+   "inicio": "41:02",
+   "tema": "Resultados de las explicaciones selectivas",
+   "detalle": "Las explicaciones selectivas mejoran la comprensión subjetiva, la utilidad percibida y el desempeño, y reducen el over-reliance, según el experimento y un ejemplo concreto.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2462,
+   "fin_s": 2649
+  },
+  {
+   "inicio": "44:09",
+   "tema": "Evaluación contextualizada según caso de uso",
+   "detalle": "Se presenta una metodología basada en escenarios para determinar qué criterios de evaluación de explicaciones importan según el caso de uso y sus objetivos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2649,
+   "fin_s": 2898
+  },
+  {
+   "inicio": "48:18",
+   "tema": "Lecciones aprendidas del trabajo en la interfaz algoritmo-usuario",
+   "detalle": "Se resumen cuatro aprendizajes: reencuadrar la técnica con enfoque humano, usar la investigación de forma responsable, expandir la caja de herramientas con diseño y comprometerse con el despliegue.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2898,
+   "fin_s": 3022
+  },
+  {
+   "inicio": "50:22",
+   "tema": "Preguntas de la audiencia: costo cognitivo, feedback al modelo y generativos",
+   "detalle": "Se responden preguntas sobre el costo de leer ejemplos, si conviene usar el feedback humano para mejorar el modelo, cómo aplicar esto a modelos generativos y cómo tratar tareas que las personas no dominan.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3022,
+   "fin_s": 3494
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

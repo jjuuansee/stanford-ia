@@ -1,0 +1,186 @@
+{
+ "resumen": "Amit Jain, cofundador de Luma AI, presenta en el curso CS153 (Stanford) la visión de la empresa: construir modelos unificados que combinan la comprensión de los LLM con la capacidad generativa de video, imagen y audio para hacer trabajo creativo y físico de extremo a extremo. Repasa la evolución de Luma desde captura 3D y NeRF hasta Dream Machine, el flywheel de datos y feedback de usuarios, la arquitectura unificada con un solo backbone transformer, y la discusión sobre negocio, copyright, Hollywood y el futuro de la creatividad.",
+ "temas": [
+  "Transformers y atención",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA y sociedad, ética y economía",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Modelos unificados (unified models)",
+  "Differentiable rendering / 3D",
+  "NeRF y Gaussian splats",
+  "Flywheel de datos y feedback",
+  "RLHF y preference data",
+  "Backbone transformer único multimodal",
+  "Diffusion vs. GANs vs. autoregresivo",
+  "Skills, tool harness y modelo como orquestador",
+  "Multi-turn y memoria en modelos de imagen/video",
+  "Scaling de datos multimodales",
+  "Copyright y responsabilidad de plataformas",
+  "Modelo de negocio de Hollywood"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de Amit Jain y Luma AI",
+   "detalle": "El profesor presenta al invitado, repasa su trayectoria desde Apple y el interés temprano de Luma en 3D generativo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Del LiDAR en Apple a la idea de world simulator",
+   "detalle": "Amit explica el recorrido desde sensores LiDAR y Vision Pro hasta la hipótesis de combinar escalado de lenguaje con 3D diferenciable.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 165,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Qué significa aprender el mundo de forma diferenciable",
+   "detalle": "Se define differentiability como condición para entrenar con gradient descent y se argumenta que compute y gradiente son las herramientas de la era.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 291,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Captura 3D masiva, datos y primer app de Luma",
+   "detalle": "Se describe la app de captura 3D con NeRF y Gaussian splats, y la conclusión de que el scale de datos de internet supera a cualquier empresa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 352,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Del video generativo Dream Machine al lenguaje unificado",
+   "detalle": "Se cuenta el lanzamiento de Dream Machine en 2024, el crecimiento a millones de usuarios y la necesidad de unificar video con razonamiento lógico.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 506,
+   "fin_s": 628
+  },
+  {
+   "inicio": "10:28",
+   "tema": "Feedback de usuarios y construcción de un frontier lab",
+   "detalle": "Se explica cómo usar preferencias y descargas como señal, el problema de la distribución salvaje y el rol de scalers y tutores humanos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 628,
+   "fin_s": 817
+  },
+  {
+   "inicio": "13:37",
+   "tema": "Pipeline de pre-entrenamiento, mid-training y post-training",
+   "detalle": "Se describe la fábrica de Luma: datos multimodales, entrenamiento en H100/GB300, post-training con datos de clientes y RL continuo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 817,
+   "fin_s": 1034
+  },
+  {
+   "inicio": "17:14",
+   "tema": "Clientes de estudios y casos de uso profesional",
+   "detalle": "Se presentan producciones de estudios que usan Luma, la necesidad de entender tiempo, causalidad e instrucciones complejas, y el mercado de creativos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1034,
+   "fin_s": 1250
+  },
+  {
+   "inicio": "20:50",
+   "tema": "Privacidad de datos de clientes y restricciones de entrenamiento",
+   "detalle": "Se discute cómo garantizar que proyectos sensibles no entren al entrenamiento, controles SOC 2 y uso de trazas de interacción.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1250,
+   "fin_s": 1342
+  },
+  {
+   "inicio": "22:22",
+   "tema": "Demo: slides generadas con Uni 1 y end-to-end work",
+   "detalle": "Se muestra cómo una imagen y un prompt generan una presentación completa, ilustrando trabajo de extremo a extremo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1342,
+   "fin_s": 1405
+  },
+  {
+   "inicio": "23:25",
+   "tema": "Por qué los LLM no bastan: arquitectura unificada",
+   "detalle": "Se argumenta que los VLM no generan imágenes y que los modelos tipo Nano Banana tienen un puente delgado, proponiendo un único backbone transformer para todas las modalidades.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1405,
+   "fin_s": 1777
+  },
+  {
+   "inicio": "29:37",
+   "tema": "Arquitectura agentica: REPL, skills y tool harness",
+   "detalle": "Se compara arquitecturas federadas con modelos unificados y se describe la pila de skills, tool harness y modelo orquestador.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1777,
+   "fin_s": 2054
+  },
+  {
+   "inicio": "34:14",
+   "tema": "Modelo de negocio, capital y clientes de Luma",
+   "detalle": "Se explican los 1.5 mil millones de dólares recaudados, la escala de cómputo, la expansión a energía y publicidad, y clientes como Coca-Cola.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2054,
+   "fin_s": 2300
+  },
+  {
+   "inicio": "38:20",
+   "tema": "Adopción por creativos y cambio de percepción",
+   "detalle": "Se relata el evento con artistas en SF, cómo cambia la opinión de Hollywood al ver resultados y el valor de explorar sin restricciones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2300,
+   "fin_s": 2549
+  },
+  {
+   "inicio": "42:29",
+   "tema": "Q&A: por qué cerró Sora y foco estratégico",
+   "detalle": "Se analiza la hipótesis de que OpenAI perdió foco al intentar hacer de todo, y cómo esto impacta en el mercado de video.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2549,
+   "fin_s": 2704
+  },
+  {
+   "inicio": "45:04",
+   "tema": "Q&A: copyright, responsabilidad y DMCA",
+   "detalle": "Se argumenta que la generación no cambia el copyright, que la responsabilidad recae en el usuario y que la plataforma responde a DMCA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2704,
+   "fin_s": 2798
+  },
+  {
+   "inicio": "46:38",
+   "tema": "Q&A: GANs, difusión y arquitecturas híbridas",
+   "detalle": "Se discuten las limitaciones de GANs y difusión, el uso de GANs en distilación y el giro hacia regímenes híbridos autorregresivos y de difusión.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2798,
+   "fin_s": 2955
+  },
+  {
+   "inicio": "49:15",
+   "tema": "Q&A: creatividad humana frente a modelos",
+   "detalle": "Se sostiene que la creatividad está en el juicio humano y en los skills, y que el apalancamiento de los creativos crece con los modelos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2955,
+   "fin_s": 3050
+  },
+  {
+   "inicio": "50:50",
+   "tema": "Q&A: crisis de Hollywood y modelo PE",
+   "detalle": "Se critica el modelo de franquicias de Hollywood, la migración de producción fuera de Los Ángeles y la oportunidad de la IA para cambiar el negocio.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3050,
+   "fin_s": 3267
+  },
+  {
+   "inicio": "54:27",
+   "tema": "Q&A: la brecha entre video/imagen y LLM",
+   "detalle": "Se define la inteligencia que falta en modelos de imagen y video: multi-turn, memoria, comprensión física y razonamiento temporal, con ejemplos educativos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3267,
+   "fin_s": 3462
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

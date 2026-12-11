@@ -1,0 +1,147 @@
+{
+ "resumen": "Primera clase del curso CS193T de Stanford, que presenta qué entendemos hoy por AI (LLMs y modelos multimodales generativos) y cómo funcionan: predicción del próximo token, redes neuronales con weights, pre-training, fine-tuning e inference. Introduce la importancia del context y el transformer con attention, las limitaciones por falta de explicabilidad, y modos de falla como hallucination, sycophancy y estilo AI. Cierra con la primera tarea: probar guardrails en un chatbot y redactar la política de honor code para la clase.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Seguridad, interpretabilidad y robustez",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "LLM",
+  "multimodal generative AI",
+  "token",
+  "next-token prediction",
+  "weights / parámetros",
+  "pre-training",
+  "fine-tuning y RLHF",
+  "inference",
+  "temperature",
+  "transformer y attention",
+  "context window",
+  "hallucination",
+  "sycophancy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la clase y de la instructora",
+   "detalle": "Agenda de la clase, el concepto de context engineering, la herramienta Stanford AI Playground y la trayectoria de Cynthia Bailey en CS, data centers y política de AI en el Senado.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "A quién está dirigido el curso",
+   "detalle": "El curso es para todos (frosh, seniors, investigadores, STEM, humanidades, profesionales, fans y críticos de AI) y no requiere experiencia técnica previa.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 131,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Qué es AI: una definición cambiante",
+   "detalle": "La definición de AI fue un blanco móvil desde la aritmética de los 50 hasta el chat y la generación de texto y video en los 2020s.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 356,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Definición de LLM, multimodal y generative AI",
+   "detalle": "En el curso AI significa LLMs o AI generativa multimodal, contrastada con los classifiers que solo ordenan elementos existentes en categorías.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 545,
+   "fin_s": 768
+  },
+  {
+   "inicio": "12:48",
+   "tema": "Predicción del próximo token con tablas",
+   "detalle": "Con la encuesta de 'Welcome, please have a…' se muestra la intuición de una huella estadística del uso del lenguaje y qué es un token.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 768,
+   "fin_s": 1089
+  },
+  {
+   "inicio": "18:09",
+   "tema": "La red neuronal: nodos, conceptos y weights",
+   "detalle": "Una red flexible reemplaza las tablas: los nodos representan conceptos no diseñados (black box), los weights conectan capas como promedios ponderados y la profundidad aumenta la sofisticación.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1089,
+   "fin_s": 1765
+  },
+  {
+   "inicio": "29:25",
+   "tema": "Cómo se entrena la red y temperature",
+   "detalle": "Los weights arrancan al azar y se ajustan reforzando las predicciones correctas hasta igualar las probabilidades de los datos; la temperature hace más probables las salidas inusuales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1765,
+   "fin_s": 2024
+  },
+  {
+   "inicio": "33:44",
+   "tema": "Pre-training, GPUs y fine-tuning con RLHF",
+   "detalle": "Pre-training con enormes datos en data centers de GPUs, seguido de fine-tuning con datos curados y feedback humano (RLHF) para limpiar comportamientos indeseados.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2024,
+   "fin_s": 2350
+  },
+  {
+   "inicio": "39:10",
+   "tema": "Inference y preguntas sobre weights fijos",
+   "detalle": "Tras el entrenamiento los weights quedan fijos y el modelo genera token a token; en las preguntas se aclara por qué parece que aprende en el chat y cómo emergen los conceptos de cada nodo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2350,
+   "fin_s": 2732
+  },
+  {
+   "inicio": "45:32",
+   "tema": "La importancia del context",
+   "detalle": "Siguiendo a Firth ('a word by the company it keeps'), se muestra cómo el contexto visual y situacional cambia las probabilidades del próximo token.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2732,
+   "fin_s": 2956
+  },
+  {
+   "inicio": "49:16",
+   "tema": "Transformer, attention y context window",
+   "detalle": "El transformer pondera de forma distinta las partes del input ('Attention Is All You Need'), y la context window es un recurso finito que hay que administrar.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2956,
+   "fin_s": 3310
+  },
+  {
+   "inicio": "55:10",
+   "tema": "Otros modelos y falta de explicabilidad",
+   "detalle": "Existen algoritmos explicables (regresión logística, SVM, Bayesianos) preferibles cuando la ley exige justificar decisiones, como denegar un préstamo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3310,
+   "fin_s": 3440
+  },
+  {
+   "inicio": "57:20",
+   "tema": "Hallucination y debate sobre antropomorfizar",
+   "detalle": "La hallucination es inherente a la generalización del LLM; se discute si el término antropomorfiza la AI y se ejercita con ejemplos cotidianos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3440,
+   "fin_s": 3893
+  },
+  {
+   "inicio": "1:04:53",
+   "tema": "Sycophancy y estilo típico de AI",
+   "detalle": "El fine-tuning que premia amabilidad y claridad puede derivar en sycophancy y en el reconocible estilo de escritura de AI.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3893,
+   "fin_s": 4082
+  },
+  {
+   "inicio": "1:08:02",
+   "tema": "Tarea 1: guardrails y honor code",
+   "detalle": "Se pide probar guardrails con prompts para un chatbot que ayude sin dar la respuesta y redactar una política matizada de uso de AI para la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4082,
+   "fin_s": 4362
+  }
+ ],
+ "modelo": "sonnet"
+}

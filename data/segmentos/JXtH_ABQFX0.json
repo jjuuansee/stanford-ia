@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase cierra el tema de Natural Language Inference (NLI): cómo combinar features dispersas con embeddings densos, qué baselines conviene mirar (hypothesis-only y premise-only), y las arquitecturas de encoders de oraciones y encadenados, hasta llegar a attention. Después se presentan análisis de errores con las anotaciones de MultiNLI, pruebas de lógica natural y una introducción a grounded language understanding.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "Datos y evaluación",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Natural Language Inference (NLI)",
+  "SNLI y MultiNLI",
+  "Bake-off y restricción word-disjoint",
+  "Baseline hypothesis-only",
+  "Baseline premise-only y sesgos de construcción",
+  "Modelos sentence encoding (RNN, TreeRNN)",
+  "Modelos encadenados (chained)",
+  "Attention global y palabra por palabra",
+  "Análisis de errores con anotaciones de MultiNLI",
+  "Lógica natural y monotonicidad de la negación",
+  "Grounded language understanding",
+  "Combinación de features dispersas y densas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y temas para proyectos",
+   "detalle": "Se anuncia que la clase termina NLI y que después habrá un adelanto de temas de grounded language understanding y semantic parsing, junto con el cronograma de tareas y proyectos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Reglas del Bake-off 4 y restricción word-disjoint",
+   "detalle": "Se explican los márgenes de libertad para usar embeddings externos y la prohibición de mirar el conjunto edge-disjoint, para evaluar la generalización a palabras nuevas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 226,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Repaso de NLI, SNLI y MultiNLI",
+   "detalle": "Se resume el problema de NLI como tarea de razonamiento de sentido común y se presentan SNLI y MultiNLI, con sus dev sets matched y mismatched y las anotaciones para análisis de errores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 390,
+   "fin_s": 550
+  },
+  {
+   "inicio": "09:10",
+   "tema": "Combinar features dispersas con embeddings densos",
+   "detalle": "Se analiza cómo unir representaciones largas y dispersas (hand-built features) con vectores cortos y densos, comparando concatenación, reducción externa (LSA) y transformación aprendida.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 550,
+   "fin_s": 749
+  },
+  {
+   "inicio": "12:29",
+   "tema": "Baselines solo-hipótesis y solo-premisa",
+   "detalle": "Se muestra que el baseline de solo hipótesis rinde bien por sesgos de anotación, y que en SNLI el baseline de solo premisa da azar porque cada premisa se usó para construir las tres etiquetas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 749,
+   "fin_s": 1007
+  },
+  {
+   "inicio": "16:47",
+   "tema": "Modelos sentence encoding con suma de embeddings",
+   "detalle": "Se presenta el encoder más simple, que suma o promedia los word vectors de premisa e hipótesis, los concatena y los pasa a un clasificador, y se discute por qué sirve para transfer learning.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1007,
+   "fin_s": 1327
+  },
+  {
+   "inicio": "22:07",
+   "tema": "Encoders RNN separados y TreeRNN para NLI",
+   "detalle": "Se describe usar una RNN para la premisa y otra para la hipótesis, tomando el estado final de cada una, y cómo implementarlo en PyTorch con un Dataset y un módulo propio; también se mencionan las TreeRNN como variante.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1327,
+   "fin_s": 1772
+  },
+  {
+   "inicio": "29:32",
+   "tema": "Modelos encadenados de premisa e hipótesis",
+   "detalle": "Se explica concatenar premisa e hipótesis en una sola secuencia con una RNN compartida, o con parámetros separados e inicialización encadenada, y se discuten intuiciones sobre cuál rinde mejor.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1772,
+   "fin_s": 1934
+  },
+  {
+   "inicio": "32:14",
+   "tema": "Debate sobre arquitecturas y leaderboards de SNLI",
+   "detalle": "Los estudiantes proponen qué modelo elegirían según expresividad, pérdida de información en RNN y tamaño de datos, y Bill revisa el leaderboard de SNLI para mostrar que los modelos encadenados con attention lideran.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1934,
+   "fin_s": 2281
+  },
+  {
+   "inicio": "38:01",
+   "tema": "Attention global: motivación y cálculo",
+   "detalle": "Se introduce attention como conexión entre premisa e hipótesis: se calculan scores por producto punto, se normalizan con softmax, se arma un context vector y se combina con el estado final para clasificar.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2281,
+   "fin_s": 2860
+  },
+  {
+   "inicio": "47:40",
+   "tema": "Attention palabra por palabra y variantes",
+   "detalle": "Se muestra attention recursiva que recalcula en cada paso de la hipótesis con toda la premisa, se comparan scores aprendidos (general, concat) con el producto punto, y se mencionan variantes como attention local y el paper de Transformer.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2860,
+   "fin_s": 3418
+  },
+  {
+   "inicio": "56:58",
+   "tema": "Análisis de errores con anotaciones de MultiNLI",
+   "detalle": "Se explican las categorías semánticas anotadas (negación, modales, correferencia, cuantificadores, voz activa/pasiva) y se comparan logistic regression, LSTM encadenada y LSTM de sentence encoding por categoría.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3418,
+   "fin_s": 3805
+  },
+  {
+   "inicio": "1:03:25",
+   "tema": "Monotonicidad, lógica natural y pruebas de sistematicidad",
+   "detalle": "Se plantea si el modelo aprendió la monotonicidad de la negación y de every, y se presenta el álgebra de lógica natural para generar datos artificiales con doble negación y evaluar generalización.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3805,
+   "fin_s": 4029
+  },
+  {
+   "inicio": "1:07:09",
+   "tema": "Probing conductual, transferencia multilingüe e interpretabilidad",
+   "detalle": "Se discute si lo aprendido en un idioma transfiere a otros, que el modelo se evalúa como una caja negra tipo experimento psicológico, y si los pesos de attention sirven como explicación o como parse blando.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4029,
+   "fin_s": 4352
+  },
+  {
+   "inicio": "1:12:32",
+   "tema": "Grounded language: speakers, listeners y chatbots",
+   "detalle": "Se presenta la visión de NLU anclada en el mundo, con modelos que describen colores, interpretan descripciones, chatbots orientados a objetivos y pragmática, como base para proyectos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4352,
+   "fin_s": 4515
+  },
+  {
+   "inicio": "1:15:15",
+   "tema": "Cierre y próximos pasos",
+   "detalle": "Se cierra la clase y se anuncia que el lunes habrá más detalle sobre estos temas y que los links a datasets quedan disponibles para proyectos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4515,
+   "fin_s": 4536
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

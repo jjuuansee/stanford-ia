@@ -1,0 +1,153 @@
+{
+ "resumen": "Primera clase de modelos generativos del curso: se compara p(y|x) con p(x,y) y se introduce Gaussian Discriminant Analysis (GDA) con la regla de Bayes. Después se desarrolla la máxima verosimilitud para estimar sus parámetros y se muestra que la frontera de decisión resultante es lineal. Naive Bayes queda para la clase siguiente.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Modelos generativos vs discriminativos",
+  "Gaussian Discriminant Analysis (GDA)",
+  "Regla de Bayes para clasificación",
+  "Gaussiana multivariada: media y covarianza",
+  "Prior p(y) como distribución Bernoulli",
+  "Maximum likelihood estimation (MLE)",
+  "Log-likelihood y gradiente igual a cero",
+  "Covarianza compartida entre clases",
+  "Indicator function en las fórmulas del MLE",
+  "Supuesto de datos i.i.d.",
+  "Frontera de decisión lineal",
+  "Naive Bayes (anticipo)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística y formato de la clase",
+   "detalle": "El profesor presenta las próximas semanas del curso, anuncia que usará el pizarrón y pide comentarios sobre el formato.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Discriminativos vs generativos: p(y|x) y p(x,y)",
+   "detalle": "Se define la diferencia entre modelar la distribución condicional p(y|x) y modelar la conjunta p(x,y) usando la regla de la cadena.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 66,
+   "fin_s": 425
+  },
+  {
+   "inicio": "07:05",
+   "tema": "Clasificación con la regla de Bayes",
+   "detalle": "Se explica cómo obtener p(y|x) a partir de p(x|y) y p(y) con Bayes, y se responden preguntas sobre la validez de los modelos discriminativos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 425,
+   "fin_s": 681
+  },
+  {
+   "inicio": "11:21",
+   "tema": "Plan de GDA y Naive Bayes",
+   "detalle": "Se presentan los dos casos del marco generativo: GDA para x continuo y Naive Bayes para x discreto con el ejemplo de spam.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 681,
+   "fin_s": 712
+  },
+  {
+   "inicio": "11:52",
+   "tema": "Supuesto gaussiano: x dado y",
+   "detalle": "Se asume que p(x|y) es una Gaussiana d-dimensional, con media y covarianza que dependen de la clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 712,
+   "fin_s": 867
+  },
+  {
+   "inicio": "14:27",
+   "tema": "Repaso de la Gaussiana multivariada",
+   "detalle": "Se revisan la esperanza, la matriz de covarianza, la forma de la densidad y cómo cambian las figuras según la covarianza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 867,
+   "fin_s": 1549
+  },
+  {
+   "inicio": "25:49",
+   "tema": "Ejemplo de cáncer y parámetros de GDA",
+   "detalle": "Con un ejemplo de tumores benignos y malignos se fijan los parámetros mu0, mu1 y Sigma, y se justifica por qué las medias son distintas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1549,
+   "fin_s": 1966
+  },
+  {
+   "inicio": "32:46",
+   "tema": "Máxima verosimilitud e independencia de datos",
+   "detalle": "Se define la likelihood de los parámetros, se factoriza usando que los ejemplos son independientes y se plantea el MLE.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1966,
+   "fin_s": 2426
+  },
+  {
+   "inicio": "40:26",
+   "tema": "MLE generativo vs likelihood condicional discriminativa",
+   "detalle": "Se comparan la maximización de la conjunta p(x,y) en modelos generativos con la de la condicional p(y|x) en modelos discriminativos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2426,
+   "fin_s": 2625
+  },
+  {
+   "inicio": "43:45",
+   "tema": "Suposiciones y tradeoffs entre ambos enfoques",
+   "detalle": "Se discute cuántas suposiciones imponer sobre los datos, el riesgo de modelar mal y el valor de la Gaussiana como supuesto razonable.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2625,
+   "fin_s": 2816
+  },
+  {
+   "inicio": "46:56",
+   "tema": "Extensiones: y continua y múltiples Gaussianas",
+   "detalle": "Se responde qué pasa si y es continua, cómo elegir la cantidad de distribuciones y cómo tratar subpoblaciones dentro de una clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2816,
+   "fin_s": 3036
+  },
+  {
+   "inicio": "50:36",
+   "tema": "Log-likelihood y cálculo analítico del MLE",
+   "detalle": "Se pasa a log-likelihood para convertir productos en sumas y estabilizar números, y se plantea igualar los gradientes a cero, como en el ejercicio del homework.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3036,
+   "fin_s": 3429
+  },
+  {
+   "inicio": "57:09",
+   "tema": "Soluciones cerradas de phi, mu0 y mu1",
+   "detalle": "Se presentan las soluciones del MLE: phi es la fracción de positivos y cada media es el promedio de los ejemplos de su clase, con la notación de función indicadora.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3429,
+   "fin_s": 4276
+  },
+  {
+   "inicio": "1:11:16",
+   "tema": "Covarianza MLE y caso de sigma compartida",
+   "detalle": "Se muestra la fórmula de Sigma como promedio de las covarianzas por clase y se aclara que, si cada clase tuviera su propia Sigma, no habría solución analítica cerrada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4276,
+   "fin_s": 4509
+  },
+  {
+   "inicio": "1:15:09",
+   "tema": "Predicción con argmax y regla del 0.5",
+   "detalle": "Se plantea predecir la clase más probable y se demuestra que, con dos clases, equivale a elegir y=1 cuando p(y=1|x) supera 0.5.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4509,
+   "fin_s": 5025
+  },
+  {
+   "inicio": "1:23:45",
+   "tema": "Frontera de decisión lineal en GDA",
+   "detalle": "Se deriva que, al sustituir los parámetros, p(y=1|x) queda en forma logística y la frontera de decisión es una función lineal de x.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5025,
+   "fin_s": 5314
+  }
+ ],
+ "modelo": "haiku"
+}

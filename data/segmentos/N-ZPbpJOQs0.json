@@ -1,0 +1,96 @@
+{
+ "resumen": "El video presenta el algoritmo forward-backward para hacer inferencia exacta y eficiente en Hidden Markov Models, usando como ejemplo el seguimiento de la posición de un objeto a partir de lecturas ruidosas. Explica la representación en lattice, los mensajes forward y backward con programación dinámica, y cómo calcular consultas de smoothing para todos los instantes con un costo similar al de una sola. Cierra con una demo usando sumVariableElimination.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Hidden Markov Model (HMM)",
+  "Distribución de transición",
+  "Distribución de emisión",
+  "Filtering",
+  "Smoothing",
+  "Lattice (grafo acíclico de asignaciones)",
+  "Mensaje forward",
+  "Mensaje backward",
+  "Programación dinámica",
+  "Normalización de pesos",
+  "Forward-backward algorithm",
+  "Variable elimination"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a HMMs y el ejemplo de tracking",
+   "detalle": "Se presenta el algoritmo forward-backward como método de inferencia exacta en HMMs, retomando el ejemplo de seguimiento de un objeto con observaciones ruidosas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Modelo generativo: inicio, transición y emisión",
+   "detalle": "Se define cómo se generan las posiciones ocultas y las lecturas, y cómo la distribución conjunta se obtiene multiplicando las distribuciones condicionales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 37,
+   "fin_s": 172
+  },
+  {
+   "inicio": "02:52",
+   "tema": "Filtering, smoothing y marginalización",
+   "detalle": "Se distinguen las consultas de filtering y smoothing, y se muestra que filtering es un caso particular de smoothing al marginalizar las variables no observadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 172,
+   "fin_s": 273
+  },
+  {
+   "inicio": "04:33",
+   "tema": "Representación de asignaciones como lattice",
+   "detalle": "Cada camino del lattice corresponde a una asignación de todas las variables, y los pesos de las aristas son probabilidades de transición y emisión.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 273,
+   "fin_s": 469
+  },
+  {
+   "inicio": "07:49",
+   "tema": "Smoothing como fracción ponderada de caminos",
+   "detalle": "La probabilidad condicional de un estado en un instante es la suma de pesos de los caminos que pasan por ese nodo dividida por la suma de todos los caminos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 469,
+   "fin_s": 531
+  },
+  {
+   "inicio": "08:51",
+   "tema": "Mensajes forward y backward por recurrencia",
+   "detalle": "Se definen F y B como sumas de pesos de caminos desde el inicio y hacia el final, y se calculan recursivamente con programación dinámica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 531,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Combinación F·B, normalización y costo total",
+   "detalle": "Se multiplican los mensajes forward y backward, se normaliza para obtener la probabilidad a posteriori y se analiza el tiempo de ejecución que comparte cómputo entre todos los instantes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 663,
+   "fin_s": 849
+  },
+  {
+   "inicio": "14:09",
+   "tema": "Demo con sumVariableElimination en el HMM",
+   "detalle": "Se muestra cómo sumVariableElimination calcula la probabilidad de H2 combinando factores de mensajes forward y backward en el ejemplo de tracking.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 849,
+   "fin_s": 946
+  },
+  {
+   "inicio": "15:46",
+   "tema": "Resumen del algoritmo forward-backward",
+   "detalle": "Se repasan la idea del lattice, los mensajes forward y backward, y cómo obtener todas las consultas de smoothing en el mismo tiempo que una sola.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 946,
+   "fin_s": 993
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

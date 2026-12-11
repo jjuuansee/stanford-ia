@@ -1,0 +1,200 @@
+{
+ "resumen": "La charla presenta el trabajo de tesis de Pei Zhou... ",
+ "temas": [
+  "Interacción humano-IA",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "agencia humana",
+  "advisers versus assistants",
+  "non-prescriptive coaching",
+  "motivational interviewing",
+  "contexto cualitativo",
+  "GPT Coach",
+  "Bloom",
+  "prompt chains",
+  "MDP bayesiano adaptativo",
+  "elicitación de creencias",
+  "planificación zero-shot"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Asistentes versus advisers en el uso de LLMs",
+   "detalle": "Se plantea que cada vez más personas usan LLMs como consejeros en temas personales, y que eso exige un diseño distinto al de los asistentes que automatizan tareas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Engelbart y la augmentación humana",
+   "detalle": "Se recuerda la visión de Douglas Engelbart, que concibió la computadora como herramienta de augmentación y no solo de cálculo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 133,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Salud física como banco de prueba y tesis",
+   "detalle": "Se justifica la salud y la actividad física como dominio ideal para estudiar augmentación, y se presenta la tesis sobre agencia, contexto cualitativo e incertidumbre.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 225,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Entrevistas formativas con expertos en salud",
+   "detalle": "Se describen las 12 entrevistas con coaches y profesionales de salud, que coincidieron en un enfoque facilitador y no prescriptivo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 285,
+   "fin_s": 407
+  },
+  {
+   "inicio": "06:47",
+   "tema": "LLMs prescriptivos y pérdida de agencia",
+   "detalle": "Se muestra cómo los modelos instruidos tienden a dar consejos no pedidos, lo que quita al usuario su rol activo en el cambio.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 407,
+   "fin_s": 469
+  },
+  {
+   "inicio": "07:49",
+   "tema": "Motivational interviewing y contexto cualitativo",
+   "detalle": "Se explica el estilo de motivational interviewing y por qué preguntar por metas, valores y motivaciones permite apoyar y empoderar al usuario.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 469,
+   "fin_s": 653
+  },
+  {
+   "inicio": "10:53",
+   "tema": "Arquitectura de GPT Coach con prompt chains",
+   "detalle": "Se describe el coach basado en LLM, con cadenas de estado de diálogo, estrategias de MI y uso de datos de wearables.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 653,
+   "fin_s": 838
+  },
+  {
+   "inicio": "13:58",
+   "tema": "Evaluación de GPT Coach con codificación MITI",
+   "detalle": "Se reportan los resultados de expertos que codificaron las transcripciones y la comparación contrafactual contra GPT-4 vanilla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 838,
+   "fin_s": 963
+  },
+  {
+   "inicio": "16:03",
+   "tema": "Percepción de participantes y limitaciones del estudio",
+   "detalle": "Se presentan las valoraciones positivas de los participantes, citas textuales y las limitaciones de un estudio de una hora en laboratorio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 963,
+   "fin_s": 1057
+  },
+  {
+   "inicio": "17:37",
+   "tema": "Bloom: coaching integrado en una app",
+   "detalle": "Se presenta Bloom, una app iOS con un avatar, un jardín que crece con la actividad y seis interacciones de cambio de comportamiento personalizadas con LLM.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1057,
+   "fin_s": 1149
+  },
+  {
+   "inicio": "19:09",
+   "tema": "Seguridad: red teaming y diseño del estudio",
+   "detalle": "Se describe la taxonomía de daños, el benchmark de 600 ejemplos con filtros de seguridad y el diseño de campo de cuatro semanas con 54 participantes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1149,
+   "fin_s": 1244
+  },
+  {
+   "inicio": "20:44",
+   "tema": "Resultados de Bloom: mindset y engagement",
+   "detalle": "Se muestran cambios en mindsets sobre la actividad física, mayor engagement en la app y una persistencia que parece mejor en el grupo de tratamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1244,
+   "fin_s": 1492
+  },
+  {
+   "inicio": "24:52",
+   "tema": "Resumen de hallazgos y pasaje a lo algorítmico",
+   "detalle": "Se resumen los hallazgos de GPT Coach y Bloom y se anticipa que el problema pendiente es la incertidumbre sobre el usuario.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1492,
+   "fin_s": 1523
+  },
+  {
+   "inicio": "25:23",
+   "tema": "Incertidumbre sobre el usuario y RL bayesiano",
+   "detalle": "Se formula el coaching como un MDP bayesiano adaptativo, donde la política óptima depende de creencias sobre el estado latente del usuario.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1523,
+   "fin_s": 1770
+  },
+  {
+   "inicio": "29:30",
+   "tema": "Por qué los LLMs colapsan la incertidumbre",
+   "detalle": "Se analizan las causas: el post-entrenamiento de turno único, la ineficiencia de policy gradients y los algoritmos clásicos que no escalan al lenguaje natural.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1770,
+   "fin_s": 1833
+  },
+  {
+   "inicio": "30:33",
+   "tema": "Elicitación de creencias con LLMs",
+   "detalle": "Se muestra que, si se les pide explícitamente, los LLMs producen distribuciones posteriores sobre el estado del usuario y las usan para rankear respuestas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1833,
+   "fin_s": 2080
+  },
+  {
+   "inicio": "34:40",
+   "tema": "Planificación y ranking con creencias del LLM",
+   "detalle": "Se describe el método zero-shot en tres pasos y los resultados en Deal or No Deal, Exercise Recommendation y MediQ.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2080,
+   "fin_s": 2301
+  },
+  {
+   "inicio": "38:21",
+   "tema": "Resultados con GPT-4 mini y resumen técnico",
+   "detalle": "Se muestran las mejoras por capacidad del modelo y cómo un modelo chico recupera gran parte del desempeño de modelos más fuertes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2301,
+   "fin_s": 2364
+  },
+  {
+   "inicio": "39:24",
+   "tema": "Trabajo futuro y líneas abiertas",
+   "detalle": "Se mencionan RCTs longitudinales, extensiones a sueño y nutrición, y la posible aplicación a alfabetización, desempoderamiento y dependencia excesiva.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2364,
+   "fin_s": 2458
+  },
+  {
+   "inicio": "40:58",
+   "tema": "Preguntas sobre representación de creencias",
+   "detalle": "Se responde si los LLMs articulan bien sus creencias en componentes semánticos y que esto depende del dominio y debe probarse empíricamente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2458,
+   "fin_s": 2519
+  },
+  {
+   "inicio": "41:59",
+   "tema": "Agencia en herramientas creativas y juegos",
+   "detalle": "Una asistente de herramientas creativas pregunta cómo llevar la promoción de agencia a tareas creativas, y el orador sugiere explorar juegos como vía de motivación intrínseca.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2519,
+   "fin_s": 2609
+  },
+  {
+   "inicio": "43:29",
+   "tema": "Origen del proyecto y pivote hacia coaching",
+   "detalle": "Se explica que el proyecto nació para interpretar datos personales y terminó en la elicitación de contexto cualitativo tras hablar con coaches.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2609,
+   "fin_s": 2661
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

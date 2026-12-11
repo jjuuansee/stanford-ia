@@ -1,0 +1,178 @@
+{
+ "resumen": "Lecture 13 de CS224N (Stanford, invierno 2019) recorre la evolución de las representaciones contextuales de palabras, desde TagLM y ELMo hasta ULMFiT. Termina con los transformers y BERT, mostrando cómo el preentrenamiento con fine-tuning reemplazó a los word vectors estáticos en NLP.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "contextual word embeddings",
+  "word vectors estáticos",
+  "TagLM",
+  "ELMo",
+  "ULMFiT",
+  "pre-entrenamiento no supervisado",
+  "self-attention y multi-head attention",
+  "positional encoding",
+  "masked language modeling",
+  "next sentence prediction",
+  "BERT-Base y BERT-Large",
+  "fine-tuning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios: encuesta, plazos y reaction papers",
+   "detalle": "Se comentan los resultados de la encuesta de mitad de cuatro, el cambio de fecha del assignment 5 y del project milestone, y cómo deben ser los reaction papers.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Plan de la clase y repaso de word vectors",
+   "detalle": "Se presenta la agenda sobre representaciones contextuales y se repasa cómo los word vectors pre-entrenados revolucionaron las redes neuronales en NLP.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 292,
+   "fin_s": 739
+  },
+  {
+   "inicio": "12:19",
+   "tema": "Trucos para palabras desconocidas en QA",
+   "detalle": "Se explican formas de manejar palabras fuera de vocabulario, usando vectores preentrenados y asignando vectores aleatorios únicos en lugar de un token UNK genérico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 739,
+   "fin_s": 865
+  },
+  {
+   "inicio": "14:25",
+   "tema": "Limitaciones de un vector por palabra",
+   "detalle": "Se discute cómo un único vector por palabra colapsa polisemia y distintas funciones sintácticas o de registro, lo que motiva representaciones dependientes del contexto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 865,
+   "fin_s": 1116
+  },
+  {
+   "inicio": "18:36",
+   "tema": "Estados ocultos de un LM como representaciones contextuales",
+   "detalle": "Se muestra que los estados ocultos de un LSTM de lenguaje ya son representaciones de palabras en contexto y que eso ya se usaba en question answering.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1116,
+   "fin_s": 1216
+  },
+  {
+   "inicio": "20:16",
+   "tema": "TagLM: LM pre-entrenado como features para NER",
+   "detalle": "Se presenta TagLM, que entrena un LM bidireccional con datos no etiquetados y usa sus estados ocultos como features en un tagger de NER supervisado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1216,
+   "fin_s": 1520
+  },
+  {
+   "inicio": "25:20",
+   "tema": "NER, CoNLL 2003 y evolución de resultados",
+   "detalle": "Se repasa el dataset CoNLL 2003 y la historia de los sistemas de NER, desde los modelos basados en features hasta las mejoras que aportan los BiLSTM y TagLM.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1520,
+   "fin_s": 1841
+  },
+  {
+   "inicio": "30:41",
+   "tema": "ELMo: LM congelado y combinación de capas",
+   "detalle": "Se explica ELMo como un LM bidireccional congelado cuyas representaciones se combinan con pesos aprendidos por capa y un factor de escala por tarea.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1841,
+   "fin_s": 2325
+  },
+  {
+   "inicio": "38:45",
+   "tema": "Resultados de ELMo en múltiples tareas",
+   "detalle": "Se muestran ganancias de alrededor de 3 puntos en tareas variadas como SQuAD, NLI, role labeling, coreference y sentiment, lo que explica el entusiasmo por ELMo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2325,
+   "fin_s": 2515
+  },
+  {
+   "inicio": "41:55",
+   "tema": "ULMFiT: fine-tuning de un LM para clasificación",
+   "detalle": "Se describe ULMFiT, que preentrena un LM, lo ajusta al dominio objetivo y luego lo convierte en clasificador de texto, con mucha menos data etiquetada.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2515,
+   "fin_s": 2831
+  },
+  {
+   "inicio": "47:11",
+   "tema": "Escalado: GPT-2, BERT y el debate de liberación",
+   "detalle": "Se compara el costo de cómputo de ULMFiT, GPT y BERT, y se muestra cómo GPT-2 genera texto convincente, lo que llevó a OpenAI a no liberar el modelo completo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2831,
+   "fin_s": 3087
+  },
+  {
+   "inicio": "51:27",
+   "tema": "Motivación de los transformers: eliminar la recurrencia",
+   "detalle": "Se explica que las RNN no paralelizan bien en GPU y que la atención puede reemplazar la recurrencia, como plantea el paper Attention is All You Need.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3087,
+   "fin_s": 3312
+  },
+  {
+   "inicio": "55:12",
+   "tema": "Atención QKV, multi-head y bloque transformer",
+   "detalle": "Se describe la atención escalada con queries, keys y values, el multi-head attention, las conexiones residuales y la normalización de cada bloque.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3312,
+   "fin_s": 3663
+  },
+  {
+   "inicio": "1:01:03",
+   "tema": "Codificación posicional, apilado y patrones de atención",
+   "detalle": "Se explica la codificación posicional para reemplazar el orden secuencial y se muestran visualizaciones de heads que capturan estructura sintáctica y correferencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3663,
+   "fin_s": 3889
+  },
+  {
+   "inicio": "1:04:49",
+   "tema": "Motivación de BERT y masked language model",
+   "detalle": "Se explica por qué los LM unidireccionales y los BiLSTM tienen problemas para contexto bidireccional, y cómo BERT usa masked language modeling con un transformer encoder.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3889,
+   "fin_s": 4218
+  },
+  {
+   "inicio": "1:10:18",
+   "tema": "Preentrenamiento de BERT: NSP, entrada y tamaños",
+   "detalle": "Se describen el objetivo de next sentence prediction, la suma de embeddings de token, posición y segmento, y las configuraciones Base y Large entrenadas en TPUs.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4218,
+   "fin_s": 4441
+  },
+  {
+   "inicio": "1:14:01",
+   "tema": "Fine-tuning de BERT por tarea",
+   "detalle": "Se explica cómo se reemplaza la cabeza de preentrenamiento por una capa de predicción específica, por ejemplo para predecir el span en SQuAD o las etiquetas de NER.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4441,
+   "fin_s": 4533
+  },
+  {
+   "inicio": "1:15:33",
+   "tema": "Benchmarks GLUE, NER y SQuAD",
+   "detalle": "Se comparan ELMo, GPT y BERT en GLUE, NER y SQuAD, mostrando que BERT supera al estado del arte y que el modelo grande mejora sobre el base.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4533,
+   "fin_s": 4756
+  },
+  {
+   "inicio": "1:19:16",
+   "tema": "BERT y la analogía con visión y ResNets",
+   "detalle": "Se plantea que NLP adopta el mismo paradigma que visión, con redes profundas preentrenadas que se ajustan a cada tarea, y se anticipa la clase de transformers del jueves.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4756,
+   "fin_s": 4819
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

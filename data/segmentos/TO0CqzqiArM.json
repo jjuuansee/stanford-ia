@@ -1,0 +1,153 @@
+{
+ "resumen": "Yann Dubois explica por qué y cómo medir el rendimiento de modelos de lenguaje en cada etapa del desarrollo, desde las tareas cerradas clásicas hasta la evaluación de LLMs. Repasa métricas de overlap y basadas en embeddings, la evaluación humana y con LLMs como jueces (Chatbot Arena, AlpacaEval), y cierra con los problemas actuales: inconsistencias de formato, contaminación de datos, monocultura en inglés y sesgos.",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Accuracy, precision, recall y F1",
+  "Spurious correlations en benchmarks",
+  "BLEU y ROUGE",
+  "BERTScore y BLEURT",
+  "Evaluación humana y acuerdo entre anotadores",
+  "LLM-as-judge (GPT-4 como evaluador)",
+  "Chatbot Arena y ranking Elo",
+  "AlpacaEval y sesgo de longitud",
+  "Perplexity como métrica de pretraining",
+  "Contaminación de test sets",
+  "MMLU y sus implementaciones inconsistentes",
+  "Reproducibilidad de benchmarks"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué medir performance y rol de los benchmarks académicos",
+   "detalle": "Distingue las necesidades de evaluación según la etapa (entrenamiento, desarrollo, selección y deploy) y explica por qué los benchmarks académicos buscan reproducibilidad, con MMLU como ejemplo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 474
+  },
+  {
+   "inicio": "07:54",
+   "tema": "Tareas close-ended, SuperGLUE y métricas de clasificación",
+   "detalle": "Repasa tareas con respuesta acotada (sentiment, NLI, POS, NER, coreference, QA), el benchmark SuperGLUE y por qué accuracy engaña con clases desbalanceadas como en spam.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 474,
+   "fin_s": 946
+  },
+  {
+   "inicio": "15:46",
+   "tema": "Spurious correlations y origen de las etiquetas",
+   "detalle": "Muestra con SNLI que los modelos aciertan mirando solo la hipótesis, porque los humanos solían usar negaciones al escribirla, lo que infla el rendimiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 946,
+   "fin_s": 1072
+  },
+  {
+   "inicio": "17:52",
+   "tema": "Tareas open-ended: summarization, traducción e instruction-following",
+   "detalle": "Presenta tareas sin respuesta única y con distintos niveles de calidad, y el instruction-following como tarea general que engloba a todas las demás.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1072,
+   "fin_s": 1225
+  },
+  {
+   "inicio": "20:25",
+   "tema": "Métricas de overlap léxico: BLEU y ROUGE",
+   "detalle": "Explica cómo comparan n-gramas entre la generación y la referencia, con BLEU enfocado en precisión y ROUGE en recall, y sus fallas semánticas con ejemplos como 'Yup' o 'Heck no'.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1225,
+   "fin_s": 1513
+  },
+  {
+   "inicio": "25:13",
+   "tema": "Métricas con embeddings: BERTScore y BLEURT",
+   "detalle": "Muestra cómo usar embeddings y BERT para comparar semánticamente generaciones y referencias, y cómo BLEURT hace fine-tuning de BERT para predecir juicios humanos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1513,
+   "fin_s": 1773
+  },
+  {
+   "inicio": "29:33",
+   "tema": "Referencias pobres y evaluación reference-free con GPT-4",
+   "detalle": "Señala que las métricas correlacionan mal con humanos por referencias de baja calidad y presenta la evaluación sin referencia usando GPT-4, con benchmarks como AlpacaEval y MT-Bench.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1773,
+   "fin_s": 1993
+  },
+  {
+   "inicio": "33:13",
+   "tema": "Evaluación humana: problemas de costo y acuerdo",
+   "detalle": "Describe por qué los humanos son el estándar pero son lentos, caros y tienen bajo acuerdo entre anotadores, además de problemas de reproducibilidad, incentivos desalineados y selección de anotadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1993,
+   "fin_s": 2621
+  },
+  {
+   "inicio": "43:41",
+   "tema": "Chatbot Arena y LLMs como jueces",
+   "detalle": "Presenta el ranking por Elo de Chatbot Arena y cómo GPT-4 como evaluador es mucho más barato y tiene mayor acuerdo con los humanos por su baja varianza, pero con sesgos de longitud, listas y posición.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2621,
+   "fin_s": 3030
+  },
+  {
+   "inicio": "50:30",
+   "tema": "AlpacaEval: funcionamiento, correlación y reponderación",
+   "detalle": "Explica cómo AlpacaEval calcula un win rate con GPT-4, reponderando por longitud para corregir el sesgo hacia respuestas largas, y muestra que el self-bias existe pero es menor de lo esperado.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3030,
+   "fin_s": 3287
+  },
+  {
+   "inicio": "54:47",
+   "tema": "Benchmarks actuales de LLMs, agentes y perplexity",
+   "detalle": "Repasa HELM, Open LLM Leaderboard, MMLU y coding con tests, la evaluación de agentes en sandboxes y la alta correlación de la perplexity con el rendimiento downstream.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3287,
+   "fin_s": 3832
+  },
+  {
+   "inicio": "63:52",
+   "tema": "Inconsistencia de formato y tres implementaciones de MMLU",
+   "detalle": "Muestra que cambiar símbolos, prompts o el método de decodificación altera los rankings, y que tres implementaciones de MMLU daban resultados muy distintos (63.6 frente a 48.8).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3832,
+   "fin_s": 4026
+  },
+  {
+   "inicio": "67:06",
+   "tema": "Contaminación y overfitting en test sets",
+   "detalle": "Explica cómo los resultados en Codeforces y GSM8K sugieren contaminación del pretraining, y propone test sets privados y dinámicos, además de detectar contaminación por probabilidades o por el orden de los ejemplos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4026,
+   "fin_s": 4281
+  },
+  {
+   "inicio": "71:21",
+   "tema": "Monocultura en inglés y métricas que promedian todo",
+   "detalle": "Señala que la mayoría de los papers de ACL solo evalúan en inglés y con accuracy, y que promediar ejemplos ignora su peso real, la eficiencia y los sesgos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4281,
+   "fin_s": 4532
+  },
+  {
+   "inicio": "75:32",
+   "tema": "Sesgos de evaluadores LLM e incentivos académicos",
+   "detalle": "Analiza qué opiniones reflejan los LLMs tras el fine-tuning y por qué los incentivos académicos y los revisores mantienen métricas como BLEU aunque se sepa que son malas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4532,
+   "fin_s": 4719
+  },
+  {
+   "inicio": "78:39",
+   "tema": "Conclusiones y preguntas sobre sesgos y rúbricas",
+   "detalle": "Resume los tipos de evaluación y sus desafíos, recomienda revisar los outputs a mano y discute cómo usar rúbricas detalladas con LLMs como evaluadores para reducir sesgos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4719,
+   "fin_s": 5064
+  }
+ ],
+ "modelo": "haiku"
+}

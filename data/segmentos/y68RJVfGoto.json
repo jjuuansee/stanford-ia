@@ -1,0 +1,226 @@
+{
+ "resumen": "Clase de CS224N sobre cómo agregar conocimiento factual a los modelos de lenguaje. Repasa qué hechos ya codifican modelos como BERT y T5 y los motivos para querer un conocimiento más confiable. Presenta tres familias de técnicas (entity embeddings, memoria externa y modificación de los datos de entrenamiento) y cierra con cómo evaluar ese conocimiento mediante probes y tareas downstream.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "RAG y recuperación de información",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Knowledge graph triples (sujeto, relación, objeto)",
+  "Entity embeddings",
+  "Entity linking",
+  "Fusion layer",
+  "ERNIE y tarea DEA",
+  "KnowBERT",
+  "KGLM y grafo de conocimiento local",
+  "kNN-LM y datastore",
+  "WKLM y entity replacement loss",
+  "Salient span masking",
+  "Probes tipo LAMA",
+  "Sensibilidad al prompt"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y logística del curso",
+   "detalle": "Recordatorios sobre milestones, cambio de grading, fecha de withdrawal y entrega de los proyectos finales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Motivación desde assignment 5 y T5",
+   "detalle": "Se recuerda que el pretraining ayuda a predecir lugares de nacimiento y que T5 responde preguntas en dominio cerrado, y se presenta el plan de la clase.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 36,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Repaso de modelos de lenguaje estándar y enmascarados",
+   "detalle": "Se explica la predicción del siguiente token y de tokens enmascarados, y por qué se entrenan sobre texto sin anotar.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 161,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Hechos que ya codifican los modelos de lenguaje",
+   "detalle": "Se muestran predicciones de BERT-Large con aciertos y errores, y se analizan causas como falta de datos, hechos raros y sensibilidad a la redacción.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 256,
+   "fin_s": 381
+  },
+  {
+   "inicio": "06:21",
+   "tema": "Motivación y grafos de conocimiento con triples",
+   "detalle": "Se motiva el conocimiento para tareas como relation extraction, se define un grafo de conocimiento con triples y se compara Wikidata con consultar un LM en lenguaje natural.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 381,
+   "fin_s": 600
+  },
+  {
+   "inicio": "10:00",
+   "tema": "Ventajas y desafíos de usar LMs como knowledge base",
+   "detalle": "Se comparan con las knowledge bases tradicionales en flexibilidad, interpretabilidad, confianza y facilidad para modificar hechos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 600,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Pausa y panorama de las tres familias de técnicas",
+   "detalle": "Se responden preguntas y se presentan las tres clases de técnicas que se verán: entity embeddings, memoria externa y modificación de datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 761,
+   "fin_s": 793
+  },
+  {
+   "inicio": "13:13",
+   "tema": "Entity embeddings y entity linking",
+   "detalle": "Se define un entity embedding como un vector por entidad y se explica entity linking con el ejemplo de Washington.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 793,
+   "fin_s": 1074
+  },
+  {
+   "inicio": "17:54",
+   "tema": "Entrenamiento de entity embeddings y fusion layer",
+   "detalle": "Se mencionan TransE, Wikipedia2Vec y BLINK, y se explica el fusion layer que combina embeddings de palabras y de entidades.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1074,
+   "fin_s": 1263
+  },
+  {
+   "inicio": "21:03",
+   "tema": "ERNIE: arquitectura con text y knowledge encoder",
+   "detalle": "Se describe ERNIE con un encoder de texto sobre BERT, un knowledge encoder con atención sobre tokens y entidades, y fusion layers apilados.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1263,
+   "fin_s": 1449
+  },
+  {
+   "inicio": "24:09",
+   "tema": "ERNIE: tarea DEA y ablaciones",
+   "detalle": "Se explica el denoising entity autoencoder como tarea de pretraining y los resultados de ablación que muestran su importancia.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1449,
+   "fin_s": 1540
+  },
+  {
+   "inicio": "25:40",
+   "tema": "Limitaciones de ERNIE y preguntas sobre el fusion layer",
+   "detalle": "Se discuten la necesidad de entity linking anotado y el pretraining extra, y por qué el fusion layer funciona mejor que concatenar embeddings.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1540,
+   "fin_s": 1736
+  },
+  {
+   "inicio": "28:56",
+   "tema": "KnowBERT: entity linker integrado al modelo",
+   "detalle": "KnowBERT entrena un entity linker dentro del modelo con su propia loss, evitando anotaciones externas, y supera a ERNIE en tareas downstream.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1736,
+   "fin_s": 1892
+  },
+  {
+   "inicio": "31:32",
+   "tema": "Memoria externa: motivación y ventajas",
+   "detalle": "Se justifica usar un key-value store independiente de los parámetros para actualizar hechos sin reentrenar y ganar interpretabilidad.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1892,
+   "fin_s": 2049
+  },
+  {
+   "inicio": "34:09",
+   "tema": "KGLM: grafo local y tres casos de predicción",
+   "detalle": "KGLM usa un LSTM que decide si el próximo token es una entidad relacionada, una entidad nueva o no es entidad, apoyándose en embeddings de entidades y relaciones.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2049,
+   "fin_s": 2554
+  },
+  {
+   "inicio": "42:34",
+   "tema": "KGLM: resultados, actualización de hechos y preguntas",
+   "detalle": "Se muestran mejoras sobre GPT-2 en completado de hechos, cómo cambiar el grafo modifica las predicciones y se responden dudas sobre el grafo local.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2554,
+   "fin_s": 2836
+  },
+  {
+   "inicio": "47:16",
+   "tema": "kNN-LM: datastore de representaciones de contexto",
+   "detalle": "Se explica cómo recuperar los vecinos más cercanos del contexto y combinar su distribución con la del LM, con buena adaptación a nuevos dominios.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2836,
+   "fin_s": 3149
+  },
+  {
+   "inicio": "52:29",
+   "tema": "WKLM: entity replacement loss",
+   "detalle": "Se reemplazan entidades por otras del mismo tipo y el modelo aprende a detectar menciones falsas, combinado con la masked LM loss.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3149,
+   "fin_s": 3402
+  },
+  {
+   "inicio": "56:42",
+   "tema": "Masking a nivel entidad y salient span masking",
+   "detalle": "Se comparan ERNIE en chino, REALM y T5 con enmascarado de frases y entidades, que mejora el conocimiento codificado en el modelo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3402,
+   "fin_s": 3684
+  },
+  {
+   "inicio": "1:01:24",
+   "tema": "Recap de técnicas y trade-offs",
+   "detalle": "Se resumen las tres familias de técnicas con sus costos y ventajas, y se abre la pausa antes de la sección de evaluación.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3684,
+   "fin_s": 3745
+  },
+  {
+   "inicio": "1:02:25",
+   "tema": "Probes sin fine-tuning: LAMA y precision at k",
+   "detalle": "Se presenta LAMA como evaluación con closed statements sobre modelos preentrenados, comparándolos con baselines supervisados y DrQA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3745,
+   "fin_s": 4000
+  },
+  {
+   "inicio": "1:06:40",
+   "tema": "Limitaciones de LAMA: atajos y sensibilidad al prompt",
+   "detalle": "Se muestra que el modelo puede acertar por co-ocurrencias o formas superficiales, y que pequeños cambios de redacción alteran el resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4000,
+   "fin_s": 4096
+  },
+  {
+   "inicio": "1:08:16",
+   "tema": "LAMA-UHN, mining de prompts y ensembles",
+   "detalle": "Se filtran ejemplos resolubles por atajos y se mejoran los resultados buscando prompts parafraseados y promediando varios prompts.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4096,
+   "fin_s": 4344
+  },
+  {
+   "inicio": "1:12:24",
+   "tema": "Evaluación downstream: relation extraction y entity typing",
+   "detalle": "Se comparan modelos con conocimiento incorporado en TACRED y Open Entity, con ganancias de F1 frente a BERT.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4344,
+   "fin_s": 4534
+  },
+  {
+   "inicio": "1:15:34",
+   "tema": "Recap de evaluación y direcciones futuras",
+   "detalle": "Se resumen probes y tareas downstream, y se mencionan retrieval-augmented LMs, edición de conocimiento y nuevos benchmarks.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4534,
+   "fin_s": 4645
+  }
+ ],
+ "modelo": "haiku"
+}

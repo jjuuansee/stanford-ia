@@ -1,0 +1,204 @@
+{
+ "resumen": "La clase continúa con Naive Bayes: se explica por qué el modelo falla con palabras nunca vistas y cómo lo resuelve el Laplace smoothing, además de presentar el Multinomial Event Model para texto. Luego se dan consejos prácticos para proyectos de machine learning y se introduce el Support Vector Machine, con la noción de margen funcional y geométrico y el problema de optimización del clasificador de margen óptimo.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "NLP y embeddings",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Naive Bayes",
+  "Laplace smoothing",
+  "Estimador de máxima verosimilitud",
+  "Multinomial Event Model",
+  "Discretización de variables continuas",
+  "Enfoque quick and dirty",
+  "Error analysis",
+  "Support Vector Machine (SVM)",
+  "Margen funcional",
+  "Margen geométrico",
+  "Clasificador de margen óptimo",
+  "Optimización convexa",
+  "Kernels",
+  "Word embeddings"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda y repaso del modelo de Naive Bayes",
+   "detalle": "Se presenta el plan de la clase y se repasa Naive Bayes como modelo generativo sobre vectores de palabras binarias, con sus parámetros phi.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 282
+  },
+  {
+   "inicio": "04:42",
+   "tema": "Problema de probabilidad cero en palabras nuevas",
+   "detalle": "Se muestra cómo una palabra nunca vista en spam, como NIPS, hace que la probabilidad estimada sea cero y rompa la clasificación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 282,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "Laplace smoothing con el ejemplo del fútbol",
+   "detalle": "Se motiva el suavizado de Laplace con el récord de derrotas del equipo de Stanford y se explica la idea de sumar 1 al numerador y k al denominador.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 566,
+   "fin_s": 924
+  },
+  {
+   "inicio": "15:24",
+   "tema": "Laplace smoothing aplicado a Naive Bayes",
+   "detalle": "Se aplica el suavizado a los parámetros del modelo y se comenta que el algoritmo es simple, eficiente y útil aunque no sea el mejor clasificador de spam.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 924,
+   "fin_s": 1055
+  },
+  {
+   "inicio": "17:35",
+   "tema": "Features multinomiales y discretización de variables",
+   "detalle": "Se explica cómo convertir una variable continua, como el tamaño de una casa, en buckets discretos para aplicar Naive Bayes con distribuciones multinomiales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1055,
+   "fin_s": 1213
+  },
+  {
+   "inicio": "20:13",
+   "tema": "Representación de texto y Multinomial Event Model",
+   "detalle": "Se propone representar cada email como una lista de posiciones de palabras de longitud variable, lo que lleva al Multinomial Event Model.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1213,
+   "fin_s": 1512
+  },
+  {
+   "inicio": "25:12",
+   "tema": "Parámetros y estimación del Multinomial Event Model",
+   "detalle": "Se definen los parámetros por posición y palabra, se asume independencia respecto de la posición y se derivan los estimadores con conteos y Laplace.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1512,
+   "fin_s": 2137
+  },
+  {
+   "inicio": "35:37",
+   "tema": "Cuándo conviene usar Naive Bayes",
+   "detalle": "Se compara Naive Bayes con logistic regression: el modelo es menos preciso en general, pero es rápido, no iterativo y fácil de implementar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2137,
+   "fin_s": 2168
+  },
+  {
+   "inicio": "36:08",
+   "tema": "Consejo: arrancar con un modelo simple y iterar",
+   "detalle": "Se recomienda implementar una solución rápida y simple para una aplicación práctica y luego iterar, en vez de diseñar un algoritmo complejo desde el inicio.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2168,
+   "fin_s": 2364
+  },
+  {
+   "inicio": "39:24",
+   "tema": "Priorizar mejoras con análisis de errores en anti-spam",
+   "detalle": "Con el ejemplo de palabras mal escritas a propósito y spoofing de headers, se explica que hay que mirar qué errores comete el modelo antes de invertir meses en una mejora.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2364,
+   "fin_s": 2646
+  },
+  {
+   "inicio": "44:06",
+   "tema": "Limitaciones de Naive Bayes y word embeddings",
+   "detalle": "Se responde una pregunta señalando que Naive Bayes trata cada palabra como independiente, y se mencionan los word embeddings como forma de capturar similitud entre palabras.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2646,
+   "fin_s": 2782
+  },
+  {
+   "inicio": "46:22",
+   "tema": "Motivación del SVM: fronteras de decisión no lineales",
+   "detalle": "Se plantea un problema con datos no lineales y se muestra que logistic regression con features polinómicas puede modelar la frontera, aunque elegir esas features es engorroso.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2782,
+   "fin_s": 2943
+  },
+  {
+   "inicio": "49:03",
+   "tema": "SVM como herramienta turn-key frente a redes neuronales",
+   "detalle": "Se destaca que el SVM tiene pocos parámetros que ajustar y software maduro, aunque en muchos problemas las redes neuronales rinden mejor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2943,
+   "fin_s": 3008
+  },
+  {
+   "inicio": "50:08",
+   "tema": "Hoja de ruta: margen óptimo, kernels y caso no separable",
+   "detalle": "Se presenta el plan de la parte de SVM: primero el caso linealmente separable, después kernels para espacios de dimensión muy alta y finalmente el caso no separable.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3008,
+   "fin_s": 3173
+  },
+  {
+   "inicio": "52:53",
+   "tema": "Machine learning más allá de las redes neuronales",
+   "detalle": "Se critica la atención mediática centrada en deep learning y se mencionan otras técnicas usadas en la industria, como factor analysis en manufactura.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3173,
+   "fin_s": 3272
+  },
+  {
+   "inicio": "54:32",
+   "tema": "Margen funcional y notación con etiquetas -1 y +1",
+   "detalle": "Se justifica la conveniencia de usar etiquetas -1 y +1 y de separar w y b, y se define el margen funcional de un ejemplo como y(w·x+b).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3272,
+   "fin_s": 3498
+  },
+  {
+   "inicio": "58:18",
+   "tema": "Intuición del margen geométrico",
+   "detalle": "Se compara una frontera que pasa cerca de los ejemplos con otra que los separa con más distancia, y se introduce el margen geométrico como la separación física.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3498,
+   "fin_s": 3620
+  },
+  {
+   "inicio": "1:00:20",
+   "tema": "Definición formal de margen funcional y escalado de parámetros",
+   "detalle": "Se define el margen funcional por ejemplo y del conjunto como el peor caso, y se muestra que escalar w y b no cambia la clasificación pero sí el margen, por lo que hay que normalizar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3620,
+   "fin_s": 4284
+  },
+  {
+   "inicio": "1:11:24",
+   "tema": "Margen geométrico como distancia euclidiana",
+   "detalle": "Se define el margen geométrico de un ejemplo como la distancia euclidiana al hiperplano, igual a su margen funcional dividido por la norma de w.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4284,
+   "fin_s": 4585
+  },
+  {
+   "inicio": "1:16:25",
+   "tema": "Margen geométrico del conjunto y objetivo del margen óptimo",
+   "detalle": "Se define el margen geométrico del conjunto como el peor caso y se plantea que el clasificador de margen óptimo busca maximizarlo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4585,
+   "fin_s": 4690
+  },
+  {
+   "inicio": "1:18:10",
+   "tema": "Formulación convexa: minimizar la norma de w",
+   "detalle": "Se plantea el problema de maximizar el margen con restricciones y se reformula como minimizar la norma de w, que es un problema convexo resoluble con paquetes numéricos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4690,
+   "fin_s": 4816
+  },
+  {
+   "inicio": "1:20:16",
+   "tema": "Cierre y próximos pasos: kernels y caso no separable",
+   "detalle": "Se resume que el margen óptimo es un SVM básico para datos separables y que al sumarle kernels se obtiene el SVM completo, anunciando la continuación para la clase siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4816,
+   "fin_s": 4857
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

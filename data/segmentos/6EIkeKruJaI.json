@@ -1,0 +1,201 @@
+{
+ "resumen": "Michael Bernstein (Stanford) presenta cómo usar agentes de IA generativa, basados en LLMs, para simular el comportamiento humano y anticipar reacciones antes de tomar decisiones. Explica la arquitectura de los agentes (memoria, reflexión y planificación), muestra un método para medir su precisión con entrevistas de dos horas y test-retest, y discute riesgos, aplicaciones y límites. Cierra con preguntas del público y la promoción de un curso online.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "Agentes generativos",
+  "Simulación de comportamiento humano",
+  "Memory stream",
+  "RAG (retrieval augmented generation)",
+  "Reflexión y planificación",
+  "Personas y agentes demográficos",
+  "Entrevistas como digital twin",
+  "Replicación normalizada (test-retest)",
+  "Agent bank",
+  "Escalera de riesgo de la simulación",
+  "Agent-based models",
+  "Simulación Monte Carlo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y del webinar",
+   "detalle": "Se presenta a Michael Bernstein, su trayectoria en human-computer interaction y se dan indicaciones logísticas para la sesión.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "Decisiones con información incompleta y el what if machine",
+   "detalle": "Se plantea que las decisiones se toman con información incompleta sobre cómo reaccionarán las personas, y se propone una máquina de what if para anticipar resultados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 103,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Antecedentes: modelos basados en agentes y simulación",
+   "detalle": "Se repasan los agent-based models de Schelling, su uso en políticas públicas y videojuegos como Los Sims, y sus limitaciones de rigidez.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 292,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Limitaciones de modelos rígidos y LLMs como base",
+   "detalle": "Se critican los modelos con pocos parámetros y los scripts fijos, y se propone usar LLMs entrenados con comportamiento humano para simular personas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 510,
+   "fin_s": 603
+  },
+  {
+   "inicio": "10:03",
+   "tema": "Smallville: 25 agentes generativos",
+   "detalle": "Se presenta el pueblo simulado Smallville, con 25 agentes autónomos que representan personas distintas y que cotidianamente interactúan.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 603,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Creación de personas y conexión con el entorno",
+   "detalle": "Se explica cómo se describe a cada agente con una persona, se le informa sobre otros agentes y se traducen sus acciones en lenguaje a movimientos en el entorno.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 734,
+   "fin_s": 988
+  },
+  {
+   "inicio": "16:28",
+   "tema": "Intervenciones y difusión de un rumor: la fiesta de San Valentín",
+   "detalle": "Se muestra cómo una intención sembrada en un agente se propaga como rumor, con asistencia parcial a la fiesta y variaciones según intervenciones externas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 988,
+   "fin_s": 1267
+  },
+  {
+   "inicio": "21:07",
+   "tema": "Memoria del agente y recuperación con RAG",
+   "detalle": "Se describe el memory stream y cómo se recuperan memorias por recencia, importancia y relevancia para incluirlas en el contexto del LLM.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1267,
+   "fin_s": 1421
+  },
+  {
+   "inicio": "23:41",
+   "tema": "Reflexión y planificación de los agentes",
+   "detalle": "Se explica cómo los agentes generan reflexiones de alto nivel a partir de sus memorias y planifican su día en distintos niveles de detalle, con replanificación ante observaciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1421,
+   "fin_s": 1577
+  },
+  {
+   "inicio": "26:17",
+   "tema": "Cómo medir la precisión de la simulación",
+   "detalle": "Se propone comparar las respuestas de agentes con las de las personas reales y normalizar el resultado con la consistencia test-retest de las propias personas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1577,
+   "fin_s": 1701
+  },
+  {
+   "inicio": "28:21",
+   "tema": "Agentes demográficos, persona y estereotipos",
+   "detalle": "Se comparan agentes definidos por variables demográficas o por narrativas, y se muestran los sesgos y estereotipos que producen.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1701,
+   "fin_s": 1824
+  },
+  {
+   "inicio": "30:24",
+   "tema": "Entrevistas de dos horas y resultados de replicación",
+   "detalle": "Se describe un estudio con mil personas entrevistadas y sus agentes gemelos, con resultados de precisión cercanos al 85% del test-retest y diferencias por grupo político, de género y raza.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1824,
+   "fin_s": 2227
+  },
+  {
+   "inicio": "37:07",
+   "tema": "Cómo armar un agent bank y qué datos usar",
+   "detalle": "Se discute qué población incluir en el banco de agentes y por qué conviene usar entrevistas ricas y relevantes al tema, en lugar de pocas variables demográficas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2227,
+   "fin_s": 2351
+  },
+  {
+   "inicio": "39:11",
+   "tema": "Riesgos: errores de replicación y escalera de confianza",
+   "detalle": "Se muestra un caso de error con datos de Pew sobre fees de jubilación y se propone una escalera de riesgo que va de la posibilidad a las simulaciones multiagente.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2351,
+   "fin_s": 2661
+  },
+  {
+   "inicio": "44:21",
+   "tema": "Aplicaciones: look before you launch y entrenamiento de negociación",
+   "detalle": "Se describen casos de uso para anticipar fallas en plataformas en línea y simulaciones para practicar conflictos y negociaciones, con reducción de estrategias antisociales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2661,
+   "fin_s": 2819
+  },
+  {
+   "inicio": "46:59",
+   "tema": "Aplicaciones comerciales y la spin-out Simile",
+   "detalle": "Se mencionan usos en market research y la empresa derivada de la investigación, aclarando que no se trata de promocionar productos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2819,
+   "fin_s": 2913
+  },
+  {
+   "inicio": "48:33",
+   "tema": "Q&A: atención al cliente y personajes artificiales",
+   "detalle": "Se responde sobre el uso de chatbots en atención al cliente, con el caso de una aerolínea canadiense, y sobre la creciente interacción con personajes artificiales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2913,
+   "fin_s": 3130
+  },
+  {
+   "inicio": "52:10",
+   "tema": "Q&A: sistemas complejos e impredictibilidad",
+   "detalle": "Se discute si los agentes mimetizan o interpretan el comportamiento humano, y por qué los resultados sociales son impredecibles, lo que obliga a usar Monte Carlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3130,
+   "fin_s": 3318
+  },
+  {
+   "inicio": "55:18",
+   "tema": "Q&A: priorizar riesgos y generar confianza",
+   "detalle": "Se propone priorizar las preguntas what if más críticas, reducir incertidumbre de forma iterativa y usar modelos de razonamiento para identificar riesgos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3318,
+   "fin_s": 3413
+  },
+  {
+   "inicio": "56:53",
+   "tema": "Q&A: sesgos del LLM y modelos especializados",
+   "detalle": "Se analiza cómo los sesgos y la alineación de los LLM afectan la simulación en el tiempo y por qué harán falta modelos ajustados específicamente para reflejar personas.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3413,
+   "fin_s": 3538
+  },
+  {
+   "inicio": "58:58",
+   "tema": "Q&A: what if machine frente al análisis de escenarios",
+   "detalle": "Se aclara que la máquina de what if es una herramienta que acelera y mejora el análisis de escenarios, que es un proceso estructurado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3538,
+   "fin_s": 3571
+  },
+  {
+   "inicio": "59:31",
+   "tema": "Cierre y promoción del curso online",
+   "detalle": "Se cierra el webinar con un resumen general y se presenta un curso online sobre UX/UI para productos de IA, con invitación a contactar al equipo académico.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3571,
+   "fin_s": 3630
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,91 @@
+{
+ "resumen": "La clase introduce las limitaciones de las Graph Neural Networks (GNNs) de message passing, usando un experimento mental de un GNN perfecto que embebe cada nodo según su vecindario de k saltos. Muestra que, incluso así, las GNNs fallan en tareas que dependen de la posición del nodo en el grafo y están acotadas por el test de Weisfeiler-Lehman. Por último, evalúa como solución ingenua el one-hot encoding de IDs y explica por qué no escala ni generaliza.",
+ "temas": [
+  "Grafos y GNNs",
+  "Teoría del aprendizaje",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "message passing",
+  "vecindario de k saltos",
+  "computation graph",
+  "GNN inyectivo / perfecto",
+  "test de Weisfeiler-Lehman",
+  "expresividad de GNNs",
+  "tareas position-aware",
+  "puntos de referencia (anchors)",
+  "Identity-aware GNN",
+  "position-aware GNN",
+  "one-hot encoding de IDs",
+  "inductividad",
+  "ataques adversariales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y temas de la clase",
+   "detalle": "Se presentan los ejes de la clase: limitaciones de las GNNs, mejora de su expresividad y robustez frente a ataques adversariales.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Experimento mental: qué haría un GNN perfecto",
+   "detalle": "Se define que un GNN de k capas embebe un nodo según su vecindario de k saltos, y que el GNN ideal sería una función inyectiva de ese vecindario al embedding.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 37,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tira": "",
+   "tema": "Observaciones sobre embeddings de nodos con igual vecindario",
+   "detalle": "Se discute que nodos con vecindarios idénticos deberían tener el mismo embedding y nodos con vecindarios distintos, embeddings distintos, aclarando que estas premisas no siempre se cumplen.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 102,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Limitación en tareas que dependen de la posición",
+   "detalle": "Se muestra que, en una grilla, nodos en extremos opuestos tienen el mismo vecindario y un GNN los embebe igual, aunque una tarea position-aware requiera distinguirlos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 164,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Límite de expresividad: cota del test de Weisfeiler-Lehman",
+   "detalle": "Se explica que el message passing con features no discriminativos no puede superar el test WL, y se ejemplifica con nodos en un ciclo de 3 y otro de 4 que tienen computation graphs idénticos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 258,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Plan: position-aware GNNs e Identity-aware GNNs",
+   "detalle": "Se anticipa que se resolverán ambos problemas con position-aware GNNs usando puntos de referencia y con Identity-aware GNNs más expresivas que WL, y que al final se verán ataques adversariales.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 323,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Criterio de fallo y ejemplo de nodos con etiquetas distintas",
+   "detalle": "Se propone considerar fallido a un modelo que asigna el mismo embedding a objetos con etiquetas distintas, y se muestra que v1 y v2 no pueden distinguirse aunque tengan labels A y B.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 387,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "One-hot encoding de IDs: idea y problemas",
+   "detalle": "Se propone asignar un one-hot a cada nodo para diferenciar los computation graphs, pero se señala que no escala con el número de nodos y que no es inductivo, por lo que no generaliza a nodos ni grafos nuevos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 512,
+   "fin_s": 670
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

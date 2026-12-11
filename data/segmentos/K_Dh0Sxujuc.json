@@ -1,0 +1,217 @@
+{
+ "resumen": "Clase introductoria de NLU que recorre cómo cambió el campo desde 2012 hasta hoy, con ejemplos de la evolución de los modelos de lenguaje y de los benchmarks que se saturan. Luego explica el paso del preentrenamiento y el prompting al enfoque de retrieval-augmented in-context learning, y presenta la organización del curso.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información"
+ ],
+ "conceptos": [
+  "in-context learning",
+  "few-shot prompting",
+  "self-supervision",
+  "pretraining y transfer",
+  "transformer",
+  "benchmarks saturados",
+  "RLHF",
+  "chain-of-thought",
+  "retrieval-augmented generation",
+  "alucinaciones y procedencia",
+  "modelos congelados (frozen components)",
+  "Demonstrate-Search-Predict"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Contexto del campo: de 2012 a 2022",
+   "detalle": "El profesor reflexiona sobre el entusiasmo por NLU en 2012 y 2022 y sobre cómo los límites del campo siguen vigentes pese al progreso.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Capacidades sorprendentes de modelos recientes",
+   "detalle": "Se mencionan DALL-E, la generación de código y la transformación de la búsqueda web por tecnologías de NLU.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 193,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Pregunta sobre negación a lo largo de la historia",
+   "detalle": "Se compara cómo Chat-80, Wolfram Alpha y la serie GPT (Ada, Babbage, Curie, Davinci) responden a 'which US states border no US states'.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 256,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Test de Levesque y Winograd con preguntas de sentido común",
+   "detalle": "Se muestran preguntas poco probables como si un cocodrilo podría correr una steeplechase, y las respuestas contradictorias de Davinci-2 y Davinci-3.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 506,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Benchmarks que se saturan cada vez más rápido",
+   "detalle": "Se analiza cómo MNIST, Switchboard, ImageNet, SQuAD, GLUE y SuperGLUE superaron el rendimiento humano en cada vez menos tiempo, junto con las emergent abilities.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 663,
+   "fin_s": 888
+  },
+  {
+   "inicio": "14:48",
+   "tema": "Respuestas plausibles pero no verificables",
+   "detalle": "Se discute la respuesta de Bard sobre la regla 3.06 de MLB y por qué los links y citas generados pueden ser fabricados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 888,
+   "fin_s": 981
+  },
+  {
+   "inicio": "16:21",
+   "tema": "Historia de paradigmas en NLP",
+   "detalle": "Se recorren los enfoques simbólicos, estadísticos, de deep learning y de componentes preentrenados hasta los grandes modelos de lenguaje actuales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 981,
+   "fin_s": 1204
+  },
+  {
+   "inicio": "20:04",
+   "tema": "Transformer y aprendizaje por self-supervision",
+   "detalle": "Se presenta el transformer como arquitectura central para verlo en detalle más adelante y se explica el aprendizaje distribucional, donde el modelo sólo aprende de co-ocurrencias sin etiquetas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1204,
+   "fin_s": 1394
+  },
+  {
+   "inicio": "23:14",
+   "tema": "Pretraining a gran escala: Word2Vec, GloVe, ELMo, BERT y GPT",
+   "detalle": "Se describe cómo el preentrenamiento con datos no etiquetados y la publicación de parámetros cambiaron el campo, desde embeddings estáticos hasta representaciones contextuales.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1394,
+   "fin_s": 1527
+  },
+  {
+   "inicio": "25:27",
+   "tema": "Escalado de modelos y centralización del poder",
+   "detalle": "Se muestra la evolución del tamaño de los modelos y se discute la concentración de empresas capaces de entrenarlos, junto con la aparición de modelos más chicos y abiertos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1527,
+   "fin_s": 1812
+  },
+  {
+   "inicio": "30:12",
+   "tema": "Qué aprende un modelo por co-ocurrencia",
+   "detalle": "Se explica que frases como 'every day I eat breakfast, lunch and dinner' o 'the president of the US is Joe Biden' reflejan patrones de texto y no conocimiento verificado.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1812,
+   "fin_s": 1941
+  },
+  {
+   "inicio": "32:21",
+   "tema": "Verdad en los corpus e in-context learning de GPT-3",
+   "detalle": "Se plantea cómo inyectar verdad en los datos y luego se muestra que GPT-3 puede responder siguiendo ejemplos incluidos en el prompt, sin cambiar sus parámetros.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1941,
+   "fin_s": 2094
+  },
+  {
+   "inicio": "34:54",
+   "tema": "Few-shot in-context learning frente a supervisión clásica",
+   "detalle": "Se compara entrenar un clasificador dedicado para detectar nervous anticipation con simplemente darle ejemplos al modelo dentro del prompt.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2094,
+   "fin_s": 2192
+  },
+  {
+   "inicio": "36:32",
+   "tema": "RLHF y el rol del trabajo humano",
+   "detalle": "Se explica cómo anotadores escriben respuestas y rankean salidas del modelo, lo que muestra que el comportamiento de estos sistemas depende de mucha inteligencia humana.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2192,
+   "fin_s": 2316
+  },
+  {
+   "inicio": "38:36",
+   "tema": "Chain-of-thought y step-by-step prompting",
+   "detalle": "Se muestra con un ejemplo de negación en préstamos cómo un prompt más elaborado hace que el modelo razone correctamente y explique su razonamiento.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2316,
+   "fin_s": 2440
+  },
+  {
+   "inicio": "40:40",
+   "tema": "Modelos de lenguaje y ciencia cognitiva",
+   "detalle": "Se discute si los modelos pueden emular el cerebro humano y cómo podrían servir para estudiar la cognición, con sus diferencias respecto de los humanos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2440,
+   "fin_s": 2597
+  },
+  {
+   "inicio": "43:17",
+   "tema": "Modularidad, modelos cerrados e interpretabilidad",
+   "detalle": "Se analiza si la modularidad surge en los modelos, por qué los modelos cerrados limitan su estudio y cómo los modelos de 8 a 10 mil millones de parámetros permiten estudiar sus representaciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2597,
+   "fin_s": 2883
+  },
+  {
+   "inicio": "48:03",
+   "tema": "Panorama de los temas del curso",
+   "detalle": "Se presentan los temas del curso, desde transformers y sentiment multidominio hasta retrieval-augmented ICL, composicionalidad, benchmarking e introspección del modelo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2883,
+   "fin_s": 3070
+  },
+  {
+   "inicio": "51:10",
+   "tema": "Bakeoffs, proyecto final y prerrequisitos",
+   "detalle": "Se explican los bakeoffs, los quizzes, las tres etapas del proyecto final y los prerrequisitos de CS224n o CS224s.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3070,
+   "fin_s": 3302
+  },
+  {
+   "inicio": "55:02",
+   "tema": "Primer tema: transformers y pretraining",
+   "detalle": "Se adelanta el contenido sobre arquitecturas, positional encoding, distillation y diffusion objectives, junto con la primera tarea de sentiment multidominio.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3302,
+   "fin_s": 3428
+  },
+  {
+   "inicio": "57:08",
+   "tema": "Segundo tema: retrieval-augmented in-context learning",
+   "detalle": "Se contrasta el enfoque de usar LLMs para todo con un enfoque que recupera documentos de un índice antes de generar la respuesta.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3428,
+   "fin_s": 3620
+  },
+  {
+   "inicio": "1:00:20",
+   "tema": "RAG: síntesis, eficiencia, actualización y procedencia",
+   "detalle": "Se comparan ambos enfoques en síntesis, eficiencia, actualización del conocimiento, procedencia y seguridad, y se muestra la idea de usar componentes congelados que se comunican entre sí.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3620,
+   "fin_s": 4191
+  },
+  {
+   "inicio": "1:09:51",
+   "tema": "Few-shot openQA y prompt como programación",
+   "detalle": "Se muestra cómo combinar retrieval y LLM para construir prompts con demostraciones y pasajes, lo que lleva a pensar el prompting como una nueva forma de programar, como en el sistema Demonstrate-Search-Predict.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4191,
+   "fin_s": 4381
+  },
+  {
+   "inicio": "1:13:01",
+   "tema": "Cierre y próxima clase",
+   "detalle": "El profesor cierra la clase, anuncia que la próxima sesión presentará otros temas del curso y luego se dedicará a transformers.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4381,
+   "fin_s": 4432
+  }
+ ],
+ "modelo": "haiku"
+}

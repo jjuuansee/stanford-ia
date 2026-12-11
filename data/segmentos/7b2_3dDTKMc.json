@@ -1,0 +1,187 @@
+{
+ "resumen": "La clase arranca con los resultados del Bake-off 3 de relation extraction y anuncios logísticos sobre el Bake-off 4, la lit review y el protocolo del proyecto final. Después presenta la lectura de grounding en NLU: cómo el lenguaje depende del contexto físico y social, la pragmática, los modelos speaker/listener con encoder-decoder, la tarea de color reference y el enfoque RSA para razonar sobre otras mentes.",
+ "temas": [
+  "NLP y embeddings",
+  "Interacción humano-IA",
+  "Aprendizaje por refuerzo y control",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "grounding",
+  "pragmática",
+  "indexicalidad",
+  "speaker y listener",
+  "encoder-decoder",
+  "teacher forcing",
+  "color reference (corpus XKCD)",
+  "colors in context",
+  "Deal or No Deal y dialogue rollouts",
+  "Rational Speech Acts (RSA)",
+  "implicatura de Grice",
+  "Winograd schemas",
+  "SHRDLU"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Resultados del Bake-off 3 y feature engineering",
+   "detalle": "Se comparan los F1 de unos 100 sistemas de relation extraction y se concluye que combinar muchos featurizers pesa más que la arquitectura del modelo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Bake-off 4, lit review y protocolo experimental",
+   "detalle": "Se anuncia el Bake-off 4 para el miércoles, se explican las pautas de la lit review con su cantidad de papers por grupo y se introduce el experimental protocol.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 322,
+   "fin_s": 672
+  },
+  {
+   "inicio": "11:12",
+   "tema": "Motivación: grounding y el sueño del robot amigo",
+   "detalle": "Se plantea que un NLU real necesita estar anclado en entornos físicos y sociales, y se presenta la división entre speakers, listeners y chatbots.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 672,
+   "fin_s": 864
+  },
+  {
+   "inicio": "14:24",
+   "tema": "HAL 2001 y el exceso de optimismo en NLU",
+   "detalle": "Se comparan las predicciones de 2001 sobre gráficos, ajedrez y diálogo con lo que pasó realmente, y se cita a Winograd sobre el lenguaje como acción.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 864,
+   "fin_s": 1054
+  },
+  {
+   "inicio": "17:34",
+   "tema": "Analogía del boceto de Rembrandt (Levinson)",
+   "detalle": "Se usa el boceto para mostrar que la interpretación del lenguaje infiere mucha más información que la codificada explícitamente en las palabras.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1054,
+   "fin_s": 1308
+  },
+  {
+   "inicio": "21:48",
+   "tema": "Indexicalidad y deixis en pragmática",
+   "detalle": "Se analizan pronombres y expresiones como I, we, here, local o three days ago, cuya referencia depende del contexto de enunciación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1308,
+   "fin_s": 1560
+  },
+  {
+   "inicio": "26:00",
+   "tema": "Dominios cuantificacionales, modales y perspectiva",
+   "detalle": "Se muestra cómo any, everyone, must o los términos de perspectiva dependen de restricciones de dominio y del contexto para interpretarse.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1560,
+   "fin_s": 1846
+  },
+  {
+   "inicio": "30:46",
+   "tema": "SHRDLU y los Winograd schemas",
+   "detalle": "Se describe el sistema SHRDLU con su mundo de bloques y los schemas que exigen razonamiento físico y social, donde los modelos de deep learning rinden cerca del azar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1846,
+   "fin_s": 2071
+  },
+  {
+   "inicio": "34:31",
+   "tema": "Psicolingüística, grounding y preguntas sobre datos visuales",
+   "detalle": "Se sostiene que los niños aprenden lenguaje usando claves sociales y físicas, se discute si conviene agregar imágenes a los datasets y se propone usar knowledge graphs.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2071,
+   "fin_s": 2384
+  },
+  {
+   "inicio": "39:44",
+   "tema": "Speakers en color reference con el corpus XKCD",
+   "detalle": "Se presenta el dataset de Munroe con millones de descripciones de parches de color y el modelo speaker básico, que codifica el color y genera la descripción palabra por palabra.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2384,
+   "fin_s": 2477
+  },
+  {
+   "inicio": "41:17",
+   "tema": "Encoder-decoder, teacher forcing y generación",
+   "detalle": "Se explica cómo el decoder predice distribuciones sobre el vocabulario, cómo se calcula el error con teacher forcing y cómo se genera la descripción en inferencia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2477,
+   "fin_s": 2883
+  },
+  {
+   "inicio": "48:03",
+   "tema": "Colors in context: referencia contrastiva y listeners",
+   "detalle": "Se muestra cómo las descripciones cambian según los competidores del contexto y se describe un listener que puntúa cada color y elige el target.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2883,
+   "fin_s": 3011
+  },
+  {
+   "inicio": "50:11",
+   "tema": "Image captioning contextual y visual question answering",
+   "detalle": "Se relaciona el trabajo de colores con el image captioning, donde conviene distinguir objetos similares, y con la VQA como respuesta fundamentada en la imagen.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3011,
+   "fin_s": 3290
+  },
+  {
+   "inicio": "54:50",
+   "tema": "Del lenguaje a escenas estructuradas y grounding en mapas",
+   "detalle": "Se revisan trabajos que mapean lenguaje a atributos de escenas 3D y a denotaciones visuales, y se conecta el enfoque con la comunicación entre agentes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3290,
+   "fin_s": 3416
+  },
+  {
+   "inicio": "56:56",
+   "tema": "Chatbots grounded y negociación Deal or No Deal",
+   "detalle": "Se critica a los chatbots que solo imitan texto y se presenta el dataset de negociación de Facebook, con sus objetivos distintos por agente y el entrenamiento por refuerzo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3416,
+   "fin_s": 3926
+  },
+  {
+   "inicio": "1:05:26",
+   "tema": "Dialogue rollouts y mitos mediáticos sobre el lenguaje de los bots",
+   "detalle": "Se explica cómo los rollouts usan la recompensa para decidir cada movimiento y se desmiente la nota periodística sobre bots que inventaron un lenguaje propio.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3926,
+   "fin_s": 4150
+  },
+  {
+   "inicio": "1:09:10",
+   "tema": "Razonamiento sobre otras mentes y RSA",
+   "detalle": "Se introduce el Rational Speech Acts Model con sus tres agentes (literal listener, pragmatic speaker y pragmatic listener) y el ejemplo de beard y glasses.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4150,
+   "fin_s": 4562
+  },
+  {
+   "inicio": "1:16:02",
+   "tema": "RSA neuronal y pragmatic image captioning",
+   "detalle": "Se propone aplicar RSA sobre modelos neuronales pre-entrenados, con muestreo para aproximar el denominador, y se muestra el trabajo de captioning pragmático a nivel de caracteres.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4562,
+   "fin_s": 4754
+  },
+  {
+   "inicio": "1:19:14",
+   "tema": "Sarcasmo, contexto social y juegos colaborativos",
+   "detalle": "Se plantea el sarcasmo como problema de contexto con el corpus SARC, y se describe un juego colaborativo donde los agentes aprenden a comunicar verdades.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4754,
+   "fin_s": 4942
+  },
+  {
+   "inicio": "1:22:22",
+   "tema": "Próximas fronteras: agentes grounded y escalabilidad",
+   "detalle": "Se anticipan la integración con dispositivos y entornos, el razonamiento sobre objetivos y las representaciones aproximadas de estado para escalar estos modelos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4942,
+   "fin_s": 4996
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

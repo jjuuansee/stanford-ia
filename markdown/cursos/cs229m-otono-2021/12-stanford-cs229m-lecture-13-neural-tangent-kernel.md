@@ -1,0 +1,30 @@
+# Stanford CS229M - Lecture 13: Neural Tangent Kernel
+
+**CS229M — Machine Learning Theory (Otoño 2021)** · Clase 12 de 20 · 1 h 29 min · [Ver en YouTube](https://www.youtube.com/watch?v=btphvvnad0A)
+
+## Resumen
+
+Clase de Stanford CS229M sobre el Neural Tangent Kernel (NTK), un enfoque que linealiza una red neuronal alrededor de su inicialización para estudiar la optimización en una región donde el problema se comporta como convexo. El profesor muestra las condiciones necesarias para que la aproximación valga, analiza el caso de la reparametrización con escalar alpha y de la overparametrization con m neuronas, y cierra con limitaciones y con cómo se analiza la optimización.
+
+**Temas:** [Teoría del aprendizaje](../../temas/teoria-del-aprendizaje.md) · [Optimización y entrenamiento](../../temas/optimizacion-y-entrenamiento.md) · [Redes neuronales y backpropagation](../../temas/redes-neuronales-y-backpropagation.md)
+
+**Conceptos:** Neural Tangent Kernel (NTK), Linealización por Taylor alrededor de la inicialización, Kernel method con feature map como gradiente, Inicialización con salida cero (f_θ0 = 0), Vecindad B(θ0) y aproximación de la función, Lazy training y reparametrización con escalar alpha, Overparametrization y escala 1/√m, Lipschitzness del gradiente y error de segundo orden, Pseudo-inversa y valor singular mínimo, Kernel límite K∞ (m tendiendo a infinito), Estocasticidad y gradient descent en full batch, Online gradient descent sobre funciones cambiantes
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:05](https://www.youtube.com/watch?v=btphvvnad0A&t=5s) | **Logística del curso: feedback, ritmo y tareas** | El profesor responde al feedback de la encuesta sobre el ritmo de las clases, la toma de notas, las dificultades de la tarea y la forma de sumar bonus points. |
+| [04:18](https://www.youtube.com/watch?v=btphvvnad0A&t=258s) | **Repaso del landscape no convexo y sus límites** | Recuerda que si todos los mínimos locales son globales se puede optimizar, y que el NTK trabaja solo en una región especial del espacio de parámetros, con la limitación de que esa región quizás no sea la que interesa para generalizar. |
+| [08:26](https://www.youtube.com/watch?v=btphvvnad0A&t=506s) | **Linealización por Taylor y salida cero en la inicialización** | Se linealiza el modelo en θ0 con su primer orden de Taylor, y se explica cómo construir una inicialización con f_θ0(x) = 0 duplicando neuronas con signos opuestos. |
+| [14:26](https://www.youtube.com/watch?v=btphvvnad0A&t=866s) | **Modelo linealizado como método de kernel (NTK)** | El gradiente en θ0 funciona como feature map, de modo que entrenar el modelo linealizado equivale a un método de kernel, y el kernel es el producto interno de gradientes, que da el nombre a NTK. |
+| [21:33](https://www.youtube.com/watch?v=btphvvnad0A&t=1293s) | **Tres condiciones para que valga la aproximación** | Se definen las tres propiedades buscadas en una vecindad de θ0: la aproximación de la función, la existencia de un mínimo global aproximado dentro de la vecindad y que la optimización no salga de ella. |
+| [26:32](https://www.youtube.com/watch?v=btphvvnad0A&t=1592s) | **Limitaciones: estocasticidad, overparametrization y escala** | Se explica que para cumplir las condiciones hacen falta overparametrization, un escalado adecuado de la inicialización y poca estocasticidad, lo que vuelve el enfoque lejano a lo que se hace en la práctica, y se comenta por qué la existencia de la región ya es sorprendente. |
+| [30:49](https://www.youtube.com/watch?v=btphvvnad0A&t=1849s) | **Regresión lineal y lema del radio de la región** | El modelo linealizado es regresión lineal sobre la matriz de features, y con la pseudo-inversa se acota la norma de la solución de mínima norma, lo que da el radio de la bola que contiene un mínimo global. |
+| [38:31](https://www.youtube.com/watch?v=btphvvnad0A&t=2311s) | **Error cuadrático y cota beta sobre sigma cuadrado** | Si el gradiente es β-Lipschitz, el error de la aproximación es de orden β por la distancia al cuadrado, y la cantidad clave a controlar es β/σ², que no es invariante de escala. |
+| [48:17](https://www.youtube.com/watch?v=btphvvnad0A&t=2897s) | **Reparametrización con escalar alpha (lazy training)** | Se multiplica una red fija por alpha, y así β/σ² escala como 1/alpha, por lo que con alpha grande la aproximación mejora, aunque la vecindad se achica; las dudas sobre la pérdida y la sensibilidad se responden en la misma parte. |
+| [58:40](https://www.youtube.com/watch?v=btphvvnad0A&t=3520s) | **Overparametrization: red de dos capas y escala 1/√m** | Se presenta una red de dos capas con m neuronas, con escala 1/√m y pesos de inicialización gaussianos, y se muestra que la salida inicial es de orden 1. |
+| [1:03:30](https://www.youtube.com/watch?v=btphvvnad0A&t=3810s) | **Kernel límite K∞ y Lipschitzness de beta** | Cuando m tiende a infinito, la matriz phi phi transpose converge al kernel K∞, cuyo valor singular mínimo está acotado por debajo, y la Lipschitzness de β baja como 1/√m, de modo que β/σ² tiende a cero. |
+| [1:17:02](https://www.youtube.com/watch?v=btphvvnad0A&t=4622s) | **Dos caminos para analizar la optimización** | El análisis de optimización puede hacerse con strong convexity, que da convergencia exponencial, o solo con smoothness, y se elige explicar el primero, que no requiere conocimientos previos. |
+| [1:21:33](https://www.youtube.com/watch?v=btphvvnad0A&t=4893s) | **Gradientes en θ_t y online gradient descent** | El gradiente de la red real en θ_t coincide con el de su linealización en θ_t, así que el descenso sobre f equivale a online gradient descent sobre una secuencia de funciones cambiantes. |
+| [1:27:43](https://www.youtube.com/watch?v=btphvvnad0A&t=5263s) | **Cierre: variantes de NTK y próxima clase** | El profesor resume que los papers de NTK combinan tres pasos, con muchas flexibilidades en la parametrización, y anuncia que la próxima clase verá el primer enfoque con strong convexity. |

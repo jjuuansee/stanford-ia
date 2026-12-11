@@ -1,0 +1,79 @@
+{
+ "resumen": "La clase introduce el análisis discriminante, un método de clasificación que modela la distribución de X en cada clase por separado y usa el teorema de Bayes para obtener la probabilidad de Y dado X. Se explican LDA y QDA con distribuciones gaussianas, cómo los priors y las densidades determinan la frontera de decisión, y por qué este método puede ser más estable que la regresión logística en ciertos casos.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Análisis discriminante",
+  "Teorema de Bayes",
+  "Prior (π_k)",
+  "Densidad por clase f_k(x)",
+  "LDA (linear discriminant analysis)",
+  "QDA (quadratic discriminant analysis)",
+  "Distribución gaussiana",
+  "Frontera de decisión",
+  "Regresión logística",
+  "Separación perfecta de clases",
+  "Clasificador de Bayes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Enfoque generativo del análisis discriminante",
+   "detalle": "Se presenta el análisis discriminante como un enfoque distinto que modela la distribución de X en cada clase y usa Bayes para obtener P(Y|X).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "LDA y QDA con distribuciones gaussianas",
+   "detalle": "Se explica que asumir densidades normales por clase lleva a LDA o QDA, y que el enfoque también admite otras distribuciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 32,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Teorema de Bayes aplicado a clasificación",
+   "detalle": "Se desarrolla la fórmula de Bayes con priors, densidades por clase y la marginal de X, usando la notación π_k y f_k(x).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 65,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Frontera de decisión con priors iguales",
+   "detalle": "Se grafica π_k·f_k(x) para dos clases con igual prior y se muestra que la frontera cae donde las densidades se cruzan.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 190,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Efecto de priors desiguales en la frontera",
+   "detalle": "Con priors 0.3 y 0.7 la clase más probable se expande y la frontera se desplaza hacia la clase menos frecuente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 285,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Motivos para usar discriminante frente a logística",
+   "detalle": "Se mencionan la inestabilidad de la regresión logística con clases bien separadas, la estabilidad con n pequeño y las vistas de baja dimensión con más de dos clases.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 349,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Bayes como clasificador óptimo y cierre",
+   "detalle": "Si el supuesto normal es correcto, la regla de Bayes es la mejor clasificación posible, y se cierra el tema con un comentario sobre ese punto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 412,
+   "fin_s": 433
+  }
+ ],
+ "modelo": "haiku"
+}

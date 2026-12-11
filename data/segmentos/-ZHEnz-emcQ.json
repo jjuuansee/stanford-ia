@@ -1,0 +1,90 @@
+{
+ "resumen": "La clase es el lab del capítulo 10 y muestra cómo armar un modelo de deep learning con torch y PyTorch Lightning, en lugar de scikit-learn. Usa el dataset Hitters para predecir un valor numérico y compara el error de una red de una sola capa con el de regresión lineal y lasso. Al final se evalúa el modelo y se grafica el error por epoch.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "torch y PyTorch Lightning",
+  "nn.Module y subclases en Python",
+  "forward pass",
+  "nn.Linear y ReLU",
+  "dropout",
+  "nn.Sequential",
+  "TensorDataset y mini-batches",
+  "SimpleDataModule (ISLP)",
+  "función de pérdida (squared error)",
+  "stochastic gradient descent",
+  "epochs y Trainer",
+  "mean absolute error (MAE)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al lab de deep learning con torch",
+   "detalle": "Se presenta el capítulo 10 como problemas supervisados con torch en lugar de scikit-learn, y se revisan los imports y los helpers de PyTorch Lightning incluidos en ISLP.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Datos Hitters y modelos de referencia lineales",
+   "detalle": "Se arman X e Y con model spec y el split de entrenamiento y test, y se compara el MAE de la regresión lineal (259) con el del lasso estandarizado (257).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 221,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Definición de la red con clases en Python",
+   "detalle": "Se explica cómo crear HittersModel como subclase de nn.Module, con el método __init__ para la arquitectura y el método forward para el cálculo de la predicción.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 347,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Forward pass y resumen de la arquitectura",
+   "detalle": "Se describe la capa oculta de 50 unidades con ReLU y dropout, se cuentan los parámetros (unas 1.000 en la primera capa) y se usa summary para ver la forma de cada capa.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 511,
+   "fin_s": 703
+  },
+  {
+   "inicio": "11:43",
+   "tema": "Empaquetado de datos para torch",
+   "detalle": "Los arrays de NumPy se convierten en datasets de tensores y se pasan por SimpleDataModule, con batches de tamaño 32 y un conjunto de validación opcional.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 703,
+   "fin_s": 865
+  },
+  {
+   "inicio": "14:25",
+   "tema": "Función de pérdida y entrenamiento con SGD",
+   "detalle": "Se define la pérdida de error cuadrático para regresión y se configura el Trainer con 50 epochs y un callback que registra la pérdida en cada epoch.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 865,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Evaluación del modelo y curvas de error",
+   "detalle": "El MAE de test baja a 229, mejor que los 257 y 259 de los modelos lineales, y se grafica el error por epoch para comparar entrenamiento y validación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 958,
+   "fin_s": 1020
+  },
+  {
+   "inicio": "17:00",
+   "tema": "Cierre: del NumPy a una red de una capa",
+   "detalle": "Se resume el flujo completo: arrays de NumPy, datasets de tensores, modelo de una capa, entrenamiento con SGD y evaluación.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1020,
+   "fin_s": 1032
+  }
+ ],
+ "modelo": "haiku"
+}

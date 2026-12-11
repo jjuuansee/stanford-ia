@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de CS224R que primero hace un repaso de alto nivel de los algoritmos vistos (on-policy, off-policy, offline RL e imitation learning) y luego introduce el model-based RL: aprender un simulador de la dinámica y usarlo para planificar. Se cubren el planning con gradient descent y con métodos sampling-based (random shooting, cross-entropy method), el replanning con model predictive control, y cómo combinar modelos con value functions para horizontes largos. Cierra con un case study de manipulación diestra con una mano robótica de cinco dedos.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "model-based RL",
+  "dynamics model",
+  "reward model",
+  "planning",
+  "backpropagation a través de acciones",
+  "cross-entropy method",
+  "random shooting",
+  "model predictive control (MPC)",
+  "replanning / closed loop",
+  "ensemble de modelos",
+  "value function para horizontes largos",
+  "distribution mismatch"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de algoritmos de RL e imitation",
+   "detalle": "Se resume el mapa de algoritmos: on-policy, off-policy, actor-critic, Q-learning, offline RL e imitation learning, y qué requiere cada uno en datos online.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Idea central del model-based RL",
+   "detalle": "Se plantea aprender un simulador (física o video prediction) para predecir el futuro dado un estado y una acción, y se muestran ejemplos de dominios posibles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 287,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Algoritmo base y qué puede fallar",
+   "detalle": "Se esboza el algoritmo (juntar datos, aprender el modelo, correr RL dentro) y se discuten problemas como la cobertura de datos y los errores del simulador.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 508,
+   "fin_s": 790
+  },
+  {
+   "inicio": "13:10",
+   "tema": "Cómo aprender un modelo de dinámica",
+   "detalle": "Se ven opciones para el modelo: usar conocimiento previo, predecir en espacio de imagen o en una representación latente más barata, y aprender también un reward model.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 790,
+   "fin_s": 1209
+  },
+  {
+   "inicio": "20:09",
+   "tema": "Planning con gradient descent sobre acciones",
+   "detalle": "Se hace backpropagation de las rewards hacia las acciones a través del dynamics model para optimizar una secuencia de acciones en un horizonte H.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1209,
+   "fin_s": 1916
+  },
+  {
+   "inicio": "31:56",
+   "tema": "Optimización sampling-based y cross-entropy method",
+   "detalle": "Se presenta la optimización de orden cero: random sampling y el cross-entropy method, que refina iterativamente la distribución de acciones.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1916,
+   "fin_s": 2359
+  },
+  {
+   "inicio": "39:19",
+   "tema": "Preguntas: qué es la policy y compute en test time",
+   "detalle": "Se aclara que el planner funciona como una policy no paramétrica que gasta mucho cómputo en tiempo real y se discuten acciones out of distribution y latencia.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2359,
+   "fin_s": 2607
+  },
+  {
+   "inicio": "43:27",
+   "tema": "Gradientes vs sampling para planificar",
+   "detalle": "Se comparan pros y contras de ambos enfoques y se detalla el planning con random shooting y cross-entropy method con parallelización.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2607,
+   "fin_s": 2923
+  },
+  {
+   "inicio": "48:43",
+   "tema": "Ejemplo de la colina y distribution shift",
+   "detalle": "Con un ejemplo de subir una pendiente se muestra cómo el desajuste de datos lleva a caerse del precipicio y cómo reentrenar con datos nuevos lo corrige.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2923,
+   "fin_s": 3084
+  },
+  {
+   "inicio": "51:24",
+   "tema": "Open loop vs closed loop y MPC",
+   "detalle": "Se contrasta ejecutar toda la secuencia contra replanificar en cada paso (model predictive control), que es más robusto a errores del modelo y a entornos cambiantes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3084,
+   "fin_s": 3431
+  },
+  {
+   "inicio": "57:11",
+   "tema": "Warm starting y costo del replanning",
+   "detalle": "Se discute cómo inicializar el plan con el anterior para ahorrar cómputo y cuándo conviene replanificar menos seguido; se resumen ventajas y límites del planning.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3431,
+   "fin_s": 3777
+  },
+  {
+   "inicio": "1:02:57",
+   "tema": "Horizontes largos: distillation y value function",
+   "detalle": "Se plantea destilar el planner en una policy y usar una value function al final del horizonte para aproximar horizontes largos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3777,
+   "fin_s": 3994
+  },
+  {
+   "inicio": "1:06:34",
+   "tema": "Case study: manipulación diestra con mano robótica",
+   "detalle": "Se describe un método con ensemble de redes y cross-entropy modificado que aprende a rotar objetos y escribir con una mano de 24 joints, con mucha mejor eficiencia de datos que los métodos model-free y resultados en hardware real.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3994,
+   "fin_s": 4400
+  }
+ ],
+ "modelo": "sonnet"
+}

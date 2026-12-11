@@ -1,0 +1,118 @@
+{
+ "resumen": "La clase estudia la expresividad de las Graph Neural Networks: qué pueden distinguir y qué no, sobre todo entre nodos con el mismo vecindario local. El profesor muestra que los computation graphs son subárboles enraizados y que una GNN solo puede distinguirlos si cada agregación es inyectiva, lo que lleva a diseñar la GNN más expresiva posible.",
+ "temas": [
+  "Grafos y GNNs",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "expresividad de GNNs",
+  "agregación de vecinos",
+  "mean pooling vs max pooling",
+  "features de nodos vs estructura del grafo",
+  "grado del nodo",
+  "isomorfismo de nodos",
+  "computation graph",
+  "subárbol enraizado",
+  "función inyectiva",
+  "agregación inyectiva"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: expresividad de las GNNs",
+   "detalle": "Se plantea la pregunta de qué pueden y qué no pueden aprender las GNNs, y por qué importa con tantos modelos distintos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Comparación entre GCN y GraphSAGE",
+   "detalle": "Se comparan los diseños de agregación de GCN (mean pooling) y GraphSAGE (max pooling) y se pregunta cuál es teóricamente mejor.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 165,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Features de nodos vs estructura del grafo",
+   "detalle": "Se aclara la convención de colores: nodos del mismo color comparten el mismo vector de features.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 226,
+   "fin_s": 326
+  },
+  {
+   "inicio": "05:26",
+   "tema": "Distinguir nodos por su vecindario local",
+   "detalle": "Se muestra que los nodos 1 y 5 se distinguen por su grado y que los nodos 1 y 4 se distinguen al mirar sus vecinos de segundo nivel.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 326,
+   "fin_s": 453
+  },
+  {
+   "inicio": "07:33",
+   "tema": "Nodos simétricos indistinguibles sin features",
+   "detalle": "Los nodos 1 y 2 son isomorfos en el grafo, así que no pueden distinguirse sin información de features.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 453,
+   "fin_s": 550
+  },
+  {
+   "inicio": "09:10",
+   "tema": "El computation graph como árbol de cómputo",
+   "detalle": "Se define el computation graph de una GNN para un nodo como el árbol de agregaciones capa por capa sobre su vecindario.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 550,
+   "fin_s": 677
+  },
+  {
+   "inicio": "11:17",
+   "tema": "Computation graphs idénticos implican embeddings iguales",
+   "detalle": "Con features iguales, los nodos 1 y 2 tienen el mismo computation graph y el mismo embedding, así que la GNN no puede separarlos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 677,
+   "fin_s": 898
+  },
+  {
+   "inicio": "14:58",
+   "tema": "Pregunta por nodos con computation graphs distintos",
+   "detalle": "Se pregunta si las GNNs pueden distinguir a los nodos 3, 4 y 5, que sí tienen computation graphs diferentes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 898,
+   "fin_s": 1024
+  },
+  {
+   "inicio": "17:04",
+   "tema": "Definición de función inyectiva",
+   "detalle": "Se define qué es una función inyectiva y por qué la GNN más expresiva debería asignar embeddings distintos a subárboles distintos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1024,
+   "fin_s": 1184
+  },
+  {
+   "inicio": "19:44",
+   "tema": "Árboles descomponibles nivel por nivel",
+   "detalle": "Un árbol puede caracterizarse nivel por nivel, por ejemplo contando hijos, y así diferenciarse de forma recursiva.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1184,
+   "fin_s": 1308
+  },
+  {
+   "inicio": "21:48",
+   "tema": "Agregación inyectiva en cada capa",
+   "detalle": "Para no perder información al subir hacia la raíz, cada paso de agregación debe ser inyectivo sobre los vecinos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1308,
+   "fin_s": 1434
+  },
+  {
+   "inicio": "23:54",
+   "tema": "Resumen: cuándo una GNN distingue subárboles",
+   "detalle": "Se resume que los computation graphs son subárboles enraizados y que una GNN los distingue si todas sus agregaciones son inyectivas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1434,
+   "fin_s": 1521
+  }
+ ],
+ "modelo": "haiku"
+}

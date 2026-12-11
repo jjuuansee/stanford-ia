@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de Stanford CS224R que presenta policy gradients como primer algoritmo de online RL. Se deriva el gradiente de REINFORCE con el log-derivative trick, se mejora su varianza con reward-to-go y baselines, y se cierra con la versión off-policy usando importance sampling para tomar varios pasos de gradiente por batch.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "policy gradient",
+  "REINFORCE",
+  "log-derivative trick",
+  "online vs offline RL",
+  "reward-to-go",
+  "baseline",
+  "varianza del gradiente",
+  "surrogate objective",
+  "on-policy vs off-policy",
+  "importance sampling",
+  "recompensas densas vs sparse",
+  "trial and error"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y objetivos de la clase",
+   "detalle": "Se recapitula el problema de RL, el imitation learning y la diferencia entre algoritmos offline y online, y se anticipa que hoy se ve policy gradients.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 188
+  },
+  {
+   "inicio": "03:08",
+   "tema": "Esquema de un algoritmo de RL online",
+   "detalle": "Se inicializa la policy, se recolectan datos, se mejora la policy con ese batch y se repite, estimando el objetivo promediando recompensas de rollouts.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 188,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Planteo del objetivo y por qué es difícil derivarlo",
+   "detalle": "Se define J(theta) como esperanza sobre trayectorias y se explica que no se puede derivar a través del sampling ni de la dinámica desconocida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 351,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Derivación con el log-derivative trick",
+   "detalle": "Usando que grad log p = grad p / p se reescribe el gradiente como una esperanza estimable con muestras.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 510,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Gradiente de log p(tau) y vanilla policy gradient",
+   "detalle": "Los términos de estado inicial y dinámica desaparecen, quedando la suma de grad log pi por la recompensa: el gradiente de REINFORCE.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 789,
+   "fin_s": 1114
+  },
+  {
+   "inicio": "18:34",
+   "tema": "Algoritmo REINFORCE y preguntas de implementación",
+   "detalle": "Se resume el loop de muestrear, estimar el gradiente y actualizar, y se aclara cómo se calcula con backward pass y autodiff.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1114,
+   "fin_s": 1274
+  },
+  {
+   "inicio": "21:14",
+   "tema": "Intuición: imitation learning ponderado por reward",
+   "detalle": "El gradiente imita los propios rollouts de la policy, aumentando la probabilidad de acciones con alta recompensa y bajando la de las malas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1274,
+   "fin_s": 1622
+  },
+  {
+   "inicio": "27:02",
+   "tema": "Ejemplo del humanoide y alta varianza",
+   "detalle": "Con un reward de velocidad y una policy mala, el gradiente puede reforzar caerse hacia adelante, mostrando que es ruidoso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1622,
+   "fin_s": 1874
+  },
+  {
+   "inicio": "31:14",
+   "tema": "Reward-to-go: usar solo recompensas futuras",
+   "detalle": "Por causalidad, cada acción solo se pondera con las recompensas desde t en adelante, reduciendo la varianza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1874,
+   "fin_s": 2256
+  },
+  {
+   "inicio": "37:36",
+   "tema": "Segundo ejemplo: sensibilidad a la escala del reward",
+   "detalle": "Si todas las recompensas son positivas se refuerzan incluso trayectorias mediocres, y si son todas negativas no hay gradiente positivo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2256,
+   "fin_s": 2506
+  },
+  {
+   "inicio": "41:46",
+   "tema": "Baselines y prueba de que no sesgan",
+   "detalle": "Restar una constante como el reward promedio no cambia el gradiente en esperanza (es unbiased) pero reduce la varianza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2506,
+   "fin_s": 2918
+  },
+  {
+   "inicio": "48:38",
+   "tema": "Ejemplo de doblar la campera y recompensas sparse",
+   "detalle": "Con reward sparse el gradiente es idéntico para los fracasos, por lo que funciona mejor con batches grandes y recompensas densas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2918,
+   "fin_s": 3140
+  },
+  {
+   "inicio": "52:20",
+   "tema": "Surrogate objective e implementación",
+   "detalle": "Se implementa una loss sustituta tipo cross-entropy o squared error para hacer un solo forward y backward pass, y se resume lo visto.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3140,
+   "fin_s": 3301
+  },
+  {
+   "inicio": "55:01",
+   "tema": "On-policy vs off-policy",
+   "detalle": "El gradiente exige datos de la policy actual, lo que obliga a recolectar datos tras cada paso, motivando una versión off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3301,
+   "fin_s": 3401
+  },
+  {
+   "inicio": "56:41",
+   "tema": "Importance sampling y policy gradient off-policy",
+   "detalle": "Se pondera por el cociente new/old policy para tomar varios pasos de gradiente por batch, con el problema de productos de ratios y su aproximación; se cierra anticipando actor-critic y PPO.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3401,
+   "fin_s": 3758
+  }
+ ],
+ "modelo": "sonnet"
+}

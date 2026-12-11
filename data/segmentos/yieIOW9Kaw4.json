@@ -1,0 +1,169 @@
+{
+ "resumen": "La clase continúa el curso de Machine Learning con los modelos generativos: se compara p(x,y) con los modelos discriminativos vistos antes, y se explica Gaussian Discriminant Analysis (GDA) para features continuas. Después se desarrolla Naive Bayes para features discretas, con ejemplos de clasificación de spam, Bernoulli y multinomial event models, y Laplace smoothing.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Modelo discriminativo p(y|x)",
+  "Modelo generativo p(x,y)",
+  "Class prior p(y)",
+  "Regla de Bayes y posterior",
+  "Gaussian Discriminant Analysis (GDA)",
+  "Máxima verosimilitud (MLE)",
+  "Independencia condicional",
+  "Naive Bayes",
+  "Bernoulli event model",
+  "Multinomial event model",
+  "Laplace smoothing",
+  "Frontera lineal de GDA y regresión logística"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de modelos discriminativos y plan de clase",
+   "detalle": "Se recuerdan linear regression, logistic regression y GLMs como modelos discriminativos que estiman p(y|x), y se anuncia que hoy se verán GDA y Naive Bayes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Modelado generativo: p(x,y) y class prior",
+   "detalle": "Se introduce modelar la distribución conjunta p(x,y), factorizada como p(x|y)p(y), y se explica qué significa el class prior p(y).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 34,
+   "fin_s": 333
+  },
+  {
+   "inicio": "05:33",
+   "tema": "Regla de Bayes y predicción por argmax",
+   "detalle": "Se usa Bayes para obtener el posterior p(y|x) y se muestra que, para predecir la clase, alcanza con maximizar p(x|y)p(y) sin calcular p(x).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 333,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Tipos de features: GDA continuo y Naive Bayes discreto",
+   "detalle": "Se aclara que GDA se usa con x continuo y Naive Bayes con x discreto, ambos limitados a clasificación con y discreta y se ejemplifica con clasificación de texto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 741,
+   "fin_s": 871
+  },
+  {
+   "inicio": "14:31",
+   "tema": "El modelo como data generating process en GDA",
+   "detalle": "Se describe el proceso generativo de GDA: primero se muestrea y de un Bernoulli y luego x de una normal con media según la clase y covarianza compartida.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 871,
+   "fin_s": 1472
+  },
+  {
+   "inicio": "24:32",
+   "tema": "Log-likelihood y máxima verosimilitud en GDA",
+   "detalle": "Se escribe la log-likelihood conjunta sobre los datos IID, se factoriza en p(x|y)p(y) y se maximiza respecto de los parámetros igualando los gradientes a cero.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1472,
+   "fin_s": 2106
+  },
+  {
+   "inicio": "35:06",
+   "tema": "Estimadores MLE de GDA e interpretación de indicadoras",
+   "detalle": "Se presentan las soluciones cerradas para phi, mu0, mu1 y sigma, interpretando los indicadores como conteos por clase y la resta de la media correspondiente a cada label.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2106,
+   "fin_s": 2602
+  },
+  {
+   "inicio": "43:22",
+   "tema": "El posterior de GDA tiene forma de regresión logística",
+   "detalle": "Se muestra que con covarianza compartida p(y=1|x) toma la forma sigmoide de la regresión logística, por lo que cualquier GDA se puede escribir como logistic regression.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2602,
+   "fin_s": 3123
+  },
+  {
+   "inicio": "52:03",
+   "tema": "Frontera de decisión: covarianzas iguales o distintas",
+   "detalle": "Se explica que con covarianza compartida la frontera es una recta, y que con covarianzas distintas aparece una frontera cuadrática, equivalente a features polinómicas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3123,
+   "fin_s": 3322
+  },
+  {
+   "inicio": "55:22",
+   "tema": "GDA vs regresión logística: supuestos y eficiencia",
+   "detalle": "Se compara que GDA es más eficiente en muestras si sus supuestos gaussianos se cumplen, mientras que la regresión logística es más robusta y suele ser la primera opción en la práctica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3322,
+   "fin_s": 3558
+  },
+  {
+   "inicio": "59:18",
+   "tema": "Motivación de Naive Bayes e independencia condicional",
+   "detalle": "Se motiva Naive Bayes con datos como emails representados por palabras y se repasa la diferencia entre independencia e independencia condicional dado y.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3558,
+   "fin_s": 3810
+  },
+  {
+   "inicio": "1:03:30",
+   "tema": "Bernoulli event model: representación multi-hot",
+   "detalle": "Se convierte cada mensaje en un vector binario de tamaño igual al vocabulario, indicando si cada palabra aparece o no, y se define el modelo con parámetros phi_y y phi_j|y.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3810,
+   "fin_s": 4344
+  },
+  {
+   "inicio": "1:12:24",
+   "tema": "Factorización y MLE del Naive Bayes",
+   "detalle": "Se usa la independencia condicional para factorizar p(x|y) como producto de Bernoullis y se obtienen los estimadores MLE contando mensajes por clase donde aparece cada palabra.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4344,
+   "fin_s": 4908
+  },
+  {
+   "inicio": "1:21:48",
+   "tema": "Predicción con Bayes y problema de palabras no vistas",
+   "detalle": "Se aplica Bayes para clasificar un nuevo email comparando los numeradores, y se detecta que una palabra nunca vista produce 0/0 y anula toda la probabilidad.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4908,
+   "fin_s": 5145
+  },
+  {
+   "inicio": "1:25:45",
+   "tema": "Laplace smoothing: corrección de conteos en cero",
+   "detalle": "Se explica Laplace smoothing con el ejemplo del sol y de las monedas, sumando 1 al conteo de cada clase y el tamaño de la clase al denominador para evitar probabilidades 0 o 1.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5145,
+   "fin_s": 5707
+  },
+  {
+   "inicio": "1:35:07",
+   "tema": "Multinomial event model: conteo de palabras por posición",
+   "detalle": "Se presenta la variante multinomial donde cada palabra de cada mensaje se modela como categórica sobre el vocabulario, con parámetros phi_k|y normalizados por el total de palabras de la clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 5707,
+   "fin_s": 6100
+  },
+  {
+   "inicio": "1:41:40",
+   "tema": "Comparación práctica de Bernoulli y multinomial",
+   "detalle": "Se muestra con un ejemplo cómo el Bernoulli cuenta en cuántos mensajes aparece cada palabra mientras el multinomial cuenta ocurrencias totales, y cómo cambia el Laplace smoothing en cada caso.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 6100,
+   "fin_s": 6557
+  },
+  {
+   "inicio": "1:49:17",
+   "tema": "Preguntas finales sobre conteos y cierre",
+   "detalle": "Se responden dudas sobre palabras repetidas muchas veces en un solo mensaje y sobre la suma de +V en el denominador, y se cierra la clase con la invitación a consultar después.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 6557,
+   "fin_s": 6824
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

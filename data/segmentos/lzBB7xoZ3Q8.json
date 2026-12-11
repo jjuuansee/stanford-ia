@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase arranca con el costo ambiental del hyperparameter tuning intensivo y después presenta la motivación para usar representaciones contextuales de palabras, con ejemplos de polisemia y del sesgo inductivo de distintas arquitecturas. Luego explica ELMo, el Transformer y BERT (self-attention, positional encodings, masked language modeling). Cierra con Cindy Wang, que muestra cómo representar textos largos con baselines de composición y Doc2vec.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "contextual word representations",
+  "polisemia y vectores estáticos",
+  "sesgo inductivo de las arquitecturas",
+  "atención global con producto punto",
+  "positional encodings sinusoidales",
+  "ELMo: biLM y pesos por tarea",
+  "self-attention y multi-head attention",
+  "BERT: masked language modeling y NSP",
+  "tokenización por subpalabras (WordPiece)",
+  "representación de documentos largos",
+  "Doc2vec",
+  "fine-tuning de modelos preentrenados"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Costo ambiental del hyperparameter tuning intensivo",
+   "detalle": "Se comentan las emisiones de CO2 del entrenamiento y del tuning de hiperparámetros, tomando como ejemplo un paper de UMass.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Plan de la clase y motivación lingüística",
+   "detalle": "Se presenta la agenda y se argumenta con ejemplos de break y crane que el sentido de una palabra depende de su contexto, lo que hace insuficientes los vectores estáticos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 160,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Sesgo inductivo de las arquitecturas para el lenguaje",
+   "detalle": "Se compara cómo GloVe con suma, árboles sintácticos, RNN bidireccionales y atención varían en su sesgo, y se ubica a BERT como el menos sesgado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 543,
+   "fin_s": 894
+  },
+  {
+   "inicio": "14:54",
+   "tema": "Repaso de atención y modelado de subpalabras",
+   "detalle": "Se recuerda la atención global con producto punto del ejemplo de NLI y se introducen las representaciones a nivel de caracteres con filtros convolucionales y max pooling.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 894,
+   "fin_s": 1147
+  },
+  {
+   "inicio": "19:07",
+   "tema": "Positional encodings y orden de las palabras",
+   "detalle": "Se explica cómo sumar codificaciones posicionales sinusoidales a los embeddings de palabras, con preguntas sobre suma frente a concatenación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1147,
+   "fin_s": 1399
+  },
+  {
+   "inicio": "23:19",
+   "tema": "ELMo: modelos de lenguaje bidireccionales",
+   "detalle": "Se describe ELMo con dos LSTM (forward y backward) entrenadas como modelos de lenguaje, la concatenación de estados, los pesos aprendidos por tarea y las highway layers.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1399,
+   "fin_s": 1964
+  },
+  {
+   "inicio": "32:44",
+   "tema": "Arquitectura del Transformer: bloques y multi-head attention",
+   "detalle": "Se construye el bloque del Transformer con self-attention, conexiones residuales, layer normalization, feed-forward y multi-head attention, y se compara con el diagrama del paper.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1964,
+   "fin_s": 2645
+  },
+  {
+   "inicio": "44:05",
+   "tema": "BERT: masked language modeling y fine-tuning",
+   "detalle": "Se explica BERT como encoder bidireccional entrenado con masked language modeling y next sentence prediction, con el token CLS como resumen para clasificación.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2645,
+   "fin_s": 3181
+  },
+  {
+   "inicio": "53:01",
+   "tema": "Uso de representaciones contextuales en proyectos",
+   "detalle": "Se presenta el notebook para integrar ELMo y BERT en proyectos propios, con el ejemplo de sentimiento SST y una discusión sobre próximos desafíos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3181,
+   "fin_s": 3404
+  },
+  {
+   "inicio": "56:44",
+   "tema": "Representación de textos largos: motivación y tareas",
+   "detalle": "Cindy presenta tareas como clasificación de documentos, clustering, reading comprehension (NewsQA) y summarization, que requieren vectores para textos largos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3404,
+   "fin_s": 3598
+  },
+  {
+   "inicio": "59:58",
+   "tema": "Baselines para componer vectores de documentos",
+   "detalle": "Se revisan promediar o hacer max pooling de vectores de palabras, usar parsing y usar RNN, junto con sus limitaciones de orden y de vanishing gradient.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3598,
+   "fin_s": 3857
+  },
+  {
+   "inicio": "1:04:17",
+   "tema": "Doc2vec: vectores de documento y de palabra",
+   "detalle": "Se explica Doc2vec como extensión de word2vec que entrena una matriz de documentos junto con la de palabras, usando el ID del documento como memoria del contexto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3857,
+   "fin_s": 4202
+  },
+  {
+   "inicio": "1:10:02",
+   "tema": "Inferencia en Doc2vec y recursos prácticos",
+   "detalle": "Se describe cómo obtener el vector de un documento nuevo fijando las palabras y reentrenando, y se recomiendan gensim y flair.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4202,
+   "fin_s": 4361
+  },
+  {
+   "inicio": "1:12:41",
+   "tema": "Transformers para documentos largos y cierre",
+   "detalle": "Se discute usar BERT para documentos largos, sus límites de 512 tokens y el costo de cómputo, y cierra la sesión con agradecimientos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4361,
+   "fin_s": 4474
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

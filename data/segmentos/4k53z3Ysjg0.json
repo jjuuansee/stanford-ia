@@ -1,0 +1,178 @@
+{
+ "resumen": "Charla con Sachin Katti, responsable de compute industrial en OpenAI, sobre la infraestructura necesaria para escalar la IA: cadena de suministro de chips, energía, latencia y el paso de modelos de chat a agentes. También se discute qué capas del stack concentran el valor y cuáles son los cuellos de botella más críticos.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado",
+  "Prompting, razonamiento y agentes",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Compute a escala de gigawatt",
+  "Cadena de suministro de chips",
+  "Scaling laws",
+  "Inference vs training",
+  "Prefill y time to first token",
+  "Agentes y grafos de cómputo acíclicos",
+  "Heterogeneidad de hardware",
+  "Cerebras y inferencia rápida",
+  "Cuello de botella de fabs y ASML",
+  "Impacto en la red eléctrica",
+  "Diseño de chips asistido por IA",
+  "Open-weight vs modelos de frontera"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del invitado y su trayectoria",
+   "detalle": "Se presenta a Sachin Katti, su paso por Intel como CTO y su rol actual de compute industrial en OpenAI, junto con la recuperación de Intel como empresa de IA.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 168
+  },
+  {
+   "inicio": "02:48",
+   "tema": "Compute de OpenAI y correlación con ingresos",
+   "detalle": "Se analiza el gráfico de capacidad de compute de OpenAI, que crece en paralelo con los ingresos, y se explica por qué el ingreso es un indicador rezagado del compute disponible y su utilización.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 168,
+   "fin_s": 356
+  },
+  {
+   "inicio": "05:56",
+   "tema": "Reparto entre training e inference",
+   "detalle": "Se explica cómo las scaling laws ahora abarcan todo el ciclo de vida del compute (preentrenamiento, RL, datos sintéticos y productos), con la inferencia ya como carga mayoritaria.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 356,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "Costo por token y principios de la empresa",
+   "detalle": "Se plantean las tres palancas para abaratar y mejorar los tokens: mejor hardware y software, modelos más capaces y harness que reduce la cantidad de tokens por tarea.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 512,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Desafíos operativos de construir compute a escala",
+   "detalle": "Se describe el trabajo de conseguir toda la cadena (chips, memoria, red, energía, refrigeración, terrenos) y de hacer que el sistema funcione de forma estable tras firmar contratos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 542,
+   "fin_s": 697
+  },
+  {
+   "inicio": "11:37",
+   "tema": "Impacto social de las decisiones de infraestructura",
+   "detalle": "Se analizan las consecuencias de los data centers gigawatt sobre la red eléctrica, la desconexión de fábricas de memoria y chips, y la posible visión de una GPU por persona.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 697,
+   "fin_s": 945
+  },
+  {
+   "inicio": "15:45",
+   "tema": "Ventaja de compute y acceso generoso a usuarios",
+   "detalle": "Se explica cómo tener más compute permite ofrecer límites de tokens más generosos y distribuir la inteligencia a escala, no solo entrenarla.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 945,
+   "fin_s": 1039
+  },
+  {
+   "inicio": "17:19",
+   "tema": "De chatbots a agentes que cierran el loop",
+   "detalle": "Se distingue la inferencia pasiva de los chatbots de los agentes que prueban, iteran y usan herramientas, lo que vuelve el grafo de cómputo mucho más complejo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1039,
+   "fin_s": 1287
+  },
+  {
+   "inicio": "21:27",
+   "tema": "Heterogeneidad de hardware para cargas agénticas",
+   "detalle": "Se argumenta que la experiencia de flujo del usuario exige combinar GPUs, CPUs y aceleradores especializados como Cerebras o hardware de contexto largo, asignando cada parte del grafo al compute adecuado.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1287,
+   "fin_s": 1505
+  },
+  {
+   "inicio": "25:05",
+   "tema": "Mercado de chips: Nvidia, Trainium y TSMC",
+   "detalle": "Se comenta el peso de Nvidia frente a los chips propios de los hyperscalers y cómo TSMC reparte obleas entre clientes, lo que obliga a usar varios tipos de chips.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1505,
+   "fin_s": 1661
+  },
+  {
+   "inicio": "27:41",
+   "tema": "Clusters concentrados vs inferencia distribuida",
+   "detalle": "Se explica por qué, por ahora, conviene concentrar la inferencia en clusters grandes en lugar de distribuir mini clusters cerca del usuario, por costos de construcción y de mano de obra.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1661,
+   "fin_s": 1816
+  },
+  {
+   "inicio": "30:16",
+   "tema": "Latencia y prefill en la respuesta del modelo",
+   "detalle": "Se desglosa la latencia de una consulta: el prefill de cientos de miles de tokens de contexto domina el time to first token, y mejorar una capa expuso ineficiencias en el resto del stack.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1816,
+   "fin_s": 1999
+  },
+  {
+   "inicio": "33:19",
+   "tema": "Jerarquía de memoria y diseño de chips con IA",
+   "detalle": "Se comenta que los sistemas de IA son todavía simples y que los modelos más nuevos empiezan a diseñar el siguiente chip y su software, acortando el ciclo de diseño de 3 años.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1999,
+   "fin_s": 2187
+  },
+  {
+   "inicio": "36:27",
+   "tema": "Dónde se captura el valor en el stack de IA",
+   "detalle": "Se compara con la revolución móvil para sostener que hoy el valor está en la capa de infraestructura, pero que con el tiempo migrará a plataformas y aplicaciones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2187,
+   "fin_s": 2279
+  },
+  {
+   "inicio": "37:59",
+   "tema": "Apuestas long y short sobre startups",
+   "detalle": "Se mencionan como apuesta long las capas bajas de infraestructura en EE.UU. y como short los wrappers de modelos y las aplicaciones como interfaz final, junto con la predicción de Nvidia como primera empresa en 10 billones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2279,
+   "fin_s": 2471
+  },
+  {
+   "inicio": "41:11",
+   "tema": "Cuello de botella: capacidad de fabs y ASML",
+   "detalle": "Se identifica como principal limitación la capacidad concentrada de fabricación de lógica y memoria, con TSMC, Samsung, Intel, Micron y SK Hynix, y en última instancia ASML.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2471,
+   "fin_s": 2535
+  },
+  {
+   "inicio": "42:15",
+   "tema": "Preguntas del público sobre la próxima frontera",
+   "detalle": "Se responde que a corto plazo la mejora vendrá del software de orquestación y de modelos más eficientes en tokens, y a mediano plazo de nuevas arquitecturas de memoria alrededor del compute.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2535,
+   "fin_s": 2597
+  },
+  {
+   "inicio": "43:17",
+   "tema": "Stargate y el tiempo hasta tener compute",
+   "detalle": "Se explica que un gigawatt implica unos 70.000 millones de dólares de inversión y medio millón de GPUs, por lo que la métrica clave es el time to compute y no solo la cantidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2597,
+   "fin_s": 2693
+  },
+  {
+   "inicio": "44:53",
+   "tema": "Modelos open-weight frente a la frontera",
+   "detalle": "Se sostiene que los modelos open-weight recortan la brecha con destilación, pero que la frontera seguirá requiriendo órdenes de magnitud más de compute y que una ventaja de seis meses es enorme; el video cierra con el saludo final.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2693,
+   "fin_s": 2766
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,137 @@
+{
+ "resumen": "Primera parte de la unidad sobre natural language inference (NLI), centrada en tres datasets: SNLI, MultiNLI y Adversarial NLI. Se explica cómo se construyó cada uno con crowdsourcing, qué sesgos y limitaciones tienen, cómo evolucionó el rendimiento frente a la estimación de desempeño humano y por qué ANLI busca dificultar los modelos. Al final se mencionan otros datasets de NLI, incluidos los multilingües y de dominios específicos.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Natural language inference (NLI)",
+  "Entailment, neutral y contradiction",
+  "Premise y hypothesis",
+  "Crowdsourcing y sesgos de anotación",
+  "Acuerdo interanotador (Fleiss kappa)",
+  "Estimación de desempeño humano",
+  "Cambio de género (mismatched condition)",
+  "Anotaciones lingüísticas para error analysis",
+  "Coreferencia de eventos en contradicción",
+  "Adversarial NLI y ciclo humano-modelo",
+  "Dynabench",
+  "Benchmarks saturados y progreso superhumano en NLI"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la serie sobre NLI",
+   "detalle": "Se presentan los tres datasets de la unidad y por qué son benchmarks útiles para entrenar sistemas diversos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "SNLI: origen, premisas y construcción de datos",
+   "detalle": "Se describe que las premisas son captions de Flickr30K, que las hipótesis fueron escritas por crowdworkers, los sesgos y estereotipos que aparecen, el tamaño del dataset y el acuerdo humano medido con Fleiss kappa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 34,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Leaderboard de SNLI e interfaz de crowdsourcing",
+   "detalle": "Se muestra cómo los ensembles de deep learning dominan el leaderboard y cómo era la interfaz donde los crowdworkers generaban una hipótesis por etiqueta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 158,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Ejemplos con incertidumbre y contradicción por coreferencia",
+   "detalle": "Se analizan casos ambiguos y se explica por qué pares como barcos hundidos en distintos océanos se etiquetan como contradicción, asumiendo coreferencia del evento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 221,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Progreso en SNLI y superación del desempeño humano",
+   "detalle": "Se muestra la curva del leaderboard de SNLI, que pasó del paper original al superhumano en 2019 dentro de la métrica restringida usada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 315,
+   "fin_s": 346
+  },
+  {
+   "inicio": "05:46",
+   "tema": "MultiNLI: géneros de entrenamiento y condición mismatched",
+   "detalle": "Se explica que MultiNLI usa cinco géneros para entrenar y otros distintos en dev y test, lo que obliga a generalizar a dominios nuevos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 346,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "MultiNLI: validación y anotaciones lingüísticas",
+   "detalle": "Se resume el proceso de validación con alto acuerdo y las anotaciones de fenómenos como voz activa/pasiva, negación, cuantificadores o modalidad, útiles para error analysis.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 440,
+   "fin_s": 502
+  },
+  {
+   "inicio": "08:22",
+   "tema": "Leaderboard de MultiNLI en Kaggle",
+   "detalle": "Se compara el progreso en Kaggle, más variable que SNLI, y se advierte que superar al humano en esta métrica no implica razonamiento de sentido común.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 502,
+   "fin_s": 565
+  },
+  {
+   "inicio": "09:25",
+   "tema": "ANLI: motivación adversarial y fuentes diversas",
+   "detalle": "Se plantea que los buenos resultados en SNLI y MultiNLI pueden deberse a artefactos del dataset, y se presenta ANLI con premisas de fuentes variadas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 565,
+   "fin_s": 627
+  },
+  {
+   "inicio": "10:27",
+   "tema": "Ciclo de recolección humano-modelo en ANLI",
+   "detalle": "El anotador escribe una hipótesis para una etiqueta objetivo, el modelo predice, y si no se engaña se reintenta; si se engaña, el par se valida de forma independiente.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 627,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Rondas de ANLI y splits de train, dev y test",
+   "detalle": "Se explican las tres rondas con modelos cada vez más entrenados, la inclusión de ejemplos correctos e incorrectos en train y que dev y test contienen solo ejemplos que engañaron al modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 691,
+   "fin_s": 754
+  },
+  {
+   "inicio": "12:34",
+   "tema": "Dynabench y benchmarks adversariales",
+   "detalle": "Se presenta Dynabench como proyecto open source para crear datasets adversariales en varios dominios, con el ejemplo de Dynasent.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 754,
+   "fin_s": 786
+  },
+  {
+   "inicio": "13:06",
+   "tema": "Otros datasets de NLI: GLUE, SuperGLUE y FEVER",
+   "detalle": "Se mencionan benchmarks que incluyen tareas de NLI y FEVER como verificación de hechos traducida a formato NLI.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 786,
+   "fin_s": 816
+  },
+  {
+   "inicio": "13:36",
+   "tema": "Datasets multilingües y de dominios especializados",
+   "detalle": "Se describen corpus en chino y turco, XNLI con traducciones para más de una docena de idiomas, y datasets de medicina y ciencia para evaluar dominios técnicos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 816,
+   "fin_s": 860
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

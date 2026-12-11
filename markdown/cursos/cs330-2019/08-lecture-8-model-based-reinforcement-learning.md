@@ -1,0 +1,37 @@
+# Lecture 8 - Model-Based Reinforcement Learning
+
+**CS330 — Deep Multi-Task and Meta Learning (2019)** · Clase 8 de 14 · 1 h 22 min · [Ver en YouTube](https://www.youtube.com/watch?v=NBjcWPcCccA)
+
+## Resumen
+
+La clase presenta el model-based reinforcement learning, que aprende un modelo de la dinámica del entorno y lo usa para planificar acciones, y lo compara con los métodos model-free. Luego extiende estas ideas a observaciones de alta dimensión como imágenes (espacios latentes, keypoints y predicción de video) y a escenarios de multitarea y meta-learning, incluido el caso en que la dinámica cambia entre tareas.
+
+**Temas:** [Aprendizaje por refuerzo y control](../../temas/aprendizaje-por-refuerzo-y-control.md) · [Meta-learning, multitarea y transfer](../../temas/meta-learning-multitarea-y-transfer.md) · [Visión por computadora y CNNs](../../temas/vision-por-computadora-y-cnns.md) · [Logística del curso](../../temas/logistica-del-curso.md)
+
+**Conceptos:** Model-based RL, Model-free RL, Dynamics model, Eficiencia de muestras, Model predictive control (MPC), Cross entropy method, Errores acumulados (compounding errors), Espacio latente, Variational autoencoder (VAE), Spatial softmax y keypoints, Predicción de video, Meta-learning de dinámicas
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=NBjcWPcCccA) | **Logística: entregas y fechas del curso** | Se anuncian la entrega de Homework 3, el primer milestone del proyecto y el feedback sobre las propuestas. |
+| [00:40](https://www.youtube.com/watch?v=NBjcWPcCccA&t=40s) | **Plan de la clase y objetivos de aprendizaje** | Se presentan los temas del día: model-based RL, imágenes como entrada, y model-based meta-RL. |
+| [01:44](https://www.youtube.com/watch?v=NBjcWPcCccA&t=104s) | **Ciclo general de los algoritmos de RL** | Se repasa el ciclo de generar muestras, ajustar un modelo y mejorar la política, contrastando Q-learning y policy gradient con los métodos basados en modelo. |
+| [02:49](https://www.youtube.com/watch?v=NBjcWPcCccA&t=169s) | **Por qué aprender un modelo del entorno** | Se explica que el modelo de dinámica es un problema de aprendizaje supervisado, que mejora la eficiencia de muestras y que puede reutilizarse para distintos objetivos. |
+| [05:27](https://www.youtube.com/watch?v=NBjcWPcCccA&t=327s) | **Dinámica compartida entre tareas** | Se argumenta que en muchos casos las dinámicas del mundo no cambian entre tareas, sólo la función de recompensa, lo que vuelve el aprendizaje del modelo un problema de una sola tarea. |
+| [08:11](https://www.youtube.com/watch?v=NBjcWPcCccA&t=491s) | **Optimizar acciones con backpropagation y muestreo** | Se describe cómo planificar con el modelo mediante gradientes a través del grafo computacional o mediante optimización sin gradientes con cross entropy method. |
+| [10:48](https://www.youtube.com/watch?v=NBjcWPcCccA&t=648s) | **Fallas del planning: sobreoptimismo y errores acumulados** | Se discuten los problemas de modelos imprecisos, que el optimizador explote esos errores, y la divergencia de secuencias de acciones abiertas, junto con la idea de reentrenar con datos nuevos. |
+| [16:05](https://www.youtube.com/watch?v=NBjcWPcCccA&t=965s) | **Replanning con MPC y costo computacional** | Se explica replanificar en cada paso ejecutando sólo la primera acción, lo que corrige errores pero exige mucho cómputo, y se mencionan las recompensas esparsas. |
+| [19:53](https://www.youtube.com/watch?v=NBjcWPcCccA&t=1193s) | **Debate: cuándo conviene model-based o model-free** | Se discute si los métodos model-free permiten comportamientos que el model-based no, concluyendo que depende de la fuerza de la optimización y de qué es más difícil de aprender, modelo o política. |
+| [22:28](https://www.youtube.com/watch?v=NBjcWPcCccA&t=1348s) | **Multitarea con recompensa conocida: escritura con mano robótica** | Se muestran ejemplos de un único modelo planificando con distintas funciones de recompensa conocidas, como escribir dígitos o mover pelotas, incluido un experimento en robot real. |
+| [27:19](https://www.youtube.com/watch?v=NBjcWPcCccA&t=1639s) | **Meta-RL: aprender la función de recompensa** | Cuando no se conoce la recompensa, se meta-aprende un clasificador de éxito a partir de pocos ejemplos positivos y se usa para planificar con el modelo. |
+| [28:55](https://www.youtube.com/watch?v=NBjcWPcCccA&t=1735s) | **Model-based RL con imágenes: el problema de partida** | Se plantea que sólo se observan imágenes, sin estado ni recompensa explícita, y se listan tres enfoques: espacio latente, modelar observaciones y predecir cantidades alternativas. |
+| [30:28](https://www.youtube.com/watch?v=NBjcWPcCccA&t=1828s) | **Aprendizaje de representaciones latentes y modelo en ese espacio** | Se describe aprender un embedding de las observaciones y un modelo de transiciones dentro de él, usando VAE y distancias latentes como recompensa, con ejemplos como PlaNet y el brazo robótico. |
+| [39:00](https://www.youtube.com/watch?v=NBjcWPcCccA&t=2340s) | **Keypoints y spatial softmax como representación** | Se explica cómo extraer coordenadas de keypoints de forma diferenciable con spatial softmax, entrenadas con reconstrucción y una pérdida de suavidad, y sus límites con objetos idénticos y oclusiones. |
+| [47:23](https://www.youtube.com/watch?v=NBjcWPcCccA&t=2843s) | **Limitaciones de la representación: reconstrucción y colapso** | Se muestra que un autoencoder puede priorizar el brazo y no la pelota, y que optimizar sólo el error del modelo lleva a una solución degenerada, por lo que se sugieren objetivos de información mutua. |
+| [55:15](https://www.youtube.com/watch?v=NBjcWPcCccA&t=3315s) | **Predicción de video en el espacio de observaciones** | Se presentan modelos recurrentes y convolucionales que predicen frames y el movimiento de píxeles, y su uso en visual MPC con objetivos marcados por clicks sobre la imagen. |
+| [1:04:43](https://www.youtube.com/watch?v=NBjcWPcCccA&t=3883s) | **Habilidades complejas con demostraciones** | Se usan demostraciones de humanos para guiar el muestreo de acciones y la recolección de datos, lo que permite usar herramientas como escobas o ganchos y generalizar a herramientas no vistas. |
+| [1:09:25](https://www.youtube.com/watch?v=NBjcWPcCccA&t=4165s) | **Predecir cantidades relevantes en lugar de imágenes** | Se propone predecir directamente eventos como agarrar un objeto o colisionar, que se relacionan con Q-learning, reduciendo la necesidad de generar imágenes pero requiriendo variables observables. |
+| [1:12:04](https://www.youtube.com/watch?v=NBjcWPcCccA&t=4324s) | **Model-based meta-RL con dinámicas que cambian** | Cuando la dinámica varía entre tareas, el aprendizaje del modelo se convierte en meta-learning, adaptándolo online con ventanas de experiencia, como en el robot hexápodo con pendientes y patas faltantes. |
+| [1:18:28](https://www.youtube.com/watch?v=NBjcWPcCccA&t=4708s) | **Resumen: ventajas y desventajas de model-based vs model-free** | Se comparan la reutilización de modelos entre recompensas, la menor cantidad de datos supervisados contra la desalineación de objetivos, y se propone combinar ambos enfoques. |
+| [1:20:03](https://www.youtube.com/watch?v=NBjcWPcCccA&t=4803s) | **Próximas clases y cierre con preguntas sobre sim2real** | Se anuncian las próximas clases sobre tareas secuenciales, presentaciones de papers y charlas invitadas, y se responde sobre meta-learning para sim2real. |

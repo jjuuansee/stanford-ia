@@ -1,0 +1,177 @@
+{
+ "resumen": "La clase termina el algoritmo de Expectation Maximization (EM): se demuestra que converge, se aplica a Gaussian mixture models y se repasa k-means como antecedente. Luego se introduce factor analysis, un modelo de variables latentes continuas para datos de alta dimensión, y se deriva con EM el E-step y el M-step.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Expectation Maximization (EM)",
+  "ELBO (evidence lower bound)",
+  "Desigualdad de Jensen",
+  "Gaussian mixture model (GMM)",
+  "k-means y coordinate descent",
+  "Variables latentes",
+  "Posterior p(z|x)",
+  "Factor analysis",
+  "Covarianza singular en alta dimensión",
+  "Propiedad de escala y ubicación de Gaussianas",
+  "Complemento de Schur",
+  "Convergencia monótona de la log-verosimilitud"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y recap de aprendizaje no supervisado",
+   "detalle": "Se presenta el temario (convergencia de EM, GMM y factor analysis) y se repasa que el aprendizaje no supervisado trabaja solo con x, sin etiquetas y.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 38
+  },
+  {
+   "inicio": "00:38",
+   "tema": "Recap de k-means y coordinate descent",
+   "detalle": "Se explica k-means como asignación de puntos al centroide más cercano seguida de actualización de centroides, y se lo interpreta como coordinate descent sobre la función de distorsión.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 38,
+   "fin_s": 231
+  },
+  {
+   "inicio": "03:51",
+   "tema": "Gaussian mixture model como soft k-means",
+   "detalle": "Se describe el modelo generativo de GMM con z multinomial y x gaussiano, y el algoritmo heurístico con pesos w_ij que funciona como versión blanda de k-means.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 231,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "Log-verosimilitud marginal, Jensen y ELBO",
+   "detalle": "Se deriva la cota inferior ELBO a partir de log p(x) usando una distribución q arbitraria y la desigualdad de Jensen, y se muestra que es exacta cuando q es el posterior p(z|x).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 551,
+   "fin_s": 770
+  },
+  {
+   "inicio": "12:50",
+   "tema": "Forma general del algoritmo EM",
+   "detalle": "Se presentan el E-step (calcular el posterior q) y el M-step (maximizar el ELBO con q fijo) de forma iterativa, con una visualización de cotas que se ajustan en cada iteración.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 770,
+   "fin_s": 1153
+  },
+  {
+   "inicio": "19:13",
+   "tema": "Preguntas: datos nuevos, posterior y softmax",
+   "detalle": "Se responde cómo asignar nuevos clientes a clusters en k-means y GMM, y se explica que el posterior de GMM toma forma de softmax, lineal o cuadrática según las covarianzas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1153,
+   "fin_s": 1551
+  },
+  {
+   "inicio": "25:51",
+   "tema": "Prueba de convergencia de EM",
+   "detalle": "Se demuestra que la log-verosimilitud no decrece en cada iteración usando Jensen y la optimalidad del M-step, por lo que la secuencia converge porque está acotada superiormente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1551,
+   "fin_s": 2187
+  },
+  {
+   "inicio": "36:27",
+   "tema": "Receta de EM aplicada a Gaussian mixture model",
+   "detalle": "Se aplica la receta (definir el modelo, identificar latentes y parámetros, E-step con Bayes, M-step) para reobtener las reglas de actualización de GMM, con preguntas sobre los múltiples μ y Σ.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2187,
+   "fin_s": 3485
+  },
+  {
+   "inicio": "58:05",
+   "tema": "Motivación de factor analysis: covarianza singular",
+   "detalle": "Se muestra que con d mucho mayor que n la matriz de covarianza muestral es singular, lo que impide evaluar la densidad gaussiana, y se plantean alternativas como covarianza diagonal o esférica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3485,
+   "fin_s": 3845
+  },
+  {
+   "inicio": "1:04:05",
+   "tema": "Modelo de factor analysis con latente continua",
+   "detalle": "Se plantea z en R^k con k menor que d, x = μ + Lz + ruido con Ψ diagonal, y se define el objetivo de maximizar log p(x) en términos de μ, L y Ψ.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3845,
+   "fin_s": 4214
+  },
+  {
+   "inicio": "1:10:14",
+   "tema": "Ejemplo de sensores de temperatura y detección de anomalías",
+   "detalle": "Se ilustra el modelo con sensores de temperatura en un edificio, donde pocos factores explican lecturas correlacionadas, y se propone usar p(x) para detectar anomalías como incendios.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4214,
+   "fin_s": 4343
+  },
+  {
+   "inicio": "1:12:23",
+   "tema": "EM con latentes continuas y variantes del modelo",
+   "detalle": "Se aclara que EM no requiere z discreta (la suma pasa a integral), se discute fijar k como hiperparámetro y se mencionan variantes como probabilistic PCA con ruido isótropo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4343,
+   "fin_s": 4539
+  },
+  {
+   "inicio": "1:15:39",
+   "tema": "Reformulación con ruido aditivo y propiedad de escala-ubicación",
+   "detalle": "Se reescribe el modelo como x = μ + Lz + ε con ε ~ N(0, Ψ) y se justifica la equivalencia con la propiedad de escala y ubicación de las gaussianas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4539,
+   "fin_s": 4875
+  },
+  {
+   "inicio": "1:21:15",
+   "tema": "Distribución conjunta gaussiana de (x, z)",
+   "detalle": "Se calculan la media y la covarianza de la conjunta (z, x): media 0 y μ, covarianzas I, L^T, L y LL^T + Ψ, identificando observada x, latente z y parámetros μ, L, Ψ.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4875,
+   "fin_s": 5309
+  },
+  {
+   "inicio": "1:28:29",
+   "tema": "Por qué no hay solución cerrada por MLE",
+   "detalle": "Se escribe la log-verosimilitud marginal de x, gaussiana con media μ y covarianza LL^T + Ψ, y se concluye que maximizarla directamente no tiene solución cerrada, por lo que se usa EM.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5309,
+   "fin_s": 5508
+  },
+  {
+   "inicio": "1:31:48",
+   "tema": "E-step: posterior gaussiano p(z|x) y complemento de Schur",
+   "detalle": "Se obtiene p(z|x) como gaussiana con media L^T(LL^T + Ψ)^-1(x - μ) y covarianza dada por el complemento de Schur, usando la fórmula de condicionales gaussianos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5508,
+   "fin_s": 5810
+  },
+  {
+   "inicio": "1:36:50",
+   "tema": "M-step de factor analysis: ELBO y cancelación de términos",
+   "detalle": "Se escribe el ELBO como esperanza y se eliminan los términos sin parámetros (log q y log p(z)), quedando solo log p(x|z) para maximizar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5810,
+   "fin_s": 6195
+  },
+  {
+   "inicio": "1:43:15",
+   "tema": "Actualizaciones de L, μ y Ψ en el M-step",
+   "detalle": "Se derivan las expresiones cerradas de L (usando los momentos del posterior), μ como promedio de los x y Ψ como la diagonal de una matriz de covarianza ajustada, aclarando que no hace falta memorizarlas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6195,
+   "fin_s": 6579
+  },
+  {
+   "inicio": "1:49:39",
+   "tema": "Advertencia sobre la forma correcta de describir EM",
+   "detalle": "Se aclara que la versión simplificada E-step = esperanza y M-step = maximización solo vale en modelos simples, y que el procedimiento correcto es construir el posterior en el E-step y maximizar el ELBO en el M-step.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6579,
+   "fin_s": 6730
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

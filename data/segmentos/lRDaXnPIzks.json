@@ -1,0 +1,136 @@
+{
+ "resumen": "Clase de Stanford CS224R sobre offline RL: cómo aprender una política a partir de un dataset fijo sin recolectar datos nuevos. Se explica el problema del distribution shift y la sobreestimación de Q en acciones out-of-distribution, y se presentan métodos de imitation learning ponderado (AWR, AWAC) e Implicit Q-Learning con expectile regression.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "offline RL",
+  "distribution shift",
+  "behavior policy",
+  "out-of-distribution actions",
+  "sobreestimación de Q",
+  "filtered imitation learning",
+  "advantage-weighted regression",
+  "trajectory stitching",
+  "AWAC",
+  "expectile regression",
+  "Implicit Q-Learning",
+  "bootstrapping / TD"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de RL online y value functions",
+   "detalle": "Se repasan policy gradients, actor-critic y las tres formas de ajustar value functions: Monte Carlo, TD bootstrapping y Q-functions off-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 495
+  },
+  {
+   "inicio": "08:15",
+   "tema": "Q-learning vs soft actor-critic",
+   "detalle": "Respuesta a una pregunta sobre la diferencia del target en Q-learning, que usa el max sobre la siguiente acción para aprender el Q de la política óptima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 495,
+   "fin_s": 588
+  },
+  {
+   "inicio": "09:48",
+   "tema": "Por qué offline RL: motivación y casos",
+   "detalle": "Se plantea el setup de aprender de un dataset fijo y casos donde conviene: manejo, medicina y reutilización de datos entre experimentos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 588,
+   "fin_s": 830
+  },
+  {
+   "inicio": "13:50",
+   "tema": "Formalización: behavior policy y distribution shift",
+   "detalle": "Se define el dataset como generado por una behavior policy pi beta y se señala el distribution shift entre esa política y la aprendida.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 830,
+   "fin_s": 1164
+  },
+  {
+   "inicio": "19:24",
+   "tema": "Por qué falla un algoritmo off-policy offline",
+   "detalle": "Se muestra cómo un Q-function inicializado al azar sobreestima acciones out-of-distribution y la política las explota.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1164,
+   "fin_s": 1578
+  },
+  {
+   "inicio": "26:18",
+   "tema": "Mitigar la sobreestimación y stitching",
+   "detalle": "Se discute por qué imitation learning evita acciones fuera de distribución y cómo offline RL puede combinar partes de trayectorias (stitching).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1578,
+   "fin_s": 1804
+  },
+  {
+   "inicio": "30:04",
+   "tema": "Baseline: filtered imitation learning",
+   "detalle": "Se propone imitar solo las trayectorias con recompensa en el top percentil como baseline simple de offline RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1804,
+   "fin_s": 1962
+  },
+  {
+   "inicio": "32:42",
+   "tema": "Imitación ponderada por advantage exponenciado",
+   "detalle": "Se introduce el objetivo que pondera el log-likelihood por exp(advantage), aproxima una restricción KL y permite stitching.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1962,
+   "fin_s": 2408
+  },
+  {
+   "inicio": "40:08",
+   "tema": "Advantage-weighted regression con Monte Carlo",
+   "detalle": "Se estima el advantage con value function por Monte Carlo y se analiza el caso de datos determinísticos, donde se recae en imitation learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2408,
+   "fin_s": 2970
+  },
+  {
+   "inicio": "49:30",
+   "tema": "Algoritmo AWR completo y sus límites",
+   "detalle": "Se resume el algoritmo con su hiperparámetro de temperatura, sus ventajas de simplicidad y la limitación de estimar el advantage solo de pi beta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2970,
+   "fin_s": 3134
+  },
+  {
+   "inicio": "52:14",
+   "tema": "AWAC: bootstrapping con acciones del dataset",
+   "detalle": "Se usa a' muestreada del dataset en el target TD para evitar consultar Q en acciones fuera de distribución.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3134,
+   "fin_s": 3227
+  },
+  {
+   "inicio": "53:47",
+   "tema": "Expectile regression para superar a pi beta",
+   "detalle": "Se propone una pérdida asimétrica que ajusta un percentil de la distribución de retornos para estimar el valor de una política mejor que la del dataset.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3227,
+   "fin_s": 3748
+  },
+  {
+   "inicio": "1:02:28",
+   "tema": "Implicit Q-Learning y preguntas",
+   "detalle": "Se arma IQL ajustando V con expectile loss y Q con MSE, luego se extrae la política con AWR, y se discute el rol de lambda.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3748,
+   "fin_s": 3978
+  },
+  {
+   "inicio": "1:06:18",
+   "tema": "Resumen y recomendaciones prácticas",
+   "detalle": "Se cierra con los puntos clave de offline RL, la recomendación de IQL u filtered BC como baseline y la variante IDQL con diffusion policies.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3978,
+   "fin_s": 4071
+  }
+ ],
+ "modelo": "sonnet"
+}

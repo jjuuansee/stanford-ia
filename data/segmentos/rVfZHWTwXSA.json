@@ -1,0 +1,177 @@
+{
+ "resumen": "La clase inicia el bloque de aprendizaje no supervisado con clustering y el algoritmo k-means, y después presenta la detección de anomalías mediante density estimation con mezclas de gaussianas. La parte central desarrolla el algoritmo EM (expectation-maximization), su interpretación como cota inferior de la log-verosimilitud y su derivación con la desigualdad de Jensen.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Aprendizaje no supervisado",
+  "Clustering",
+  "k-means",
+  "Cluster centroids",
+  "Función de costo de k-means",
+  "Density estimation",
+  "Detección de anomalías",
+  "Mezcla de gaussianas",
+  "Variables latentes",
+  "Algoritmo EM",
+  "Desigualdad de Jensen",
+  "Cota inferior de la log-verosimilitud"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del examen parcial y temario",
+   "detalle": "Se anuncian las fechas del parcial take-home, que cubre hasta EM inclusive, y la ausencia de sección el viernes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Introducción al aprendizaje no supervisado y clustering",
+   "detalle": "Se diferencia el aprendizaje no supervisado del supervisado y se presenta la segmentación de mercado como caso de uso del clustering.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 34,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Animación del algoritmo k-means",
+   "detalle": "Se muestra de forma intuitiva cómo k-means alterna asignar puntos al centroide más cercano y mover los centroides al promedio de sus puntos hasta converger.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 160,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Formalización de los pasos de k-means",
+   "detalle": "Se escriben matemáticamente la inicialización aleatoria de los centroides, la asignación de cada ejemplo y la actualización de las medias, con una discusión sobre la norma L2.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 320,
+   "fin_s": 617
+  },
+  {
+   "inicio": "10:17",
+   "tema": "Convergencia de k-means y función de costo",
+   "detalle": "Se define la función de costo como suma de distancias cuadradas a los centroides, que nunca crece en cada iteración y por eso garantiza convergencia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 617,
+   "fin_s": 813
+  },
+  {
+   "inicio": "13:33",
+   "tema": "Elegir k y mínimos locales en k-means",
+   "detalle": "Se explica que el número de clusters suele elegirse según la aplicación y que k-means puede quedar atrapado en mínimos locales, por lo que conviene correrlo varias veces.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 813,
+   "fin_s": 973
+  },
+  {
+   "inicio": "16:13",
+   "tema": "Density estimation y detección de anomalías",
+   "detalle": "Se motiva el problema con motores de avión, redes de telecomunicaciones y seguridad informática, modelando p(x) y marcando como anomalía los ejemplos de baja probabilidad.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 973,
+   "fin_s": 1299
+  },
+  {
+   "inicio": "21:39",
+   "tema": "Mezcla de gaussianas en un caso unidimensional",
+   "detalle": "Se plantea un ejemplo 1D donde los datos parecen venir de dos gaussianas, y se pregunta qué pasa si no se sabe de cuál proviene cada ejemplo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1299,
+   "fin_s": 1447
+  },
+  {
+   "inicio": "24:07",
+   "tema": "Variables latentes y máxima verosimilitud con z conocida",
+   "detalle": "Se define la variable latente z como multinomial con parámetros phi, se compara con GDA y se muestra que, si z fuera conocida, las estimaciones por MLE serían directas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1447,
+   "fin_s": 1793
+  },
+  {
+   "inicio": "29:53",
+   "tema": "Pasos E y M del algoritmo EM",
+   "detalle": "Se describe el paso E, que calcula w_ij como probabilidad posterior mediante Bayes, y el paso M, que reemplaza el indicador por w_ij en las fórmulas de MLE.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1793,
+   "fin_s": 2219
+  },
+  {
+   "inicio": "36:59",
+   "tema": "EM como k-means con asignación blanda",
+   "detalle": "Se compara EM con k-means: en lugar de asignar cada punto a un solo centroide, EM reparte cada ejemplo con pesos probabilísticos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2219,
+   "fin_s": 2549
+  },
+  {
+   "inicio": "42:29",
+   "tema": "Interpretación de los pesos w_ij y preguntas",
+   "detalle": "Se responde a preguntas sobre el significado de los pesos como grado de pertenencia de cada ejemplo a cada gaussiana, con el ejemplo de las dos plantas de motores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2549,
+   "fin_s": 2750
+  },
+  {
+   "inicio": "45:50",
+   "tema": "Adelanto de factor analysis y motivación de la derivación",
+   "detalle": "Se anticipa que la clase siguiente tratará factor analysis para datos de muy alta dimensión y que hace falta una derivación rigurosa de EM.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2750,
+   "fin_s": 2906
+  },
+  {
+   "inicio": "48:26",
+   "tema": "Desigualdad de Jensen para funciones convexas",
+   "detalle": "Se enuncia la desigualdad de Jensen, se ilustra con un ejemplo de dos puntos y una cuerda, y se aclara cuándo vale la igualdad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2906,
+   "fin_s": 3395
+  },
+  {
+   "inicio": "56:35",
+   "tema": "Jensen cóncava aplicada al logaritmo",
+   "detalle": "Se pasa a la forma cóncava de Jensen, aplicada a la función log, y se plantea el problema de estimar la densidad maximizando la log-verosimilitud con variables latentes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3395,
+   "fin_s": 3584
+  },
+  {
+   "inicio": "59:44",
+   "tema": "Idea geométrica de la cota inferior en EM",
+   "detalle": "Se muestra con un dibujo que el paso E construye una cota inferior que coincide con la log-verosimilitud en el valor actual de theta, y el paso M la maximiza.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3584,
+   "fin_s": 3841
+  },
+  {
+   "inicio": "1:04:01",
+   "tema": "Construcción de la cota inferior con Q_i",
+   "detalle": "Se multiplica y divide por una distribución Q_i de z_i y se aplica Jensen para obtener una cota inferior de la log-verosimilitud, con una explicación de la esperanza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3841,
+   "fin_s": 4304
+  },
+  {
+   "inicio": "1:11:44",
+   "tema": "Elegir Q_i para que la cota sea ajustada",
+   "detalle": "Se exige que la cota sea tight en el theta actual, lo que lleva a elegir Q_i como la probabilidad posterior normalizada de z_i.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4304,
+   "fin_s": 4658
+  },
+  {
+   "inicio": "1:17:38",
+   "tema": "Algoritmo EM completo y por qué no maximizar directo",
+   "detalle": "Se resume EM como iteración de pasos E y M que maximiza una cota inferior, y se explica que maximizar la log-verosimilitud directamente no tiene solución analítica en mezclas de gaussianas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4658,
+   "fin_s": 4831
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

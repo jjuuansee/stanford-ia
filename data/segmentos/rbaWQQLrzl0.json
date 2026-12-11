@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase sobre aprendizaje por refuerzo autónomo para robots: por qué el RL tradicional depende de resets humanos entre episodios y cómo eliminarlos. Se presentan algoritmos reset-free (forward-backward RL, MEDAL, práctica multitarea con task proposers) y el setting de single-life RL, donde el agente debe adaptarse durante el despliegue sin resets.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Meta-learning, multitarea y transfer"
+ ],
+ "conceptos": [
+  "autonomous RL",
+  "reset-free learning",
+  "episodic vs non-episodic",
+  "deployed policy evaluation",
+  "continuing policy evaluation",
+  "forward-backward RL",
+  "MEDAL",
+  "discriminator como reward",
+  "task proposer",
+  "single-life RL",
+  "drift de estados",
+  "safety constraints"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la clase y objetivos",
+   "detalle": "Se presenta el tema de autonomía en RL para robots y el plan de la clase, incluyendo el guest lecture de sim to real del miércoles.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "El problema de los resets en RL real",
+   "detalle": "El RL tradicional asume que el agente vuelve mágicamente al estado inicial entre intentos, lo que en robots físicos requiere intervención humana, con ejemplos de navegación, grasping y manipulación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 66,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Ejemplos reales y definición del objetivo",
+   "detalle": "Videos de humanos reseteando robots, y la idea de aprender sin resets o con resets muy infrecuentes (episodios más largos).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 445,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Evaluación: deployed vs continuing policy",
+   "detalle": "Se distinguen medir la calidad de la política aprendida al desplegarla y medir el reward promedio durante toda la vida del agente, con sus fórmulas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 575,
+   "fin_s": 963
+  },
+  {
+   "inicio": "16:03",
+   "tema": "Por qué falla aumentar la longitud del episodio",
+   "detalle": "Con SAC y episodios más largos el desempeño empeora por drift fuera de los estados buenos y por colapso de la distribución del replay buffer cerca del goal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 963,
+   "fin_s": 1351
+  },
+  {
+   "inicio": "22:31",
+   "tema": "Forward-backward RL",
+   "detalle": "Se aprende una política forward que hace la tarea y una backward que la deshace, usando dos funciones de reward y sin resets.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1351,
+   "fin_s": 1704
+  },
+  {
+   "inicio": "28:24",
+   "tema": "MEDAL: resetear hacia estados del experto",
+   "detalle": "La política backward vuelve a estados de las demostraciones usando un discriminador como reward, evitando drift y colapso de distribución.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1704,
+   "fin_s": 2121
+  },
+  {
+   "inicio": "35:21",
+   "tema": "Benchmark EARL y resultados",
+   "detalle": "Se comparan SAC, oráculo y algoritmos reset-free en EARL, y se muestran corridas en robots reales y desafíos de dificultad desbalanceada entre forward y backward.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2121,
+   "fin_s": 2533
+  },
+  {
+   "inicio": "42:13",
+   "tema": "Práctica multitarea con grafo de tareas",
+   "detalle": "En lugar de forward y backward, el agente practica distintas tareas según el estado, con una política multitarea condicionada y un proponedor de tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2533,
+   "fin_s": 2921
+  },
+  {
+   "inicio": "48:41",
+   "tema": "Cómo elegir tareas: grafos, VLMs y goals",
+   "detalle": "Se discuten grafos predefinidos versus proponer tareas con un VLM, generar imágenes objetivo con un modelo de difusión, y la diferencia con aprendizaje jerárquico.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2921,
+   "fin_s": 3207
+  },
+  {
+   "inicio": "53:27",
+   "tema": "Single-life RL: adaptarse al desplegar",
+   "detalle": "Se plantea el setting donde tras entrenar el agente tiene una sola vida para recuperarse de errores y adaptarse a situaciones fuera de distribución sin resets.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3207,
+   "fin_s": 3401
+  },
+  {
+   "inicio": "56:41",
+   "tema": "Fine-tuning online y ideas para recuperarse",
+   "detalle": "El fine-tuning con RL se queda atascado; se proponen guiar al agente hacia estados familiares, adaptar en espacio de skills de alto nivel y usar LLMs con sentido común.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3401,
+   "fin_s": 3777
+  },
+  {
+   "inicio": "1:02:57",
+   "tema": "Seguridad y VLMs al navegar",
+   "detalle": "Preguntas sobre safety constraints, políticas de recuperación y uso de VLMs para estrategias de alto nivel, más el resumen final de la clase.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3777,
+   "fin_s": 3944
+  }
+ ],
+ "modelo": "sonnet"
+}

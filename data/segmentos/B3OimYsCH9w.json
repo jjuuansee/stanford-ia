@@ -1,0 +1,161 @@
+{
+ "resumen": "La clase introduce el aprendizaje no supervisado, en el que solo se dispone de datos sin etiquetas y el objetivo es modelar su estructura mediante una función de pérdida que mide cuán implausible es cada dato. Se presentan modelos como el punto representativo y K-means, y se usan para detectar anomalías, imputar valores faltantes (con ejemplos como sistemas de recomendación) y reinterpretar el aprendizaje supervisado como un caso particular de imputación. Por último se explican el algoritmo de K-means, su convergencia y cómo elegir el número de clusters k con validación.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "aprendizaje no supervisado",
+  "función de pérdida como modelo de datos",
+  "log-verosimilitud negativa",
+  "modelo de punto representativo",
+  "K-means",
+  "detección de anomalías por percentil",
+  "imputación de valores faltantes",
+  "riesgo empírico",
+  "asignación y actualización de centroides",
+  "convergencia de K-means",
+  "validación con RMSE",
+  "elección de k"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al aprendizaje no supervisado",
+   "detalle": "Se contrasta el aprendizaje supervisado, con pares de datos u y v, con el no supervisado, que solo dispone de los registros u y busca modelarlos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Embeddings y función de pérdida como modelo",
+   "detalle": "Se define el embedding x = Phi(u) y la función de pérdida o implausibilidad l(x), que es pequeña para datos típicos y grande para datos inusuales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 134,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Modelos de datos: punto fijo y K-means",
+   "detalle": "Se presentan como ejemplos un modelo con un único vector representativo theta, con pérdida cuadrática o L1, y el modelo K-means con k representantes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 261,
+   "fin_s": 424
+  },
+  {
+   "inicio": "07:04",
+   "tema": "Rol de la pérdida en supervisado y no supervisado",
+   "detalle": "En supervisado la pérdida sirve para elegir un predictor, mientras que en no supervisado la pérdida es el propio modelo de datos y el objetivo principal.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 424,
+   "fin_s": 461
+  },
+  {
+   "inicio": "07:41",
+   "tema": "Detección de anomalías con umbral por percentil",
+   "detalle": "Se ajusta el modelo, se fija un umbral en el percentil 99 de las pérdidas observadas y se marcan como anómalos los nuevos datos que lo superan, con el ejemplo de monitoreo de tráfico de red.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 461,
+   "fin_s": 588
+  },
+  {
+   "inicio": "09:48",
+   "tema": "Imputación de entradas faltantes",
+   "detalle": "Se define el conjunto de entradas conocidas y se completa x_hat en las faltantes eligiendo los valores que minimizan la pérdida.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 588,
+   "fin_s": 721
+  },
+  {
+   "inicio": "12:01",
+   "tema": "Sistemas de recomendación y el Netflix Challenge",
+   "detalle": "Se ilustra la imputación con calificaciones de clientes a películas, donde las entradas imputadas altas se usan para recomendar títulos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 721,
+   "fin_s": 852
+  },
+  {
+   "inicio": "14:12",
+   "tema": "Imputación de features y detección de entradas anómalas",
+   "detalle": "Se usa la imputación para completar features faltantes antes de aplicar aprendizaje supervisado, en lugar de descartar registros, y para detectar entradas anómalas comparando cada valor con su imputación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 852,
+   "fin_s": 1009
+  },
+  {
+   "inicio": "16:49",
+   "tema": "Aprendizaje supervisado como caso de imputación",
+   "detalle": "Se concatena x con y en un vector x tilde y se imputan las últimas componentes, que faltan en todos los registros, con lo cual la predicción queda formulada como imputación.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1009,
+   "fin_s": 1107
+  },
+  {
+   "inicio": "18:27",
+   "tema": "Ejemplo gráfico de imputación con modelo constante",
+   "detalle": "Con un modelo constante theta igual a la media de los datos, se imputa la componente faltante proyectando el punto sobre la recta de la componente conocida, lo que da x_hat_1 = 0.79.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1107,
+   "fin_s": 1267
+  },
+  {
+   "inicio": "21:07",
+   "tema": "Imputación con modelo K-means",
+   "detalle": "Se encuentra el representante más cercano usando solo las entradas conocidas, y las faltantes se completan copiando las componentes correspondientes de ese representante.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1267,
+   "fin_s": 1604
+  },
+  {
+   "inicio": "26:44",
+   "tema": "Validación de modelos e imputación",
+   "detalle": "Se separan train y test, se enmascaran entradas del conjunto de test, se imputan y se mide el error con RMSE para validar el método.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1604,
+   "fin_s": 1667
+  },
+  {
+   "inicio": "27:47",
+   "tema": "Ajuste del modelo por minimización del riesgo empírico",
+   "detalle": "Se elige theta minimizando la pérdida promedio; con pérdida cuadrática el óptimo es la media y con pérdida L1 es la mediana elemento a elemento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1667,
+   "fin_s": 1830
+  },
+  {
+   "inicio": "30:30",
+   "tema": "Objetivo de K-means y asignaciones",
+   "detalle": "Se formula el objetivo de K-means como el promedio de la distancia al cuadrado entre cada x_i y su representante más cercano, introduciendo el vector de asignaciones c.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1830,
+   "fin_s": 1897
+  },
+  {
+   "inicio": "31:37",
+   "tema": "Algoritmo de K-means: asignar y actualizar",
+   "detalle": "Se alterna entre asignar cada dato al centroide más cercano y mover cada centroide a la media de sus datos asignados, lo que es una heurística para minimizar el riesgo empírico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1897,
+   "fin_s": 2264
+  },
+  {
+   "inicio": "37:44",
+   "tema": "Ejemplo visual de convergencia de K-means",
+   "detalle": "Con tres centroides iniciales aleatorios se muestran las reasignaciones de colores y los movimientos de los centroides hasta converger en cuatro iteraciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2264,
+   "fin_s": 2469
+  },
+  {
+   "inicio": "41:09",
+   "tema": "Elección de k con curvas de validación",
+   "detalle": "Se comparan la pérdida de entrenamiento, la de test y el error de imputación en función de k, y se concluye que k=3 es razonable porque los datos forman tres clusters naturales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2469,
+   "fin_s": 2580
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

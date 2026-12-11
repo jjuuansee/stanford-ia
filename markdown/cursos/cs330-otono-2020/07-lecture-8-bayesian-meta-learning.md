@@ -1,0 +1,37 @@
+# Lecture 8 - Bayesian Meta-Learning
+
+**CS330 — Deep Multi-task and Meta Learning (Otoño 2020)** · Clase 7 de 14 · 1 h 26 min · [Ver en YouTube](https://www.youtube.com/watch?v=CxOTXXkpJOg)
+
+## Resumen
+
+Clase de la serie CS330 de Stanford sobre meta-learning bayesiano: se formaliza la estructura compartida entre tareas con un modelo gráfico y una variable latente, y se muestra por qué conviene representar distribuciones y no solo predicciones puntuales. Luego se revisan técnicas de variational inference, ensembles y métodos basados en MAML para obtener posteriors sobre los parámetros específicos de cada tarea, y cierra con formas de evaluar la incertidumbre.
+
+**Temas:** [Meta-learning, multitarea y transfer](../../temas/meta-learning-multitarea-y-transfer.md) · [Modelos generativos (difusión, VAE, GAN, flujos)](../../temas/modelos-generativos-difusion-vae-gan-flujos.md) · [Probabilidad, estadística y matemática](../../temas/probabilidad-estadistica-y-matematica.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** Meta-learning bayesiano, Variable latente compartida (theta), Modelo gráfico y plate notation, Incertidumbre aleatórica vs epistémica, Evidence lower bound (ELBO), Variational inference y amortized inference, Reparameterization trick, MAML como inferencia MAP, Ensembles de MAML y Stein variational gradient, Posterior no gaussiano con muestreo de theta, Reliability diagrams y calibración, Active learning con incertidumbre
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=CxOTXXkpJOg) | **Introducción, objetivos y disclaimers de la clase** | Se presentan los objetivos de entender meta-learning como inferencia bayesiana y representar incertidumbre sobre parámetros y predicciones. |
+| [01:38](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=98s) | **Recap de perspectivas y propiedades de meta-learning** | Se repasan el enfoque de computation graph (black-box, optimización, no paramétrico) y las propiedades de expresividad, consistencia y uncertainty awareness. |
+| [03:43](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=223s) | **Estructura compartida como variable latente theta** | Se modela la estructura entre tareas como dependencia estadística de una información latente compartida que conecta con los parámetros específicos de cada tarea. |
+| [07:20](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=440s) | **Ejercicios: cuándo meta-learning supera aprender desde cero** | Se analiza que conviene cuando la información mutua entre theta y phi_i es alta y no está en los datos de entrenamiento, y qué pasa si la entropía es cero. |
+| [12:13](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=733s) | **Ejemplos de qué captura theta: senoides e idiomas** | Para senoides theta captura la forma general sin amplitud ni fase, y para traducción captura estructuras gramaticales compartidas y no el vocabulario específico. |
+| [15:27](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=927s) | **Meta-overfitting con pocas tareas de entrenamiento** | Con pocas tareas, theta se vuelve demasiado estrecha y se ajusta al conjunto de entrenamiento en lugar de a la distribución real de tareas. |
+| [19:10](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=1150s) | **Por qué representar distribuciones y no puntos** | Se justifica expresar la distribución sobre phi cuando hay ambigüedad, en aplicaciones críticas como imágenes médicas, y para active learning y exploración. |
+| [24:22](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=1462s) | **Primera versión: salida de distribución sobre y_test** | Se propone que la red entregue los parámetros de una distribución sobre la etiqueta, pero esto no modela la incertidumbre sobre la función subyacente y tiende a ser mal calibrado. |
+| [32:23](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=1943s) | **Toolbox de Bayesian deep learning** | Se repasan latent variable models con variational inference, ensembles bayesianos, redes bayesianas, normalizing flows y energy-based models y GANs. |
+| [36:41](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=2201s) | **Variational inference y derivación del ELBO** | Se deriva la cota inferior de la log-verosimilitud con una distribución variacional q(z), aplicando Jensen, y se muestra su forma como reconstrucción menos KL. |
+| [46:37](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=2797s) | **Reparameterization trick para propagar gradientes** | Se explica cómo reescribir el muestreo de una Gaussiana como media más desvío por ruido estándar para poder hacer backpropagation a través de la variable latente. |
+| [50:35](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=3035s) | **VI amortizada para meta-learning black-box** | Se plantea que q(phi \| D_train, theta) sea una red que infiere la distribución de parámetros por tarea, con un término de KL que la regulariza y la etiqueta de test como verosimilitud. |
+| [55:18](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=3318s) | **Ventajas y límites de la variante black-box bayesiana** | Se obtienen distribuciones no gaussianas sobre y_test, pero la distribución sobre phi debe ser gaussiana para poder usar KL y reparameterization trick. |
+| [58:34](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=3514s) | **MAML como inferencia bayesiana aproximada** | Se interpreta MAML como una aproximación MAP de la integral sobre phi, usando que gradient descent con early stopping equivale a MAP con prior gaussiano centrado en la inicialización. |
+| [1:01:12](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=3672s) | **Optimización bayesiana: SGD como inferencia y ensembles** | Se propone que q ejecute SGD sobre media y varianza de los pesos, y luego se usan ensembles de MAML con Stein variational gradient para lograr una distribución no gaussiana. |
+| [1:05:30](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=3930s) | **Posterior no gaussiano sobre theta y phi** | Se describe un método que aprende un prior sobre theta de modo que pequeñas perturbaciones y gradient descent lleven a distintos modos de phi, usando amortized variational inference. |
+| [1:09:49](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=4189s) | **Resumen comparativo de los métodos bayesianos** | Se comparan la salida de distribución sobre y_test, los métodos black-box con VI, los ensembles y el método híbrido, destacando sus ventajas y limitaciones. |
+| [1:10:53](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=4253s) | **Cómo evaluar métodos bayesianos de meta-learning** | Se discuten benchmarks como miniImagenet, toy problems con ambigüedad, mode coverage, reliability diagrams y evaluación en active learning con incertidumbre. |
+| [1:16:46](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=4606s) | **Preguntas sobre mean field y posteriors no gaussianos** | Se aclara que los métodos ya usan una aproximación tipo mean field con Gaussianas independientes y se discute si normalizing flows mejorarían la expresividad. |
+| [1:19:32](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=4772s) | **Memorización y tamaño de los ensembles** | Se plantea que los métodos bayesianos podrían ser más robustos a la memorización, y se explica que pocos miembros de ensemble bastan para estimar el desacuerdo entre modelos. |
+| [1:22:09](https://www.youtube.com/watch?v=CxOTXXkpJOg&t=4929s) | **Incertidumbre en los datos vs en el modelo** | Se distingue la incertidumbre de ruido en los datos, más fácil de capturar, de la incertidumbre del modelo, que es clave para datos fuera de distribución y para interpretar reliability diagrams. |

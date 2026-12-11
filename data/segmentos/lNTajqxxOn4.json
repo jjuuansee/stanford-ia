@@ -1,0 +1,121 @@
+{
+ "resumen": "Clase sobre representation learning y embeddings: cómo entrenarlos con supervised pre-training y con contrastive learning (SimCLR) sin labels, y cómo se usan en semantic search. Cierra con retrieval augmented generation (RAG) para darle a un LLM información propietaria sin hacer fine-tuning.",
+ "temas": [
+  "NLP y embeddings",
+  "RAG y recuperación de información",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "embeddings",
+  "linear probe",
+  "supervised pre-training",
+  "contrastive learning",
+  "data augmentation",
+  "SimCLR loss",
+  "positive y negative pairs",
+  "hard negatives",
+  "cosine similarity",
+  "semantic search",
+  "vector database",
+  "RAG"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de embeddings y similitud",
+   "detalle": "Se define el mapeo phi theta de un input a un vector y la idea de que inputs similares queden cerca en el espacio euclídeo, útil para similarity search.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Supervised pre-training para representaciones",
+   "detalle": "Se usa la penúltima capa de una red entrenada para clasificar (p. ej. ImageNet) como embedding, con la limitación de depender de muchos labels costosos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 192,
+   "fin_s": 487
+  },
+  {
+   "inicio": "08:07",
+   "tema": "Preguntas sobre labels y representaciones",
+   "detalle": "Se aclara que no existe una representación ground truth y por qué los píxeles crudos no sirven como embeddings semánticos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 487,
+   "fin_s": 747
+  },
+  {
+   "inicio": "12:27",
+   "tema": "Contrastive learning: augmentations y colapso",
+   "detalle": "Se generan dos augmentations de una imagen para acercarlas y se agregan imágenes distintas como negativos para evitar que todo colapse a un punto.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 747,
+   "fin_s": 938
+  },
+  {
+   "inicio": "15:38",
+   "tema": "Discusión sobre negativos que en realidad son similares",
+   "detalle": "Se discute que tratar imágenes parecidas como negativas es un daño colateral aceptable porque la mayoría de los pares aleatorios sí son distintos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 938,
+   "fin_s": 1571
+  },
+  {
+   "inicio": "26:11",
+   "tema": "La loss de SimCLR y la matriz de similitud",
+   "detalle": "Se arma la matriz de similitudes con inner products entre augmentations y se formula la loss como un softmax con cross entropy que busca diagonales grandes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1571,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Interpretación de la loss y pares negativos",
+   "detalle": "Se analiza la monotonía de la loss, la proporción de pares negativos frente a positivos y cómo crear pares positivos imagen-texto.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2207,
+   "fin_s": 2489
+  },
+  {
+   "inicio": "41:29",
+   "tema": "Hard negatives y costo computacional",
+   "detalle": "Se explica el negative mining, el muestreo de batches de fuentes similares y que el costo real está en los forward passes y no en la matriz B².",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2489,
+   "fin_s": 2901
+  },
+  {
+   "inicio": "48:21",
+   "tema": "Pares positivos para texto",
+   "detalle": "Para lenguaje, donde no hay augmentations, se arman pares positivos como título y headers contra el texto crudo del mismo documento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2901,
+   "fin_s": 2963
+  },
+  {
+   "inicio": "49:23",
+   "tema": "Semantic search y vector databases",
+   "detalle": "Se precomputan los embeddings de los documentos y se busca el vecino más cercano a la query por inner product, con fuerza bruta o con una vector database.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2963,
+   "fin_s": 3184
+  },
+  {
+   "inicio": "53:04",
+   "tema": "RAG: retrieval augmented generation",
+   "detalle": "Se recuperan documentos relevantes del corpus propietario y se pasan en el contexto del LLM, con ventajas de modularidad, permisos y facilidad para borrar información.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3184,
+   "fin_s": 3502
+  },
+  {
+   "inicio": "58:22",
+   "tema": "Búsqueda con regex y cierre",
+   "detalle": "Se menciona que algunos sistemas de código usan regular expressions generadas por LLMs en vez de semantic search, y que la mejor estrategia de retrieval depende de la aplicación.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3502,
+   "fin_s": 3642
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,160 @@
+{
+ "resumen": "La clase retoma la entropy rate y la entropía condicional para procesos de Markov y estacionarios, y muestra cómo la codificación aritmética con modelos condicionales alcanza esas cotas. Luego conecta predicción y compresión, presenta modelos K-order adaptativos y sus limitaciones, y cierra con experimentos de compresión usando LLMs.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Entropía condicional",
+  "Entropy rate",
+  "Cadena de Markov",
+  "Procesos estacionarios",
+  "Arithmetic coding con modelo condicional",
+  "Predicción como compresión",
+  "Log-loss y cross entropy",
+  "Modelos K-order adaptativos",
+  "Conteos esparsos",
+  "Minimum description length",
+  "Memorización en LLMs"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se anuncian los temas de la clase: entropy rate, compresión de texto y el inicio de LZ77 para la próxima.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Repaso de Markov, estacionariedad y entropía condicional",
+   "detalle": "Se recuerdan las cadenas de Markov de orden K, los procesos estacionarios, la entropía condicional y la regla de la cadena.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 37,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Ejercicio de tarea sobre cadena de Markov",
+   "detalle": "Se resuelve paso a paso el cálculo de entropías marginales y condicionales de una cadena de Markov y se verifica si es estacionaria.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 289,
+   "fin_s": 759
+  },
+  {
+   "inicio": "12:39",
+   "tema": "Entropy rate: bloques frente a enfoque incremental",
+   "detalle": "Se comparan la codificación por bloques de longitud n con la codificación condicional símbolo a símbolo, y por qué la primera pierde correlación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 759,
+   "fin_s": 945
+  },
+  {
+   "inicio": "15:45",
+   "tema": "Arithmetic coding con probabilidades condicionales",
+   "detalle": "Se repasa cómo los intervalos se subdividen según la probabilidad condicional al contexto, y que el costo es log(1/P) por símbolo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 945,
+   "fin_s": 1390
+  },
+  {
+   "inicio": "23:10",
+   "tema": "Modelos de contexto y mejor predicción",
+   "detalle": "Se muestra que un predictor mejor asigna mayor probabilidad a lo observado, lo que da menos bits, con ejemplos de predicción de palabras en LLaMA.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1390,
+   "fin_s": 1932
+  },
+  {
+   "inicio": "32:12",
+   "tema": "Decodificación simétrica y necesidad del mismo modelo",
+   "detalle": "El decoder usa el mismo modelo y el mismo historial, decodifica un símbolo por paso y lo incorpora al pasado.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1932,
+   "fin_s": 2120
+  },
+  {
+   "inicio": "35:20",
+   "tema": "Modelos adaptativos frente a de dos pasadas",
+   "detalle": "Se comparan construir el modelo primero y guardarlo, o actualizarlo símbolo a símbolo, con sus ventajas, costos y errores típicos como probabilidad cero o usar datos futuros.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2120,
+   "fin_s": 2594
+  },
+  {
+   "inicio": "43:14",
+   "tema": "Log-loss de ML y costo de compresión son iguales",
+   "detalle": "Se muestra que la cross entropy usada para entrenar clasificadores es el mismo costo que el de codificar con arithmetic coding, y que todo predictor es un compresor.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2594,
+   "fin_s": 2838
+  },
+  {
+   "inicio": "47:18",
+   "tema": "Modelo K-order adaptativo: ejemplo y experimentos",
+   "detalle": "Se hace un ejemplo paso a paso de un modelo de primer orden con conteos y luego se comparan órdenes 0 a 3 contra gzip y bzip2 sobre un texto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2838,
+   "fin_s": 3475
+  },
+  {
+   "inicio": "57:55",
+   "tema": "Limitaciones de los modelos K-order y conteos esparsos",
+   "detalle": "Se explica que la memoria crece exponencialmente con el orden, que los conteos se vuelven esparsos con datos chicos y que el modelo no entiende la semántica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3475,
+   "fin_s": 3826
+  },
+  {
+   "inicio": "63:46",
+   "tema": "Two-pass, entropía empírica y minimum description length",
+   "detalle": "Se muestra que con órdenes altos la entropía empírica baja a costa de almacenar el modelo, y que hay que minimizar tamaño del modelo más tamaño de datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3826,
+   "fin_s": 4074
+  },
+  {
+   "inicio": "67:54",
+   "tema": "Modelos avanzados: PPM, CTW, cmix y redes neuronales",
+   "detalle": "Se mencionan técnicas que mezclan contextos de distinto largo, como PPM y CTW, y compresores como cmix que combinan miles de modelos con una red neuronal.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4074,
+   "fin_s": 4475
+  },
+  {
+   "inicio": "74:35",
+   "tema": "LLMs como compresores y experimentos con textos",
+   "detalle": "Se argumenta que los LLMs entrenados con log-loss son compresores, y se prueban modelos sobre una novela de 2023 y un texto en Pali, donde les cuesta vencer a bzip2.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4475,
+   "fin_s": 4571
+  },
+  {
+   "inicio": "76:11",
+   "tema": "Memorización de LLaMA en Sherlock Holmes",
+   "detalle": "Se ve que LLaMA comprime muy bien Sherlock Holmes porque probablemente lo memorizó en el entrenamiento, lo que obliga a evaluar con datos no vistos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4571,
+   "fin_s": 4755
+  },
+  {
+   "inicio": "79:15",
+   "tema": "Conclusiones, recursos y evaluación con log-loss",
+   "detalle": "Se resumen los cuidados al evaluar compresión con LLMs, se sugiere calcular log-loss sin hacer arithmetic coding real y se recomiendan lecturas como el paper de DeepMind.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4755,
+   "fin_s": 4792
+  },
+  {
+   "inicio": "79:52",
+   "tema": "Cierre y anticipo de LZ77 para la próxima clase",
+   "detalle": "Se cierra la clase anticipando que la próxima vez se verá LZ77 y aspectos prácticos de compresión sin pérdida.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4792,
+   "fin_s": 4792
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

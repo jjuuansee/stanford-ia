@@ -1,0 +1,71 @@
+{
+ "resumen": "El video define con precisión el problema de predicción para extracción de relaciones con distance supervision: la entrada es un par de entidades (no una oración) y la salida es un booleano que indica si el par pertenece a una relación. Se explica cómo unir el corpus con la KB, cómo generar ejemplos negativos y por qué conviene tratar el problema como multi-label classification mediante binary relevance. Se cierra reformulándolo como clasificación binaria de triples KB.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "distance supervision",
+  "extracción de relaciones",
+  "corpus y KB",
+  "pares de entidades",
+  "bag of words",
+  "multi-class vs. multi-label classification",
+  "binary relevance",
+  "ejemplos negativos",
+  "falsos negativos",
+  "clasificación binaria de triples KB"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Formulación del problema de predicción",
+   "detalle": "Se definen las entradas y salidas del problema y cómo estas decisiones afectan la unión entre corpus y KB, los negativos y la clasificación multi-etiqueta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Unir corpus y KB: ejemplos vs. pares de entidades",
+   "detalle": "Se comparan dos formas de usar la KB: etiquetar oraciones específicas, o usar el corpus para construir una representación bag of words de cada par de entidades.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 102,
+   "fin_s": 357
+  },
+  {
+   "inicio": "05:57",
+   "tema": "Dataset que combina corpus y KB",
+   "detalle": "Se presenta la clase de dataset que une ambas fuentes y el conteo de ejemplos por relación y de ejemplos promedio por triple.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 357,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Generación de ejemplos negativos y falsos negativos",
+   "detalle": "Se buscan pares de entidades que co-ocurren en el corpus sin relación en la KB, lo que produce muchos más negativos que positivos y puede incluir falsos negativos por la incompletitud de la KB.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 451,
+   "fin_s": 610
+  },
+  {
+   "inicio": "10:10",
+   "tema": "Pares con múltiples relaciones y multi-label classification",
+   "detalle": "Se muestra que muchos pares pertenecen a varias relaciones, lo que justifica un enfoque multi-etiqueta, y se explica binary relevance con sus ventajas y limitaciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 610,
+   "fin_s": 803
+  },
+  {
+   "inicio": "13:23",
+   "tema": "Formulación final como clasificación binaria de triples",
+   "detalle": "Se resume el problema como predecir si un triple candidato (relación, entidad1, entidad2) es válido, y se propone usar el modelo para descubrir relaciones nuevas que podrían agregarse a la KB.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 803,
+   "fin_s": 888
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

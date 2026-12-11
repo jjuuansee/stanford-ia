@@ -1,0 +1,146 @@
+{
+ "resumen": "La charla presenta el trabajo del laboratorio de Mac Schwager en Stanford sobre cómo aprovechar foundation models para la autonomía espacial. Se abordan dos líneas: usar Transformers para generar trayectorias de naves que luego refina un optimizador numérico, y usar vision-language models (SpaceLAVA) para curación de datos y para planificación y monitoreo en robots lunares.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Foundation models",
+  "Trajectory optimization",
+  "Warm start",
+  "Transformers autorregresivos",
+  "Optimización numérica (SQP)",
+  "Vision-language models",
+  "SpaceLAVA",
+  "Anotación automática con GPT-4",
+  "Escasez de datos espaciales",
+  "Ground-in-the-loop",
+  "Planificación de rutas para rovers",
+  "Sim-to-real gap"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Contexto y definición de foundation models",
+   "detalle": "Se presenta el laboratorio, la motivación de la autonomía espacial y qué se entiende por foundation model, entrenado a escala de internet con self-supervised learning.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 168
+  },
+  {
+   "inicio": "02:48",
+   "tema": "Trayectorias espaciales y paradigma de warm start",
+   "detalle": "Se comparan los métodos de forma cerrada, optimización numérica y learning para trayectorias, y se propone usar redes para generar una buena solución inicial que luego refina un optimizador.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 168,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Transformers como predictores de secuencias",
+   "detalle": "Se explica que los Transformers predicen el siguiente elemento de una secuencia, y que estados y controles pueden tratarse como tokens en lugar de palabras.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 387,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "ART: entrenamiento y pruebas en free flyer",
+   "detalle": "Se presenta el método ART, entrenado sobre trayectorias optimizadas, y sus resultados en un free flyer y en simulación de acoplamiento tipo rendezvous, con menor tiempo de cómputo y mejor costo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 479,
+   "fin_s": 698
+  },
+  {
+   "inicio": "11:38",
+   "tema": "Sentido común de VLMs y segundo bloque",
+   "detalle": "Se introduce el segundo bloque, que evalúa cómo los vision-language models con razonamiento de sentido común pueden usarse en todo el stack de autonomía espacial.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 698,
+   "fin_s": 791
+  },
+  {
+   "inicio": "13:11",
+   "tema": "Tres desafíos de la robótica espacial",
+   "detalle": "Se señalan tres problemas: el alto costo de las operaciones con equipos en tierra, la generalización de conocimiento previo en entornos sin datos y la integración de múltiples modalidades de sensores.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 791,
+   "fin_s": 915
+  },
+  {
+   "inicio": "15:15",
+   "tema": "SpaceLAVA: dataset y fine-tuning de un VLM",
+   "detalle": "Se describe la estrategia de generar un dataset multimodal específico de espacio y hacer fine-tuning de un VLM open source, manteniendo datos generales para no perder capacidades.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 915,
+   "fin_s": 1037
+  },
+  {
+   "inicio": "17:17",
+   "tema": "Escasez de datos: anotación automática con GPT-4",
+   "detalle": "Se muestra cómo GPT-4 genera descripciones en lenguaje natural a partir de máscaras de segmentación de AI for Mars y crea unos 25k pares de preguntas y respuestas de astrofísica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1037,
+   "fin_s": 1224
+  },
+  {
+   "inicio": "20:24",
+   "tema": "Evaluación de SpaceLAVA frente a baselines",
+   "detalle": "Se comparan los resultados en tareas dentro y fuera de distribución, usando GPT-4 como juez, y se verifica que el modelo no pierde mucho conocimiento general.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1224,
+   "fin_s": 1474
+  },
+  {
+   "inicio": "24:34",
+   "tema": "Caso lunar: GPT-4 como planificador y monitor",
+   "detalle": "Se muestra un rover lunar simulado en el que GPT-4 recibe imágenes y una ruta del equipo en tierra, detecta terreno riesgoso y propone un camino alternativo, y luego se cierran las conclusiones del bloque.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1474,
+   "fin_s": 1819
+  },
+  {
+   "inicio": "30:19",
+   "tema": "Preguntas: sim-to-real y arquitectura unificada",
+   "detalle": "Se discute cómo tratar la brecha entre simulación y dinámica real con ruido en el entrenamiento, y si en el futuro un mismo modelo podrá generar texto y trayectorias.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1819,
+   "fin_s": 2009
+  },
+  {
+   "inicio": "33:29",
+   "tema": "Comparación con vehículos autónomos y cómputo",
+   "detalle": "Se explica que el sector espacial es más conservador que el automotriz y que, con menos cómputo disponible, se sigue la práctica de programación convexa secuencial.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2009,
+   "fin_s": 2167
+  },
+  {
+   "inicio": "36:07",
+   "tema": "Monitoreo de salud a bordo con foundation models",
+   "detalle": "Se plantea usar modelos de lenguaje para monitorear componentes, pedir chequeos al equipo humano y generar ejemplos adversarios para probar sistemas de visión satelital.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2167,
+   "fin_s": 2262
+  },
+  {
+   "inicio": "37:42",
+   "tema": "Hardening del cómputo espacial y limitaciones",
+   "detalle": "Se responde que la menor potencia de cómputo en el espacio se debe tanto a la falta de mercado que justifique el rad-hardening como a limitaciones técnicas frente a la radiación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2262,
+   "fin_s": 2332
+  },
+  {
+   "inicio": "38:52",
+   "tema": "Consistencia de modelos chicos y lazo cerrado con ROS",
+   "detalle": "Se debate la inconsistencia de modelos pequeños ante entradas similares y la posibilidad de usar LLMs para generar código ROS, siempre con un ciclo de retroalimentación para validar.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2332,
+   "fin_s": 2450
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

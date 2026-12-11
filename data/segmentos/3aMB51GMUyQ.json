@@ -1,0 +1,88 @@
+{
+ "resumen": "El video presenta la regresión local, que ajusta funciones lineales ponderadas sobre ventanas de datos que se desplazan, y la compara con loess y los smoothing splines. Después introduce los modelos aditivos generalizados (GAM), que permiten combinar funciones no lineales de varias variables manteniendo la interpretabilidad, y muestra cómo ajustarlos en R, incluso para clasificación binaria. Cierra mencionando los paquetes gam y mgcv y anticipa el tema de métodos basados en árboles.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Regresión local",
+  "Ajuste lineal ponderado por kernel",
+  "Loess",
+  "Smoothing splines",
+  "Modelo aditivo generalizado (GAM)",
+  "Splines naturales y grados de libertad",
+  "Interpretabilidad de modelos aditivos",
+  "plot.gam",
+  "ANOVA para comparar modelos",
+  "Clasificación logística con GAM (family binomial)",
+  "Suavizadores bivariados y producto tensorial",
+  "Bandas de error de pendientes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Regresión local con ajuste lineal ponderado",
+   "detalle": "Se explica cómo se ajusta una recta por mínimos cuadrados ponderados sobre una ventana de puntos que se desliza, con pesos dados por un kernel.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 122
+  },
+  {
+   "inicio": "02:02",
+   "tema": "Ventajas en bordes y loess frente a splines",
+   "detalle": "Se justifica usar lineal local en lugar de constante (mejor en los bordes) y se compara loess con los smoothing splines cúbicos, que dan resultados similares con grados de libertad parecidos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 122,
+   "fin_s": 184
+  },
+  {
+   "inicio": "03:04",
+   "tema": "Idea de los modelos aditivos generalizados",
+   "detalle": "Se presenta el GAM como un modelo donde y es una suma de funciones no lineales de cada variable, lo que lo hace interpretable al graficar las contribuciones de cada término.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 184,
+   "fin_s": 280
+  },
+  {
+   "inicio": "04:40",
+   "tema": "Ajuste de GAM con splines naturales en R",
+   "detalle": "Se muestra cómo ajustar un modelo aditivo con lm usando splines naturales de 5 grados de libertad y un factor, y cómo graficar las funciones con plot.gam.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 280,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Términos mixtos, ANOVA y suavizadores en gam",
+   "detalle": "Se explica que pueden combinarse términos lineales y no lineales, comparar modelos con ANOVA para decidir si un término debe ser lineal, y usar smoothing splines o loess dentro de gam.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 377,
+   "fin_s": 441
+  },
+  {
+   "inicio": "07:21",
+   "tema": "Interacciones con suavizadores bivariados",
+   "detalle": "Se aclara que los GAM no incluyen interacciones por defecto y se muestran formas de incorporarlas, como suavizadores bivariados y el producto tensorial de bases de splines.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 441,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "GAM para clasificación binaria y bandas de error",
+   "detalle": "Se modela el logit de la probabilidad como aditivo usando family binomial, y se interpreta el gráfico de contribuciones al logit con bandas de error en forma de moño.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 504,
+   "fin_s": 598
+  },
+  {
+   "inicio": "09:58",
+   "tema": "Paquetes gam y mgcv y próximo tema",
+   "detalle": "Se resumen las herramientas disponibles para ajustar funciones no lineales, mencionando los paquetes gam y mgcv, y se anticipa el tema de métodos basados en árboles como CART.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 598,
+   "fin_s": 646
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanford IA — índice no oficial de clases con separador por tema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Diseño: catálogo con miniaturas y duración visibles antes de entrar (NN/g), temario en acordeón
+   con capítulos (Udemy/Coursera), reproductor arriba con capítulos sobre la barra de tiempo (YouTube),
+   panel de capítulos que sigue al video (transcripción interactiva), "Seguir viendo" y avance guardado. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0b0f;--bg2:#0e1016;--card:#13151c;--card2:#1a1d26;--hover:#20242f;
+  --line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);
+  --txt:#eceef3;--sub:#a7acba;--dim:#6f7587;
+  --acc:#82a8ff;--acc-bg:rgba(130,168,255,.13);--ok:#5fd4a2;--warn:#e9b86a;
+  --grad:linear-gradient(135deg,#82a8ff 0%,#b48cff 100%);
+  --pl:64%;--r:14px;
+  --sombra:0 1px 0 rgba(255,255,255,.04) inset,0 14px 34px -14px rgba(0,0,0,.7);
+  font-size:15px;
+}
+@media (prefers-color-scheme:light){:root{
+  color-scheme:light;
+  --bg:#f4f5f8;--bg2:#fafbfc;--card:#fff;--card2:#f1f2f6;--hover:#e9ebf1;
+  --line:rgba(15,20,35,.08);--line2:rgba(15,20,35,.15);
+  --txt:#12151c;--sub:#4c5363;--dim:#868c9c;
+  --acc:#3a68e0;--acc-bg:rgba(58,104,224,.1);--ok:#14905a;--warn:#a46a00;
+  --grad:linear-gradient(135deg,#3a68e0 0%,#8a5cf0 100%);
+  --pl:50%;
+  --sombra:0 1px 2px rgba(15,20,35,.05),0 12px 28px -14px rgba(15,20,35,.22);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+  font-family:Inter,"SF Pro Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+svg{flex:none}
+::selection{background:var(--acc-bg)}
+.punto{width:8px;height:8px;border-radius:50%;flex:none;background:hsl(var(--h,220) 72% var(--pl));display:inline-block}
+kbd{font:11px ui-monospace,SFMono-Regular,monospace;padding:1px 6px;border-radius:5px;border:1px solid var(--line2);
+  color:var(--sub);background:var(--card2)}
+.tab-num{font-variant-numeric:tabular-nums}
+
+/* Estructura */
+.app{display:grid;grid-template-columns:288px minmax(0,1fr);height:100vh}
+.app.foco{grid-template-columns:minmax(0,1fr)}
+.app.foco>aside{display:none}
+aside{background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.marca{display:flex;align-items:center;gap:11px;padding:18px 18px 12px}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff;
+  font-weight:700;font-size:13px;letter-spacing:-.3px;box-shadow:0 8px 20px -8px #82a8ff}
+.marca b{display:block;font-size:14.5px;letter-spacing:-.1px}
+.marca small{display:block;color:var(--dim);font-size:12px}
+.buscar{position:relative;margin:4px 14px 10px}
+.buscar input{width:100%;padding:9px 36px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  outline:none;font-size:13.5px}
+.buscar input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-bg)}
+.buscar>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim)}
+.buscar kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%)}
+.pestanas{display:flex;gap:2px;margin:0 14px 6px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.pestanas button{flex:1;padding:5px;border-radius:7px;font-size:13px;color:var(--sub)}
+.pestanas button.on{background:var(--card2);color:var(--txt);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+nav{overflow:auto;padding:4px 8px 20px;flex:1;scrollbar-width:thin}
+.nav-area{margin-top:8px}
+.nav-area>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:11px;text-transform:uppercase;
+  letter-spacing:.7px;color:var(--dim);font-weight:600;padding:6px 10px;border-radius:6px}
+.nav-area>summary::-webkit-details-marker{display:none}
+.nav-area>summary:hover{color:var(--sub)}
+.nav-area>summary .flechita{margin-left:auto;transition:transform .15s}
+.nav-area[open]>summary .flechita{transform:rotate(90deg)}
+.item{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;font-size:13.5px;color:var(--sub)}
+.item:hover{background:var(--hover);color:var(--txt)}
+.item.on{background:var(--acc-bg);color:var(--txt)}
+.item>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item b{color:var(--txt);font-weight:600}
+.item small{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.item small.ok{color:var(--ok)}
+.pie{padding:11px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.pie button{color:var(--dim)}.pie button:hover{color:var(--txt)}
+main{overflow:auto;min-width:0;position:relative}
+.cont{max-width:1240px;margin:0 auto;padding:26px 36px 90px}
+.cont.ancho{max-width:1560px}
+.topbar{display:none}
+
+/* Títulos y piezas comunes */
+.miga{color:var(--dim);font-size:13px;margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.miga a:hover{color:var(--txt)}
+.titulo-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 14px}
+.titulo-sec h2{font-size:19px;margin:0;letter-spacing:-.3px}
+.titulo-sec small{color:var(--dim);font-size:13px}
+.link{color:var(--acc);font-size:13px}.link:hover{text-decoration:underline}
+.meta{color:var(--sub);font-size:14px;display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center}
+.meta a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--card2);font-size:13.5px;font-weight:500;white-space:nowrap;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--acc)}
+.btn.prim{background:var(--txt);color:var(--bg);border-color:transparent;font-weight:600}
+.btn.prim:hover{opacity:.88}
+.btn.hecho{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--sub);
+  display:inline-flex;align-items:center;gap:7px;line-height:1.5}
+.chip .punto{width:6px;height:6px}
+a.chip:hover{border-color:var(--acc);color:var(--txt)}
+.chips.mini{margin-top:8px}.chips.mini .chip{font-size:11.5px;padding:1px 8px}
+.bloque{margin-top:16px;padding:18px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.bloque h3{margin:0 0 10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);font-weight:600}
+.bloque p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.65}
+.vacio{color:var(--dim);padding:24px 6px;font-size:14px}
+.no-oficial{display:inline-block;margin-left:6px;padding:0 6px;border-radius:5px;border:1px solid var(--line2);font-size:10.5px;font-weight:600;letter-spacing:.3px;color:var(--sub);vertical-align:1px;text-transform:uppercase}
+.aviso-legal{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;line-height:1.6;max-width:820px}
+.hero .nota{margin-top:14px;font-size:12.5px;color:var(--dim);max-width:640px}
+.pend{color:var(--warn)}
+
+/* Inicio */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:42px 44px 36px;border:1px solid var(--line);background:var(--card)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none}
+.hero::before{width:460px;height:460px;right:-90px;top:-190px;background:radial-gradient(circle at 35% 35%,rgba(130,168,255,.55),rgba(130,168,255,0) 65%)}
+.hero::after{width:380px;height:380px;right:180px;top:60px;background:radial-gradient(circle at 50% 50%,rgba(180,140,255,.38),rgba(180,140,255,0) 65%)}
+.hero>*{position:relative;z-index:1}
+.hero .sobre{font-size:12.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:38px;letter-spacing:-1px;line-height:1.08;margin:8px 0 10px;max-width:700px}
+.hero p{color:var(--sub);max-width:600px;margin:0;font-size:15.5px}
+.hero .buscar{margin:22px 0 0;max-width:560px}
+.hero .buscar input{padding:12px 16px 12px 40px;font-size:15px;border-radius:12px;background:var(--bg2)}
+.hero .buscar>svg{left:14px}
+.stats{display:flex;gap:34px;margin-top:28px;flex-wrap:wrap}
+.stat b{display:block;font-size:26px;font-weight:650;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat small{color:var(--dim);font-size:12.5px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filtro{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--sub);
+  display:inline-flex;align-items:center;gap:7px}
+.filtro:hover{color:var(--txt);border-color:var(--line2)}
+.filtro.on{background:var(--txt);color:var(--bg);border-color:transparent}
+.filtro small{opacity:.6;font-variant-numeric:tabular-nums}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.curso{display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;
+  transition:transform .18s,border-color .18s,box-shadow .18s}
+.curso:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:var(--sombra)}
+.miniatura{position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,hsl(var(--h,220) 55% 32%),hsl(calc(var(--h,220) + 50) 55% 16%))}
+.miniatura img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.curso:hover .miniatura img{transform:scale(1.04)}
+.etiqueta{position:absolute;left:10px;top:10px;padding:2px 8px;border-radius:6px;background:rgba(10,11,15,.72);
+  backdrop-filter:blur(8px);color:#fff;font-size:11.5px;font-weight:650;letter-spacing:.3px}
+.duracion{position:absolute;right:8px;bottom:9px;padding:1px 7px;border-radius:5px;background:rgba(10,11,15,.8);color:#fff;
+  font-size:11.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.avance{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.22)}
+.avance i{display:block;height:100%;background:var(--acc)}
+.curso .cuerpo{padding:12px 15px 15px;display:flex;flex-direction:column;gap:3px;flex:1}
+.curso .cuerpo b{font-size:14.5px;line-height:1.35;font-weight:600}
+.curso .cuerpo small{color:var(--dim);font-size:12.5px}
+.curso .cuerpo small.ok{color:var(--ok)}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,290px);gap:16px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tema{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  transition:border-color .15s,background .15s}
+.tema:hover{border-color:var(--line2);background:var(--card2)}
+.tema span{flex:1;font-size:13.5px;line-height:1.35}
+.tema small{color:var(--dim);font-variant-numeric:tabular-nums;font-size:12.5px}
+
+/* Curso */
+.cabecera{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:center;padding:30px 32px;border-radius:24px;
+  background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.cabecera::before{content:"";position:absolute;width:420px;height:420px;left:-140px;top:-220px;border-radius:50%;filter:blur(50px);
+  background:radial-gradient(circle,hsla(var(--h,220),80%,62%,.28),transparent 65%);pointer-events:none}
+.cabecera>*{position:relative}
+.insignia{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--sub)}
+.cabecera h1{font-size:32px;letter-spacing:-.8px;line-height:1.12;margin:8px 0 10px}
+.progreso{margin-top:18px;max-width:440px}
+.progreso .barra{height:6px;border-radius:6px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.progreso .barra i{display:block;height:100%;background:var(--grad);border-radius:6px}
+.progreso small{display:block;color:var(--dim);font-size:12.5px;margin-top:6px}
+.portada{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:var(--sombra);
+  background:linear-gradient(135deg,hsl(var(--h,220) 55% 32%),hsl(calc(var(--h,220) + 50) 55% 16%))}
+.portada img{width:100%;height:100%;object-fit:cover;display:block}
+.portada .play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.92);color:#111;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .15s}
+.portada:hover .play{transform:scale(1.08)}
+.portada .duracion{bottom:10px;right:10px}
+.reparto{display:flex;height:12px;border-radius:7px;overflow:hidden;gap:2px;margin:2px 0 14px}
+.reparto i{display:block;height:100%;background:hsl(var(--h) 72% var(--pl))}
+.reparto i.otros{background:var(--line2)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--sub)}
+.leyenda a{display:inline-flex;align-items:center;gap:7px}
+.leyenda a:hover{color:var(--txt)}
+.leyenda small{color:var(--dim);font-variant-numeric:tabular-nums}
+.temario{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.leccion{border-top:1px solid var(--line)}
+.leccion:first-child{border-top:0}
+.leccion>summary{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr) auto 16px;gap:16px;align-items:start;
+  padding:15px 18px;cursor:pointer}
+.leccion>summary::-webkit-details-marker{display:none}
+.leccion>summary:hover,.leccion[open]>summary{background:var(--card2)}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;color:var(--sub);
+  border:1px solid var(--line2);font-variant-numeric:tabular-nums;flex:none}
+.num.visto{background:var(--ok);border-color:var(--ok);color:#05140d}
+.num.parcial{border:0;padding:2px;background:conic-gradient(var(--acc) calc(var(--p) * 360deg),var(--line2) 0)}
+.num.parcial>span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.leccion>summary:hover .num.parcial>span,.leccion[open] .num.parcial>span{background:var(--card2)}
+.leccion h3{font-size:15px;margin:3px 0 3px;font-weight:600;letter-spacing:-.1px;line-height:1.35}
+.leccion h3 a:hover{color:var(--acc)}
+.leccion p{margin:0;color:var(--sub);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.leccion[open] p{display:block}
+.lado{text-align:right;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:4px;line-height:1.6}
+.lado b{color:var(--sub);font-weight:500}
+.flecha{color:var(--dim);transition:transform .2s;margin-top:7px}
+.leccion[open] .flecha{transform:rotate(90deg)}
+.capitulos{padding:4px 18px 16px 64px;background:var(--card2);display:grid;gap:1px}
+.capitulos a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;padding:6px 10px;border-radius:8px;font-size:13.5px;align-items:baseline}
+.capitulos a:hover{background:var(--hover)}
+.capitulos .t{color:var(--acc);font-variant-numeric:tabular-nums;font-size:12.5px}
+.capitulos small{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.ver-clase{display:inline-flex;margin:8px 0 0 10px}
+
+/* Clase */
+.vista-clase{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}
+.marco{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra)}
+.marco iframe,.marco>div{width:100%;height:100%;border:0;display:block}
+.linea{position:relative;display:flex;gap:3px;height:24px;align-items:center;margin-top:8px;cursor:pointer}
+.linea .seg{position:relative;height:5px;border-radius:3px;background:var(--line2);overflow:hidden;transition:height .12s}
+.linea .seg:hover{height:9px}
+.linea .seg.on{height:7px}
+.linea .seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.tip{position:absolute;bottom:28px;transform:translateX(-50%);padding:6px 10px;border-radius:9px;background:var(--card2);
+  border:1px solid var(--line2);font-size:12.5px;white-space:nowrap;pointer-events:none;box-shadow:var(--sombra);display:none;
+  max-width:360px;overflow:hidden;text-overflow:ellipsis;z-index:3}
+.tip b{color:var(--acc);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.ahora{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.ahora .que{flex:1;min-width:0}
+.ahora small{display:block;color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.ahora b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--card2);color:var(--sub)}
+.ic:hover{border-color:var(--acc);color:var(--txt)}
+.aviso{margin-top:10px;font-size:13px;color:var(--sub);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.aviso button{color:var(--acc)}.aviso button:hover{text-decoration:underline}
+.clase-h1{font-size:25px;letter-spacing:-.5px;line-height:1.22;margin:20px 0 8px}
+.vecinas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.vecina{padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:border-color .15s,background .15s}
+.vecina:hover{border-color:var(--line2);background:var(--card2)}
+.vecina small{display:block;color:var(--dim);font-size:12px;margin-bottom:2px}
+.vecina b{font-size:14px;font-weight:600;line-height:1.35}
+.vecina.sig{text-align:right;grid-column:2}
+.panel{position:sticky;top:18px;display:flex;flex-direction:column;max-height:calc(100vh - 36px);border-radius:var(--r);
+  background:var(--card);border:1px solid var(--line);overflow:hidden}
+.panel-tabs{display:flex;border-bottom:1px solid var(--line);padding:0 6px}
+.panel-tabs button{flex:1;padding:13px 8px 11px;font-size:13.5px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
+.panel-tabs button small{color:var(--dim);margin-left:4px;font-variant-numeric:tabular-nums}
+.panel-tabs button.on{color:var(--txt);border-bottom-color:var(--acc)}
+.panel-filtro{padding:10px 12px;border-bottom:1px solid var(--line);position:relative}
+.panel-filtro input{width:100%;padding:7px 10px 7px 30px;border-radius:8px;border:1px solid var(--line);background:var(--card2);outline:none;font-size:13px}
+.panel-filtro input:focus{border-color:var(--acc)}
+.panel-filtro svg{position:absolute;left:21px;top:50%;transform:translateY(-50%);color:var(--dim)}
+.panel-lista{overflow:auto;padding:6px;flex:1;position:relative;scrollbar-width:thin}
+.cap{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;width:100%;text-align:left;padding:10px 10px 10px 12px;border-radius:10px;position:relative}
+.cap:hover{background:var(--card2)}
+.cap.on{background:var(--acc-bg)}
+.cap.on::before{content:"";position:absolute;left:2px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--acc)}
+.cap .t{color:var(--acc);font-size:12.5px;font-variant-numeric:tabular-nums;padding-top:1px}
+.cap b{display:block;font-size:13.5px;font-weight:600;line-height:1.35}
+.cap .det{display:-webkit-box;color:var(--sub);font-size:12.5px;margin-top:3px;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.cap.on .det{display:block}
+.cap em{font-style:normal;font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:6px;margin-top:5px}
+.cap em .punto{width:6px;height:6px}
+.cap-clase{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;font-size:13.5px}
+.cap-clase:hover{background:var(--card2)}
+.cap-clase.on{background:var(--acc-bg)}
+.cap-clase .tt{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.cap-clase small{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.cap-clase .num{width:26px;height:26px;font-size:11.5px}
+.bloqueado{display:flex;flex-direction:column;justify-content:center;gap:10px;height:100%;padding:36px;color:#eceef3;
+  background:radial-gradient(circle at 80% 20%,rgba(130,168,255,.25),transparent 50%),linear-gradient(135deg,#1a2133,#0b0d12)}
+.bloqueado b{font-size:19px}.bloqueado span{color:#a7acba;font-size:14px;max-width:460px}
+.bloqueado i{font-style:normal;align-self:flex-start;margin-top:6px;padding:8px 16px;border-radius:10px;background:#ff3b3b;color:#fff;font-size:14px;font-weight:600}
+
+/* Temas y búsqueda */
+.grupo-res{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.grupo-res>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 16px}
+.grupo-res>summary::-webkit-details-marker{display:none}
+.grupo-res>summary:hover{background:var(--card2)}
+.grupo-res>summary b{font-size:14.5px;font-weight:600}
+.grupo-res>summary small{color:var(--dim);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.grupo-res>summary .flecha{margin:0}
+.grupo-res[open]>summary .flecha{transform:rotate(90deg)}
+.grupo-res .lista{border-top:1px solid var(--line);padding:6px}
+.res{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:10px}
+.res:hover{background:var(--card2)}
+.res .t{color:var(--acc);font-size:12.5px;font-variant-numeric:tabular-nums;padding-top:2px}
+.res b{font-size:14px;font-weight:600}
+.res .r2{font-size:13px;color:var(--sub);margin-top:2px}
+.res .r3{font-size:12px;color:var(--dim);margin-top:3px}
+.res-clase{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:10px;border-radius:12px;align-items:start}
+.res-clase:hover{background:var(--card)}
+.res-clase .miniatura{border-radius:10px}
+.res-clase b{font-size:14.5px;font-weight:600;line-height:1.35}
+.res-clase .r2{font-size:13px;color:var(--sub);margin-top:3px}
+.res-clase .r3{font-size:12.5px;color:var(--dim);margin-top:3px}
+mark{background:var(--acc-bg);color:var(--txt);border-radius:3px;padding:0 2px}
+.segmentado{display:inline-flex;gap:2px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:14px 0 6px}
+.segmentado button{padding:5px 12px;border-radius:7px;font-size:13px;color:var(--sub)}
+.segmentado button.on{background:var(--card2);color:var(--txt);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.cabeza{margin-bottom:6px}
+.cabeza h1{font-size:30px;letter-spacing:-.7px;line-height:1.15;margin:6px 0 8px}
+
+/* Aviso flotante y ayuda */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;padding:10px 16px;border-radius:12px;
+  background:var(--txt);color:var(--bg);font-size:13.5px;font-weight:500;transition:.25s;pointer-events:none;z-index:40}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50}
+.modal[hidden]{display:none}
+.modal .caja{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px 24px;width:min(420px,92vw);box-shadow:var(--sombra)}
+.modal h3{margin:0 0 12px;font-size:16px}
+.modal dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;font-size:13.5px;color:var(--sub);align-items:center}
+.modal dt{text-align:right}
+
+@media (max-width:1180px){.vista-clase{grid-template-columns:1fr}.panel{position:static;max-height:72vh}
+  .vista-clase .col{display:contents}.col-player{order:1}.vista-clase .panel{order:2}.col-info{order:3}.clase-h1{margin-top:0}
+  .cabecera{grid-template-columns:1fr}.portada{max-width:520px}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .app>aside{display:none}
+  .app>aside.abierto{display:flex;position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:30;box-shadow:0 0 60px rgba(0,0,0,.6)}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;padding:10px 14px;background:color-mix(in srgb,var(--bg) 85%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar b{flex:1;font-size:14.5px}
+  .cont{padding:16px 16px 80px}
+  .hero{padding:28px 22px}.hero h1{font-size:28px}.stats{gap:20px}
+  .cabecera{padding:22px}.cabecera h1{font-size:25px}
+  .leccion>summary{grid-template-columns:30px minmax(0,1fr) 16px}.leccion .lado{display:none}
+  .capitulos{padding-left:18px}
+  .res-clase{grid-template-columns:110px minmax(0,1fr)}
+  .vecinas{grid-template-columns:1fr}.vecina.sig{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside id="lateral">
+    <a class="marca" href="#/"><span class="logo">IA</span><span><b>Stanford Online · IA<span class="no-oficial">no oficial</span></b><small id="totales"></small></span></a>
+    <label class="buscar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" placeholder="Buscar tema, concepto o clase" autocomplete="off"><kbd>/</kbd></label>
+    <div class="pestanas"><button data-p="cursos" class="on">Cursos</button><button data-p="temas">Temas</button></div>
+    <nav id="nav"></nav>
+    <div class="pie"><span id="mi-avance"></span><button id="bayuda" title="Atajos de teclado">Atajos <kbd>?</kbd></button></div>
+  </aside>
+  <main id="principal">
+    <header class="topbar"><button class="ic" id="bmenu" aria-label="Menú"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <b>Stanford Online · IA<span class="no-oficial">no oficial</span></b><a class="ic" href="#/buscar/" aria-label="Buscar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a></header>
+    <div class="cont" id="main"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="ayuda" hidden><div class="caja"><h3>Atajos de teclado</h3><dl>
+  <dt><kbd>/</kbd></dt><dd>Buscar</dd>
+  <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Capítulo anterior / siguiente</dd>
+  <dt><kbd>j</kbd> <kbd>l</kbd></dt><dd>Atrás / adelante 10 segundos</dd>
+  <dt><kbd>k</kbd></dt><dd>Pausa / reproducir</dd>
+  <dt><kbd>Shift</kbd>+<kbd>P</kbd> <kbd>Shift</kbd>+<kbd>N</kbd></dt><dd>Clase anterior / siguiente</dd>
+  <dt><kbd>v</kbd></dt><dd>Marcar la clase como vista</dd>
+  <dt><kbd>f</kbd></dt><dd>Modo foco (oculta la barra lateral)</dd>
+  <dt><kbd>Esc</kbd></dt><dd>Cerrar / salir del buscador</dd>
+</dl></div></div>
+<script src="datos.js"></script>
+<script>
+"use strict";
+const D = window.DATOS;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; };
+const horas = s => s >= 3600 ? `${Math.floor(s / 3600)} h${Math.floor(s % 3600 / 60) ? " " + Math.floor(s % 3600 / 60) + " min" : ""}` : `${Math.max(1, Math.round(s / 60))} min`;
+const horasCorto = s => s >= 3600 ? `${Math.round(s / 3600)} h` : `${Math.max(1, Math.round(s / 60))} min`;
+const mins = s => s < 60 ? `${Math.round(s)} s` : `${Math.round(s / 60)} min`;
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const mini = (id, q = "mqdefault") => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+             set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
+const I = {
+  play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+  playG: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 8 4.5z"/></svg>',
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  chev: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  izq: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  ext: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  foco: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg>',
+  inicio: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>',
+  lupa: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  lupaG: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+};
+
+// ---------- Índices ----------
+const clases = {}, porTema = {};
+let totalCaps = 0;
+D.grupos.forEach(g => {
+  g.dur = g.clases.reduce((s, c) => s + c.dur, 0);
+  g.clases.forEach(c => {
+    c.caps = (c.secciones || []).map((s, k, a) => ({ k, t: s[0], fin: k + 1 < a.length ? a[k + 1][0] : Math.max(c.dur, s[0] + 1),
+                                                     tema: s[1], det: s[2], tag: s[3] }));
+    if (clases[c.id]) return;  // un video en dos listas: vale la primera
+    c.g = g; clases[c.id] = c; totalCaps += c.caps.length;
+    c.caps.forEach(s => { if (s.tag) (porTema[s.tag] ||= []).push({ c, g, s }); });
+  });
+});
+const temas = Object.keys(porTema).sort((a, b) => porTema[b].length - porTema[a].length);
+const HUE_AREAS = [218, 262, 292, 330, 12, 36, 150, 176, 196, 96, 54, 240];
+const hueArea = a => HUE_AREAS[Math.max(0, D.areas.indexOf(a)) % HUE_AREAS.length];
+const hueTema = t => Math.round((temas.indexOf(t) * 137.508 + 210) % 360);
+const nombreG = g => g.tipo === "curso" && g.codigo ? `${g.codigo} · ${g.nombre}` : g.nombre;
+const totalVideos = Object.keys(clases).length;
+const totalHoras = Object.values(clases).reduce((s, c) => s + c.dur, 0) / 3600;
+
+// ---------- Avance guardado en el navegador ----------
+const vistos = new Set(LS.get("vistos", []));
+const pos = LS.get("posiciones", {});   // id → { t: segundos, en: fecha }
+const guardarVistos = () => LS.set("vistos", [...vistos]);
+const avance = c => vistos.has(c.id) ? 1 : Math.min(1, (pos[c.id]?.t || 0) / (c.dur || 1));
+function guardarPos(c, t) {
+  if (!c || !(t > 15)) return;
+  pos[c.id] = { t: Math.floor(t), en: Date.now() }; LS.set("posiciones", pos);
+  if (t / c.dur >= 0.92 && !vistos.has(c.id)) { vistos.add(c.id); guardarVistos(); toast("Clase marcada como vista"); actualizarVisto(); nav(); }
+}
+const seguirViendo = () => Object.entries(pos)
+  .filter(([id, p]) => clases[id] && !vistos.has(id) && p.t > 30 && p.t < clases[id].dur * 0.95)
+  .sort((a, b) => b[1].en - a[1].en).slice(0, 10).map(([id, p]) => ({ c: clases[id], p }));
+function siguienteDe(g) {
+  const empezadas = g.clases.filter(c => !vistos.has(c.id) && pos[c.id]).sort((a, b) => pos[b.id].en - pos[a.id].en);
+  return empezadas[0] || g.clases.find(c => !vistos.has(c.id)) || g.clases[0];
+}
+function numero(c, extra = "") {
+  const a = avance(c);
+  if (vistos.has(c.id)) return `<span class="num visto ${extra}" title="Vista">${I.check}</span>`;
+  if (a > 0.02) return `<span class="num parcial ${extra}" style="--p:${a.toFixed(3)}" title="${Math.round(a * 100)} % visto"><span>${c.n}</span></span>`;
+  return `<span class="num ${extra}">${c.n}</span>`;
+}
+let tToast;
+function toast(txt) { const t = $("#toast"); t.textContent = txt; t.classList.add("ver"); clearTimeout(tToast); tToast = setTimeout(() => t.classList.remove("ver"), 2200); }
+function actualizarAvanceLateral() { $("#mi-avance").textContent = vistos.size ? `${vistos.size} clases vistas` : "Sin clases vistas todavía"; }
+
+// ---------- Barra lateral ----------
+let pestana = "cursos", grupoActual = null;
+const areasCerradas = new Set(LS.get("areasCerradas", []));
+function nav() {
+  const r = location.hash || "#/", n = $("#nav");
+  if (pestana === "cursos") {
+    n.innerHTML = `<a class="item ${r === "#/" || r === "#" ? "on" : ""}" href="#/">${I.inicio}<span>Inicio</span></a>` +
+      D.areas.map(a => {
+        const gs = D.grupos.filter(g => g.area === a); if (!gs.length) return "";
+        return `<details class="nav-area" data-area="${esc(a)}" ${areasCerradas.has(a) ? "" : "open"}>
+          <summary><i class="punto" style="--h:${hueArea(a)}"></i>${esc(a)}<span class="flechita">${I.chev}</span></summary>
+          ${gs.map(g => {
+            const v = g.clases.filter(c => vistos.has(c.id)).length;
+            const on = r === "#/g/" + g.id || (r.startsWith("#/c/") && grupoActual === g.id);
+            return `<a class="item ${on ? "on" : ""}" href="#/g/${g.id}" title="${esc(nombreG(g))}${g.edicion ? " — " + esc(g.edicion) : ""}">
+              <span>${g.codigo && g.tipo === "curso" ? `<b>${esc(g.codigo)}</b> ` : ""}${esc(g.tipo === "curso" ? (g.edicion || g.nombre) : g.nombre)}</span>
+              <small class="${v === g.clases.length ? "ok" : ""}">${v ? v + "/" : ""}${g.clases.length}</small></a>`;
+          }).join("")}</details>`;
+      }).join("");
+  } else {
+    n.innerHTML = temas.map(t => `<a class="item ${r === "#/t/" + slug(t) ? "on" : ""}" href="#/t/${slug(t)}">
+      <i class="punto" style="--h:${hueTema(t)}"></i><span>${esc(t)}</span><small>${porTema[t].length}</small></a>`).join("");
+  }
+  const on = $(".item.on", n);
+  if (on) { const nr = n.getBoundingClientRect(), ir = on.getBoundingClientRect();
+    if (ir.top < nr.top || ir.bottom > nr.bottom) n.scrollTop += ir.top - nr.top - nr.height / 3; }
+  actualizarAvanceLateral();
+}
+$("#nav").addEventListener("toggle", e => {
+  const d = e.target; if (!d.dataset?.area) return;
+  d.open ? areasCerradas.delete(d.dataset.area) : areasCerradas.add(d.dataset.area); LS.set("areasCerradas", [...areasCerradas]);
+}, true);
+$$(".pestanas button").forEach(b => b.onclick = () => {
+  pestana = b.dataset.p; $$(".pestanas button").forEach(x => x.classList.toggle("on", x === b)); nav(); });
+
+// ---------- Inicio ----------
+let filtroArea = "Todas";
+function tarjetaCurso(g) {
+  const v = g.clases.filter(c => vistos.has(c.id)).length;
+  return `<a class="curso" href="#/g/${g.id}" style="--h:${hueArea(g.area)}">
+    <div class="miniatura"><img loading="lazy" src="${mini(g.clases[0].id, "hqdefault")}" alt="" onerror="this.remove()">
+      ${g.codigo && g.tipo === "curso" ? `<span class="etiqueta">${esc(g.codigo)}</span>` : ""}
+      <span class="duracion">${g.clases.length} ${g.tipo === "curso" ? "clases" : "videos"} · ${horasCorto(g.dur)}</span>
+      ${v ? `<div class="avance"><i style="width:${(100 * v / g.clases.length).toFixed(1)}%"></i></div>` : ""}</div>
+    <div class="cuerpo"><b>${esc(g.nombre)}</b><small>${esc(g.edicion || g.area)}</small>
+      ${v ? `<small class="ok">${v === g.clases.length ? "Completado" : `${v} de ${g.clases.length} vistas`}</small>` : ""}</div></a>`;
+}
+function tarjetaSeguir({ c, p }) {
+  return `<a class="curso" href="#/c/${c.id}" style="--h:${hueArea(c.g.area)}">
+    <div class="miniatura"><img loading="lazy" src="${mini(c.id, "hqdefault")}" alt="" onerror="this.remove()">
+      <span class="duracion">Quedan ${mins(c.dur - p.t)}</span>
+      <div class="avance"><i style="width:${(100 * p.t / c.dur).toFixed(1)}%"></i></div></div>
+    <div class="cuerpo"><b>${esc(c.titulo)}</b><small>${esc(nombreG(c.g))} · Clase ${c.n}</small></div></a>`;
+}
+function campoBusqueda(valor = "", ph = "Buscá un concepto: transformers, backpropagation, RLHF…") {
+  return `<label class="buscar">${I.lupaG}<input class="q-cuerpo" value="${esc(valor)}" placeholder="${esc(ph)}" autocomplete="off"></label>`;
+}
+function inicio() {
+  document.title = "Stanford IA — índice no oficial de clases con separador por tema";
+  const cursos = D.grupos.filter(g => g.tipo === "curso"), colecciones = D.grupos.filter(g => g.tipo !== "curso");
+  const areas = D.areas.filter(a => cursos.some(g => g.area === a));
+  const visibles = filtroArea === "Todas" ? cursos : cursos.filter(g => g.area === filtroArea);
+  const sv = seguirViendo();
+  return `<section class="hero">
+      <div class="sobre">Índice no oficial · Clases de IA de Stanford Online en YouTube</div>
+      <h1>Cada clase de IA, separada por tema y lista para saltar al minuto exacto.</h1>
+      <p>Cursos completos y charlas del canal de Stanford Online. Elegí un curso, un tema o buscá un concepto: el video arranca donde se explica.</p>
+      <p class="nota">Hecho por estudiantes, sin relación con Stanford. Tu avance se guarda solo en este navegador.</p>
+      ${campoBusqueda()}
+      <div class="stats">
+        <div class="stat"><b>${cursos.length}</b><small>cursos</small></div>
+        <div class="stat"><b>${colecciones.length}</b><small>colecciones de charlas</small></div>
+        <div class="stat"><b>${totalVideos.toLocaleString("es")}</b><small>videos</small></div>
+        <div class="stat"><b>${Math.round(totalHoras).toLocaleString("es")} h</b><small>de clases</small></div>
+        <div class="stat"><b>${totalCaps.toLocaleString("es")}</b><small>capítulos con minuto</small></div>
+      </div></section>
+    ${sv.length ? `<div class="titulo-sec"><h2>Seguir viendo</h2><small>${sv.length} ${sv.length === 1 ? "clase empezada" : "clases empezadas"}</small></div>
+      <div class="fila">${sv.map(tarjetaSeguir).join("")}</div>` : ""}
+    <div class="titulo-sec"><h2>Cursos</h2><small>${visibles.length} de ${cursos.length}</small></div>
+    <div class="filtros">${["Todas", ...areas].map(a => `<button class="filtro ${a === filtroArea ? "on" : ""}" data-area="${esc(a)}">
+      ${a !== "Todas" ? `<i class="punto" style="--h:${hueArea(a)}"></i>` : ""}${esc(a)}
+      <small>${a === "Todas" ? cursos.length : cursos.filter(g => g.area === a).length}</small></button>`).join("")}</div>
+    <div class="grilla">${visibles.map(tarjetaCurso).join("")}</div>
+    <div class="titulo-sec"><h2>Charlas y seminarios</h2><small>${colecciones.length} colecciones · ${colecciones.reduce((s, g) => s + g.clases.length, 0)} videos</small></div>
+    <div class="grilla">${colecciones.map(tarjetaCurso).join("")}</div>
+    <div class="titulo-sec"><h2>Explorar por tema</h2><small>${temas.length} temas · ${totalCaps.toLocaleString("es")} capítulos</small></div>
+    <div class="temas">${temas.map(t => `<a class="tema" href="#/t/${slug(t)}"><i class="punto" style="--h:${hueTema(t)}"></i>
+      <span>${esc(t)}</span><small>${porTema[t].length.toLocaleString("es")}</small></a>`).join("")}</div>`;
+}
+function montarInicio() {
+  $$(".filtro").forEach(b => b.onclick = () => { filtroArea = b.dataset.area; const y = $("#principal").scrollTop; ruta(); $("#principal").scrollTop = y; });
+}
+
+// ---------- Curso ----------
+function reparto(lista) {
+  const tiempo = {};
+  lista.forEach(c => c.caps.forEach(s => { if (s.tag) tiempo[s.tag] = (tiempo[s.tag] || 0) + (s.fin - s.t); }));
+  const orden = Object.entries(tiempo).sort((a, b) => b[1] - a[1]);
+  const tot = orden.reduce((s, x) => s + x[1], 0) || 1, top = orden.slice(0, 8), resto = orden.slice(8).reduce((s, x) => s + x[1], 0);
+  if (!orden.length) return "";
+  return `<div class="bloque"><h3>Qué temas cubre · por tiempo de clase</h3>
+    <div class="reparto">${top.map(([t, s]) => `<i style="--h:${hueTema(t)};flex:${s}" title="${esc(t)} · ${Math.round(100 * s / tot)} %"></i>`).join("")}
+      ${resto ? `<i class="otros" style="flex:${resto}" title="Otros"></i>` : ""}</div>
+    <div class="leyenda">${top.map(([t, s]) => `<a href="#/t/${slug(t)}"><i class="punto" style="--h:${hueTema(t)}"></i>${esc(t)} <small>${Math.round(100 * s / tot)} %</small></a>`).join("")}
+      ${resto ? `<span><small>Otros ${Math.round(100 * resto / tot)} %</small></span>` : ""}</div></div>`;
+}
+function leccion(c) {
+  return `<details class="leccion"><summary>
+    ${numero(c)}
+    <div><h3><a href="#/c/${c.id}">${esc(c.titulo)}</a></h3>
+      ${c.resumen ? `<p>${esc(c.resumen)}</p>` : `<p class="pend">${c.estado === "pendiente" ? "Separador pendiente" : "Sin subtítulos: sin separador"}</p>`}
+      ${c.temas?.length ? `<div class="chips mini">${c.temas.map(t => `<span class="chip"><i class="punto" style="--h:${hueTema(t)}"></i>${esc(t)}</span>`).join("")}</div>` : ""}</div>
+    <div class="lado"><b>${fmt(c.dur)}</b><br>${c.caps.length ? c.caps.length + " capítulos" : ""}</div>
+    <span class="flecha">${I.chev}</span></summary>
+    <div class="capitulos">${c.caps.map(s => `<a href="#/c/${c.id}/${s.t}"><span class="t">${fmt(s.t)}</span><span>${esc(s.tema)}</span><small>${mins(s.fin - s.t)}</small></a>`).join("")}
+      <a class="btn ver-clase" href="#/c/${c.id}">${I.play} Ver clase</a></div>
+  </details>`;
+}
+function vistaGrupo(g) {
+  grupoActual = g.id; document.title = `${nombreG(g)} — Stanford IA`;
+  const n = g.clases.length, v = g.clases.filter(c => vistos.has(c.id)).length, sig = siguienteDe(g);
+  const empezado = v > 0 || g.clases.some(c => pos[c.id]);
+  const caps = g.clases.reduce((s, c) => s + c.caps.length, 0);
+  return `<div class="miga"><a href="#/">Inicio</a>${I.chev}<span>${esc(g.area)}</span></div>
+  <section class="cabecera" style="--h:${hueArea(g.area)}">
+    <div>
+      <div class="insignia"><i class="punto"></i>${esc(g.area)}${g.codigo && g.tipo === "curso" ? ` · ${esc(g.codigo)}` : ""}${g.tipo !== "curso" ? " · Colección" : ""}</div>
+      <h1>${esc(g.nombre)}</h1>
+      <div class="meta">${g.edicion ? `<span>${esc(g.edicion)}</span>` : ""}<span>${n} ${g.tipo === "curso" ? "clases" : "videos"}</span><span>${horas(g.dur)}</span><span>${caps.toLocaleString("es")} capítulos</span></div>
+      <div class="progreso"><div class="barra"><i style="width:${(100 * v / n).toFixed(1)}%"></i></div>
+        <small>${v ? (v === n ? "¡Completado!" : `${v} de ${n} vistas · ${Math.round(100 * v / n)} %`) : "Todavía no empezaste"}</small></div>
+      <div class="cta"><a class="btn prim" href="#/c/${sig.id}">${I.play} ${empezado ? `Continuar: Clase ${sig.n}` : (g.tipo === "curso" ? "Empezar el curso" : "Ver el primero")}</a>
+        ${g.playlist ? `<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=${g.playlist}">Lista en YouTube ${I.ext}</a>` : ""}</div>
+    </div>
+    <a class="portada" href="#/c/${sig.id}"><img src="${mini(sig.id, "hqdefault")}" alt="" onerror="this.remove()"><span class="play">${I.playG}</span>
+      <span class="duracion">Clase ${sig.n} · ${fmt(sig.dur)}</span></a>
+  </section>
+  ${reparto(g.clases)}
+  <div class="titulo-sec"><h2>Contenido</h2><small>${n} ${g.tipo === "curso" ? "clases" : "videos"} · ${horas(g.dur)} · <button class="link" id="expandir">Expandir todo</button></small></div>
+  <div class="temario">${g.clases.map(leccion).join("")}</div>`;
+}
+function montarGrupo() {
+  const b = $("#expandir"); if (!b) return;
+  b.onclick = () => { const abrir = b.textContent.startsWith("Expandir"); $$(".leccion").forEach(d => d.open = abrir);
+    b.textContent = abrir ? "Contraer todo" : "Expandir todo"; };
+}
+
+// ---------- Clase ----------
+let player = null, timer = null, sinEmbed = false, E = null, capActual = -1, ultimoGuardado = 0;
+function vistaClase(c, t) {
+  const g = D.grupos.find(x => x.id === grupoActual && x.clases.some(y => y.id === c.id)) || c.g;
+  grupoActual = g.id; document.title = `${c.titulo} — Stanford IA`;
+  const lista = g.clases, i = lista.findIndex(x => x.id === c.id), prev = lista[i - 1], next = lista[i + 1];
+  let inicioT = t || 0, retomado = false;
+  if (!t && pos[c.id] && !vistos.has(c.id) && pos[c.id].t > 30 && pos[c.id].t < c.dur * 0.95) { inicioT = pos[c.id].t; retomado = true; }
+  E = { c, g, prev, next, inicioT, autoplay: !!t };
+  capActual = -1;
+  const caps = c.caps;
+  return `<div class="miga"><a href="#/">Inicio</a>${I.chev}<a href="#/g/${g.id}">${esc(nombreG(g))}${g.edicion ? " (" + esc(g.edicion) + ")" : ""}</a>${I.chev}<span>Clase ${c.n}</span></div>
+  <div class="vista-clase">
+    <div class="col"><div class="col-player">
+      <div class="marco"><div id="yt"></div></div>
+      ${caps.length ? `<div class="linea" id="linea">${caps.map(s => `<div class="seg" data-k="${s.k}" style="flex:${Math.max(s.fin - s.t, 1)}"><i></i></div>`).join("")}<div class="tip" id="tip"></div></div>
+        <div class="ahora"><button class="ic" id="capPrev" title="Capítulo anterior  [">${I.izq}</button>
+          <div class="que"><small id="ahoraN">Capítulo 1 de ${caps.length}</small><b id="ahoraT">${esc(caps[0].tema)}</b></div>
+          <button class="ic" id="capNext" title="Capítulo siguiente  ]">${I.chev}</button></div>` : ""}
+      ${retomado ? `<div class="aviso" id="aviso">Seguís donde quedaste, en ${fmt(inicioT)}. <button id="desdeCero">Empezar desde el principio</button></div>` : ""}
+    </div><div class="col-info">
+      <h1 class="clase-h1">${esc(c.titulo)}</h1>
+      <div class="meta"><a href="#/g/${g.id}">${esc(nombreG(g))}</a><span>Clase ${c.n} de ${lista.length}</span><span>${horas(c.dur)}</span>${caps.length ? `<span>${caps.length} capítulos</span>` : ""}</div>
+      <div class="cta">
+        <button class="btn" id="bvisto"></button>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${c.id}">YouTube ${I.ext}</a>
+        <button class="btn" id="bfoco" title="Modo foco  f">${I.foco} <span>${modoFoco ? "Salir del modo foco" : "Modo foco"}</span></button>
+      </div>
+      ${c.resumen ? `<div class="bloque"><h3>De qué trata</h3><p>${esc(c.resumen)}</p></div>` : ""}
+      ${c.conceptos?.length ? `<div class="bloque"><h3>Conceptos que vas a ver</h3><div class="chips">${c.conceptos.map(x => `<a class="chip" href="#/buscar/${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div></div>` : ""}
+      ${c.temas?.length ? `<div class="bloque"><h3>Temas</h3><div class="chips">${c.temas.map(x => `<a class="chip" href="#/t/${slug(x)}"><i class="punto" style="--h:${hueTema(x)}"></i>${esc(x)}</a>`).join("")}</div></div>` : ""}
+      <div class="vecinas">${prev ? `<a class="vecina" href="#/c/${prev.id}"><small>← Anterior · Clase ${prev.n}</small><b>${esc(prev.titulo)}</b></a>` : ""}
+        ${next ? `<a class="vecina sig" href="#/c/${next.id}"><small>Siguiente · Clase ${next.n} →</small><b>${esc(next.titulo)}</b></a>` : ""}</div>
+    </div></div>
+    <div class="panel">
+      <div class="panel-tabs"><button data-tab="caps" class="on">Capítulos<small>${caps.length}</small></button><button data-tab="clases">Clases del ${g.tipo === "curso" ? "curso" : "grupo"}<small>${lista.length}</small></button></div>
+      <div class="panel-filtro" id="pfiltro">${I.lupa}<input id="filtroCaps" placeholder="Buscar en esta clase" autocomplete="off"></div>
+      <div class="panel-lista" id="pl-caps">${caps.length ? caps.map(s => `<button class="cap" data-k="${s.k}" data-t="${s.t}">
+          <span class="t">${fmt(s.t)}</span><span><b>${esc(s.tema)}</b><span class="det">${esc(s.det)}</span>
+          <em>${s.tag ? `<i class="punto" style="--h:${hueTema(s.tag)}"></i>${esc(s.tag)} · ` : ""}${mins(s.fin - s.t)}</em></span></button>`).join("")
+        : `<p class="vacio">${c.estado === "pendiente" ? "Todavía no se generó el separador de este video." : "Este video no tiene subtítulos: no hay separador."}</p>`}</div>
+      <div class="panel-lista" id="pl-clases" hidden>${lista.map(x => `<a class="cap-clase ${x.id === c.id ? "on" : ""}" href="#/c/${x.id}">
+          ${numero(x)}<span class="tt">${esc(x.titulo)}</span><small>${fmt(x.dur)}</small></a>`).join("")}</div>
+    </div>
+  </div>`;
+}
+function actualizarVisto() {
+  const b = $("#bvisto"); if (!b || !E) return; const v = vistos.has(E.c.id);
+  b.innerHTML = v ? `${I.check} Vista` : "Marcar como vista"; b.classList.toggle("hecho", v);
+}
+function alternarVisto() {
+  const id = E.c.id; vistos.has(id) ? vistos.delete(id) : vistos.add(id); guardarVistos(); actualizarVisto(); nav();
+  toast(vistos.has(id) ? "Clase marcada como vista" : "Clase marcada como no vista");
+}
+function irA(s) {
+  const { c } = E; s = Math.max(0, Math.min(s, c.dur - 1));
+  if (sinEmbed) { open(`https://www.youtube.com/watch?v=${c.id}&t=${Math.floor(s)}s`, "_blank"); resaltar(s); return; }
+  if (player?.seekTo) { player.seekTo(s, true); player.playVideo?.(); } else { E.inicioT = s; E.autoplay = true; }
+  history.replaceState(null, "", `#/c/${c.id}/${Math.floor(s)}`); resaltar(s);
+}
+function resaltar(t) {
+  const caps = E?.c.caps; if (!caps?.length) return;
+  let k = 0; for (const s of caps) if (s.t <= t + 0.5) k = s.k;
+  $$("#linea .seg").forEach((el, j) => { const s = caps[j];
+    const f = t >= s.fin ? 1 : t <= s.t ? 0 : (t - s.t) / (s.fin - s.t); el.firstElementChild.style.width = (f * 100).toFixed(2) + "%";
+    el.classList.toggle("on", j === k); });
+  if (k === capActual) return;
+  capActual = k;
+  $$(".cap").forEach(el => el.classList.toggle("on", +el.dataset.k === k));
+  $("#ahoraN").textContent = `Capítulo ${k + 1} de ${caps.length}`; $("#ahoraT").textContent = caps[k].tema;
+  const el = $(`.cap[data-k="${k}"]`), lista = $("#pl-caps");
+  if (el && lista && !lista.hidden && !lista.matches(":hover")) {
+    if (el.offsetTop < lista.scrollTop || el.offsetTop + el.offsetHeight > lista.scrollTop + lista.clientHeight)
+      lista.scrollTo({ top: el.offsetTop - 10, behavior: "smooth" });
+  }
+}
+function tick() {
+  if (!player?.getCurrentTime || !E) return;
+  const t = player.getCurrentTime(); resaltar(t);
+  if (player.getPlayerState?.() === 1 && Date.now() - ultimoGuardado > 5000) { ultimoGuardado = Date.now(); guardarPos(E.c, t); }
+}
+function capRelativo(d) {
+  const caps = E.c.caps; if (!caps.length) return;
+  const t = player?.getCurrentTime ? player.getCurrentTime() : E.inicioT;
+  let k = capActual < 0 ? 0 : capActual;
+  if (d < 0 && t - caps[k].t > 3) d = 0;   // como en un reproductor de música: primero vuelve al inicio del capítulo
+  irA(caps[Math.max(0, Math.min(caps.length - 1, k + d))].t);
+}
+function montarClase() {
+  const { c } = E; sinEmbed = false; ultimoGuardado = 0;
+  resaltar(E.inicioT); actualizarVisto();
+  $$(".cap").forEach(b => b.onclick = () => irA(+b.dataset.t));
+  $("#capPrev") && ($("#capPrev").onclick = () => capRelativo(-1));
+  $("#capNext") && ($("#capNext").onclick = () => capRelativo(1));
+  $("#bvisto").onclick = alternarVisto;
+  $("#bfoco").onclick = alternarFoco;
+  $("#desdeCero") && ($("#desdeCero").onclick = () => { delete pos[c.id]; LS.set("posiciones", pos); $("#aviso").remove(); irA(0); });
+  $$(".panel-tabs button").forEach(b => b.onclick = () => {
+    $$(".panel-tabs button").forEach(x => x.classList.toggle("on", x === b));
+    $("#pl-caps").hidden = b.dataset.tab !== "caps"; $("#pl-clases").hidden = b.dataset.tab !== "clases";
+    $("#pfiltro").hidden = b.dataset.tab !== "caps";
+    if (b.dataset.tab === "clases") { const on = $(".cap-clase.on"); on && ($("#pl-clases").scrollTop = on.offsetTop - 120); }
+  });
+  $("#filtroCaps").oninput = e => { const q = norm(e.target.value).split(/\s+/).filter(Boolean);
+    $$(".cap").forEach(el => { const txt = norm(el.textContent); el.hidden = !q.every(p => txt.includes(p)); }); };
+  const linea = $("#linea"), tip = $("#tip");
+  if (linea) {
+    const enPunto = e => { const seg = e.target.closest(".seg"); if (!seg) return null; const s = c.caps[+seg.dataset.k], r = seg.getBoundingClientRect();
+      return { s, t: s.t + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (s.fin - s.t) }; };
+    linea.onmousemove = e => { const p = enPunto(e); if (!p) return; const r = linea.getBoundingClientRect();
+      tip.innerHTML = `<b>${fmt(p.t)}</b>${esc(p.s.tema)}`; tip.style.display = "block";
+      const w = tip.offsetWidth; tip.style.left = Math.min(Math.max(e.clientX - r.left, w / 2), r.width - w / 2) + "px"; };
+    linea.onmouseleave = () => tip.style.display = "none";
+    linea.onclick = e => { const p = enPunto(e); if (p) irA(p.t); };
+  }
+  const noEmbebible = () => { sinEmbed = true; clearInterval(timer);
+    $(".marco").innerHTML = `<a class="bloqueado" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${c.id}&t=${Math.floor(E.inicioT)}s">
+      <b>Este video no se puede ver acá</b><span>Stanford desactivó la reproducción fuera de YouTube. Los capítulos abren YouTube en ese minuto.</span>
+      <i>Abrir en YouTube ↗</i></a>`; };
+  const crear = () => {
+    if (!$("#yt") || E?.c !== c) return;
+    player = new YT.Player("yt", { videoId: c.id,
+      playerVars: { start: Math.floor(E.inicioT || 0), rel: 0, modestbranding: 1, playsinline: 1 },
+      events: {
+        // Sin autoplay (NN/g: el usuario decide); solo arranca si se eligió un minuto (capítulo o búsqueda).
+        onReady: () => { if (!E || E.c !== c) return; if (E.autoplay) { if (E.inicioT) player.seekTo(E.inicioT, true); player.playVideo(); } },
+        onStateChange: e => { if ((e.data === 2 || e.data === 0) && player?.getCurrentTime) guardarPos(c, e.data === 0 ? c.dur : player.getCurrentTime()); },
+        onError: e => { if ([100, 101, 150, 152, 153].includes(e.data)) noEmbebible(); } } });
+    clearInterval(timer); timer = setInterval(tick, 500);
+  };
+  window.YT?.Player ? crear() : (window.alListoYT = crear);
+}
+window.onYouTubeIframeAPIReady = () => window.alListoYT?.();
+function salirDeClase() {
+  if (player?.getCurrentTime && E) { try { guardarPos(E.c, player.getCurrentTime()); } catch {} }
+  clearInterval(timer); try { player?.destroy?.(); } catch {} player = null; E = null; window.alListoYT = null;
+}
+addEventListener("beforeunload", () => { if (player?.getCurrentTime && E) guardarPos(E.c, player.getCurrentTime()); });
+let modoFoco = LS.get("foco", false);
+function alternarFoco() {
+  modoFoco = !modoFoco; LS.set("foco", modoFoco); $("#app").classList.toggle("foco", modoFoco);
+  const s = $("#bfoco span"); s && (s.textContent = modoFoco ? "Salir del modo foco" : "Modo foco");
+}
+
+// ---------- Tema ----------
+function vistaTema(t) {
+  if (!t) return inicio();
+  document.title = `${t} — Stanford IA`;
+  const items = porTema[t], grupos = [];
+  items.forEach(it => { const ult = grupos[grupos.length - 1]; ult && ult.g === it.g ? ult.items.push(it) : grupos.push({ g: it.g, items: [it] }); });
+  grupos.sort((a, b) => b.items.length - a.items.length);
+  const seg = items.reduce((s, x) => s + (x.s.fin - x.s.t), 0);
+  return `<div class="miga"><a href="#/">Inicio</a>${I.chev}<span>Temas</span></div>
+    <div class="cabeza"><div class="insignia"><i class="punto" style="--h:${hueTema(t)}"></i>Tema</div><h1>${esc(t)}</h1>
+    <div class="meta"><span>${items.length.toLocaleString("es")} capítulos</span><span>${new Set(items.map(x => x.c.id)).size} clases</span><span>${grupos.length} cursos y colecciones</span><span>${horas(seg)} de explicación</span></div></div>
+    ${grupos.map(({ g, items }, i) => `<details class="grupo-res" ${i < 4 ? "open" : ""}><summary><span class="flecha">${I.chev}</span>
+        <b>${esc(nombreG(g))}</b>${g.edicion ? `<span class="chip">${esc(g.edicion)}</span>` : ""}<small>${items.length} capítulos</small></summary>
+      <div class="lista">${items.map(({ c, s }) => `<a class="res" href="#/c/${c.id}/${s.t}"><span class="t">${fmt(s.t)}</span>
+        <span><b>${esc(s.tema)}</b><div class="r2">${esc(s.det)}</div><div class="r3">Clase ${c.n} · ${esc(c.titulo)} · ${mins(s.fin - s.t)}</div></span></a>`).join("")}</div></details>`).join("")}`;
+}
+
+// ---------- Búsqueda ----------
+let tipoBusqueda = "todo";
+function vistaBuscar(q) {
+  document.title = q ? `“${q}” — Stanford IA` : "Buscar — Stanford IA";
+  const palabras = norm(q).split(/\s+/).filter(Boolean);
+  const cabeza = `<div class="cabeza"><h1>${q ? `Resultados para “${esc(q)}”` : "Buscar"}</h1></div>${campoBusqueda(q)}`;
+  if (!palabras.length) return `${cabeza}<div class="titulo-sec"><h2>Temas</h2></div>
+    <div class="temas">${temas.map(t => `<a class="tema" href="#/t/${slug(t)}"><i class="punto" style="--h:${hueTema(t)}"></i><span>${esc(t)}</span><small>${porTema[t].length}</small></a>`).join("")}</div>`;
+  const ok = txt => { const n = norm(txt); return palabras.every(p => n.includes(p)); };
+  const re = new RegExp(`(${palabras.filter(p => p.length > 1).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") || "$^"})`, "gi");
+  const marcar = txt => { const t = String(txt ?? ""), n = norm(t); let out = "", i = 0;   // resalta sin importar tildes
+    if (n.length !== t.length) return esc(t);
+    n.replace(re, (m, _g, at) => { out += esc(t.slice(i, at)) + "<mark>" + esc(t.slice(at, at + m.length)) + "</mark>"; i = at + m.length; return m; });
+    return out + esc(t.slice(i)); };
+  const rc = [], rm = [];
+  Object.values(clases).forEach(c => {
+    if (ok(c.titulo + " " + (c.conceptos || []).join(" ") + " " + nombreG(c.g) + " " + (c.g.edicion || ""))) rc.push(c);
+    c.caps.forEach(s => { if (ok(s.tema + " " + s.det)) rm.push({ c, s, p: ok(s.tema) ? 2 : 1 }); });
+  });
+  rm.sort((a, b) => b.p - a.p);
+  const LIM = 150;
+  const nClases = tipoBusqueda === "todo" && rm.length ? 6 : LIM;
+  const htmlClases = rc.slice(0, nClases).map(c => `<a class="res-clase" href="#/c/${c.id}">
+      <div class="miniatura" style="--h:${hueArea(c.g.area)}"><img loading="lazy" src="${mini(c.id)}" alt="" onerror="this.remove()"><span class="duracion">${fmt(c.dur)}</span>
+        ${avance(c) > 0.02 ? `<div class="avance"><i style="width:${(100 * avance(c)).toFixed(1)}%"></i></div>` : ""}</div>
+      <div><b>${marcar(c.titulo)}</b><div class="r3">${esc(nombreG(c.g))}${c.g.edicion ? " (" + esc(c.g.edicion) + ")" : ""} · Clase ${c.n}</div>
+        ${c.conceptos?.length ? `<div class="r2">${marcar(c.conceptos.slice(0, 8).join(" · "))}</div>` : ""}</div></a>`).join("");
+  const htmlMomentos = rm.slice(0, LIM).map(({ c, s }) => `<a class="res" href="#/c/${c.id}/${s.t}"><span class="t">${fmt(s.t)}</span>
+      <span><b>${marcar(s.tema)}</b><div class="r2">${marcar(s.det)}</div><div class="r3">${esc(nombreG(c.g))} · Clase ${c.n}: ${esc(c.titulo)}</div></span></a>`).join("");
+  const seg = `<div class="segmentado">${[["todo", "Todo", rc.length + rm.length], ["momentos", "Momentos", rm.length], ["clases", "Clases", rc.length]]
+    .map(([k, txt, n]) => `<button data-tipo="${k}" class="${tipoBusqueda === k ? "on" : ""}">${txt} <small class="tab-num">${n.toLocaleString("es")}</small></button>`).join("")}</div>`;
+  if (!rc.length && !rm.length) return `${cabeza}<p class="vacio">No encontré nada. Probá con menos palabras o en inglés (los términos técnicos están en inglés).</p>`;
+  const bloqueC = rc.length ? `<div class="titulo-sec"><h2>Clases</h2><small>${rc.length > nClases ? `muestro ${nClases} de ${rc.length} · <button class="link" data-tipo="clases">ver todas</button>` : rc.length}</small></div>${htmlClases}` : "";
+  const bloqueM = rm.length ? `<div class="titulo-sec"><h2>Momentos dentro de las clases</h2><small>${rm.length > LIM ? `muestro ${LIM} de ` : ""}${rm.length.toLocaleString("es")}</small></div><div>${htmlMomentos}</div>` : "";
+  return `${cabeza}${seg}${tipoBusqueda !== "momentos" ? bloqueC : ""}${tipoBusqueda !== "clases" ? bloqueM : ""}`;
+}
+function montarBuscar() { $$(".segmentado button, .titulo-sec [data-tipo]").forEach(b => b.onclick = () => { tipoBusqueda = b.dataset.tipo; ruta(); }); }
+let tq;
+function buscar(v) {
+  clearTimeout(tq);
+  tq = setTimeout(() => {
+    const h = "#/buscar/" + encodeURIComponent(v.trim());
+    if (location.hash.startsWith("#/buscar")) { history.replaceState(null, "", h); ruta(); } else location.hash = h;
+  }, 160);
+}
+$("#q").oninput = e => buscar(e.target.value);
+document.addEventListener("input", e => { if (e.target.classList.contains("q-cuerpo")) buscar(e.target.value); });
+
+// ---------- Rutas ----------
+function ruta() {
+  salirDeClase();
+  const [, tipo, a, b] = (location.hash || "#/").split("/").map(x => { try { return decodeURIComponent(x); } catch { return x; } });
+  const conFoco = document.activeElement?.classList.contains("q-cuerpo"), cursor = document.activeElement?.selectionStart;
+  let html, montar = null;
+  if (tipo === "g" && D.grupos.some(g => g.id === a)) { html = vistaGrupo(D.grupos.find(g => g.id === a)); montar = montarGrupo; }
+  else if (tipo === "c" && clases[a]) { html = vistaClase(clases[a], +b || 0); montar = montarClase; }
+  else if (tipo === "t" && temas.some(t => slug(t) === a)) html = vistaTema(temas.find(t => slug(t) === a));
+  else if (tipo === "buscar") { html = vistaBuscar(a || ""); montar = montarBuscar; if (document.activeElement !== $("#q")) $("#q").value = a || ""; }
+  else { html = inicio(); montar = montarInicio; }
+  $("#app").classList.toggle("foco", modoFoco && tipo === "c");
+  $("#main").className = "cont" + (tipo === "c" ? " ancho" : "");
+  $("#main").innerHTML = html + `<footer class="aviso-legal">Índice no oficial hecho por estudiantes, sin relación con Stanford University ni con Stanford Online. Los videos son del canal de YouTube de Stanford Online y se ven con el reproductor de YouTube. Los resúmenes y capítulos se generaron automáticamente a partir de los subtítulos y pueden tener errores.</footer>`;
+  if (!(tipo === "buscar" && conFoco)) $("#principal").scrollTop = 0;
+  montar?.();
+  if (conFoco) { const i = $(".q-cuerpo"); if (i) { i.focus(); i.setSelectionRange(cursor ?? i.value.length, cursor ?? i.value.length); } }
+  $("#lateral").classList.remove("abierto");
+  nav();
+}
+$("#totales").textContent = `${totalVideos.toLocaleString("es")} videos · ${Math.round(totalHoras).toLocaleString("es")} h de clases`;
+$("#bmenu").onclick = () => $("#lateral").classList.toggle("abierto");
+$("#bayuda").onclick = () => $("#ayuda").hidden = false;
+$("#ayuda").onclick = e => { if (e.target === $("#ayuda")) $("#ayuda").hidden = true; };
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "Escape") { $("#ayuda").hidden = true; $("#lateral").classList.remove("abierto");
+    if (e.target.matches?.("input")) e.target.blur(); return; }
+  if (e.target.matches?.("input, textarea")) return;
+  if (e.key === "/") { e.preventDefault();
+    const i = $(".q-cuerpo") || (getComputedStyle($("#lateral")).display !== "none" ? $("#q") : null);
+    if (i) { i.focus(); i.select(); } else location.hash = "#/buscar/"; return; }
+  if (e.key === "?") { $("#ayuda").hidden = !$("#ayuda").hidden; return; }
+  if (!E) return;
+  const k = e.key;
+  if (k === "[") capRelativo(-1);
+  else if (k === "]") capRelativo(1);
+  else if (k === "f") alternarFoco();
+  else if (k === "v") alternarVisto();
+  else if (k === "N" && E.next) location.hash = "#/c/" + E.next.id;
+  else if (k === "P" && E.prev) location.hash = "#/c/" + E.prev.id;
+  else if ((k === "j" || k === "l") && player?.getCurrentTime) irA(player.getCurrentTime() + (k === "l" ? 10 : -10));
+  else if (k === "k" && player?.getPlayerState) player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+  else return;
+  e.preventDefault();
+});
+addEventListener("hashchange", ruta);
+ruta();
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

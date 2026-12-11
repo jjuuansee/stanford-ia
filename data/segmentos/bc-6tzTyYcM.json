@@ -1,0 +1,147 @@
+{
+ "resumen": "La clase retoma el meta-learning basado en optimización (MAML): su interpretación como inferencia bayesiana jerárquica, variantes para aprender priors y learning rates, y cómo calcular el meta-gradiente sin diferenciar todo el proceso interno. Luego introduce los métodos no paramétricos para few-shot learning (Siamese networks, matching networks y prototypical networks) y cierra comparando los tres enfoques según expresividad, consistencia e incertidumbre.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "MAML",
+  "fine-tuning",
+  "inferencia bayesiana jerárquica",
+  "estimación MAP",
+  "early stopping como prior gaussiano",
+  "backpropagation a través de optimizadores internos",
+  "teorema de la función implícita",
+  "aproximación de Jacobiano por identidad (first-order MAML)",
+  "learning rates aprendidos por capa",
+  "Siamese networks",
+  "matching networks",
+  "prototypical networks",
+  "expresividad y consistencia",
+  "incertidumbre en few-shot learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y plan de la clase",
+   "detalle": "Se anuncian entregas de homework, la encuesta de preferencias para el poster session, el proyecto final y el temario de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Repaso: fine-tuning y MAML",
+   "detalle": "Se recuerda que el pre-entrenamiento puede optimizarse para fine-tuning con pocos datos, y que MAML aprende una inicialización efectiva evaluando el resultado tras adaptar en cada tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 131,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "MAML como inferencia bayesiana jerárquica",
+   "detalle": "Se interpreta a los meta-parámetros como prior de las tareas, y el gradient descent con early stopping como estimación MAP con un prior gaussiano centrado en la inicialización.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 229,
+   "fin_s": 547
+  },
+  {
+   "inicio": "09:07",
+   "tema": "Priors explícitos y adaptación sobre features aprendidas",
+   "detalle": "Se presentan variantes con regularización gaussiana explícita hacia los meta-parámetros, regresión bayesiana sobre features y métodos que resuelven ridge, logistic regression o SVM en el inner loop.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 547,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Arquitecturas y desafíos de estabilidad en MAML",
+   "detalle": "Se muestra que MAML se beneficia de arquitecturas profundas y angostas halladas con búsqueda de arquitectura, y se discuten learning rates aprendidos por capa y context variables para mejorar la estabilidad.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 674,
+   "fin_s": 933
+  },
+  {
+   "inicio": "15:33",
+   "tema": "Backprop costosa y meta-gradiente implícito",
+   "detalle": "Se propone aproximar el Jacobiano con la identidad como atajo y luego derivar el meta-gradiente con el teorema de la función implícita, lo que evita guardar toda la trayectoria de optimización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 933,
+   "fin_s": 1777
+  },
+  {
+   "inicio": "29:37",
+   "tema": "Balance de los métodos basados en optimización",
+   "detalle": "Se resumen sus ventajas (inductive bias inicial, consistencia, expresividad y modularidad) y sus limitaciones (second-order optimization y alto costo de cómputo y memoria).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1777,
+   "fin_s": 1904
+  },
+  {
+   "inicio": "31:44",
+   "tema": "Métodos no paramétricos: motivación y métricas",
+   "detalle": "Se justifica usar nearest neighbors en el meta-test porque funcionan bien con pocos datos, y se muestra que la distancia L2 falla en imágenes, por lo que conviene aprender la métrica.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1904,
+   "fin_s": 2063
+  },
+  {
+   "inicio": "34:23",
+   "tema": "Siamese networks y matching networks",
+   "detalle": "Se describe cómo una red Siamese aprende a decidir si dos imágenes son de la misma clase, y cómo matching networks entrena un embedding para que la predicción por vecinos más cercanos sea precisa en tareas N-way.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2063,
+   "fin_s": 2544
+  },
+  {
+   "inicio": "42:24",
+   "tema": "Prototypical networks",
+   "detalle": "Se agrupan los embeddings de cada clase en un prototipo promedio y se clasifica el test por softmax sobre distancias a esos prototipos, con el algoritmo que se implementa en el homework.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2544,
+   "fin_s": 2735
+  },
+  {
+   "inicio": "45:35",
+   "tema": "Extensiones: relation networks, mixturas y GNNs",
+   "detalle": "Se presentan variantes que aprenden la métrica de comparación, usan varios prototipos por clase para distribuciones multimodales y aplican message passing con graph neural networks.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2735,
+   "fin_s": 2836
+  },
+  {
+   "inicio": "47:16",
+   "tema": "Hibridación de enfoques en el grafo computacional",
+   "detalle": "Se ve cada método como un grafo computacional con más o menos estructura (gradient descent, nearest neighbors, black-box) y se muestran híbridos como condicionar el modelo y hacer gradient descent en un espacio latente.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2836,
+   "fin_s": 3160
+  },
+  {
+   "inicio": "52:40",
+   "tema": "Expresividad y consistencia de los algoritmos",
+   "detalle": "Se define la expresividad como capacidad de representar procedimientos de aprendizaje y la consistencia como resolver la tarea con suficientes datos, y se explica por qué importan para generalizar fuera de distribución.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3160,
+   "fin_s": 3501
+  },
+  {
+   "inicio": "58:21",
+   "tema": "Comparación de black-box, optimización y no paramétricos",
+   "detalle": "Se evalúan los tres enfoques en expresividad, consistencia, eficiencia, facilidad de combinación y escalado a K grande, concluyendo que la elección depende del caso de uso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3501,
+   "fin_s": 3886
+  },
+  {
+   "inicio": "64:46",
+   "tema": "Incertidumbre y cierre de la clase",
+   "detalle": "Se plantea la importancia de la incertidumbre para active learning y RL, se anticipa que la próxima clase verá enfoques bayesianos, y se recuerdan las entregas y la presentación de estudiantes del miércoles.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3886,
+   "fin_s": 4013
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

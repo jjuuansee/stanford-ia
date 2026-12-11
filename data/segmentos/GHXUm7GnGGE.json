@@ -1,0 +1,115 @@
+{
+ "resumen": "El video introduce los árboles de decisión en R usando el dataset car seats, con una variable de respuesta binaria creada a partir de sales. Muestra cómo ajustar el árbol, leer e imprimir sus nodos, separar train y test, y podarlo con cross-validation para obtener un modelo más simple e interpretable. Cierra anticipando random forests y boosting, que suelen predecir mejor que un árbol solo.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "árboles de decisión",
+  "variable binaria",
+  "fórmula con dot notation (. - sales)",
+  "nodos terminales",
+  "deviance binomial",
+  "división train/test",
+  "predict con type = 'class'",
+  "matriz de confusión",
+  "tasa de error de clasificación",
+  "poda (pruning)",
+  "cross-validation 10-fold",
+  "cost-complexity parameter",
+  "varianza de árboles grandes",
+  "random forests y boosting"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y carga de paquetes en R",
+   "detalle": "Se presentan los árboles de decisión y random forests, se cargan los paquetes (incluido tree) y se usa el dataset car seats en RStudio.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Creación de la variable binaria high",
+   "detalle": "Se revisa el histograma de sales y se crea high con ifelse (sales menor a 8 vs. no) para agregarla al data frame.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 34,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Ajuste del árbol y revisión del summary",
+   "detalle": "Se ajusta tree con high ~ . - sales, excluyendo sales porque high se deriva de ella, y se revisa el summary con la deviance binomial.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 97,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Graficar el árbol y leer sus nodos",
+   "detalle": "Se grafica el árbol anotado y se explica cómo leer las variables de división, los valores de corte y las etiquetas yes/no de los nodos terminales según el voto mayoritario.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 129,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Impresión detallada del árbol",
+   "detalle": "Se imprime el árbol para ver cada nodo numerado, con sus observaciones, deviance y proporciones de yes/no, lo que sirve para extraer detalles.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 196,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "División en training y test set",
+   "detalle": "Se fija una semilla y se muestrean 250 de las 400 observaciones para entrenamiento, y se reajusta el árbol con subset = train.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 293,
+   "fin_s": 360
+  },
+  {
+   "inicio": "06:00",
+   "tema": "Predicción sobre el test set",
+   "detalle": "Se usa predict con type = 'class' sobre los datos de test, es decir las observaciones que no están en train, para obtener las etiquetas predichas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 360,
+   "fin_s": 423
+  },
+  {
+   "inicio": "07:03",
+   "tema": "Matriz de confusión y error del árbol grande",
+   "detalle": "Se arma la tabla de clasificación sobre test y se calcula la tasa de error, señalando que un árbol muy frondoso puede tener demasiada varianza.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 423,
+   "fin_s": 455
+  },
+  {
+   "inicio": "07:35",
+   "tema": "Poda con cross-validation por error de clasificación",
+   "detalle": "Con cv.tree (10-fold, misclassification) se obtienen los tamaños y los cost-complexity parameters, y el gráfico muestra que el error baja y luego sube.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 455,
+   "fin_s": 518
+  },
+  {
+   "inicio": "08:38",
+   "tema": "Elección del tamaño 13 y reevaluación",
+   "detalle": "Se poda el árbol a tamaño 13, que queda más chico y legible, y se vuelve a evaluar en test, con una caída mínima de aciertos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 518,
+   "fin_s": 586
+  },
+  {
+   "inicio": "09:46",
+   "tema": "Conclusiones: interpretabilidad frente a predicción",
+   "detalle": "Los árboles chicos son fáciles de explicar pero suelen predecir peor, por eso la próxima clase ve random forests y boosting.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 586,
+   "fin_s": 614
+  }
+ ],
+ "modelo": "haiku"
+}

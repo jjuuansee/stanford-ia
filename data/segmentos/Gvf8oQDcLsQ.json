@@ -1,0 +1,185 @@
+{
+ "resumen": "La charla de Stanford presenta sistemas que ayudan a las personas a formar y expresar sus intenciones cuando se comunican con una IA, tratando esa comunicación como una conversación con common ground. Usa como caso principal PATAT, una herramienta de codificación temática con reglas basadas en patrones y explicables, y su evaluación con codificadores cualitativos experimentados. También compara resultados con estudios sobre explicaciones, copilotos y evaluación con intenciones fijas.",
+ "temas": [
+  "Interacción humano-IA",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Formación de intenciones (intent formation)",
+  "Common ground (Herbert Clark)",
+  "Análisis temático (thematic analysis)",
+  "Síntesis de programas (program synthesis)",
+  "Expresiones regulares sobre partes del habla",
+  "Soft match con LLM (neurosimbólico)",
+  "Transparencia vs. precisión",
+  "Teoría de la variación y aprendizaje analógico",
+  "Explicaciones inductivas vs. deductivas",
+  "Sobreconfianza y dependencia de la IA",
+  "Tareas proxy vs. tareas reales",
+  "Evaluación con intención fija"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Origen: asistentes para formar intenciones",
+   "detalle": "El expositor cuenta su experiencia como TF en una clase masiva de arquitectura de computadoras y por qué quiso que la computadora ayudara a entender las decisiones de diseño de los estudiantes.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Ejemplos en salud y estudios con usuarios",
+   "detalle": "Se mencionan la conversación con pacientes con dolor crónico y un caso de estudio donde el usuario tenía la respuesta pero la interfaz no le permitía escribirla.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 164,
+   "fin_s": 288
+  },
+  {
+   "inicio": "04:48",
+   "tema": "Comunicación humano-IA como conversación",
+   "detalle": "Se plantea la IA asistida para formular tareas y completarlas, y se usa el trabajo de Herbert Clark sobre conversación humana para pensar qué cambia al reemplazar al humano por una computadora.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 288,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "Detalles de la interacción: refinamiento y integración",
+   "detalle": "Se enumeran observaciones de diseño como el refinamiento de la intención al expresarla, las múltiples modalidades, mostrar comandos inferidos, el costo de integración y la evaluación de resultados.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 382,
+   "fin_s": 690
+  },
+  {
+   "inicio": "11:30",
+   "tema": "PATAT: contexto y herramienta de codificación",
+   "detalle": "Se presenta PATAT, una herramienta de análisis temático que sintetiza reglas sobre partes del habla y que surge de un trabajo previo con program synthesis y Flash Fill.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 690,
+   "fin_s": 815
+  },
+  {
+   "inicio": "13:35",
+   "tema": "Análisis temático y estudio formativo inicial",
+   "detalle": "Se explica que el análisis temático es iterativo y que los temas cambian con cada paso, a partir de un estudio contextual con cinco codificadores experimentados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 815,
+   "fin_s": 971
+  },
+  {
+   "inicio": "16:11",
+   "tema": "Transparencia y reglas basadas en patrones",
+   "detalle": "Se argumenta que, a costa de algo de precisión, los patrones explicables permiten al usuario aprender sobre los datos mejor que una red neuronal opaca.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 971,
+   "fin_s": 1155
+  },
+  {
+   "inicio": "19:15",
+   "tema": "Interfaz iterativa y clasificador lineal de patrones",
+   "detalle": "Se muestra la interfaz para renombrar, unir o dividir códigos y el modelo lineal sobre hasta cinco expresiones regulares con explicaciones por ejemplo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1155,
+   "fin_s": 1250
+  },
+  {
+   "inicio": "20:50",
+   "tema": "Preguntas sobre el flujo y los ejemplos necesarios",
+   "detalle": "Se responde a preguntas sobre quién toma la iniciativa, cuántos ejemplos hacen falta (few-shot) y cómo se usan los patrones para agrupar o rankear datos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1250,
+   "fin_s": 1556
+  },
+  {
+   "inicio": "25:56",
+   "tema": "Control del soft match y legibilidad",
+   "detalle": "Se describe cómo el usuario ve y corrige los sinónimos detectados por un LLM, para que la parte neuronal siga siendo entendible.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1556,
+   "fin_s": 1774
+  },
+  {
+   "inicio": "29:34",
+   "tema": "Evaluación con ocho codificadores",
+   "detalle": "Se describe el diseño del estudio: ocho codificadores, tres condiciones, dos conjuntos de datos (reseñas y discurso de odio) y una condición base con BERT.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1774,
+   "fin_s": 1868
+  },
+  {
+   "inicio": "31:08",
+   "tema": "Resultados: utilidad para aprender de los datos",
+   "detalle": "PATAT fue el preferido para facilitar el aprendizaje humano, y los patrones ayudaron a detectar errores, a ganar confianza y a encontrar casos atípicos, aunque conceptos como atmósfera fueron más difíciles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1868,
+   "fin_s": 2087
+  },
+  {
+   "inicio": "34:47",
+   "tema": "Impacto en los temas y divergencia de códigos",
+   "detalle": "Se discute que es difícil medir si la asistencia mejora o empeora los temas encontrados, ya que sólo muestra que los códigos divergen entre condiciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2087,
+   "fin_s": 2211
+  },
+  {
+   "inicio": "36:51",
+   "tema": "Preguntas sobre exploración y variabilidad",
+   "detalle": "Se debate si la herramienta amplía la exploración de códigos, cómo se evoluciona un codebook y qué tanto varían los resultados según el analista.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2211,
+   "fin_s": 2554
+  },
+  {
+   "inicio": "42:34",
+   "tema": "Paralib: ejemplos anotados para comparar librerías",
+   "detalle": "Se presenta un tech probe que anota ejemplos de código de varias librerías para que los programadores comparen funcionalidades, sintaxis y facilidad de uso.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2554,
+   "fin_s": 2676
+  },
+  {
+   "inicio": "44:36",
+   "tema": "Teorías de aprendizaje de conceptos",
+   "detalle": "Se explican la teoría de la variación y el aprendizaje analógico como principios de diseño para mostrar ejemplos paralelos que resalten dimensiones relevantes.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2676,
+   "fin_s": 2950
+  },
+  {
+   "inicio": "49:10",
+   "tema": "Explicaciones inductivas vs. deductivas",
+   "detalle": "Un estudio mostró que las preferencias de los usuarios en tareas proxy se invierten en tareas reales con asistencia de IA, lo que advierte sobre basarse en proxies.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2950,
+   "fin_s": 3076
+  },
+  {
+   "inicio": "51:16",
+   "tema": "Copilot: sobreconfianza y evaluación con intención fija",
+   "detalle": "Los usuarios de un copiloto de código sobreconfiaban en la IA con tareas fijas, pero validaban más con sus propios proyectos, lo que cuestiona las evaluaciones controladas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3076,
+   "fin_s": 3201
+  },
+  {
+   "inicio": "53:21",
+   "tema": "Disponibilidad del sistema y publicación",
+   "detalle": "Se responde si PATAT estará disponible públicamente y se menciona la posibilidad de integrar sus funciones en frameworks abiertos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3201,
+   "fin_s": 3265
+  },
+  {
+   "inicio": "54:25",
+   "tema": "Stakes y compromiso del usuario",
+   "detalle": "Se discute cómo elevar lo que está en juego en los experimentos y cómo la relación social, como compartir algo con un amigo, puede hacer que la dependencia sea más apropiada.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3265,
+   "fin_s": 3454
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

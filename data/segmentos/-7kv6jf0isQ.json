@@ -1,0 +1,120 @@
+{
+ "resumen": "Clase de Stanford CS224R que presenta Q-learning como método de RL basado en valor, sin aprender una política explícita. Se explica la policy iteration, la ecuación de Bellman de optimalidad, la exploración (epsilon-greedy, Boltzmann) y el algoritmo completo con replay buffer. Luego se ven los trucos prácticos de DQN (target networks, double DQN, n-step returns), aplicaciones y una guía para elegir entre PPO, DQN y SAC.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Q-function",
+  "value function",
+  "policy iteration",
+  "Bellman optimality equation",
+  "epsilon-greedy",
+  "replay buffer",
+  "target network",
+  "DQN",
+  "double DQN",
+  "overestimation",
+  "n-step returns",
+  "off-policy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de value functions y actor-critic",
+   "detalle": "Se recapitulan value functions, Q-functions, policy gradients y el actor-critic off-policy de la clase anterior, y se presentan los objetivos de hoy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 253
+  },
+  {
+   "inicio": "04:13",
+   "tema": "Ejercicio: política greedy sobre la Q-function",
+   "detalle": "Se plantea un ejemplo de navegación 2D para ver si tomar el arg max de Q^π produce una política mejor, peor u óptima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 253,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Por qué el arg max siempre mejora la política",
+   "detalle": "Se discute que la nueva política es al menos tan buena como la anterior, el rol del discount factor, los backups con rewards sparse y las acciones continuas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 605,
+   "fin_s": 990
+  },
+  {
+   "inicio": "16:30",
+   "tema": "Policy iteration: evaluación y mejora",
+   "detalle": "Se formula el algoritmo iterativo de policy evaluation más policy improvement sin red de política explícita.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 990,
+   "fin_s": 1186
+  },
+  {
+   "inicio": "19:46",
+   "tema": "De policy iteration a Q-learning",
+   "detalle": "Se reemplaza la muestra de a' por un max sobre acciones en el target y se deriva la Bellman optimality equation, explicando por qué conviene Q sobre V.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1186,
+   "fin_s": 1577
+  },
+  {
+   "inicio": "26:17",
+   "tema": "Terminología y convergencia",
+   "detalle": "Se distingue la Bellman equation de la de optimalidad y se explica que la convergencia solo está garantizada en el caso tabular con buena exploración.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1577,
+   "fin_s": 1740
+  },
+  {
+   "inicio": "29:00",
+   "tema": "Exploración: epsilon-greedy y Boltzmann",
+   "detalle": "Se explica por qué se necesita cobertura de acciones y se presentan las políticas de exploración epsilon-greedy y Boltzmann.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1740,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "Algoritmo completo con replay buffer",
+   "detalle": "Se arma el loop de Q-learning con replay buffer, gradientes sobre el L2 loss, off-policy y manejo del tamaño del buffer.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2029,
+   "fin_s": 2442
+  },
+  {
+   "inicio": "40:42",
+   "tema": "Target networks y DQN",
+   "detalle": "Se estabiliza el entrenamiento congelando los parámetros del target y se presenta DQN jugando Atari desde píxeles, con consejos sobre la loss.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2442,
+   "fin_s": 2678
+  },
+  {
+   "inicio": "44:38",
+   "tema": "Overestimation y double DQN",
+   "detalle": "Se muestra que DQN sobreestima los Q-values y cómo double DQN decorrelaciona el ruido usando redes distintas para elegir y evaluar la acción.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2678,
+   "fin_s": 3186
+  },
+  {
+   "inicio": "53:06",
+   "tema": "N-step returns en Q-learning",
+   "detalle": "Se adaptan los n-step returns a Q-learning, con menor bias pero el problema de que los rewards vienen de otra política, y se ven soluciones posibles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3186,
+   "fin_s": 3475
+  },
+  {
+   "inicio": "57:55",
+   "tema": "Aplicaciones y cuándo usar PPO, DQN o SAC",
+   "detalle": "Se muestran Atari y robot grasping como casos exitosos y se da una guía para elegir entre PPO, DQN y soft actor-critic, cerrando con un resumen.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3475,
+   "fin_s": 3700
+  }
+ ],
+ "modelo": "sonnet"
+}

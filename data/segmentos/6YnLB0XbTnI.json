@@ -1,0 +1,147 @@
+{
+ "resumen": "Clase introductoria de CS329A (Stanford) sobre agentes de IA que se auto-mejoran. Repasa el escalado de LLMs, fine-tuning, RLHF, inference scaling y modelos de razonamiento, la transición de LLMs a agentes con workflows agénticos, y cierra con la logística del curso (homeworks, proyecto, notas).",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "scaling laws",
+  "few-shot learning",
+  "chain of thought",
+  "comportamiento emergente",
+  "instruction tuning",
+  "RLHF",
+  "inference scaling",
+  "repeated sampling",
+  "verifiers",
+  "reasoning models",
+  "agentic workflows",
+  "coding agents",
+  "LLM as a judge"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del curso y agenda",
+   "detalle": "Las docentes se presentan, mencionan el sitio del curso y adelantan que la clase tiene un repaso de LLMs y luego la logística.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Scaling laws y tamaño de modelos",
+   "detalle": "Se muestra cómo más compute, datos y parámetros reducen la loss y cómo los modelos crecieron de BERT a GPT-4.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 129,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Few-shot learning y capacidades emergentes",
+   "detalle": "Al crecer los modelos aparecen el few-shot y zero-shot learning y comportamientos emergentes que no se podían predecir.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 287,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Chain of thought como propiedad emergente",
+   "detalle": "Se explica el prompting con razonamiento paso a paso y cómo solo ayuda a partir de cierto tamaño de modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 414,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "ChatGPT y pipeline de post-entrenamiento",
+   "detalle": "Se recorre el pipeline: pre-training, fine-tuning con datos de calidad, instruction tuning y RLHF con reward models.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 642,
+   "fin_s": 1161
+  },
+  {
+   "inicio": "19:21",
+   "tema": "Inference scaling: Large Language Monkeys",
+   "detalle": "El repeated sampling con verifiers muestra que modelos chicos resuelven más problemas con muchas muestras; se discuten latencia, temperatura y dominios sin verifier.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1161,
+   "fin_s": 1700
+  },
+  {
+   "inicio": "28:20",
+   "tema": "Modelos de razonamiento y test-time scaling",
+   "detalle": "DeepSeek y o1 combinan test-time scaling con fine-tuning sobre datos sintéticos, con relación log-lineal entre cómputo y accuracy.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1700,
+   "fin_s": 1893
+  },
+  {
+   "inicio": "31:33",
+   "tema": "Cómo razonan: análisis, descomposición y autocorrección",
+   "detalle": "Ejemplo de o1 con análisis del problema, task decomposition y self-correction, más preguntas sobre trazas propias y reward models.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1893,
+   "fin_s": 2436
+  },
+  {
+   "inicio": "40:36",
+   "tema": "De LLMs a agentes",
+   "detalle": "Los agentes tienen un objetivo, actúan sobre el entorno, reciben feedback y deciden cuándo parar, usando tools y memoria.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2436,
+   "fin_s": 2623
+  },
+  {
+   "inicio": "43:43",
+   "tema": "Workflows agénticos y patrones de orquestación",
+   "detalle": "Se describen prompt chaining, routing, paralelización, orchestrator, evaluadores y verifiers, y qué le falta al LLM para planificar y autocorregirse.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2623,
+   "fin_s": 2879
+  },
+  {
+   "inicio": "47:59",
+   "tema": "Coding agents y debate sobre RL y verificación",
+   "detalle": "Se muestra el loop de un coding agent y se discute por qué mejoró con RL con rewards verificables y qué rol tiene el pre-training.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2879,
+   "fin_s": 3196
+  },
+  {
+   "inicio": "53:16",
+   "tema": "Aplicaciones: soporte, deep research y AI scientist",
+   "detalle": "Casos de uso en migraciones de código, atención al cliente, reportes de investigación y agentes que asisten a científicos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3196,
+   "fin_s": 3478
+  },
+  {
+   "inicio": "57:58",
+   "tema": "Preguntas sobre reasoning y emergencia",
+   "detalle": "Se aclara que chain of thought fue descubierto como comportamiento emergente y que los reasoning models se entrenan luego para pensar.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3478,
+   "fin_s": 3638
+  },
+  {
+   "inicio": "1:00:38",
+   "tema": "Estructura, homeworks y proyecto del curso",
+   "detalle": "Temario con guest lectures, Canvas, tres homeworks y detalles del proyecto en equipos con ejemplos aceptables y no aceptables.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3638,
+   "fin_s": 3932
+  },
+  {
+   "inicio": "1:05:32",
+   "tema": "Hitos, evaluación y políticas",
+   "detalle": "Fechas de propuesta, presentación de medio término y póster, rubric de notas (50/50), honor code, Ed, Gradescope y late policy.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3932,
+   "fin_s": 4182
+  }
+ ],
+ "modelo": "sonnet"
+}

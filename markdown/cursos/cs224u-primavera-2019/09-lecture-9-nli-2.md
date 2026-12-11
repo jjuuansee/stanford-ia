@@ -1,0 +1,32 @@
+# Lecture 9 – NLI 2
+
+**CS224U — Natural Language Understanding (Primavera 2019)** · Clase 9 de 15 · 1 h 15 min · [Ver en YouTube](https://www.youtube.com/watch?v=JXtH_ABQFX0)
+
+## Resumen
+
+La clase cierra el tema de Natural Language Inference (NLI): cómo combinar features dispersas con embeddings densos, qué baselines conviene mirar (hypothesis-only y premise-only), y las arquitecturas de encoders de oraciones y encadenados, hasta llegar a attention. Después se presentan análisis de errores con las anotaciones de MultiNLI, pruebas de lógica natural y una introducción a grounded language understanding.
+
+**Temas:** [NLP y embeddings](../../temas/nlp-y-embeddings.md) · [Transformers y atención](../../temas/transformers-y-atencion.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Redes neuronales y backpropagation](../../temas/redes-neuronales-y-backpropagation.md)
+
+**Conceptos:** Natural Language Inference (NLI), SNLI y MultiNLI, Bake-off y restricción word-disjoint, Baseline hypothesis-only, Baseline premise-only y sesgos de construcción, Modelos sentence encoding (RNN, TreeRNN), Modelos encadenados (chained), Attention global y palabra por palabra, Análisis de errores con anotaciones de MultiNLI, Lógica natural y monotonicidad de la negación, Grounded language understanding, Combinación de features dispersas y densas
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=JXtH_ABQFX0) | **Logística del curso y temas para proyectos** | Se anuncia que la clase termina NLI y que después habrá un adelanto de temas de grounded language understanding y semantic parsing, junto con el cronograma de tareas y proyectos. |
+| [03:46](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=226s) | **Reglas del Bake-off 4 y restricción word-disjoint** | Se explican los márgenes de libertad para usar embeddings externos y la prohibición de mirar el conjunto edge-disjoint, para evaluar la generalización a palabras nuevas. |
+| [06:30](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=390s) | **Repaso de NLI, SNLI y MultiNLI** | Se resume el problema de NLI como tarea de razonamiento de sentido común y se presentan SNLI y MultiNLI, con sus dev sets matched y mismatched y las anotaciones para análisis de errores. |
+| [09:10](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=550s) | **Combinar features dispersas con embeddings densos** | Se analiza cómo unir representaciones largas y dispersas (hand-built features) con vectores cortos y densos, comparando concatenación, reducción externa (LSA) y transformación aprendida. |
+| [12:29](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=749s) | **Baselines solo-hipótesis y solo-premisa** | Se muestra que el baseline de solo hipótesis rinde bien por sesgos de anotación, y que en SNLI el baseline de solo premisa da azar porque cada premisa se usó para construir las tres etiquetas. |
+| [16:47](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=1007s) | **Modelos sentence encoding con suma de embeddings** | Se presenta el encoder más simple, que suma o promedia los word vectors de premisa e hipótesis, los concatena y los pasa a un clasificador, y se discute por qué sirve para transfer learning. |
+| [22:07](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=1327s) | **Encoders RNN separados y TreeRNN para NLI** | Se describe usar una RNN para la premisa y otra para la hipótesis, tomando el estado final de cada una, y cómo implementarlo en PyTorch con un Dataset y un módulo propio; también se mencionan las TreeRNN como variante. |
+| [29:32](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=1772s) | **Modelos encadenados de premisa e hipótesis** | Se explica concatenar premisa e hipótesis en una sola secuencia con una RNN compartida, o con parámetros separados e inicialización encadenada, y se discuten intuiciones sobre cuál rinde mejor. |
+| [32:14](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=1934s) | **Debate sobre arquitecturas y leaderboards de SNLI** | Los estudiantes proponen qué modelo elegirían según expresividad, pérdida de información en RNN y tamaño de datos, y Bill revisa el leaderboard de SNLI para mostrar que los modelos encadenados con attention lideran. |
+| [38:01](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=2281s) | **Attention global: motivación y cálculo** | Se introduce attention como conexión entre premisa e hipótesis: se calculan scores por producto punto, se normalizan con softmax, se arma un context vector y se combina con el estado final para clasificar. |
+| [47:40](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=2860s) | **Attention palabra por palabra y variantes** | Se muestra attention recursiva que recalcula en cada paso de la hipótesis con toda la premisa, se comparan scores aprendidos (general, concat) con el producto punto, y se mencionan variantes como attention local y el paper de Transformer. |
+| [56:58](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=3418s) | **Análisis de errores con anotaciones de MultiNLI** | Se explican las categorías semánticas anotadas (negación, modales, correferencia, cuantificadores, voz activa/pasiva) y se comparan logistic regression, LSTM encadenada y LSTM de sentence encoding por categoría. |
+| [1:03:25](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=3805s) | **Monotonicidad, lógica natural y pruebas de sistematicidad** | Se plantea si el modelo aprendió la monotonicidad de la negación y de every, y se presenta el álgebra de lógica natural para generar datos artificiales con doble negación y evaluar generalización. |
+| [1:07:09](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=4029s) | **Probing conductual, transferencia multilingüe e interpretabilidad** | Se discute si lo aprendido en un idioma transfiere a otros, que el modelo se evalúa como una caja negra tipo experimento psicológico, y si los pesos de attention sirven como explicación o como parse blando. |
+| [1:12:32](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=4352s) | **Grounded language: speakers, listeners y chatbots** | Se presenta la visión de NLU anclada en el mundo, con modelos que describen colores, interpretan descripciones, chatbots orientados a objetivos y pragmática, como base para proyectos. |
+| [1:15:15](https://www.youtube.com/watch?v=JXtH_ABQFX0&t=4515s) | **Cierre y próximos pasos** | Se cierra la clase y se anuncia que el lunes habrá más detalle sobre estos temas y que los links a datasets quedan disponibles para proyectos. |

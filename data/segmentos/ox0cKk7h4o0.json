@@ -1,0 +1,104 @@
+{
+ "resumen": "El video introduce los modelos estadísticos de regresión con un ejemplo de ventas según el gasto en TV, radio y diario. Define la notación Y = f(X) + ε, la función de regresión como esperanza condicional y el error irreducible frente al reducible. Cierra mostrando cómo estimar f con promedios locales (vecinos más cercanos) y sus límites en dimensiones altas.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "regresión lineal",
+  "función de regresión",
+  "esperanza condicional",
+  "error irreducible",
+  "error reducible",
+  "pérdida cuadrática",
+  "estimador f̂",
+  "nearest neighbor",
+  "promedio local",
+  "maldición de la dimensionalidad",
+  "predictores y respuesta"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Ventas según gasto en TV, radio y diario",
+   "detalle": "Se presentan datos de ventas de una campaña de marketing y la tendencia que muestra cada medio publicitario.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Notación: respuesta, predictores y error",
+   "detalle": "Se define Y como respuesta, X1, X2, X3 como predictores en forma vectorial y el modelo Y = f(X) + ε.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 63,
+   "fin_s": 154
+  },
+  {
+   "inicio": "02:34",
+   "tema": "Para qué sirve un modelo: predecir y explicar",
+   "detalle": "Un buen f permite predecir Y en nuevos puntos y entender qué predictores son importantes y cómo afectan a Y.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 154,
+   "fin_s": 219
+  },
+  {
+   "inicio": "03:39",
+   "tema": "Función ideal f y promedio condicional",
+   "detalle": "Se muestra que, para cada X, la mejor predicción es el promedio de las Y con ese valor, es decir E[Y | X = x].",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 219,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Función de regresión con vectores X",
+   "detalle": "La función de regresión se extiende a varios predictores y se ilustra con un caso bidimensional de X sobre un plano.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 347,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Pérdida cuadrática y predictor óptimo",
+   "detalle": "La función de regresión minimiza el error cuadrático medio, y los errores que quedan forman el error irreducible ε.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 440,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Descomposición del error esperado",
+   "detalle": "El error de predicción se separa en la varianza de ε (irreducible) y la diferencia al cuadrado entre f̂ y f (reducible).",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 504,
+   "fin_s": 536
+  },
+  {
+   "inicio": "08:56",
+   "tema": "Puntos faltantes: no hay datos exactos en X=4",
+   "detalle": "Con datos reales puede no haber observaciones en un valor exacto de X, así que el promedio condicional no se puede calcular directamente.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 536,
+   "fin_s": 599
+  },
+  {
+   "inicio": "09:59",
+   "tema": "Vecinos más cercanos y promedio local",
+   "detalle": "Se usa un vecindario alrededor de x para promediar las Y, y al deslizarlo se traza una curva que estima f.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 599,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Límites del promedio local en dimensiones altas",
+   "detalle": "La estimación es razonable pero imperfecta por el ancho de la ventana, y el método pierde eficacia cuando crece la cantidad de dimensiones.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 663,
+   "fin_s": 702
+  }
+ ],
+ "modelo": "haiku"
+}

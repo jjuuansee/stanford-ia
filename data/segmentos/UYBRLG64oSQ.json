@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase cierra el tema del stochastic block model con un argumento de concentración en norma de operador para recuperar comunidades con eigendecomposition. Después pasa a grafos de peor caso: define conductancia y corte más escaso, y muestra la desigualdad de Cheeger y su relación con el segundo autovector. Termina con spectral clustering en machine learning y una extensión con redes neuronales y pérdida contrastiva, mostrando sus límites en datos de alta dimensión.",
+ "temas": [
+  "Grafos y GNNs",
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Stochastic block model",
+  "Eigendecomposition",
+  "Concentración en norma de operador",
+  "Desigualdad de Hoeffding y discretización",
+  "Conductancia",
+  "Sparsest cut",
+  "Laplaciano normalizado",
+  "Desigualdad de Cheeger",
+  "Rayleigh quotient",
+  "Spectral clustering",
+  "Kernel gaussiano (RBF)",
+  "Eigenfunciones parametrizadas con redes neuronales",
+  "Pérdida contrastiva espectral"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del stochastic block model y eigendecomposition",
+   "detalle": "Se recuerda que el segundo autovector del grafo esperado E[G] revela las comunidades ocultas S y S̄ y que, si G se acerca a E[G], el autovector de G también las recupera.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Concentración de G en norma de operador",
+   "detalle": "Se prueba que ||G − E[G]|| es del orden de √(n log n) usando la forma cuadrática, Hoeffding y un argumento de discretización con union bound.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 163,
+   "fin_s": 802
+  },
+  {
+   "inicio": "13:22",
+   "tema": "Condición de separación p−q para recuperar el SBM",
+   "detalle": "Se compara la perturbación √(n log n) con la señal (p−q)n y se concluye que basta una separación p−q mayor que aprox. 1/√n para recuperar el vector u.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 802,
+   "fin_s": 895
+  },
+  {
+   "inicio": "14:55",
+   "tema": "Recuperación exacta y transición al caso peor-caso",
+   "detalle": "Se mencionan umbrales para recuperación exacta por post-procesamiento y se introduce el problema de clustering en grafos arbitrarios, donde hay que definir qué comunidad se busca.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 895,
+   "fin_s": 991
+  },
+  {
+   "inicio": "16:31",
+   "tema": "Definición de conductancia y corte",
+   "detalle": "Se define la conductancia φ(S) = E(S,S̄)/vol(S), se restringe a conjuntos con vol(S) ≤ vol(V)/2 y se define el sparsest cut φ(G).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 991,
+   "fin_s": 1763
+  },
+  {
+   "inicio": "29:23",
+   "tema": "Por qué normalizar y matriz normalizada",
+   "detalle": "Con el ejemplo de dos cliques unidas por pocas aristas se ve que sin normalizar se prefiere cortar un solo nodo; luego se define la matriz normalizada Ā y el Laplaciano L = I − Ā.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1763,
+   "fin_s": 2187
+  },
+  {
+   "inicio": "36:27",
+   "tema": "Desigualdad de Cheeger y redondeo de autovectores",
+   "detalle": "Se enuncia λ₂/2 ≤ φ(G) ≤ √(2λ₂) y el procedimiento para obtener un corte aproximado ordenando las coordenadas del segundo autovector y probando todos los umbrales, con preguntas sobre el factor perdido.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2187,
+   "fin_s": 2806
+  },
+  {
+   "inicio": "46:46",
+   "tema": "Autovector trivial y forma cuadrática del Laplaciano",
+   "detalle": "Se muestra que el autovector superior de Ā captura solo la densidad (grados) y que vᵀLv expresa cuánto cuesta cortar el grafo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2806,
+   "fin_s": 3262
+  },
+  {
+   "inicio": "54:22",
+   "tema": "Rayleigh quotient y su relación con la conductancia",
+   "detalle": "Para vectores binarios el cociente de Rayleigh coincide con la conductancia de S; relajar la restricción a reales y luego redondear permite aproximar el sparsest cut.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3262,
+   "fin_s": 3675
+  },
+  {
+   "inicio": "1:01:15",
+   "tema": "Origen del spectral clustering en machine learning",
+   "detalle": "Se explica que el método viene de la teoría de grafos de TCS y que machine learning lo adoptó alrededor del año 2000 con los trabajos de Shi-Malik y Ng-Jordan-Weiss.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3675,
+   "fin_s": 3811
+  },
+  {
+   "inicio": "1:03:31",
+   "tema": "Construcción del grafo con kernel gaussiano y k-means",
+   "detalle": "Se arma el grafo de similitud con pesos RBF exp(−‖xᵢ−xⱼ‖²/2σ²), se toman k autovectores como embeddings de cada punto y se aplica k-means sobre ellos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3811,
+   "fin_s": 4000
+  },
+  {
+   "inicio": "1:06:40",
+   "tema": "Límites de las distancias euclídeas en alta dimensión",
+   "detalle": "En alta dimensión las distancias entre datos pierden significado, así que el grafo puede no ser útil aunque el corte sea óptimo, y la teoría clásica no modela cómo se genera el grafo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4000,
+   "fin_s": 4130
+  },
+  {
+   "inicio": "1:08:50",
+   "tema": "Grafos infinitos y eigenfunciones parametrizadas",
+   "detalle": "Se propone un grafo sobre todos los posibles datos conectando solo puntos cercanos y se representa el autovector como una red neuronal fθ(x) para no guardar un vector de tamaño infinito.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4130,
+   "fin_s": 4586
+  },
+  {
+   "inicio": "1:16:26",
+   "tema": "Objetivo de factorización y pérdida contrastiva espectral",
+   "detalle": "Se plantea minimizar una pérdida sobre θ que aproxima la factorización de Ā, se estima con muestras y se relaciona con contrastive learning; se menciona el paper de spectral contrastive loss.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4586,
+   "fin_s": 4986
+  },
+  {
+   "inicio": "1:23:06",
+   "tema": "Representaciones con autovectores y varios clusters",
+   "detalle": "Se responde por qué las filas de los autovectores son buenas representaciones: el segundo autovector codifica la comunidad y varios autovectores dan información más rica para k clusters.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4986,
+   "fin_s": 5238
+  },
+  {
+   "inicio": "1:27:18",
+   "tema": "Cierre del curso",
+   "detalle": "Se resume que el quarter cubrió más temas que los anteriores y se agradece a la audiencia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5238,
+   "fin_s": 5305
+  }
+ ],
+ "modelo": "haiku"
+}

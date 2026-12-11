@@ -1,0 +1,159 @@
+{
+ "resumen": "La clase introduce la validación como forma de evaluar predictores con métricas de error (MSE, RMSE, MAE) y de estimar si un modelo generaliza a datos no vistos. Presenta la división train/test, el sobreajuste con polinomios de grado creciente y la validación k-fold, y cierra con buenas prácticas para no filtrar información del conjunto de prueba.",
+ "temas": [
+  "Datos y evaluación",
+  "Teoría del aprendizaje",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "métrica de error (performance metric)",
+  "MSE, RMSE y MAE",
+  "generalización",
+  "datos in-sample y out-of-sample",
+  "split train/test aleatorio",
+  "sobreajuste (overfitting)",
+  "k-fold cross-validation",
+  "fuga de información (leakage)",
+  "conjunto de validación vs. conjunto de prueba",
+  "reentrenamiento con todos los datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Cómo evaluar y comparar distintos predictores",
+   "detalle": "Se plantea la necesidad de comparar predictores de distinto tipo mediante una métrica de error sobre los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "Métricas de error: MSE, RMSE, MAE y error fraccional",
+   "detalle": "Se definen la norma 2, el error cuadrático medio, su raíz, el error absoluto medio y el error fraccional, con sus unidades e interpretación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 135,
+   "fin_s": 371
+  },
+  {
+   "inicio": "06:11",
+   "tema": "Dependencia de la métrica y del dataset",
+   "detalle": "Un predictor puede ganar con una métrica y perder con otra, y los resultados solo valen para el dataset usado; las métricas son agnósticas al predictor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 371,
+   "fin_s": 496
+  },
+  {
+   "inicio": "08:16",
+   "tema": "Generalización: rendimiento en datos no vistos",
+   "detalle": "Se define generalización como buen desempeño sobre datos que no participaron en el aprendizaje, bajo supuestos probabilísticos como muestras de una misma distribución.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 496,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Datos in-sample y out-of-sample como métodos prácticos",
+   "detalle": "Se propone separar datos de entrenamiento y datos no vistos para comprobar en la práctica si un predictor generaliza o sobreajusta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 631,
+   "fin_s": 701
+  },
+  {
+   "inicio": "11:41",
+   "tema": "Ejemplo de millas recorridas con recta de ajuste",
+   "detalle": "Con 12 puntos se ajusta una recta por mínimos cuadrados y se verifica que los 14 puntos restantes quedan cerca, lo que sugiere generalización.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 701,
+   "fin_s": 868
+  },
+  {
+   "inicio": "14:28",
+   "tema": "Validación out-of-sample con split aleatorio",
+   "detalle": "Se divide el dataset en entrenamiento y prueba (por ejemplo 80-20) de forma aleatoria para evitar sesgos por el orden de los datos, como día y noche en las fotos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 868,
+   "fin_s": 1096
+  },
+  {
+   "inicio": "18:16",
+   "tema": "Error de entrenamiento vs. error de prueba",
+   "detalle": "Se explica que importa sobre todo el error de prueba y que el 1-NN tiene error de entrenamiento nulo, por lo que ese valor no indica desempeño real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1096,
+   "fin_s": 1166
+  },
+  {
+   "inicio": "19:26",
+   "tema": "Interpretación de los cuatro casos de error",
+   "detalle": "Se analizan las combinaciones de error de entrenamiento y de prueba altos y bajos, identificando el buen generalizador, el sobreajuste y el mal desempeño general.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1166,
+   "fin_s": 1323
+  },
+  {
+   "inicio": "22:03",
+   "tema": "Elegir entre predictores candidatos según error de prueba",
+   "detalle": "Se propone elegir el candidato con menor error de prueba, aunque a veces conviene aceptar un error algo mayor a cambio de un modelo más simple.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1323,
+   "fin_s": 1386
+  },
+  {
+   "inicio": "23:06",
+   "tema": "Ejemplo 1D: kNN y polinomios de grado creciente",
+   "detalle": "Se comparan kNN con k=1, 2 y 3 y ajustes afines, cuadráticos y cúbicos, mostrando que el error de entrenamiento baja con la complejidad y el de prueba puede no hacerlo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1386,
+   "fin_s": 1712
+  },
+  {
+   "inicio": "28:32",
+   "tema": "Ajuste polinomial y sobreajuste por ruido",
+   "detalle": "Con 60 datos se muestra que el error de entrenamiento siempre baja al subir el grado, mientras que el de prueba sube en grados altos porque el modelo ajusta el ruido.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1712,
+   "fin_s": 2192
+  },
+  {
+   "inicio": "36:32",
+   "tema": "Validación cruzada k-fold",
+   "detalle": "Se divide el dataset en k subconjuntos y se rota cuál se usa para prueba, obteniendo k errores y k predictores para medir media, desvío y estabilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2192,
+   "fin_s": 2364
+  },
+  {
+   "inicio": "39:24",
+   "tema": "Variabilidad de parámetros y repetición de splits aleatorios",
+   "detalle": "Se ilustra con datos sintéticos la estabilidad de los parámetros entre folds y se repite el split aleatorio mil veces para estimar la distribución del error de prueba.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2364,
+   "fin_s": 2620
+  },
+  {
+   "inicio": "43:40",
+   "tema": "Fuga de información y split train/validación/test",
+   "detalle": "Se advierte que reusar el conjunto de prueba filtra información al entrenamiento, y se propone un conjunto de validación separado y un test reservado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2620,
+   "fin_s": 2782
+  },
+  {
+   "inicio": "46:22",
+   "tema": "Reentrenar el procedimiento con todos los datos",
+   "detalle": "Una vez validado el algoritmo, se lo vuelve a entrenar con todo el dataset, usando el hiperparámetro elegido, por ejemplo k=6 en kNN.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2782,
+   "fin_s": 2845
+  },
+  {
+   "inicio": "47:25",
+   "tema": "Cierre: de evaluar predictores a construirlos",
+   "detalle": "Se resume que ya se puede juzgar si un predictor es bueno y que el próximo paso del curso es aprender a construir predictores.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2845,
+   "fin_s": 2906
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

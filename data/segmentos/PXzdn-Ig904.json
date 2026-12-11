@@ -1,0 +1,186 @@
+{
+ "resumen": "La charla, dada por un investigador de la Universidad de Michigan, analiza sistemas multiagente en los que cada agente debe evitar colisiones sin una comunicación central. Se presentan las control barrier functions (CBF) como filtro de seguridad y se estudia por qué ciertos algoritmos se traban en gridlock, mientras que otros, con modos inestables, negocian mejor. La conclusión principal es que una cierta inestabilidad entre agentes puede ser deseable para resolver conflictos de paso.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes",
+  "Optimización y entrenamiento",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "Control barrier functions (CBF)",
+  "Sistemas multiagente",
+  "Programa cuadrático (QP)",
+  "Convexidad vs. no convexidad",
+  "Co-optimización",
+  "Reciprocal collision avoidance",
+  "Gridlock (bloqueo mutuo)",
+  "Estabilidad de equilibrios e inestabilidad",
+  "Retardo de comunicación y filtrado",
+  "Robust CBF (perturbaciones)",
+  "Dynamic window",
+  "Sistemas holonómicos vs. no holonómicos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y agenda de la charla",
+   "detalle": "El expositor introduce la charla, sus datos de contacto y el recorrido general por CBF, multiagentes y análisis de estabilidad.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 41
+  },
+  {
+   "inicio": "00:41",
+   "tema": "Por qué querer inestabilidad en los lazos",
+   "detalle": "Se plantea la pregunta central de por qué sería deseable un lazo de realimentación inestable y se relaciona la fluidez de movimiento con la estabilidad de los lazos entre agentes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 41,
+   "fin_s": 105
+  },
+  {
+   "inicio": "01:45",
+   "tema": "Complejidad computacional y convexidad",
+   "detalle": "Se compara la escalabilidad de los enfoques descentralizados, centralizados y de co-optimización según el número de agentes, y por qué la convexidad es clave.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 105,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Definición de control barrier functions",
+   "detalle": "Se introduce la condición de barrera H-punto + lambda H > 0, que garantiza que el estado se mantenga dentro de un conjunto seguro.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 261,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "CBF como filtro de seguridad cuadrático",
+   "detalle": "La CBF se usa como filtro que corrige una acción nominal resolviendo un QP convexo, sin parámetros adicionales de ajuste.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 385,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Robustez frente a perturbaciones e incertidumbre",
+   "detalle": "Se agranda la región segura para absorber perturbaciones acotadas y se define la robust control barrier function con el peor caso de perturbación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 480,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Barreras para paredes, obstáculos y márgenes",
+   "detalle": "Se explica cómo construir barreras para paredes, patas de mesa y robots, incluyendo márgenes de seguridad y sistemas de orden superior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 573,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Experimento con vehículo real y sillas",
+   "detalle": "Se muestra un vehículo que esquiva sillas movidas en tiempo real, usando planificación nominal con pure pursuit y el filtro CBF.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 761,
+   "fin_s": 824
+  },
+  {
+   "inicio": "13:44",
+   "tema": "Tráfico real y agentes con intenciones propias",
+   "detalle": "Se usa el video de tráfico en París para mostrar que no es posible predecir con certeza lo que harán los otros agentes en pocos segundos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 824,
+   "fin_s": 888
+  },
+  {
+   "inicio": "14:48",
+   "tema": "Trabajos previos: reciprocal collision avoidance",
+   "detalle": "Se revisan métodos como ORCA y el problema del robot congelado, donde optimizar sólo para uno mismo puede volver imposible el paso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 888,
+   "fin_s": 983
+  },
+  {
+   "inicio": "16:23",
+   "tema": "Algoritmos CBF multiagente: follower y reciprocal",
+   "detalle": "Se describen los algoritmos centralized follower, decentralized follower y reciprocal, con sus garantías de factibilidad y sus fallas de evitación de colisiones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 983,
+   "fin_s": 1208
+  },
+  {
+   "inicio": "20:08",
+   "tema": "Co-optimización frente al enfoque centralizado",
+   "detalle": "Se discute la co-optimización al estilo de Tesla y se propone un control centralizado con conjuntos de restricciones completos, aunque sin conocer las aceleraciones deseadas de los demás.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1208,
+   "fin_s": 1272
+  },
+  {
+   "inicio": "21:12",
+   "tema": "PCCA: predictor-corrector con filtros",
+   "detalle": "Se presenta el algoritmo predictor-corrector para evitar colisiones (PCCA), que usa la CBF robusta y un filtro o retardo para romper el lazo algebraico, con cotas de error según el tiempo de muestreo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1272,
+   "fin_s": 1425
+  },
+  {
+   "inicio": "23:45",
+   "tema": "Simulaciones Monte Carlo y conteo de gridlocks",
+   "detalle": "Se comparan los métodos en simulaciones Monte Carlo, midiendo violaciones de seguridad tiempo de cruce y cantidad de bloqueos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1425,
+   "fin_s": 1612
+  },
+  {
+   "inicio": "26:52",
+   "tema": "Análisis de estabilidad: por qué no se traba",
+   "detalle": "Se simplifica el problema a un solo grado de libertad en una intersección y se muestra que el equilibrio del algoritmo centralizado es inestable, por eso casi nunca se bloquea.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1612,
+   "fin_s": 1956
+  },
+  {
+   "inicio": "32:36",
+   "tema": "Instabilidad exponencial y parámetros de diseño",
+   "detalle": "Se muestra que la inestabilidad depende de qué tan rápido quiere ir cada agente y no de los parámetros de diseño lambda o tiempo de muestreo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1956,
+   "fin_s": 2173
+  },
+  {
+   "inicio": "36:13",
+   "tema": "Modos estables indeseables y dynamic window",
+   "detalle": "Se argumenta que la estabilidad no siempre es buena: los algoritmos estables pueden producir danza recíproca y el dynamic window choca por cambios bruscos de decisión.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2173,
+   "fin_s": 2268
+  },
+  {
+   "inicio": "37:48",
+   "tema": "Intersección con cuatro vehículos y comparación de ancho de banda",
+   "detalle": "Se muestran simulaciones de cuatro vehículos sin prioridad ni comunicación, comparando ancho de banda bajo y alto, y cómo cambia la velocidad de negociación.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2268,
+   "fin_s": 2461
+  },
+  {
+   "inicio": "41:01",
+   "tema": "Conclusiones: instabilidad como recurso para negociar",
+   "detalle": "Se resume que la inestabilidad parece esencial para la negociación entre agentes, aunque todavía no se sabe cómo diseñar algoritmos inestables de forma controlada.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2461,
+   "fin_s": 2554
+  },
+  {
+   "inicio": "42:34",
+   "tema": "Preguntas: holonómicos, no holonómicos y asimetrías",
+   "detalle": "En la ronda de preguntas se discute el impacto de la holonomía, la geometría de los agentes, las ponderaciones distintas y el caso del camión en las rotondas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2554,
+   "fin_s": 2965
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

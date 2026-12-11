@@ -1,0 +1,104 @@
+{
+ "resumen": "La clase presenta RoBERTa, una versión de BERT con una exploración más sistemática de su diseño: cambios en el masking, en los datos de entrenamiento, en el tamaño de batch y en la duración del entrenamiento. Se revisa la evidencia experimental que respalda cada decisión y se cierra con los dos tamaños de modelo liberados (base y large) y una recomendación bibliográfica.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "RoBERTa",
+  "BERT",
+  "masking estático",
+  "masking dinámico",
+  "Next Sentence Prediction (NSP)",
+  "tamaño de batch",
+  "byte-pair encoding",
+  "full sentences vs doc sentences",
+  "pseudo perplexity",
+  "ablation studies",
+  "BERT-base y BERT-large"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y motivación de RoBERTa",
+   "detalle": "Se explica que RoBERTa explora de forma más completa el diseño de BERT, aunque sigue siendo una exploración parcial por costo de cómputo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Masking estático frente a masking dinámico",
+   "detalle": "Se compara el masking fijo que se repetía en las épocas con el masking aplicado dinámicamente por batch, que aporta más diversidad.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 100,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Entradas del modelo y eliminación de NSP",
+   "detalle": "Se contrastan las entradas formadas por segmentos de documentos en BERT con secuencias que pueden cruzar fronteras de documento en RoBERTa, que descarta el objetivo NSP.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 162,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Tokenizer, datos y pasos de entrenamiento",
+   "detalle": "Se describe el cambio a byte-pair encoding a nivel de caracteres, la ampliación del corpus con CC-News, OpenWebText y Stories, y la reducción de pasos compensada por batches más grandes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 192,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Evidencia del masking dinámico en benchmarks",
+   "detalle": "Se analizan los resultados en SQuAD, MultiNLI y SST, donde el masking dinámico mejora en general aunque haya una leve regresión en MultiNLI.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 255,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Full sentences frente a doc sentences",
+   "detalle": "Se comparan las dos estrategias de presentación de ejemplos y se explica por qué se eligió full sentences por eficiencia de batching, aunque doc sentences rinde un poco mejor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 317,
+   "fin_s": 378
+  },
+  {
+   "inicio": "06:18",
+   "tema": "Batch size grande y su efecto en resultados",
+   "detalle": "Se muestra la evidencia de que un batch de 2.000 ejemplos mejora perplexity, MultiNLI y SST-2, y se discute la eficiencia de entrenamiento.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 378,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Escala de datos y tiempo de entrenamiento",
+   "detalle": "Se justifica entrenar durante más tiempo con más datos (hasta 160 GB) como lección de la era del deep learning, teniendo en cuenta la cantidad total de ejemplos vistos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 412,
+   "fin_s": 473
+  },
+  {
+   "inicio": "07:53",
+   "tema": "Modelos base y large de RoBERTa",
+   "detalle": "Se describen las arquitecturas de 12 capas con 125 millones de parámetros en base y 355 millones en large, comparables con BERT.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 473,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Cierre y recomendación bibliográfica",
+   "detalle": "Se aclara que RoBERTa es una exploración parcial del espacio de diseño y se recomienda el paper \"A Primer in BERTology\" de Rogers et al.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 504,
+   "fin_s": 540
+  }
+ ],
+ "modelo": "haiku"
+}

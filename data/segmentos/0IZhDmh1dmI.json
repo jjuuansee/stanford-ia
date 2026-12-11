@@ -1,0 +1,210 @@
+{
+ "resumen": "Emma Pierson, investigadora de Microsoft Research y futura profesora de Cornell, presenta trabajos que usan IA y ciencia de datos para estudiar la desigualdad en tres áreas: discriminación en paradas y búsquedas policiales, brechas de dolor en osteoartritis de rodilla y disparidades en la propagación de COVID-19. Cierra con su trayectoria personal y una reflexión sobre elegir problemas que mejoren el mundo.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Datos y evaluación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Discriminación en búsquedas policiales",
+  "Outcome test y hit rate",
+  "Infra-marginalidad",
+  "Modelo Bayesiano de umbrales (threshold test)",
+  "Distribución beta y distribuciones discriminant",
+  "Kellgren-Lawrence grade (KLG)",
+  "CNN para predecir dolor desde radiografías (ALG-P)",
+  "Brecha de dolor y diversidad de datos",
+  "Iterative Proportional Fitting (IPF)",
+  "Modelo SEIR sobre redes de movilidad",
+  "Grid search y RMSE",
+  "Disparidades de infección por nivel socioeconómico"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Presentación de Emma Pierson y agenda de la charla",
+   "detalle": "Se presenta a la oradora, egresada de Stanford, y se anuncia que la charla combina estudios sobre desigualdad con una historia personal.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 5,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Por qué importan las paradas de tránsito policiales",
+   "detalle": "Se explica que las paradas de tránsito son una interacción frecuente con la policía y que existe preocupación por su carácter discriminatorio.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 164,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Construcción de un dataset nacional de paradas policiales",
+   "detalle": "Se describe cómo se reunieron y estandarizaron datos de cientos de departamentos de policía, con más de 200 millones de paradas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 226,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Tests de discriminación: tasas de búsqueda y outcome test",
+   "detalle": "Se comparan las tasas de búsqueda y las tasas de acierto (hit rate) por raza, y se muestra por qué el outcome test sufre de infra-marginalidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 321,
+   "fin_s": 639
+  },
+  {
+   "inicio": "10:39",
+   "tema": "Threshold test: modelo Bayesiano de umbrales de búsqueda",
+   "detalle": "Se modela cada parada con una probabilidad de contrabando, distribuciones beta y un umbral de búsqueda, que se infiere con inferencia Bayesiana y se acelera con distribuciones discriminant.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 639,
+   "fin_s": 1081
+  },
+  {
+   "inicio": "18:01",
+   "tema": "Resultados policiales, impacto público y pregunta sobre nivel económico",
+   "detalle": "Se muestran umbrales más bajos para conductores negros e hispanos, el impacto en Los Ángeles y una pregunta sobre extender el modelo al estatus económico.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1081,
+   "fin_s": 1176
+  },
+  {
+   "inicio": "19:36",
+   "tema": "Desigualdad en dolor por osteoartritis de rodilla",
+   "detalle": "Se presenta la osteoartritis de rodilla y el hecho de que los grupos desfavorecidos reportan más dolor, con datos del Osteoarthritis Initiative.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1176,
+   "fin_s": 1332
+  },
+  {
+   "inicio": "22:12",
+   "tema": "La brecha de dolor persiste al controlar por severidad",
+   "detalle": "Se muestra con regresión lineal que controlar por el KLG reduce muy poco la brecha de dolor entre grupos raciales y socioeconómicos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1332,
+   "fin_s": 1456
+  },
+  {
+   "inicio": "24:16",
+   "tema": "Hipótesis: factores fuera de la rodilla vs. dentro de la rodilla",
+   "detalle": "Se contrastan dos teorías para explicar la brecha: factores externos a la rodilla frente a rasgos radiográficos que el KLG no captura, con implicancias clínicas para cirugías.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1456,
+   "fin_s": 1611
+  },
+  {
+   "inicio": "26:51",
+   "tema": "CNN entrenada para predecir dolor desde radiografías",
+   "detalle": "En lugar de replicar el KLG, se entrena una red convolucional para predecir el puntaje de dolor del paciente (ALG-P) a partir de la radiografía, y se verifica con robustez.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1611,
+   "fin_s": 1829
+  },
+  {
+   "inicio": "30:29",
+   "tema": "ALG-P reduce la brecha de dolor y efecto de la diversidad",
+   "detalle": "Se muestra que ALG-P explica bastante más de la brecha que el KLG y que entrenar con datos diversos mejora el resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1829,
+   "fin_s": 1954
+  },
+  {
+   "inicio": "32:34",
+   "tema": "Cirugías, IA en medicina y reflexión sobre sesgos",
+   "detalle": "Se muestra que ALG-P recomienda más cirugías a pacientes desfavorecidos y se discute cómo el ML puede aumentar o reducir disparidades, con preguntas sobre COMPAS.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1954,
+   "fin_s": 2110
+  },
+  {
+   "inicio": "35:10",
+   "tema": "COVID-19: redes de contacto y limitaciones de los modelos",
+   "detalle": "Se explica por qué la red de contactos determina la propagación del virus y por qué las estimaciones simplistas no alcanzan para preguntas de grano fino.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2110,
+   "fin_s": 2298
+  },
+  {
+   "inicio": "38:18",
+   "tema": "Estimar la red de movilidad con IPF",
+   "detalle": "Se usan datos de telefonía móvil de SafeGraph, ruidosos y agregados, y el algoritmo Iterative Proportional Fitting para estimar visitas horarias de vecindarios a lugares.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2298,
+   "fin_s": 2519
+  },
+  {
+   "inicio": "41:59",
+   "tema": "Modelo SEIR de transmisión sobre la red de movilidad",
+   "detalle": "Se describe el modelo SEIR con infecciones en vecindarios y en lugares, con tres parámetros libres por ciudad.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2519,
+   "fin_s": 2770
+  },
+  {
+   "inicio": "46:10",
+   "tema": "Ajuste de parámetros por grid search contra casos reales",
+   "detalle": "Se eligen los parámetros con grid search minimizando el RMSE frente a casos reportados, y se consideran parámetros dentro del 20% del mejor ajuste.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2770,
+   "fin_s": 2836
+  },
+  {
+   "inicio": "47:16",
+   "tema": "Simulación temporal y validación del ajuste a casos",
+   "detalle": "Se muestra la evolución de la movilidad y de los estados epidemiológicos, y que el modelo ajusta razonablemente los casos observados, incluso fuera de muestra.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2836,
+   "fin_s": 3021
+  },
+  {
+   "inicio": "50:21",
+   "tema": "Disparidades de infección por ingreso y lugares hacinados",
+   "detalle": "Se muestra que el modelo predice mayores tasas de infección en vecindarios de menor ingreso, por movilidad y por visitar lugares más pequeños y hacinados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3021,
+   "fin_s": 3302
+  },
+  {
+   "inicio": "55:02",
+   "tema": "Reaperturas, mascarillas y otros usos de datos de movilidad",
+   "detalle": "Se explica que las reaperturas impactan más en barrios pobres, se responde una pregunta sobre mascarillas y se sugieren otras aplicaciones de movilidad y segregación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3302,
+   "fin_s": 3521
+  },
+  {
+   "inicio": "58:41",
+   "tema": "Trayectoria personal: de la física a la IA en salud",
+   "detalle": "Cuenta su interés temprano por la matemática, su primera experiencia con IA en el colegio y su decisión de estudiar computación en Stanford.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3521,
+   "fin_s": 3892
+  },
+  {
+   "inicio": "1:04:52",
+   "tema": "Fracasos, BRCA y la búsqueda de impacto real",
+   "detalle": "Relata su diagnóstico genético, su paso por 23andMe, sus años de investigación con poco impacto y las lecciones que extrae.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3892,
+   "fin_s": 4182
+  },
+  {
+   "inicio": "1:09:42",
+   "tema": "Preguntas sobre sesgos cognitivos médicos y diferencias raciales",
+   "detalle": "Responde preguntas sobre sesgos cognitivos en decisiones médicas y sobre estudios de diferencias raciales, enfatizando la dificultad de establecer causalidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4182,
+   "fin_s": 4377
+  },
+  {
+   "inicio": "1:12:57",
+   "tema": "Cierre de la sesión y agradecimientos",
+   "detalle": "Se cierra la sesión con aplausos y agradecimientos a la oradora por la charla y las preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4377,
+   "fin_s": 4400
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

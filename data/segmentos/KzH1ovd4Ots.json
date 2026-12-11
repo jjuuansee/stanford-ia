@@ -1,0 +1,200 @@
+{
+ "resumen": "Es la primera clase del CS229 de Stanford (verano 2019), dictada por Anand Avati. Presenta la logística del curso, define machine learning y sus tipos principales (supervisado, no supervisado, refuerzo) con ejemplos, y después hace un repaso de álgebra lineal con vectores, matrices, rango, proyecciones y autovalores.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "machine learning",
+  "aprendizaje supervisado",
+  "aprendizaje no supervisado",
+  "aprendizaje por refuerzo",
+  "representation learning",
+  "matriz de diseño",
+  "producto interno y producto externo",
+  "rango de una matriz",
+  "espacio fila y espacio nulo",
+  "proyección ortogonal",
+  "autovalores y autovectores"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Equipo docente, objetivos y prerrequisitos del curso",
+   "detalle": "Se presenta al equipo docente y se explican los tres objetivos del curso junto con los prerrequisitos de programación, probabilidad y álgebra lineal.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Código de honor y estructura de evaluación",
+   "detalle": "Se explica qué colaboración está permitida en los homeworks, qué está prohibido (usar soluciones de años anteriores) y cómo funcionan los tres homeworks y el examen final take-home.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 230,
+   "fin_s": 390
+  },
+  {
+   "inicio": "06:30",
+   "tema": "Sitio del curso, Piazza y Gradescope",
+   "detalle": "Se recorren el sitio web con syllabus y calendarios, y se indica cómo usar Piazza para consultas y Gradescope para las entregas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 390,
+   "fin_s": 711
+  },
+  {
+   "inicio": "11:51",
+   "tema": "Definición de machine learning: Samuel y Mitchell",
+   "detalle": "Se cuenta el programa de damas de Arthur Samuel y se da la definición de Tom Mitchell, que caracteriza a machine learning por mejorar con la experiencia (datos).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 711,
+   "fin_s": 869
+  },
+  {
+   "inicio": "14:29",
+   "tema": "Relación entre IA, machine learning y deep learning",
+   "detalle": "Se distingue la IA como campo amplio, machine learning como un enfoque basado en datos dentro de ella, y deep learning como una subárea con redes neuronales que avanzó mucho en los últimos años.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 869,
+   "fin_s": 1063
+  },
+  {
+   "inicio": "17:43",
+   "tema": "Aplicaciones recientes: visión, voz y traducción",
+   "detalle": "Se repasan avances en visión por computadora con ImageNet y CNNs, en autos autónomos, en reconocimiento de voz y en traducción automática, incluida la traducción no supervisada.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1063,
+   "fin_s": 1189
+  },
+  {
+   "inicio": "19:49",
+   "tema": "Aprendizaje por refuerzo: Atari y AlphaGo",
+   "detalle": "Se muestran agentes que aprenden a jugar juegos de Atari desde los píxeles y AlphaGo, que superó a los mejores jugadores de Go.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1189,
+   "fin_s": 1285
+  },
+  {
+   "inicio": "21:25",
+   "tema": "Mapa del curso: regresión, clasificación y tipos de aprendizaje",
+   "detalle": "Se presenta el plan del curso y se distinguen regresión (salida real) de clasificación (salida discreta), y aprendizaje supervisado (pares input-output) de no supervisado (buscar estructura).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1285,
+   "fin_s": 1476
+  },
+  {
+   "inicio": "24:36",
+   "tema": "Deep learning como aprendizaje de representaciones",
+   "detalle": "Se explica que deep learning aprende la representación de los datos junto con la tarea final, a diferencia de los enfoques que la diseñan a mano.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1476,
+   "fin_s": 1508
+  },
+  {
+   "inicio": "25:08",
+   "tema": "Bias-variance, generalización y teoría del aprendizaje",
+   "detalle": "Se adelantan los temas de teoría como bias-variance, generalización y uniform convergence, que explican por qué un modelo entrenado funciona fuera del training set.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1508,
+   "fin_s": 1573
+  },
+  {
+   "inicio": "26:13",
+   "tema": "Ejemplo supervisado: clasificación de dígitos MNIST",
+   "detalle": "Se usa MNIST como ejemplo de clasificación multiclase de imágenes en escala de grises, con 10 clases de dígitos, que será parte de un homework.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1573,
+   "fin_s": 1669
+  },
+  {
+   "inicio": "27:49",
+   "tema": "Ejemplo no supervisado: separación de voces (cocktail party)",
+   "detalle": "Se muestra cómo separar las voces de dos hablantes a partir de dos grabaciones mezcladas, sin supervisión, y se anticipa el algoritmo ICA del homework.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1669,
+   "fin_s": 1862
+  },
+  {
+   "inicio": "31:02",
+   "tema": "Ejemplo de RL: balancear un cart-pole",
+   "detalle": "Se muestra un agente que aprende por episodios a balancear un palo sobre un carrito y se aclara que hace falta tener tantos clips como hablantes en el ejemplo anterior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1862,
+   "fin_s": 2002
+  },
+  {
+   "inicio": "33:22",
+   "tema": "Notación: vectores, matrices, transpuesta y traza",
+   "detalle": "Se definen vectores como elementos de R^d y matrices como grillas de m por n, junto con la transpuesta, las matrices identidad, diagonal y simétrica, y la traza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2002,
+   "fin_s": 2474
+  },
+  {
+   "inicio": "41:14",
+   "tema": "Producto interno y producto externo de vectores",
+   "detalle": "Se diferencia el producto interno, que da un escalar y exige igual dimensión, del producto externo, que genera una matriz de rango uno.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2474,
+   "fin_s": 3029
+  },
+  {
+   "inicio": "50:29",
+   "tema": "Producto matriz-vector y matriz-matriz: dos interpretaciones",
+   "detalle": "Se explica Ax como productos internos fila por fila o como combinación de columnas, y el producto de matrices como suma de productos externos o como productos internos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3029,
+   "fin_s": 3563
+  },
+  {
+   "inicio": "59:23",
+   "tema": "Usos del álgebra lineal en ML: datos, covarianza y gradientes",
+   "detalle": "Se muestra cómo se representan los datos como matriz de diseño y vectores de precios, y cómo aparecen matrices y vectores en covarianzas, gradientes, Hessianos y Jacobianos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3563,
+   "fin_s": 3917
+  },
+  {
+   "inicio": "1:05:17",
+   "tema": "Matriz como función entre espacios de entrada y salida",
+   "detalle": "Se interpreta A como una función que transforma vectores de un espacio en otro, y se explica que si A es de rango completo existe una biyección con inversa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3917,
+   "fin_s": 4326
+  },
+  {
+   "inicio": "1:12:06",
+   "tema": "Matrices de rango deficiente y subespacios",
+   "detalle": "Se muestra que una matriz de rango menor que su dimensión colapsa parte del espacio y que existen subespacios de entrada y salida que se corresponden biyectivamente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4326,
+   "fin_s": 4869
+  },
+  {
+   "inicio": "1:21:09",
+   "tema": "Proyección ortogonal, espacios fila y nulo, y matriz de proyección",
+   "detalle": "Se descompone un vector en su proyección sobre el espacio fila más una componente del espacio nulo, y se deriva la matriz de proyección sobre un vector y sobre varios, X(XᵀX)⁻¹Xᵀ.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4869,
+   "fin_s": 6150
+  },
+  {
+   "inicio": "1:42:30",
+   "tema": "Transformación de la esfera unitaria en un elipsoide",
+   "detalle": "Se visualiza cómo una matriz cuadrada transforma la esfera unitaria en un elipsoide, separando el cambio de dirección y de magnitud.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6150,
+   "fin_s": 6444
+  },
+  {
+   "inicio": "1:47:24",
+   "tema": "Autovectores, autovalores y rango",
+   "detalle": "Se definen autovectores como direcciones que solo cambian de escala y autovalores como esa escala, y se concluye que el rango es la cantidad de autovalores no nulos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 6444,
+   "fin_s": 6673
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

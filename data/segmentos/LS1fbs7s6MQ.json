@@ -1,0 +1,169 @@
+{
+ "resumen": "Dave Ditzel, de Esperanto Technologies, presenta el diseño de un chip de 7 nm con más de mil núcleos RISC-V de bajo consumo, pensado para acelerar la inferencia de sistemas de recomendación en data centers. Explica las restricciones de potencia y memoria que impone ese mercado, cómo logran operar a bajo voltaje y en qué benchmarks (MLPerf DLRM, ResNet50) comparan frente a Intel y NVIDIA. Cierra con el estado del silicio, los planes de chiplets y una ronda de preguntas sobre entrenamiento.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "RISC-V",
+  "Inferencia",
+  "Sistemas de recomendación (DLRM)",
+  "Eficiencia energética",
+  "Operación a bajo voltaje",
+  "Unidades tensor y vector",
+  "Caché SRAM y scratch pad",
+  "Paralelismo masivo",
+  "Cooperative loads",
+  "MLPerf",
+  "Chiplets",
+  "PCIe y data centers"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y presentación del speaker",
+   "detalle": "Se presenta a Dave Ditzel y su trayectoria en Bell Labs, Berkeley, Sun y otras empresas, y se anuncia el tema de la charla.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Objetivos: acelerar ML con miles de núcleos RISC-V",
+   "detalle": "Se plantea que el foco será el hardware de propósito general con más de mil núcleos RISC-V en lugar de un chip especializado en ML.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 104,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Recomendación en data centers como mercado objetivo",
+   "detalle": "Se explica por qué la recomendación de publicidad es un problema central para los hyperscalers y por qué conviene vender a pocos clientes grandes.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 167,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Requisitos de potencia, memoria y tipos de datos",
+   "detalle": "Se detallan los límites de unos 120 W por tarjeta, la necesidad de enfriamiento por aire, los formatos FP16/FP32/INT8 y unos 100 MB de memoria on-die junto a unos 100 GB de memoria externa.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 350,
+   "fin_s": 785
+  },
+  {
+   "inicio": "13:05",
+   "tema": "Varios chips moderados frente a un chip gigante",
+   "detalle": "Se compara el enfoque de un chip grande con muchos multiplicadores matriciales frente a varios chips medianos que escalan pines, memoria y ancho de banda.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 785,
+   "fin_s": 941
+  },
+  {
+   "inicio": "15:41",
+   "tema": "Bajo voltaje para lograr eficiencia energética",
+   "detalle": "Se explica que operar los transistores a voltajes bajos mejora la eficiencia, con el ejemplo del auto que consume menos a menor velocidad, y se cuantifica la mejora posible.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 941,
+   "fin_s": 1471
+  },
+  {
+   "inicio": "24:31",
+   "tema": "Núcleo ET-Minion y unidades vector/tensor",
+   "detalle": "Se describe el núcleo RISC-V in-order de 64 bits con unidad vectorial y tensorial propia, con sus anchos de datos y el área ocupada por cada bloque.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1471,
+   "fin_s": 1811
+  },
+  {
+   "inicio": "30:11",
+   "tema": "Neighborhoods, caché compartida y cooperative loads",
+   "detalle": "Se muestra cómo agrupar ocho núcleos para compartir caché de instrucciones y realizar cargas cooperativas que ahorran energía.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1811,
+   "fin_s": 2059
+  },
+  {
+   "inicio": "34:19",
+   "tema": "Shires, SRAM configurable y mesh interconnect",
+   "detalle": "Se presenta la agrupación de 32 núcleos con 4 MB de SRAM configurable como caché o scratch pad, conectada por una malla on-chip con varios miles de cables.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2059,
+   "fin_s": 2373
+  },
+  {
+   "inicio": "39:33",
+   "tema": "Sistema en chip, DRAM, seguridad y redundancia",
+   "detalle": "Se describe la jerarquía de caché L1/L2/L3 y memoria principal, los controladores LPDDR4x, la interfaz PCIe, el arranque seguro y la redundancia de núcleos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2373,
+   "fin_s": 2623
+  },
+  {
+   "inicio": "43:43",
+   "tema": "Tarjetas, racks y despliegue en data centers",
+   "detalle": "Se calcula cuántos chips caben en una tarjeta de 120 W, en un sled, en un cubby y en un rack, y cómo encaja con el modelo de negocio.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2623,
+   "fin_s": 2715
+  },
+  {
+   "inicio": "45:15",
+   "tema": "Software: Glow, ONNX y extensiones de la ISA",
+   "detalle": "Se describe la pila de software basada en Glow, la importación desde ONNX y TVM, y las instrucciones vectoriales y tensoriales agregadas a RISC-V.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2715,
+   "fin_s": 2963
+  },
+  {
+   "inicio": "49:23",
+   "tema": "Instrucciones tensor y coordinación de datos",
+   "detalle": "Se muestra una secuencia de carga en scratch pad, carga en caché de datos y operación tensor FMA que mantiene la utilización cercana al 100 %.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2963,
+   "fin_s": 3087
+  },
+  {
+   "inicio": "51:27",
+   "tema": "Benchmarks MLPerf DLRM frente a Intel y NVIDIA",
+   "detalle": "Se comparan las cifras de muestras por segundo y por watt de DLRM con CPUs Xeon, GPUs T4 y A10, y se estima una mejora de unas 100 veces sobre ocho CPUs Intel.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3087,
+   "fin_s": 3271
+  },
+  {
+   "inicio": "54:31",
+   "tema": "Resultados en ResNet50 y procesador Maxion",
+   "detalle": "Se reconoce que la ventaja en ResNet50 es menor, unas 25 veces frente a Intel, y se presenta brevemente el núcleo out-of-order Maxion.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3271,
+   "fin_s": 3396
+  },
+  {
+   "inicio": "56:36",
+   "tema": "Bumps, control de voltaje por zona y estado del silicio",
+   "detalle": "Se explica el control de voltaje independiente por grupo de 32 núcleos para compensar variaciones de umbral, y se informa que el silicio ya corre cargas de inferencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3396,
+   "fin_s": 3706
+  },
+  {
+   "inicio": "01:01:46",
+   "tema": "Anuncios: Intel, RISC-V y chiplets UCIe",
+   "detalle": "Se mencionan la alianza con Intel por nodos de fabricación, la adhesión al consorcio RISC-V y la visión de chiplets conectados por UCIe.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3706,
+   "fin_s": 3862
+  },
+  {
+   "inicio": "01:04:22",
+   "tema": "Agradecimientos y preguntas sobre entrenamiento",
+   "detalle": "Se reconoce a colaboradores y se responde que el chip apunta a inferencia, porque el entrenamiento exige otro tipo de memoria y tiempos de respuesta.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3862,
+   "fin_s": 4196
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

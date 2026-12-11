@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase presenta el aprendizaje contrastivo como método de preentrenamiento no supervisado: aprender representaciones donde ejemplos semánticamente similares quedan cerca y los distintos quedan lejos, usando solo datos sin etiquetar. Se revisan las funciones de pérdida (triplet loss y pérdida tipo softmax), SimCLR, MoCo, BYOL y CLIP, y se cierra mostrando su relación con los métodos de meta-learning vistos antes.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "aprendizaje contrastivo",
+  "preentrenamiento no supervisado",
+  "anchor, positive y negative",
+  "triplet loss y hinge loss con margen",
+  "colapso de representaciones",
+  "pérdida softmax multi-negativo",
+  "augmentations como domain knowledge",
+  "projection head",
+  "batch size y cota de Jensen",
+  "MoCo y BYOL",
+  "SimCLR vs. prototypical networks",
+  "CLIP"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de meta-learning y motivación no supervisada",
+   "detalle": "Se recuerda que los métodos de few-shot asumen muchas tareas de entrenamiento y se plantea preentrenar con un gran conjunto de datos sin etiquetar, junto con los objetivos de la clase.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Idea central: representaciones donde lo similar queda cerca",
+   "detalle": "Se define el aprendizaje contrastivo como aprender un mapeo a vectores donde ejemplos relacionados semánticamente tengan representaciones cercanas, y se lo conecta con Siamese y prototypical networks, que requieren labels.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 194,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Formas de crear pares similares sin etiquetas",
+   "detalle": "Se presentan tres fuentes de pares positivos: parches cercanos de una imagen (CPC), augmentations de una misma imagen (SimCLR) y frames cercanos en el tiempo en videos.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 285,
+   "fin_s": 381
+  },
+  {
+   "inicio": "06:21",
+   "tema": "Colapso trivial y necesidad de contrastar",
+   "detalle": "Minimizar solo la distancia entre positivos admite la solución degenerada de mapear todo a un vector constante, por lo que hay que empujar también a los negativos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 381,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Triplet loss, margen y hinge loss",
+   "detalle": "Se escribe la triplet loss con anchor, positivo y negativo, y se usa un hinge loss con margen para evitar que la pérdida sea no acotada, incluyendo preguntas sobre el origen de las tripletas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 506,
+   "fin_s": 893
+  },
+  {
+   "inicio": "14:53",
+   "tema": "Muestreo de tripletas y diferencias con Siamese networks",
+   "detalle": "Se explica cómo muestrear positivos y negativos con labels o augmentations, qué pasa con negativos parecidos al anchor, la elección de la métrica de distancia y por qué la triplet loss aprende un espacio métrico y no solo un clasificador.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 893,
+   "fin_s": 1401
+  },
+  {
+   "inicio": "23:21",
+   "tema": "Hard negatives y pérdida con muchos negativos",
+   "detalle": "Se introduce la búsqueda de negativos difíciles (hard negative mining) y la pérdida de clasificación n-way tipo softmax, que generaliza la triplet loss a múltiples negativos y se relaciona con un enfoque adversarial.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1401,
+   "fin_s": 1941
+  },
+  {
+   "inicio": "32:21",
+   "tema": "Algoritmo SimCLR paso a paso",
+   "detalle": "Se describe el procedimiento: muestrear un mini-batch, aplicar dos augmentations por imagen, codificar, usar otras imágenes del batch como negativos y usar una projection head antes de la pérdida.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1941,
+   "fin_s": 2538
+  },
+  {
+   "inicio": "42:18",
+   "tema": "Resultados en ImageNet con pocas etiquetas",
+   "detalle": "Se muestran los resultados de SimCLR con 1% y 10% de las etiquetas de ImageNet, con mejoras grandes frente a entrenamiento supervisado y a otros métodos semi-supervisados y no supervisados, y el efecto del tamaño de la red.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2538,
+   "fin_s": 2892
+  },
+  {
+   "inicio": "48:12",
+   "tema": "Efecto de epochs y batch size; cota de Jensen",
+   "detalle": "Se muestra que SimCLR necesita muchas epochs y batches grandes, y se explica con la desigualdad de Jensen que el muestreo de mini-batches optimiza una cota inferior del objetivo cuando la suma está dentro del logaritmo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2892,
+   "fin_s": 3413
+  },
+  {
+   "inicio": "56:53",
+   "tema": "Soluciones al batch grande: MoCo, BYOL y dudas",
+   "detalle": "Se presentan MoCo, que guarda representaciones de batches anteriores como memoria, y BYOL, que no usa negativos; también se responde una duda sobre imágenes con múltiples objetos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3413,
+   "fin_s": 3668
+  },
+  {
+   "inicio": "1:01:08",
+   "tema": "Augmentations aprendidas, video y CLIP",
+   "detalle": "Se muestra cómo aprender la función de augmentation de forma adversarial, cómo usar frames cercanos en video para robótica y cómo CLIP aplica contrastive learning entre imágenes y texto, con buena performance zero-shot.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3668,
+   "fin_s": 3919
+  },
+  {
+   "inicio": "1:05:19",
+   "tema": "Balance de pros y contras, y preguntas abiertas",
+   "detalle": "Se resumen las ventajas (solo se necesita un encoder y se usan augmentations de dominio) y desventajas (negativos difíciles y batch grande), y se discute si sirve para preentrenar modelos generativos o hacer fine-tuning con la pérdida contrastiva.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3919,
+   "fin_s": 4196
+  },
+  {
+   "inicio": "1:09:56",
+   "tema": "Relación con meta-learning y comparación con SimCLR",
+   "detalle": "Se muestra que, etiquetando augmentations como clases, SimCLR es casi equivalente a prototypical networks y R2-D2 entrenados sobre ese dataset, con diferencias menores en tareas y en comparación de pares, y se discuten los n y k de few-shot.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4196,
+   "fin_s": 4633
+  },
+  {
+   "inicio": "1:17:13",
+   "tema": "Cierre y avisos de la semana",
+   "detalle": "Se adelanta que el miércoles se verán métodos de unsupervised pre-training basados en reconstrucción y se recuerda que la propuesta de proyecto vence el miércoles y la tarea el lunes siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4633,
+   "fin_s": 4653
+  }
+ ],
+ "modelo": "haiku"
+}

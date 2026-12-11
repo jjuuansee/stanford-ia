@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase introduce los modelos con variables latentes como alternativa a los modelos autorregresivos, usando mezclas de Gaussianas como ejemplo sencillo y después el VAE con redes neuronales. Muestra por qué la marginal p(x) es intratable y cómo se aproxima con Monte Carlo, importance sampling y la cota ELBO, que se conecta con EM.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Variables latentes",
+  "Modelos autorregresivos y chain rule",
+  "Mezcla de Gaussianas",
+  "VAE (variational autoencoder)",
+  "Maximum likelihood",
+  "Marginalización de variables latentes",
+  "Estimador Monte Carlo",
+  "Importance sampling",
+  "Desigualdad de Jensen",
+  "ELBO",
+  "Posterior p(z|x)",
+  "Relación con EM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de modelos autorregresivos y plan de la clase",
+   "detalle": "Se repasa la factorización autorregresiva con chain rule, sus ventajas (likelihood tratable) y sus límites (orden, generación lenta, poca representación no supervisada), y se anuncia el tema de variables latentes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Motivación de las variables latentes",
+   "detalle": "Se explica por qué agregar variables z que capturen factores de variación (edad, pose, color de pelo) ayuda a modelar datos complejos como imágenes de personas, aunque esos factores no estén anotados.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 163,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "Modelo generativo con z gaussiana y redes neuronales",
+   "detalle": "Se define p(z) simple y p(x|z) gaussiana cuyas medias y desvíos salen de redes neuronales, en lugar de un grafo interpretable.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 509,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Aprendizaje con z no observada y preguntas del prior",
+   "detalle": "Se plantea el problema de actualizar z sin observarla, se compara con un procedimiento tipo EM, y se responde sobre el muestreo (z gaussiana y luego red) y la posibilidad de un prior más complejo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 667,
+   "fin_s": 1082
+  },
+  {
+   "inicio": "18:02",
+   "tema": "Mezclas de Gaussianas y clustering no supervisado",
+   "detalle": "Se presenta la mezcla de Gaussianas como modelo latente superficial con z categórica, se ilustra con los datos del géiser Old Faithful y con MNIST, y se discuten los límites del clustering no supervisado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1082,
+   "fin_s": 1668
+  },
+  {
+   "inicio": "27:48",
+   "tema": "Mezcla infinita de gaussianas y flexibilidad del VAE",
+   "detalle": "Se explica que la marginal de una mezcla de componentes simples gana forma compleja, y que en el VAE z es continua, así que la mezcla tiene infinitos componentes con medias y desvíos dados por redes en lugar de una tabla.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1668,
+   "fin_s": 2455
+  },
+  {
+   "inicio": "40:55",
+   "tema": "Datos faltantes y costo de marginalizar",
+   "detalle": "Se muestra el problema de entrenar con partes de la imagen no observadas: evaluar p(x) exige sumar o integrar sobre todas las completaciones posibles de z.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2455,
+   "fin_s": 2681
+  },
+  {
+   "inicio": "44:41",
+   "tema": "Intractabilidad de p(x) y maximum likelihood",
+   "detalle": "Se muestra que con muchas variables latentes binarias la suma tiene 2 a la 30 términos, y que tanto la evaluación como los gradientes de la log-likelihood son inviables sin aproximaciones baratas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2681,
+   "fin_s": 3094
+  },
+  {
+   "inicio": "51:34",
+   "tema": "Monte Carlo uniforme y sus límites",
+   "detalle": "Se reescribe la suma como una esperanza con respecto a una uniforme y se estima con muestras, pero se explica que el estimador tiene varianza enorme porque la mayoría de las z uniformes tienen probabilidad casi nula.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3094,
+   "fin_s": 3849
+  },
+  {
+   "inicio": "1:04:09",
+   "tema": "Importance sampling y elección de la distribución q",
+   "detalle": "Se introduce q(z) como distribución de propuesta para muestrear completaciones probables, con peso de importancia p(x,z)/q(z), y se aclara que es un estimador insesgado para la probabilidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3849,
+   "fin_s": 4046
+  },
+  {
+   "inicio": "1:07:26",
+   "tema": "Sesgo del logaritmo y desigualdad de Jensen",
+   "detalle": "Se muestra que tomar el log de la estimación introduce sesgo y que, por la concavidad del log, la esperanza del log da una cota inferior de log p(x).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4046,
+   "fin_s": 4426
+  },
+  {
+   "inicio": "1:13:46",
+   "tema": "ELBO y preguntas sobre cotas inferiores y superiores",
+   "detalle": "Se define la evidence lower bound (ELBO) como la cantidad optimizable, se responde por qué maximizar una cota inferior sirve, y se explica por qué es más fácil conseguir cotas inferiores que superiores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4426,
+   "fin_s": 4680
+  },
+  {
+   "inicio": "1:18:00",
+   "tema": "Gap de la cota, posterior óptimo y cierre de la clase",
+   "detalle": "Se descompone la ELBO en log-likelihood conjunta esperada más entropía de q, se muestra que la cota es exacta cuando q es la posterior p(z|x) (como en el paso E de EM), y se anuncia que la próxima clase entrena p y q juntos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4680,
+   "fin_s": 4862
+  }
+ ],
+ "modelo": "haiku"
+}

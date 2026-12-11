@@ -1,0 +1,98 @@
+{
+ "resumen": "La clase presenta boosting, un método de ensambles de árboles que se aplica de forma secuencial: cada árbol nuevo se ajusta a los residuos del modelo anterior y se agrega con un factor de reducción (shrinkage). Se explica el algoritmo para regresión, por qué conviene aprender despacio para evitar overfitting, sus parámetros de ajuste y ejemplos comparativos con random forest y bagging, además de cómo medir la importancia de las variables.",
+ "temas": [
+  "Fundamentos de ML",
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "boosting secuencial",
+  "árboles de regresión",
+  "residuos",
+  "shrinkage (lambda)",
+  "stumps (árboles de profundidad 1)",
+  "profundidad d e interacciones",
+  "número de árboles",
+  "overfitting",
+  "validación cruzada",
+  "bagging y random forest",
+  "importancia de variables",
+  "índice de Gini"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Boosting frente a bagging y random forest",
+   "detalle": "Boosting es un método secuencial donde cada árbol mejora al anterior, a diferencia de bagging y random forest, cuyos árboles son equivalentes y el promedio solo reduce la varianza.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Algoritmo de boosting para regresión",
+   "detalle": "Se ajusta un árbol pequeño a los residuos, se suma una versión reducida por lambda al modelo, se actualizan los residuos y el proceso se repite B veces.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 94,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Aprender despacio para evitar overfitting",
+   "detalle": "En lugar de un árbol grande que ajusta los datos de golpe, boosting usa árboles chicos y avanza en pasos pequeños para captar la señal sin sobreajustar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 157,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Boosting para clasificación y paquete GBM",
+   "detalle": "Se menciona que boosting también sirve para clasificación, con más detalle en el libro Elements of Statistical Learning, y se presenta el paquete GBM de R usado en los ejercicios.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 222,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Resultados con datos de expresión génica",
+   "detalle": "Los stumps con 5000 árboles logran un error de test de alrededor del 7 al 8 %, mejor que random forest (12 a 13 %), y la profundidad 2 rinde algo peor que los stumps.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 284,
+   "fin_s": 345
+  },
+  {
+   "inicio": "05:45",
+   "tema": "Parámetros de ajuste: profundidad, árboles y shrinkage",
+   "detalle": "Se explica que la profundidad d controla las interacciones entre predictores, que el número de árboles casi no sobreajusta y que el shrinkage (0.01 o 0.001) se elige con validación cruzada sobre una grilla.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 345,
+   "fin_s": 467
+  },
+  {
+   "inicio": "07:47",
+   "tema": "Comparación de métodos en housing y spam",
+   "detalle": "En California Housing y en el dataset de spam se comparan random forest, bagging, GBM y árboles simples, y se concluye que boosting y random forest son comparables en desempeño.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 467,
+   "fin_s": 592
+  },
+  {
+   "inicio": "09:52",
+   "tema": "Importancia de variables en árboles y ensambles",
+   "detalle": "Se mide la importancia sumando la caída del RSS (o del índice de Gini) en cada split donde participa una variable, promediando sobre los árboles y normalizando, lo que da un ranking cualitativo como en el dataset de corazón.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 592,
+   "fin_s": 686
+  },
+  {
+   "inicio": "11:26",
+   "tema": "Cierre: poder predictivo frente a interpretabilidad",
+   "detalle": "Los árboles simples son interpretables pero poco competitivos, mientras que bagging, random forest y boosting, aunque más difíciles de interpretar, están entre las técnicas más potentes de aprendizaje supervisado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 686,
+   "fin_s": 723
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,121 @@
+{
+ "resumen": "La clase muestra cómo forecastear una serie temporal financiera (volumen de trading del Dow Jones) usando una RNN, y la compara con un modelo autorregresivo lineal AR(L). Después discute cuándo conviene usar deep learning según la relación señal-ruido de los datos, y prefiere modelos simples cuando el ruido es alto.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "serie temporal",
+  "autocorrelación y función de autocorrelación (ACF)",
+  "split temporal train/test",
+  "RNN para forecasting",
+  "ventana de lags (L)",
+  "autoregresión AR(L)",
+  "R² en test",
+  "straw man (baseline de persistencia)",
+  "overfitting y número de parámetros",
+  "relación señal-ruido",
+  "Occam's razor",
+  "CNN 1D y seq2seq"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Dataset financiero y split temporal train/test",
+   "detalle": "Se presentan tres series financieras diarias de 1962 a 1986 y por qué la división entre train y test tiene que respetar el orden temporal por la autocorrelación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Variables del dataset y objetivo de predicción",
+   "detalle": "Se definen el log del volumen de trading, el retorno del Dow Jones y la volatilidad, y se fija el objetivo de predecir el log del volumen de mañana.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 63,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Autocorrelación del volumen en distintos lags",
+   "detalle": "Se explica la función de autocorrelación calculando la correlación entre Vt y Vt-L, con una correlación de 0.7 en lag 1, y por qué eso hace útil usar valores pasados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 160,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Armado de secuencias con lags para la RNN",
+   "detalle": "Se construyen mini secuencias de L=5 días con tres variables por paso, 6046 pares X-Y y un split de 4281 train y 1770 test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 285,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Resultados de la RNN frente al straw man",
+   "detalle": "La RNN de 12 unidades ocultas por paso logra R² de 0.42 en test, bastante mejor que el R² de 0.18 del baseline de usar el valor de ayer.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 445,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "Modelo autorregresivo lineal AR(L)",
+   "detalle": "Se plantea la misma estructura de datos pero con regresión lineal, un AR(5) con 16 parámetros y R² de 0.41, casi igual que la RNN.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 507,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Parámetros, sobreajuste y día de la semana",
+   "detalle": "Se compara la RNN de 205 parámetros con el AR, se muestra que una red feedforward da el mismo resultado y que sumar el día de la semana sube el R² a 0.46.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 663,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Variantes de RNN: CNN 1D, capas apiladas y seq2seq",
+   "detalle": "Se resumen arquitecturas más complejas: convoluciones 1D sobre secuencias, capas ocultas apiladas y seq2seq para traducción con entrada y salida secuenciales.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 729,
+   "fin_s": 792
+  },
+  {
+   "inicio": "13:12",
+   "tema": "Éxitos de deep learning en imágenes, medicina y lenguaje",
+   "detalle": "Se repasan los logros de las CNN en imágenes y diagnóstico médico y de las RNN en speech, traducción y forecasting.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 792,
+   "fin_s": 854
+  },
+  {
+   "inicio": "14:14",
+   "tema": "Relación señal-ruido y cuándo funciona deep learning",
+   "detalle": "Se explica que el deep learning brilla cuando la señal es alta, como en imágenes, y cae cuando hay mucho ruido, como en datos de poblaciones humanas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 854,
+   "fin_s": 918
+  },
+  {
+   "inicio": "15:18",
+   "tema": "Occam's razor: modelos simples en datos ruidosos",
+   "detalle": "Se muestra que en el dataset de la NYSE un AR(5) iguala a la RNN y que en reseñas de IMDb un modelo lineal con glmnet rinde igual o mejor, así que se prefieren modelos simples e interpretables.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 918,
+   "fin_s": 952
+  },
+  {
+   "inicio": "15:52",
+   "tema": "Estructura temporal y espacial como ventaja de las redes",
+   "detalle": "Se cierra señalando que las redes son útiles porque modelan la estructura de orden temporal o espacial de los datos, y que se pueden adaptar a cada problema.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 952,
+   "fin_s": 1011
+  }
+ ],
+ "modelo": "haiku"
+}

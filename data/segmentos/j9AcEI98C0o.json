@@ -1,0 +1,193 @@
+{
+ "resumen": "Clase de CS224N sobre transformers y preentrenamiento de modelos de lenguaje. Se explican los modelos de subwords (byte-pair encoding), el paso de word embeddings a modelos preentrenados completos y las tres familias de arquitecturas: decoders (GPT), encoders (BERT) y encoder-decoders (T5). Cierra con GPT-3 y el aprendizaje en contexto.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Vocabulario fijo y token UNK",
+  "Subword models",
+  "Byte-pair encoding (BPE)",
+  "Word embeddings sin contexto",
+  "Pretraining por reconstrucción de partes ocultas",
+  "Language modeling como objetivo de preentrenamiento",
+  "Paradigma pretrain-fine-tune",
+  "Masked language modeling (BERT)",
+  "Next sentence prediction",
+  "Span corruption (T5)",
+  "GPT-2 y generación de texto",
+  "In-context learning (GPT-3)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la clase y logística del curso",
+   "detalle": "Se anuncia el temario de la clase y se recuerda que la assignment 5 sale hoy y cubre preentrenamiento y transformers.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Problema del vocabulario fijo y palabras desconocidas",
+   "detalle": "Se muestra por qué mapear palabras nuevas a UNK falla con variantes como 'taaaaasty', errores de tipeo o palabras nuevas como 'transformerify'.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 162,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Morfología y el problema de lenguas complejas",
+   "detalle": "Se explica que en lenguas con morfología rica, como el swahili, cada palabra aparece con poca frecuencia, lo que agrava el problema del vocabulario cerrado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 321,
+   "fin_s": 391
+  },
+  {
+   "inicio": "06:31",
+   "tema": "Byte-pair encoding y subwords",
+   "detalle": "Se describe el algoritmo greedy de BPE que parte de caracteres y fusiona pares frecuentes, con una discusión sobre la notación de los hashtags en los subwords.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 391,
+   "fin_s": 919
+  },
+  {
+   "inicio": "15:19",
+   "tema": "Limitaciones de los word embeddings sin contexto",
+   "detalle": "Se contrasta la cita de distribucionalismo con la idea de Firth sobre el contexto y se muestra que Word2vec asigna el mismo vector a 'record' en usos distintos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 919,
+   "fin_s": 1045
+  },
+  {
+   "inicio": "17:25",
+   "tema": "De embeddings preentrenados a modelos completos",
+   "detalle": "Se presenta el paradigma de 2017, en el que solo los embeddings se preentrenan, y se propone preentrenar todo el modelo ocultando partes del input para reconstruirlas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1045,
+   "fin_s": 1330
+  },
+  {
+   "inicio": "22:10",
+   "tema": "Usos de modelos preentrenados y qué pueden aprender",
+   "detalle": "Se enumeran los tres usos de los modelos preentrenados (representaciones, inicialización de parámetros y distribuciones de probabilidad) y se ilustran con ejemplos de trivia, sintaxis, correferencia, sentimiento y razonamiento espacial.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1330,
+   "fin_s": 1678
+  },
+  {
+   "inicio": "27:58",
+   "tema": "Preguntas sobre overfitting y escala de datos",
+   "detalle": "Se responde que los modelos grandes tienden a subajustar más que a sobreajustar, por lo que necesitan más datos y más tamaño.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1678,
+   "fin_s": 1803
+  },
+  {
+   "inicio": "30:03",
+   "tema": "Repaso del transformer encoder-decoder",
+   "detalle": "Se revisan los componentes del transformer: embeddings de palabra y posición, multi-head attention, residuals, LayerNorm, feed-forward y la atención cruzada del decoder.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1803,
+   "fin_s": 2024
+  },
+  {
+   "inicio": "33:44",
+   "tema": "Language modeling y paradigma pretrain-fine-tune",
+   "detalle": "Se define el language modeling como objetivo de preentrenamiento y se explica por qué inicializar con los parámetros preentrenados y afinar después funciona tan bien.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2024,
+   "fin_s": 2405
+  },
+  {
+   "inicio": "40:05",
+   "tema": "Encoders, decoders y encoder-decoders: ventajas y límites",
+   "detalle": "Se comparan las tres familias: los decoders generan pero no ven el futuro, los encoders tienen contexto bidireccional pero no sirven para language modeling y los encoder-decoders combinan ambos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2405,
+   "fin_s": 2561
+  },
+  {
+   "inicio": "42:41",
+   "tema": "Fine-tuning de decoders con GPT en NLI",
+   "detalle": "Se presenta GPT, un decoder de 12 capas preentrenado en BooksCorpus, y cómo se adapta a Natural Language Inference formateando la tarea como tokens sin cambiar la arquitectura.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2561,
+   "fin_s": 3220
+  },
+  {
+   "inicio": "53:40",
+   "tema": "GPT-2 y generación de texto a partir de decoders",
+   "detalle": "Se muestran muestras de GPT-2 (el caso de los unicornios) y se discute cómo usar el decoder como generador en tareas de diálogo o resumen.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3220,
+   "fin_s": 3350
+  },
+  {
+   "inicio": "55:50",
+   "tema": "Masked language modeling en BERT",
+   "detalle": "Se explica cómo BERT oculta cerca del 15% de los tokens y predice las palabras faltantes, con la regla 80/10/10 para forzar representaciones de todos los tokens.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3350,
+   "fin_s": 3659
+  },
+  {
+   "inicio": "1:00:59",
+   "tema": "Next sentence prediction como objetivo adicional",
+   "detalle": "Se describe la tarea de decidir si un segundo fragmento de texto sigue al primero, pensada para tareas como question answering, y se comenta que trabajos posteriores la cuestionan.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3659,
+   "fin_s": 3818
+  },
+  {
+   "inicio": "1:03:38",
+   "tema": "Detalles de BERT, corpus y costo de pretraining",
+   "detalle": "Se dan tamaños de BERT-base y BERT-large, los corpus de BooksCorpus y Wikipedia, el costo en TPUs y la facilidad de hacer fine-tuning con la librería Hugging Face.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3818,
+   "fin_s": 4010
+  },
+  {
+   "inicio": "1:06:50",
+   "tema": "Evaluación en benchmarks de comprensión del lenguaje",
+   "detalle": "Se revisan tareas como detección de paráfrasis, NLI, sentimiento, gramaticalidad y similitud semántica, y se muestra la mejora de BERT frente a GPT y ELMo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4010,
+   "fin_s": 4200
+  },
+  {
+   "inicio": "1:10:00",
+   "tema": "RoBERTa y SpanBERT: mejoras al preentrenamiento",
+   "detalle": "Se explica que RoBERTa muestra que BERT está subajustado y mejora entrenando más tiempo con más datos, y que SpanBERT enmascara tramos contiguos para una tarea más difícil.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4200,
+   "fin_s": 4328
+  },
+  {
+   "inicio": "1:12:08",
+   "tema": "Encoder-decoders y span corruption en T5",
+   "detalle": "Se presenta T5 con objetivo de span corruption, que reemplaza tramos de longitud variable por marcadores únicos, y se muestra que puede responder preguntas desde sus parámetros, junto con una advertencia sobre sesgos aprendidos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4328,
+   "fin_s": 4638
+  },
+  {
+   "inicio": "1:17:18",
+   "tema": "GPT-3, in-context learning y cierre de la clase",
+   "detalle": "Se muestra cómo GPT-3 aprende una tarea desde ejemplos en el prompt sin hacer gradient steps, y se cierra recordando que transformers y preentrenamiento son la base de la NLP actual.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4638,
+   "fin_s": 4764
+  },
+  {
+   "inicio": "1:19:24",
+   "tema": "Preguntas sobre cómo T5 decide qué predecir",
+   "detalle": "Se responde en la sesión de preguntas que el decoder sabe qué marcador predecir gracias a la información del encoder y al teacher forcing durante el entrenamiento.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4764,
+   "fin_s": 4906
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

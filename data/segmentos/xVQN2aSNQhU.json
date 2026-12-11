@@ -1,0 +1,145 @@
+{
+ "resumen": "Es una clase de Stanford CS224W sobre la expresividad de las redes neuronales de grafos (GNNs): qué tareas no pueden resolver con el esquema de message passing estándar, como distinguir nodos por posición o contar ciclos. Después presenta dos soluciones, Position-aware GNN e Identity-aware GNN (ID-GNN), y cierra con una introducción a la robustez de las GNNs frente a ataques adversariales.",
+ "temas": [
+  "Grafos y GNNs",
+  "Seguridad, interpretabilidad y robustez",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Expresividad de GNNs",
+  "Computation graph",
+  "Test de Weisfeiler-Lehman (WL)",
+  "Position-aware GNN",
+  "Anchor sets",
+  "Teorema de Bourgain",
+  "Identity-aware GNN (ID-GNN)",
+  "Message passing heterogéneo",
+  "Conteo de ciclos",
+  "Ataques adversariales en grafos",
+  "Ataques directos vs. indirectos",
+  "Ataque greedy sobre GCN"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de GNNs y pregunta central",
+   "detalle": "Se repasa cómo una GNN propaga información por capas para generar embeddings de nodos y se plantea si se puede aumentar su poder expresivo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 106
+  },
+  {
+   "inicio": "01:46",
+   "tema": "GNN ideal y sus límites",
+   "detalle": "Se define una GNN perfecta, inyectiva sobre vecindarios de K saltos, y se muestran sus límites: tareas position-aware y el límite del test WL, que no distingue ciclos de distinto largo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 106,
+   "fin_s": 433
+  },
+  {
+   "inicio": "07:13",
+   "tema": "Marco de análisis y solución ingenua con IDs",
+   "detalle": "Se razona que el embedding depende del computation graph y se muestra por qué asignar IDs one-hot a cada nodo funciona pero no escala ni es inductivo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 433,
+   "fin_s": 622
+  },
+  {
+   "inicio": "10:22",
+   "tema": "Position-aware GNN: anclas como puntos de referencia",
+   "detalle": "Se introduce la idea de anclas y de distancias mínimas a conjuntos de anclas como codificación posicional para distinguir nodos con el mismo vecindario.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 622,
+   "fin_s": 1201
+  },
+  {
+   "inicio": "20:01",
+   "tema": "Preguntas sobre anclas, Bourgain e inductividad",
+   "detalle": "Se responde sobre la diferencia con node2vec, el rol de Bourgain como motivación, el resampleo de anclas durante el entrenamiento y la invarianza por permutación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1201,
+   "fin_s": 1838
+  },
+  {
+   "inicio": "30:38",
+   "tema": "Fallas de GNNs en tareas structure-aware",
+   "detalle": "Se muestra que las GNNs fallan en tareas de nodo, enlace y grafo cuando los computation graphs son isomorfos, aun sin atributos informativos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1838,
+   "fin_s": 2035
+  },
+  {
+   "inicio": "33:55",
+   "tema": "ID-GNN: coloreo inductivo del nodo raíz",
+   "detalle": "Se propone marcar el nodo a embeber para que la red reconozca su identidad, lo que permite detectar ciclos que se originan en ese nodo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2035,
+   "fin_s": 2418
+  },
+  {
+   "inicio": "40:18",
+   "tema": "Arquitectura ID-GNN y message passing heterogéneo",
+   "detalle": "Se describe cómo aplicar funciones de mensaje distintas al nodo raíz y al resto de los nodos, con preguntas sobre cuántas redes usa y si los pesos pueden converger igual.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2418,
+   "fin_s": 2830
+  },
+  {
+   "inicio": "47:10",
+   "tema": "ID-GNN frente a GNN y conteo de ciclos como feature",
+   "detalle": "Se comparan ambas arquitecturas, se propone usar conteos de ciclos como feature aumentada y se relaciona la expresividad de ID-GNN con el test WL.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2830,
+   "fin_s": 3088
+  },
+  {
+   "inicio": "51:28",
+   "tema": "Motivación: robustez y adversarial examples",
+   "detalle": "Se repasan los adversarial examples en visión, NLP y audio, y por qué importan en grafos donde hay incentivos económicos para manipular predicciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3088,
+   "fin_s": 3351
+  },
+  {
+   "inicio": "55:51",
+   "tema": "Setup del ataque: GCN, nodo objetivo y atacante",
+   "detalle": "Se define la clasificación de nodos semi-supervisada con una GCN y se distinguen ataques directos sobre el nodo objetivo de ataques indirectos sobre sus vecinos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3351,
+   "fin_s": 3544
+  },
+  {
+   "inicio": "59:04",
+   "tema": "Formalización del ataque y heurística greedy",
+   "detalle": "Se plantea el ataque como optimización sobre A y X, difícil por ser discreta y costosa de reentrenar, y se resuelve con perturbaciones greedy que cambian la predicción.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3544,
+   "fin_s": 3930
+  },
+  {
+   "inicio": "65:30",
+   "tema": "Preguntas sobre supuestos del atacante",
+   "detalle": "Se discute por qué el atacante no modifica las labels, si necesita conocer el modelo y si se podría usar reinforcement learning para entrenar al atacante.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3930,
+   "fin_s": 4147
+  },
+  {
+   "inicio": "69:07",
+   "tema": "Resultados: ataques dirigidos, aleatorios e indirectos",
+   "detalle": "Se muestran experimentos en un citation network donde modificar cinco aristas cambia la predicción, mientras el ruido aleatorio casi no afecta y los ataques indirectos son mucho más difíciles.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4147,
+   "fin_s": 4377
+  },
+  {
+   "inicio": "72:57",
+   "tema": "Cierre y resumen de la clase",
+   "detalle": "Se resumen los dos ejes de la clase, expresividad y robustez de GNNs, y se señalan los ataques indirectos como problema abierto.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4377,
+   "fin_s": 4473
+  }
+ ],
+ "modelo": "haiku"
+}

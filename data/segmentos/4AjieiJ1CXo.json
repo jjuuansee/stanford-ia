@@ -1,0 +1,136 @@
+{
+ "resumen": "La clase presenta relation extraction, la tarea de extraer triples relacionales (por ejemplo, founders, worked_at o has_spouse) desde texto para acelerar la construcción de bases de conocimiento. Repasa tres paradigmas históricos: patrones escritos a mano, aprendizaje supervisado y distant supervision, y cierra con las limitaciones de esta última.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "relation extraction",
+  "triples relacionales",
+  "base de conocimiento (KB)",
+  "patrones escritos a mano",
+  "aprendizaje supervisado",
+  "distant supervision",
+  "etiquetas ruidosas",
+  "diversidad del lenguaje",
+  "bag of words",
+  "ontologías",
+  "machine reading",
+  "question answering"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y plan de las dos clases",
+   "detalle": "Se anuncia que el tema de hoy y del miércoles es relation extraction y se describe el recorrido de las dos clases.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Tres paradigmas en la evolución de la tarea",
+   "detalle": "Se presentan las tres etapas: patrones a mano (años 80-90), aprendizaje supervisado (2000) y distant supervision (desde 2010).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 68,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Definición de la tarea: extraer triples relacionales",
+   "detalle": "Se explica cómo pasar de un documento a triples como founders(PayPal, Elon Musk) o has_spouse(Elon Musk, Talulah Riley).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 100,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Motivación: acelerar la construcción de bases de conocimiento",
+   "detalle": "Armar una KB a mano es lento y caro, mientras que gran parte del conocimiento ya está expresado en texto abundante en la web.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 165,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Visión de machine reading según Tom Mitchell",
+   "detalle": "Se cita la apuesta de Mitchell de 2005 sobre leer automáticamente el 80% del contenido factual de la web para 2015.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 196,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Aplicaciones: asistentes y adquisiciones de empresas",
+   "detalle": "Asistentes como Siri o Google responden preguntas fácticas con KBs enormes, y Apple compró Lattice en 2017 por su valor estratégico.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 257,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Aplicación: mantener ontologías de categorías",
+   "detalle": "Se muestra cómo la extracción de relaciones categoría-subcategoría ayuda a mantener taxonomías de videojuegos y otros dominios.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 320,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Aplicación en bioinformática: redes de regulación génica",
+   "detalle": "Se propone extraer relaciones de regulación génica de artículos científicos para luego aplicar técnicas de minería de datos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 383,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Primer enfoque: patrones escritos a mano",
+   "detalle": "Se definen patrones como X is the founder of Y para encontrar instancias de la relación founders en un corpus.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 415,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Límites de los patrones por la diversidad del lenguaje",
+   "detalle": "Una misma relación puede expresarse de muchas formas impredecibles, por lo que los patrones fijos no escalan.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 451,
+   "fin_s": 515
+  },
+  {
+   "inicio": "08:35",
+   "tema": "Aprendizaje supervisado y su costo de etiquetado",
+   "detalle": "Se explica entrenar un modelo con ejemplos positivos y negativos, con bag of words, pero etiquetar a mano resulta caro y limita el tamaño de los datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 515,
+   "fin_s": 609
+  },
+  {
+   "inicio": "10:09",
+   "tema": "Distant supervision: derivar etiquetas desde una KB",
+   "detalle": "Se generan ejemplos de entrenamiento automáticamente: las oraciones con pares relacionados en la KB son positivas y las de pares no relacionados son negativas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 609,
+   "fin_s": 673
+  },
+  {
+   "inicio": "11:13",
+   "tema": "Supuestos y ruido en distant supervision",
+   "detalle": "Se advierte que no toda oración con dos entidades relacionadas expresa realmente la relación, lo que introduce ruido en las etiquetas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 673,
+   "fin_s": 736
+  },
+  {
+   "inicio": "12:16",
+   "tema": "Limitación: requiere una KB existente de partida",
+   "detalle": "Distant supervision sirve para extender una KB existente, pero no para crear relaciones nuevas desde cero.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 736,
+   "fin_s": 786
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

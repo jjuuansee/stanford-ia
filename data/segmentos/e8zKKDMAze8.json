@@ -1,0 +1,186 @@
+{
+ "resumen": "Clase de Omar Khattab sobre IR clásica: ranked retrieval con matrices término-documento, TF-IDF, BM25 e índices invertidos. También cubre cómo evaluar sistemas de búsqueda con test collections, TREC, MS MARCO, BEIR y métricas como MRR, MAP, DCG y NDCG. Cierra anticipando el IR neuronal de la clase siguiente.",
+ "temas": [
+  "RAG y recuperación de información",
+  "Datos y evaluación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "ranked retrieval",
+  "matriz término-documento",
+  "TF-IDF",
+  "BM25",
+  "índice invertido",
+  "posting list",
+  "test collection",
+  "juicios de relevancia",
+  "Precision@K y Recall@K",
+  "MRR",
+  "NDCG",
+  "MS MARCO"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Definición de la tarea de ranked retrieval",
+   "detalle": "Se presenta la tarea: un corpus offline, consultas online y la salida de un Top-K de documentos ordenados por relevancia.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Matriz término-documento y puntaje por suma de pesos",
+   "detalle": "Se muestra cómo la matriz término-documento permite responder consultas de un término y cómo, con varios términos, se suman los pesos por documento (bag of words).",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 68,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tival": "",
+   "tema": "Intuiciones para pesar pares término-documento",
+   "detalle": "Se explica por qué la frecuencia en el documento, la rareza del término y la longitud del documento son señales útiles para la relevancia.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 195,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "TF-IDF: definición y componentes",
+   "detalle": "Se definen N, DF, TF con logaritmo, IDF y el producto TF-IDF sumado sobre los términos de la consulta.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 292,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "BM25 y sus diferencias con TF-IDF",
+   "detalle": "BM25 satura la frecuencia del término y penaliza documentos largos, y por eso es un modelo de pesado más fuerte en la práctica.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 418,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Índice invertido frente a la matriz término-documento",
+   "detalle": "La matriz término-documento es demasiado rala; el índice invertido la representa de forma dispersa mediante posting lists.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 450,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Expansión de consultas y dependencia de términos",
+   "detalle": "Se describen técnicas para agregar términos a consultas o documentos contra el vocabulary mismatch, y modelos que relajan el supuesto bag-of-words.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 514,
+   "fin_s": 579
+  },
+  {
+   "inicio": "09:39",
+   "tema": "Learning to rank y señales adicionales de búsqueda",
+   "detalle": "Se mencionan features como campos del documento, anchor text y PageRank, y se aclara que BM25 fue una baseline fuerte hasta el BERT-based ranking.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 579,
+   "fin_s": 645
+  },
+  {
+   "inicio": "10:45",
+   "tema": "Eficiencia: latencia, throughput, espacio y hardware",
+   "detalle": "Se describe cómo medir la eficiencia de un sistema de búsqueda: latencia (promedio y percentil 95), throughput, espacio en disco, escalabilidad y hardware.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 645,
+   "fin_s": 738
+  },
+  {
+   "inicio": "12:18",
+   "tema": "Efectividad y test collections reutilizables",
+   "detalle": "Se explica por qué evaluar la calidad de un ranking es más difícil que clasificación o regresión y qué componentes tiene una test collection.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 738,
+   "fin_s": 837
+  },
+  {
+   "inicio": "13:57",
+   "tema": "Juicios de relevancia binarios y graduados",
+   "detalle": "Se explican las assessments humanas, las escalas graduadas (-1 a 3) y el supuesto de que los documentos no juzgados no son relevantes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 837,
+   "fin_s": 932
+  },
+  {
+   "inicio": "15:32",
+   "tema": "TREC y sus campañas de evaluación",
+   "detalle": "Se presentan las campañas anuales de TREC, con pocas consultas (unos 50) y juicios extensivos por consulta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 932,
+   "fin_s": 1001
+  },
+  {
+   "inicio": "16:41",
+   "tema": "MS MARCO como benchmark masivo",
+   "detalle": "Se describe MS MARCO, con más de medio millón de consultas de Bing y pocas etiquetas por consulta, útil para entrenar y evaluar con muchas consultas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1001,
+   "fin_s": 1064
+  },
+  {
+   "inicio": "17:44",
+   "tema": "Deep Learning Track y benchmarks de dominio específico",
+   "detalle": "Se comparan el passage ranking, el document ranking, el Deep Learning Track y una tabla de benchmarks específicos de dominio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1064,
+   "fin_s": 1127
+  },
+  {
+   "inicio": "18:47",
+   "tema": "BEIR: evaluación zero-shot de modelos de IR",
+   "detalle": "BEIR reúne varios datasets para probar modelos entrenados sin datos de validación ni entrenamiento en los dominios downstream.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1127,
+   "fin_s": 1158
+  },
+  {
+   "inicio": "19:18",
+   "tema": "Comparación de sistemas con métricas promediadas",
+   "detalle": "Cada sistema produce su Top-K, se elige una métrica según la tarea y los resultados se promedian sobre todas las consultas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1158,
+   "fin_s": 1190
+  },
+  {
+   "inicio": "19:50",
+   "tema": "Success@K y MRR",
+   "detalle": "Success@K vale 1 si hay un resultado relevante en el Top-K, y MRR pondera la posición del primer relevante por su recíproco.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1190,
+   "fin_s": 1288
+  },
+  {
+   "inicio": "21:28",
+   "tema": "Precision, recall y average precision",
+   "detalle": "Se definen Precision@K y Recall@K sobre el conjunto recuperado y el conjunto relevante, y luego la average precision por consulta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1288,
+   "fin_s": 1353
+  },
+  {
+   "inicio": "22:33",
+   "tema": "DCG y NDCG para relevancia graduada",
+   "detalle": "DCG descuenta la relevancia graduada por la posición en el ranking, y NDCG la normaliza dividiendo por el DCG ideal.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1353,
+   "fin_s": 1414
+  },
+  {
+   "inicio": "23:34",
+   "tema": "Cierre y anticipo de Neural IR",
+   "detalle": "Se cierra la clase sobre IR clásica y evaluación, y se anticipa que la próxima clase verá IR neuronal y modelos de estado del arte.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1414,
+   "fin_s": 1427
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

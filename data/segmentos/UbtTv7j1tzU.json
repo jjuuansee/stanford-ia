@@ -1,0 +1,168 @@
+{
+ "resumen": "La clase explica backpropagation como el algoritmo para calcular el gradiente de la función de pérdida en redes neuronales. Primero muestra que, con un circuito diferenciable, el gradiente cuesta lo mismo que evaluar la pérdida, y después deriva las fórmulas vectorizadas para redes de dos capas y profundas usando la regla de la cadena. Cierra con el forward pass, el backward pass y cómo se generaliza a grafos de cómputo.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "regla de la cadena",
+  "gradiente de la pérdida",
+  "SGD (stochastic gradient descent)",
+  "circuito diferenciable",
+  "diferenciación automática",
+  "producto Hessiano-vector",
+  "multiplicación matricial y producto externo",
+  "función de activación ReLU",
+  "forward pass y backward pass",
+  "función backward en módulos (PyTorch)",
+  "método de Newton"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y motivación de backpropagation",
+   "detalle": "Se presenta backpropagation como la pieza central del deep learning y se anuncia un enfoque vectorizado para derivar las fórmulas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Gradiente de la pérdida y SGD",
+   "detalle": "Se define backpropagation como la técnica para calcular el gradiente de la pérdida de una red y se ubica en el algoritmo de SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 221,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Teorema: costo del gradiente en circuitos",
+   "detalle": "Se enuncia informalmente que, si una función real con un solo output se calcula con un circuito de tamaño N, su gradiente se calcula en tiempo O(N).",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 315,
+   "fin_s": 823
+  },
+  {
+   "inicio": "13:43",
+   "tema": "Aplicación del teorema a redes y preguntas",
+   "detalle": "Se traduce el teorema a redes neuronales, donde el input es el vector de parámetros, y se responden preguntas de la audiencia.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 823,
+   "fin_s": 1045
+  },
+  {
+   "inicio": "17:25",
+   "tema": "Producto Hessiano-vector en tiempo O(N)",
+   "detalle": "Se aplica el teorema dos veces para calcular productos Hessiano-vector sin construir la matriz, con conexiones a métodos de segundo orden y meta-learning.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1045,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "Repaso de la regla de la cadena",
+   "detalle": "Se revisa la regla de la cadena para funciones compuestas de varias variables, con la notación que se usa en el curso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1579,
+   "fin_s": 1841
+  },
+  {
+   "inicio": "30:41",
+   "tema": "Convenciones de notación para derivadas",
+   "detalle": "Se fija que las derivadas son de funciones de salida real y que el gradiente tiene la misma forma que la variable respecto de la que se deriva.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1841,
+   "fin_s": 2070
+  },
+  {
+   "inicio": "34:30",
+   "tema": "Red de dos capas: forward y pérdida",
+   "detalle": "Se repasa el cálculo de una red de dos capas con ReLU, desde el input hasta la salida y la pérdida cuadrática.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2070,
+   "fin_s": 2164
+  },
+  {
+   "inicio": "36:04",
+   "tema": "Batches y plan del cálculo vectorizado",
+   "detalle": "Se responde que el procedimiento se repite por ejemplo o se paraleliza por batch, y se plantea calcular el gradiente con la regla de la cadena en forma vectorial.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2164,
+   "fin_s": 2391
+  },
+  {
+   "inicio": "39:51",
+   "tema": "Lema 1: regla de la cadena en multiplicación matricial",
+   "detalle": "Se demuestra que la derivada respecto de W en z = Wu + b es el producto externo de dJ/dz y u transpuesto, y que la derivada respecto de b es dJ/dz.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2391,
+   "fin_s": 3018
+  },
+  {
+   "inicio": "50:18",
+   "tema": "Lemas 2 y 3: activaciones y entrada de la multiplicación",
+   "detalle": "Se deriva dJ/dz a través de una activación elemento a elemento y dJ/du a través de una multiplicación matricial, que es W transpuesta por dJ/dτ.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3018,
+   "fin_s": 3625
+  },
+  {
+   "inicio": "1:00:25",
+   "tema": "Gradientes de la red de dos capas",
+   "detalle": "Se aplican los lemas a la red de dos capas, con el orden de cómputo de adelante hacia atrás y el caso del gradiente respecto de W2 y b2.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3625,
+   "fin_s": 3928
+  },
+  {
+   "inicio": "1:05:28",
+   "tema": "Red profunda: forward pass y pérdida",
+   "detalle": "Se define una red de varias capas como sucesión de multiplicaciones matriciales y activaciones ReLU, con pérdida 1/2 (y - z_r)^2.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3928,
+   "fin_s": 4091
+  },
+  {
+   "inicio": "1:08:11",
+   "tema": "Gradiente de la k-ésima capa",
+   "detalle": "Se aplica el Lema 1 por pattern matching para obtener dJ/dW_k en función de dJ/dz_k y a_{k-1} transpuesto.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4091,
+   "fin_s": 4249
+  },
+  {
+   "inicio": "1:10:49",
+   "tema": "Recursión hacia atrás entre capas",
+   "detalle": "Se combinan los lemas 2 y 3 para obtener dJ/dz_k a partir de dJ/da_k y propagar dJ/da_{k-1} desde la capa siguiente.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4249,
+   "fin_s": 4659
+  },
+  {
+   "inicio": "1:17:39",
+   "tema": "Algoritmo: forward pass y backward pass",
+   "detalle": "Se describe el algoritmo completo: se calculan y guardan todas las variables en el forward pass, y luego se recorren las capas en reversa para obtener los gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4659,
+   "fin_s": 5022
+  },
+  {
+   "inicio": "1:23:42",
+   "tema": "Por qué se llama backpropagation",
+   "detalle": "Se interpreta el recorrido del grafo de cómputo de atrás hacia adelante, donde cada derivada respecto de z permite obtener los gradientes de W.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 5022,
+   "fin_s": 5280
+  },
+  {
+   "inicio": "1:28:00",
+   "tema": "Grafos generales y módulos forward/backward",
+   "detalle": "Se generaliza el procedimiento a grafos no secuenciales y se explica que cada módulo debe implementar una función forward y otra backward, como en PyTorch.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5280,
+   "fin_s": 5372
+  }
+ ],
+ "modelo": "haiku"
+}

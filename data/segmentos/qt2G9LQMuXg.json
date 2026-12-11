@@ -1,0 +1,177 @@
+{
+ "resumen": "La profesora Ellen Kuhl (Stanford) presenta el descubrimiento automático de modelos con constitutive neural networks, que usan redes neuronales con restricciones físicas para elegir modelos de materiales blandos a partir de datos experimentales. Muestra aplicaciones en tejido cardíaco, arterias, cerebro y carne artificial, y cierra con información sobre el curso en línea de Stanford.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Redes neuronales y backpropagation",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Descubrimiento automático de modelos (automated model discovery)",
+  "Constitutive neural networks",
+  "Modelos constitutivos de materiales",
+  "Restricciones físicas en la arquitectura de la red",
+  "Función de activación con física incorporada",
+  "Interpretabilidad de parámetros físicos",
+  "Elementos finitos (finite element simulation)",
+  "Tejido blando: arterias, corazón y cerebro",
+  "Modelo de carne artificial",
+  "Ensayos de tensión, compresión y corte",
+  "Combinación de términos: espacio de modelos",
+  "Propagación de Alzheimer en el cerebro"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la oradora y su trayectoria",
+   "detalle": "Se presenta a Ellen Kuhl, su perfil académico y su interés en la salud humana mediante simulación computacional.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 73
+  },
+  {
+   "inicio": "01:13",
+   "tema": "Living Matter Lab y líneas de investigación",
+   "detalle": "Explica que el laboratorio combina herramientas basadas en física con machine learning para modelar corazón, arterias, pulmón, músculo y cerebro.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 73,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "Modelado de materiales blandos frente al acero",
+   "detalle": "Compara el modelado de tejidos blandos con el de metales y describe los modelos clásicos de caucho, como Ogden o Mooney-Rivlin.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 135,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "Selección de modelos y barreras de expertise",
+   "detalle": "Se explica que elegir el modelo correcto de una biblioteca requiere mucha experiencia, lo que limita su uso a expertos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 199,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Automatizar la selección con redes neuronales",
+   "detalle": "Se presenta la idea de usar redes neuronales para descubrir el modelo a partir de los datos, sin depender del usuario.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 261,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Cómo usar el método con datos experimentales",
+   "detalle": "Se describen los ensayos de tensión, compresión y corte como entrada, y la base de datos online para empezar a practicar.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 355,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Personalización del modelo para cada paciente",
+   "detalle": "Se discute si los modelos pueden adaptarse a un corazón o paciente particular y cuánto difieren los tejidos sanos entre personas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 418,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Espacio combinatorio de miles de modelos",
+   "detalle": "La red combina términos y puede explorar del orden de cientos de miles o millones de modelos, incluyendo algunos ya conocidos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 481,
+   "fin_s": 544
+  },
+  {
+   "inicio": "09:04",
+   "tema": "Qué son las constitutive neural networks",
+   "detalle": "Se explica por qué una red neuronal genérica no alcanza para modelos físicos y cómo las constitutive NN incorporan la física desde el diseño.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 544,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Restricciones físicas: simetría, plasticidad y generalización",
+   "detalle": "Se detalla cómo se codifican en la red la simetría del material, el comportamiento de carga y descarga y la inclusión de modelos previos como casos particulares.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 605,
+   "fin_s": 700
+  },
+  {
+   "inicio": "11:40",
+   "tema": "Uso práctico: laptop, GitHub e integración con Abaqus",
+   "detalle": "El software corre en una laptop, está en GitHub y se conecta directamente con simulaciones de elementos finitos de Abaqus.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 700,
+   "fin_s": 793
+  },
+  {
+   "inicio": "13:13",
+   "tema": "Interpretabilidad frente a la caja negra",
+   "detalle": "Se explica que los parámetros obtenidos tienen significado físico, como rigidez o módulo de corte, y que cada término puede asociarse a una componente del tejido.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 793,
+   "fin_s": 949
+  },
+  {
+   "inicio": "15:49",
+   "tema": "Caso de estudio: carne artificial y su mecánica",
+   "detalle": "Se modeló la mecánica de productos de carne vegetal comparándola con carne real, considerando la anisotropía de las fibras.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 949,
+   "fin_s": 1075
+  },
+  {
+   "inicio": "17:55",
+   "tema": "Del acero al cerebro: materiales cada vez más blandos",
+   "detalle": "Se repasa la historia de los ensayos de materiales hasta llegar al cerebro y su aplicación al estudio de golpes en la cabeza.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1075,
+   "fin_s": 1198
+  },
+  {
+   "inicio": "19:58",
+   "tema": "Alcance a otros materiales y límites actuales",
+   "detalle": "Se discute que el método es más útil en materiales blandos, que hoy está validado para comportamiento elástico y que el siguiente paso son efectos dependientes del tiempo y la temperatura.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1198,
+   "fin_s": 1352
+  },
+  {
+   "inicio": "22:32",
+   "tema": "Fluidos y propagación de Alzheimer en el cerebro",
+   "detalle": "Se plantea extender el enfoque a fluidos y se muestra un modelo de la propagación de Alzheimer basado en datos clínicos, con sus alcances y límites.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1352,
+   "fin_s": 1446
+  },
+  {
+   "inicio": "24:06",
+   "tema": "Modelos multimaterial de cabeza con elementos finitos",
+   "detalle": "Se describe cómo segmentar una tomografía de la cabeza en piel, cráneo, cerebro y ventrículos, asignando propiedades a cada región para simular impactos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1446,
+   "fin_s": 1541
+  },
+  {
+   "inicio": "25:41",
+   "tema": "Presentación del curso en Stanford Online",
+   "detalle": "Se anuncia el curso de invierno, que puede tomarse en línea, y se indica dónde encontrar la información en la interfaz.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1541,
+   "fin_s": 1665
+  },
+  {
+   "inicio": "27:45",
+   "tema": "Contenido del curso, público y carga de trabajo",
+   "detalle": "Se describe que el curso enseña los métodos, da acceso al código y tiene un proyecto, con dedicación exigente de varias horas semanales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1665,
+   "fin_s": 1751
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

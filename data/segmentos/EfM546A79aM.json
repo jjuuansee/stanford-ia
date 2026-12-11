@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase sobre inferencia en modelos de lenguaje: por qué es un problema distinto del entrenamiento, memory-bound por culpa del KV cache en la atención. Se analizan arithmetic intensity, latencia y throughput, y se repasan técnicas para acelerar la inferencia (GQA, MLA, sliding window, quantization, pruning, speculative decoding, continuous batching y PagedAttention).",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "KV cache",
+  "arithmetic intensity",
+  "memory-bound",
+  "prefill vs generation",
+  "time to first token",
+  "latencia vs throughput",
+  "grouped query attention",
+  "multi-head latent attention",
+  "sliding window attention",
+  "quantization",
+  "speculative decoding",
+  "PagedAttention"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué importa la inferencia",
+   "detalle": "Se plantea el problema de inferencia, sus usos (chat, agentes, evaluación, RL) y por qué su costo repetido supera al del entrenamiento, con los frameworks más usados.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 300
+  },
+  {
+   "inicio": "05:00",
+   "tema": "Métricas: TTFT, latencia y throughput",
+   "detalle": "Se definen time to first token, latencia y throughput, y se explica que la generación autoregresiva impide paralelizar sobre la secuencia como en training.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 300,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Notación del transformer y repaso de matmul",
+   "detalle": "Se presenta la notación de dimensiones del transformer block y se repasa el arithmetic intensity de una multiplicación de matrices y su comparación con el hardware.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 510,
+   "fin_s": 1230
+  },
+  {
+   "inicio": "20:30",
+   "tema": "KV cache y pasos de inferencia",
+   "detalle": "Se muestra la generación ingenua, por qué es cúbica, y cómo el KV cache permite reutilizar cómputo entre prefill y generación.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1230,
+   "fin_s": 1520
+  },
+  {
+   "inicio": "25:20",
+   "tema": "Arithmetic intensity en MLP y attention",
+   "detalle": "Se calcula que prefill es compute-bound, pero en generación la attention tiene intensidad ~1 porque cada secuencia tiene su propio KV cache, volviendo todo memory-bound.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1520,
+   "fin_s": 2100
+  },
+  {
+   "inicio": "35:00",
+   "tema": "Latencia y throughput en Llama 2 13B",
+   "detalle": "Con un ejemplo numérico en H100 se muestra que subir el batch size mejora el throughput pero empeora la latencia, hasta quedarse sin memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2100,
+   "fin_s": 2750
+  },
+  {
+   "inicio": "45:50",
+   "tema": "Reducir el KV cache: GQA y MLA",
+   "detalle": "Se explican grouped query attention y multi-head latent attention de DeepSeek como formas de achicar el KV cache sin perder demasiada precisión.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2750,
+   "fin_s": 3320
+  },
+  {
+   "inicio": "55:20",
+   "tema": "Cross-layer attention y ventanas locales",
+   "detalle": "Se cubren cross-layer attention, sliding window attention, modelos híbridos y linear attention como alternativas para reducir memoria.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3320,
+   "fin_s": 3740
+  },
+  {
+   "inicio": "1:02:20",
+   "tema": "Atenciones esparsas de DeepSeek y resumen",
+   "detalle": "Se mencionan compressed y sparse attention de DeepSeek y se resume que reducir el KV cache mejora latencia y throughput.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3740,
+   "fin_s": 3870
+  },
+  {
+   "inicio": "1:04:30",
+   "tema": "Quantization y pruning",
+   "detalle": "Se presentan quantization-aware training, post-training quantization (GPTQ, activation-aware) y pruning con distillation para achicar modelos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3870,
+   "fin_s": 4290
+  },
+  {
+   "inicio": "1:11:30",
+   "tema": "Speculative decoding",
+   "detalle": "Un draft model barato propone tokens que el target model verifica en paralelo, logrando muestras exactas del target con menor costo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4290,
+   "fin_s": 4615
+  },
+  {
+   "inicio": "1:16:55",
+   "tema": "Continuous batching y selective batching",
+   "detalle": "Se explica cómo servir cargas dinámicas agregando y sacando secuencias del batch en cada paso y procesando el MLP concatenado.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4615,
+   "fin_s": 4770
+  },
+  {
+   "inicio": "1:19:30",
+   "tema": "PagedAttention y gestión del KV cache",
+   "detalle": "Se usa la metáfora de paginación de sistemas operativos para evitar fragmentación y compartir prefijos con copy-on-write.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4770,
+   "fin_s": 5026
+  },
+  {
+   "inicio": "1:23:46",
+   "tema": "Resumen y arquitecturas futuras",
+   "detalle": "Se resume que la inferencia es memory-bound y se plantea el potencial de nuevas arquitecturas como state space models, linear attention y diffusion.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5026,
+   "fin_s": 5130
+  }
+ ],
+ "modelo": "sonnet"
+}

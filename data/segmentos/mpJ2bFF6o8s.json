@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase repasa los métodos bayesianos paramétricos y los procesos gaussianos de la clase anterior, y después introduce las redes neuronales como forma de aprender features automáticamente. Explica la arquitectura fully connected, la notación matricial y el algoritmo de backpropagation, derivado con la regla de la cadena.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "métodos bayesianos paramétricos",
+  "posterior predictive distribution",
+  "procesos gaussianos (GP)",
+  "features aprendidas vs. feature maps diseñados",
+  "neurona como regresión logística",
+  "funciones de activación (sigmoid, tanh, ReLU)",
+  "no linealidad y profundidad",
+  "fully connected network",
+  "hiperparámetros y cross-validation",
+  "inicialización aleatoria y ruptura de simetría",
+  "backpropagation y regla de la cadena",
+  "Jacobianos y producto externo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de métodos bayesianos paramétricos",
+   "detalle": "Se recuerda el enfoque bayesiano con prior, likelihood y posterior, y por qué la posterior predictiva promedia modelos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Procesos gaussianos como prior sobre funciones",
+   "detalle": "Se presenta el GP como extensión infinita de una gaussiana multivariada, con propiedades de normalización, marginalización y condicionamiento.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 289,
+   "fin_s": 609
+  },
+  {
+   "inicio": "10:09",
+   "tema": "Posterior predictiva de GP y dudas sobre overfitting",
+   "detalle": "Se deriva la predicción de GP por condicionamiento y se responde una pregunta sobre si los métodos bayesianos hacen overfitting.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 609,
+   "fin_s": 704
+  },
+  {
+   "inicio": "11:44",
+   "tema": "Motivación: features aprendidas en lugar de diseñadas",
+   "detalle": "Se contrasta el diseño manual de feature maps con redes que aprenden tanto el modelo como las features.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 704,
+   "fin_s": 898
+  },
+  {
+   "inicio": "14:58",
+   "tema": "Regresión logística vista como neurona",
+   "detalle": "Se reinterpreta la regresión logística como un nodo con pesos, sesgo, z = w·x + b y activación g(z).",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 898,
+   "fin_s": 1258
+  },
+  {
+   "inicio": "20:58",
+   "tema": "Capas ocultas y profundidad de la red",
+   "detalle": "Se apilan neuronas en paralelo y en cascada, definiendo capas de entrada, ocultas y de salida.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1258,
+   "fin_s": 1652
+  },
+  {
+   "inicio": "27:32",
+   "tema": "Bloques, activaciones y gradiente por capa",
+   "detalle": "Se describe la red como bloques encadenados y se plantea que el entrenamiento calcula el gradiente de la pérdida respecto de cada peso y sesgo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1652,
+   "fin_s": 1875
+  },
+  {
+   "inicio": "31:15",
+   "tema": "Notación de pesos, sesgos y activaciones por capa",
+   "detalle": "Se fija la notación con superíndices por capa, matrices W, vectores b, z y a, y la forma vectorial con dimensiones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1875,
+   "fin_s": 2907
+  },
+  {
+   "inicio": "48:27",
+   "tema": "No linealidad y activaciones comunes",
+   "detalle": "Se muestra que sin una g no lineal la red colapsa a un modelo lineal, y se presentan sigmoid, tanh y ReLU.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2907,
+   "fin_s": 3359
+  },
+  {
+   "inicio": "55:59",
+   "tema": "Redes fully connected e hiperparámetros",
+   "detalle": "Se define la arquitectura fully connected y se explica que profundidad, ancho y activación se eligen como hiperparámetros con cross-validation.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3359,
+   "fin_s": 3936
+  },
+  {
+   "inicio": "1:05:36",
+   "tema": "Forward pass, pérdida y regla de actualización",
+   "detalle": "Se escribe el forward pass hasta y hat, la pérdida logística y la regla de gradiente descendente por matriz de pesos y sesgo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3936,
+   "fin_s": 4405
+  },
+  {
+   "inicio": "1:13:25",
+   "tema": "Inicialización aleatoria y ruptura de simetría",
+   "detalle": "Se explica por qué inicializar en cero hace que todas las neuronas aprendan lo mismo y se presentan esquemas como Xavier.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4405,
+   "fin_s": 4868
+  },
+  {
+   "inicio": "1:21:08",
+   "tema": "Algoritmo de entrenamiento y grafo de computación",
+   "detalle": "Se resume el loop de entrenamiento con mini-batches y se dibuja el grafo de computación con operaciones y vectores intermedios.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4868,
+   "fin_s": 5477
+  },
+  {
+   "inicio": "1:31:17",
+   "tema": "Gradiente de la pérdida respecto de W2",
+   "detalle": "Se aplica la regla de la cadena para obtener la derivada de la pérdida respecto de W2, llegando a a3 − y en la última capa.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 5477,
+   "fin_s": 6003
+  },
+  {
+   "inicio": "1:40:03",
+   "tema": "Cadena de Jacobianos y producto externo",
+   "detalle": "Se muestra que las derivadas se componen como Jacobianos alternados de W y diagonales de g', y que el gradiente de cada peso es un producto externo de vectores.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 6003,
+   "fin_s": 6861
+  },
+  {
+   "inicio": "1:54:21",
+   "tema": "Reutilización de cálculos y cierre",
+   "detalle": "Se explica que backpropagation reutiliza los productos calculados desde la última capa hacia atrás, y se cierra la clase.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 6861,
+   "fin_s": 7011
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

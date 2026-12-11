@@ -1,0 +1,105 @@
+{
+ "resumen": "La clase presenta la regresión lineal por mínimos cuadrados, desde su origen histórico con la órbita de Ceres hasta el marco de tres decisiones de diseño: clase de hipótesis, función de pérdida y algoritmo de optimización. Luego desarrolla gradient descent con un ejemplo numérico a mano y una implementación en Python con numpy.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "least squares",
+  "clase de hipótesis",
+  "feature map y feature vector",
+  "weight vector",
+  "score (w · φ(x))",
+  "squared loss",
+  "residual",
+  "training loss",
+  "gradient descent",
+  "step size (eta)",
+  "gradiente de la pérdida",
+  "separación entre problema y algoritmo de optimización"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Origen histórico: Ceres, Gauss y least squares",
+   "detalle": "Se cuenta cómo Gauss predijo la órbita de Ceres con mínimos cuadrados, método que Legendre publicó antes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "Marco de aprendizaje y tres decisiones de diseño",
+   "detalle": "Se describe el flujo de datos de entrenamiento, learning algorithm y predictor, y las tres preguntas: hipótesis, pérdida y optimización.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 103,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Clase de hipótesis: predictores lineales con feature vector",
+   "detalle": "Se define f_w(x) = w · φ(x) con φ(x) = (1, x), el weight vector, el score y la clase de todos los predictores lineales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 166,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "Función de pérdida: squared loss y training loss",
+   "detalle": "Se mide qué tan bueno es un predictor con el residual al cuadrado, se promedia sobre el training set y se visualiza la pérdida en función de w.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 359,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "Formulación del problema de optimización e idea de follow your nose",
+   "detalle": "Se plantea minimizar el training loss y se introduce gradient descent como moverse en sentido opuesto al gradiente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 551,
+   "fin_s": 677
+  },
+  {
+   "inicio": "11:17",
+   "tema": "Cálculo del gradiente de la pérdida cuadrática",
+   "detalle": "Se deriva el gradiente como residual por feature vector, y se interpreta que es cero cuando la predicción coincide con el target.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 677,
+   "fin_s": 804
+  },
+  {
+   "inicio": "13:24",
+   "tema": "Ejemplo numérico de gradient descent a mano",
+   "detalle": "Se parte de w = (0, 0) con step size 0.1, se calcula la primera actualización y se muestra la convergencia hacia (1, 0.57).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 804,
+   "fin_s": 933
+  },
+  {
+   "inicio": "15:33",
+   "tema": "Implementación de gradient descent en Python con numpy",
+   "detalle": "Se codifican los ejemplos, el training loss, su gradiente y un gradient descent genérico, y se verifica que converge al clasificador esperado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 933,
+   "fin_s": 1227
+  },
+  {
+   "inicio": "20:27",
+   "tema": "Separar el problema de optimización del algoritmo",
+   "detalle": "Se destaca que gradient descent es un algoritmo general que no depende de machine learning, y que el problema especifica qué resolver sin decir cómo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1227,
+   "fin_s": 1288
+  },
+  {
+   "inicio": "21:28",
+   "tema": "Resumen: hipótesis, pérdida y optimización",
+   "detalle": "Se repasan las tres decisiones de diseño, con linear predictors, squared loss y gradient descent, y se anticipan hinge loss, zero-one loss y redes neuronales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1288,
+   "fin_s": 1364
+  }
+ ],
+ "modelo": "haiku"
+}

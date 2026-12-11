@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase presenta los Markov Decision Processes (MDPs), que modelan decisiones con incertidumbre a través de estados, acciones, probabilidades de transición y recompensas. Se explica cómo evaluar una policy con policy evaluation y cómo encontrar la política óptima con value iteration, usando ejemplos como el volcán, un juego de dados y el problema del tranvía. Al final se repasan las relajaciones para construir heurísticas de A* y el structured perceptron.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Markov decision process (MDP)",
+  "Policy (política como función de estado)",
+  "Probabilidades de transición",
+  "Utilidad con descuento",
+  "Factor de descuento (gamma)",
+  "Policy evaluation (V_pi y Q_pi)",
+  "Value iteration",
+  "Política óptima (argmax de Q)",
+  "Convergencia con gamma menor a 1",
+  "Relajaciones y heurísticas consistentes",
+  "Structured perceptron"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase y motivación por incertidumbre",
+   "detalle": "Se presenta el plan de la clase y se muestra con ejemplos de transporte y robótica por qué el mundo incierto requiere MDPs en vez de search problems.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Ejemplo del volcán y probabilidad de resbalar",
+   "detalle": "Se analiza hasta qué probabilidad de caer al volcán conviene todavía cruzar la isla, y cómo baja el valor esperado al aumentar esa probabilidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 321,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Juego de dados: stay o quit como ejemplo",
+   "detalle": "Se juega una ronda voluntaria con dados donde quit da 10 seguro y stay da 4 con probabilidad de continuar, como ejemplo de la lógica de decisiones probabilísticas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 540,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Formalización del MDP: estados, acciones y chance nodes",
+   "detalle": "Se modela el juego de dados como MDP, introduciendo los chance nodes como pares estado-acción donde la naturaleza decide la transición.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 789,
+   "fin_s": 1141
+  },
+  {
+   "inicio": "19:01",
+   "tema": "Comparación entre search y MDP",
+   "detalle": "Se comparan los componentes de search problems (successor y costo) con los de MDPs (probabilidades de transición y recompensa) y se verifica que las probabilidades de cada par estado-acción suman 1.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1141,
+   "fin_s": 1294
+  },
+  {
+   "inicio": "21:34",
+   "tema": "Problema del tranvía formalizado como MDP",
+   "detalle": "Se codifica el problema del tranvía con fallas probabilísticas, definiendo actions, transiciones y recompensas, y se prueban los resultados para distintos estados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1294,
+   "fin_s": 1716
+  },
+  {
+   "inicio": "28:36",
+   "tema": "Propiedad de Markov y definición de policy",
+   "detalle": "Se explica que la propiedad de Markov depende solo del estado actual y que una solución de un MDP es una policy, es decir, una función de estado a acción.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1716,
+   "fin_s": 1877
+  },
+  {
+   "inicio": "31:17",
+   "tema": "Utilidad, valor esperado y factor de descuento",
+   "detalle": "Se definen la utilidad como suma descontada de recompensas sobre un camino aleatorio, el valor como su esperanza, y el rol del factor de descuento gamma en el diseño del problema.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1877,
+   "fin_s": 2508
+  },
+  {
+   "inicio": "41:48",
+   "tema": "Policy evaluation: recurrencias de V_pi y Q_pi",
+   "detalle": "Se deducen las ecuaciones recursivas que relacionan V_pi de un estado con Q_pi de los pares estado-acción y con los valores de los estados siguientes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2508,
+   "fin_s": 2988
+  },
+  {
+   "inicio": "49:48",
+   "tema": "Ejemplo resuelto y policy evaluation iterativa",
+   "detalle": "Se resuelve en forma cerrada el valor 12 de la policy stay y luego se muestra el algoritmo iterativo que inicializa en cero y actualiza valores, con un criterio de convergencia por diferencia máxima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2988,
+   "fin_s": 3561
+  },
+  {
+   "inicio": "59:21",
+   "tema": "Value iteration: valor óptimo y política argmax",
+   "detalle": "Se pasa de evaluar una policy a buscar la óptima, definiendo V_opt como el máximo sobre acciones de Q_opt y la política óptima como el argmax de Q_opt.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3561,
+   "fin_s": 3886
+  },
+  {
+   "inicio": "1:04:46",
+   "tema": "Implementación de value iteration en el tranvía",
+   "detalle": "Se programa value iteration sobre el problema del tranvía y se muestran cómo cambian la política y los valores al variar la probabilidad de falla del tranvía.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3886,
+   "fin_s": 4300
+  },
+  {
+   "inicio": "1:11:40",
+   "tema": "Convergencia de value iteration y cierre de MDPs",
+   "detalle": "Se explica que value iteration converge si el grafo es acíclico o si gamma es menor a 1, y se resume lo visto sobre MDPs antes de cambiar de tema.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4300,
+   "fin_s": 4489
+  },
+  {
+   "inicio": "1:14:49",
+   "tema": "Relajaciones de problemas para construir heurísticas",
+   "detalle": "Se repasa la clase anterior: al relajar restricciones de un search problem (por ejemplo quitando paredes) se obtiene un problema más fácil cuyo costo futuro sirve como heurística para A*.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4489,
+   "fin_s": 4802
+  },
+  {
+   "inicio": "1:20:02",
+   "tema": "Heurísticas consistentes y trade-off con tightness",
+   "detalle": "Se muestra que el costo futuro de un problema relajado es una heurística consistente, y que hay que equilibrar cuántas restricciones quitar para que la heurística siga siendo ajustada.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4802,
+   "fin_s": 4896
+  },
+  {
+   "inicio": "1:21:36",
+   "tema": "Structured perceptron y anuncio del proyecto",
+   "detalle": "Se aclara que el structured perceptron converge a los mismos caminos óptimos aunque no a los mismos pesos, y se cierra anunciando que el próximo día se habla del proyecto.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4896,
+   "fin_s": 4987
+  }
+ ],
+ "modelo": "haiku"
+}

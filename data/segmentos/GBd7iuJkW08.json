@@ -1,0 +1,193 @@
+{
+ "resumen": "Charla de CS25 con Hazel Nam y Lucas Maes sobre world models basados en JEPA, la arquitectura predictiva que aprende en espacio latente en lugar de píxeles. Hazel presenta Causal-JEPA, que usa representaciones centradas en objetos y masking para aprender interacciones entre objetos, y Lucas presenta LeWorldModel, una versión simple de JEPA entrenada de punta a punta con SIGReg para evitar el colapso. Cierra con una ronda de preguntas sobre robótica, agentes y comparaciones con LLMs y modelos de difusión.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Transformers y atención",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "JEPA (Joint-Embedding Predictive Architecture)",
+  "World models",
+  "Colapso de representaciones",
+  "Causal-JEPA",
+  "Object-centric learning",
+  "Slot attention",
+  "Masking de objetos",
+  "LeWorldModel",
+  "SIGReg",
+  "Planning con MPC",
+  "Probing de física intuitiva",
+  "VICReg"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y presentación de los speakers",
+   "detalle": "Se presentan Hazel Nam y Lucas Maes, y se anuncia el orden de la charla y los temas que van a cubrir.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Qué es un world model y sus tres componentes",
+   "detalle": "Se define el world model como una función que predice el próximo estado a partir del estado previo y una acción, y se listan las tres piezas de diseño: buena representación, modelo de transición y modelo de dinámica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 68,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "JEPA frente a modelos generativos y la mirada energy-based",
+   "detalle": "Se contrasta predecir en espacio latente con predecir en espacio de píxeles y se interpreta JEPA como un modelo basado en energía que puede colapsar.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 287,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Prevención de colapso en V-JEPA y DINO World Model",
+   "detalle": "Se explican los mecanismos anticolapso como EMA, stop gradient y masking espaciotemporal en V-JEPA, y el uso de un encoder DINOv2 congelado en DINO World Model.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 447,
+   "fin_s": 577
+  },
+  {
+   "inicio": "09:37",
+   "tema": "Causal-JEPA: objetivo y datasets de dinámica de objetos",
+   "detalle": "Se presenta el objetivo de entender la interacción entre objetos y se muestran los datasets Push-T, CLEVRER y PHYRE.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 577,
+   "fin_s": 736
+  },
+  {
+   "inicio": "12:16",
+   "tema": "Object-centric learning y slot attention",
+   "detalle": "Se explica cómo slot attention asigna features de la imagen a slots, usando atención donde las keys y values son los features de entrada.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 736,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Masking de objetos como motor de aprendizaje causal",
+   "detalle": "Se usa la analogía del mono y el banano para explicar por qué enmascarar un objeto obliga al modelo a inferir su estado a partir de los demás.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 860,
+   "fin_s": 1051
+  },
+  {
+   "inicio": "17:31",
+   "tema": "Identidad de slots al enmascarar varios objetos",
+   "detalle": "Se discute el problema de que los slots no tienen orden fijo y se propone usar el primer time step no enmascarado como identidad del objeto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1051,
+   "fin_s": 1177
+  },
+  {
+   "inicio": "19:37",
+   "tema": "Acción como nodo del grafo y arquitectura de C-JEPA",
+   "detalle": "Se propone tratar la acción como un nodo separado en lugar de concatenarla a los patches, y se resume la arquitectura con encoder centrado en objetos, masking y predictor bidireccional.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1177,
+   "fin_s": 1336
+  },
+  {
+   "inicio": "22:16",
+   "tema": "Resultados experimentales de C-JEPA",
+   "detalle": "Se muestran mejoras en preguntas contrafácticas de CLEVRER, planning en Push-T y el efecto de quitar el masking y cambiar el condicionamiento de acciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1336,
+   "fin_s": 1716
+  },
+  {
+   "inicio": "28:36",
+   "tema": "Dependencias causales y attention probing en PHYRE",
+   "detalle": "Se analizan los errores de física en PHYRE con attention probing y se define causalidad como dependencias predictivas dirigidas en el tiempo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1716,
+   "fin_s": 1968
+  },
+  {
+   "inicio": "32:48",
+   "tema": "Supuestos y limitaciones de Causal-JEPA",
+   "detalle": "Se enumeran los supuestos teóricos (sin relaciones instantáneas, mecanismo compartido, objetos alineados, suficiencia de historia) y las limitaciones como oclusiones y la elección del número de máscaras.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1968,
+   "fin_s": 2035
+  },
+  {
+   "inicio": "33:55",
+   "tema": "LeWorldModel: el problema del colapso en JEPA",
+   "detalle": "Se explica por qué el colapso aparece al aprender embeddings sin restricciones y se comparan las soluciones de V-JEPA, DINO World Model y PLDM con VICReg.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2035,
+   "fin_s": 2319
+  },
+  {
+   "inicio": "38:39",
+   "tema": "LeWorldModel: receta simple con SIGReg",
+   "detalle": "Se presenta LeWorldModel como JEPA sin EMA, masking ni pretrained encoder, con un solo hiperparámetro y 16M de parámetros, y se explica SIGReg mediante proyecciones aleatorias hacia una gaussiana isotrópica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2319,
+   "fin_s": 2631
+  },
+  {
+   "inicio": "43:51",
+   "tema": "Planning y control online con LeWorldModel",
+   "detalle": "Se describe el planning por optimización de secuencias de acciones en el espacio latente y se comparan resultados en TwoRoom, Reacher, Push-T y OGBench Cube, junto con los tiempos de planning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2631,
+   "fin_s": 3078
+  },
+  {
+   "inicio": "51:18",
+   "tema": "Física intuitiva, violaciones y decoder",
+   "detalle": "Se evalúa el encoder congelado con probes lineales y no lineales, se muestra la detección de perturbaciones como teletransportar el cubo y se visualizan predicciones con un decoder.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3078,
+   "fin_s": 3425
+  },
+  {
+   "inicio": "57:05",
+   "tema": "Limitaciones, líneas de investigación y stable-worldmodel",
+   "detalle": "Se mencionan el horizonte de planning corto, la falta de jerarquías, los entornos de juguete y la especificación de metas, y se presenta la librería open source stable-worldmodel.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3425,
+   "fin_s": 3583
+  },
+  {
+   "inicio": "59:43",
+   "tema": "Preguntas sobre world models en robótica frente a VLA",
+   "detalle": "Se discute si los world models son necesarios para physical AI frente a los modelos VLA y se responde sobre su uso como evaluadores de políticas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3583,
+   "fin_s": 3742
+  },
+  {
+   "inicio": "1:02:22",
+   "tema": "Masking, planning y agentes basados en JEPA",
+   "detalle": "Se responde si el masking es necesario para aprender el world model y cómo se hace planning a largo horizonte, y se compara un agente JEPA con agentes basados en LLM.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3742,
+   "fin_s": 3933
+  },
+  {
+   "inicio": "1:05:33",
+   "tema": "Alucinaciones en JEPA frente a LLMs",
+   "detalle": "Se discute si JEPA alucina menos que los modelos basados en transformers y se distinguen las fuentes de alucinación en world models y en LLMs.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3933,
+   "fin_s": 4092
+  },
+  {
+   "inicio": "1:08:12",
+   "tema": "Diffusion, MPC y destilación de policies",
+   "detalle": "Se compara world models con modelos de difusión para control y se propone destilar planning con MPC en policies rápidas, en una analogía con sistemas 1 y 2.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4092,
+   "fin_s": 4263
+  }
+ ],
+ "modelo": "haiku"
+}

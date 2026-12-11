@@ -1,0 +1,155 @@
+{
+ "resumen": "Clase de Stanford CME296 sobre cómo entrenar en la práctica un modelo de generación de imágenes a partir de texto. Cubre trucos de entrenamiento (muestreo de time steps, shifting por resolución, REPA), el ciclo pre-training, post-training y tuning (DreamBooth + LoRA), y técnicas de distillation para generar en pocos pasos.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Optimización y entrenamiento",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Flow matching loss",
+  "Logit-normal time step sampling",
+  "Time step shifting por resolución",
+  "REPA (Representation Alignment)",
+  "Curriculum learning",
+  "Reward feedback learning",
+  "Flow-GRPO",
+  "Diffusion DPO",
+  "Prompt enhancement",
+  "DreamBooth + LoRA",
+  "Progressive distillation",
+  "InstaFlow y reflow",
+  "Consistency models y distribution matching"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de arquitecturas: UNet y DiT",
+   "detalle": "Se repasan UNet, diffusion transformer, adaptive layer norm y MMDiT de la clase anterior.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 372
+  },
+  {
+   "inicio": "06:12",
+   "tema": "Panorama del ciclo de entrenamiento",
+   "detalle": "Se presentan las etapas pre-training, post-training, tuning y distillation para producción, dejando fuera VAE y embedding models.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 372,
+   "fin_s": 623
+  },
+  {
+   "inicio": "10:23",
+   "tema": "Recap de losses y flow matching",
+   "detalle": "Se repasan las tres perspectivas (DDPM, score, flow) y se adopta flow matching como loss por defecto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 623,
+   "fin_s": 948
+  },
+  {
+   "inicio": "15:48",
+   "tema": "Muestreo de time steps: logit-normal",
+   "detalle": "Se explica por qué los pasos intermedios son los más difíciles y por qué se muestrea con una logit-normal en lugar de uniforme.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 948,
+   "fin_s": 1551
+  },
+  {
+   "inicio": "25:51",
+   "tema": "Time step shifting según resolución",
+   "detalle": "Se deriva con un ejemplo simplificado por qué imágenes de mayor resolución necesitan más ruido para la misma incertidumbre percibida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1551,
+   "fin_s": 2641
+  },
+  {
+   "inicio": "44:01",
+   "tema": "REPA: alineación de representaciones",
+   "detalle": "Se agrega una loss que alinea representaciones internas del DiT con las de un encoder preentrenado, acelerando el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2641,
+   "fin_s": 2960
+  },
+  {
+   "inicio": "49:20",
+   "tema": "Pre-training y curriculum learning",
+   "detalle": "Se habla de la importancia del pipeline de datos y de entrenar de lo fácil a lo difícil, con distintas resoluciones y prompts.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2960,
+   "fin_s": 3157
+  },
+  {
+   "inicio": "52:37",
+   "tema": "Post-training: CT, SFT y preferencias",
+   "detalle": "Se distingue continued training, supervised fine-tuning y preference tuning para enseñar qué hacer y qué no hacer.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3157,
+   "fin_s": 3381
+  },
+  {
+   "inicio": "56:21",
+   "tema": "Reward feedback learning",
+   "detalle": "Se entrena un reward model con Bradley-Terry y se hace backpropagation del reward hacia el modelo generador.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3381,
+   "fin_s": 3613
+  },
+  {
+   "inicio": "1:00:13",
+   "tema": "Flow-GRPO y Diffusion DPO",
+   "detalle": "Se adaptan GRPO y DPO al caso de imágenes, con ventajas relativas por grupo, término KL y reward hacking.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3613,
+   "fin_s": 3900
+  },
+  {
+   "inicio": "1:05:00",
+   "tema": "Prompt enhancement y analogía de cocina",
+   "detalle": "Se explica cómo reescribir prompts cortos en prompts detallados y se recapitulan las etapas con una analogía culinaria.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3900,
+   "fin_s": 4188
+  },
+  {
+   "inicio": "1:09:48",
+   "tema": "Tuning: DreamBooth y LoRA",
+   "detalle": "Se personaliza el modelo con un token raro y prior preservation loss, usando LoRA para entrenar solo una fracción de los pesos.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4188,
+   "fin_s": 4591
+  },
+  {
+   "inicio": "1:16:31",
+   "tema": "Distillation y progressive distillation",
+   "detalle": "Se motiva reducir los pasos de generación y se presenta la distillation progresiva que reduce a la mitad los pasos en cada etapa.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4591,
+   "fin_s": 5078
+  },
+  {
+   "inicio": "1:24:38",
+   "tema": "InstaFlow: reflow más distillation",
+   "detalle": "Se combina rectified flow con un paso de distillation usando MSE y LPIPS para generar en un solo paso.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5078,
+   "fin_s": 5428
+  },
+  {
+   "inicio": "1:30:28",
+   "tema": "Consistency models y LCM",
+   "detalle": "Se entrena al modelo para mapear cualquier punto de la trayectoria al resultado final, con consistency training o con un teacher.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5428,
+   "fin_s": 5650
+  },
+  {
+   "inicio": "1:34:10",
+   "tema": "Distribution matching, ADD y LADD",
+   "detalle": "Se pasa de regresión al mean a objetivos de distribución y adversariales, y se cierra con los trade-offs entre técnicas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5650,
+   "fin_s": 6058
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,112 @@
+{
+ "resumen": "La clase presenta la búsqueda local para resolver de forma aproximada el problema de asignación de máximo peso en un CSP, a partir de un factor graph. Explica el algoritmo iterated conditional modes (ICM), su ejemplo de object tracking, sus propiedades de convergencia y sus límites por los óptimos locales. Cierra con una comparación entre backtracking search, beam search y ICM.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "CSP",
+  "factor graph",
+  "asignación de máximo peso",
+  "búsqueda local",
+  "iterated conditional modes (ICM)",
+  "localidad de los factores",
+  "object tracking",
+  "óptimo local",
+  "convergencia por monotonía del peso",
+  "Gibbs sampling",
+  "backtracking search",
+  "beam search"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de CSP y factor graph",
+   "detalle": "Se define el CSP con variables, factores no negativos y el peso de una asignación como producto de factores, junto con el objetivo de hallar la asignación de máximo peso.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Límites de backtracking y beam search",
+   "detalle": "Se explica que ambos métodos extienden asignaciones parciales de forma ordenada, sin poder revisar variables fuera de orden.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 36,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Idea general de la búsqueda local",
+   "detalle": "Se presenta la búsqueda local como un método que parte de una asignación completa aleatoria y la modifica variable por variable, con más flexibilidad para elegir qué reasignar.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 66,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Ejemplo de object tracking como CSP",
+   "detalle": "Se modela el seguimiento de un objeto con sensores ruidosos mediante factores observacionales y de transición que favorecen posiciones cercanas entre pasos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 99,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Cálculo del peso y mejora de una asignación",
+   "detalle": "Se calcula el peso de una asignación inicial, muy baja, y se prueba reasignar x2 para encontrar un valor que mejore el resultado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 166,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Localidad: evaluar solo factores relevantes",
+   "detalle": "Al reasignar una variable, solo importan los factores que dependen de ella, lo que ahorra mucho cómputo en grafos grandes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 261,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Algoritmo iterated conditional modes (ICM)",
+   "detalle": "Se define ICM como un recorrido cíclico de las variables que, para cada xi, prueba todos sus valores y se queda con el de mayor peso, repitiendo hasta converger.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 325,
+   "fin_s": 420
+  },
+  {
+   "inicio": "07:00",
+   "tema": "Demo paso a paso de ICM",
+   "detalle": "Se ejecuta ICM sobre el ejemplo de object tracking desde una asignación aleatoria, mostrando qué cambios se aceptan y cuándo se converge a peso 4.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 420,
+   "fin_s": 550
+  },
+  {
+   "inicio": "09:10",
+   "tema": "Convergencia y limitaciones de ICM",
+   "detalle": "El peso nunca baja porque siempre se puede conservar el valor anterior, así que el algoritmo converge en finitas iteraciones, aunque puede quedar atrapado en un óptimo local.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 550,
+   "fin_s": 617
+  },
+  {
+   "inicio": "10:17",
+   "tema": "Formas de escapar de óptimos locales",
+   "detalle": "Se proponen reasignar dos o tres variables a la vez, agregar aleatoriedad en las elecciones y usar Gibbs sampling como alternativa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 617,
+   "fin_s": 650
+  },
+  {
+   "inicio": "10:50",
+   "tema": "Resumen comparativo de algoritmos de CSP",
+   "detalle": "Se comparan backtracking search (exacto pero exponencial), beam search (aproximado y lineal) e ICM (aproximado y rápido, partiendo de asignaciones completas).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 650,
+   "fin_s": 763
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

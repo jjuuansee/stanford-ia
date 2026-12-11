@@ -1,0 +1,112 @@
+{
+ "resumen": "El video explica K-means clustering, un método no supervisado para encontrar grupos en los datos, y lo demuestra con datos simulados en 2D. Muestra cómo generar datos con 4 clusters conocidos, ejecutar K-means con random starts, interpretar su salida y comparar sus asignaciones con los clusters originales.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "K-means clustering",
+  "Clusters",
+  "Datos simulados en 2D",
+  "Semilla aleatoria (set.seed)",
+  "Medias de cluster (centroides)",
+  "Random starts",
+  "Suma de cuadrados intra-cluster",
+  "Between sum of squares / total sum of squares",
+  "Porcentaje de varianza explicada",
+  "Elección del número de clusters (k)",
+  "Etiquetas de cluster arbitrarias",
+  "Visualización de asignaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a K-means clustering",
+   "detalle": "Se presenta K-means como herramienta para encontrar clusters en cualquier dimensión, y se elige demostrarlo en 2D para poder visualizar los resultados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Generación de datos gaussianos en 2D",
+   "detalle": "Se fija la semilla aleatoria y se simulan 100 observaciones con normales estándar en dos columnas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 32,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Medias desplazadas para imponer 4 clusters",
+   "detalle": "Se generan medias aleatorias con mayor desvío para desplazar las gaussianas y crear 4 grupos conocidos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 62,
+   "fin_s": 123
+  },
+  {
+   "inicio": "02:03",
+   "tema": "Asignación de cada punto a su cluster",
+   "detalle": "Se muestrea al azar la pertenencia de cada observación a un cluster y se suma la media correspondiente usando indexación vectorial en R.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 123,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Visualización de los clusters verdaderos",
+   "detalle": "Se grafican los datos coloreados según el cluster original que les fue asignado al generarlos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 155,
+   "fin_s": 186
+  },
+  {
+   "inicio": "03:06",
+   "tema": "Ejecución de K-means con k=4",
+   "detalle": "Se llama a K-means sin revelar los clusters reales, indicando k=4 y, en comparación, qué pasaría con k=3 (se fusionarían dos clusters).",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 186,
+   "fin_s": 218
+  },
+  {
+   "inicio": "03:38",
+   "tema": "Random starts y riesgo de soluciones malas",
+   "detalle": "Se explica que K-means arranca desde posiciones aleatorias de los clusters, por lo que conviene repetir con 15 random starts porque son baratos y un mal arranque puede dar una mala solución.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 218,
+   "fin_s": 249
+  },
+  {
+   "inicio": "04:09",
+   "tema": "Salida de K-means: medias, asignaciones y sumas de cuadrados",
+   "detalle": "Se interpretan las medias de los clusters, el vector de asignaciones y las sumas de cuadrados dentro de cada cluster, junto con el porcentaje de varianza explicada como una especie de R² para clustering.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 249,
+   "fin_s": 281
+  },
+  {
+   "inicio": "04:41",
+   "tema": "Graficado de los clusters encontrados",
+   "detalle": "Se grafican los puntos con círculos grandes de color según la asignación que encontró K-means.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 281,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Comparación con clusters originales y colores",
+   "detalle": "Se superponen los clusters originales dentro de los círculos y se detecta un desajuste de colores, porque el orden de las etiquetas es arbitrario y hay que reasignarlas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 314,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Errores de asignación y cierre del tema",
+   "detalle": "Se analizan puntos mal asignados, que suelen estar cerca de otro cluster, y se cierra con la utilidad de los gráficos para evaluar resultados en 2D.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 344,
+   "fin_s": 392
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase presenta las Tree Recursive Neural Networks, que combinan vectores de palabras según una estructura sintáctica de constituyentes para construir representaciones de frases y oraciones. Repasa la motivación lingüística (composicionalidad y recursión), los modelos sucesivos de Socher y colaboradores (TreeRNN, CVG, MV-RNN y RNTN), su evaluación en parsing, análisis de sentimiento y traducción de código, y por qué estas ideas perdieron terreno frente a LSTMs y transformers. Cierra con anuncios de logística y del Stanford HAI.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Tree Recursive Neural Networks",
+  "Composicionalidad",
+  "Constituency parsing",
+  "Context-free grammars (PCFG)",
+  "Parsing greedy y beam search",
+  "Backpropagation through structure",
+  "Compositional Vector Grammar (CVG)",
+  "Matrix-Vector RNN (MV-RNN)",
+  "Recursive Neural Tensor Network (RNTN)",
+  "Stanford Sentiment Treebank",
+  "Bag-of-words vs. estructura sintáctica",
+  "Batching en GPUs con estructuras variables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción y motivación de los TreeRNN en Stanford",
+   "detalle": "Se explica por qué estas ideas dominaron entre 2010 y 2015 y por qué se ubicaron hacia el final del curso, junto con consejos prácticos del proyecto final como sobreajustar un dataset chico y monitorear errores de train y dev.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Bag-of-words frente a la estructura lingüística",
+   "detalle": "Se compara el buen rendimiento de modelos de bolsa de palabras con las gramáticas formales complejas de la lingüística, y se plantea la necesidad de un punto intermedio.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 322,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Composicionalidad, recursión y constituency parsing",
+   "detalle": "Se argumenta que el significado de frases grandes surge de sus partes mediante reglas de composición, se menciona la recursión del lenguaje y se define el parsing de constituyentes con gramáticas libres de contexto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 448,
+   "fin_s": 1084
+  },
+  {
+   "inicio": "18:04",
+   "tema": "Composición de frases en espacio vectorial y TreeRNN frente a RNN",
+   "detalle": "Se propone calcular el significado de cada frase de abajo hacia arriba según el árbol sintáctico, y se contrasta con una RNN secuencial que solo da representación para la secuencia completa.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1084,
+   "fin_s": 1374
+  },
+  {
+   "inicio": "22:54",
+   "tema": "Primer modelo TreeRNN con parser greedy",
+   "detalle": "Se describe la red que concatena dos vectores hijos, aplica una matriz, un bias y tanh para obtener el vector padre y un score de buena frase, y cómo el parser elige greedy la mejor unión en cada paso.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1374,
+   "fin_s": 1627
+  },
+  {
+   "inicio": "27:07",
+   "tema": "Búsqueda de parses, PCFG y aplicación a visión",
+   "detalle": "Se comparan la búsqueda greedy con beam search y la programación dinámica clásica de PCFG, que deja de funcionar con representaciones vectoriales, y se muestra la aplicación del mismo esquema a segmentación de escenas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1627,
+   "fin_s": 1885
+  },
+  {
+   "inicio": "31:25",
+   "tema": "Backpropagation through structure",
+   "detalle": "Se explica cómo se extiende backpropagation through time al caso de árboles, sumando derivadas de los pesos compartidos y propagando el error hacia abajo por cada rama del árbol.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1885,
+   "fin_s": 2013
+  },
+  {
+   "inicio": "33:33",
+   "tema": "Limitaciones del modelo simple y CVG con matrices por categoría",
+   "detalle": "Se señala que concatenar vectores no modela la interacción entre palabras y que una sola matriz no sirve para todas las combinaciones, por lo que se usan matrices distintas según la categoría sintáctica y un PCFG para proponer candidatos de parse.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2013,
+   "fin_s": 2466
+  },
+  {
+   "inicio": "41:06",
+   "tema": "Interpretación de matrices y ejemplos de paráfrasis",
+   "detalle": "Se muestra qué hijos de una frase aportan más significado, por ejemplo el sustantivo frente a la conjunción, y se ilustra con ejemplos de oraciones semánticamente cercanas expresadas con palabras distintas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2466,
+   "fin_s": 2722
+  },
+  {
+   "inicio": "45:22",
+   "tema": "MV-RNN: palabras como vectores y matrices (operadores)",
+   "detalle": "Se propone que cada palabra tenga un vector y una matriz para modelar operadores como very o not, y se muestran ejemplos como unbelievably annoying o not sad comparados con juicios humanos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2722,
+   "fin_s": 3295
+  },
+  {
+   "inicio": "54:55",
+   "tema": "Limitaciones de las matrices y clasificación de relaciones",
+   "detalle": "Se explica que las matrices por palabra tienen demasiados parámetros, por lo que se usaban vectores de 25 dimensiones, y se muestran resultados de clasificación de relaciones semánticas entre sustantivos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3295,
+   "fin_s": 3428
+  },
+  {
+   "inicio": "57:08",
+   "tema": "Análisis de sentimiento y Stanford Sentiment Treebank",
+   "detalle": "Se presenta el sentimiento como aplicación, se explica por qué bag-of-words falla con frases como should have been funnier, y se describe el treebank con anotaciones de sentimiento en cada nodo del árbol.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3428,
+   "fin_s": 3746
+  },
+  {
+   "inicio": "1:02:26",
+   "tema": "Recursive Neural Tensor Networks y manejo de negación",
+   "detalle": "Se introduce la RNTN, que usa un tensor para que los dos vectores hijos interactúen y produzcan un vector de salida, y se muestra que captura casos de negación como dull frente a not dull.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3746,
+   "fin_s": 4128
+  },
+  {
+   "inicio": "1:08:48",
+   "tema": "Por qué los TreeRNN no escalaron: GPUs y batching",
+   "detalle": "Se explica que cada oración tiene una estructura distinta, lo que impide agrupar cálculos en batch y aprovechar bien las GPUs, a diferencia de las RNN secuenciales y las CNN, y que los LSTM y modelos contextuales rindieron mejor.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4128,
+   "fin_s": 4222
+  },
+  {
+   "inicio": "1:10:22",
+   "tema": "Aplicaciones en física de partículas y traducción de código",
+   "detalle": "Se muestran usos de árboles recursivos en clasificación de jets del Large Hadron Collider y en traducción de programas entre CoffeeScript, JavaScript, Java y C#, donde la atención sobre nodos del árbol resulta clave.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4222,
+   "fin_s": 4541
+  },
+  {
+   "inicio": "1:15:41",
+   "tema": "Anuncio del Stanford HAI y cierre de la clase",
+   "detalle": "Se presenta el nuevo Stanford Institute for Human-Centered AI, sus tres ejes (tecnología con vínculo a la cognición humana, impacto social y aumento de la vida humana) y se cierra la clase con los agradecimientos finales.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4541,
+   "fin_s": 4838
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

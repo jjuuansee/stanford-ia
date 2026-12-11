@@ -1,0 +1,121 @@
+{
+ "resumen": "La clase aplica PCA y clustering jerárquico a un dataset de microarray del NCI60 (paquete ISLP), con 64 tumores y unos 7000 features. Se evalúa si las componentes principales y los clusters reproducen los tipos de cáncer conocidos, usando las etiquetas sólo como validación visual.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "PCA (análisis de componentes principales)",
+  "Scores de componentes",
+  "Varianza explicada",
+  "Scree plot",
+  "Clustering jerárquico",
+  "Dendrograma",
+  "Complete linkage",
+  "Single linkage",
+  "Average linkage",
+  "Chaining",
+  "Microarray (NCI60)",
+  "Validación visual con etiquetas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del dataset NCI60 de microarray",
+   "detalle": "Se introduce el lab final, que aplica PCA y clustering a un dataset de microarray de ISLP, más grande que los ejemplos de juguete.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "64 tumores y 7000 features: estructura de los datos",
+   "detalle": "Se describe la matriz de 64 casos de tipos de cáncer con unas 7000 mediciones de microarray por tumor, y la idea de usar las etiquetas sólo para validar visualmente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 30,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Máximo de componentes principales posibles",
+   "detalle": "Con 64 observaciones, PCA da como máximo 63 componentes y no 7000, y no hace falta conservarlas todas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 127,
+   "fin_s": 187
+  },
+  {
+   "inicio": "03:07",
+   "tema": "PCA con escalado y scatter plots por etiqueta",
+   "detalle": "Se escalan los datos aunque todas las mediciones tengan la misma unidad, se calculan los scores con fit_transform y se grafican PC1 vs PC2 y PC3 coloreadas por tipo de cáncer.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 187,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Varianza explicada y elección de componentes",
+   "detalle": "PC1 explica cerca del 15% de la varianza, bastante para 7000 variables, y el scree plot sugiere un codo alrededor de 7 componentes (cerca del 40% acumulado).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 284,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Clustering jerárquico en genómica",
+   "detalle": "La idea es que, al cortar el dendrograma, los clusters coincidan con los tipos de cáncer; este método es muy popular en genómica porque da una forma de mirar datos tan anchos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 410,
+   "fin_s": 440
+  },
+  {
+   "inicio": "07:20",
+   "tema": "Complete linkage: clusters bien definidos",
+   "detalle": "Con complete linkage aparecen barras largas y grupos claros: los tumores de colon y los de leucemia se separan bien.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 440,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Single linkage y el efecto chaining",
+   "detalle": "Single linkage no tiene un corte natural porque los merges agregan puntos sueltos a un cluster grande, fenómeno llamado chaining.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 504,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "Average linkage como punto intermedio",
+   "detalle": "Average linkage queda entre complete y single: tiene rangos posibles para cortar, pero menos claros que complete.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 566,
+   "fin_s": 596
+  },
+  {
+   "inicio": "09:56",
+   "tema": "Corte en 4 clusters y comparación con etiquetas",
+   "detalle": "Se corta el dendrograma a altura 140 y se revisa qué tipos de tumor quedan en cada color: el morado es sobre todo leucemia, el rojo sobre todo colon y un cluster verde mezcla con mayoría de breast.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 596,
+   "fin_s": 659
+  },
+  {
+   "inicio": "10:59",
+   "tema": "Límites: 4 clusters frente a 13 tipos de cáncer",
+   "detalle": "Cortar en 4 grupos necesariamente mezcla clases, y con sólo 64 muestras y 7000 medidas no se puede esperar una separación perfecta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 659,
+   "fin_s": 723
+  },
+  {
+   "inicio": "12:03",
+   "tema": "Cierre: K-means queda como tarea offline",
+   "detalle": "Se aclara que el lab también incluye K-means, que queda para hacer por cuenta propia, y que el clustering jerárquico es más común en este tipo de datos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 723,
+   "fin_s": 746
+  }
+ ],
+ "modelo": "haiku"
+}

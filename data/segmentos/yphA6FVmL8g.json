@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase trata de cómo definir las tareas (tasks) para que el meta-learning funcione bien. Explica el problema de memorización, que ocurre cuando el modelo ignora los datos de soporte porque las tareas no son mutuamente excluyentes, y propone una solución basada en regularizar los meta-parámetros con ruido. Después muestra cómo construir tareas a partir de datos sin etiquetar, con clustering, data augmentation, enmascaramiento de palabras y detección de cambios en series de tiempo.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Teoría del aprendizaje",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "memorización en meta-learning (meta-overfitting)",
+  "task identifier one-hot",
+  "tareas mutuamente excluyentes",
+  "shuffling de etiquetas",
+  "meta-regularización con ruido sobre los pesos",
+  "information bottleneck",
+  "divergencia KL con prior gaussiano",
+  "reparametrization trick",
+  "construcción de tareas no supervisada",
+  "CACTUs (clustering para tareas)",
+  "data augmentation como conocimiento de dominio",
+  "detección de puntos de cambio (change point detection)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recordatorios de la materia y del tutorial",
+   "detalle": "Se anuncian la fecha de entrega del Homework 1, la encuesta del proyecto para asignar mentores y el tutorial de variational inference del día siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Recap de enfoques de meta-learning y tareas",
+   "detalle": "Se repasan los enfoques black-box, optimization-based y non-parametric, junto con cómo se construyen distribuciones de tareas con clases de imágenes.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 98,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Ejercicios sobre task identifiers y descripciones",
+   "detalle": "Se analiza qué pasa si el meta-learner recibe un identificador de tarea o una descripción en lenguaje natural, y por qué puede ignorar los datos de entrenamiento y generalizar mal.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 291,
+   "fin_s": 686
+  },
+  {
+   "inicio": "11:26",
+   "tema": "Etiquetas consistentes y memorización",
+   "detalle": "Se muestra que, si las etiquetas son consistentes entre tareas, un único clasificador resuelve todo sin mirar el support set, con ejemplos de robótica y orientación de objetos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 686,
+   "fin_s": 1283
+  },
+  {
+   "inicio": "21:23",
+   "tema": "Control del flujo de información en los meta-parámetros",
+   "detalle": "Se plantea que el modelo debe usar los datos de entrenamiento en lugar de guardar la información en theta, y se propone minimizar la información de theta como aproximación intratable a la mutual information.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1283,
+   "fin_s": 1919
+  },
+  {
+   "inicio": "31:59",
+   "tema": "Regularización de meta-parámetros con ruido",
+   "detalle": "Se describe la distribución q sobre theta con ruido proporcional a sigma, el prior gaussiano con KL en forma cerrada y el uso del reparametrization trick, comparado con L2.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1919,
+   "fin_s": 2399
+  },
+  {
+   "inicio": "39:59",
+   "tema": "Resultados, comparaciones y cota de generalización",
+   "detalle": "Se muestran mejoras sobre Omniglot y el problema de posturas frente a MAML, TAML, weight decay y shuffling de etiquetas, junto con una cota de generalización teórica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2399,
+   "fin_s": 2498
+  },
+  {
+   "inicio": "41:38",
+   "tema": "Resumen: memorización como meta-overfitting",
+   "detalle": "Se resume la memorización como meta-overfitting análogo al overfitting clásico y se compara la regularización de meta-parámetros con la de hipótesis.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2498,
+   "fin_s": 2498
+  },
+  {
+   "inicio": "41:38",
+   "tema": "Motivación del meta-learning no supervisado",
+   "detalle": "Se plantea la necesidad de hacer few-shot learning sin tareas etiquetadas y se define la receta de proponer tareas desde datos sin etiquetar para luego aplicar meta-learning.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2498,
+   "fin_s": 2828
+  },
+  {
+   "inicio": "47:08",
+   "tema": "CACTUs: clustering para construir tareas",
+   "detalle": "Se explica que las tareas deben ser diversas y estructuradas, y se presenta CACTUs, que usa embeddings no supervisados y clustering para armar clasificaciones con MAML y Prototypical Networks.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2828,
+   "fin_s": 3365
+  },
+  {
+   "inicio": "56:05",
+   "tema": "Data augmentation como conocimiento de dominio",
+   "detalle": "Se muestra cómo armar tareas muestreando imágenes y usando transformaciones que preservan la etiqueta, con resultados en Omniglot y miniImageNet.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3365,
+   "fin_s": 3494
+  },
+  {
+   "inicio": "58:14",
+   "tema": "Tareas desde texto no etiquetado",
+   "detalle": "Se presentan dos enfoques: formular la tarea como language modeling y construir clasificaciones enmascarando palabras, con comparación contra BERT y otros métodos semi-supervisados.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3494,
+   "fin_s": 3939
+  },
+  {
+   "inicio": "65:39",
+   "tema": "Meta-learning sobre series de tiempo sin segmentar",
+   "detalle": "Se usa change point detection con una creencia recursiva sobre la duración de la tarea, que es diferenciable, para segmentar series de tiempo y adaptarse en línea, con ejemplos en sinusoides y miniImageNet en streaming.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3939,
+   "fin_s": 4295
+  },
+  {
+   "inicio": "71:35",
+   "tema": "Cierre y anuncio de la próxima clase",
+   "detalle": "Se resumen la construcción de tareas, el problema de memorización y las formas de generar tareas sin etiquetas, y se anuncia la clase del lunes sobre Bayesian meta-learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4295,
+   "fin_s": 4363
+  }
+ ],
+ "modelo": "haiku"
+}

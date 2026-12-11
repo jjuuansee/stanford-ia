@@ -1,0 +1,121 @@
+{
+ "resumen": "Christopher Potts presenta el homework y el bake-off de la unidad de comprensión del lenguaje fundamentada (grounded), centrada en el Stanford colors and context task. Explica cómo se modela un speaker que describe un color objetivo dentro de un contexto de tres colores, cómo se evalúa desde la perspectiva del listener y qué cambios puede hacer el alumno en el tokenizer, la representación de colores, los embeddings y el decoder. También describe el test set nuevo del bake-off y las expectativas para el sistema original.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Stanford colors and context task",
+  "Encoder/Decoder",
+  "Modelo speaker",
+  "Evaluación con listener",
+  "Permutaciones del contexto",
+  "Condiciones far, split y close",
+  "Tokenizer con start y end symbols",
+  "Representación de colores con Fourier",
+  "GloVe embeddings",
+  "Concatenación del embedding del target en el decoder",
+  "Toy datasets y tests",
+  "Bake-off test set"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del homework y del bake-off",
+   "detalle": "Se introduce la tarea de comprensión del lenguaje fundamentada y se explica que el homework funciona como un sistema integrado orientado a un proyecto original.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Tarea del speaker y arquitectura encoder-decoder",
+   "detalle": "Se define el input como una secuencia de tres colores con el target en la tercera posición y se explica que el modelo genera una descripción del target en ese contexto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 37,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Dataset de colores y sus condiciones de dificultad",
+   "detalle": "Se muestra el corpus de unos 47.000 ejemplos, la codificación HSV de los colores y las diferencias entre las condiciones far, split y close.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 131,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Evaluación orientada a la tarea desde el listener",
+   "detalle": "Se explica cómo se consideran todas las permutaciones del contexto y cuándo un speaker se considera preciso según la secuencia de mayor probabilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 194,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Pregunta 1: diseño del tokenizer",
+   "detalle": "Se indica que el tokenizer es libre, con la condición de incluir símbolos de inicio y fin, y que puede marcar una diferencia importante.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 285,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Pregunta 2: representación de colores con Fourier",
+   "detalle": "Se propone reemplazar los tres floats por una representación basada en transformada de Fourier, que es opcional pero muy efectiva según el paper de Monroe et al.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 317,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Pregunta 3: inicialización con GloVe",
+   "detalle": "Se sugiere incorporar embeddings GloVe preentrenados al modelo y se advierte que su efecto interactúa con las decisiones del tokenizer.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 349,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Pregunta 4: recordarle al decoder cuál es el target",
+   "detalle": "Se explica la idea de concatenar el embedding del color target con el embedding de cada token generado en el decoder, tomada de Monroe et al.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 380,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Cambios en las clases encoder/decoder y la interfaz",
+   "detalle": "Se describe cómo modificar la clase decoder, extraer los colores target en la clase Encoder/Decoder y adaptar la interfaz para usar las nuevas clases.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 412,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Desarrollo con toy datasets y tests",
+   "detalle": "Se recomienda usar datasets chicos para detectar bugs rápido y apoyarse en los tests del notebook para verificar las estructuras de datos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 442,
+   "fin_s": 474
+  },
+  {
+   "inicio": "07:54",
+   "tema": "Expectativas y extensiones del sistema original",
+   "detalle": "Se sugiere mejorar iterativamente las respuestas de las preguntas dentro del sistema original y extender las clases encoder/decoder, con la libertad de usar cualquier dato para entrenar.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 474,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Test set del bake-off y su validación",
+   "detalle": "Se describe el test set inédito, con juegos de una sola ronda en vez de iterados, que se considera algo más fácil que el de entrenamiento y con descripciones validadas por listeners.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 506,
+   "fin_s": 522
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

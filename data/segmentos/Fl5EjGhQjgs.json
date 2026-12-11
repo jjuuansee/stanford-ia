@@ -1,0 +1,113 @@
+{
+ "resumen": "Cierre del tema de MDPs de horizonte infinito (value iteration y policy iteration) y paso al control óptimo de lazo cerrado en tiempo continuo. Se derivan las ecuaciones de Hamilton-Jacobi-Bellman y Hamilton-Jacobi-Isaacs para juegos diferenciales con un adversario, se aplican a LQR continuo y se introduce el análisis de alcanzabilidad (reachability).",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Bellman equation de horizonte infinito",
+  "value iteration",
+  "policy iteration",
+  "Q function",
+  "métodos model-based y model-free",
+  "Hamilton-Jacobi-Bellman",
+  "Hamilton-Jacobi-Isaacs",
+  "juegos diferenciales",
+  "estrategias no anticipatorias",
+  "principio de optimalidad",
+  "LQR en tiempo continuo",
+  "ecuación de Riccati",
+  "backward reachable set"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: Bellman de horizonte infinito",
+   "detalle": "Se recuerda la ecuación de punto fijo para la value function óptima, la value de una política y la Q function.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Cómo resolver: modelo conocido vs. aprendizaje",
+   "detalle": "Se distinguen los casos con problema conocido (value/policy iteration) de los métodos model-based y model-free que se verán más adelante.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 286,
+   "fin_s": 441
+  },
+  {
+   "inicio": "07:21",
+   "tema": "Value iteration",
+   "detalle": "Se itera la ecuación de Bellman desde cualquier condición inicial hasta converger a V star, con criterios de terminación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 441,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Policy iteration",
+   "detalle": "Se alternan policy evaluation (sistema lineal) y policy improvement, con mejora monótona y convergencia finita en espacios finitos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 725,
+   "fin_s": 1353
+  },
+  {
+   "inicio": "22:33",
+   "tema": "Agenda: control óptimo en tiempo continuo",
+   "detalle": "Se ubica el tema dentro del curso y se anticipan HJB, HJI, LQR continuo y reachability.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1353,
+   "fin_s": 1575
+  },
+  {
+   "inicio": "26:15",
+   "tema": "Juegos diferenciales y adversario",
+   "detalle": "Se generaliza el problema con un jugador 2 que perturba la dinámica, ilustrado con el homicidal chauffeur y la evitación de colisiones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1575,
+   "fin_s": 2055
+  },
+  {
+   "inicio": "34:15",
+   "tema": "Estrategias no anticipatorias y minimax",
+   "detalle": "Se define qué información tiene el jugador 2 (solo el pasado y el presente) y se plantea el problema max-min con ventaja instantánea.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2055,
+   "fin_s": 2730
+  },
+  {
+   "inicio": "45:30",
+   "tema": "Derivación de la ecuación HJI",
+   "detalle": "Se aplica el principio de optimalidad, aproximación de Taylor y el intercambio de min y max para llegar a la ecuación de Hamilton-Jacobi-Isaacs.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2730,
+   "fin_s": 3483
+  },
+  {
+   "inicio": "58:03",
+   "tema": "Caso sin disturbio: HJB e intuición",
+   "detalle": "Se obtiene Hamilton-Jacobi-Bellman y se la interpreta como el análogo continuo de Bellman en términos de tasa de cambio del cost to go.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3483,
+   "fin_s": 3991
+  },
+  {
+   "inicio": "1:06:31",
+   "tema": "LQR en tiempo continuo",
+   "detalle": "Se propone un ansatz cuadrático para el cost to go que lleva a la ecuación de Riccati y a un control lineal en el estado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3991,
+   "fin_s": 4218
+  },
+  {
+   "inicio": "1:10:18",
+   "tema": "Reachability: conjuntos alcanzables hacia atrás",
+   "detalle": "Se definen el backward reachable set para evitar un conjunto peligroso y para alcanzar una meta, que se resolverán con HJI la próxima clase.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4218,
+   "fin_s": 4626
+  }
+ ],
+ "modelo": "sonnet"
+}

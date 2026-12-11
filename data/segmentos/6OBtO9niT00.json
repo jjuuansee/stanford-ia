@@ -1,0 +1,169 @@
+{
+ "resumen": "Clase de CS336 sobre cómo funcionan las GPUs y qué las hace rápidas o lentas. Se explica la arquitectura (SMs, warps, jerarquía de memoria), el roofline model y los trucos para reducir accesos a memoria (precisión baja, fusion, recomputation, coalescing, tiling), y se aplica todo a FlashAttention con online softmax.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "SMs (streaming multiprocessors)",
+  "warps y threads",
+  "jerarquía de memoria (HBM, L2, shared memory)",
+  "roofline model",
+  "precisión mixta",
+  "kernel fusion",
+  "recomputation",
+  "memory coalescing",
+  "tiling",
+  "wave quantization",
+  "online softmax",
+  "FlashAttention"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y objetivos de la clase",
+   "detalle": "Se presentan los objetivos: entender las GPUs, el misterio de las curvas de rendimiento de matmul y cómo se hacen algoritmos rápidos como FlashAttention.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Por qué el hardware importa: scaling paralelo",
+   "detalle": "Del fin de Dennard scaling y el single-thread al parallel scaling como motor del progreso en deep learning.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 226,
+   "fin_s": 382
+  },
+  {
+   "inicio": "06:22",
+   "tema": "CPU vs GPU y anatomía de la GPU",
+   "detalle": "Se contrasta latencia contra throughput y se describen SMs, streaming processors y unidades de cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 382,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Jerarquía de memoria física de la GPU",
+   "detalle": "Cuanto más cerca del SM, más rápida la memoria: shared memory/L1, L2 y HBM global con latencias muy distintas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 637,
+   "fin_s": 797
+  },
+  {
+   "inicio": "13:17",
+   "tema": "Modelo de ejecución: blocks, warps y threads",
+   "detalle": "Los bloques se asignan a SMs, los threads se ejecutan en warps de 32 y se repasa el modelo lógico de memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 797,
+   "fin_s": 982
+  },
+  {
+   "inicio": "16:22",
+   "tema": "TPUs y por qué las GPUs escalan",
+   "detalle": "Las TPUs son conceptualmente similares; se explica el éxito de las GPUs y el rol de los tensor cores en matmuls.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 982,
+   "fin_s": 1328
+  },
+  {
+   "inicio": "22:08",
+   "tema": "Compute crece más rápido que la memoria",
+   "detalle": "El cómputo escala mucho más rápido que el ancho de banda de memoria, así que la memoria es el cuello de botella.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1328,
+   "fin_s": 1514
+  },
+  {
+   "inicio": "25:14",
+   "tema": "Roofline model y divergencia de threads",
+   "detalle": "Se plantea el puzzle de la curva de matmul, el roofline (memory vs compute bound) y el costo de los condicionales en un warp.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1514,
+   "fin_s": 1796
+  },
+  {
+   "inicio": "29:56",
+   "tema": "Menor precisión y mixed precision",
+   "detalle": "Menos bits implican menos memoria a mover; se muestra el ejemplo de ReLU y matmul con acumulación en FP32.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1796,
+   "fin_s": 2017
+  },
+  {
+   "inicio": "33:37",
+   "tema": "Operator fusion",
+   "detalle": "Fusionar operaciones evita ir y venir a memoria global; ejemplo con sin/cos y torch.compile.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2017,
+   "fin_s": 2238
+  },
+  {
+   "inicio": "37:18",
+   "tema": "Recomputation para ahorrar memoria",
+   "detalle": "Recomputar activaciones en el backward pass cambia cómputo sobrante por menos accesos a memoria, con el ejemplo de tres sigmoids.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2238,
+   "fin_s": 2488
+  },
+  {
+   "inicio": "41:28",
+   "tema": "Memory coalescing y burst mode",
+   "detalle": "La DRAM devuelve bloques contiguos, así que acceder de forma alineada entre threads de un warp multiplica el throughput.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2488,
+   "fin_s": 2807
+  },
+  {
+   "inicio": "46:47",
+   "tema": "Tiling en multiplicación de matrices",
+   "detalle": "Cargar tiles a shared memory reduce las lecturas de memoria global por un factor T.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2807,
+   "fin_s": 3183
+  },
+  {
+   "inicio": "53:03",
+   "tema": "Discretización y alineación de tiles",
+   "detalle": "Tamaños de tile que no dividen la matriz o no alinean con burst sections desperdician SMs y accesos; hace falta padding.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3183,
+   "fin_s": 3496
+  },
+  {
+   "inicio": "58:16",
+   "tema": "Resolviendo el misterio de la curva de matmul",
+   "detalle": "Se explican las curvas por intensidad aritmética, divisibilidad de dimensiones y wave quantization con 108 SMs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3496,
+   "fin_s": 3811
+  },
+  {
+   "inicio": "1:03:31",
+   "tema": "Resumen de trucos para reducir memoria",
+   "detalle": "Coalescing, fusion, tiling, recomputation y baja precisión como bolsa de trucos centrada en la memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3811,
+   "fin_s": 3873
+  },
+  {
+   "inicio": "1:04:33",
+   "tema": "FlashAttention: tiling y online softmax",
+   "detalle": "Se aplica tiling y recomputation a attention, usando online softmax para evitar materializar la matriz n².",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3873,
+   "fin_s": 4378
+  },
+  {
+   "inicio": "1:12:58",
+   "tema": "Backward pass y cierre",
+   "detalle": "El backward recomputa por tiles y se cierra con la idea de que el movimiento de memoria es el cuello de botella.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4378,
+   "fin_s": 4461
+  }
+ ],
+ "modelo": "sonnet"
+}

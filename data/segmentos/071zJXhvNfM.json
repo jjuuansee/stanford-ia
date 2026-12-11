@@ -1,0 +1,156 @@
+{
+ "resumen": "Clase sobre el rol de la IA en la sociedad: por qué los technologists deben preocuparse por el impacto social, cómo pensar beneficios, mal uso y accidentes, y casos concretos de inequidad, alignment, copyright y apertura/transparencia de los modelos. Cierra defendiendo mirar todo el ecosistema (upstream y downstream), monitorear múltiples métricas y usar auditorías.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "dual use",
+  "beneficios, mal uso y accidentes",
+  "visión de ecosistema (upstream/downstream)",
+  "Gender Shades",
+  "distributional robust optimization",
+  "spurious correlation",
+  "reward hacking",
+  "pluralismo",
+  "scalable oversight",
+  "copyright y fair use",
+  "memorization y extraction",
+  "Foundation Models Transparency Index",
+  "open weight vs open source",
+  "marginal risk"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué hablar de IA y sociedad",
+   "detalle": "Se argumenta que la tecnología tiene un impacto enorme y que quienes la construyen toman decisiones de diseño con consecuencias, usando el ejemplo de Von Braun.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Principios éticos y dual use",
+   "detalle": "Se repasan el Belmont Report y el ACM Code of Ethics, y se plantea que la IA es una tecnología de doble uso como la química, los cohetes, lo nuclear o la encriptación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 224,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Intención vs impacto: beneficios, mal uso, accidentes",
+   "detalle": "Se presenta el esquema de cuadrantes con ejemplos de aplicaciones beneficiosas (salud, educación, robótica, clima), misuse (ciberataques, desinformación) y accidentes (sycophancy, sobredependencia, empleo).",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 506,
+   "fin_s": 995
+  },
+  {
+   "inicio": "16:35",
+   "tema": "El ecosistema de IA: upstream y downstream",
+   "detalle": "Se propone mirar más allá del modelo: datos, labor, cómputo y medio ambiente aguas arriba, y desigualdad, contenido tóxico y empleo aguas abajo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 995,
+   "fin_s": 1216
+  },
+  {
+   "inicio": "20:16",
+   "tema": "Inequidad: Gender Shades y reward models",
+   "detalle": "Se muestran disparidades de accuracy por grupo demográfico, el valor de la auditoría externa y técnicas como upweighting y distributional robust optimization, además de sesgos geográficos en un reward model.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1216,
+   "fin_s": 1501
+  },
+  {
+   "inicio": "25:01",
+   "tema": "Spurious correlations en imágenes médicas",
+   "detalle": "El caso del chest drain en radiografías ilustra cómo un modelo aprende correlaciones espurias y por qué hay que monitorear métricas por subpoblación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1501,
+   "fin_s": 1699
+  },
+  {
+   "inicio": "28:19",
+   "tema": "Alignment y reward hacking",
+   "detalle": "Se explica la dificultad de definir una reward function, con el ejemplo de Coast Runners y los problemas de pasar unit tests como recompensa en coding agents.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1699,
+   "fin_s": 1893
+  },
+  {
+   "inicio": "31:33",
+   "tema": "Pluralismo y scalable oversight",
+   "detalle": "Se discute de quién son los valores que se optimizan y cómo supervisar modelos cuyas respuestas son difíciles de verificar (descomposición, debate, process supervision).",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1893,
+   "fin_s": 2145
+  },
+  {
+   "inicio": "35:45",
+   "tema": "Copyright: fundamentos de propiedad intelectual",
+   "detalle": "Se explica por qué existe el copyright, qué cubre (expresión, no ideas), su umbral bajo, el registro, la expiración y el dominio público.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2145,
+   "fin_s": 2428
+  },
+  {
+   "inicio": "40:28",
+   "tema": "Licencias y fair use",
+   "detalle": "Se cubren licencias, Creative Commons, acuerdos de datos de las empresas y los cuatro criterios de fair use con ejemplos como Google Books.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2428,
+   "fin_s": 2746
+  },
+  {
+   "inicio": "45:46",
+   "tema": "Copyright aplicado a modelos de IA",
+   "detalle": "Se analiza si entrenar es transformativo, el efecto en el mercado de creadores y las restricciones de los terms of service.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2746,
+   "fin_s": 2909
+  },
+  {
+   "inicio": "48:29",
+   "tema": "Memorization y extraction de libros",
+   "detalle": "Se muestra cómo Llama 3.1 70B memoriza y puede regenerar casi verbatim Harry Potter, aunque otros libros no se extraen, complicando el argumento legal.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2909,
+   "fin_s": 3197
+  },
+  {
+   "inicio": "53:17",
+   "tema": "Transparencia y Foundation Models Transparency Index",
+   "detalle": "Se plantea el riesgo de centralización de poder y se presenta el índice de 100 indicadores que mide la transparencia de los desarrolladores y su efecto incentivador.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3197,
+   "fin_s": 3555
+  },
+  {
+   "inicio": "59:15",
+   "tema": "Espectro de apertura de los modelos",
+   "detalle": "Se distingue entre modelos cerrados, open weight, open source y open development, y los beneficios de la apertura en innovación, transparencia y descentralización.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3555,
+   "fin_s": 3883
+  },
+  {
+   "inicio": "1:04:43",
+   "tema": "Riesgos de modelos abiertos y marginal risk",
+   "detalle": "Se analizan los riesgos de misuse de los open weight models y la idea de medir el riesgo marginal y mirar todo el ecosistema, incluyendo barreras físicas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3883,
+   "fin_s": 4078
+  },
+  {
+   "inicio": "1:07:58",
+   "tema": "Conclusiones y cierre",
+   "detalle": "Se resumen las ideas centrales: cuidar el impacto, mirar el ecosistema, usar múltiples métricas, apostar por apertura y auditoría, y se anticipa la clase de Rishi sobre supply chains.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4078,
+   "fin_s": 4330
+  }
+ ],
+ "modelo": "sonnet"
+}

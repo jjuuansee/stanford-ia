@@ -1,0 +1,114 @@
+{
+ "resumen": "Nouamane Tazi, de Hugging Face, explica cómo escalar el entrenamiento de modelos de gran tamaño a miles de GPUs, a partir del Ultra-Scale Playbook. Recorre los paralelismos principales (data, ZeRO/FSDP, tensor, sequence, pipeline, context y expert), con sus costos de memoria y comunicación, y cómo combinarlos en una misma malla.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Data parallelism",
+  "AllReduce y overlap con backward",
+  "ZeRO 1, 2 y 3",
+  "FSDP",
+  "Tensor parallelism",
+  "Sequence parallelism",
+  "Reduce-scatter y all-gather",
+  "Pipeline parallelism y pipeline bubble",
+  "Ring attention",
+  "Context parallelism",
+  "Expert parallelism (MoE)",
+  "All-to-all y load balancing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué escalar y límites de un solo GPU",
+   "detalle": "Se presenta la charla y la motivación de entrenar modelos de billones de parámetros, y se muestra por qué un solo GPU no alcanza en memoria ni en tiempo, introduciendo el gradient accumulation.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Data parallelism y overlap con AllReduce",
+   "detalle": "Se explica DP con AllReduce para sincronizar gradientes, cómo perfilar con torch.profiler y cómo solapar la comunicación con el cómputo usando buckets durante el backward.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 355,
+   "fin_s": 607
+  },
+  {
+   "inicio": "10:07",
+   "tema": "ZeRO 1 y ZeRO 2: sharding de optimizer y gradientes",
+   "detalle": "Se muestra cómo shardear los estados del optimizador y luego los gradientes, reemplazando AllReduce por reduce-scatter y all-gather, y por qué optimizadores como Muon necesitan tensores completos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 607,
+   "fin_s": 932
+  },
+  {
+   "inicio": "15:32",
+   "tema": "ZeRO 3 y FSDP: sharding de parámetros y sus límites",
+   "detalle": "Se explica el sharding de parámetros con all-gather por capa y prefetch, las diferencias entre FSDP1 y FSDP2, y cuándo conviene HSDP o no usar más ZeRO del necesario.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 932,
+   "fin_s": 1381
+  },
+  {
+   "inicio": "23:01",
+   "tema": "Tensor parallelism en matmuls y atención",
+   "detalle": "Se parten las matrices del MLP y de la atención por columnas, filas y cabezas, se explica el AllReduce necesario en forward y backward, y se discuten sus costos de comunicación y de sincronización de parámetros.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1381,
+   "fin_s": 1914
+  },
+  {
+   "inicio": "31:54",
+   "tema": "Sequence parallelism y layer norms",
+   "detalle": "Se reemplaza el AllReduce de TP por reduce-scatter y all-gather a lo largo de la secuencia, lo que reduce activaciones y evita sincronizar a mano las layer norms.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1914,
+   "fin_s": 2265
+  },
+  {
+   "inicio": "37:45",
+   "tema": "Combinar paralelismos en un mesh",
+   "detalle": "Se muestra que DP y TP son ortogonales y se arma una malla de process groups donde cada eje hace sus propias operaciones de comunicación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2265,
+   "fin_s": 2393
+  },
+  {
+   "inicio": "39:53",
+   "tema": "Pipeline parallelism y pipeline bubble",
+   "detalle": "Se comparan los schedules all-forward-all-backward, 1F1B y DualPipe para reducir el pipeline bubble, con el costo de guardar activaciones de varios micro-batches.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2393,
+   "fin_s": 2735
+  },
+  {
+   "inicio": "45:35",
+   "tema": "Context parallelism y ring attention",
+   "detalle": "Se parte la secuencia entre GPUs para entrenar con contextos largos, intercambiando K y V en anillo con una idea similar al online softmax de Flash Attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2735,
+   "fin_s": 2933
+  },
+  {
+   "inicio": "48:53",
+   "tema": "Expert parallelism, MoE y overlap con pipeline",
+   "detalle": "Se explica cómo distribuir expertos con all-to-all para dispatch y combine, los cuellos de botella de sincronización CPU-GPU y cómo solapar esas comunicaciones con el backward de otro batch.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2933,
+   "fin_s": 3410
+  },
+  {
+   "inicio": "56:50",
+   "tema": "Preguntas: load balancing, convergencia y data loaders",
+   "detalle": "Se responde cómo balancear tokens entre expertos con loss auxiliar o bias sin pérdida, si los paralelismos cambian las scaling laws, cómo reducir el idle time con workers y cómo elegir la estrategia según el hardware.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3410,
+   "fin_s": 3708
+  }
+ ],
+ "modelo": "haiku"
+}

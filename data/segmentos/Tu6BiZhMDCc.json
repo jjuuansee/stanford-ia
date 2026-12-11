@@ -1,0 +1,69 @@
+{
+ "resumen": "La clase muestra cómo modelar problemas reales como Constraint Satisfaction Problems (CSPs) mediante variables, dominios y factores. Lo ilustra con un acertijo de LSAT, el seguimiento de un objeto con sensores ruidosos, la planificación de eventos en franjas horarias y la verificación de programas. Cierra con pautas para diseñar CSPs eficientes y con la diferencia entre la igualdad matemática y la asignación.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Constraint Satisfaction Problem (CSP)",
+  "Factor graph",
+  "Variables y dominios",
+  "Factores y scope",
+  "Restricciones duras (veto con peso 0)",
+  "Observation factor y transition factor",
+  "Modelado de scheduling",
+  "Verificación de programas por contraejemplo",
+  "Igualdad matemática vs. asignación",
+  "Diseño y eficiencia de CSPs"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: modelar problemas reales como CSP",
+   "detalle": "Se presenta la idea de traducir problemas del mundo real a CSPs, empezando por el ejemplo de LSAT.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Acertijo LSAT de asignación de esculturas a salas",
+   "detalle": "Se definen variables, dominios y factores para las condiciones de las esculturas y la sala 2, y se resuelve el CSP con una asignación válida.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 36,
+   "fin_s": 329
+  },
+  {
+   "inicio": "05:29",
+   "tema": "Seguimiento de objetos con sensores ruidosos",
+   "detalle": "Se modela la trayectoria de un objeto como factor graph con factores de observación ruidosos y factores de transición que impiden saltos, y se halla la trayectoria de mayor peso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 329,
+   "fin_s": 680
+  },
+  {
+   "inicio": "11:20",
+   "tema": "Planificación de eventos en franjas horarias",
+   "detalle": "Se presentan dos formulaciones del mismo problema de scheduling, una desde los eventos y otra desde las franjas, con sus restricciones correspondientes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 680,
+   "fin_s": 1036
+  },
+  {
+   "inicio": "17:16",
+   "tema": "Verificación de programas con CSPs",
+   "detalle": "Se prueba que el programa foo siempre devuelve c mayor o igual a 0 buscando un contraejemplo, y se explica por qué la igualdad en el CSP es bidireccional y no una asignación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1036,
+   "fin_s": 1357
+  },
+  {
+   "inicio": "22:37",
+   "tema": "Pautas para diseñar CSPs y cierre",
+   "detalle": "Se resumen los pasos para modelar un CSP (variables, dominios, deseos en factores), las recomendaciones de eficiencia y la idea de que cada factor debe verificar una solución y no calcularla.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1357,
+   "fin_s": 1495
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

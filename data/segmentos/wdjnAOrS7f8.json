@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de optimización en deep learning que usa el noisy quadratic model (NQM) para entender cómo interactúan batch size, momentum y preconditioning, mostrando que sus beneficios aparecen recién con batches grandes. Luego explica por qué crece la norma de los pesos con layer norms, cómo el weight decay controla el effective learning rate, y presenta hyperball como optimizador que proyecta los pesos a una esfera.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "noisy quadratic model",
+  "batch size crítico",
+  "momentum (overdamped/underdamped)",
+  "preconditioning",
+  "steady-state loss",
+  "AdamW y weight decay desacoplado",
+  "scale invariance con layer norm",
+  "effective learning rate",
+  "crecimiento de la norma de los pesos",
+  "hyperball",
+  "hyperparameter transfer",
+  "learning rate schedule"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué importa la optimización",
+   "detalle": "Se presenta la optimización como pieza central del ML, los avances de SGD a Adam y Muon, y por qué el deep learning ignora gran parte de la teoría convexa clásica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Componentes: learning rate, batch, preconditioner, momentum",
+   "detalle": "Repaso del SGD básico y de las variaciones clave (learning rate, batch size, preconditioning, momentum con regímenes sub y sobreamortiguados) y cómo se estructura la clase.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 194,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Preguntas de la clase y AdamW",
+   "detalle": "Se plantean las preguntas a estudiar (batch, learning rate y normas) y se recuerda la definición de AdamW con momentum, preconditioning y decoupled weight decay.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 601,
+   "fin_s": 819
+  },
+  {
+   "inicio": "13:39",
+   "tema": "Optimizadores de deep learning vs. optimización clásica",
+   "detalle": "Se explican las diferencias de prioridades: soluciones aproximadas, coevolución de arquitectura y optimizador, y el bug de convergencia de Adam que en la práctica no importa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 819,
+   "fin_s": 1159
+  },
+  {
+   "inicio": "19:19",
+   "tema": "Pensar en comportamiento macroscópico y plan",
+   "detalle": "Se propone razonar top-down sobre el efecto de los hiperparámetros y se anticipan las dos partes: noisy quadratic model y normas de los pesos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1159,
+   "fin_s": 1313
+  },
+  {
+   "inicio": "21:53",
+   "tema": "Definición del noisy quadratic model",
+   "detalle": "Se construye el NQM como cuadrática diagonalizada con ruido alineado a los ejes, y se muestra por qué predice el critical batch size y la relación lineal entre batch y learning rate.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1313,
+   "fin_s": 1654
+  },
+  {
+   "inicio": "27:34",
+   "tema": "Dinámica del NQM: steady state y límite de estabilidad",
+   "detalle": "Cada coordenada converge a un steady-state loss que se intercambia por velocidad de convergencia, y el learning rate máximo 2/h explica los rendimientos decrecientes del batch.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1654,
+   "fin_s": 1839
+  },
+  {
+   "inicio": "30:39",
+   "tema": "Momentum en el NQM",
+   "detalle": "Se analizan los regímenes overdamped y underdamped y se muestra que momentum ayuda solo si el learning rate de SGD está limitado, por lo que rinde con batches grandes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1839,
+   "fin_s": 2184
+  },
+  {
+   "inicio": "36:24",
+   "tema": "Preguntas sobre momentum y evidencia empírica",
+   "detalle": "Respuestas sobre estabilidad y por qué el overdamped limita la convergencia, más evidencia en language modeling, CIFAR-10 y GPT-3 de que con batch pequeño SGD casi no pierde.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2184,
+   "fin_s": 2714
+  },
+  {
+   "inicio": "45:14",
+   "tema": "Preconditioning y límites del NQM",
+   "detalle": "El mismo trade-off aparece con preconditioning: mejora la convergencia pero empeora el steady state, así que sirve con batches grandes; también se advierte dónde el modelo cuadrático deja de valer.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2714,
+   "fin_s": 3122
+  },
+  {
+   "inicio": "52:02",
+   "tema": "Preguntas: ruido, batch y learning rate schedules",
+   "detalle": "Se discute por qué agregar ruido no ayuda, de dónde viene el límite del batch size y cómo los schedules reducen el steady-state error al final del entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3122,
+   "fin_s": 3280
+  },
+  {
+   "inicio": "54:40",
+   "tema": "Crecimiento de la norma y scale invariance",
+   "detalle": "Las layer norms vuelven al loss invariante a la escala, los gradientes son tangentes a la esfera y el weight decay equilibra la norma, lo que explica el gráfico del quiz.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3280,
+   "fin_s": 3565
+  },
+  {
+   "inicio": "59:25",
+   "tema": "Norma y effective learning rate",
+   "detalle": "Una norma que crece reduce el paso efectivo (learning rate sobre norma al cuadrado), así que se pierde control sobre el learning rate real durante los schedules.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3565,
+   "fin_s": 3753
+  },
+  {
+   "inicio": "1:02:33",
+   "tema": "Preguntas sobre invarianza y AdamC",
+   "detalle": "Se aclara qué partes del transformer son invariantes a la norma y se presenta AdamC, que ajusta el weight decay con el learning rate para mantener la norma constante.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3753,
+   "fin_s": 4004
+  },
+  {
+   "inicio": "1:06:44",
+   "tema": "Weight decay como control del learning rate",
+   "detalle": "Evidencia histórica y reciente de que en entrenamiento one-pass el weight decay controla el effective learning rate y no la complejidad del modelo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4004,
+   "fin_s": 4133
+  },
+  {
+   "inicio": "1:08:53",
+   "tema": "Hyperball: proyectar los pesos a la esfera",
+   "detalle": "Se presenta hyperball, que normaliza la actualización y proyecta los pesos internos a un radio fijo, con resultados mejores en escala y mejor hyperparameter transfer.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4133,
+   "fin_s": 4602
+  },
+  {
+   "inicio": "1:16:42",
+   "tema": "Conclusiones sobre ciencia del deep learning",
+   "detalle": "Resumen: el weight decay controla el effective learning rate, teoría y empírica se complementan, y hace falta buena intuición empírica para desarrollar algoritmos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4602,
+   "fin_s": 4722
+  }
+ ],
+ "modelo": "sonnet"
+}

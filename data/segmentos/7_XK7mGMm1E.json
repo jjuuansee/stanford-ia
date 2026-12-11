@@ -1,0 +1,122 @@
+{
+ "resumen": "La clase introduce el análisis de supervivencia, donde la variable de respuesta es el tiempo hasta que ocurre un evento y muchas observaciones están censuradas porque el evento no se observó durante el estudio. Se explica por qué descartar los datos censurados sesga los resultados, qué supuesto de independencia hay que asumir y cómo la curva de Kaplan-Meier estima la probabilidad de sobrevivir usando toda la información disponible. El ejemplo central es el dataset de cáncer cerebral.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "análisis de supervivencia",
+  "datos censurados",
+  "tiempo de falla (T) y tiempo de censura (C)",
+  "indicador delta",
+  "supuesto de independencia condicional",
+  "sesgo por censura",
+  "curva de supervivencia",
+  "estimador Kaplan-Meier",
+  "probabilidades condicionales en cadena",
+  "fórmula de Greenwood",
+  "log-rank test",
+  "modelo de riesgos proporcionales de Cox",
+  "churn"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Análisis de supervivencia y su relación con regresión",
+   "detalle": "Se presenta el análisis de supervivencia como un problema de regresión donde la respuesta es un tiempo hasta un evento y aparece el problema de la censura.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Por qué conservar los datos censurados",
+   "detalle": "Se explica que hasta 70-80% de los pacientes pueden estar censurados y que esa información parcial sigue siendo valiosa para el modelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 62,
+   "fin_s": 124
+  },
+  {
+   "inicio": "02:04",
+   "tema": "Figuras históricas y el paquete survival en R",
+   "detalle": "Se repasan los aportes de Kaplan, Meier, Mantel, Haenszel, Cox y Therneau, destacando la importancia del software que implementa estos métodos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 124,
+   "fin_s": 155
+  },
+  {
+   "inicio": "02:35",
+   "tema": "Aplicaciones fuera de medicina: el caso churn",
+   "detalle": "Se ejemplifica con la predicción de cancelaciones de clientes, donde los clientes que no cancelaron durante el estudio quedan censurados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 155,
+   "fin_s": 216
+  },
+  {
+   "inicio": "03:36",
+   "tema": "Notación: tiempos de falla, censura e indicador delta",
+   "detalle": "Se definen T y C para cada individuo, se observa el mínimo entre ambos como y, y se usa delta para indicar si el evento fue observado, con un ejemplo de cuatro pacientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 216,
+   "fin_s": 344
+  },
+  {
+   "inicio": "05:44",
+   "tema": "Sesgo de censura y supuesto de independencia",
+   "detalle": "Se muestra cómo ignorar las razones de abandono sesga la supervivencia estimada, y se explica el supuesto de independencia condicional entre T y C que hay que verificar con los investigadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 344,
+   "fin_s": 467
+  },
+  {
+   "inicio": "07:47",
+   "tema": "La curva de supervivencia como función del tiempo",
+   "detalle": "Se define la curva de supervivencia como la probabilidad de que el tiempo real de supervivencia sea mayor que un t fijo, y se ilustra con el ejemplo de churn.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 467,
+   "fin_s": 532
+  },
+  {
+   "inicio": "08:52",
+   "tema": "Dataset de cáncer cerebral y estimación ingenua",
+   "detalle": "Se presenta el dataset brain cancer con sus predictores y se muestra que la proporción simple de sobrevivientes a 20 meses (55%) subestima la probabilidad al tratar a los censurados como muertes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 532,
+   "fin_s": 594
+  },
+  {
+   "inicio": "09:54",
+   "tema": "Kaplan-Meier: idea central y origen del método",
+   "detalle": "Se introduce el estimador Kaplan-Meier como forma insesgada de tratar la censura, y se cuenta la historia de los dos artículos independientes que Tukey hizo publicar juntos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 594,
+   "fin_s": 658
+  },
+  {
+   "inicio": "10:58",
+   "tema": "Cálculo del estimador Kaplan-Meier paso a paso",
+   "detalle": "Con cinco pacientes se muestra cómo se calcula la probabilidad condicional de sobrevivir en cada tiempo de falla y cómo se multiplican esas probabilidades.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 658,
+   "fin_s": 752
+  },
+  {
+   "inicio": "12:32",
+   "tema": "Uso de observaciones censuradas en el denominador",
+   "detalle": "Se explica que los censurados aportan información mientras están en el estudio, lo que hace al método eficiente y justifica su simplicidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 752,
+   "fin_s": 814
+  },
+  {
+   "inicio": "13:34",
+   "tema": "Curva Kaplan-Meier aplicada al brain cancer",
+   "detalle": "Se muestra la curva resultante con errores estándar (fórmula de Greenwood) y se concluye que la probabilidad estimada a 20 meses es 71%, más realista que el 55% anterior.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 814,
+   "fin_s": 851
+  }
+ ],
+ "modelo": "haiku"
+}

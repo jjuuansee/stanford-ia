@@ -1,0 +1,163 @@
+{
+ "resumen": "Neil Daswani entrevista a Heather Adkins, de Google, sobre la intersección entre IA y ciberseguridad. Repasan cómo el machine learning ya se usa desde hace años en filtros de spam, detección de malware y análisis de apps, y cómo los LLMs y los agentes pueden cambiar el equilibrio entre atacantes y defensores. También discuten riesgos de largo plazo, marcos de seguridad como SAIF, protocolos para agentes, la presencia de mujeres en el campo y consejos sobre qué habilidades desarrollar.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Prompting, razonamiento y agentes",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Defender's dilemma",
+  "Machine learning en filtros de spam de Gmail",
+  "Clasificación de apps maliciosas",
+  "Escasez de datos de entrenamiento para detección",
+  "Análisis de malware con LLMs (VirusTotal y Gemini)",
+  "Agentic AI en defensa",
+  "Indecidibilidad y límites de la detección de malware",
+  "Backdoors en compiladores",
+  "Buffer overflow y revisión de código con LLMs",
+  "Prompt injection",
+  "Framework SAIF de Google",
+  "MCP y A2A para interoperabilidad de agentes",
+  "Enclaves confidenciales",
+  "Cognitive scaffolding y habilidades STEM"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de Heather Adkins y su trayectoria",
+   "detalle": "Neil Daswani presenta a Heather Adkins y ella cuenta cómo llegó a la seguridad informática a partir de un hackeo durante una pasantía.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Brechas, configuraciones y tipos de ataque",
+   "detalle": "Se habla de cómo las configuraciones incorrectas y las brechas no detectadas agravan incidentes, y de los distintos vectores de ataque como malware, account takeovers y fallas de software.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 128,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Machine learning en Gmail y análisis de apps",
+   "detalle": "Adkins explica cómo los clasificadores de Gmail filtran el 99,9% del fraude, phishing y malware, y cómo se analizan millones de apps de Android y Chrome.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 314,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Detección de malware y escasez de datos",
+   "detalle": "Se discute por qué es difícil entrenar modelos supervisados y no supervisados para malware, dado que hay pocos incidentes reales para usar como datos de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 503,
+   "fin_s": 690
+  },
+  {
+   "inicio": "11:30",
+   "tema": "LLMs para analizar malware en VirusTotal",
+   "detalle": "Gemini puede interpretar binarios y scripts en segundos, reduciendo análisis que antes tomaban días o semanas a un trabajo casi inmediato.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 690,
+   "fin_s": 787
+  },
+  {
+   "inicio": "13:07",
+   "tema": "El dilema del defensor y la defensa con agentes",
+   "detalle": "Se explica cómo la IA podría invertir el dilema del defensor, reduciendo el dwell time y permitiendo detectar y contener ataques a velocidad de máquina.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 787,
+   "fin_s": 1130
+  },
+  {
+   "inicio": "18:50",
+   "tema": "Amenazas de largo plazo y límites computacionales",
+   "detalle": "Se repasan las motivaciones de los atacantes, la automatización ofensiva, la indecidibilidad del problema de detectar malware y el caso de los backdoors en compiladores.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1130,
+   "fin_s": 1417
+  },
+  {
+   "inicio": "23:37",
+   "tema": "LLMs para razonar sobre código y backdoors",
+   "detalle": "Se propone usar LLMs para detectar buffer overflows y backdoors antes de que el código llegue a producción, comparando versiones para encontrar diferencias sospechosas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1417,
+   "fin_s": 1606
+  },
+  {
+   "inicio": "26:46",
+   "tema": "Habilidades de IA y fundamentos STEM para la carrera",
+   "detalle": "Adkins recomienda curiosidad, experimentar con la IA en el propio trabajo y no descuidar los fundamentos STEM, citando el concepto de cognitive scaffolding.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1606,
+   "fin_s": 1794
+  },
+  {
+   "inicio": "29:54",
+   "tema": "Foros de seguridad y gestión de riesgos de IA",
+   "detalle": "Se mencionan el Frontier Model Forum y la Coalition for Secure AI como espacios para definir marcos de testeo y playbooks de uso seguro.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1794,
+   "fin_s": 1983
+  },
+  {
+   "inicio": "33:03",
+   "tema": "Marco SAIF, integridad del modelo y prompt injection",
+   "detalle": "Se presenta el framework SAIF de Google, que cubre la protección de datos de entrenamiento, la cadena de suministro del modelo y ataques como prompt injection.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1983,
+   "fin_s": 2233
+  },
+  {
+   "inicio": "37:13",
+   "tema": "Seguridad de agentes, autorización y protocolos MCP y A2A",
+   "detalle": "Se analizan los riesgos de credenciales y de mover datos entre agentes, y cómo protocolos como MCP y A2A buscan estandarizar la interoperabilidad y la autorización.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2233,
+   "fin_s": 2511
+  },
+  {
+   "inicio": "41:51",
+   "tema": "Enclaves confidenciales y modernización de COBOL",
+   "detalle": "Se habla de procesar datos sensibles en enclaves seguros y de usar LLMs para migrar código legado de COBOL a lenguajes modernos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2511,
+   "fin_s": 2702
+  },
+  {
+   "inicio": "45:02",
+   "tema": "Participación de mujeres en ciberseguridad",
+   "detalle": "Adkins analiza la baja proporción de mujeres en el campo (22%), habla del problema de pipeline y retención, y da consejos para quienes quieren entrar y quedarse.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2702,
+   "fin_s": 2891
+  },
+  {
+   "inicio": "48:11",
+   "tema": "Historia, edad oscura y el valor de la educación",
+   "detalle": "Se comparan la Edad Media y la era actual, se reflexiona sobre el método científico y se advierte sobre el riesgo de depender de las máquinas, con la educación como antídoto.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2891,
+   "fin_s": 3326
+  },
+  {
+   "inicio": "55:26",
+   "tema": "Modelos especializados más allá de los LLMs",
+   "detalle": "Se contrastan modelos muy específicos como AlphaGo y AlphaFold con los modelos supervisados y no supervisados usados en seguridad, limitados por la falta de datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3326,
+   "fin_s": 3572
+  },
+  {
+   "inicio": "59:32",
+   "tema": "Habilidades para estudiantes: aprendizaje, colaboración y verificación",
+   "detalle": "Se destaca la importancia del aprendizaje continuo, la colaboración en equipo y saber verificar el código generado por IA (trust but verify), cerrando la entrevista con agradecimientos.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3572,
+   "fin_s": 3902
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

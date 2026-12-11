@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase cubre la formulación probabilística del meta-learning y cómo evaluarlo con few-shot learning sobre Omniglot. Luego compara dos familias de algoritmos: los métodos black-box, que usan una red para producir los parámetros de adaptación, y los basados en optimización, como MAML, que adaptan con gradient descent y derivan el meta-gradiente con Hessian-vector products.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Meta-learning",
+  "Few-shot learning",
+  "N-way K-shot",
+  "Omniglot",
+  "Enfoque black-box",
+  "Vector de contexto h",
+  "MAML",
+  "Fine-tuning",
+  "Inicialización como prior",
+  "Meta-gradiente",
+  "Hessian-vector product",
+  "Inducción de gradient descent"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Logística del curso y recordatorios",
+   "detalle": "Se anuncian la fecha de entrega del Homework 1, las presentaciones de papers de esa semana y el plan de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Recap de la formulación probabilística del meta-learning",
+   "detalle": "Se repasa la idea de aprender meta-parámetros que resumen los datos de meta-entrenamiento para resolver tareas nuevas con pocos datos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 67,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Omniglot y evaluación de few-shot learning",
+   "detalle": "Se presenta el dataset Omniglot, se explica el formato 5-way 1-shot y cómo armar train y test sets por tarea.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 224,
+   "fin_s": 550
+  },
+  {
+   "inicio": "09:10",
+   "tema": "Multitarea vs. meta-learning y formulación mecanística",
+   "detalle": "Se distingue el objetivo de multitask learning del de meta-learning y se define la función f que toma un dataset de entrenamiento y un input de test.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 550,
+   "fin_s": 883
+  },
+  {
+   "inicio": "14:43",
+   "tema": "Receta general de algoritmos de meta-learning",
+   "detalle": "Se propone una receta en dos pasos: elegir la forma de la función que infiere parámetros por tarea y optimizar los meta-parámetros con optimizadores estándar.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 883,
+   "fin_s": 981
+  },
+  {
+   "inicio": "16:21",
+   "tema": "Objetivo y algoritmo de los métodos black-box",
+   "detalle": "Una red con parámetros theta produce los parámetros phi por tarea a partir del train set, y se entrena con maximum likelihood sobre los test sets del meta-train.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 981,
+   "fin_s": 1662
+  },
+  {
+   "inicio": "27:42",
+   "tema": "Vector de contexto h y relación con LSTMs",
+   "detalle": "Se explica cómo, en lugar de producir todos los parámetros, la red genera un vector h de estadísticas suficientes que se usa para predecir, con vínculo al estado oculto de un LSTM.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1662,
+   "fin_s": 1957
+  },
+  {
+   "inicio": "32:37",
+   "tema": "Arquitecturas para black-box: LSTM, NTM, atención y convoluciones",
+   "detalle": "Se repasan opciones como LSTMs, Neural Turing Machines, redes invariantes a permutaciones con agregación y SNAIL, con resultados en Omniglot y miniImageNet.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1957,
+   "fin_s": 2118
+  },
+  {
+   "inicio": "35:18",
+   "tema": "Estado de Omniglot y conexiones con neurociencia",
+   "detalle": "Se comenta que el benchmark está casi saturado, que el split original es más exigente y que hay ideas inspiradas en neurociencia como slow y fast weights.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2118,
+   "fin_s": 2343
+  },
+  {
+   "inicio": "39:03",
+   "tema": "Pros y contras del enfoque black-box",
+   "detalle": "Se destaca su alta expresividad y facilidad de combinar con otros problemas, pero se señala que necesitan muchos datos de meta-entrenamiento para aprender a aprender desde cero.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2343,
+   "fin_s": 2511
+  },
+  {
+   "inicio": "41:51",
+   "tema": "Inicialización como prior y fine-tuning",
+   "detalle": "Se motiva el enfoque basado en optimización con pre-entrenamiento y fine-tuning, prácticas comunes como learning rates bajos o congelar capas, y el problema de no pasar información de la tarea.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2511,
+   "fin_s": 3276
+  },
+  {
+   "inicio": "54:36",
+   "tema": "MAML: optimizar la inicialización para adaptarse rápido",
+   "detalle": "Se define el objetivo de MAML de optimizar parámetros iniciales para que pocos pasos de fine-tuning den buen desempeño en los test sets de cada tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3276,
+   "fin_s": 3690
+  },
+  {
+   "inicio": "1:01:30",
+   "tema": "Derivación del meta-gradiente y Hessian-vector products",
+   "detalle": "En la pizarra se deriva el meta-gradiente con la regla de la cadena, se ve que aparecen Hessianos y que con varios pasos internos no hacen falta derivadas de orden superior.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3690,
+   "fin_s": 4381
+  },
+  {
+   "inicio": "1:13:01",
+   "tema": "Comparación MAML vs. black-box y robustez fuera de distribución",
+   "detalle": "Se muestra que MAML como grafo de cómputo mezcla componentes de ambos enfoques y que extrapola mejor cuando las tareas de test se alejan de las de meta-entrenamiento.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4381,
+   "fin_s": 4636
+  },
+  {
+   "inicio": "1:17:16",
+   "tema": "Expresividad de MAML y su inductive bias",
+   "detalle": "Se argumenta que, con una función f suficientemente profunda, MAML puede representar cualquier función que pueda representar un método black-box, bajo supuestos suaves.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4636,
+   "fin_s": 4769
+  },
+  {
+   "inicio": "1:19:29",
+   "tema": "Cierre y plan para la próxima clase",
+   "detalle": "Se anuncian las presentaciones de aplicaciones de meta-learning del miércoles y los temas del lunes: más optimización basada en meta-learning y métodos no paramétricos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4769,
+   "fin_s": 4811
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

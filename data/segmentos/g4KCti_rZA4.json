@@ -1,0 +1,161 @@
+{
+ "resumen": "Bill MacCartney presenta los dos recursos de datos necesarios para la extracción de relaciones con distant supervision: un corpus de oraciones con menciones de entidades anotadas y una base de conocimiento (KB) derivada de Freebase. Luego explora ambos recursos en Python, con estadísticas, ejemplos y limitaciones. Cierra mostrando que la KB está incompleta, lo que justifica extraer nuevas relaciones desde texto.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Distant supervision",
+  "Corpus de relation extraction",
+  "Entity mention",
+  "Entity ID / entity resolution",
+  "Wikilinks corpus",
+  "Knowledge base (KB)",
+  "Triples relacionales",
+  "Freebase",
+  "Clase Example (namedtuple)",
+  "Inversos de relaciones simétricas y asimétricas",
+  "Incompletitud de la KB",
+  "Reglas de inferencia sobre relaciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Dos recursos de datos: corpus y KB",
+   "detalle": "Se introduce la necesidad de un corpus de oraciones con dos o más entidades y de una KB para hacer extracción de relaciones con distant supervision.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Entity mentions y entity resolution",
+   "detalle": "Se explica que el corpus debe anotar las menciones con IDs únicos, como Wikipedia, que coinciden con los de la KB.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 35,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Corpus Wikilinks adaptado y su subconjunto",
+   "detalle": "Se describe el origen del corpus Wikilinks (Google y UMass, 2013), con 40 millones de menciones, y el subconjunto usado en el curso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 97,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Carga del corpus y clase Example",
+   "detalle": "Se cargan más de 330.000 ejemplos y se muestra la estructura de la namedtuple Example con sus 12 campos, incluidos los fragmentos de texto y los POS tags.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 128,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Estadísticas de entidades en el corpus",
+   "detalle": "Se cuentan más de 95.000 entidades únicas y se observa que las más frecuentes son ubicaciones geográficas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 255,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Búsqueda de ejemplos por par de entidades",
+   "detalle": "Se recuperan ejemplos con Elon Musk y Tesla Motors, y se aclara que hay que revisar ambos órdenes de las menciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 287,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Limitaciones del corpus: casi duplicados y sin relaciones",
+   "detalle": "Se señalan ejemplos casi duplicados por el muestreo de documentos y que el corpus no tiene anotación de relaciones, por lo que no sirve para aprendizaje totalmente supervisado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 349,
+   "fin_s": 410
+  },
+  {
+   "inicio": "06:50",
+   "tema": "Freebase como fuente de la KB",
+   "detalle": "Se cuenta la historia de Freebase, creada por Metaweb, adquirida por Google en 2010 y cerrada en 2016, y se presenta la KB derivada de ella.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 410,
+   "fin_s": 473
+  },
+  {
+   "inicio": "07:53",
+   "tema": "Formato de triples relacionales en la KB",
+   "detalle": "Se define la KB como triples (relación, sujeto, objeto) con ejemplos como place_of_birth, has_spouse y author.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 473,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Clase KB y conteo de triples",
+   "detalle": "Se presenta la clase KB con sus índices y se cuenta unos 45.000 triples, bastante menos que el corpus.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 503,
+   "fin_s": 565
+  },
+  {
+   "inicio": "09:25",
+   "tema": "Relaciones de la KB y sus tamaños",
+   "detalle": "Se listan las 16 relaciones de la KB con su cantidad de triples, con contains como la más grande y varias con menos de 1.000.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 565,
+   "fin_s": 629
+  },
+  {
+   "inicio": "10:29",
+   "tema": "Ejemplos por relación y consulta por entidades",
+   "detalle": "Se muestra un ejemplo de cada relación y se usa get_triples_for_entities para ver los triples de France y Germany.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 629,
+   "fin_s": 662
+  },
+  {
+   "inicio": "11:02",
+   "tema": "Relaciones simétricas y asimétricas en la KB",
+   "detalle": "Se compara adjoins, que es simétrica, con founders y worked_at, que son asimétricas, y se advierte que los inversos pueden faltar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 662,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Varias relaciones entre el mismo par de entidades",
+   "detalle": "Se muestra que Cleopatra y Ptolemy XIII tienen a la vez las relaciones has_sibling y has_spouse.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 725,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Distribución de entidades en la KB",
+   "detalle": "Se cuentan unas 40.000 entidades en la KB, menos de la mitad que en el corpus, y las más comunes son también geográficas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 760,
+   "fin_s": 824
+  },
+  {
+   "inicio": "13:44",
+   "tema": "Incompletitud de la KB y motivación de la extracción",
+   "detalle": "Se muestra que falta el triple worked_at Elon Musk SpaceX, lo que motiva extraer nuevas relaciones desde texto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 824,
+   "fin_s": 891
+  },
+  {
+   "inicio": "14:51",
+   "tema": "Reglas de inferencia y sus límites",
+   "detalle": "Se discute que una regla como founders implica worked_at podría completar algunos triples, pero no cubre la mayoría de los faltantes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 891,
+   "fin_s": 917
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

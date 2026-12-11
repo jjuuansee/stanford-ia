@@ -1,0 +1,177 @@
+{
+ "resumen": "La clase continúa con la regularización implícita de la inicialización: muestra con gradient flow y un modelo cuadráticamente parametrizado cómo la escala de la inicialización determina la solución que encuentra el optimizador, pasando de minimizar la norma L1 a minimizar la norma L2 y conectando con el régimen NTK. Después pasa a clasificación con datos separables, donde el descenso por gradiente converge a la solución de margen máximo, y explica la intuición con la pérdida logística y la aproximación log-sum-exp.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Regularización implícita",
+  "Gradient flow (learning rate infinitesimal)",
+  "Modelo cuadráticamente parametrizado",
+  "Escala de inicialización alpha",
+  "Interpolación entre norma L1 y L2",
+  "Régimen NTK",
+  "Condiciones KKT",
+  "Invariantes del optimizador",
+  "Datos linealmente separables",
+  "Solución de margen máximo",
+  "Pérdida logística y exponencial",
+  "Log-sum-exp como aproximación del máximo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Plan de la clase y contexto previo",
+   "detalle": "Se presenta el temario: seguir con la regularización implícita de la inicialización y luego pasar a clasificación con margen máximo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Gradient flow como límite de learning rate infinitesimal",
+   "detalle": "Se define gradient flow como gradient descent con paso infinitesimal, que elimina los efectos de segundo orden y simplifica el análisis.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 134,
+   "fin_s": 361
+  },
+  {
+   "inicio": "06:01",
+   "tema": "Modelo cuadráticamente parametrizado y su inicialización",
+   "detalle": "Se introduce un modelo lineal con parámetros w+ y w- elevados al cuadrado, que puede representar cualquier combinación lineal y arranca con función cero.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 361,
+   "fin_s": 593
+  },
+  {
+   "inicio": "09:53",
+   "tema": "Teorema de la solución de mínima complejidad",
+   "detalle": "Se enuncia que gradient flow converge a la solución factible de mínima complejidad Q_alpha, donde Q_alpha depende de la escala alpha de la inicialización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 593,
+   "fin_s": 1285
+  },
+  {
+   "inicio": "21:25",
+   "tema": "Interpolación entre regularización L1 y L2",
+   "detalle": "Se analiza que con alpha chico se obtiene mínima norma L1 y con alpha grande mínima norma L2, con una transición intermedia que depende de la escala de inicialización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1285,
+   "fin_s": 1485
+  },
+  {
+   "inicio": "24:45",
+   "tema": "Por qué alpha grande lleva al régimen NTK",
+   "detalle": "Se muestra que sigma y beta crecen linealmente con alpha, así que su cociente tiende a cero y el problema cae en el régimen NTK, con solución de mínima norma L2 y preguntas sobre learning rate y kernels.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1485,
+   "fin_s": 2027
+  },
+  {
+   "inicio": "33:47",
+   "tema": "Estrategia de la demostración: invariantes y KKT",
+   "detalle": "Se explica que la prueba usa un invariante del optimizador, similar al caso de regresión lineal, para caracterizar la solución y verificar las condiciones de optimalidad.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2027,
+   "fin_s": 2224
+  },
+  {
+   "inicio": "37:04",
+   "tema": "Notación matricial y derivada del modelo",
+   "detalle": "Se construye la matriz de datos extendida con x y -x y se calcula el gradiente del loss cuadrático aplicando regla de la cadena, con una corrección del factor 1/2.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2224,
+   "fin_s": 2549
+  },
+  {
+   "inicio": "42:29",
+   "tema": "Solución implícita de la EDO con exponenciales",
+   "detalle": "Se obtiene una expresión para w(t) integrando la ecuación diferencial mediante el truco del logaritmo, sin resolverla en forma cerrada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2549,
+   "fin_s": 2833
+  },
+  {
+   "inicio": "47:13",
+   "tema": "Expresión de theta(alpha) con función sinh",
+   "detalle": "Se traduce la expresión de w a theta = w+^2 - w-^2, que queda como 2 alpha^2 sinh de una integral, y se derivan las ecuaciones que caracterizan la solución.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2833,
+   "fin_s": 3198
+  },
+  {
+   "inicio": "53:18",
+   "tema": "Condiciones KKT para optimización con restricciones",
+   "detalle": "Se repasan las condiciones KKT como ausencia de mejora de primer orden bajo restricciones lineales, explicado con perturbaciones ortogonales al espacio de x (hay un corte de audio).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3198,
+   "fin_s": 3707
+  },
+  {
+   "inicio": "1:01:47",
+   "tema": "Verificación de KKT y optimalidad por convexidad",
+   "detalle": "Se muestra que theta(alpha) cumple las condiciones KKT con el gradiente de Q en el span de x, y como el problema es convexo, eso implica el óptimo global.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3707,
+   "fin_s": 3934
+  },
+  {
+   "inicio": "1:05:34",
+   "tema": "Reflexión sobre la prueba y preguntas",
+   "detalle": "Se comenta que la prueba es elegante pero algo mágica, porque las formas encajan y el problema por coordenadas se puede tratar de forma independiente.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3934,
+   "fin_s": 4032
+  },
+  {
+   "inicio": "1:07:12",
+   "tema": "Clasificación con datos separables y max margin",
+   "detalle": "Se plantea el problema de clasificación binaria separable, donde gradient descent sin regularización converge a la dirección de margen máximo, sin depender de la inicialización.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4032,
+   "fin_s": 4227
+  },
+  {
+   "inicio": "1:10:27",
+   "tema": "Múltiples minimizadores globales con pérdida logística",
+   "detalle": "Se explica que hay infinitos separadores y que escalar cualquiera de ellos lleva la pérdida logística a cero, así que hay que determinar en qué dirección converge el algoritmo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4227,
+   "fin_s": 4534
+  },
+  {
+   "inicio": "1:15:34",
+   "tema": "Margen normalizado y definición de max margin",
+   "detalle": "Se definen el margen y el margen normalizado por la norma de w, y la solución de margen máximo como el maximizador de ese margen sobre vectores unitarios.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4534,
+   "fin_s": 4710
+  },
+  {
+   "inicio": "1:18:30",
+   "tema": "Intuición: pérdida a cero y norma que tiende a infinito",
+   "detalle": "Se argumenta que la pérdida tiende a cero, que la logística se comporta como exponencial para valores grandes y que la norma de w debe crecer sin cota.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4710,
+   "fin_s": 4948
+  },
+  {
+   "inicio": "1:22:28",
+   "tema": "Aproximación log-sum-exp y conexión con max margin",
+   "detalle": "Se aproxima la pérdida por log-sum-exp, que para normas grandes se comporta como el máximo, y así minimizar la pérdida equivale a maximizar el margen mínimo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4948,
+   "fin_s": 5364
+  },
+  {
+   "inicio": "1:29:24",
+   "tema": "Cierre y adelanto de la próxima clase",
+   "detalle": "Se anuncia que en la próxima clase se hará formal la demostración del resultado de margen máximo con un argumento más limpio.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5364,
+   "fin_s": 5392
+  }
+ ],
+ "modelo": "haiku"
+}

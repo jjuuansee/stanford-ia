@@ -1,0 +1,81 @@
+{
+ "resumen": "La clase presenta el dataset MNIST de dígitos manuscritos y muestra cómo armar un modelo de red neuronal de dos capas en PyTorch, con su módulo de datos, la subclase de nn.Module y el ciclo de entrenamiento con seguimiento de accuracy. Al final compara el resultado con una regresión multinomial lineal, sin capa oculta, que obtiene alrededor de 90% de accuracy en test frente a algo más de 95% de la red.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "MNIST",
+  "nn.Module",
+  "super().__init__",
+  "Sequential",
+  "Dropout",
+  "ReLU",
+  "Softmax y función de pérdida",
+  "DataLoader y batch de 256",
+  "Epoch",
+  "Accuracy de validación y test",
+  "Regresión multinomial",
+  "Arquitectura de capas ocultas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del dataset MNIST y carga de datos",
+   "detalle": "Se introduce el dataset MNIST de dígitos manuscritos y cómo cargarlo en torch con torchvision, junto con el módulo de datos que define el batch de 256 y qué es una epoch.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Subclases de nn.Module y el método super",
+   "detalle": "Se explica por qué toda subclase de nn.Module necesita llamar a super().__init__ y qué métodos definir (init y forward) para que torch pueda ajustar el modelo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 93,
+   "fin_s": 156
+  },
+  {
+   "inicio": "02:36",
+   "tema": "Arquitectura de dos capas ocultas con dropout",
+   "detalle": "Se construye la red con capas de 784 a 256 y de 256 a 128 unidades, con dropout de 0.4, y una capa de salida de 10 dígitos, y se muestra cómo escalar a más capas con un for loop.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 156,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Forward, Sequential y salida con softmax",
+   "detalle": "Se explica que el método forward describe cómo las features se transforman en los 10 scores y que la softmax va dentro de la función de pérdida, anticipando la CNN.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 284,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Instanciación, resumen y configuración del entrenamiento",
+   "detalle": "Se instancia el modelo, se revisa su summary y se configura el trainer con classification para que los 10 outputs pasen por softmax y se comparen con la respuesta.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 315,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Curvas de accuracy y resultado de la red",
+   "detalle": "Se grafica la accuracy de entrenamiento y validación por epoch, que termina en alrededor de 95% y con test también algo por encima de 95%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 377,
+   "fin_s": 441
+  },
+  {
+   "inicio": "07:21",
+   "tema": "Regresión multinomial lineal como comparación",
+   "detalle": "Se describe un modelo sin capas ocultas ni ReLU ni dropout, que solo usa una función lineal para los 10 scores, y se reporta alrededor de 90% de accuracy en test.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 441,
+   "fin_s": 469
+  }
+ ],
+ "modelo": "haiku"
+}

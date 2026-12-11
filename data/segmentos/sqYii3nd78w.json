@@ -1,0 +1,146 @@
+{
+ "resumen": "La clase es la primera de la segunda parte del curso sobre exploración y aprendizaje eficiente en datos. Empieza con un repaso de importance sampling y PPO, y después presenta los multi-armed bandits, el concepto de regret y por qué epsilon-greedy tiene regret lineal. Cierra con optimismo ante la incertidumbre y el algoritmo UCB1, que logra regret sublineal, con su prueba a partir de la desigualdad de Hoeffding.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "multi-armed bandits",
+  "regret",
+  "regret lineal vs sublineal",
+  "epsilon-greedy",
+  "optimismo ante la incertidumbre",
+  "UCB1",
+  "desigualdad de Hoeffding",
+  "cota de unión (union bound)",
+  "cota inferior de Lai y Robbins",
+  "importance sampling",
+  "eficiencia de muestras",
+  "gap entre acciones"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de importance sampling y PPO",
+   "detalle": "Se revisan preguntas de la clase anterior sobre importance sampling, el supuesto de Markov y la cota de error que usa PPO.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Aprender de datos y exploración estratégica",
+   "detalle": "Se explica que hasta ahora no se pensó cómo se recolectan los datos y que ahora la recolección estratégica es central en online RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 289,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Simuladores frente a datos del mundo real",
+   "detalle": "Se compara la eficiencia computacional de los simuladores con la escasez de datos reales en salud, educación y marketing.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Criterios para evaluar algoritmos de RL",
+   "detalle": "Se proponen convergencia, optimalidad y velocidad como medidas, y se ilustra la diferencia entre rendimiento promedio y garantías por caso con el ejemplo de un AI clinician.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 542,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Bandits: definición y ejemplo del dedo roto",
+   "detalle": "Se define el bandit como un problema sin estados con brazos y recompensas estocásticas, y se modela el tratamiento de dedos rotos con tres brazos Bernoulli.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 667,
+   "fin_s": 1009
+  },
+  {
+   "inicio": "16:49",
+   "tema": "Estrategia greedy y por qué falla",
+   "detalle": "Se muestra que elegir siempre la acción con mayor estimación puede fijarse en una acción subóptima para siempre, por lo que hace falta explorar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1009,
+   "fin_s": 1170
+  },
+  {
+   "inicio": "19:30",
+   "tema": "Definición de regret y gap entre acciones",
+   "detalle": "Se define el regret como la pérdida de oportunidad frente a la acción óptima, se calcula con los conteos Nt(a) y los gaps, y se la compara con maximizar la recompensa total.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1170,
+   "fin_s": 1430
+  },
+  {
+   "inicio": "23:50",
+   "tema": "Regret lineal, sublineal y epsilon-greedy",
+   "detalle": "Se muestra con ejemplos que decidir mal para siempre da regret lineal, que epsilon-greedy con epsilon fijo también es lineal y que se busca regret sublineal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1430,
+   "fin_s": 1988
+  },
+  {
+   "inicio": "33:08",
+   "tema": "Cotas de regret y cota inferior de Lai y Robbins",
+   "detalle": "Se distinguen cotas independientes del problema y dependientes del gap, y se presenta la cota inferior logarítmica de Lai y Robbins como motivo de esperanza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1988,
+   "fin_s": 2205
+  },
+  {
+   "inicio": "36:45",
+   "tema": "Optimismo ante la incertidumbre como principio",
+   "detalle": "Se argumenta que elegir acciones optimistas es óptimo porque una recompensa alta mejora el objetivo y una baja mejora la estimación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2205,
+   "fin_s": 2393
+  },
+  {
+   "inicio": "39:53",
+   "tema": "Desigualdad de Hoeffding e intervalos de confianza",
+   "detalle": "Se usa la desigualdad de Hoeffding para acotar cuánto puede alejarse la media empírica de la real y construir una cota superior de confianza con probabilidad 1 - delta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2393,
+   "fin_s": 2679
+  },
+  {
+   "inicio": "44:39",
+   "tema": "Algoritmo UCB1 y elección de delta",
+   "detalle": "Se define UCB1 como elegir el brazo con mayor cota superior, con un ejemplo numérico, y se explica que delta debe repartirse con cota de unión sobre arms y tiempos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2679,
+   "fin_s": 3101
+  },
+  {
+   "inicio": "51:41",
+   "tema": "Prueba de regret sublineal de UCB",
+   "detalle": "Se bosqueja la prueba de que un brazo subóptimo se elige aproximadamente O(log T) veces, usando Hoeffding y la condición de que la cota superior del brazo malo supere la del óptimo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3101,
+   "fin_s": 3950
+  },
+  {
+   "inicio": "65:50",
+   "tema": "Ejercicio: por qué ser pesimista falla",
+   "detalle": "Se propone un ejercicio en el que elegir por cota inferior puede producir regret lineal, porque el brazo bueno nunca se vuelve a probar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3950,
+   "fin_s": 4348
+  },
+  {
+   "inicio": "72:28",
+   "tema": "Corrección de constantes y cierre de la clase",
+   "detalle": "Se corrige el álgebra de la prueba, se resume que UCB es el primer algoritmo con regret sublineal probado y se anuncia la próxima clase sobre bandits bayesianos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4348,
+   "fin_s": 4494
+  }
+ ],
+ "modelo": "haiku"
+}

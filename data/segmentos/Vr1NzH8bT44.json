@@ -1,0 +1,196 @@
+{
+ "resumen": "Clase 2 de CS329Z sobre cómo funcionan los LLMs desde la perspectiva de quien construye agentes: qué es un language model, la arquitectura transformer (attention, multi-head, linear attention), el entrenamiento (pre-training, mid-training, post-training con RLHF y RLVR) y la inferencia (prefill/decode, KV cache, test-time scaling). Cierra con el uso de LLMs en agentes: structured output, tool calling, context engineering, context rot, compaction y recursive language models.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Language model como probabilidad de secuencias",
+  "Temperature, top-p, top-k y beam search",
+  "Causal self-attention",
+  "Multi-head attention",
+  "Linear attention vs softmax attention",
+  "Pre-training, mid-training y post-training",
+  "RLVR (rewards verificables)",
+  "Prefill vs decode y roofline model",
+  "KV cache",
+  "Speculative decoding",
+  "Test-time scaling y reasoning models",
+  "Constrained decoding y structured output",
+  "Context engineering y context rot",
+  "Recursive language models"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y el stack de LLMs",
+   "detalle": "Se presenta la clase, las tres capas del stack (ingeniería, adaptación, aplicaciones), cómo se ubica este curso frente a CS336 y CS224N, y los objetivos y el temario del día.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "Qué es un language model",
+   "detalle": "Se define un LM como la probabilidad de una secuencia de tokens factorizada token a token, y se discute si es generativo o discriminativo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 226,
+   "fin_s": 454
+  },
+  {
+   "inicio": "07:34",
+   "tema": "Sampling: greedy, top-p, top-k, temperature, beam search",
+   "detalle": "Se explica cómo se samplea el siguiente token, cómo la temperature reescala los logits y los trade-offs de cada estrategia de decodificación según la tarea.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 454,
+   "fin_s": 705
+  },
+  {
+   "inicio": "11:45",
+   "tema": "Preguntas sobre sampling y tokenización",
+   "detalle": "Se responden dudas sobre temperature, tamaño del vocabulario, selección de beams, uso de temperature en RL y en reasoning models.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 705,
+   "fin_s": 959
+  },
+  {
+   "inicio": "15:59",
+   "tema": "Arquitecturas: de N-gramas a Transformers",
+   "detalle": "Breve historia de arquitecturas de LM y presentación del transformer decoder-only: embeddings, positional embeddings y layer norm.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 959,
+   "fin_s": 1152
+  },
+  {
+   "inicio": "19:12",
+   "tema": "Self-attention paso a paso",
+   "detalle": "Se detalla el cálculo de queries, keys y values, la máscara causal, el softmax, la proyección y la conexión residual, con preguntas sobre la máscara y los positional embeddings.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1152,
+   "fin_s": 1600
+  },
+  {
+   "inicio": "26:40",
+   "tema": "Multi-head attention y bloque transformer",
+   "detalle": "Se extiende a multi-head attention, se agrega el feed-forward, se apilan bloques y se obtiene la predicción del siguiente token con el language modeling head.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1600,
+   "fin_s": 1725
+  },
+  {
+   "inicio": "28:45",
+   "tema": "Attention vs recurrencia y costo cuadrático",
+   "detalle": "Se compara la paralelización O(1) secuencial de los transformers con las RNNs y el costo O(n²) en la longitud del contexto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1725,
+   "fin_s": 1820
+  },
+  {
+   "inicio": "30:20",
+   "tema": "Linear attention y arquitecturas híbridas",
+   "detalle": "Se muestra cómo quitar el softmax permite un estado de memoria constante, su costo en tareas de contexto largo y los modelos híbridos como Kimi.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1820,
+   "fin_s": 2101
+  },
+  {
+   "inicio": "35:01",
+   "tema": "Por qué importa la arquitectura para agentes",
+   "detalle": "Se explica que conocer la arquitectura ayuda a elegir el modelo y diseñar el harness según las limitaciones de contexto largo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2101,
+   "fin_s": 2164
+  },
+  {
+   "inicio": "36:04",
+   "tema": "Loss function y pre-training",
+   "detalle": "Se presenta la cross-entropy loss y el pipeline de datos de pre-training: extracción, filtrado, deduplicación y ejemplos como DCLM y The Pile.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2164,
+   "fin_s": 2515
+  },
+  {
+   "inicio": "41:55",
+   "tema": "Mezcla de datos y mid-training",
+   "detalle": "Se discute cómo mezclar fuentes de datos y cómo el mid-training sesga la distribución hacia los dominios objetivo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2515,
+   "fin_s": 2642
+  },
+  {
+   "inicio": "44:02",
+   "tema": "Post-training: SFT, RLHF y RLVR",
+   "detalle": "Se cubren instruction fine-tuning, aprendizaje desde preferencias humanas y sus problemas, y el reinforcement learning con rewards verificables.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2642,
+   "fin_s": 2856
+  },
+  {
+   "inicio": "47:36",
+   "tema": "Entrenamiento específico para agentes",
+   "detalle": "Se muestran entornos sintéticos de código con bugs generados y se responden preguntas sobre long-context, RL environments, calidad de datos y mid-training.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2856,
+   "fin_s": 3175
+  },
+  {
+   "inicio": "52:55",
+   "tema": "GPUs, roofline, prefill y decode",
+   "detalle": "Se explica la jerarquía de GPU, el modelo roofline, el prefill compute-bound, el decode memory-bound y el KV cache.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3175,
+   "fin_s": 3436
+  },
+  {
+   "inicio": "57:16",
+   "tema": "Speculative decoding",
+   "detalle": "Se muestra cómo un modelo chico propone tokens que el modelo grande verifica en paralelo para acelerar el decode.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3436,
+   "fin_s": 3591
+  },
+  {
+   "inicio": "59:51",
+   "tema": "Test-time scaling y reasoning models",
+   "detalle": "Se cubren chain-of-thought, modelos de razonamiento entrenados con RL, control del nivel de razonamiento, best-of-n y self-consistency.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3591,
+   "fin_s": 3908
+  },
+  {
+   "inicio": "1:05:08",
+   "tema": "Structured output y tool calling",
+   "detalle": "Se presentan constrained decoding con máquinas de estados finitos, DSPy signatures, clasificadores y el formato de tool calls.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3908,
+   "fin_s": 4224
+  },
+  {
+   "inicio": "1:10:24",
+   "tema": "Context engineering y context rot",
+   "detalle": "Se enumera qué entra en el contexto de un agente y se muestra cómo el rendimiento cae con contextos largos (benchmark OOLONG).",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4224,
+   "fin_s": 4378
+  },
+  {
+   "inicio": "1:12:58",
+   "tema": "Tips prácticos: bloat, retrieval, KV cache y evaluación",
+   "detalle": "Se recomiendan pocas tools, retrieval, agregar contexto secuencialmente para no invalidar el KV cache y evaluar empíricamente las decisiones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4378,
+   "fin_s": 4504
+  },
+  {
+   "inicio": "1:15:04",
+   "tema": "Compaction y recursive language models",
+   "detalle": "Se discuten los riesgos de la compaction y la propuesta de recursive language models, donde el prompt es una variable manipulable por el modelo, más el cierre de la clase.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4504,
+   "fin_s": 4673
+  }
+ ],
+ "modelo": "sonnet"
+}

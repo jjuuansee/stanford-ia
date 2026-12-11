@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de Stanford CME295 sobre sistemas para LLMs: cómo entrenar y servir modelos enormes con hardware limitado. Se ven flash attention para usar mejor la memoria de la GPU, las formas de paralelismo para entrenar en varias GPUs, y las optimizaciones de inferencia (KV cache, paged attention, GQA, MLA y speculative decoding).",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "GPU memory (HBM vs SRAM)",
+  "flash attention",
+  "softmax iterativo",
+  "data parallelism y ZeRO",
+  "tensor parallelism",
+  "pipeline parallelism",
+  "expert parallelism",
+  "roofline model",
+  "KV cache",
+  "paged attention",
+  "GQA y MLA",
+  "speculative decoding"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: LLMs a escala y GPUs",
+   "detalle": "Se explica por qué entrenar y servir LLMs exige hardware especializado y por qué las GPUs son buenas para multiplicar matrices.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 0,
+   "fin_s": 264
+  },
+  {
+   "inicio": "04:24",
+   "tema": "Métricas de GPU y límite de memoria",
+   "detalle": "Se presentan FLOPs vs FLOPS, la datasheet de una H200 y una cuenta de servilleta que muestra que los parámetros no entran en una sola GPU.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 264,
+   "fin_s": 552
+  },
+  {
+   "inicio": "09:12",
+   "tema": "HBM vs SRAM y el problema de attention",
+   "detalle": "Se describe la jerarquía de memoria de la GPU y por qué guardar la matriz n×n de attention en la HBM es costoso.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 552,
+   "fin_s": 877
+  },
+  {
+   "inicio": "14:37",
+   "tema": "Softmax iterativo: numerador y denominador",
+   "detalle": "Se muestra que softmax(s)·v puede calcularse de forma iterativa acumulando numerador y denominador sin procesar la fila completa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 877,
+   "fin_s": 1630
+  },
+  {
+   "inicio": "27:10",
+   "tema": "Estabilidad numérica con máximo corriente",
+   "detalle": "Se introduce el rescaling con el máximo visto hasta el momento para evitar exponenciales enormes, con la fórmula de actualización.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1630,
+   "fin_s": 2306
+  },
+  {
+   "inicio": "38:26",
+   "tema": "Flash attention: fusión y recomputación",
+   "detalle": "Se junta todo: se envían bloques de q, k y v a la SRAM, se recomputa en el backward pass y se aclara que el método es exacto.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2306,
+   "fin_s": 3042
+  },
+  {
+   "inicio": "50:42",
+   "tema": "Entrenamiento: por qué hace falta más de una GPU",
+   "detalle": "Se repasa qué ocupa memoria al entrenar (parámetros, activaciones, gradientes, estados de Adam).",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3042,
+   "fin_s": 3266
+  },
+  {
+   "inicio": "54:26",
+   "tema": "Data parallelism y ZeRO",
+   "detalle": "Se divide el batch entre dispositivos y se hace sharding de optimizer states, gradientes y parámetros a costa de comunicación.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3266,
+   "fin_s": 3619
+  },
+  {
+   "inicio": "1:00:19",
+   "tema": "Tensor y pipeline parallelism",
+   "detalle": "Se parten las operaciones matriciales por heads o filas entre GPUs y se reparten las capas en etapas, con el problema de los bubbles.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3619,
+   "fin_s": 3841
+  },
+  {
+   "inicio": "1:04:01",
+   "tema": "Context y expert parallelism",
+   "detalle": "Se reparten queries entre dispositivos rotando keys y values, y se ubican los experts de MoE en distintas GPUs; se resume el trade-off de los cinco tipos de paralelismo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3841,
+   "fin_s": 4189
+  },
+  {
+   "inicio": "1:09:49",
+   "tema": "Inferencia: latencia, TTFT y TPOT",
+   "detalle": "Se compara prefill contra decoding autoregresivo, se definen TTFT, TPOT y TTLT y se mira el precio de tokens de entrada y salida.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4189,
+   "fin_s": 4582
+  },
+  {
+   "inicio": "1:16:22",
+   "tema": "Arithmetic intensity y roofline model",
+   "detalle": "Se relacionan throughput de cómputo y ancho de banda de memoria para ver cuándo se está memory-bound o compute-bound en prefill y decode.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4582,
+   "fin_s": 4966
+  },
+  {
+   "inicio": "1:22:46",
+   "tema": "KV cache y paged attention",
+   "detalle": "Se explica el KV cache y su efecto en el precio, y cómo paged attention evita la fragmentación de memoria con bloques de tamaño B.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4966,
+   "fin_s": 5284
+  },
+  {
+   "inicio": "1:28:04",
+   "tema": "Reducir el KV cache: GQA y MLA",
+   "detalle": "Se comparan MHA, GQA y MQA y se presenta multi-latent attention, que guarda una única representación latente compartida por token.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5284,
+   "fin_s": 5571
+  },
+  {
+   "inicio": "1:32:51",
+   "tema": "Speculative decoding y rejection sampling",
+   "detalle": "Un draft model propone k tokens que el target verifica en paralelo, con una regla de aceptación y rechazo con distribución residual.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5571,
+   "fin_s": 5761
+  },
+  {
+   "inicio": "1:36:01",
+   "tema": "Prueba de que se recupera la distribución target",
+   "detalle": "Se demuestra con probabilidad total que el esquema reproduce exactamente la distribución del modelo target.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5761,
+   "fin_s": 6258
+  },
+  {
+   "inicio": "1:44:18",
+   "tema": "Alinear draft y target; cierre",
+   "detalle": "Se mencionan knowledge distillation y multi-token prediction para mejorar la aceptación, y se cierra respondiendo las dos preguntas de la clase.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 6258,
+   "fin_s": 6421
+  }
+ ],
+ "modelo": "sonnet"
+}

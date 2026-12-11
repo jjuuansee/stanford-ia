@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase trata sobre cómo acotar la capacidad de generalización de redes neuronales profundas usando complejidad de Rademacher y covering numbers. Se demuestra un bound que depende del producto de las normas de operador de los pesos, construyendo el cubrimiento capa por capa con un lema de composición Lipschitz. Al final se anticipa que el próximo bound dependerá de la Lipschitzness empírica y no de la cota en el peor caso.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Redes neuronales y backpropagation",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Covering numbers",
+  "Complejidad de Rademacher",
+  "Norma de operador (norma espectral)",
+  "Lipschitzness",
+  "Composición Lipschitz",
+  "Cota de generalización para redes",
+  "Cubrimiento multicapa",
+  "Desigualdad triangular y telescoping",
+  "Desigualdad de Hölder",
+  "Desigualdad AM-GM",
+  "Activación ReLU y encogimiento de la norma",
+  "Flat local minima y SGD"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de covering numbers y motivación de la clase",
+   "detalle": "Se recuerda que los covering numbers acotan la complejidad de Rademacher y que la composición con funciones Lipschitz es fácil de controlar, lo que sirve para redes profundas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Setup de la red y teorema de Rademacher con normas",
+   "detalle": "Se define la red h_theta con r capas y el teorema que acota la complejidad de Rademacher mediante el producto de las normas de operador de los pesos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 129,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Interpretación del bound y norma de operador",
+   "detalle": "Se explica que el término dominante es el producto de las normas espectrales, que equivale a la Lipschitzness del modelo, y se responden preguntas sobre esa norma.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 323,
+   "fin_s": 552
+  },
+  {
+   "inicio": "09:12",
+   "tema": "Idea general de la prueba por cubrimiento iterativo",
+   "detalle": "Se plantea que la prueba cubre el conjunto de funciones de forma iterativa, capa por capa, usando Lipschitzness y el lema de composición.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 552,
+   "fin_s": 649
+  },
+  {
+   "inicio": "10:49",
+   "tema": "Abstracción por capas y cotas de Lipschitz",
+   "detalle": "Cada capa se trata como una función fi (multiplicación matricial más activación) y se derivan las cotas de Lipschitz y de norma de la salida.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 649,
+   "fin_s": 917
+  },
+  {
+   "inicio": "15:17",
+   "tema": "Lema para pasar de una capa a varias",
+   "detalle": "Se enuncia el lema que convierte la cota de covering de cada capa en una cota para la composición de todas, a cambio de un radio adicional.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 917,
+   "fin_s": 1337
+  },
+  {
+   "inicio": "22:17",
+   "tema": "Construcción iterativa del cover y su tamaño",
+   "detalle": "Se construye el cubrimiento tomando bolas en cada capa y uniones, y se muestra que el logaritmo del tamaño se suma entre capas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1337,
+   "fin_s": 2176
+  },
+  {
+   "inicio": "36:16",
+   "tema": "Prueba del radio del cover con desigualdad triangular",
+   "detalle": "Con desigualdad triangular y telescoping se acota la distancia entre f y su aproximación, y se explica por qué los epsilon se suman multiplicados por factores de Lipschitz.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2176,
+   "fin_s": 2996
+  },
+  {
+   "inicio": "49:56",
+   "tema": "Elección de epsilons y cierre del bound de Rademacher",
+   "detalle": "Se eligen los epsilon_i que balancean el log del tamaño del cover y el radio total, se hace la cuenta algebraica y se pasa a la cota de Rademacher.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2996,
+   "fin_s": 3731
+  },
+  {
+   "inicio": "1:02:11",
+   "tema": "Hölder y AM-GM para elegir parámetros sin optimizar",
+   "detalle": "Se usan las desigualdades de Hölder y AM-GM para cancelar los epsilon, y el docente comenta cómo memorizar estas cotas acelera la investigación teórica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3731,
+   "fin_s": 4452
+  },
+  {
+   "inicio": "1:14:12",
+   "tema": "Preguntas y transición a un bound mejor",
+   "detalle": "Se responden preguntas tras la pausa y se anuncia que el siguiente paso es un bound basado en la Lipschitzness real en vez de la cota del peor caso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4452,
+   "fin_s": 4582
+  },
+  {
+   "inicio": "1:16:22",
+   "tema": "Límites de la norma de operador y heurística de ReLU",
+   "detalle": "Con una heurística sobre ReLU, se muestra que las normas de cada capa deben ser mayores que uno, o cerca de raíz de 2, para que la salida no se encoja capa tras capa.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4582,
+   "fin_s": 4775
+  },
+  {
+   "inicio": "1:19:35",
+   "tema": "Lipschitzness empírica, SGD y flat minima",
+   "detalle": "Se argumenta que la Lipschitzness sobre los datos de entrenamiento es menor que la del peor caso y que SGD tiende a encontrar mínimos planos, lo que motiva el nuevo bound.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4775,
+   "fin_s": 4869
+  },
+  {
+   "inicio": "1:21:09",
+   "tema": "Bounds que dependen de datos y anticipo de la próxima clase",
+   "detalle": "Se justifica que un bound dependa de los datos empíricos porque puede usarse como regularizador, y se anticipa un resultado polinomial que se probará la clase siguiente.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4869,
+   "fin_s": 5016
+  }
+ ],
+ "modelo": "haiku"
+}

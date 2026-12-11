@@ -1,0 +1,153 @@
+{
+ "resumen": "Victoria Lin (Thinking Machines Lab) explica cómo convertir imágenes, audio y video en tokens para que un transformer los procese igual que texto, y repasa arquitecturas como Chameleon, Transfusion y Mixture of Transformers. También discute qué tan bien se transfiere el aprendizaje entre comprensión y generación, y los límites de next token prediction para el mundo físico.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "Modelos multimodales nativos",
+  "Tokenización de todas las modalidades",
+  "Patchify",
+  "VQ-VAE y codebook",
+  "Chameleon (tokens discretos)",
+  "Transfusion (autoregresión + difusión)",
+  "Mixture of Transformers (MoT)",
+  "Mixture of Experts",
+  "Atención bidireccional sobre imágenes",
+  "Scaling laws multimodales",
+  "Next token prediction",
+  "Modelos Omni"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la ponente y repaso de LLMs",
+   "detalle": "Se presenta a Victoria Lin y se recuerda cómo funcionan los LLMs con next token prediction y su escalado, y por qué el lenguaje solo no alcanza.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 172
+  },
+  {
+   "inicio": "02:52",
+   "tema": "Tokenizar todas las modalidades en una secuencia",
+   "detalle": "Se define el paradigma nativo multimodal: texto, imagen, audio y video se convierten en tokens (con patchify) para entrenarlos con el mismo objetivo autoregresivo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 172,
+   "fin_s": 461
+  },
+  {
+   "inicio": "07:41",
+   "tema": "Modelos de entrada multimodal y modelos Omni",
+   "detalle": "Se distingue entre modelos que solo generan texto y los Omni que generan imágenes y audio, y se comenta que el escalado también aplica a lo multimodal.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 461,
+   "fin_s": 685
+  },
+  {
+   "inicio": "11:25",
+   "tema": "Chameleon: discretizar imágenes con VQ-VAE",
+   "detalle": "Se explica cómo Chameleon discretiza imágenes con un codebook y entrena texto e imágenes intercalados desde cero, con sus limitaciones de pérdida de información.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 685,
+   "fin_s": 1006
+  },
+  {
+   "inicio": "16:46",
+   "tema": "Transfusion: autoregresión y difusión en un transformer",
+   "detalle": "Se presenta Transfusion, que usa representaciones continuas, predice texto de forma autoregresiva y genera imágenes por difusión, con atención bidireccional sobre las imágenes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1006,
+   "fin_s": 1236
+  },
+  {
+   "inicio": "20:36",
+   "tema": "Mixture of Transformers: parámetros por modalidad",
+   "detalle": "Se describe MoT, con proyecciones y feedforward separados por modalidad pero atención conjunta, y sus resultados de escalado frente a dense y MoE.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1236,
+   "fin_s": 1722
+  },
+  {
+   "inicio": "28:42",
+   "tema": "Extender modelos congelando el texto y preguntas",
+   "detalle": "Se muestra cómo sumar generación de imagen o voz a un modelo de texto congelado, y se responde si comprensión y generación de imágenes se benefician mutuamente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1722,
+   "fin_s": 1909
+  },
+  {
+   "inicio": "31:49",
+   "tema": "Trabajos derivados: BAGEL, pensar antes de generar y robótica",
+   "detalle": "Se mencionan BAGEL (razonar antes de generar imágenes) y el uso de arquitecturas tipo MoT para predecir acciones en robótica.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1909,
+   "fin_s": 2130
+  },
+  {
+   "inicio": "35:30",
+   "tema": "Transferencia entre comprensión y generación",
+   "detalle": "Se analiza que mejorar la comprensión ayuda a generar, pero entrenar generación de video o imagen casi no mejora la comprensión, con hipótesis sobre por qué el lenguaje es distinto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2130,
+   "fin_s": 2351
+  },
+  {
+   "inicio": "39:11",
+   "tema": "Límites de los modelos Omni en el mundo físico",
+   "detalle": "Se resume que estos modelos dominan el procesamiento digital, pero aún falta resolver razonamiento espacial, tiempo real y control robótico, con costos computacionales altos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2351,
+   "fin_s": 2509
+  },
+  {
+   "inicio": "41:49",
+   "tema": "Preguntas sobre representaciones, JEPA y video",
+   "detalle": "Se discute cómo intercambiar información entre modalidades con parámetros separados, el rol de JEPA y si entrenar con video mejora el conocimiento general.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2509,
+   "fin_s": 2894
+  },
+  {
+   "inicio": "48:14",
+   "tema": "Renderizar texto como imagen para unificar modalidades",
+   "detalle": "Se debate si conviene representar el texto como imágenes (OCR) para unificar modalidades, concluyendo que probablemente sea menos eficiente que el texto simbólico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2894,
+   "fin_s": 3209
+  },
+  {
+   "inicio": "53:29",
+   "tema": "Representaciones orientadas a objetos y unificación",
+   "detalle": "Se plantea si una sola representación visual puede servir para percepción, generación y razonamiento, y se citan trabajos que unifican encoders de comprensión y generación.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3209,
+   "fin_s": 3341
+  },
+  {
+   "inicio": "55:41",
+   "tema": "¿Es suficiente next token prediction?",
+   "detalle": "Se debate si la predicción del siguiente token es el mejor objetivo, con la idea de que la red podría aprender estructuras latentes más allá de esa superficie.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3341,
+   "fin_s": 3500
+  },
+  {
+   "inicio": "58:20",
+   "tema": "Razonamiento espacial y modelos visión-lenguaje-acción",
+   "detalle": "Se comenta el estado del arte en razonamiento espacial y robótica, donde los modelos visión-lenguaje-acción usan VLMs como backbone.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3500,
+   "fin_s": 3591
+  },
+  {
+   "inicio": "59:51",
+   "tema": "Razonamiento en texto frente a video y datos sintéticos",
+   "detalle": "Se discute si el razonamiento visual necesita pasar por el lenguaje, la escasez de datos de video con razonamiento y el rol de los datos sintéticos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3591,
+   "fin_s": 3880
+  }
+ ],
+ "modelo": "haiku"
+}

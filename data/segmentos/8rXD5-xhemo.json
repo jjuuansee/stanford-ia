@@ -1,0 +1,178 @@
+{
+ "resumen": "Primera clase del curso CS224N de Stanford sobre procesamiento de lenguaje natural con deep learning, que presenta la organización del curso y luego discute qué significa el significado de una palabra. El núcleo de la clase explica cómo representar palabras como vectores densos mediante semántica distribucional y el algoritmo word2vec, incluyendo la derivación del gradiente de su función objetivo. Cierra con una demo en notebook que muestra similitud entre palabras y analogías con vectores.",
+ "temas": [
+  "NLP y embeddings",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "word vectors",
+  "word2vec",
+  "semántica distribucional",
+  "one-hot vectors",
+  "WordNet",
+  "softmax",
+  "producto punto",
+  "función de verosimilitud (likelihood)",
+  "descenso por gradiente",
+  "regla de la cadena",
+  "GloVe",
+  "analogías en espacios vectoriales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Bienvenida y contexto del curso",
+   "detalle": "Se da la bienvenida, se comenta el crecimiento de la cantidad de alumnos y se presenta el curso como NLP with Deep Learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Objetivos, temario y cambios respecto a años previos",
+   "detalle": "Se explican los objetivos de enseñar deep learning moderno, aspectos de lenguaje humano y sistemas prácticos de NLP, junto con las novedades de este año.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 167,
+   "fin_s": 421
+  },
+  {
+   "inicio": "07:01",
+   "tema": "Plan de tareas, PyTorch y GPUs",
+   "detalle": "Se describe el cronograma de cinco tareas, el uso de PyTorch en lugar de TensorFlow, la sección de repaso de Python y el cómputo en GPUs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 421,
+   "fin_s": 582
+  },
+  {
+   "inicio": "09:42",
+   "tema": "Proyecto final: QA con SQuAD o proyecto propio",
+   "detalle": "Se presentan las dos opciones de proyecto final, la default de question answering sobre SQuAD y la custom, junto con las reglas de equipos y colaboración.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 582,
+   "fin_s": 614
+  },
+  {
+   "inicio": "10:14",
+   "tema": "El lenguaje humano como sistema de comunicación",
+   "detalle": "A partir de una viñeta de XKCD se argumenta que el lenguaje no es un sistema formal sino un proceso probabilístico de interpretación entre personas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 614,
+   "fin_s": 832
+  },
+  {
+   "inicio": "13:52",
+   "tema": "Lenguaje, conocimiento e inteligencia humana",
+   "detalle": "Se sostiene que el conocimiento humano circula por el lenguaje, comparando con orangutanes y mostrando cómo la escritura amplió la transmisión de conocimiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 832,
+   "fin_s": 1249
+  },
+  {
+   "inicio": "20:49",
+   "tema": "Significado de palabras: denotación y diccionarios",
+   "detalle": "Se revisan las definiciones de significado y la semántica denotacional, junto con la idea de que los diccionarios explican las palabras con otras ideas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1249,
+   "fin_s": 1537
+  },
+  {
+   "inicio": "25:37",
+   "tema": "WordNet: uso práctico y limitaciones",
+   "detalle": "Se muestra cómo consultar WordNet con NLTK y se discuten sus problemas: falta de matices, incompletitud y ausencia de medidas de similitud parcial.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1537,
+   "fin_s": 1631
+  },
+  {
+   "inicio": "27:11",
+   "tema": "Representaciones one-hot y sus problemas",
+   "detalle": "Se explica la representación localista de palabras, sus vectores one-hot, y por qué no capturan similitud (son ortogonales) y generan vectores enormes.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1631,
+   "fin_s": 1946
+  },
+  {
+   "inicio": "32:26",
+   "tema": "Semántica distribucional y representaciones densas",
+   "detalle": "Se propone que el significado de una palabra se define por su contexto de uso, y se introducen vectores densos de dimensión baja aprendidos a partir de texto.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1946,
+   "fin_s": 2200
+  },
+  {
+   "inicio": "36:40",
+   "tema": "Visualizando el espacio vectorial de palabras",
+   "detalle": "Se muestran proyecciones 2D de vectores de 100 dimensiones donde aparecen agrupamientos de países, verbos y formas morfológicas, con sus advertencias de distorsión.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2200,
+   "fin_s": 2300
+  },
+  {
+   "inicio": "38:20",
+   "tema": "Dimensiones de los vectores y preguntas de la clase",
+   "detalle": "Se aclara que las dimensiones no tienen un significado fijo porque las aprende el algoritmo, y que lo relevante es la distancia entre vectores.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2300,
+   "fin_s": 2427
+  },
+  {
+   "inicio": "40:27",
+   "tema": "Algoritmo word2vec: idea general",
+   "detalle": "Se presenta word2vec de Mikolov (2013) como un método simple y escalable que ajusta vectores iterativamente para predecir palabras de contexto dentro de una ventana.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2427,
+   "fin_s": 2652
+  },
+  {
+   "inicio": "44:12",
+   "tema": "Función de verosimilitud y función objetivo",
+   "detalle": "Se define la verosimilitud del modelo sobre ventanas de contexto, se toma el log negativo promedio como objetivo a minimizar y se explica que los únicos parámetros son los vectores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2652,
+   "fin_s": 2942
+  },
+  {
+   "inicio": "49:02",
+   "tema": "Softmax y producto punto para predecir contexto",
+   "detalle": "Se explica cómo el producto punto mide similitud entre vectores y cómo la función softmax la convierte en una distribución de probabilidad sobre el vocabulario.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2942,
+   "fin_s": 3203
+  },
+  {
+   "inicio": "53:23",
+   "tema": "Optimización por descenso de gradiente",
+   "detalle": "Se explica que los vectores se inicializan al azar y se actualizan moviéndose cuesta abajo en el espacio de parámetros, respondiendo preguntas sobre el proceso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3203,
+   "fin_s": 3497
+  },
+  {
+   "inicio": "58:17",
+   "tema": "Derivada del objetivo respecto de v_c",
+   "detalle": "Se calcula paso a paso el gradiente de la log-verosimilitud respecto del vector de palabra central usando la regla de la cadena, hasta llegar a la diferencia entre el contexto observado y el esperado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3497,
+   "fin_s": 4402
+  },
+  {
+   "inicio": "1:13:22",
+   "tema": "Demo en notebook: Gensim y vectores GloVe",
+   "detalle": "Se muestra en un notebook cómo cargar vectores preentrenados con Gensim y consultar palabras más similares, aclarando que GloVe es un método propio de Stanford.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4402,
+   "fin_s": 4730
+  },
+  {
+   "inicio": "1:18:50",
+   "tema": "Analogías con vectores: king, queen y países",
+   "detalle": "Se muestran operaciones vectoriales como king − man + woman que devuelven queen, y analogías entre países y gentilicios, señalando que el modelo captura relaciones semánticas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4730,
+   "fin_s": 4912
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

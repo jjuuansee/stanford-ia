@@ -1,0 +1,162 @@
+{
+ "resumen": "Clase introductoria de CS336 que explica la motivación del curso (entender los LLMs construyéndolos desde cero), el mindset de eficiencia y escalado, y un repaso de las cinco unidades: basics, sistemas, scaling laws, datos y alineación. La segunda parte cubre la logística y arranca con tokenización, comparando tokenizers por caracteres, bytes y palabras hasta implementar el algoritmo Byte Pair Encoding (BPE).",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "Logística del curso",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "tokenización",
+  "Byte Pair Encoding (BPE)",
+  "compression ratio",
+  "scaling laws",
+  "Chinchilla optimal",
+  "eficiencia de cómputo",
+  "bitter lesson",
+  "kernels y Triton",
+  "prefill y decode",
+  "speculative decoding",
+  "SFT, DPO y GRPO",
+  "filtrado y deduplicación de datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del equipo docente",
+   "detalle": "Percy, Tatsu y los TAs se presentan y comentan que esta edición del curso crece y se publica en YouTube.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Por qué construir modelos desde cero",
+   "detalle": "Se argumenta que los investigadores se desconectan de la tecnología por las abstracciones de prompting y que entenderla exige construirla.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 129,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Industrialización y límites de los modelos chicos",
+   "detalle": "Los modelos frontier son inaccesibles por costo y opacidad, y los modelos chicos pueden no ser representativos (FLOPs de attention vs MLP, capacidades emergentes).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 256,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Mecánica, mindset e intuiciones",
+   "detalle": "Se distinguen los tres tipos de conocimiento que el curso puede enseñar y cuáles se transfieren a escala.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 418,
+   "fin_s": 581
+  },
+  {
+   "inicio": "09:41",
+   "tema": "La bitter lesson y la eficiencia",
+   "detalle": "Se aclara que lo que importa son algoritmos a escala y que el marco del curso es maximizar eficiencia dado un presupuesto de cómputo y datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 581,
+   "fin_s": 738
+  },
+  {
+   "inicio": "12:18",
+   "tema": "Historia de los modelos de lenguaje",
+   "detalle": "Recorrido desde Shannon y los N-gram hasta seq2seq, Adam, attention, el transformer, GPT-3 y los modelos abiertos y cerrados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 738,
+   "fin_s": 1087
+  },
+  {
+   "inicio": "18:07",
+   "tema": "Lecturas ejecutables y preguntas iniciales",
+   "detalle": "Se muestra el formato de lecture como programa ejecutable y se responden dudas sobre los objetivos del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1087,
+   "fin_s": 1212
+  },
+  {
+   "inicio": "20:12",
+   "tema": "Logística: carga, assignments y cluster",
+   "detalle": "Se explican la dificultad del curso, los cinco assignments sin scaffolding, los leaderboards, el uso de herramientas de IA y el cluster de H100.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1212,
+   "fin_s": 1598
+  },
+  {
+   "inicio": "26:38",
+   "tema": "Unidad Basics: tokenizer, arquitectura y training",
+   "detalle": "Se presenta el pipeline básico con BPE, las mejoras al transformer (SwiGLU, RoPE, RMSNorm, MoE) y el training con AdamW.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1598,
+   "fin_s": 2010
+  },
+  {
+   "inicio": "33:30",
+   "tema": "Unidad Sistemas: kernels, paralelismo e inferencia",
+   "detalle": "Se cubren la jerarquía de memoria de la GPU, Triton, paralelismo de datos y de modelo, y las fases prefill y decode de inferencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2010,
+   "fin_s": 2450
+  },
+  {
+   "inicio": "40:50",
+   "tema": "Unidad Scaling laws",
+   "detalle": "Se explica cómo ajustar curvas a experimentos chicos para elegir tamaño de modelo y la regla Chinchilla de 20 tokens por parámetro.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2450,
+   "fin_s": 2669
+  },
+  {
+   "inicio": "44:29",
+   "tema": "Unidad Datos: evaluación y curación",
+   "detalle": "Se discuten evaluación, la calidad real de Common Crawl, la conversión de HTML a texto, el filtrado y la deduplicación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2669,
+   "fin_s": 3013
+  },
+  {
+   "inicio": "50:13",
+   "tema": "Unidad Alineación: SFT, preferencias y RL",
+   "detalle": "Se describe cómo pasar de un base model a uno útil con supervised fine-tuning, DPO, PPO y GRPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3013,
+   "fin_s": 3327
+  },
+  {
+   "inicio": "55:27",
+   "tema": "Eficiencia como hilo conductor y preguntas",
+   "detalle": "Se resume cómo cada decisión de diseño responde a la eficiencia en un régimen limitado por cómputo, junto con dudas sobre dificultad y evaluación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3327,
+   "fin_s": 3618
+  },
+  {
+   "inicio": "1:00:18",
+   "tema": "Introducción a la tokenización",
+   "detalle": "Se define el tokenizer como mapeo entre strings y enteros y se exploran tokenizers reales, el GPT-2 y el compression ratio.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3618,
+   "fin_s": 3906
+  },
+  {
+   "inicio": "1:05:06",
+   "tema": "Tokenización por caracteres, bytes y palabras",
+   "detalle": "Se muestran los problemas de cada enfoque: vocabulario grande, secuencias largas con compression ratio 1, y vocabulario no acotado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3906,
+   "fin_s": 4258
+  },
+  {
+   "inicio": "1:10:58",
+   "tema": "Algoritmo Byte Pair Encoding",
+   "detalle": "Se explica y se recorre en código el entrenamiento de BPE mediante merges sucesivos de los pares más frecuentes, su encode y su resumen final.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4258,
+   "fin_s": 4739
+  }
+ ],
+ "modelo": "sonnet"
+}

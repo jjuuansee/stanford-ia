@@ -1,0 +1,178 @@
+{
+ "resumen": "El video es la última clase de la serie sobre evaluación conductual de NLU y hace un recorrido en profundidad por DynaSent, un dataset de sentimiento con más de 120.000 oraciones construido en dos rondas adversariales con Dynabench. Explica cómo se cosecharon los ejemplos, cómo se entrenó con distribuciones de etiquetas y cómo se diseñó la validación humana. Cierra con preguntas abiertas sobre si el adversarial training mejora los sistemas y si el behavioral testing alcanza para certificar confiabilidad.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "NLP y embeddings",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "DynaSent",
+  "Dynabench",
+  "adversarial training",
+  "behavioral evaluation",
+  "model 0 y model 1 (RoBERTa)",
+  "majority label training",
+  "distributional training",
+  "prompt condition en crowdsourcing",
+  "validación humana con 5 workers",
+  "F1 de humanos vs. modelos",
+  "generalización no-IID",
+  "lenguaje no literal (ironía, sarcasmo)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la serie y a DynaSent",
+   "detalle": "Se presenta la última clase de la serie sobre evaluación conductual y se conecta con el adversarial training visto antes, anticipando un análisis en profundidad de DynaSent.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Visión general del proyecto y sus dos rondas",
+   "detalle": "Se describen el tamaño del dataset (más de 120.000 oraciones con cinco etiquetas gold cada una) y el diagrama del proyecto con dos rondas, dos modelos y validación humana en cada una.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 36,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Ronda 1: model 0 como cosechador de ejemplos",
+   "detalle": "Se explica que model 0, un RoBERTa entrenado con varios benchmarks de sentimiento ternario, sirve para encontrar casos interesantes en la naturaleza, no como clasificador final.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 69,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Desempeño de model 0 en benchmarks externos",
+   "detalle": "Se muestran los resultados de model 0 en SST-3, Yelp y Amazon, que son sólidos aunque no espectaculares por la dificultad del sentimiento multidominio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 133,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Heurística de cosecha y validación humana",
+   "detalle": "Se detalla la heurística de elegir reseñas de 1 estrella que model 0 predice positivas (y viceversa) y la interfaz donde cinco workers etiquetan positivo, negativo, sin sentimiento o mixto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 166,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Tamaño de la ronda 1 y proporción adversarial",
+   "detalle": "Se resumen las cifras del dataset, señalando que el 47% de los ejemplos son adversariales y que incluir también casos no adversariales es clave para la calidad del benchmark.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 198,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Majority label vs. distributional training",
+   "detalle": "Se contrasta entrenar con la etiqueta mayoritaria (con una categoría Elsewhere para los casos sin mayoría) frente a distributional training, que repite cada ejemplo con cada etiqueta recibida y da modelos más robustos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 228,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Dev/Test balanceados y rendimiento en ronda 1",
+   "detalle": "Se describen los splits de Dev y Test balanceados en tres clases y se muestra que model 0 queda en chance mientras los humanos alcanzan cerca de 88% de F1, con 614 de 1.200 workers sin desacuerdos con la mayoría.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 290,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Ejemplos de ronda 1 y lenguaje no literal",
+   "detalle": "Se muestran ejemplos cortos de todas las combinaciones de predicción y distribución de etiquetas, con mucho uso de lenguaje no literal.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 353,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Ronda 2: model 1 y motivación desde ANLI",
+   "detalle": "Se introduce model 1, un RoBERTa entrenado con benchmarks externos y con la ronda 1, y la idea de usar rondas previas de la colección dinámica para entrenar el siguiente modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 385,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Rendimiento de model 1 en benchmarks y ronda 1",
+   "detalle": "Se muestra que model 1 llega a cerca de 80% en la ronda 1 con una leve caída en los benchmarks externos, producto del domain shift al dar más peso a la ronda 1.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 448,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Crowdsourcing: de escribir desde cero a editar",
+   "detalle": "Se explica que escribir oraciones adversariales desde cero era muy difícil y generaba artefactos, por lo que se pasó a la prompt condition, en la que los workers editan una oración real de Yelp para engañar al modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 480,
+   "fin_s": 541
+  },
+  {
+   "inicio": "09:01",
+   "tema": "Ronda 2: tasa adversarial y acuerdo humano",
+   "detalle": "Se presentan las cifras de la ronda 2 (19% adversariales, splits balanceados y algo más chicos) y un F1 humano de alrededor de 90%, con 116 de 244 workers sin desacuerdos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 541,
+   "fin_s": 602
+  },
+  {
+   "inicio": "10:02",
+   "tema": "Ejemplos de ronda 2: sintaxis, sarcasmo e ironía",
+   "detalle": "Se muestran ejemplos que usan estructuras sintácticas intrincadas y lenguaje figurado como metáfora, sarcasmo e ironía, intuitivos para humanos pero difíciles para los mejores modelos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 602,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "Conclusiones: ¿el adversarial training mejora los sistemas?",
+   "detalle": "Se plantea la primera pregunta abierta, con evidencia de que sí, aunque con matices que requieren calibración.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 635,
+   "fin_s": 665
+  },
+  {
+   "inicio": "11:05",
+   "tema": "Equidad en los tests de generalización no-IID",
+   "detalle": "Se retoma la noción de fairness en las evaluaciones conductuales y se cuestiona si es justo pedirles a los sistemas generalizaciones que a los humanos les resultan intuitivas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 665,
+   "fin_s": 695
+  },
+  {
+   "inicio": "11:35",
+   "tema": "Behavioral testing y certificación de confiabilidad",
+   "detalle": "Se argumenta que el behavioral testing sirve para encontrar fallas pero no alcanza para certificar seguridad y confiabilidad, y que eso se abordará en la próxima unidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 695,
+   "fin_s": 726
+  },
+  {
+   "inicio": "12:06",
+   "tema": "¿Los sistemas encuentran soluciones sistemáticas?",
+   "detalle": "Se plantea que, si un sistema aprende soluciones sistemáticas, podríamos confiar en él, mientras que un buen comportamiento superficial no garantiza lo mismo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 726,
+   "fin_s": 757
+  },
+  {
+   "inicio": "12:37",
+   "tema": "Generalización humana y diseño de sistemas de IA",
+   "detalle": "Se cierra con la pregunta filosófica sobre cómo debería diseñarse la IA para lograr objetivos de aprendizaje casi cognitivos y conductuales que los humanos alcanzan sin experiencia directa, sin una respuesta definitiva.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 757,
+   "fin_s": 784
+  }
+ ],
+ "modelo": "haiku"
+}

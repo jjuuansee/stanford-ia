@@ -1,0 +1,185 @@
+{
+ "resumen": "La clase presenta pérdidas no cuadráticas para regresión y cómo cambian los predictores que se obtienen con empirical risk minimization. Se analizan las funciones de penalidad (cuadrática, absoluta, inclinada), la penalidad de Huber y log-Huber para tratar outliers, y la regresión cuantílica, que permite estimar cuantiles condicionales.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Empirical risk minimization (ERM)",
+  "Función de pérdida como función de penalidad",
+  "Residuo (y_hat - y)",
+  "Penalidad cuadrática vs. valor absoluto",
+  "Penalidad absoluta inclinada (tilted)",
+  "Histograma de residuos",
+  "Outliers y métodos para eliminarlos",
+  "Penalidad robusta",
+  "Penalidad de Huber",
+  "Log-Huber",
+  "Regresión cuantílica",
+  "Función de distribución acumulada de residuos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:06",
+   "tema": "Introducción a pérdidas no cuadráticas en regresión",
+   "detalle": "Se recuerda que hasta ahora se trabajó con regresión y se anuncia el estudio de otras funciones de pérdida y su efecto en el predictor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 6,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "ERM y pérdida como función de penalidad",
+   "detalle": "Se define el empirical risk como promedio de la pérdida y se expresa la pérdida como penalidad del residuo y_hat - y.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 36,
+   "fin_s": 232
+  },
+  {
+   "inicio": "03:52",
+   "tema": "Penalidad cuadrática frente a penalidad absoluta",
+   "detalle": "Se comparan ambas penalidades y se muestra que la absoluta crece más lento para errores grandes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 232,
+   "fin_s": 298
+  },
+  {
+   "inicio": "04:58",
+   "tema": "Penalidad absoluta inclinada según tau",
+   "detalle": "Se introduce la penalidad inclinada, que pesa distinto la sobrestimación y la subestimación según el valor de tau.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 298,
+   "fin_s": 395
+  },
+  {
+   "inicio": "06:35",
+   "tema": "Forma del histograma de residuos según la penalidad",
+   "detalle": "Se explica que la elección de la penalidad cambia la distribución de los residuos que produce el predictor.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 395,
+   "fin_s": 429
+  },
+  {
+   "inicio": "07:09",
+   "tema": "Experimento con datos aleatorios: cuadrática vs. inclinada",
+   "detalle": "Con datos sintéticos de 30 dimensiones, se muestra que la pérdida inclinada produce menos residuos positivos, tanto en train como en test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 429,
+   "fin_s": 589
+  },
+  {
+   "inicio": "09:49",
+   "tema": "Outliers: origen y eliminación iterativa",
+   "detalle": "Se describen las causas de los outliers y un método que ajusta, detecta residuos grandes, elimina esos puntos y reajusta.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 589,
+   "fin_s": 746
+  },
+  {
+   "inicio": "12:26",
+   "tema": "Penalidades robustas frente a outliers",
+   "detalle": "Se define una penalidad robusta como aquella que crece más lentamente que la cuadrática para residuos grandes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 746,
+   "fin_s": 845
+  },
+  {
+   "inicio": "14:05",
+   "tema": "Penalidad de Huber",
+   "detalle": "Se presenta la penalidad de Huber, cuadrática para residuos chicos y lineal para grandes, con transición en alpha.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 845,
+   "fin_s": 939
+  },
+  {
+   "inicio": "15:39",
+   "tema": "Ajuste lineal con outliers: cuadrados vs. Huber",
+   "detalle": "Con un ejemplo unidimensional se muestra que los mínimos cuadrados se distorsionan por los outliers y que Huber los influye mucho menos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 939,
+   "fin_s": 1165
+  },
+  {
+   "inicio": "19:25",
+   "tema": "Penalidad log-Huber para descontar residuos grandes",
+   "detalle": "Se introduce la penalidad log-Huber, cuadrática en el centro y logarítmica en las colas, que ignora mejor los outliers.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1165,
+   "fin_s": 1298
+  },
+  {
+   "inicio": "21:38",
+   "tema": "Histogramas de residuos para identificar outliers",
+   "detalle": "Se comparan los residuos de cuadrados, Huber y log-Huber en train y test, y se explica cómo detectar outliers en dimensiones altas usando la norma de los residuos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1298,
+   "fin_s": 1467
+  },
+  {
+   "inicio": "24:27",
+   "tema": "Introducción a la regresión cuantílica",
+   "detalle": "Se plantea hacer ERM con la pérdida inclinada: tau mayor a un medio genera predicciones altas y tau menor a un medio, predicciones bajas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1467,
+   "fin_s": 1532
+  },
+  {
+   "inicio": "25:32",
+   "tema": "Predictor con término constante no regularizado",
+   "detalle": "Se formula el predictor como Theta_1 más una función arbitraria de x, con Theta_1 sin regularizar, y se enuncia que el cuantil de residuos es tau.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1532,
+   "fin_s": 1634
+  },
+  {
+   "inicio": "27:14",
+   "tema": "Derivación del cuantil con la pérdida inclinada",
+   "detalle": "Se muestra por qué Theta_1 resulta ser el cuantil tau de y_i menos la parte no constante, y por eso la fracción de sobrestimaciones es tau.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1634,
+   "fin_s": 1828
+  },
+  {
+   "inicio": "30:28",
+   "tema": "Ejemplos de cuantiles con tau 0.1, 0.5 y 0.9",
+   "detalle": "Se verifica en datos aleatorios que la fracción de residuos negativos coincide con 1 menos tau.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1828,
+   "fin_s": 1901
+  },
+  {
+   "inicio": "31:41",
+   "tema": "Ajuste de una recta con pérdida inclinada",
+   "detalle": "Con datos 1D de train y test se ajustan rectas para tres valores de tau y se observa cómo cambia la tendencia a sobrestimar o subestimar.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1901,
+   "fin_s": 2008
+  },
+  {
+   "inicio": "33:28",
+   "tema": "Gráficos de valor predicho contra valor real",
+   "detalle": "Se muestra cómo se ubican los puntos respecto de la diagonal según tau, y que con tau 0.1 o 0.9 aproximadamente 90% o 10% quedan de un lado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2008,
+   "fin_s": 2107
+  },
+  {
+   "inicio": "35:07",
+   "tema": "Distribución acumulada de residuos por cuantil",
+   "detalle": "Se usa la función de distribución acumulada de residuos para verificar que los cuantiles en train y test son los esperados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2107,
+   "fin_s": 2277
+  },
+  {
+   "inicio": "37:57",
+   "tema": "Resumen: penalidades, robustez y regresión cuantílica",
+   "detalle": "Se recapitula que la función de pérdida define las preferencias del predictor, y que sirven para robustez a outliers o para controlar la fracción de sobrestimaciones.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2277,
+   "fin_s": 2348
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

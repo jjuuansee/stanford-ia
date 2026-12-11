@@ -1,0 +1,80 @@
+{
+ "resumen": "Lab del capítulo 7 sobre modelado no lineal y modelos aditivos. Se repasa la regresión polinómica sobre salarios en función de la edad, se decide el grado comparando con el estadístico S de ANOVA y se pasa a predecir si un trabajador gana más de 250.000 con regresión logística. El cierre se centra en leer los gráficos de ajuste logístico.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "pygam y modelos aditivos generalizados (GAM)",
+  "BSplines y NaturalSplines",
+  "Regresión polinómica",
+  "Grado del polinomio",
+  "Estadístico S de ANOVA",
+  "Cross validation",
+  "Variable categórica (education)",
+  "Regresión logística y GLM binomial",
+  "Clasificación binaria (high earners)",
+  "Bandas de error estándar",
+  "Jitter en el eje x",
+  "Transparencia (alpha) en scatter plots"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al lab y librerías nuevas",
+   "detalle": "Se presenta el capítulo 7 y se mencionan los imports nuevos: pygam para GAM, los transformers de splines de ISLP y las funciones BS y NS.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Dataset de salarios: wage en función de la edad",
+   "detalle": "Se describe el dataset de salarios del mid-Atlantic, con la edad como variable principal y la educación como otra feature.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 64,
+   "fin_s": 95
+  },
+  {
+   "inicio": "01:35",
+   "tema": "Ajuste de polinomio de grado 4 y gráficos del efecto",
+   "detalle": "Se ajusta una regresión polinómica de grado 4 con bandas de error, usando una función de graficado auxiliar y transparencia en los puntos para mostrar la densidad.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 95,
+   "fin_s": 191
+  },
+  {
+   "inicio": "03:11",
+   "tema": "Elegir el grado del polinomio con ANOVA",
+   "detalle": "Se usa cross validation como alternativa y se compara la mejora del ajuste al subir el grado con el estadístico S de ANOVA, que muestra mejoras grandes hasta el cuadrático y poco aporte del cuarto grado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 191,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Edad junto con education como variable categórica",
+   "detalle": "Se incorpora education como feature categórica y se repite la tabla ANOVA para ver cómo mejora el ajuste de la edad al aumentar su complejidad.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 283,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Clasificación de high earners con regresión logística",
+   "detalle": "Se pasa de predecir el salario a predecir si gana más de 250.000, usando GLM con familia binomial en lugar de mínimos cuadrados ordinarios.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 347,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Lectura del gráfico logístico: ejes, jitter e incertidumbre",
+   "detalle": "Se explica el eje y truncado, las marcas de edad de los high earners y de los salarios de los low earners, el jitter en x y por qué las bandas se ensanchan en los extremos con pocos datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 411,
+   "fin_s": 499
+  }
+ ],
+ "modelo": "haiku"
+}

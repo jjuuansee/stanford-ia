@@ -1,0 +1,121 @@
+{
+ "resumen": "Tutorial práctico sobre la librería Hugging Face Transformers para usar modelos NLP preentrenados basados en transformers. Cubre tokenizers, carga de modelos con AutoModel, inspección de atención y hidden states, y fine-tuning sobre IMDb con PyTorch puro y con la clase Trainer.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Hugging Face Hub",
+  "Tokenizer y AutoTokenizer",
+  "input IDs y attention mask",
+  "Padding y truncation",
+  "AutoModel y cabezas por tarea",
+  "Logits y argmax",
+  "Attention weights y hidden states",
+  "Fine-tuning con IMDb",
+  "Dataset.map y DataLoader",
+  "TrainingArguments y Trainer",
+  "Early stopping",
+  "Checkpoints"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción al tutorial de Hugging Face",
+   "detalle": "Se presenta el objetivo del tutorial: usar modelos transformer preentrenados con la librería Hugging Face y dónde consultar la documentación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Instalación de Transformers y datasets en Colab",
+   "detalle": "Se instalan los paquetes transformers y datasets en Colab y se explica para qué sirve cada uno.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 66,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Buscar modelos en el Hugging Face Hub",
+   "detalle": "Se muestra cómo elegir un modelo preentrenado (BERT, GPT-2, T5) según la tarea, por ejemplo sentiment analysis o zero-shot classification.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 129,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Flujo básico: tokenizer y modelo",
+   "detalle": "Se describe el pipeline de uso: un tokenizer convierte texto en IDs y el modelo produce una predicción a partir de esos IDs.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 192,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Tokenizers: IDs, attention mask y padding",
+   "detalle": "Se explica cómo el tokenizer mapea texto a IDs, la diferencia entre versión Python y fast, y el uso de padding, truncation y batch decode.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 350,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "AutoModel, cabezas y tipos de arquitectura",
+   "detalle": "Se comparan arquitecturas encoder (BERT), decoder (GPT-2) y encoder-decoder (BART, T5), y cómo AutoModel carga la clase adecuada según la tarea.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 859,
+   "fin_s": 1116
+  },
+  {
+   "inicio": "18:36",
+   "tema": "Forward pass, logits y cálculo de loss",
+   "detalle": "Se pasan los inputs por un modelo de clasificación, se interpretan los logits y se obtiene la predicción con argmax y el loss integrado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1116,
+   "fin_s": 1473
+  },
+  {
+   "inicio": "24:33",
+   "tema": "Inspeccionar atención y hidden states",
+   "detalle": "Se activan output_attentions y output_hidden_states, se explica el modo eval y se visualiza la atención por capa y por cabeza.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1473,
+   "fin_s": 1884
+  },
+  {
+   "inicio": "31:24",
+   "tema": "Preparar el dataset IMDb para fine-tuning",
+   "detalle": "Se carga un subconjunto de IMDb, se tokeniza con map en batches, se renombran columnas, se fija formato Torch y se arman DataLoaders.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1884,
+   "fin_s": 2374
+  },
+  {
+   "inicio": "39:34",
+   "tema": "Training loop en PyTorch puro",
+   "detalle": "Se arma el ciclo de entrenamiento clásico con optimizer, scheduler con weight decay, backpropagation y modo train.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2374,
+   "fin_s": 2469
+  },
+  {
+   "inicio": "41:09",
+   "tema": "Entrenamiento con la clase Trainer",
+   "detalle": "Se usa TrainingArguments y Trainer para condensar el loop, con métricas personalizadas, callbacks y early stopping.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2469,
+   "fin_s": 2747
+  },
+  {
+   "inicio": "45:47",
+   "tema": "Evaluación, checkpoints y apéndices",
+   "detalle": "Se ejecutan trainer.train y trainer.predict, se guardan y cargan checkpoints, y se mencionan apéndices sobre generación, datasets custom y pipelines.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2747,
+   "fin_s": 2877
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,96 @@
+{
+ "resumen": "La clase es el laboratorio del capítulo 6 sobre selección de modelos con forward stepwise sobre el dataset Hitters, con la respuesta salary. Se muestra cómo definir una métrica propia (Cp) para sklearn y cómo comparar los modelos con error de entrenamiento, validación cruzada de 5 folds y un único validation set. El video termina anticipando ridge regression y lasso.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Forward stepwise selection",
+  "Estadístico Cp",
+  "Métrica personalizada (scorer) en sklearn",
+  "neg_Cp (negar para maximizar)",
+  "Estimación de sigma cuadrado",
+  "Criterio de primer pico (first peak)",
+  "full_path con pasos fijos",
+  "Validación cruzada de 5 folds",
+  "cross_val_predict",
+  "Error estándar del MSE",
+  "Validation set",
+  "Valores faltantes en la respuesta (dropna)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al laboratorio del capítulo 6",
+   "detalle": "Se presenta el lab de modelos lineales y métodos de regularización, se importan las librerías y se instala un paquete al vuelo desde Jupyter.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Eliminar filas con respuesta faltante",
+   "detalle": "Se quitan 59 filas de Hitters sin valor de salary con dropna, porque a diferencia de los predictores, los valores faltantes en la respuesta no se pueden imputar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 62,
+   "fin_s": 125
+  },
+  {
+   "inicio": "02:05",
+   "tema": "Definir Cp como métrica personalizada en sklearn",
+   "detalle": "Como sklearn no trae Cp, se escribe una función con la firma de un scorer, negada para que se maximice, y se fija el sigma cuadrado estimado con el modelo completo usando partial.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 125,
+   "fin_s": 219
+  },
+  {
+   "inicio": "03:39",
+   "tema": "Estrategia stepwise hacia adelante hasta el primer pico",
+   "detalle": "Se define la estrategia forward stepwise con first peak y, al no especificar score, se usa por defecto el MSE de entrenamiento o R², así que el proceso incluye todas las variables.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 219,
+   "fin_s": 376
+  },
+  {
+   "inicio": "06:16",
+   "tema": "Ajuste de la secuencia completa de 20 modelos",
+   "detalle": "Con pasos fijos se ajusta full_path usando OLS, que genera 20 modelos (el nulo más 19 variables agregadas de a una) y sus predicciones en una matriz.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 376,
+   "fin_s": 472
+  },
+  {
+   "inicio": "07:52",
+   "tema": "Graficar el error de entrenamiento según los pasos",
+   "detalle": "Se arma el gráfico del MSE de entrenamiento en función del número de variables y se explica que el RSS siempre baja al agregar predictores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 472,
+   "fin_s": 565
+  },
+  {
+   "inicio": "09:25",
+   "tema": "Validación cruzada de 5 folds con cross_val_predict",
+   "detalle": "Se usa cross_val_predict para obtener predicciones honestas en cada fold, se calcula el MSE por fold y se promedia para estimar el error y su error estándar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 565,
+   "fin_s": 723
+  },
+  {
+   "inicio": "12:03",
+   "tema": "Sumar la curva de CV y elegir seis términos",
+   "detalle": "Se agrega el MSE de validación cruzada al gráfico, se observa que la curva se aplana y se propone un modelo de seis términos considerando los errores estándar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 723,
+   "fin_s": 784
+  },
+  {
+   "inicio": "13:04",
+   "tema": "Validation set frente a validación cruzada",
+   "detalle": "Se calcula el error con un único validation set aleatorio del 20% y se compara con CV, que es más estable y da error estándar; luego se anticipa que la próxima sección es ridge y lasso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 784,
+   "fin_s": 846
+  }
+ ],
+ "modelo": "haiku"
+}

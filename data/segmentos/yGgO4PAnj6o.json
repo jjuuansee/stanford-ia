@@ -1,0 +1,130 @@
+{
+ "resumen": "Chelsea Finn presenta su investigación sobre deep learning para robótica, enfocada en cómo lograr que los robots generalicen a tareas y entornos nuevos. Propone dos caminos complementarios: entrenar con datos más amplios y diversos, y permitir que el robot se adapte con poca experiencia en el momento del despliegue. Cierra con preguntas del público sobre datos compartidos, teleoperación de bajo costo y recursos para empezar en el campo.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "Generalización en robótica",
+  "Políticas condicionadas por lenguaje",
+  "Teleoperación con VR",
+  "Robotics Transformer (RT)",
+  "Escalado de datos robóticos",
+  "Compartir datos y modelos preentrenados",
+  "Fine-tuning con datos del nuevo entorno",
+  "Single-life reinforcement learning",
+  "Aprendizaje sin resets",
+  "Recuperación de estados fuera de distribución",
+  "Teleoperación de bajo costo",
+  "Entrenamiento end-to-end"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la oradora y del webinar",
+   "detalle": "Se presenta a Chelsea Finn, su laboratorio Iris en Stanford y sus cursos de deep learning y meta-learning.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 73
+  },
+  {
+   "inicio": "01:13",
+   "tema": "Qué pueden hacer hoy los robots y sus límites",
+   "detalle": "Se muestran demostraciones impresionantes de robots, pero con comportamientos especializados en entornos controlados que fallan si cambian las condiciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 73,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "Generalización: más datos y adaptación en test time",
+   "detalle": "Se plantean dos ingredientes: entrenar con datasets más grandes y diversos, y permitir que el robot se adapte con poca experiencia en situaciones nuevas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 197,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Entrenar un robot en 100 tareas con datos teleoperados",
+   "detalle": "Se describe la recolección de demostraciones por VR y una política que recibe imagen RGB e instrucción en lenguaje para producir la pose del gripper.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 322,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Resultados en tareas no vistas y cuellos de botella",
+   "detalle": "Se evalúan 28 tareas retenidas con tasa de éxito promedio de 32%, y se concluye que el principal cuello de botella es el control del brazo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 601,
+   "fin_s": 818
+  },
+  {
+   "inicio": "13:38",
+   "tema": "Escalado a más de 700 tareas con arquitectura RT",
+   "detalle": "Se presenta una arquitectura basada en Transformers con tokenización de entradas y salidas, que supera a modelos previos al escalar con 130.000 episodios.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 818,
+   "fin_s": 1035
+  },
+  {
+   "inicio": "17:15",
+   "tema": "Compartir datos y modelos preentrenados entre instituciones",
+   "detalle": "Se critica que cada proyecto recolecte datos nuevos y se propone un esfuerzo comunitario con hogares reales y una plataforma de robot común.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1035,
+   "fin_s": 1254
+  },
+  {
+   "inicio": "20:54",
+   "tema": "Adaptación a cambios de entorno en agarre con fine-tuning",
+   "detalle": "Con solo 800 intentos en el nuevo entorno y fine-tuning de una función Q, la tasa de éxito sube de cifras bajas a cerca de 98%.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1254,
+   "fin_s": 1472
+  },
+  {
+   "inicio": "24:32",
+   "tema": "Aprendizaje por refuerzo con una sola vida",
+   "detalle": "Se define el problema de adaptarse en un solo episodio sin resets humanos y se propone priorizar estados del dato previo ponderados por su valor.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1472,
+   "fin_s": 1975
+  },
+  {
+   "inicio": "32:55",
+   "tema": "Teleoperación de bajo costo para manipulación fina",
+   "detalle": "Se presenta un sistema de cuatro brazos de menos de 20 mil dólares capaz de tareas delicadas como desenvolver un caramelo o plegar una prenda.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1975,
+   "fin_s": 2162
+  },
+  {
+   "inicio": "36:02",
+   "tema": "Preguntas sobre datos, percepción y reutilización",
+   "detalle": "Se explica el aprendizaje end-to-end de la percepción, las ventajas de los datos RGB y la dificultad de compartir datos entre distintos controles y hardware.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2162,
+   "fin_s": 2507
+  },
+  {
+   "inicio": "41:47",
+   "tema": "Preguntas sobre tareas finas y reacción rápida",
+   "detalle": "Se discuten los avances en tareas delicadas, los desafíos de reaccionar rápido y la cantidad de datos necesaria para tareas como abrir un caramelo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2507,
+   "fin_s": 2818
+  },
+  {
+   "inicio": "46:58",
+   "tema": "Consejos para empezar y recursos para aprender",
+   "detalle": "Se recomienda empezar con robótica accesible, estudiar reinforcement learning y consultar simuladores como MuJoCo, podcasts y conferencias como RSS y CoRL.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2818,
+   "fin_s": 3099
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

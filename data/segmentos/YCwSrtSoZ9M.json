@@ -1,0 +1,86 @@
+{
+ "resumen": "El video es una demostración práctica de Principal Components (PCA) en R usando el dataset USArrests: se explica por qué hay que estandarizar las variables, cómo leer los loadings y los scores, y cómo interpretar un biplot. Se muestra que el primer componente mide el nivel total de crimen y el segundo el porcentaje de población urbana.",
+ "temas": [
+  "Datos y evaluación",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Principal Components Analysis (PCA)",
+  "Varianza y linear combination",
+  "Estandarización (scale = TRUE)",
+  "Loadings (rotation)",
+  "Scores de componentes principales",
+  "Biplot",
+  "Componentes no correlacionados",
+  "USArrests dataset",
+  "prcomp()",
+  "Interpretación de componentes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a métodos no supervisados",
+   "detalle": "Se presenta la clase sobre PCA, K-means y clustering jerárquico, y se abre RStudio con R Markdown.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 32
+  },
+  {
+   "inicio": "00:32",
+   "tema": "Exploración del dataset USArrests",
+   "detalle": "Se describe la estructura de los datos: 50 estados y variables de crimen más porcentaje de población urbana.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 32,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Por qué estandarizar antes de PCA",
+   "detalle": "Se explica que PCA depende de la varianza y que las diferencias de unidades y varianzas harían dominar a una sola variable, por lo que se estandarizan con scale = TRUE.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 65,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Ajuste con prcomp y lectura del resumen",
+   "detalle": "Se llama a prcomp, se imprimen las desviaciones estándar de los cuatro componentes y su orden decreciente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 129,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Interpretación de loadings y signos",
+   "detalle": "Se muestra que el primer componente pondera casi igual los tres crímenes y el segundo al urbanismo, y que el signo de los loadings no importa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 160,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Biplot del primer y segundo componente",
+   "detalle": "Se genera el biplot ajustando el tamaño de fuente con cex y se superponen las direcciones de los loadings sobre los estados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 224,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "Lectura del biplot: crimen y urbanismo",
+   "detalle": "Se interpreta el primer eje como nivel de crimen (Florida, Nevada, California frente a Maine, North Dakota) y el segundo como proporción urbana (New Jersey frente a Mississippi).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 293,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Cierre: valor práctico de PCA",
+   "detalle": "Se resume que el biplot condensa loadings y scores en un solo gráfico y se invita a usar PCA en el análisis de datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 355,
+   "fin_s": 389
+  }
+ ],
+ "modelo": "haiku"
+}

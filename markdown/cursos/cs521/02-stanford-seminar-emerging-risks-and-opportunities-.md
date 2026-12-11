@@ -1,0 +1,39 @@
+# Stanford Seminar - Emerging risks and opportunities from large language models, Tatsu Hashimoto
+
+**CS521 — AI Safety Seminar** · Clase 2 de 8 · 58 min · [Ver en YouTube](https://www.youtube.com/watch?v=p6_X5Ei9C9s)
+
+## Resumen
+
+Tatsu Hashimoto presenta riesgos y oportunidades de los large language models, con dos partes. La primera muestra que las métricas automáticas basadas en LLMs pueden depender de correlaciones espurias y fallar fuera de distribución. La segunda analiza los riesgos de privacidad del preentrenamiento con datos de internet y cómo differential privacy sobre modelos preentrenados puede mejorar esa situación.
+
+**Temas:** [Seguridad, interpretabilidad y robustez](../../temas/seguridad-interpretabilidad-y-robustez.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [LLMs: preentrenamiento y escalado](../../temas/llms-preentrenamiento-y-escalado.md) · [LLMs: fine-tuning, RLHF y alineación](../../temas/llms-fine-tuning-rlhf-y-alineacion.md)
+
+**Conceptos:** pre-training y fine-tuning, correlaciones espurias (spurious correlations), evaluación automática con LLMs, distribution shift, factualidad en summarization, memorización de datos de entrenamiento, agregación de información y privacidad, differential privacy, DP-SGD y costo de memoria, extracción de datos de entrenamiento, adversarial head para eliminar sesgos
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=p6_X5Ei9C9s) | **Contexto: preentrenamiento y salto de rendimiento en NLP** | Se presenta el progreso en SQuAD gracias al preentrenamiento sobre grandes corpus de internet y el paradigma de fine-tuning posterior. |
+| [01:45](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=105s) | **Confiabilidad de LLMs en tareas de alto riesgo** | Se plantea si se puede confiar en los LLMs para generar datos y evaluar modelos, y qué costos y riesgos trae el preentrenamiento con datos públicos. |
+| [03:49](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=229s) | **Privacidad como riesgo nuevo y plan de la charla** | Se introduce la privacidad como daño que surge al entrenar modelos con texto de internet y se anuncia la estructura de la charla. |
+| [05:21](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=321s) | **Generación de datos sintéticos tipo SynthBio** | Se muestra cómo un LLM genera biografías sintéticas a partir de tablas tipo infobox y por qué esto abre la tendencia de usar modelos para crear datasets. |
+| [06:55](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=415s) | **Evaluación automática de chatbots con modelos aprendidos** | Se describe la idea de entrenar evaluadores basados en LLMs con juicios humanos y se comparan sus correlaciones con las de los evaluadores humanos. |
+| [10:32](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=632s) | **Métricas de factualidad y primeras sospechas** | Se muestra que las métricas de factualidad en summarization parecen correlacionar más con el solapamiento de palabras que con la evaluación humana. |
+| [12:06](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=726s) | **Correlaciones espurias: el caso de entailment** | Se explica con el ejemplo de entailment cómo un modelo puede aprender atajos como la presencia de negaciones en lugar de la tarea real. |
+| [15:43](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=943s) | **Métricas de diálogo y fallas fuera de distribución** | Se muestra que métricas aprendidas de diálogo se correlacionan más con heurísticas simples como perplexity y longitud que con humanos, y que fallan con datasets distintos. |
+| [18:16](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=1096s) | **Distribution shift y necesidad de evaluación robusta** | Se discute por qué el rendimiento promedio en datos iid no alcanza y se propone probar los modelos fuera de su distribución de entrenamiento. |
+| [20:19](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=1219s) | **Daños reales al elegir modelos con métricas de factualidad** | Se muestra con SalesForce y tres generaciones de summarization que las métricas automáticas rankean como mejor al modelo más viejo, perjudicando el progreso. |
+| [23:54](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=1434s) | **Mitigación con capa adversarial contra correlaciones espurias** | Se describe una arquitectura con una cabeza adversarial que impide al modelo usar el solapamiento de palabras, mejorando la robustez sin costo claro en accuracy promedio. |
+| [25:58](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=1558s) | **Cierre de la primera parte y preguntas** | Se resume que hay que mirar la robustez de los modelos antes de confiar en ellos, y se responden preguntas sobre correlaciones espurias y su inventario. |
+| [28:31](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=1711s) | **Escalado de datos y presión por datos privados** | Se muestra la relación log-log entre tamaño del dataset y error, y por qué esto lleva a buscar datos cada vez más amplios, incluso privados o con copyright. |
+| [31:08](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=1868s) | **Caso real: chatbot entrenado con chats de app de citas** | Se relata el caso de una startup surcoreana que entrenó un chatbot con conversaciones íntimas de una app de citas y lo liberó, exponiendo datos personales. |
+| [32:42](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=1962s) | **Taxonomía de privacidad y agregación de información** | Se usa la taxonomía de Solove para mostrar que los daños a la privacidad van más allá de la divulgación y que agregar datos dispersos es un daño en sí mismo. |
+| [36:49](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=2209s) | **Caso legal DOJ vs. Reporters Committee** | Se analiza el fallo de la Corte Suprema sobre los rap sheets, que sostiene que compilar información de acceso difícil altera la expectativa de privacidad. |
+| [39:56](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=2396s) | **Memorización y extracción de datos de entrenamiento** | Se presenta el trabajo de Carlini que extrae texto memorizado de GPT-2 y muestra que los modelos más grandes memorizan más. |
+| [43:32](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=2612s) | **Memorización inevitable y límites de anonimizar a mano** | Se argumenta que la memorización puede ser inherente al entrenamiento actual y que los esquemas de privatización ad hoc como InstaHide se rompen fácilmente. |
+| [46:08](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=2768s) | **Differential privacy: garantía formal y dificultades prácticas** | Se explica differential privacy como garantía de que quitar un usuario casi no cambia la salida, y por qué aplicarla a redes profundas fue un fracaso previo. |
+| [48:12](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=2892s) | **Differential privacy sobre LLMs preentrenados y fine-tuning** | Se propone preentrenar con datos públicos y hacer fine-tuning privado, y se muestra que ajustar los hiperparámetros hace casi competitivo el resultado privado. |
+| [51:20](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=3080s) | **Costo de memoria en DP-SGD y escalado de modelos** | Se explica que el cuello de botella no es estadístico sino computacional, porque DP-SGD requiere mucha memoria y se logran trucos en backpropagation para escalar. |
+| [53:25](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=3205s) | **Ejemplos de generación privada y cierre de la segunda parte** | Se muestran reseñas de restaurantes generadas con epsilon 3 que son fluidas, y se resume que los LLMs traen riesgos pero también nuevas garantías de privacidad. |
+| [55:00](https://www.youtube.com/watch?v=p6_X5Ei9C9s&t=3300s) | **Preguntas sobre datos públicos y DP en preentrenamiento** | Se discute si la memorización podría evitarse con preprocesamiento, cómo funciona el ruido en DP y que el preentrenamiento privado todavía es un problema abierto. |

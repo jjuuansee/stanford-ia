@@ -1,0 +1,96 @@
+{
+ "resumen": "Lab del capítulo 11 de Statistical Learning sobre análisis de supervivencia, usando un dataset de 88 pacientes con cáncer cerebral. Se construyen curvas de Kaplan-Meier, se compara la supervivencia por sexo con log-rank test y se ajusta un modelo de Cox, uni y multivariable, interpretando riesgos relativos y el supuesto de riesgos proporcionales.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Análisis de supervivencia",
+  "Datos censurados (status)",
+  "Curva de Kaplan-Meier",
+  "Log-rank test",
+  "Score test",
+  "Modelo de riesgos proporcionales de Cox",
+  "Hazard ratio / riesgo relativo",
+  "Supuesto de riesgos proporcionales",
+  "Estratificación por variable",
+  "Valores típicos de covariables (media y moda)",
+  "Funciones survfit, survdiff y coxph"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del lab y formato del material",
+   "detalle": "Se anuncia el lab del capítulo 11 y se explica que, en vez de seguir el código paso a paso, se mira el HTML generado con R Markdown, que incluye los gráficos y los outputs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Dataset de cáncer cerebral: variables y codificación de status",
+   "detalle": "Se describen los 88 pacientes del paquete ISLR2, las variables de sexo, diagnóstico y Karnofsky index, y se aclara que status=1 indica muerte y 0 indica censura.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 63,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Curvas de Kaplan-Meier marginales y por sexo",
+   "detalle": "Con survfit se construye la curva de Kaplan-Meier general y después estratificada por sexo, con colores, leyenda e intervalos de confianza.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 164,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Log-rank test para comparar supervivencia por sexo",
+   "detalle": "Con survdiff se obtiene un p-valor no significativo (alrededor de 0.23), y se remarca que el tamaño muestral efectivo depende del número de eventos y no de los 88 pacientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 255,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Cox con sexo y equivalencia con log-rank",
+   "detalle": "Se ajusta coxph usando solo sexo como predictor y se verifica que el score test da el mismo resultado que el log-rank test.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 351,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Supuesto de riesgos proporcionales",
+   "detalle": "Se discute si el riesgo relativo entre sexos es constante en el tiempo, ya que parece cambiar en el período medio, y qué implicaría que la razón de riesgos sea constante.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 416,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Cox multivariable: coeficientes y significancia",
+   "detalle": "Se agregan diagnóstico, Karnofsky index y otras variables, y se interpretan los coeficientes exponenciados como riesgo relativo frente a meningioma, junto con p-valores que miden el efecto de quitar cada variable manteniendo las demás.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 479,
+   "fin_s": 603
+  },
+  {
+   "inicio": "10:03",
+   "tema": "Curvas ajustadas por diagnóstico con valores típicos",
+   "detalle": "Para graficar el efecto del diagnóstico se fijan los demás predictores en su media (cuantitativos) o moda (categóricos), y se explica que el efecto de cada variable depende del nivel de las otras por la forma no lineal del modelo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 603,
+   "fin_s": 700
+  },
+  {
+   "inicio": "11:40",
+   "tema": "Resultado: meningioma mejor y HG glioma peor",
+   "detalle": "Se comparan las curvas ajustadas por diagnóstico: meningioma tiene la mejor supervivencia, HG glioma la peor (el mayor riesgo relativo) y LG glioma y el resto son casi iguales.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 700,
+   "fin_s": 739
+  }
+ ],
+ "modelo": "haiku"
+}

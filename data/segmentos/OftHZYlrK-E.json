@@ -1,0 +1,234 @@
+{
+ "resumen": "Es la última clase del curso CS229 de Stanford (verano 2019), dictada por Avati. Cubre consejos prácticos para llevar un modelo de ML a producción, con foco en dev set, diagnóstico de bias y varianza y curvas de aprendizaje. Después presenta el formato del examen final y arranca el repaso de aprendizaje supervisado: regresión lineal, regresión logística y el método de Newton.",
+ "temas": [
+  "Datos y evaluación",
+  "Teoría del aprendizaje",
+  "Regresión y clasificación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "dev set",
+  "train-dev set",
+  "deployment performance",
+  "human-level performance como proxy del error irreducible",
+  "bias y varianza",
+  "distribution mismatch",
+  "etiquetado automático ruidoso",
+  "overfitting sobre el dev set",
+  "curvas de aprendizaje",
+  "regresión lineal y normal equations",
+  "regresión logística con Bernoulli",
+  "método de Newton"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda: ML en producción, examen y repaso",
+   "detalle": "Se presentan los temas de la clase: consejos prácticos para aplicar ML, formato del examen final y el inicio del repaso del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "ML en práctica: empezar por el dev set",
+   "detalle": "Se explica que, a diferencia de la investigación, en producción lo primero es recolectar y etiquetar un dev set que refleje los datos reales de deployment.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 132,
+   "fin_s": 389
+  },
+  {
+   "inicio": "06:29",
+   "tema": "Recolección del training set y etiquetado barato",
+   "detalle": "Se discute que el training set suele venir de otra distribución que el dev set porque etiquetar es caro, y se mencionan ImageNet y el crowdsourcing.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 389,
+   "fin_s": 521
+  },
+  {
+   "inicio": "08:41",
+   "tema": "Etiquetas parciales, split clásico y legalidad",
+   "detalle": "Se ven etiquetas solo positivas como en PS1 Q2, por qué no alcanza el split clásico train/val/test y los aspectos legales del scraping de imágenes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 521,
+   "fin_s": 810
+  },
+  {
+   "inicio": "13:30",
+   "tema": "Objetivo en producción y human-level performance",
+   "detalle": "Se define el objetivo como performance en producción y se propone el human-level performance como proxy del error irreducible.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 810,
+   "fin_s": 968
+  },
+  {
+   "inicio": "16:08",
+   "tema": "Etiquetado automático con reglas heurísticas",
+   "detalle": "Se explica con el ejemplo de detectar gatos que una regla simple, como buscar la palabra 'cat' en el nombre del archivo, puede dar etiquetas ruidosas útiles si se verifican por muestreo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 968,
+   "fin_s": 1130
+  },
+  {
+   "inicio": "18:50",
+   "tema": "Train-dev set y las cinco mediciones de performance",
+   "detalle": "Se introduce el train-dev set como holdout del training set y se listan las mediciones: human, training, train-dev, dev y deployment.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1130,
+   "fin_s": 1292
+  },
+  {
+   "inicio": "21:32",
+   "tema": "Gaps como diagnóstico: bias, varianza y mismatch",
+   "detalle": "Cada brecha se interpreta: human vs training mide bias, training vs train-dev mide varianza, train-dev vs dev mide distribution mismatch.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1292,
+   "fin_s": 1453
+  },
+  {
+   "inicio": "24:13",
+   "tema": "Overfitting sobre el dev set y refrescarlo",
+   "detalle": "Se explica que iterar muchas veces sobre el dev set lo sobreajusta, lo que explica el gap con deployment, y que a veces hay que recolectar un dev set nuevo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1453,
+   "fin_s": 1580
+  },
+  {
+   "inicio": "26:20",
+   "tema": "Acciones según diagnóstico: human bajo y alto bias",
+   "detalle": "Si el human-level performance es bajo el problema tiene mucho error irreducible, y si el training error es alto corresponde aumentar flexibilidad del modelo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1580,
+   "fin_s": 1838
+  },
+  {
+   "inicio": "30:38",
+   "tema": "Alta varianza: regularización y más datos",
+   "detalle": "Cuando el gap entre training y train-dev es grande, conviene subir la regularización, simplificar el modelo o recolectar más datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1838,
+   "fin_s": 2004
+  },
+  {
+   "inicio": "33:24",
+   "tema": "Mismatch de distribución: acercar train-dev al dev",
+   "detalle": "Se proponen formas de reducir la distancia entre distribuciones, como agregar datos realistas, dar más peso a ejemplos cercanos o transformar imágenes del training set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2004,
+   "fin_s": 2193
+  },
+  {
+   "inicio": "36:33",
+   "tema": "Gap con deployment y diagnóstico bias-varianza",
+   "detalle": "Se aclara que si el dev es bueno pero deployment no, hay que refrescar el dev set, y que el diagnóstico bias-varianza define qué acción tomar aunque algunas sean contradictorias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2193,
+   "fin_s": 2447
+  },
+  {
+   "inicio": "40:47",
+   "tema": "Cuándo parar y train-dev mejor que training",
+   "detalle": "Se responde que el objetivo nunca es igualar brechas sino el deployment performance, y que si train-dev supera al training hay probablemente un problema de muestreo o de split.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2447,
+   "fin_s": 2604
+  },
+  {
+   "inicio": "43:24",
+   "tema": "Cómo medir deployment performance en la práctica",
+   "detalle": "Se explica que a veces hay feedback implícito del usuario y otras veces hay que etiquetar predicciones reales como si fuera un dev set nuevo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2604,
+   "fin_s": 2730
+  },
+  {
+   "inicio": "45:30",
+   "tema": "Curvas de aprendizaje: ¿conviene más datos?",
+   "detalle": "Se dibujan los errores de train y dev en función del tamaño del dataset para decidir si recolectar más datos ayuda, o si conviene aumentar la capacidad del modelo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2730,
+   "fin_s": 3249
+  },
+  {
+   "inicio": "54:09",
+   "tema": "Consejos finales y por qué fallan los equipos de ML",
+   "detalle": "Se insiste en mantener como objetivo el deployment performance, no reimplementar algoritmos en producción y se señala que los proyectos fracasan también por resolver un problema sin valor.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3249,
+   "fin_s": 3567
+  },
+  {
+   "inicio": "59:27",
+   "tema": "Formato del examen final y reglas durante el examen",
+   "detalle": "Se describen las cuatro partes del examen take-home (true/false, short answers, teoría y teoría con programación), la duración esperada y las reglas de honor code y uso de Piazza.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3567,
+   "fin_s": 4192
+  },
+  {
+   "inicio": "1:09:52",
+   "tema": "Inicio del repaso del curso y de los homeworks",
+   "detalle": "Se plantea que el repaso va a conectar cada tema con los homeworks, que son clave para entender los conceptos, y se empieza con aprendizaje supervisado.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4192,
+   "fin_s": 4306
+  },
+  {
+   "inicio": "1:11:46",
+   "tema": "Aprendizaje supervisado y regresión lineal: hipótesis y costo",
+   "detalle": "Se define el aprendizaje supervisado como aprender un mapeo de x a y, se presenta la hipótesis lineal y la función de costo de mínimos cuadrados.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4306,
+   "fin_s": 4833
+  },
+  {
+   "inicio": "1:20:33",
+   "tema": "Regresión lineal: gradient descent y normal equations",
+   "detalle": "Se repasan gradient descent y SGD para minimizar el costo, y la solución cerrada con normal equations, con su patrón reutilizable en factor analysis.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4833,
+   "fin_s": 5028
+  },
+  {
+   "inicio": "1:23:48",
+   "tema": "Interpretación geométrica: proyección sobre el espacio columna",
+   "detalle": "Se muestra que la solución de mínimos cuadrados es proyectar y sobre el espacio columna de X, con la matriz de proyección X(XᵀX)⁻¹Xᵀ.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5028,
+   "fin_s": 5265
+  },
+  {
+   "inicio": "1:27:45",
+   "tema": "Interpretación probabilística: Gaussiana y máxima verosimilitud",
+   "detalle": "Se asume ruido gaussiano, se aplica máxima verosimilitud y se muestra que maximizar la likelihood equivale a minimizar el error cuadrático.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5265,
+   "fin_s": 5622
+  },
+  {
+   "inicio": "1:33:42",
+   "tema": "Regresión logística: Bernoulli y gradient ascent",
+   "detalle": "Se modela y^i como Bernoulli con sigmoide, se escribe la log-likelihood y se maximiza con gradient ascent, ya que no hay solución cerrada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5622,
+   "fin_s": 5879
+  },
+  {
+   "inicio": "1:37:59",
+   "tema": "Datos separables, no convergencia y regularización",
+   "detalle": "Se analiza el HW2 Q1, donde con datos perfectamente separables Theta crece sin límite, y se explica la diferencia entre convergencia computacional y matemática, resuelta con regularización.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 5879,
+   "fin_s": 6575
+  },
+  {
+   "inicio": "1:49:35",
+   "tema": "Método de Newton y búsqueda de puntos estacionarios",
+   "detalle": "Se presenta Newton-Raphson como método de búsqueda de raíces aplicado a la gradiente, que converge al punto estacionario más cercano, sea máximo o mínimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6575,
+   "fin_s": 6920
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

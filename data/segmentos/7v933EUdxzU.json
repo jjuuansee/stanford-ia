@@ -1,0 +1,162 @@
+{
+ "resumen": "Clase introductoria de deep learning del curso CS221 de Stanford (otoño 2019) que recorre la historia de las redes neuronales, su entrenamiento con gradient descent y backpropagation, y las arquitecturas principales: feedforward, CNN, RNN/LSTM y atención. Cierra con el aprendizaje no supervisado (autoencoders, VAE y BERT) y con la idea de que las redes son bloques componibles.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Visión por computadora y CNNs",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "gradient descent",
+  "funciones de activación (sigmoid, ReLU)",
+  "convoluciones y filtros",
+  "conexiones residuales (ResNet)",
+  "RNN y LSTM",
+  "vanishing y exploding gradients",
+  "attention en seq2seq",
+  "autoencoders y VAE",
+  "preentrenamiento no supervisado (BERT)",
+  "dropout y batch norm",
+  "representaciones jerárquicas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística post-examen: proyecto y p-set de lógica",
+   "detalle": "Se anuncian las fechas de notas, la sesión de posters del proyecto y la última tarea, que es de lógica.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Historia de las redes neuronales hasta el deep learning",
+   "detalle": "Se recorre desde McCulloch-Pitts y el perceptrón hasta el backpropagation, las CNN de LeCun, las LSTM y el preentrenamiento por capas de Hinton.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 128,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Casos de éxito del deep learning en la industria",
+   "detalle": "Se muestran el reconocimiento de voz, AlexNet en ImageNet, AlphaGo y la migración de Google Translate a redes neuronales.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 570,
+   "fin_s": 724
+  },
+  {
+   "inicio": "12:04",
+   "tema": "Qué es deep learning: representaciones vectoriales",
+   "detalle": "Se explica que cualquier dato puede convertirse en un vector denso y que los módulos son componibles como piezas de Lego.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 724,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Redes feedforward y la importancia de la profundidad",
+   "detalle": "Se presenta la red como apilado de predictores lineales y se interpreta la profundidad como representaciones jerárquicas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 822,
+   "fin_s": 1108
+  },
+  {
+   "inicio": "18:28",
+   "tema": "Entrenamiento: loss no convexa y mejoras de optimización",
+   "detalle": "Se repasa el entrenamiento con gradient descent sobre una superficie no convexa y se listan mejoras como Adam, dropout, inicialización y batch norm.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1108,
+   "fin_s": 1370
+  },
+  {
+   "inicio": "22:50",
+   "tema": "Convoluciones y filtros para datos con estructura espacial",
+   "detalle": "Se explican los filtros deslizantes, la conectividad local, el compartir parámetros y el max pooling.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1370,
+   "fin_s": 1852
+  },
+  {
+   "inicio": "30:52",
+   "tema": "Arquitecturas CNN: AlexNet, VGGNet y ResNet",
+   "detalle": "Se comparan las tres arquitecturas, el uso de ReLU, la profundidad creciente y cómo las conexiones residuales facilitan el flujo del gradiente, con una discusión sobre cómo diseñarlas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1852,
+   "fin_s": 2208
+  },
+  {
+   "inicio": "36:48",
+   "tema": "Redes recurrentes para modelar secuencias",
+   "detalle": "Se define la RNN como una función con estado oculto que se despliega en el tiempo y se distingue del SGD secuencial.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2208,
+   "fin_s": 2496
+  },
+  {
+   "inicio": "41:36",
+   "tema": "Modelo de lenguaje neuronal con encoder y decoder",
+   "detalle": "Se describe cómo una RNN predice la siguiente palabra y construye un estado oculto que resume la secuencia previa.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2496,
+   "fin_s": 2661
+  },
+  {
+   "inicio": "44:21",
+   "tema": "Vanishing y exploding gradients en dependencias largas",
+   "detalle": "Se explica por qué multiplicar muchas derivadas hace que los gradientes se achiquen o exploten, y cómo el gradient clipping mitiga el segundo caso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2661,
+   "fin_s": 2821
+  },
+  {
+   "inicio": "47:01",
+   "tema": "LSTM y el constant error carousel",
+   "detalle": "Se presenta la LSTM con su estado de celda interno, que permite que el gradiente viaje hacia atrás en el tiempo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2821,
+   "fin_s": 3011
+  },
+  {
+   "inicio": "50:11",
+   "tema": "Seq2seq con encoder-decoder y mecanismo de atención",
+   "detalle": "Se muestra cómo traducir secuencias comprimiéndolas en un vector y cómo la atención permite volver dinámicamente sobre la entrada.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3011,
+   "fin_s": 3238
+  },
+  {
+   "inicio": "53:58",
+   "tema": "Transformers: atención pura y mapas de atención",
+   "detalle": "Se explica la atención de auto-referencia que reemplaza a la RNN y cómo los mapas de atención permiten interpretar traducciones e imágenes.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3238,
+   "fin_s": 3397
+  },
+  {
+   "inicio": "56:37",
+   "tema": "Aprendizaje no supervisado: autoencoders y VAE",
+   "detalle": "Se introducen el autoencoder con PCA, las técnicas para evitar la copia trivial y el VAE como modelo de distribuciones sobre el espacio latente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3397,
+   "fin_s": 3863
+  },
+  {
+   "inicio": "1:04:23",
+   "tema": "BERT: preentrenamiento no supervisado y fine-tuning en SQuAD",
+   "detalle": "Se describe la tarea de llenado de tokens enmascarados, el preentrenamiento sobre texto sin etiquetar y el ajuste fino en SQuAD con resultados por encima del nivel humano.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3863,
+   "fin_s": 4277
+  },
+  {
+   "inicio": "1:11:17",
+   "tema": "Cierre: composicionalidad y aprendizaje de funciones",
+   "detalle": "Se resume la clase con la idea de que las redes son bloques componibles que permiten al software aprender la función dentro de una familia amplia.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4277,
+   "fin_s": 4377
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

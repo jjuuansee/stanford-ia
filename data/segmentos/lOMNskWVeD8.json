@@ -1,0 +1,137 @@
+{
+ "resumen": "Segunda clase sobre reinforcement learning: se repasan los algoritmos basados en valores (SARSA, Q-learning) y se generalizan con function approximation para espacios de estados grandes. Luego se introducen los métodos de policy gradient (REINFORCE), su derivación matemática y el uso de baselines para reducir la varianza.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Q-learning",
+  "SARSA",
+  "on-policy vs off-policy",
+  "bootstrapping",
+  "function approximation",
+  "imitation learning",
+  "policy gradient",
+  "REINFORCE",
+  "log-derivative trick",
+  "varianza y control variates",
+  "baseline",
+  "actor-critic"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del setting de RL",
+   "detalle": "Se recuerda el esquema agente-entorno, el MDP del tram, los rollouts y la utilidad como suma de recompensas descontadas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "Tipos de valores y enfoques de RL",
+   "detalle": "Se repasan v y q para pi y para la política óptima, y la distinción entre métodos model-based y model-free.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 316,
+   "fin_s": 512
+  },
+  {
+   "inicio": "08:32",
+   "tema": "Targets, on-policy y off-policy",
+   "detalle": "Se explica la forma general de la actualización hacia un target y la diferencia entre full rollouts y bootstrapping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 512,
+   "fin_s": 698
+  },
+  {
+   "inicio": "11:38",
+   "tema": "Comparación de los cuatro algoritmos",
+   "detalle": "Se ubican value iteration, model-free Monte Carlo, SARSA y Q-learning según sus componentes y se discute SARSA versus Q-learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 698,
+   "fin_s": 1019
+  },
+  {
+   "inicio": "16:59",
+   "tema": "Function approximation: motivación e ideas",
+   "detalle": "Se plantea por qué el enfoque tabular no escala a imágenes o texto y se parametriza Q con un modelo lineal o MLP.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1019,
+   "fin_s": 1304
+  },
+  {
+   "inicio": "21:44",
+   "tema": "Implementación de Q-learning parametrizado",
+   "detalle": "Se implementa Q-learning con features one-hot, loss cuadrática contra el target y actualización por gradiente con PyTorch.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1304,
+   "fin_s": 1759
+  },
+  {
+   "inicio": "29:19",
+   "tema": "Resultados y preguntas sobre convergencia",
+   "detalle": "Se comparan los valores aprendidos con los óptimos, se resume el enfoque y se discute por qué la loss cuadrática y la falta de garantías de convergencia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1759,
+   "fin_s": 2046
+  },
+  {
+   "inicio": "34:06",
+   "tema": "Métodos basados en política e imitation learning",
+   "detalle": "Se introduce la política como clasificador probabilístico y el imitation learning como aprendizaje supervisado con demostraciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2046,
+   "fin_s": 2428
+  },
+  {
+   "inicio": "40:28",
+   "tema": "Probabilidad de una trayectoria y objetivo",
+   "detalle": "Se escribe la probabilidad de un rollout con la regla de la cadena y se plantea maximizar la utilidad esperada directamente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2428,
+   "fin_s": 2685
+  },
+  {
+   "inicio": "44:45",
+   "tema": "Derivación del policy gradient",
+   "detalle": "Se deriva el gradiente de la utilidad esperada con el truco del log y se aproxima la esperanza con una muestra.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2685,
+   "fin_s": 3072
+  },
+  {
+   "inicio": "51:12",
+   "tema": "Algoritmo REINFORCE e intuición",
+   "detalle": "Se presenta REINFORCE como imitation learning ponderado por la utilidad y se resume el algoritmo on-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3072,
+   "fin_s": 3229
+  },
+  {
+   "inicio": "53:49",
+   "tema": "Implementación de REINFORCE",
+   "detalle": "Se implementa get_action con softmax y incorporate feedback con cross entropy por rollout, y se discute la inicialización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3229,
+   "fin_s": 3682
+  },
+  {
+   "inicio": "1:01:22",
+   "tema": "Reducción de varianza con control variates",
+   "detalle": "Se ilustra con un ejemplo numérico cómo restar un offset de media cero baja la varianza sin sesgar el estimador.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3682,
+   "fin_s": 4034
+  },
+  {
+   "inicio": "1:07:14",
+   "tema": "Baselines, actor-critic y cierre",
+   "detalle": "Se muestra que un baseline dependiente del estado no sesga el gradiente, se mencionan actor-critic y bootstrapping, y se resumen los tres enfoques de RL.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4034,
+   "fin_s": 4442
+  }
+ ],
+ "modelo": "sonnet"
+}

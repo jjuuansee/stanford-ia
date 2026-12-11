@@ -1,0 +1,209 @@
+{
+ "resumen": "Tatsu Hashimoto presenta riesgos y oportunidades de los large language models, con dos partes. La primera muestra que las métricas automáticas basadas en LLMs pueden depender de correlaciones espurias y fallar fuera de distribución. La segunda analiza los riesgos de privacidad del preentrenamiento con datos de internet y cómo differential privacy sobre modelos preentrenados puede mejorar esa situación.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "pre-training y fine-tuning",
+  "correlaciones espurias (spurious correlations)",
+  "evaluación automática con LLMs",
+  "distribution shift",
+  "factualidad en summarization",
+  "memorización de datos de entrenamiento",
+  "agregación de información y privacidad",
+  "differential privacy",
+  "DP-SGD y costo de memoria",
+  "extracción de datos de entrenamiento",
+  "adversarial head para eliminar sesgos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Contexto: preentrenamiento y salto de rendimiento en NLP",
+   "detalle": "Se presenta el progreso en SQuAD gracias al preentrenamiento sobre grandes corpus de internet y el paradigma de fine-tuning posterior.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 105
+  },
+  {
+   "inicio": "01:45",
+   "tema": "Confiabilidad de LLMs en tareas de alto riesgo",
+   "detalle": "Se plantea si se puede confiar en los LLMs para generar datos y evaluar modelos, y qué costos y riesgos trae el preentrenamiento con datos públicos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 105,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Privacidad como riesgo nuevo y plan de la charla",
+   "detalle": "Se introduce la privacidad como daño que surge al entrenar modelos con texto de internet y se anuncia la estructura de la charla.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 229,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Generación de datos sintéticos tipo SynthBio",
+   "detalle": "Se muestra cómo un LLM genera biografías sintéticas a partir de tablas tipo infobox y por qué esto abre la tendencia de usar modelos para crear datasets.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 321,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Evaluación automática de chatbots con modelos aprendidos",
+   "detalle": "Se describe la idea de entrenar evaluadores basados en LLMs con juicios humanos y se comparan sus correlaciones con las de los evaluadores humanos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 415,
+   "fin_s": 632
+  },
+  {
+   "inicio": "10:32",
+   "tema": "Métricas de factualidad y primeras sospechas",
+   "detalle": "Se muestra que las métricas de factualidad en summarization parecen correlacionar más con el solapamiento de palabras que con la evaluación humana.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 632,
+   "fin_s": 726
+  },
+  {
+   "inicio": "12:06",
+   "tema": "Correlaciones espurias: el caso de entailment",
+   "detalle": "Se explica con el ejemplo de entailment cómo un modelo puede aprender atajos como la presencia de negaciones en lugar de la tarea real.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 726,
+   "fin_s": 943
+  },
+  {
+   "inicio": "15:43",
+   "tema": "Métricas de diálogo y fallas fuera de distribución",
+   "detalle": "Se muestra que métricas aprendidas de diálogo se correlacionan más con heurísticas simples como perplexity y longitud que con humanos, y que fallan con datasets distintos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 943,
+   "fin_s": 1096
+  },
+  {
+   "inicio": "18:16",
+   "tema": "Distribution shift y necesidad de evaluación robusta",
+   "detalle": "Se discute por qué el rendimiento promedio en datos iid no alcanza y se propone probar los modelos fuera de su distribución de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1096,
+   "fin_s": 1219
+  },
+  {
+   "inicio": "20:19",
+   "tema": "Daños reales al elegir modelos con métricas de factualidad",
+   "detalle": "Se muestra con SalesForce y tres generaciones de summarization que las métricas automáticas rankean como mejor al modelo más viejo, perjudicando el progreso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1219,
+   "fin_s": 1434
+  },
+  {
+   "inicio": "23:54",
+   "tema": "Mitigación con capa adversarial contra correlaciones espurias",
+   "detalle": "Se describe una arquitectura con una cabeza adversarial que impide al modelo usar el solapamiento de palabras, mejorando la robustez sin costo claro en accuracy promedio.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1434,
+   "fin_s": 1558
+  },
+  {
+   "inicio": "25:58",
+   "tema": "Cierre de la primera parte y preguntas",
+   "detalle": "Se resume que hay que mirar la robustez de los modelos antes de confiar en ellos, y se responden preguntas sobre correlaciones espurias y su inventario.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1558,
+   "fin_s": 1711
+  },
+  {
+   "inicio": "28:31",
+   "tema": "Escalado de datos y presión por datos privados",
+   "detalle": "Se muestra la relación log-log entre tamaño del dataset y error, y por qué esto lleva a buscar datos cada vez más amplios, incluso privados o con copyright.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1711,
+   "fin_s": 1868
+  },
+  {
+   "inicio": "31:08",
+   "tema": "Caso real: chatbot entrenado con chats de app de citas",
+   "detalle": "Se relata el caso de una startup surcoreana que entrenó un chatbot con conversaciones íntimas de una app de citas y lo liberó, exponiendo datos personales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1868,
+   "fin_s": 1962
+  },
+  {
+   "inicio": "32:42",
+   "tema": "Taxonomía de privacidad y agregación de información",
+   "detalle": "Se usa la taxonomía de Solove para mostrar que los daños a la privacidad van más allá de la divulgación y que agregar datos dispersos es un daño en sí mismo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1962,
+   "fin_s": 2209
+  },
+  {
+   "inicio": "36:49",
+   "tema": "Caso legal DOJ vs. Reporters Committee",
+   "detalle": "Se analiza el fallo de la Corte Suprema sobre los rap sheets, que sostiene que compilar información de acceso difícil altera la expectativa de privacidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2209,
+   "fin_s": 2396
+  },
+  {
+   "inicio": "39:56",
+   "tema": "Memorización y extracción de datos de entrenamiento",
+   "detalle": "Se presenta el trabajo de Carlini que extrae texto memorizado de GPT-2 y muestra que los modelos más grandes memorizan más.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2396,
+   "fin_s": 2612
+  },
+  {
+   "inicio": "43:32",
+   "tema": "Memorización inevitable y límites de anonimizar a mano",
+   "detalle": "Se argumenta que la memorización puede ser inherente al entrenamiento actual y que los esquemas de privatización ad hoc como InstaHide se rompen fácilmente.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2612,
+   "fin_s": 2768
+  },
+  {
+   "inicio": "46:08",
+   "tema": "Differential privacy: garantía formal y dificultades prácticas",
+   "detalle": "Se explica differential privacy como garantía de que quitar un usuario casi no cambia la salida, y por qué aplicarla a redes profundas fue un fracaso previo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2768,
+   "fin_s": 2892
+  },
+  {
+   "inicio": "48:12",
+   "tema": "Differential privacy sobre LLMs preentrenados y fine-tuning",
+   "detalle": "Se propone preentrenar con datos públicos y hacer fine-tuning privado, y se muestra que ajustar los hiperparámetros hace casi competitivo el resultado privado.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2892,
+   "fin_s": 3080
+  },
+  {
+   "inicio": "51:20",
+   "tema": "Costo de memoria en DP-SGD y escalado de modelos",
+   "detalle": "Se explica que el cuello de botella no es estadístico sino computacional, porque DP-SGD requiere mucha memoria y se logran trucos en backpropagation para escalar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3080,
+   "fin_s": 3205
+  },
+  {
+   "inicio": "53:25",
+   "tema": "Ejemplos de generación privada y cierre de la segunda parte",
+   "detalle": "Se muestran reseñas de restaurantes generadas con epsilon 3 que son fluidas, y se resume que los LLMs traen riesgos pero también nuevas garantías de privacidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3205,
+   "fin_s": 3300
+  },
+  {
+   "inicio": "55:00",
+   "tema": "Preguntas sobre datos públicos y DP en preentrenamiento",
+   "detalle": "Se discute si la memorización podría evitarse con preprocesamiento, cómo funciona el ruido en DP y que el preentrenamiento privado todavía es un problema abierto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3300,
+   "fin_s": 3504
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

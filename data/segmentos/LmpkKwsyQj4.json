@@ -1,0 +1,193 @@
+{
+ "resumen": "La clase 16 de CS229 introduce el aprendizaje no supervisado, empezando por el algoritmo K-means y su interpretación como coordinate descent sobre la función de distorsión. Después presenta los Gaussian mixture models como generalización probabilística de K-means y GDA, y deriva el algoritmo EM a partir de la desigualdad de Jensen y el ELBO.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Aprendizaje no supervisado",
+  "K-means",
+  "Función de distorsión",
+  "Coordinate descent",
+  "Estimación de densidad",
+  "Gaussian mixture model (GMM)",
+  "Variables latentes",
+  "Soft k-means",
+  "Expectation-maximization (EM)",
+  "Desigualdad de Jensen",
+  "ELBO",
+  "Prior, posterior y evidence"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y contexto de la clase",
+   "detalle": "Se ubica la lección 16 dentro del curso y se anuncia el nuevo bloque de aprendizaje no supervisado con K-means, GMM y EM.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Repaso: supervisado, teoría del aprendizaje y RL",
+   "detalle": "Se recuerdan los temas previos: aprendizaje supervisado de X a Y, bias-variance y reinforcement learning con maximización de valor.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 35,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "Qué es el aprendizaje no supervisado",
+   "detalle": "Se define el problema con un dataset de X sin etiquetas Y y el objetivo de encontrar estructura en los datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 97,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Clasificación vs clustering: ambigüedad y ejemplo de marketing",
+   "detalle": "Se contrasta la clasificación supervisada con el clustering, se discute la ambigüedad de las soluciones y se ilustra con segmentación de clientes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 164,
+   "fin_s": 423
+  },
+  {
+   "inicio": "07:03",
+   "tema": "Algoritmo K-means: inicialización y alternancia de pasos",
+   "detalle": "Se describe K-means con centroides inicializados al azar, asignación al centroide más cercano y recálculo de medias hasta converger.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 423,
+   "fin_s": 694
+  },
+  {
+   "inicio": "11:34",
+   "tema": "Ejemplo visual de K-means y preguntas",
+   "detalle": "Se recorre con una visualización cómo evolucionan las asignaciones y los centroides, y se responden preguntas sobre usar clustering como clasificador.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 694,
+   "fin_s": 923
+  },
+  {
+   "inicio": "15:23",
+   "tema": "Convergencia y función de distorsión",
+   "detalle": "Se define la función de distorsión J(C, mu) y se explica que K-means converge a un mínimo local de esa función.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 923,
+   "fin_s": 990
+  },
+  {
+   "inicio": "16:30",
+   "tema": "K-means como coordinate descent y no convexidad",
+   "detalle": "Se interpreta K-means como coordinate descent sobre C y mu, y se explica por qué J no es convexa y el resultado depende de la inicialización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 990,
+   "fin_s": 1253
+  },
+  {
+   "inicio": "20:53",
+   "tema": "Estimación de densidad",
+   "detalle": "Se plantea el problema de estimar la densidad continua p(x) a partir de datos finitos y por qué es mal planteado sin supuestos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1253,
+   "fin_s": 1454
+  },
+  {
+   "inicio": "24:14",
+   "tema": "Mixture of Gaussians y generalización de GDA",
+   "detalle": "Se introduce el GMM como suma ponderada de gaussianas y se lo compara con GDA, quitando la etiqueta observada y la covarianza compartida.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1454,
+   "fin_s": 1714
+  },
+  {
+   "inicio": "28:34",
+   "tema": "Motivación: detección de anomalías en manufactura",
+   "detalle": "Un ejemplo ficticio de piezas de avión muestra cómo estimar p(x) para detectar piezas anómalas que son normales en cada atributo por separado.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1714,
+   "fin_s": 1906
+  },
+  {
+   "inicio": "31:46",
+   "tema": "Elección de k y adelanto de EM",
+   "detalle": "Se discute cómo elegir la cantidad de componentes k, se propone relacionarlo con bias-variance y se anuncia el framework EM.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1906,
+   "fin_s": 2067
+  },
+  {
+   "inicio": "34:27",
+   "tema": "Modelo GMM con variables latentes y log-verosimilitud",
+   "detalle": "Se formaliza el modelo con z multinomial, x condicional gaussiano, la terminología de latent, prior y posterior, y la log-verosimilitud marginal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2067,
+   "fin_s": 2690
+  },
+  {
+   "inicio": "44:50",
+   "tema": "Pasos E y M del GMM como soft k-means",
+   "detalle": "Se presentan los pasos E (pesos w_ij por posterior vía Bayes) y M (actualización de pi, mu y Sigma), mostrando que con pesos one-hot se recupera K-means.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2690,
+   "fin_s": 3381
+  },
+  {
+   "inicio": "56:21",
+   "tema": "Introducción al EM: MLE con variables latentes",
+   "detalle": "Se define EM como procedimiento para hacer maximum likelihood cuando parte de las variables no se observan, sin solución cerrada directa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3381,
+   "fin_s": 3557
+  },
+  {
+   "inicio": "59:17",
+   "tema": "Motivación: modelos generativos profundos",
+   "detalle": "Se conecta EM con VAE, GAN y modelos basados en flujos como marco conceptual común para entender estos métodos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3557,
+   "fin_s": 3620
+  },
+  {
+   "inicio": "1:00:20",
+   "tema": "Desigualdad de Jensen: definición e intuición",
+   "detalle": "Se define función convexa y la desigualdad de Jensen, con la intuición gráfica de la cuerda sobre la curva y el caso de igualdad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3620,
+   "fin_s": 4701
+  },
+  {
+   "inicio": "1:18:21",
+   "tema": "Ejemplos de funciones convexas y cóncavas",
+   "detalle": "Se repasan ejemplos como x², -x², rectas, exp(x) y log(x), y cómo se invierte la desigualdad para funciones cóncavas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4701,
+   "fin_s": 4952
+  },
+  {
+   "inicio": "1:22:32",
+   "tema": "Derivación del ELBO y condición de igualdad",
+   "detalle": "Se introduce una distribución q(z), se aplica Jensen a log p(x) para obtener el ELBO y se muestra que la igualdad vale cuando q es el posterior.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4952,
+   "fin_s": 5960
+  },
+  {
+   "inicio": "1:39:20",
+   "tema": "Algoritmo EM general: pasos E y M",
+   "detalle": "Se escribe el EM general: el paso E fija q como posterior y el paso M maximiza el ELBO en theta, válido para cualquier modelo de variables latentes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5960,
+   "fin_s": 6131
+  },
+  {
+   "inicio": "1:42:11",
+   "tema": "Intuición de cotas inferiores y convergencia del EM",
+   "detalle": "Se ilustra con un dibujo cómo cada ELBO toca log p(x) en theta actual, cómo las iteraciones llevan a un óptimo local, y se cierran preguntas sobre el cálculo del ELBO.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6131,
+   "fin_s": 6517
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,111 @@
+{
+ "resumen": "La clase compara dos métodos de clustering no supervisado con scikit-learn: K-means, que separa los datos en un número fijo de grupos, y el clustering jerárquico, que los construye de abajo hacia arriba. Se muestra cómo ajustar ambos, elegir cuántos clusters usar, leer un dendrograma y cortarlo por altura o por cantidad de grupos.",
+ "temas": [
+  "Fundamentos de ML",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "K-means",
+  "Clustering jerárquico",
+  "Aprendizaje no supervisado",
+  "Número de clusters (k)",
+  "n_init e inicializaciones aleatorias",
+  "Within cluster sum of squares",
+  "Linkage: complete, single y average",
+  "Matriz de distancias",
+  "Dendrograma",
+  "color_threshold",
+  "cut_tree"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: K-means versus clustering jerárquico",
+   "detalle": "Se presentan los dos métodos principales de clustering, uno de arriba hacia abajo y otro de abajo hacia arriba.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Ajuste de K-means con k=2 en datos sintéticos",
+   "detalle": "Se ajusta K-means con scikit-learn como método no supervisado y se revisan las etiquetas asignadas a cada punto.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 34,
+   "fin_s": 132
+  },
+  {
+   "inicio": "02:12",
+   "tema": "Visualización de los clusters por etiqueta",
+   "detalle": "Se grafica el scatter plot coloreado por cluster y se nota que K-means separa muy bien los dos grupos construidos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 132,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Probar K-means con tres clusters",
+   "detalle": "Se ajusta el mismo método con k=3 y se observa que la separación resulta menos clara que con dos grupos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 162,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Parámetro n_init y la inicialización aleatoria",
+   "detalle": "Se explica que K-means parte de asignaciones aleatorias que mejoran iterativamente, y que n_init prueba varias corridas y se queda con la de menor within cluster sum of squares.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 225,
+   "fin_s": 289
+  },
+  {
+   "inicio": "04:49",
+   "tema": "Clustering jerárquico y tipos de linkage",
+   "detalle": "Se contrasta el clustering jerárquico, que arranca con grupos chicos y los une, con K-means, y se comparan los linkages complete, single y average.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 289,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Ajuste jerárquico usando una matriz de distancias",
+   "detalle": "Se ajusta el clustering jerárquico con una matriz de distancias entre todas las observaciones, de 50 por 50 en este caso.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 352,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Primer dendrograma con complete linkage",
+   "detalle": "Se grafica el dendrograma con complete linkage y se explica que cada altura corresponde a la distancia en la que dos clusters se unieron.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 479,
+   "fin_s": 543
+  },
+  {
+   "inicio": "09:03",
+   "tema": "Cortar el dendrograma con un umbral de color",
+   "detalle": "Se muestra que cada corte del dendrograma define un cluster y que el argumento color_threshold permite elegir ese corte.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 543,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Cortar por cantidad de clusters con cut_tree",
+   "detalle": "Se explica cómo obtener cuatro o cinco clusters desde el árbol y se presenta la función cut_tree para hacer el corte.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 605,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Cortar el árbol por altura con cut_tree",
+   "detalle": "Se muestra que cut_tree también acepta una altura concreta, como 5, en lugar de un número de clusters.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 667,
+   "fin_s": 682
+  }
+ ],
+ "modelo": "haiku"
+}

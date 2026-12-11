@@ -1,0 +1,155 @@
+{
+ "resumen": "La clase repasa los algoritmos de aprendizaje por refuerzo basados en value functions y Q-functions, desde policy iteration hasta Q-learning y fitted Q-iteration, con ejemplos como QT-Opt para grasping. Después pasa a aprendizaje multitarea (imitation learning, Q-learning multitarea, PCGrad) y cierra con goal-conditioned RL y hindsight relabeling, que es el tema del Homework 3.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Policy iteration",
+  "Value iteration",
+  "Advantage function",
+  "Bellman optimality equation",
+  "Q-learning",
+  "Fitted Q-iteration",
+  "Target network",
+  "CEM (cross entropy method)",
+  "QT-Opt",
+  "Multi-task imitation learning",
+  "PCGrad (gradientes en conflicto)",
+  "Hindsight experience replay (HER)",
+  "Goal-conditioned RL"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios: tareas, encuesta y office hours",
+   "detalle": "Se recuerdan la entrega del Homework 2, la publicación del Homework 3, la encuesta de mitad de cuatrimestre y cómo chequear si las office hours son presenciales o virtuales.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Plan de la clase y repaso de predicción",
+   "detalle": "Se presenta el temario del día y se repasa la anatomía de un algoritmo de RL, con la estimación del retorno por Monte Carlo, Q-functions, advantage y bootstrapping.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 99,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Ejercicio del baterista y policy iteration",
+   "detalle": "Con el ejemplo del baterista se calculan V, Q y advantage de una policy y se deduce que elegir el arg max del advantage mejora la policy, lo que lleva a policy iteration.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 448,
+   "fin_s": 986
+  },
+  {
+   "inicio": "16:26",
+   "tema": "De advantage a Q y value iteration",
+   "detalle": "Se simplifica el arg max usando Q en lugar de advantage, se reemplaza la policy por el max de Q y se llega a value iteration.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 986,
+   "fin_s": 1269
+  },
+  {
+   "inicio": "21:09",
+   "tema": "Por qué fitear la value function no alcanza",
+   "detalle": "Se muestra que, para calcular el max sobre acciones con una value function, hace falta conocer la dinámica de transición, lo que no siempre está disponible.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1269,
+   "fin_s": 1520
+  },
+  {
+   "inicio": "25:20",
+   "tema": "Q-learning, Bellman equation y fitted Q-iteration",
+   "detalle": "Se reemplaza la value function por una Q-function que recibe estado y acción, se usan tuplas (s, a, s', r) del replay buffer y se explica el algoritmo de fitted Q-iteration con su target network.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1520,
+   "fin_s": 2189
+  },
+  {
+   "inicio": "36:29",
+   "tema": "Q-learning en continuo: CEM y QT-Opt",
+   "detalle": "Para acciones continuas se usa CEM como optimizador del max, y se presenta QT-Opt, el sistema de grasping de Google Brain que logra 96% de éxito con objetos no vistos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2189,
+   "fin_s": 2692
+  },
+  {
+   "inicio": "44:52",
+   "tema": "Multi-task imitation learning y BC-Z",
+   "detalle": "Se plantea el imitation learning multitarea como supervised learning con una señal que especifica la tarea, y se muestra BC-Z, que condiciona la policy en video o lenguaje natural para generalizar a tareas nuevas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2692,
+   "fin_s": 3078
+  },
+  {
+   "inicio": "51:18",
+   "tema": "Tareas dentro del estado y metadata en CARE",
+   "detalle": "Se modela el multi-task RL como un MDP que incluye el identificador de tarea en el estado, y se muestra cómo CARE usa descripciones en lenguaje natural en Meta-World para mejorar el aprendizaje.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3078,
+   "fin_s": 3524
+  },
+  {
+   "inicio": "58:44",
+   "tema": "Dificultades del multi-task RL y PCGrad",
+   "detalle": "Se muestra que entrenar tareas juntas rinde peor que hacerlo por separado, se analiza el conflicto entre gradientes de distintas tareas y se presenta PCGrad, que proyecta gradientes en conflicto.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3524,
+   "fin_s": 3808
+  },
+  {
+   "inicio": "1:03:28",
+   "tema": "Data sharing y hindsight relabeling",
+   "detalle": "Con el ejemplo del hockey se explica cómo reetiquetar una experiencia con otra tarea para duplicar los datos, y se discuten opciones para elegir a qué tarea reetiquetar.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3808,
+   "fin_s": 4065
+  },
+  {
+   "inicio": "1:07:45",
+   "tema": "Requisitos del relabeling y Q-learning vs policy gradient",
+   "detalle": "Se enumeran las condiciones para reetiquetar (reward conocida, dinámica compartida, algoritmo off-policy) y, con el ejemplo del cajón, se muestra que Q-learning puede aprovechar episodios negativos de otras tareas mientras policy gradient no.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4065,
+   "fin_s": 4344
+  },
+  {
+   "inicio": "1:12:24",
+   "tema": "QT-Opt multitarea y transfer a tareas nuevas",
+   "detalle": "Se extiende QT-Opt a múltiples tareas de manipulación con relabeling, con mejoras de 80% sobre baselines y 4x sobre single-task, además de fine-tuning rápido para tareas nuevas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4344,
+   "fin_s": 4534
+  },
+  {
+   "inicio": "1:15:34",
+   "tema": "Goal-conditioned RL con hindsight relabeling",
+   "detalle": "Se define el goal-conditioned RL, donde la tarea es un estado objetivo y la recompensa es la distancia, y se muestra cómo el relabeling con estados alcanzados ayuda a explorar; esto es el tema del Homework 3.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4534,
+   "fin_s": 4693
+  },
+  {
+   "inicio": "1:18:13",
+   "tema": "Goal-conditioned imitation learning sin RL",
+   "detalle": "Se explica que, con relabeling en hindsight, cualquier trayectoria sirve para hacer behavioral cloning condicionado a metas, y se muestra Learning Latent Plans for Play con datos de juego no estructurados.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4693,
+   "fin_s": 4820
+  },
+  {
+   "inicio": "1:20:20",
+   "tema": "Cierre y temas de las próximas clases",
+   "detalle": "Se resumen los cuatro enfoques vistos (Q-learning, imitation multitarea, policy gradient multitarea y Q-learning multitarea, goal-conditioned RL) y se anticipan modelos, meta-RL, exploración, datos offline y jerarquías.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4820,
+   "fin_s": 4869
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,185 @@
+{
+ "resumen": "Aidan repasa la arquitectura del Transformer (self-attention, multi-head attention y decoding autoregresivo con masking) y cuenta la historia de su desarrollo en Google. Después Jannik y Neil presentan las Non-Parametric Transformers (NPTs), que predicen usando interacciones entre todos los datapoints del dataset, con resultados en datos tabulares e imágenes y experimentos que prueban si el modelo realmente usa esas relaciones.",
+ "temas": [
+  "Transformers y atención",
+  "Teoría del aprendizaje",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "self-attention",
+  "multi-head attention",
+  "decoding autoregresivo en paralelo (teacher forcing)",
+  "masking causal",
+  "predicción paramétrica vs. no paramétrica",
+  "Non-Parametric Transformer (NPT)",
+  "atención entre datapoints",
+  "masking estocástico de features y targets",
+  "datos tabulares vs. XGBoost/CatBoost",
+  "experimento de corrupción",
+  "experimento de lookup semi-sintético",
+  "k-NN y deep kernel learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de self-attention y multi-head attention",
+   "detalle": "Aidan explica la diferencia entre atención source-target y self-attention, y cómo multi-head attention permite que cada cabeza aprenda un patrón distinto dentro de la secuencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Decoding autoregresivo en paralelo y masking causal",
+   "detalle": "Se muestra cómo entrenar alimentando los targets correctos para paralelizar el cálculo, y por qué hace falta una máscara para que la atención no mire al futuro.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 159,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Historia del desarrollo del paper Transformer en Google",
+   "detalle": "Aidan cuenta cómo el proyecto se armó en unos tres meses, con componentes que ya venían activados por defecto en Tensor2Tensor y que resultaron cruciales, como el learning rate warm-up y LayerNorm.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 415,
+   "fin_s": 764
+  },
+  {
+   "inicio": "12:44",
+   "tema": "Presentación de NPTs y motivación del enfoque",
+   "detalle": "Jannik introduce la idea de dejar de pensar solo en predicción paramétrica y de usar el dataset de entrenamiento directamente al predecir, con NPTs como arquitectura general.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 764,
+   "fin_s": 1046
+  },
+  {
+   "inicio": "17:26",
+   "tema": "NPTs frente a modelos no paramétricos clásicos",
+   "detalle": "Se comparan NPTs con métodos como Gaussian processes, k-NN y kernel methods, y se argumenta que NPTs son más versátiles y fáciles de usar.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1046,
+   "fin_s": 1171
+  },
+  {
+   "inicio": "19:31",
+   "tema": "Diferencias entre NPTs y meta-learning",
+   "detalle": "En el Q&A se discute si el problema es meta-learning: la conclusión es que aquí se entrena un solo modelo sobre un dataset fijo, mientras que meta-learning apunta a múltiples tareas o datasets.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1171,
+   "fin_s": 1425
+  },
+  {
+   "inicio": "23:45",
+   "tema": "Dataset completo como input y masking de entradas",
+   "detalle": "Neil describe las tres piezas de NPT: el dataset completo como matriz con una máscara binaria, atención entre datapoints en mini-batches y un objetivo de masking estilo BERT.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1425,
+   "fin_s": 1612
+  },
+  {
+   "inicio": "26:52",
+   "tema": "Embeddings por atributo y atención entre datapoints",
+   "detalle": "Se explica el embedding lineal por atributo con encodings de posición y de tipo de columna, y cómo la atención entre datapoints y entre atributos se alterna en capas apiladas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1612,
+   "fin_s": 1864
+  },
+  {
+   "inicio": "31:04",
+   "tema": "Objetivo de entrenamiento con masking estocástico",
+   "detalle": "Se detalla la pérdida con masking de features, que funciona como regularizador, y el masking de targets, que permite al modelo aprender lookups usando los targets de otros datapoints.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1864,
+   "fin_s": 2020
+  },
+  {
+   "inicio": "33:40",
+   "tema": "Mini-batching, escalabilidad y tamaño de datasets",
+   "detalle": "Se aclara que para datasets grandes se usa mini-batching como aproximación, que sin él se llega a unos 8.000 puntos, y se discute la eficiencia muestral en datasets chicos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2020,
+   "fin_s": 2177
+  },
+  {
+   "inicio": "36:17",
+   "tema": "Benchmarks tabulares contra XGBoost, CatBoost y LightGBM",
+   "detalle": "Se presentan los datasets elegidos y los baselines, y se muestra que NPT es el mejor modelo en 4 de los 10 datasets, usando rankings promedio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2177,
+   "fin_s": 2433
+  },
+  {
+   "inicio": "40:33",
+   "tema": "Por qué k-NN rinde peor y deep kernel learning",
+   "detalle": "Se explica que k-NN falla por necesitar razonamiento sobre las features, y se compara NPT con deep kernel learning, que no aprende las relaciones entre datapoints.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2433,
+   "fin_s": 2715
+  },
+  {
+   "inicio": "45:15",
+   "tema": "Test-time y por qué el masking evita hacer trampa",
+   "detalle": "Se aclara que a test se agregan los datos de prueba al dataset con el mismo masking, y que nunca se hace backprop sobre valores visibles en el input.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2715,
+   "fin_s": 2931
+  },
+  {
+   "inicio": "48:51",
+   "tema": "Cómo leer los rankings y las métricas reportadas",
+   "detalle": "Se aclara que los números de la tabla son rankings relativos entre métodos y no AUROC, accuracy o RMSE promedio; los valores completos están en el apéndice.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2931,
+   "fin_s": 3024
+  },
+  {
+   "inicio": "50:24",
+   "tema": "Experimento de corrupción: ¿usa NPT otros datapoints?",
+   "detalle": "Al permutar cada atributo entre los otros datapoints se rompen las interacciones: en protein el rendimiento cae desde el primer puesto al último, mientras que en algunos datasets no cambia nada.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3024,
+   "fin_s": 3184
+  },
+  {
+   "inicio": "53:04",
+   "tema": "Experimento de lookup semi-sintético con filas duplicadas",
+   "detalle": "Se arma un dataset con copias de cada fila con el target revelado, y se muestra con mapas de atención y correlación de Pearson que NPT aprende a copiar el target de la fila duplicada.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3184,
+   "fin_s": 3435
+  },
+  {
+   "inicio": "57:15",
+   "tema": "Intervenciones en test y el desafío del +1",
+   "detalle": "Se modifican los targets duplicados en test y el modelo ajusta sus predicciones con alta correlación; luego se suma +1 para mostrar que NPT aprende a restar 1, algo que k-NN no puede hacer.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3435,
+   "fin_s": 3623
+  },
+  {
+   "inicio": "1:00:23",
+   "tema": "Conclusiones y trabajo futuro de NPTs",
+   "detalle": "Neil resume que NPTs usan atención sobre todo el dataset con buenos resultados en tabular e imágenes, y que el trabajo futuro incluye escalar sin mini-batching y aplicar few-shot, domain adaptation y semi-supervised learning.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3623,
+   "fin_s": 3715
+  },
+  {
+   "inicio": "1:01:55",
+   "tema": "Relación con GNNs y extensión a lenguaje",
+   "detalle": "Se compara NPT con graph neural networks tratando cada datapoint como nodo de un grafo completo con relaciones aprendidas, y se discute si el enfoque sirve para lenguaje, ya que tabular generaliza datos categóricos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3715,
+   "fin_s": 3871
+  },
+  {
+   "inicio": "1:04:31",
+   "tema": "Datasets chicos vs. grandes y memorización en GPT",
+   "detalle": "En el cierre se plantea que los datasets grandes obligan a intercambiar cómputo de búsqueda por almacenamiento, y se pregunta si los parámetros de un modelo como GPT se usan para memorizar datos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3871,
+   "fin_s": 3943
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,136 @@
+{
+ "resumen": "Clase de Stanford CS224R que repasa policy gradients y actor-critic, y desarrolla cómo volverlos off-policy. Primero se ve PPO (importance weights, KL penalty, clipping y GAE) para dar múltiples gradient steps por batch, y luego un actor-critic con replay buffer que ajusta una Q function, lo que lleva a SAC. Se cierra comparando PPO, SAC e imitation learning con ejemplos en robots reales.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "policy gradient",
+  "value function y Q function",
+  "advantage function",
+  "importance weights",
+  "surrogate objective",
+  "KL divergence penalty",
+  "PPO clipping",
+  "GAE",
+  "replay buffer",
+  "off-policy actor-critic",
+  "Soft Actor-Critic (SAC)",
+  "bootstrapping"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: policy gradients y value functions",
+   "detalle": "Se recapitula el policy gradient con baseline, importance weights, y las definiciones de value, Q y advantage function con el ejemplo de AlphaGo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Repaso de actor-critic y plan de la clase",
+   "detalle": "Se recuerda el actor-critic on-policy con policy evaluation y se presentan PPO y SAC como objetivos de la clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 261,
+   "fin_s": 391
+  },
+  {
+   "inicio": "06:31",
+   "tema": "Importance weights y surrogate objective",
+   "detalle": "Se deriva el gradiente con importance ratio para tomar varios gradient steps y se construye el surrogate objective para usar autodiff.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 391,
+   "fin_s": 748
+  },
+  {
+   "inicio": "12:28",
+   "tema": "Por qué falla dar demasiados gradient steps",
+   "detalle": "Se explica que los advantages quedan desactualizados y la política puede overfittear, volviendo el aprendizaje inestable, con preguntas de los estudiantes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 748,
+   "fin_s": 1266
+  },
+  {
+   "inicio": "21:06",
+   "tema": "Mantener la política cerca: penalización KL",
+   "detalle": "Se agrega un término de KL divergence al surrogate objective con un hiperparámetro beta para que los advantages sigan siendo válidos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1266,
+   "fin_s": 1717
+  },
+  {
+   "inicio": "28:37",
+   "tema": "Clipping de importance weights en PPO",
+   "detalle": "Se recortan los ratios entre 1-epsilon y 1+epsilon para quitar el incentivo a alejarse de la política vieja.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1717,
+   "fin_s": 1943
+  },
+  {
+   "inicio": "32:23",
+   "tema": "El mínimo con el objetivo original",
+   "detalle": "Se toma el mínimo entre el objetivo clipeado y el original para obtener una cota inferior, con ejemplos de advantages extremos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1943,
+   "fin_s": 2271
+  },
+  {
+   "inicio": "37:51",
+   "tema": "Generalized Advantage Estimation (GAE)",
+   "detalle": "Se estima el advantage con una mezcla ponderada de n-step returns para balancear bias y varianza, con la duda sobre su necesidad.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2271,
+   "fin_s": 2530
+  },
+  {
+   "inicio": "42:10",
+   "tema": "Algoritmo PPO completo e hiperparámetros",
+   "detalle": "Se resume el loop de PPO, hiperparámetros típicos y una comparación con vanilla policy gradient en HalfCheetah, más preguntas sobre tuning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2530,
+   "fin_s": 2821
+  },
+  {
+   "inicio": "47:01",
+   "tema": "Hacia off-policy total: replay buffer",
+   "detalle": "Se introduce el replay buffer para reutilizar toda la experiencia pasada y se plantea el algoritmo actor-critic online con minibatches.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2821,
+   "fin_s": 2979
+  },
+  {
+   "inicio": "49:39",
+   "tema": "Por qué el algoritmo está roto",
+   "detalle": "Se discute que una value function ajustada con datos del buffer corresponde a una mezcla de políticas pasadas y no a la actual.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2979,
+   "fin_s": 3201
+  },
+  {
+   "inicio": "53:21",
+   "tema": "Ajustar la Q function con datos off-policy",
+   "detalle": "Se define Q recursivamente y se usa un target r + gamma Q(s', a') con a' muestreada de la política actual, discutiendo cobertura de acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3201,
+   "fin_s": 3905
+  },
+  {
+   "inicio": "1:05:05",
+   "tema": "Actualización del actor y soft actor-critic",
+   "detalle": "Se actualiza la política con log pi por Q sin baseline usando acciones de la política actual, lo que da SAC.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3905,
+   "fin_s": 4028
+  },
+  {
+   "inicio": "1:07:08",
+   "tema": "SAC vs PPO y ejemplos en robots",
+   "detalle": "Se compara la eficiencia de datos de SAC con la estabilidad de PPO, y se muestran ejemplos en robots reales, imitation learning y sim-to-real.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4028,
+   "fin_s": 4162
+  }
+ ],
+ "modelo": "sonnet"
+}

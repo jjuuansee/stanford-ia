@@ -1,0 +1,128 @@
+{
+ "resumen": "El video introduce la programación probabilística como una forma de definir redes bayesianas escribiendo programas que simulan el proceso generativo de los datos. Muestra cómo un programa corto equivale a la distribución conjunta de la red y recorre ejemplos clásicos como modelos de Markov, HMM, naive Bayes, LDA y el stochastic block model. Cierra con la idea de pensar primero en las cantidades de interés y después en cómo generan los datos observados.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Redes bayesianas",
+  "Programa probabilístico",
+  "Distribución conjunta",
+  "Proceso generativo",
+  "Distribución de Bernoulli",
+  "Inferencia probabilística",
+  "Cadena de Markov",
+  "Hidden Markov model (HMM)",
+  "Naive Bayes",
+  "Latent Dirichlet allocation (LDA)",
+  "Stochastic block model",
+  "Inferencia condicional"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de redes bayesianas y objetivo del módulo",
+   "detalle": "Se recuerda que una red bayesiana define una distribución conjunta a partir de distribuciones condicionales locales y se presenta la idea de describirla con programas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Primer programa probabilístico con variables B, E y A",
+   "detalle": "Se escribe un programa corto con muestras Bernoulli para B y E, y A igual a B o E, que equivale a la red y a su ecuación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 71,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "El programa como definición matemática de una distribución",
+   "detalle": "Se explica que un programa probabilístico produce asignaciones a las variables y que la probabilidad de cada asignación es la distribución conjunta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 135,
+   "fin_s": 167
+  },
+  {
+   "inicio": "02:47",
+   "tema": "Modelo de Markov para seguimiento de un objeto",
+   "detalle": "Un objeto se mueve a la derecha o hacia abajo con cierta probabilidad en cada paso, y la demo muestra cómo cambian las trayectorias según alpha.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 167,
+   "fin_s": 294
+  },
+  {
+   "inicio": "04:54",
+   "tema": "Condicionar trayectorias con evidencia en el modelo",
+   "detalle": "Se fija x10 en un valor observado y se muestrean solo las trazas del programa compatibles con esa evidencia, visualizando la distribución condicional.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 294,
+   "fin_s": 324
+  },
+  {
+   "inicio": "05:24",
+   "tema": "Modelo de lenguaje n-gram como red bayesiana",
+   "detalle": "Cada palabra se genera condicionada a la anterior, lo que da un modelo bigram usado para puntuar oraciones en reconocimiento de voz y traducción.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 324,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Hidden Markov model para seguimiento con sensores",
+   "detalle": "Se describen los estados ocultos de ubicación y las lecturas del sensor generadas en cada paso, y la pregunta típica de dónde está el objeto dado el sensor.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 387,
+   "fin_s": 449
+  },
+  {
+   "inicio": "07:29",
+   "tema": "Factorial HMM para seguimiento de múltiples objetos",
+   "detalle": "Se generaliza el HMM con dos objetos que comparten una única lectura de sensor en cada paso de tiempo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 449,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Naive Bayes para clasificación de documentos",
+   "detalle": "Se genera primero una clase para el documento y luego cada palabra de forma independiente dada la clase, y se pregunta por la etiqueta a partir del texto.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 513,
+   "fin_s": 576
+  },
+  {
+   "inicio": "09:36",
+   "tema": "Latent Dirichlet allocation y modelado de temas",
+   "detalle": "Un documento tiene una distribución sobre varios temas, cada palabra se genera a partir de un tema y se busca inferir los temas de cada palabra y del documento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 576,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Red de diagnóstico con enfermedades y síntomas",
+   "detalle": "Las enfermedades generan la activación de los síntomas, y para diagnosticar se consulta qué enfermedades son probables dados los síntomas reportados, ignorando los que faltan.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 676,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Stochastic block model para redes sociales",
+   "detalle": "Cada persona tiene un tipo y la probabilidad de que dos personas estén conectadas depende solo de los tipos de ambas, y se busca inferir los tipos a partir de la red.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 741,
+   "fin_s": 837
+  },
+  {
+   "inicio": "13:57",
+   "tema": "Paradigma generativo: de las cantidades de interés a los datos",
+   "detalle": "Se resume que muchos modelos siguen la idea de que variables ocultas H generan los datos observados E, invirtiendo el enfoque habitual de clasificación que parte de las entradas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 837,
+   "fin_s": 933
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

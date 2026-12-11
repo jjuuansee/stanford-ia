@@ -1,0 +1,114 @@
+{
+ "resumen": "Esta clase de CS224W (Leskovec, 2021) presenta el problema de subgraph matching y subgraph counting, y cómo plantearlo como un problema de machine learning con embeddings y GNNs. Antes de llegar a eso, define subgraphs inducidos, isomorfismo de grafos, network motifs, su frecuencia y su significancia frente a modelos nulos como Erdős-Rényi y el configuration model, usando el Z-score.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "subgraph matching",
+  "subgraph counting",
+  "induced subgraph",
+  "non-induced subgraph",
+  "graph isomorphism",
+  "subgraph isomorphism",
+  "NP-hard",
+  "network motif",
+  "frecuencia de subgraphs (graph-level y node-level)",
+  "modelo nulo",
+  "Erdős-Rényi random graph",
+  "configuration model",
+  "Z-score",
+  "perfil de significancia"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del problema de subgraph matching con redes neuronales",
+   "detalle": "Se introduce el objetivo de convertir un problema combinatorio clásico en un problema de machine learning usando embeddings y GNNs.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Bloques de construcción de grafos y ejemplo de moléculas",
+   "detalle": "Se compara el grafo con un objeto hecho de piezas tipo Lego y se muestra cómo las subestructuras comunes en moléculas determinan propiedades como la acidez.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 35,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Plan de la clase en tres pasos",
+   "detalle": "Se anticipa el recorrido: definir subgraphs y motifs, después usar GNNs para representar subgraphs y, por último, identificar subgraphs comunes en el espacio de embeddings.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 165,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Subgraphs inducidos por nodos y por aristas",
+   "detalle": "Se definen las dos formas de tomar un subgraph, según se elijan los nodos (y se tomen todas sus aristas) o se elijan las aristas (y se determinen los nodos), y cuándo conviene cada una.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 196,
+   "fin_s": 421
+  },
+  {
+   "inicio": "07:01",
+   "tema": "Isomorfismo de grafos y subgraph isomorphism",
+   "detalle": "Se explica el isomorfismo como una biyección que preserva aristas, se extiende a la contención de un grafo dentro de otro y se señala que el problema es NP-hard.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 421,
+   "fin_s": 741
+  },
+  {
+   "inicio": "12:21",
+   "tema": "Crecimiento de subgraphs y definición de network motifs",
+   "detalle": "Se muestra que la cantidad de subgraphs no isomorfos crece súper exponencialmente y se define motif como un patrón recurrente y significativo, inducido en pocos nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 741,
+   "fin_s": 1060
+  },
+  {
+   "inicio": "17:40",
+   "tema": "Frecuencia de subgraphs: nivel grafo y nivel nodo ancla",
+   "detalle": "Se definen dos formas de contar la frecuencia de un subgraph en el grafo objetivo: por conjuntos de nodos únicos o por cantidad de mapeos posibles de un nodo ancla.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1060,
+   "fin_s": 1281
+  },
+  {
+   "inicio": "21:21",
+   "tema": "Significancia de motifs y modelos nulos",
+   "detalle": "Se justifica comparar frecuencias contra grafos aleatorios y se presentan los modelos Erdős-Rényi (n y p) y el configuration model (con la misma secuencia de grados).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1281,
+   "fin_s": 1631
+  },
+  {
+   "inicio": "27:11",
+   "tema": "Z-score y perfil de significancia",
+   "detalle": "Se calcula el Z-score como la diferencia entre la frecuencia real y la media en grafos aleatorios, dividida por el desvío estándar, y se normaliza para obtener el perfil de significancia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1631,
+   "fin_s": 1890
+  },
+  {
+   "inicio": "31:30",
+   "tema": "Perfiles de motifs en redes reales",
+   "detalle": "Se comparan perfiles de significancia de redes web, sociales, de señalización y de otros tipos, y se interpreta por qué ciertos motifs (como el triángulo o los feed-forward loops) están sobre o subrepresentados.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1890,
+   "fin_s": 2081
+  },
+  {
+   "inicio": "34:41",
+   "tema": "Variaciones del concepto de motif y cierre",
+   "detalle": "Se mencionan extensiones a grafos dirigidos, coloreados y temporales, distintas definiciones de frecuencia y de null models, y se resumen las ideas clave: NP-hardness, motifs como bloques de construcción y el Z-score.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2081,
+   "fin_s": 2140
+  }
+ ],
+ "modelo": "haiku"
+}

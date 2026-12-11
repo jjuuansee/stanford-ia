@@ -1,0 +1,154 @@
+{
+ "resumen": "Naftali Tishby presenta su teoría de que el entrenamiento de redes neuronales profundas puede entenderse a partir de la teoría de la información, usando el «plano de información» para seguir cómo cambian la información sobre la entrada y sobre la etiqueta en cada capa. Según su análisis, el entrenamiento pasa por una fase de ajuste de etiquetas y otra de compresión por difusión del ruido del gradiente, y la cantidad de compresión se relaciona con la generalización y el número de muestras necesarias. La charla incluye evidencia experimental, críticas a las cotas PAC/VC clásicas y preguntas del público.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Información mutua",
+  "Plano de información",
+  "Data processing inequality",
+  "Cadena de Markov de representaciones",
+  "Cota PAC/VC y dimensión VC",
+  "Compresión de representaciones",
+  "Fase de ajuste y fase de difusión",
+  "Ruido del gradiente en SGD",
+  "Ecuación de Fokker-Planck",
+  "Curva rate-distortion",
+  "Equipartición asintótica",
+  "Colapso de dimensionalidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:11",
+   "tema": "Historia de las redes neuronales hasta el deep learning",
+   "detalle": "Repaso del neurón de McCulloch-Pitts, el perceptrón, la crítica de Minsky y Papert, el resurgimiento en los 80 y el auge de las redes profundas desde 2006.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 11,
+   "fin_s": 454
+  },
+  {
+   "inicio": "07:34",
+   "tema": "Tres ingredientes para entender el deep learning",
+   "detalle": "Se presenta el enfoque combinando una nueva teoría del aprendizaje, la teoría de la información y la dinámica estocástica del entrenamiento con SGD.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 454,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "Capas como cadena de Markov e información mutua",
+   "detalle": "Se modela la red como una cadena de representaciones y se definen la divergencia KL y la información mutua, con la desigualdad de procesamiento de datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 762,
+   "fin_s": 1204
+  },
+  {
+   "inicio": "20:04",
+   "tema": "Encoder, decoder y los dos números que predicen el resultado",
+   "detalle": "Cada capa se describe por la información de su encoder y de su decoder, que determinan el error de generalización y la complejidad muestral.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1204,
+   "fin_s": 1296
+  },
+  {
+   "inicio": "21:36",
+   "tema": "Trayectorias de las capas en el plano de información",
+   "detalle": "Se muestran experimentos repetidos cien veces en los que las capas evolucionan en el plano de información según avanza el entrenamiento.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1296,
+   "fin_s": 1609
+  },
+  {
+   "inicio": "26:49",
+   "tema": "Fases de aprendizaje: ajuste de etiquetas y olvido",
+   "detalle": "Una fase rápida de ajuste empírico de las etiquetas es seguida por una fase lenta en la que la red aprende a olvidar los detalles irrelevantes de la entrada.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1609,
+   "fin_s": 1924
+  },
+  {
+   "inicio": "32:04",
+   "tema": "Cotas PAC/VC clásicas y por qué no sirven aquí",
+   "detalle": "Se explica la cota de generalización basada en la cardinalidad o la dimensión VC y se argumenta que es vacía para redes con millones de parámetros.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1924,
+   "fin_s": 2207
+  },
+  {
+   "inicio": "36:47",
+   "tema": "Cuantización de la entrada y patrones típicos",
+   "detalle": "En lugar de cubrir la clase de hipótesis, se particiona la entrada en celdas homogéneas respecto de la etiqueta, usando equipartición asintótica de la teoría de la información.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2207,
+   "fin_s": 2487
+  },
+  {
+   "inicio": "41:27",
+   "tema": "Compresión como cota de generalización y sobrecompresión",
+   "detalle": "Se deriva una cota en función de la información mutua entre representación y entrada, se relaciona con la curva rate-distortion y se discute el sobreajuste por compresión excesiva con pocos datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2487,
+   "fin_s": 2956
+  },
+  {
+   "inicio": "49:16",
+   "tema": "Ruido del gradiente: fases de drift y difusión",
+   "detalle": "Se muestra la relación entre la media y la desviación estándar de los gradientes por capa, con dos fases: señal alta al principio y ruido dominante después.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2956,
+   "fin_s": 3332
+  },
+  {
+   "inicio": "55:32",
+   "tema": "Convergencia de las capas al bound óptimo",
+   "detalle": "Comparando con el algoritmo de Blahut-Arimoto, las capas quedan muy cerca de la curva óptima de información, formando un código sucesivamente refinable.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3332,
+   "fin_s": 3611
+  },
+  {
+   "inicio": "1:00:11",
+   "tema": "Dinámica de Langevin y por qué las redes profundas convergen más rápido",
+   "detalle": "Se explica la difusión del gradiente en dimensiones irrelevantes y cómo tener varias capas en paralelo acelera la compresión.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3611,
+   "fin_s": 3862
+  },
+  {
+   "inicio": "1:04:22",
+   "tema": "Proyección de capas y colapso de dimensionalidad",
+   "detalle": "Mediante escalado multidimensional se visualiza cómo las capas altas se agrupan en una variedad de baja dimensión que retiene la variable relevante.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3862,
+   "fin_s": 4142
+  },
+  {
+   "inicio": "1:09:02",
+   "tema": "Implicancias: simetría, transfer learning y neurociencia",
+   "detalle": "Se discuten las consecuencias de la teoría para la simetría del problema, la transferencia entre tareas y la crítica a interpretar neuronas individuales.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4142,
+   "fin_s": 4361
+  },
+  {
+   "inicio": "1:12:41",
+   "tema": "Preguntas sobre SGD, compresión y generalización",
+   "detalle": "Se responde qué papel cumple el ruido del SGD en la pérdida de información y cómo se conecta la compresión con las cotas de estabilidad.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4361,
+   "fin_s": 4612
+  },
+  {
+   "inicio": "1:16:52",
+   "tema": "Preguntas sobre número de capas y tamaño de mini-batch",
+   "detalle": "Se aclara que agregar capas sin límite es redundante, que la cantidad útil depende de las fases de la topología, y que el tamaño de mini-batch influye en el aprendizaje.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4612,
+   "fin_s": 5084
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

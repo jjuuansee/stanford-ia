@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase final de optimización sobre sharpness y el fenómeno del edge of stability. Se analiza cómo la sharpness se autoestabiliza en 2/eta con gradient descent full batch, usando central flow, y cómo interactúan momentum, batch size y optimizadores adaptativos como RMSProp. Se cierra con el rol de la sharpness en la generalización y con Sharpness-Aware Minimization (SAM).",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Teoría del aprendizaje",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "sharpness",
+  "edge of stability",
+  "umbral 2/eta",
+  "autoestabilización",
+  "central flow",
+  "progressive sharpening",
+  "momentum",
+  "scalar RMSProp",
+  "effective sharpness",
+  "preconditioner diagonal",
+  "flat minima",
+  "Sharpness-Aware Minimization (SAM)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Anuncios de tutorials y panorama de los tres bloques: edge of stability, sharpness con datos limitados y optimización de la sharpness.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Intuición clásica del umbral 2/eta",
+   "detalle": "En una cuadrática el entrenamiento diverge si la sharpness supera 2/eta, así que se esperaría que quede siempre por debajo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 133,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Fenómeno empírico: la sharpness se estabiliza",
+   "detalle": "En redes reales la sharpness supera el umbral, oscila y luego baja, estabilizándose en 2/eta en lugar de explotar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 229,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Self-stabilization y expansión de Taylor",
+   "detalle": "El tercer término de la expansión de Taylor equivale al gradiente de la sharpness y la reduce, explicando la autoestabilización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 514,
+   "fin_s": 674
+  },
+  {
+   "inicio": "11:14",
+   "tema": "Gradient flow vs central flow",
+   "detalle": "El gradient flow falla al cruzar el edge of stability; el central flow promedia las oscilaciones e incluye la regularización de sharpness.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 674,
+   "fin_s": 994
+  },
+  {
+   "inicio": "16:34",
+   "tema": "Derivación del noise schedule del central flow",
+   "detalle": "Imponiendo que la sharpness no cambie se despeja el sigma cuadrado y se verifican las predicciones de loss y eigenvalues.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 994,
+   "fin_s": 1150
+  },
+  {
+   "inicio": "19:10",
+   "tema": "Preguntas y river valley mental model",
+   "detalle": "Se discute qué predice el central flow, su relación con el river valley y cómo el annealing y el progressive sharpening afectan la sharpness.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1150,
+   "fin_s": 1804
+  },
+  {
+   "inicio": "30:04",
+   "tema": "Momentum y batch size en el edge of stability",
+   "detalle": "Con full batch momentum sube el umbral por 1+beta; con mini-batch dominado por ruido lo baja por 1-beta.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1804,
+   "fin_s": 2183
+  },
+  {
+   "inicio": "36:23",
+   "tema": "Scalar RMSProp y effective sharpness",
+   "detalle": "Se define la effective sharpness, que se estabiliza en 2 mientras la sharpness real crece, con dos fuerzas de estabilización (beta2 y nu).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2183,
+   "fin_s": 2594
+  },
+  {
+   "inicio": "43:14",
+   "tema": "Central flow para RMSProp y step size adaptativo",
+   "detalle": "RMSProp adapta el step size a la curvatura y además regulariza la sharpness, lo que acelera el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2594,
+   "fin_s": 2967
+  },
+  {
+   "inicio": "49:27",
+   "tema": "RMSProp completo como preconditioner diagonal",
+   "detalle": "Se analiza el preconditioner que RMSProp converge a resolver y su relación con usar el Hessian.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2967,
+   "fin_s": 3317
+  },
+  {
+   "inicio": "55:17",
+   "tema": "Resumen y problemas abiertos",
+   "detalle": "Limitaciones con cross-entropy, batch size y optimizadores modernos, y misterio de progressive sharpening.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3317,
+   "fin_s": 3448
+  },
+  {
+   "inicio": "57:28",
+   "tema": "Sharpness y generalización",
+   "detalle": "Intuición de flat minima, evidencia mixta en estudios empíricos y contraejemplos por reparametrización.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3448,
+   "fin_s": 3764
+  },
+  {
+   "inicio": "1:02:44",
+   "tema": "Sharpness-Aware Minimization (SAM)",
+   "detalle": "SAM optimiza la peor loss en un vecindario; funciona bien con label noise, aunque probablemente por otras razones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3764,
+   "fin_s": 3985
+  },
+  {
+   "inicio": "1:06:25",
+   "tema": "Flat minima, fine-tuning y cierre",
+   "detalle": "Sharpness-aware pretraining reduce el forgetting en fine-tuning; cierre sobre lo escurridizo de la sharpness como mental model.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3985,
+   "fin_s": 4272
+  }
+ ],
+ "modelo": "sonnet"
+}

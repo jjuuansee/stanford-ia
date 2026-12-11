@@ -1,0 +1,139 @@
+{
+ "resumen": "Clase de Stanford AA203 que cierra los métodos indirectos con un ejemplo numérico (solve BVP con tiempo final libre) y presenta los métodos directos para control óptimo en lazo abierto. Se comparan las transcripciones por collocation y por shooting con el problema de Zermelo, y se introduce sequential convex programming con trust regions y slack variables.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "indirect methods",
+  "two-point boundary value problem",
+  "time rescaling",
+  "free final time",
+  "direct methods",
+  "collocation (state and control parameterization)",
+  "shooting (control parameterization)",
+  "multiple shooting",
+  "Euler discretization",
+  "zero order hold",
+  "Zermelo's problem",
+  "sequential convex programming",
+  "trust region",
+  "slack variables"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de métodos indirectos y solve BVP",
+   "detalle": "Se recuerda que los métodos indirectos derivan condiciones de optimalidad que llevan a two-point boundary value problems y que los solvers asumen una forma estándar con tiempo final fijo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Truco de time rescaling para tiempo final libre",
+   "detalle": "Se normaliza el tiempo con tau entre 0 y 1, se multiplican las derivadas por tf y se agrega un estado dummy r con dinámica trivial en lugar de tf.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 131,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Condiciones de optimalidad de la partícula en una línea",
+   "detalle": "Se rederivan el Hamiltoniano, las ecuaciones de estado y costate, la condición de estacionariedad y la condición de borde extra por tiempo final libre.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 325,
+   "fin_s": 749
+  },
+  {
+   "inicio": "12:29",
+   "tema": "Implementación en código con solve BVP",
+   "detalle": "Se codifican las ODE reescaladas y los residuos de borde, y se verifica que tf = 4.47 coincide con la solución analítica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 749,
+   "fin_s": 940
+  },
+  {
+   "inicio": "15:40",
+   "tema": "Fortalezas de los métodos indirectos y paso a directos",
+   "detalle": "Se resumen las ventajas de los métodos indirectos (soluciones analíticas, estructura bang-bang, interpretabilidad) y se anticipa el auge de los directos en robótica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 940,
+   "fin_s": 1037
+  },
+  {
+   "inicio": "17:17",
+   "tema": "Métodos directos: collocation vs shooting",
+   "detalle": "Se explica que los directos discretizan el problema en un nonlinear program y se distinguen la parametrización de estados y controles frente a solo controles, con sus pros y contras.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1037,
+   "fin_s": 1420
+  },
+  {
+   "inicio": "23:40",
+   "tema": "Transcripción con Euler y zero order hold",
+   "detalle": "Se discretiza el tiempo, se asume control constante por intervalo, se integra la dinámica con Euler y se aproxima el costo como suma.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1420,
+   "fin_s": 1754
+  },
+  {
+   "inicio": "29:14",
+   "tema": "Problema de Zermelo con estados y controles",
+   "detalle": "Se plantea cruzar un río con corriente minimizando esfuerzo de control y se implementa con estados y controles como variables de optimización.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1754,
+   "fin_s": 2298
+  },
+  {
+   "inicio": "38:18",
+   "tema": "Sensibilidad al initial guess y warm start",
+   "detalle": "Con umax más restrictivo el solver falla, y se resuelve usando la solución del problema relajado como initial guess.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2298,
+   "fin_s": 2590
+  },
+  {
+   "inicio": "43:10",
+   "tema": "Control parametrization (single shooting) en código",
+   "detalle": "Solo los controles son variables y los estados se obtienen propagando la dinámica; se discuten restricciones de estado, tamaño del problema y elección de step size y optimizador.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2590,
+   "fin_s": 3422
+  },
+  {
+   "inicio": "57:02",
+   "tema": "Multiple shooting y esquemas más sofisticados",
+   "detalle": "Se resumen ambas familias y se mencionan híbridos como multiple shooting y métodos de colocación con polinomios (Hermite-Simpson, pseudospectral).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3422,
+   "fin_s": 3611
+  },
+  {
+   "inicio": "1:00:11",
+   "tema": "Idea de sequential convex programming",
+   "detalle": "Se propone resolver el problema no lineal con una secuencia de problemas convexos linealizando dinámica y costo alrededor de una trayectoria nominal.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3611,
+   "fin_s": 4366
+  },
+  {
+   "inicio": "1:12:46",
+   "tema": "Implementación de SCP con JAX",
+   "detalle": "Se calculan los Jacobianos con JAX, se arma el problema convexo en cada iteración y se discuten dudas sobre por qué usar SCP.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4366,
+   "fin_s": 4530
+  },
+  {
+   "inicio": "1:15:30",
+   "tema": "Trust regions, slack variables y cierre",
+   "detalle": "Se tratan la infeasibility y unboundedness artificiales con trust regions y slack variables penalizadas, se cita a Tedrake y se anticipa dynamic programming para closed loop.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4530,
+   "fin_s": 4829
+  }
+ ],
+ "modelo": "sonnet"
+}

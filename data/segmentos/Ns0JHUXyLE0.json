@@ -1,0 +1,96 @@
+{
+ "resumen": "Christopher Potts presenta cómo usar representaciones contextuales de Hugging Face (BERT) en modelos de PyTorch del código del curso, en dos niveles: featurization simple, donde BERT genera vectores de entrada congelados para una RNN, y fine-tuning completo, donde los parámetros de BERT se actualizan junto con una capa clasificadora. También muestra cómo extender clases base del curso (clasificadores, regresión lineal) con muy pocas líneas de código.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Contextual word representations",
+  "Featurization con BERT",
+  "Embeddings fijos vs contextuales",
+  "RNN que recibe vectores en lugar de tokens",
+  "Fine-tuning de BERT",
+  "Pooler output sobre el token [CLS]",
+  "Subclassing de TorchShallowNeuralClassifier",
+  "build_graph y build_dataset",
+  "Tokenizer de Hugging Face",
+  "Regresión lineal en PyTorch",
+  "Hiperparámetros y fit de la clase base"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: featurization y fine-tuning práctico",
+   "detalle": "Se presenta la idea de aprovechar representaciones contextuales en una arquitectura existente, con dos formas: featurization simple y fine-tuning completo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Ejemplos como listas de vectores en RNN",
+   "detalle": "Se explica que el modelo recibe listas de vectores y que los embeddings fijos asignan el mismo vector a cada aparición de una palabra, a diferencia de un modelo contextual.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 67,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "BERT como featurizador contextual para la RNN",
+   "detalle": "Se muestra cómo BERT convierte tokens en vectores contextuales que la RNN consume directamente, tomando la representación del token de clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 128,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Receta RNN con BERT sin embedding ni vocabulario",
+   "detalle": "Se configura el clasificador con use_embedding=False y vectorized=False, y se aclara que esto todavía no es fine-tuning porque BERT queda congelado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 190,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Subclassing de clasificadores de la clase base",
+   "detalle": "Se muestra cómo heredar de TorchShallowNeuralClassifier y reescribir build_graph para un softmax de una capa o una red más profunda, delegando optimización y datos a la clase base.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 222,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Regresión lineal como módulo personalizado",
+   "detalle": "Se construye un nn.Module de regresión lineal, ajustando la loss, build_dataset, predict y score para integrarlo al código base del curso.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 284,
+   "fin_s": 347
+  },
+  {
+   "inicio": "05:47",
+   "tema": "Fine-tuning de BERT con capa clasificadora",
+   "detalle": "Se define un nn.Module que carga BERT en modo train, agrega una capa densa encima y usa el pooler output, de modo que BERT y el clasificador se actualizan juntos durante el entrenamiento.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 347,
+   "fin_s": 409
+  },
+  {
+   "inicio": "06:49",
+   "tema": "Interfaz: build_graph y build_dataset con tokenizer",
+   "detalle": "Se explica que build_dataset usa el tokenizer de BERT para codificar en lote los datos y procesa las etiquetas para que PyTorch las pueda usar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 409,
+   "fin_s": 441
+  },
+  {
+   "inicio": "07:21",
+   "tema": "Cierre: otras opciones de representación de entrada",
+   "detalle": "Se cierra señalando que el pooler output es una elección simple y que otras representaciones de BERT podrían funcionar mejor como entrada del clasificador.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 441,
+   "fin_s": 459
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

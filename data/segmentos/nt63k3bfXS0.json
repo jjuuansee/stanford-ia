@@ -1,0 +1,201 @@
+{
+ "resumen": "La clase presenta los algoritmos generativos de aprendizaje, en contraste con los discriminativos como la regresión logística. Desarrolla Gaussian Discriminant Analysis (GDA) con sus parámetros y su estimación por máxima verosimilitud, y luego introduce Naive Bayes para clasificar texto, como el filtrado de spam.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Modelos generativos vs discriminativos",
+  "Regla de Bayes",
+  "Clase prior P(y)",
+  "Gaussiana multivariada",
+  "Matriz de covarianza compartida",
+  "Gaussian Discriminant Analysis (GDA)",
+  "Máxima verosimilitud conjunta",
+  "Frontera de decisión lineal",
+  "Sigmoide como forma de P(y|x)",
+  "Naive Bayes",
+  "Supuesto de independencia condicional",
+  "Representación bag of words binaria"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:03",
+   "tema": "Discriminativos vs generativos: introducción general",
+   "detalle": "Se presentan los algoritmos discriminativos vistos hasta ahora y se anuncia que la clase tratará algoritmos generativos, GDA y Naive Bayes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Enfoque generativo: modelar cada clase por separado",
+   "detalle": "Se contrasta buscar una frontera que separe las clases con modelar cómo luce cada clase (tumores malignos y benignos) y clasificar comparando contra esos modelos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 129,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Formalización: P(y|x) frente a P(x|y) y P(y)",
+   "detalle": "Se formaliza que el discriminativo aprende P(y|x) y el generativo aprende P(x|y) más la clase prior P(y), y que con Bayes se obtiene P(y|x).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 262,
+   "fin_s": 497
+  },
+  {
+   "inicio": "08:17",
+   "tema": "GDA: supuesto de features gaussianas por clase",
+   "detalle": "Se plantea el supuesto central de GDA: dado y, las features continuas x siguen una distribución gaussiana, con x en R^n y sin el término x0 = 1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 497,
+   "fin_s": 591
+  },
+  {
+   "inicio": "09:51",
+   "tema": "Gaussiana multivariada: media y covarianza",
+   "detalle": "Se define la gaussiana multivariada con vector de media y matriz de covarianza, y se muestra con ejemplos cómo cambian la forma y la orientación al variar Σ y μ.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 591,
+   "fin_s": 1129
+  },
+  {
+   "inicio": "18:49",
+   "tema": "Parámetros del modelo GDA: μ0, μ1, Σ y φ",
+   "detalle": "Se escriben P(x|y=0), P(x|y=1) y P(y) como Bernoulli con parámetro φ, y se explica que ambas clases comparten la misma Σ pero tienen medias distintas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1129,
+   "fin_s": 1412
+  },
+  {
+   "inicio": "23:32",
+   "tema": "Máxima verosimilitud conjunta del modelo generativo",
+   "detalle": "Se define la verosimilitud conjunta P(x,y) como función objetivo, a diferencia de la verosimilitud condicional usada en los discriminativos, y se plantea su maximización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1412,
+   "fin_s": 1625
+  },
+  {
+   "inicio": "27:05",
+   "tema": "Estimadores de máxima verosimilitud para φ, μ y Σ",
+   "detalle": "Se obtienen las fórmulas cerradas: φ como fracción de positivos, μ0 y μ1 como promedios por clase y Σ como covarianza ponderada, con intuición de conteo y promedio.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1625,
+   "fin_s": 2036
+  },
+  {
+   "inicio": "33:56",
+   "tema": "Predicción con Bayes y notación arg max",
+   "detalle": "Se explica cómo predecir la clase más probable usando Bayes y arg max, y que el denominador P(x) puede omitirse si solo se necesita la clase.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2036,
+   "fin_s": 2196
+  },
+  {
+   "inicio": "36:36",
+   "tema": "Comparación visual: regresión logística vs GDA",
+   "detalle": "Sobre un mismo dataset 2D se muestra cómo la regresión logística converge a una línea separadora con gradient descent, mientras GDA ajusta dos gaussianas y obtiene otra frontera.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2196,
+   "fin_s": 2356
+  },
+  {
+   "inicio": "39:16",
+   "tema": "Frontera lineal, Σ compartida y preguntas de la clase",
+   "detalle": "Se explica que Σ compartida produce una frontera lineal, que usar Σ distintas agrega parámetros y vuelve la frontera no lineal, y se responden preguntas sobre simetría de Σ y autovectores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2356,
+   "fin_s": 2454
+  },
+  {
+   "inicio": "40:54",
+   "tema": "GDA y regresión logística: ambos producen una sigmoide",
+   "detalle": "Se muestra que P(y=1|x) en GDA tiene forma sigmoide, por lo que ambos modelos llegan a una función logística, aunque con parámetros distintos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2454,
+   "fin_s": 2905
+  },
+  {
+   "inicio": "48:25",
+   "tema": "Supuestos fuertes vs débiles: GDA y regresión logística",
+   "detalle": "Se argumenta que GDA hace supuestos más fuertes que implican la forma logística, por lo que es más eficiente si son correctos, mientras la regresión logística es más robusta.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2905,
+   "fin_s": 3381
+  },
+  {
+   "inicio": "56:21",
+   "tema": "Eficiencia computacional de GDA frente a iteraciones",
+   "detalle": "Se señala que GDA no requiere procesos iterativos, solo calcular medias y covarianzas, lo que lo hace útil cuando hay que entrenar muchos modelos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3381,
+   "fin_s": 3476
+  },
+  {
+   "inicio": "57:56",
+   "tema": "Covarianzas distintas y tests de normalidad",
+   "detalle": "Se responde qué pasa con covarianzas distintas (frontera cuadrática) y se discute si conviene testear la normalidad antes de usar GDA, con la práctica de mirar los datos y usar conocimiento del dominio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3476,
+   "fin_s": 3601
+  },
+  {
+   "inicio": "1:00:01",
+   "tema": "Big data vs habilidad de diseño con pocos datos",
+   "detalle": "Se argumenta que con muchos datos casi todos los métodos rinden bien, pero con pocos datos la elección de supuestos correctos marca la diferencia entre equipos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3601,
+   "fin_s": 3727
+  },
+  {
+   "inicio": "1:02:07",
+   "tema": "Familia exponencial y extensión a múltiples clases",
+   "detalle": "Se menciona que si ambas clases pertenecen a la misma familia exponencial con distinto parámetro natural, la posterior es logística, y se introduce softmax para más de dos clases.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3727,
+   "fin_s": 3828
+  },
+  {
+   "inicio": "1:03:48",
+   "tema": "Naive Bayes: clasificación de texto y filtro de spam",
+   "detalle": "Se introduce Naive Bayes como primera incursión en procesamiento de lenguaje natural, con ejemplos como filtrado de spam y clasificación de descripciones de productos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3828,
+   "fin_s": 3927
+  },
+  {
+   "inicio": "1:05:27",
+   "tema": "Representación del email como vector binario",
+   "detalle": "Se construye un vocabulario de las palabras más frecuentes y cada email se representa como un vector binario que indica si cada palabra aparece.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3927,
+   "fin_s": 4122
+  },
+  {
+   "inicio": "1:08:42",
+   "tema": "Supuesto de independencia condicional en Naive Bayes",
+   "detalle": "Se explica que, dada la clase, la aparición de cada palabra es independiente de las demás, lo que reduce drásticamente el número de parámetros, aunque el supuesto no sea estrictamente cierto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4122,
+   "fin_s": 4387
+  },
+  {
+   "inicio": "1:13:07",
+   "tema": "Parámetros y estimación por conteo en Naive Bayes",
+   "detalle": "Se definen φ_j|y=1, φ_j|y=0 y φ_y, y se obtienen sus estimadores de máxima verosimilitud como fracciones de conteo en el conjunto de entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4387,
+   "fin_s": 4665
+  },
+  {
+   "inicio": "1:17:45",
+   "tema": "Ventajas de Naive Bayes y problema de probabilidades cero",
+   "detalle": "Se destaca que el algoritmo es eficiente y admite actualizaciones incrementales, aunque la regresión logística suele ser mejor, y se anticipa que el problema de probabilidades cero se tratará con Laplace smoothing en la próxima clase.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4665,
+   "fin_s": 4732
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

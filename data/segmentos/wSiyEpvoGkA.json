@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de Stanford CS224R sobre meta reinforcement learning. Se plantea el problema de adaptarse rápido a nuevas tareas con poca experiencia y se presentan los métodos black-box (sequence models con memoria entrenados entre MDPs). Se discuten sus desafíos de optimización y exploración, y alternativas como posterior sampling.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "meta-RL",
+  "few-shot adaptation",
+  "in-context learning",
+  "black-box meta-RL",
+  "sequence model con memoria",
+  "exploración vs explotación",
+  "POMDP",
+  "task inference (latente z)",
+  "posterior sampling (Thompson)",
+  "test-time compute",
+  "goal-conditioned RL",
+  "replay buffer off-policy"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: multi-task y goal-conditioned RL",
+   "detalle": "Se recapitula el MDP agregado con task descriptor y el goal-conditioned RL como caso especial self-supervised.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Motivación: aprender como lo hacen los humanos",
+   "detalle": "Con el ejemplo de la máquina de espresso se muestra la brecha de eficiencia entre humanos y RL desde cero, y la idea de aprovechar experiencia previa.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 162,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Fine-tuning, multi-task y meta-learning como transfer",
+   "detalle": "Se comparan las formas de transferir conocimiento: fine-tuning, zero-shot por multi-task y few-shot por meta-learning, con la dataset como task descriptor.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 352,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Few-shot learning fuera de RL",
+   "detalle": "Ejemplos de clasificación de imágenes few-shot y de in-context learning en LLMs, donde el modelo condiciona en un dataset de entrenamiento.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 542,
+   "fin_s": 728
+  },
+  {
+   "inicio": "12:08",
+   "tema": "Problema de meta-RL y ejemplos",
+   "detalle": "Se plantea el caso del maze y el desafío de exploración, la distribución de tareas, y aplicaciones en robots, manipulación y LLMs.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 728,
+   "fin_s": 984
+  },
+  {
+   "inicio": "16:24",
+   "tema": "Meta-RL vs transfer learning: formalización",
+   "detalle": "Se aclara que meta-RL optimiza explícitamente la transferibilidad y se formaliza con notación el dataset de adaptación y las políticas de exploración y tarea.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 984,
+   "fin_s": 1235
+  },
+  {
+   "inicio": "20:35",
+   "tema": "Black-box meta-RL: arquitectura y algoritmo",
+   "detalle": "Una política con memoria recibe estados, acciones y rewards a lo largo de varios episodios y se entrena sobre muchos MDPs maximizando el retorno.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1235,
+   "fin_s": 1883
+  },
+  {
+   "inicio": "31:23",
+   "tema": "Arquitecturas y ejemplo de navegación en mazes",
+   "detalle": "Se ven RNNs, self-attention y deep sets, y un ejemplo de maze donde el agente explora en el primer episodio y va directo a la meta en el segundo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1883,
+   "fin_s": 2330
+  },
+  {
+   "inicio": "38:50",
+   "tema": "Meta-RL y test-time compute en LLMs",
+   "detalle": "Se conecta meta-RL con razonar en modelos como DeepSeek-R1, optimizando el uso eficiente de tokens según la dificultad del problema.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2330,
+   "fin_s": 2521
+  },
+  {
+   "inicio": "42:01",
+   "tema": "Meta-RL como inferencia de tarea y POMDP",
+   "detalle": "La experiencia sirve para inferir un latente z de la tarea, por lo que meta-RL se ve como una generalización del goal-conditioned y como un POMDP.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2521,
+   "fin_s": 2962
+  },
+  {
+   "inicio": "49:22",
+   "tema": "Eficiencia de muestras: on-policy vs off-policy",
+   "detalle": "Se muestra que usar un algoritmo off-policy con replay buffer por tarea hace el meta-training mucho más eficiente en datos, y se resumen ventajas y dificultades.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2962,
+   "fin_s": 3245
+  },
+  {
+   "inicio": "54:05",
+   "tema": "Desafío de exploración en el entrenamiento end-to-end",
+   "detalle": "Con el ejemplo de los pasillos y el cartel, se explica el problema de chicken-and-egg entre aprender a explorar y a explotar con reward esparso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3245,
+   "fin_s": 3749
+  },
+  {
+   "inicio": "1:02:29",
+   "tema": "Posterior sampling y sus limitaciones",
+   "detalle": "Se muestra la solución con Thompson sampling sobre z, su fallo cuando hay pistas informativas y otras alternativas como intrinsic rewards.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3749,
+   "fin_s": 4151
+  }
+ ],
+ "modelo": "sonnet"
+}

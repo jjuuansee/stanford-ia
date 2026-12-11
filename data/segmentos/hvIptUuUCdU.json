@@ -1,0 +1,156 @@
+{
+ "resumen": "Carey Nachenberg (Symantec y UCLA) presenta una introducción intuitiva al deep learning, con pocas matemáticas. Parte del modelo de Ising de la física y de la energía y la distribución de Boltzmann, y llega a las Restricted Boltzmann Machines y a las Deep Belief Networks, que aprenden representaciones jerárquicas sin feature engineering manual. Cierra con los catalizadores del auge actual (GPUs, datos, entrenamiento capa por capa) y con ejemplos de reconocimiento de voz e imágenes.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Deep learning como aprendizaje de representaciones jerárquicas",
+  "Feature engineering manual vs. aprendizaje automático de features",
+  "Modelo de Ising",
+  "Función de energía",
+  "Distribución de Boltzmann",
+  "Restricted Boltzmann Machine (RBM)",
+  "Modelo generativo y muestreo de Gibbs",
+  "Gradient descent para ajustar pesos",
+  "Entrenamiento capa por capa (greedy layer-wise pre-training)",
+  "Deep Belief Network",
+  "Detección de anomalías por reconstrucción",
+  "GPUs para deep learning",
+  "ImageNet y error top-5",
+  "Datos masivos como catalizador"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la charla y objetivo intuitivo",
+   "detalle": "El expositor se presenta, aclara que no es matemático y plantea que la meta es dar una intuición de qué es el deep learning y por qué funciona.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 135
+  },
+  {
+   "inicio": "02:15",
+   "tema": "Qué es machine learning y deep learning",
+   "detalle": "Se define machine learning como algoritmos que aprenden conceptos a partir de datos y deep learning como el aprendizaje de capas de abstracciones cada vez más complejas.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 135,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Feature engineering manual frente a features automáticas",
+   "detalle": "Se compara el ML tradicional, donde un humano diseña las features (por ejemplo, palabras clave de spam), con el deep learning, que descubre lo relevante por sí solo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 259,
+   "fin_s": 321
+  },
+  {
+   "inicio": "05:21",
+   "tema": "Modelo de Ising: spins, pesos y simulación",
+   "detalle": "Se introduce el modelo de Ising de la física, con átomos que apuntan arriba o abajo y pesos que los correlacionan, y se muestra una simulación probabilística de una carita feliz.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 321,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Energía del sistema y distribución de Boltzmann",
+   "detalle": "Se define la energía de una configuración y cómo las configuraciones de baja energía aparecen con mayor probabilidad, lo que lleva a la distribución de Boltzmann.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 663,
+   "fin_s": 1192
+  },
+  {
+   "inicio": "19:52",
+   "tema": "Modelo de Ising 3D: capas visible y oculta",
+   "detalle": "Se pasa a dos planos conectados solo entre sí, uno visible y otro oculto, y se muestra cómo el sistema genera patrones (daydreaming) según sus pesos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1192,
+   "fin_s": 1943
+  },
+  {
+   "inicio": "32:23",
+   "tema": "Hinton y Sejnowski: RBMs y entrenamiento por gradient descent",
+   "detalle": "Se explica cómo Hinton y Sejnowski usaron las RBMs para codificar memorias y cómo gradient descent ajusta los pesos para que una imagen de entrenamiento tenga baja energía.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1943,
+   "fin_s": 2162
+  },
+  {
+   "inicio": "36:02",
+   "tema": "Regularidades entre imágenes y features ocultas",
+   "detalle": "Se muestra cómo los pesos aprendidos capturan regularidades comunes entre imágenes, como partes de ojos o narices, que se representan en las neuronas ocultas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2162,
+   "fin_s": 2814
+  },
+  {
+   "inicio": "46:54",
+   "tema": "Analogía del chef y representación oculta de la imagen",
+   "detalle": "Una analogía con el tomate en la cocina ilustra cómo la RBM detecta elementos comunes, y al fijar la capa visible las neuronas ocultas forman una descripción de alto nivel de la imagen.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2814,
+   "fin_s": 2998
+  },
+  {
+   "inicio": "49:58",
+   "tema": "Apilado de RBMs y Deep Belief Networks",
+   "detalle": "Se entrena una segunda RBM sobre las representaciones de la primera, lo que da capas sucesivas de abstracción y forma una Deep Belief Network.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2998,
+   "fin_s": 3277
+  },
+  {
+   "inicio": "54:37",
+   "tema": "Niveles de abstracción: bordes, rasgos faciales y neurona de gato",
+   "detalle": "Se describe cómo las capas profundas pasan de bordes a partes de rostros y caras completas, y el ejemplo del sistema de Google que aprendió a detectar gatos sin etiquetas.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3277,
+   "fin_s": 3529
+  },
+  {
+   "inicio": "58:49",
+   "tema": "Reconstrucción de inputs ruidosos y detección de anomalías",
+   "detalle": "El modelo reconstruye rostros parciales o ruidosos y, si la entrada no se parece a lo entrenado, la reconstrucción difiere mucho, lo que sirve para detectar anomalías en seguridad informática.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3529,
+   "fin_s": 3747
+  },
+  {
+   "inicio": "1:02:27",
+   "tema": "Resultados recientes en voz e imágenes",
+   "detalle": "Se presentan Deep Speech de Baidu, el resultado de Microsoft en ImageNet (4,94% de error top-5, mejor que el humano) y DeepFace de Facebook, comparándolos con sistemas hechos a mano.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3747,
+   "fin_s": 4185
+  },
+  {
+   "inicio": "1:09:45",
+   "tema": "Catalizadores: GPUs, datos y entrenamiento capa por capa",
+   "detalle": "Se explica por qué hubo un auge reciente: el entrenamiento greedy layer-wise de Hinton en 2006, el poder de cómputo de las GPUs y la enorme cantidad de datos de internet.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4185,
+   "fin_s": 4337
+  },
+  {
+   "inicio": "1:12:17",
+   "tema": "Memoria visual humana como analogía",
+   "detalle": "Se propone que el cerebro podría codificar memorias visuales como activaciones de neuronas de alto nivel (tipo neurona de gato), no como imágenes completas, lo que explicaría la reconstrucción y la detección de anomalías.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4337,
+   "fin_s": 4589
+  },
+  {
+   "inicio": "1:16:29",
+   "tema": "Conclusión y cierre",
+   "detalle": "Se resume que el deep learning aprende niveles de abstracción útiles para clasificar, reconstruir, detectar anomalías y buscar, y el expositor cierra con una mención a su novela.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4589,
+   "fin_s": 4666
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

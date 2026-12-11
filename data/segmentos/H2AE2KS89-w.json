@@ -1,0 +1,71 @@
+{
+ "resumen": "La clase usa un dataset sobre el tiempo que tarda en publicarse un ensayo clínico, tratado con análisis de supervivencia aunque no sea supervivencia real. Se ajusta un modelo de Cox con la variable de resultado positivo o negativo, se comparan los resultados con el logrank test y se muestra cómo agregar variables puede cambiar la significancia de una variable por efecto de confusión. Al final se propone como ejercicio un logrank multivariado con datos simulados de call center.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Análisis de supervivencia",
+  "Tiempo hasta el evento",
+  "Modelo de Cox",
+  "Hazard",
+  "Logrank test",
+  "Curvas de supervivencia",
+  "Variable categórica",
+  "Error estándar",
+  "Factores de confusión",
+  "p-valor",
+  "Logrank test multivariado"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Tiempo hasta publicación como dato de supervivencia",
+   "detalle": "Se presenta el dataset de ensayos clínicos y se aclara que el análisis de supervivencia sirve para cualquier dato de tiempo hasta un evento, no solo para supervivencia real.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Variable posres: resultados positivos y negativos",
+   "detalle": "Se explica la variable categórica posres, que indica si el ensayo tuvo resultado positivo (1) o negativo (0), y por qué los negativos se publican menos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 31,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Modelo de Cox y logrank test con posres",
+   "detalle": "Se interpreta el hazard como tiempo hasta el evento de publicación y se ajusta un Cox con posres, comparándolo con el logrank test sobre la curva completa de supervivencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 63,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Modelo multivariable: quitar mech y agregar impact",
+   "detalle": "Se elimina la variable de mecanismo de financiamiento, se incorpora impact como medida posterior a la publicación y se observa que algunas variables pasan a ser significativas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 159,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Confusión: posres se vuelve significativo",
+   "detalle": "Se muestra que, al incluir más variables, el efecto de posres gana significancia porque otros factores estaban interfiriendo, igual que en la regresión lineal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 192,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Logrank multivariado en datos de call center",
+   "detalle": "Se presenta el ejemplo simulado de call center con variables de tres niveles, se introduce el logrank multivariado con tablas de 2x3 o 3x2, y se deja el análisis como tarea.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 254,
+   "fin_s": 299
+  }
+ ],
+ "modelo": "haiku"
+}

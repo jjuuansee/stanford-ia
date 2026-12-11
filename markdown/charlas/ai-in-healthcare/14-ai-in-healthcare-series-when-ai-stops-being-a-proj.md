@@ -1,0 +1,34 @@
+# AI in Healthcare Series: When AI Stops Being a Project
+
+**AI in Healthcare** · Clase 14 de 16 · 36 min · [Ver en YouTube](https://www.youtube.com/watch?v=ZlLV9ZHauAM)
+
+## Resumen
+
+Conversación de un podcast sobre IA en salud con Sandeep Dadlani, CEO de Optum Insight, y los hosts. Discuten cómo los agentes de IA pasan de tareas simples a flujos largos, por qué las empresas de salud tienen dificultades para rediseñar sus procesos, y cómo manejar costos, dependencia de proveedores y la velocidad con que cambian los modelos. Cierran con la idea de que la IA debe ser una forma de trabajar y no un proyecto aislado.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Prompting, razonamiento y agentes](../../temas/prompting-razonamiento-y-agentes.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md)
+
+**Conceptos:** agentes de IA, tareas de largo horizonte, harness (capa de orquestación de modelos), lock-in con un proveedor, consumo de tokens y costos, modelos open weight, benchmarks y decisiones de modelo, build vs. buy, commoditización de modelos, OCR vs. LLMs multimodales, reimaginación de workflows, gobernanza de agentes
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=ZlLV9ZHauAM) | **Presentación del invitado y anécdota de compras con Gemini** | Los hosts presentan a Sandeep Dadlani y él cuenta cómo usó Gemini para resolver una compra del Día del Padre, desde encontrar talle y color hasta hacer el pedido. |
+| [02:18](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=138s) | **Agentes en tareas largas de ocho horas** | Se comenta un paper de OpenAI que muestra agentes encadenando tareas de hasta ocho horas fuera de ingeniería, y el desafío de dividir el trabajo para aprovecharlo. |
+| [04:56](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=296s) | **Agentes en silos, gobernanza y exceso de marketing** | Sandeep explica que en United Health los agentes funcionan en silos y que falta gobernanza, guardrails y imaginación, y critica que todo se llame agente aunque sea una API. |
+| [07:02](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=422s) | **Reimaginar workflows frente a automatizar tareas aisladas** | Se plantea que automatizar un paso suelto genera poco impacto y que lo valioso es rediseñar el flujo completo, algo difícil porque es un problema de personas más que técnico. |
+| [09:04](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=544s) | **Costos de tokens y dependencia de un solo modelo** | Discuten el costo impredecible de los agentes que consumen tokens y el riesgo de quedar atados a un proveedor o API cuando cambian los modelos o aparecen problemas de seguridad. |
+| [10:40](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=640s) | **United AI Studio: harness, 117 modelos y 92 agentes** | Sandeep describe la plataforma interna con 117 modelos, un gateway de tokens, unos 10 a 25 mil millones de tokens diarios, 92 agentes registrados y el cambio semanal de estrategia según nuevos modelos. |
+| [13:15](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=795s) | **Modelos abiertos chinos, costos y límites de benchmarks** | Se analiza GLM 5.2 como alternativa más barata de código abierto, su alto consumo de tokens y por qué los benchmarks públicos no alcanzan para decidir qué modelo usar. |
+| [16:55](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1015s) | **Alfabetización en IA para decidir qué modelo usar** | Argumentan que cuando una organización conoce bien su caso de uso puede evaluar en pocos días si un nuevo modelo le conviene, sin depender solo de los rankings. |
+| [17:57](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1077s) | **Modelos generales vs. herramientas clínicas y build vs. buy** | Comentan un estudio que compara LLMs generales con herramientas médicas especializadas, la lección amarga de que más datos y cómputo superan el conocimiento codificado, y por qué prefieren un harness que permita cambiar de modelo en lugar de entrenar uno propio. |
+| [21:39](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1299s) | **Commoditización de modelos y valor por encima de la capa del modelo** | Sostienen que los modelos se están commoditizando y que el valor está en el contexto de negocio, los casos de uso y el harness, no en el modelo base. |
+| [23:13](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1393s) | **Desfase de los papers revisados por pares frente a la práctica** | Señalan que los papers de evaluación llegan a comparar modelos de hace 18 meses por la demora del peer review, mientras el valor real se mide en los casos de uso cotidianos. |
+| [24:14](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1454s) | **Nueve mil millones de faxes y OCR frente a LLMs multimodales** | Sandeep cuenta que la industria sigue procesando miles de millones de faxes y que algunos equipos todavía usan OCR porque está integrado al flujo, aunque los LLMs multimodales podrían reemplazarlo. |
+| [25:46](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1546s) | **Velocidad: problem solvers a distancia cero del usuario** | Describen la idea de llevar ingenieros y product managers cerca del paciente y del usuario, con tiger teams sobre procesos concretos, para avanzar hasta 100 veces más rápido en organizaciones grandes y fragmentadas. |
+| [30:01](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1801s) | **Reunión mensual de liderazgo y presión por resultados de IA** | Sandeep explica que cada mes el CEO, CTO, CFO, CIO y CMO de cada negocio revisan durante seis horas el valor, los tokens y el NPS de los casos de IA, lo que genera presión pero también foco. |
+| [31:35](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1895s) | **IA como tema de CEO y adopción temprana en salud** | Se discute que en muchas organizaciones la IA se delega a TI o innovación y que la adopción temprana históricamente no fue ventajosa en salud, aunque esta vez podría serlo. |
+| [33:07](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=1987s) | **La IA como cambio de forma de trabajar, no un proyecto** | El tercer host sostiene que en dos años la IA será el negocio o seguirá siendo un proyecto, y que es un cambio en la manera de trabajar más que una herramienta más. |
+| [35:12](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=2112s) | **De herramientas internas a productos hacia afuera** | Sandeep describe el enfoque inside-out, donde lo que se aprende internamente se convierte en productos como Optum Real, Crimson y Digital Prior Analytics para el resto del sistema de salud. |
+| [36:14](https://www.youtube.com/watch?v=ZlLV9ZHauAM&t=2174s) | **Cierre del episodio y agradecimientos** | Los hosts agradecen al invitado, destacan la misión de transformar la salud con IA y cierran con comentarios informales sobre la anécdota de los regalos del Día del Padre. |

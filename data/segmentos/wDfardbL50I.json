@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase retoma la complejidad de Rademacher y usa covering numbers para acotarla cuando la clase de funciones es infinita, discretizando el espacio de salidas. Demuestra el teorema de Dudley (chaining), muestra cómo pasar de la suma a una integral de la log covering number y cierra con cotas de covering para modelos lineales y composiciones Lipschitz.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Complejidad de Rademacher",
+  "Massart Lemma",
+  "Epsilon cover y covering number",
+  "Métrica L2 normalizada (rho, L2(Pn))",
+  "Discretización del espacio de salidas",
+  "Cota trivial por covering",
+  "Teorema de Dudley",
+  "Chaining",
+  "Integral de Dudley sobre log covering number",
+  "Versión mejorada con corte en alpha",
+  "Modelos lineales con norma 2,1",
+  "Composición Lipschitz para covering numbers"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: Massart Lemma y clases de funciones finitas",
+   "detalle": "Se recuerda que una clase de funciones F equivale al conjunto de vectores Q en R^n y que la Massart Lemma acota la complejidad de Rademacher de conjuntos finitos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 200
+  },
+  {
+   "inicio": "03:20",
+   "tema": "Discretización del espacio de salidas y covering number",
+   "detalle": "Para clases infinitas se discretiza el espacio de salidas Q con un epsilon-cover, se define el covering number y se fija la métrica rho normalizada que coincide en ambas vistas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 200,
+   "fin_s": 683
+  },
+  {
+   "inicio": "11:23",
+   "tema": "Cota trivial por covering con Cauchy-Schwarz",
+   "detalle": "Se aproxima cada vector por su vecino en el cover, se controla el error con Cauchy-Schwarz y se aplica Massart para obtener una cota de Rademacher con log del covering number.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 683,
+   "fin_s": 1164
+  },
+  {
+   "inicio": "19:24",
+   "tema": "Enunciado del teorema de Dudley",
+   "detalle": "Se presenta la cota de Dudley como una integral sobre epsilon de la raíz del log covering number dividida por raíz de n, válida incluso para funciones no acotadas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1164,
+   "fin_s": 1322
+  },
+  {
+   "inicio": "22:02",
+   "tema": "Intuición del chaining: capas anidadas de discretización",
+   "detalle": "Se explica que la cota trivial es demasiado pesimista porque la forma de Q limita la correlación con sigma, así que conviene discretizar de nuevo el residuo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1322,
+   "fin_s": 1764
+  },
+  {
+   "inicio": "29:24",
+   "tema": "Prueba de Dudley: descomposición en covers nested",
+   "detalle": "Se define una sucesión de epsilon-covers C_j con epsilon_j = 2^-j epsilon_0, se escribe v como suma telescópica de u_j - u_{j-1} y se acota cada término con Massart usando la desigualdad triangular.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1764,
+   "fin_s": 2752
+  },
+  {
+   "inicio": "45:52",
+   "tema": "De la suma de covers a la integral de Dudley",
+   "detalle": "Se comparan los rectángulos de la suma con el área bajo la curva sqrt(log N(epsilon)) y se concluye que la suma está acotada por la integral con una constante, dando la forma final del teorema.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2752,
+   "fin_s": 3236
+  },
+  {
+   "inicio": "53:56",
+   "tema": "Cálculo de la integral para covering polinomiales",
+   "detalle": "Se evalúa la integral de Dudley para covering number del tipo (1/epsilon)^R, obteniendo una cota de orden sqrt(R/n), y se discute cuándo la integral es finita.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3236,
+   "fin_s": 3669
+  },
+  {
+   "inicio": "1:01:09",
+   "tema": "Covering a^(R/epsilon^2) y versión mejorada con corte alpha",
+   "detalle": "Se muestra que el caso exponencial en 1/epsilon^2 hace divergir la integral y se resuelve integrando solo desde alpha, con alpha inverso polinomial en n, para obtener una cota logarítmica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3669,
+   "fin_s": 4048
+  },
+  {
+   "inicio": "1:07:28",
+   "tema": "Caso epsilon^1.5 donde la integral no sirve",
+   "detalle": "Se hace una heurística con covering de orden 1/epsilon^1.5 y se muestra que el corte alpha no balancea bien el término 4alpha, por lo que la técnica no alcanza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4048,
+   "fin_s": 4172
+  },
+  {
+   "inicio": "1:09:32",
+   "tema": "Plan de la clase y covering en modelos lineales",
+   "detalle": "Se anuncia que el resto de la clase cubre covering para modelos lineales y redes, y se enuncia el resultado de Tom Zhang para funciones lineales con normas p y q conjugadas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4172,
+   "fin_s": 4558
+  },
+  {
+   "inicio": "1:15:58",
+   "tema": "Funciones lineales multivariadas y norma 2,1",
+   "detalle": "Se define la norma 2,1 de una matriz como suma de normas de filas o columnas y se muestra que la cota de covering de un lineal multivariado es la suma de cotas de cada salida, bloque básico de una capa de red.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 4558,
+   "fin_s": 4857
+  },
+  {
+   "inicio": "1:20:57",
+   "tema": "Composición Lipschitz para covering numbers",
+   "detalle": "Se demuestra que si phi es kappa-Lipschitz, el covering de phi composed F con radio epsilon se controla con el covering de F con radio epsilon/kappa, usando un cover de F compuesto con phi.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4857,
+   "fin_s": 5092
+  },
+  {
+   "inicio": "1:24:52",
+   "tema": "Cierre, preguntas y adelanto de deep nets",
+   "detalle": "Se aclara que la Lipschitz se usa con norma L2 en salidas vectoriales, se responden preguntas y se anuncia que la próxima clase trata redes profundas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5092,
+   "fin_s": 5183
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,142 @@
+{
+ "resumen": "Panel de Stanford con Michelle Pokrass (OpenAI, post-training) y Chris Potts (Stanford), moderado por Aditya Chalapathy (Microsoft), sobre cómo se forma el comportamiento de los modelos de lenguaje y cómo hacerlos útiles en la práctica. Se habla de base models vs. post-training, alineación con la model spec, el peso de los sistemas que rodean al modelo, evals y oportunidades de despliegue.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "base models",
+  "post-training",
+  "next token prediction",
+  "SFT (supervised fine-tuning)",
+  "capacidades emergentes",
+  "model spec",
+  "steerability",
+  "evals",
+  "LLM as a judge",
+  "datos sintéticos",
+  "few-shot examples",
+  "context engineering",
+  "alucinación y grounding",
+  "instruction following",
+  "interpretabilidad",
+  "capabilities overhang"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los panelistas y del panel",
+   "detalle": "El moderador presenta a Michelle Pokrass y Chris Potts y explica la dinámica del panel con preguntas de la audiencia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 136
+  },
+  {
+   "inicio": "02:16",
+   "tema": "Base models vs. post-training",
+   "detalle": "Se explica por qué los base models son más capaces de lo que parece, qué hace el post-training y por qué ChatGPT fue un punto de quiebre.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 136,
+   "fin_s": 386
+  },
+  {
+   "inicio": "06:26",
+   "tema": "Capacidades emergentes y lanzamiento de GPT-4.1",
+   "detalle": "Las capacidades emergentes del preentrenamiento a escala y qué priorizó GPT-4.1 para desarrolladores: contexto largo, tool calling, coding e instruction following.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 386,
+   "fin_s": 635
+  },
+  {
+   "inicio": "10:35",
+   "tema": "Sistemas alrededor del modelo y su utilidad",
+   "detalle": "El rendimiento de un producto depende tanto del software, el muestreo y las herramientas como del modelo en sí.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 635,
+   "fin_s": 760
+  },
+  {
+   "inicio": "12:40",
+   "tema": "Truthfulness, alucinaciones y confianza del usuario",
+   "detalle": "Tensión entre generalizar y ser fiel a las fuentes; cuándo se quiere precisión y cuándo creatividad, y el riesgo de que los usuarios dejen de verificar.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 760,
+   "fin_s": 1107
+  },
+  {
+   "inicio": "18:27",
+   "tema": "Quién define los valores del modelo",
+   "detalle": "Cómo se llega a un comportamiento 'bueno': la curación de datos, el pretraining, el post-training y el system prompt, y por qué el swearing ilustra la dificultad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1107,
+   "fin_s": 1447
+  },
+  {
+   "inicio": "24:07",
+   "tema": "Model spec, transparencia y defaults para developers",
+   "detalle": "La model spec como artefacto público y evolutivo, cómo se recoge feedback diverso y por qué los defaults de la API difieren de ChatGPT.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1447,
+   "fin_s": 1572
+  },
+  {
+   "inicio": "26:12",
+   "tema": "Oportunidades subexploradas y el overhang de capacidades",
+   "detalle": "Dónde faltan aplicaciones (soporte, enterprise, educación, legal) y por qué el problema son los sistemas alrededor del modelo más que el modelo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1572,
+   "fin_s": 1849
+  },
+  {
+   "inicio": "30:49",
+   "tema": "Riesgo de construir infraestructura que el modelo reemplace",
+   "detalle": "La API como vía de distribución: qué primitivas construye OpenAI (vector stores, file search, structured outputs) y qué queda para startups verticales.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1849,
+   "fin_s": 2067
+  },
+  {
+   "inicio": "34:27",
+   "tema": "Que los modelos expliquen cómo usarlos",
+   "detalle": "Los modelos desactualizados sobre sí mismos y la importancia de enseñar al usuario a sacar provecho; las startups exitosas usan evals del sistema completo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2067,
+   "fin_s": 2314
+  },
+  {
+   "inicio": "38:34",
+   "tema": "Evals prácticos y few-shot examples en prompts",
+   "detalle": "Consejos concretos: una docena de casos ya ayuda, usar tests unitarios, incluir ejemplos few-shot y revisar contradicciones en los prompts.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2314,
+   "fin_s": 2529
+  },
+  {
+   "inicio": "42:09",
+   "tema": "Buenas prácticas de evals: LLM judges y datos sintéticos",
+   "detalle": "Los LLM judges son útiles si se evalúa al juez; dividir criterios y combinar datos sintéticos con humanos reduce sesgos de anotación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2529,
+   "fin_s": 2780
+  },
+  {
+   "inicio": "46:20",
+   "tema": "Instruction following y interpretabilidad de los modelos",
+   "detalle": "Instruction following como problema complejo con categorías tratables; los modelos grandes son más interpretables de lo que se cree, con estructura sistemática.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2780,
+   "fin_s": 2968
+  },
+  {
+   "inicio": "49:28",
+   "tema": "Cierre del panel",
+   "detalle": "El moderador agradece y cierra la sesión tras responder las preguntas de la audiencia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2968,
+   "fin_s": 2986
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

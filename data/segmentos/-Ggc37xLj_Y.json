@@ -1,0 +1,169 @@
+{
+ "resumen": "Clase sobre inference scaling (test-time compute): cómo mejorar un LLM sin cambiar sus parámetros, usando repeated sampling, revisiones secuenciales y reward models. Se presentan los papers Large Language Monkeys, Scaling LLM Test-Time Compute Optimally y Archon, que combina técnicas de inferencia mediante búsqueda de arquitectura.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Repeated sampling",
+  "Coverage / pass@k",
+  "Power law de inference scaling",
+  "Long tail de problemas difíciles",
+  "Verificadores automáticos",
+  "Generation-verification gap",
+  "Majority voting",
+  "Outcome vs Process Reward Models",
+  "Beam search con PRM",
+  "Revisiones secuenciales vs muestreo paralelo",
+  "Fusion y critic",
+  "Archon y Bayesian optimization"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Las tres etapas y el inference scaling",
+   "detalle": "Se repasan pre-training, fine-tuning e inferencia, y se plantea mejorar el modelo en inferencia sin tocar sus parámetros.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Large Language Monkeys: repeated sampling",
+   "detalle": "Muestrear muchas veces con un verificador permite que modelos chicos superen a modelos más grandes, también en benchmarks como SWE-bench.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 70,
+   "fin_s": 296
+  },
+  {
+   "inicio": "04:56",
+   "tema": "Scaling laws en inferencia: coverage y power law",
+   "detalle": "La coverage en función del número de muestras sigue una power law predecible en distintos modelos y tamaños.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 296,
+   "fin_s": 461
+  },
+  {
+   "inicio": "07:41",
+   "tema": "Por qué aparece la power law",
+   "detalle": "Se explica con pass@k por problema y la necesidad de una cola larga de problemas difíciles.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 461,
+   "fin_s": 694
+  },
+  {
+   "inicio": "11:34",
+   "tema": "Nuevo paradigma: más cómputo en inferencia",
+   "detalle": "El gasto ya no se concentra solo en pre-training; el cómputo de inferencia puede correr offline para mejorar respuestas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 694,
+   "fin_s": 726
+  },
+  {
+   "inicio": "12:06",
+   "tema": "Verificación automática por dominio",
+   "detalle": "Pruebas formales, unit tests y comparación de salidas (PyTorch vs CUDA en KernelBench) sirven como verificadores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 726,
+   "fin_s": 918
+  },
+  {
+   "inicio": "15:18",
+   "tema": "Dominios sin verificador y generation-verification gap",
+   "detalle": "Majority voting y reward models se estancan lejos de la coverage real, sobre todo en problemas difíciles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 918,
+   "fin_s": 1175
+  },
+  {
+   "inicio": "19:35",
+   "tema": "Discusión: mejorar verificadores y extensiones",
+   "detalle": "Los estudiantes proponen ideas como verificadores múltiples, filtrar respuestas incorrectas y combinar con búsqueda o RAG.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1175,
+   "fin_s": 1618
+  },
+  {
+   "inicio": "26:58",
+   "tema": "Revisiones secuenciales y reward models",
+   "detalle": "Se compara muestreo paralelo con revisiones secuenciales y se distinguen outcome reward models y process reward models.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1618,
+   "fin_s": 1809
+  },
+  {
+   "inicio": "30:09",
+   "tema": "Best-of-n y beam search guiado por PRM",
+   "detalle": "Un PRM puntúa cada paso para podar el árbol y expandir solo las ramas prometedoras; se discute cómo entrenarlo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1809,
+   "fin_s": 1999
+  },
+  {
+   "inicio": "33:19",
+   "tema": "Combinar paralelo y secuencial según dificultad",
+   "detalle": "Se define dificultad por pass@1 y se ve cómo la proporción óptima secuencial/paralela cambia según el problema.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1999,
+   "fin_s": 2288
+  },
+  {
+   "inicio": "38:08",
+   "tema": "Test-time compute vs más pre-training",
+   "detalle": "En problemas fáciles y medios conviene más inferencia, pero en los más difíciles siguen ganando los modelos más grandes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2288,
+   "fin_s": 2545
+  },
+  {
+   "inicio": "42:25",
+   "tema": "Discusión: asignar el presupuesto de tokens",
+   "detalle": "Se debate cómo repartir el cómputo entre exploración paralela, cadenas secuenciales y tree search.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2545,
+   "fin_s": 2743
+  },
+  {
+   "inicio": "45:43",
+   "tema": "Archon: arquitectura de inferencia optimizada",
+   "detalle": "Se plantea la búsqueda de arquitecturas que combinan modelos y técnicas de inferencia bajo un presupuesto dado.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2743,
+   "fin_s": 2904
+  },
+  {
+   "inicio": "48:24",
+   "tema": "Técnicas: generation, fusion, critic y ranker",
+   "detalle": "Se describen las operaciones de inferencia y se muestra que la fusion supera incluso a la selección con Oracle.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2904,
+   "fin_s": 3301
+  },
+  {
+   "inicio": "55:01",
+   "tema": "Generación y evaluación de unit tests",
+   "detalle": "El modelo genera unit tests y evalúa respuestas contra ellos, como en el ejemplo de balanceo de paréntesis.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3301,
+   "fin_s": 3394
+  },
+  {
+   "inicio": "56:34",
+   "tema": "Arquitecturas encontradas y capas de inferencia",
+   "detalle": "Apilar capas de generation, critic, ranker y fuser mejora la precisión, como agregar capas en deep learning.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3394,
+   "fin_s": 3583
+  },
+  {
+   "inicio": "59:43",
+   "tema": "Bayesian optimization y resultados de Archon",
+   "detalle": "Con un espacio de búsqueda acotado, Archon con modelos open source iguala o supera a modelos cerrados, incluso en versión general-purpose.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3583,
+   "fin_s": 3801
+  }
+ ],
+ "modelo": "sonnet"
+}

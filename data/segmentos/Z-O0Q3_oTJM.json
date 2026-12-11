@@ -1,0 +1,111 @@
+{
+ "resumen": "La clase introduce la lógica de primer orden como extensión de la lógica proposicional, que resulta engorrosa para expresar objetos, relaciones y afirmaciones sobre infinitos elementos. Se presentan la sintaxis (términos, fórmulas atómicas, conectivos y cuantificadores), cómo traducir oraciones del lenguaje natural y la semántica basada en modelos, junto con los supuestos de nombres únicos y cierre de dominio que permiten reducirla a lógica proposicional.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Lógica proposicional",
+  "Lógica de primer orden",
+  "Constantes, variables y funciones (términos)",
+  "Fórmulas atómicas (predicados sobre términos)",
+  "Cuantificador universal y existencial",
+  "De Morgan con cuantificadores",
+  "Traducción de every y some",
+  "Modelos como grafos",
+  "Supuesto de nombres únicos",
+  "Cierre de dominio",
+  "Proposicionalización",
+  "Modus ponens y resolución"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Límites de la lógica proposicional",
+   "detalle": "Se muestra con ejemplos (Alice y Bob, todos los estudiantes, la conjetura de Goldbach) por qué la lógica proposicional no escala ni puede expresar propiedades sobre infinitos objetos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Objetos, predicados y cuantificadores como solución",
+   "detalle": "Se propone modelar el mundo con objetos y predicados sobre ellos, e introducir variables y cuantificadores, y se anuncia el plan del módulo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 193,
+   "fin_s": 378
+  },
+  {
+   "inicio": "06:18",
+   "tema": "Sintaxis: términos de primer orden",
+   "detalle": "Se definen los términos como expresiones que refieren a objetos: constantes, variables y funciones aplicadas a términos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 378,
+   "fin_s": 504
+  },
+  {
+   "inicio": "08:24",
+   "tema": "Fórmulas atómicas, conectivos y cuantificadores",
+   "detalle": "Se define la fórmula atómica como un predicado aplicado a términos y se combinan con conectivos lógicos y cuantificadores, con un resumen de la sintaxis.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 504,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Cuantificadores como AND y OR, De Morgan",
+   "detalle": "Se explica que el para todo equivale a una conjunción y el existe a una disyunción, lo que permite aplicar De Morgan, y que no se puede invertir el orden de cuantificadores distintos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 691,
+   "fin_s": 788
+  },
+  {
+   "inicio": "13:08",
+   "tema": "Del lenguaje natural a cuantificadores",
+   "detalle": "Se explica que every suele traducirse con para todo e implicación, y some con existe y conjunción, mostrando por qué la condición debe ir en la implicación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 788,
+   "fin_s": 944
+  },
+  {
+   "inicio": "15:44",
+   "tema": "Ejemplos de traducción a primer orden",
+   "detalle": "Se traducen a lógica de primer orden frases como 'algún curso que todos los estudiantes tomaron', 'todo par mayor que 2 es suma de dos primos' y 'si un estudiante toma un curso que cubre un concepto, lo conoce'.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 944,
+   "fin_s": 1130
+  },
+  {
+   "inicio": "18:50",
+   "tema": "Semántica: modelos como grafos",
+   "detalle": "Se define la semántica de primer orden mediante modelos representados como grafos, con nodos para objetos, aristas para predicados binarios y etiquetas para predicados unarios.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1130,
+   "fin_s": 1321
+  },
+  {
+   "inicio": "22:01",
+   "tema": "Supuestos de nombres únicos y cierre de dominio",
+   "detalle": "Se introducen dos restricciones sobre los modelos: cada objeto tiene a lo sumo un símbolo constante y cada objeto tiene al menos uno, lo que establece una correspondencia uno a uno.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1321,
+   "fin_s": 1477
+  },
+  {
+   "inicio": "24:37",
+   "tema": "Proposicionalización y su utilidad para la inferencia",
+   "detalle": "Con esos supuestos se puede reducir la lógica de primer orden a proposicional, lo que permite usar reglas de inferencia como modus ponens y resolución.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1477,
+   "fin_s": 1510
+  },
+  {
+   "inicio": "25:10",
+   "tema": "Base de conocimiento proposicionalizada",
+   "detalle": "Se muestra cómo escribir una base de conocimiento de primer orden (estudiantes, personas y creatividad) como fórmulas proposicionales equivalentes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1510,
+   "fin_s": 1570
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

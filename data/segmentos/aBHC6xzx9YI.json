@@ -1,0 +1,89 @@
+{
+ "resumen": "La clase de Stanford CS224W presenta aplicaciones de graph machine learning según el nivel de la tarea: nodos, pares de nodos, subgrafos y grafos completos. Muestra casos reales en biología, recomendación, farmacología, navegación, descubrimiento de drogas y simulación física. Entre ellos destacan AlphaFold para el plegamiento de proteínas y los tiempos de viaje estimados en Google Maps.",
+ "temas": [
+  "Grafos y GNNs",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "graph machine learning",
+  "node classification",
+  "link prediction",
+  "graph classification",
+  "graph generation",
+  "graph neural network (GNN)",
+  "plegamiento de proteínas (AlphaFold)",
+  "grafo bipartito de recomendación",
+  "embeddings de nodos",
+  "predicción de efectos secundarios de drogas",
+  "estimación de tiempos de viaje",
+  "simulación de partículas con grafos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Panorama de tareas en graph ML por nivel",
+   "detalle": "Se presentan las tareas a nivel de nodo, arista, subgrafo y grafo completo, como node classification, link prediction, clustering y graph generation.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Plegamiento de proteínas con AlphaFold",
+   "detalle": "Se explica cómo predecir la estructura 3D de una proteína a partir de su secuencia de aminoácidos, representada como grafo espacial, y el avance logrado por AlphaFold.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 159,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Sistemas de recomendación con grafos bipartitos",
+   "detalle": "Se muestra cómo usuarios e ítems forman un grafo bipartito y cómo aprender embeddings de nodos para recomendar, con ejemplos de Pinterest.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 416,
+   "fin_s": 576
+  },
+  {
+   "inicio": "09:36",
+   "tema": "Predicción de efectos secundarios entre drogas",
+   "detalle": "Se formula como link prediction en una red heterogénea de drogas, proteínas y efectos secundarios para predecir interacciones no conocidas, con validación parcial en literatura médica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 576,
+   "fin_s": 836
+  },
+  {
+   "inicio": "13:56",
+   "tema": "Estimación de tiempos de viaje en Google Maps",
+   "detalle": "Se describe cómo los tramos de ruta se modelan como nodos de un grafo y una GNN predice el tiempo de llegada según el tráfico, algo ya usado en producción.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 836,
+   "fin_s": 929
+  },
+  {
+   "inicio": "15:29",
+   "tema": "Descubrimiento de antibióticos con graph classification",
+   "detalle": "Las moléculas se representan como grafos de átomos y enlaces, y una GNN clasifica miles de millones de candidatos para priorizar los que tienen efecto terapéutico.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 929,
+   "fin_s": 1058
+  },
+  {
+   "inicio": "17:38",
+   "tema": "Generación y optimización de moléculas",
+   "detalle": "Se muestra cómo modelos generativos de grafos crean moléculas nuevas con propiedades objetivo, como baja toxicidad o alta solubilidad, y cómo completar scaffolds existentes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1058,
+   "fin_s": 1121
+  },
+  {
+   "inicio": "18:41",
+   "tema": "Simulación física de materiales con grafos de partículas",
+   "detalle": "Se describe un ciclo iterativo donde las partículas forman un grafo de proximidad y una GNN predice posiciones y velocidades futuras para simular deformaciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1121,
+   "fin_s": 1227
+  }
+ ],
+ "modelo": "haiku"
+}

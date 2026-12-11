@@ -1,0 +1,103 @@
+{
+ "resumen": "El video explica cómo responder consultas predictivas sobre un knowledge graph usando embeddings. Parte de TransE y lo generaliza a path queries multi-hop, donde cada relación es un desplazamiento vectorial desde una entidad ancla. Después plantea consultas con conjunción (AND) y cómo representar conjuntos e intersecciones en el espacio latente.",
+ "temas": [
+  "Grafos y GNNs",
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "knowledge graph completion",
+  "TransE",
+  "embedding de queries",
+  "multi-hop reasoning",
+  "path queries",
+  "composición de relaciones",
+  "consultas con conjunción (AND)",
+  "intersección de conjuntos",
+  "knowledge graph traversal",
+  "imputación de enlaces faltantes",
+  "embeddings de conjuntos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Predecir respuestas a queries sobre knowledge graphs",
+   "detalle": "Se presenta la idea de embeber queries aprovechando la estructura del espacio de embeddings, como generalización de TransE.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Repaso de TransE y su función de score",
+   "detalle": "Se recuerda que TransE desplaza la cabeza h por un vector de relación r y mide la distancia al tail t, con la idea h + r ≈ t.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 34,
+   "fin_s": 99
+  },
+  {
+   "inicio": "01:39",
+   "tema": "Embeber una query con TransE: el ejemplo de Obama",
+   "detalle": "La query se embebe sumando la relación al ancla, buscando que la respuesta (American) quede cerca del punto q y New York quede lejos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 99,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Generalización a consultas multi-hop",
+   "detalle": "Las path queries se resuelven encadenando vectores de relación desde una entidad ancla, con sumas vectoriales para llegar al embedding de la query.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 193,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Ejemplo: efectos adversos de Fulvestrant",
+   "detalle": "Se aplica la cadena de relaciones causal y associated with para encontrar las proteínas asociadas a eventos adversos del fármaco.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 255,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Insights: composición y limitaciones de otros modelos",
+   "detalle": "TransE optimiza la completion y maneja composición de relaciones, algo que TransR, DistMult y ComplEx no pueden hacer para path queries.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 349,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "Consultas con conjunción: drogas AND efectos",
+   "detalle": "Se plantea una query con AND: drogas que causan shortness of breath y tratan enfermedades asociadas a ESR2, resuelta con intersección de conjuntos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 444,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Traversal del grafo e intersección de conjuntos",
+   "detalle": "Se recorre el grafo desde cada ancla, se obtienen dos conjuntos de entidades y su intersección da las respuestas, como Fulvestrant y Paclitaxel.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 508,
+   "fin_s": 603
+  },
+  {
+   "inicio": "10:03",
+   "tema": "Límites del traversal con enlaces faltantes",
+   "detalle": "Si falta un enlace en el camino, el traversal no encuentra la respuesta, por eso hacen falta embeddings que imputen relaciones faltantes, como ESR2 con breast cancer.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 603,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Operadores lógicos en el espacio de embeddings",
+   "detalle": "Los nodos ancla representan conjuntos de entidades, y surge la pregunta de cómo representar esos conjuntos y definir la intersección en el espacio latente.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 667,
+   "fin_s": 759
+  }
+ ],
+ "modelo": "haiku"
+}

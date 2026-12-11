@@ -1,0 +1,122 @@
+{
+ "resumen": "Christopher Potts presenta el módulo sst.py del curso CS224U, que reúne herramientas para trabajar con el Stanford Sentiment Treebank. Explica cómo cargar los datos, definir feature functions y wrappers de modelos, usar sst.experiment para correr experimentos completos y convertir features a matrices con DictVectorizer.",
+ "temas": [
+  "Datos y evaluación",
+  "NLP y embeddings",
+  "Regresión y clasificación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Stanford Sentiment Treebank",
+  "sst.train_reader",
+  "include_subtrees",
+  "dedup",
+  "feature function (unigrams_phi)",
+  "model wrapper (fit_softmax_classifier)",
+  "LogisticRegression",
+  "sst.experiment",
+  "macro F1",
+  "DictVectorizer",
+  "fit_transform vs. transform",
+  "tratamiento de features no vistas en test"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: objetivos y buenas prácticas de código",
+   "detalle": "Potts plantea que el objetivo es familiarizar con sst.py para la tarea y mostrar cómo armar una infraestructura que permita correr muchos experimentos sin introducir bugs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Carga del train set con sst.train_reader",
+   "detalle": "Se explican los parámetros include_subtrees y dedup y cómo cambian el tamaño y la composición del conjunto de entrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 68,
+   "fin_s": 101
+  },
+  {
+   "inicio": "01:41",
+   "tema": "Inspección de registros y distribución de etiquetas",
+   "detalle": "Se muestra un registro como diccionario con ID, texto, etiqueta e is_subtree, y se revisa cómo varía la distribución de etiquetas según los flags, incluyendo el dev reader.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 101,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Feature function unigrams_phi y su contrato",
+   "detalle": "Una feature function recibe un string y devuelve un diccionario de conteos de unigramas con tokenización simple (minúsculas y split por espacios).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 164,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Model wrapper fit_softmax_classifier con LogisticRegression",
+   "detalle": "Se envuelve el fit de un LogisticRegression de scikit-learn en una función que deja espacio para extender el flujo experimental.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 228,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "sst.experiment: entradas y parámetros opcionales",
+   "detalle": "Se describen los argumentos principales (datos de entrenamiento, feature function, wrapper, assess_dataframes, score, verbose y vectorize) y cuándo conviene desactivar la vectorización.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 290,
+   "fin_s": 354
+  },
+  {
+   "inicio": "05:54",
+   "tema": "Macro F1 como métrica principal del curso",
+   "detalle": "Se justifica el macro F1 porque pesa todas las clases por igual y equilibra precision y recall, y se reporta un valor de 51.3 para el experimento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 354,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Diccionario de resultados y datos crudos del experimento",
+   "detalle": "El retorno de sst.experiment guarda modelo, features, datos de entrenamiento y evaluación, predicciones, métricas y los ejemplos originales para análisis de errores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 416,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Resumen visual de sst.experiment como flujo completo",
+   "detalle": "Se recapitulan las piezas necesarias: carga de librerías, puntero a los datos, feature function y model wrapper.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 479,
+   "fin_s": 509
+  },
+  {
+   "inicio": "08:29",
+   "tema": "DictVectorizer: de diccionarios a matrices de features",
+   "detalle": "Se muestra cómo fit_transform convierte una lista de diccionarios de conteos en una matriz donde cada columna es una feature única.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 509,
+   "fin_s": 614
+  },
+  {
+   "inicio": "10:14",
+   "tema": "Transform sobre datos de test y features no vistas",
+   "detalle": "Se explica que transform alinea los datos de test con el espacio de entrenamiento y descarta las features nuevas, como la D del ejemplo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 614,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Error frecuente: no volver a llamar fit_transform",
+   "detalle": "Llamar fit_transform sobre los datos de test cambia el espacio de features y rompe el modelo entrenado, por eso la regla es fit_transform en train y transform en test.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 676,
+   "fin_s": 722
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

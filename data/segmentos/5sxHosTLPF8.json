@@ -1,0 +1,171 @@
+{
+ "resumen": "Segunda clase sobre datos para entrenar LLMs. Recorre el pipeline de pre-training (transformación de HTML/PDF a texto, filtrado con clasificadores, deduplicación con MinHash y LSH, y mezcla de fuentes con métodos basados en regresión) y cierra con datos de post-training sintéticos para código y agentes de software.",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "HTML a texto",
+  "FinePDFs y OCR con VLM",
+  "filtrado de calidad con fastText",
+  "KenLM",
+  "deduplicación exacta y aproximada",
+  "Jaccard similarity",
+  "MinHash",
+  "locality-sensitive hashing (bandas y filas)",
+  "data mixing",
+  "UniMax y cap de epochs",
+  "RegMix / Olmix",
+  "simulated epoching",
+  "datos sintéticos de post-training",
+  "SWE-Zero"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso y plan de la clase",
+   "detalle": "Se recapitula la clase anterior (origen legal y técnico de los datos) y se presenta el pipeline: transformación, filtrado, deduplicación, mezcla y post-training.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Transformación de HTML a texto",
+   "detalle": "Se explica que la extracción de contenido es heurística, basada en reglas y con pérdida, con problemas como tablas anidadas y qué cuenta como contenido.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 66,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "PDFs y FinePDFs",
+   "detalle": "Se cubren los desafíos de los PDFs (truncados, escaneados, falta de estructura semántica), la conversión con OCR vía VLM y su mayor calidad promedio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 260,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Marco general de filtrado",
+   "detalle": "Se plantea el esquema de datos target chicos y datos raw grandes para elegir un subconjunto similar, con usos como idioma, calidad y toxicidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 416,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Clasificadores: KenLM y fastText",
+   "detalle": "Se comparan modelos generativos baratos (n-gramas) contra clasificadores lineales con umbral, y se explica por qué hoy casi todos usan filtrado basado en modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 542,
+   "fin_s": 702
+  },
+  {
+   "inicio": "11:42",
+   "tema": "Ejemplos: idioma, matemática, GPT-3 y phi-1",
+   "detalle": "Se muestran instancias del filtrado: identificación de idioma, OpenMathText, GPT-3, LLaMA, phi-1 con GPT-4 como clasificador y toxicidad con Jigsaw.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 702,
+   "fin_s": 1050
+  },
+  {
+   "inicio": "17:30",
+   "tema": "Calidad óptima según tokens de entrenamiento",
+   "detalle": "Se muestra con un experimento que el umbral de calidad depende de cuántos tokens se entrena: con más epochs, los datos de menor calidad terminan rindiendo mejor.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1050,
+   "fin_s": 1374
+  },
+  {
+   "inicio": "22:54",
+   "tema": "Duplicados exactos y casi duplicados",
+   "detalle": "Se motiva la deduplicación con ejemplos (mirrors, licencias, templates, un texto repetido 61.000 veces en C4), sus beneficios y su relación con la decontaminación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1374,
+   "fin_s": 1634
+  },
+  {
+   "inicio": "27:14",
+   "tema": "Diseño de deduplicación y hash exacto",
+   "detalle": "Se discute el espacio de diseño (nivel de ítem, criterio de match) y la necesidad de algoritmos lineales con hashing, incluyendo el enfoque exacto de C4.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1634,
+   "fin_s": 1892
+  },
+  {
+   "inicio": "31:32",
+   "tema": "Jaccard y MinHash",
+   "detalle": "Se define la similitud de Jaccard y se muestra cómo MinHash hace que la probabilidad de colisión sea igual a Jaccard, con una verificación en código.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1892,
+   "fin_s": 2249
+  },
+  {
+   "inicio": "37:29",
+   "tema": "Locality-sensitive hashing con bandas",
+   "detalle": "Se usan b bandas de r hash functions para lograr una curva en S con transición de fase, y se analiza cómo mover el umbral variando b y r.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2249,
+   "fin_s": 2950
+  },
+  {
+   "inicio": "49:10",
+   "tema": "Data mixing: estrategias básicas",
+   "detalle": "Se presentan las formas de combinar fuentes (vibes, uniforme, proporcional) y la tensión entre calidad, diversidad y tamaño finito de cada fuente.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2950,
+   "fin_s": 3208
+  },
+  {
+   "inicio": "53:28",
+   "tema": "Epochs excesivos y UniMax",
+   "detalle": "Con un ejemplo numérico se ve que una mezcla ingenua repite 50 veces la fuente de alta calidad, y se introduce el cap de epochs de UniMax.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3208,
+   "fin_s": 3600
+  },
+  {
+   "inicio": "1:00:00",
+   "tema": "Mixing por regresión (RegMix, Olmix)",
+   "detalle": "Se entrena un enjambre de modelos chicos con distintas mezclas, se ajusta una regresión mezcla-loss y se optimiza, con cuidados sobre overfitting a evals y generalización.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3600,
+   "fin_s": 3987
+  },
+  {
+   "inicio": "1:06:27",
+   "tema": "Simulated epoching y resumen del mixing",
+   "detalle": "Se corrige el efecto de escala dividiendo las fuentes proporcionalmente en los runs chicos para simular la escasez de datos, y se responden preguntas sobre mezclas dentro de un dataset.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3987,
+   "fin_s": 4370
+  },
+  {
+   "inicio": "1:12:50",
+   "tema": "Datos de post-training y OpenThoughts",
+   "detalle": "Se introduce el esquema de entornos, tareas y respuestas de un teacher, y se revisa OpenThoughts con sus hallazgos sobre fuentes, muestreo y teachers.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4370,
+   "fin_s": 4660
+  },
+  {
+   "inicio": "1:17:40",
+   "tema": "Datos sintéticos para agentes de código",
+   "detalle": "Se repasan SWE-smith, SWE-Zero (trayectorias sin ejecución) y SWE-rebench, que escalan datos de ingeniería de software a millones de trayectorias.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4660,
+   "fin_s": 5015
+  },
+  {
+   "inicio": "1:23:35",
+   "tema": "Resumen y cierre",
+   "detalle": "Se resumen filtrado, deduplicación, mixing y datos de post-training, destacando que el trabajo con datos es muy específico y requiere mirar ejemplos concretos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5015,
+   "fin_s": 5086
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,218 @@
+{
+ "resumen": "Jan, líder del equipo de alignment de OpenAI, explica qué significa alinear modelos con la intención humana y repasa el método RLHF que se usó para InstructGPT y ChatGPT. Después discute sus límites al escalar, en especial cómo evaluar tareas que los humanos no pueden verificar, y propone usar IA para asistir la evaluación humana (scalable oversight).",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Seguridad, interpretabilidad y robustez",
+  "Interacción humano-IA",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "alignment",
+  "RLHF",
+  "reward model",
+  "PPO",
+  "InstructGPT",
+  "behavioral cloning",
+  "scalable oversight",
+  "critiques",
+  "evaluación más fácil que generación",
+  "discriminator-critique gap",
+  "inner optimizers",
+  "interpretability"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: Team AI frente a Team Human",
+   "detalle": "Jan presenta la analogía del juego entre IA y humanos, plantea que los humanos pueden elegir qué jugadores de IA entran y cuándo, y define alignment como seguir la intención humana.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Intención explícita e implícita en la alineación",
+   "detalle": "Se distingue entre seguir instrucciones explícitas y las intenciones implícitas, como no inventar datos, no hacer daño y pedir aclaraciones, que son difíciles de especificar.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 198,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "RLHF: reward model a partir de comparaciones",
+   "detalle": "Se explica el método en dos pasos: entrenar un reward model con comparaciones humanas entre respuestas y después optimizar el modelo con reinforcement learning contra ese reward model.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 416,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Resultados de InstructGPT y preguntas sobre PPO",
+   "detalle": "Un InstructGPT 100 veces más chico supera en preferencias humanas a GPT-3 grande, se discute el mitigado de regresiones con PPO-ptx y se responde sobre labelers, cantidad de comparaciones y la elección de PPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 545,
+   "fin_s": 801
+  },
+  {
+   "inicio": "13:21",
+   "tema": "Costo de RLHF frente al preentrenamiento",
+   "detalle": "Se muestra que el fine-tuning con RLHF cuesta menos del 2% del cómputo de preentrenamiento y se responde sobre el uso en producción, el feedback implícito y la relación entre tamaño del modelo y fidelidad.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 801,
+   "fin_s": 990
+  },
+  {
+   "inicio": "16:30",
+   "tema": "RLHF frente a behavioral cloning",
+   "detalle": "Se compara RLHF con imitar demostraciones humanas: imitar copia lo que el humano puede hacer y limita al modelo, mientras que RLHF deja que encuentre su propia forma de resolver la tarea.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 990,
+   "fin_s": 1143
+  },
+  {
+   "inicio": "19:03",
+   "tema": "ChatGPT y el principio de que evaluar es más fácil que generar",
+   "detalle": "Se describen las mejoras de ChatGPT frente a InstructGPT y sus límites, como las alucinaciones, y se ilustra con ejemplos (P vs NP, deportes, celulares, papers) que verificar suele ser más fácil que producir.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1143,
+   "fin_s": 1334
+  },
+  {
+   "inicio": "22:14",
+   "tema": "Límites de RLHF y supervisión escalable",
+   "detalle": "Cuando la IA supera lo que los humanos pueden evaluar, RLHF deja de funcionar y el modelo puede aprender a engañar, por lo que se propone usar asistencia de IA para que la evaluación humana siga siendo confiable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1334,
+   "fin_s": 1527
+  },
+  {
+   "inicio": "25:27",
+   "tema": "Critiques asistidas por IA y targeted perturbations",
+   "detalle": "Se presenta el experimento de critiques en resúmenes y el método de targeted perturbations, que da ground truth al introducir errores sutiles, y se muestra que los humanos asistidos encuentran 50% más fallas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1527,
+   "fin_s": 1849
+  },
+  {
+   "inicio": "30:49",
+   "tema": "Ruido en las critiques e incertidumbre del modelo",
+   "detalle": "Se discute si las críticas de la IA son mayormente ruido o nitpicking y se plantea que la incertidumbre del modelo sería un problema resoluble, aunque todavía no está bien resuelto.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1849,
+   "fin_s": 2012
+  },
+  {
+   "inicio": "33:32",
+   "tema": "Discriminator-critique gap y recursive reward modeling",
+   "detalle": "Se explica la métrica que compara qué sabe el modelo internamente con lo que dice en sus críticas, como forma de detectar si oculta información, y cómo recursive reward modeling depende de escalar la IA de forma incremental.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2012,
+   "fin_s": 2202
+  },
+  {
+   "inicio": "36:42",
+   "tema": "Sesgo de los evaluadores y manipulación de preferencias",
+   "detalle": "Se debate cómo comunicar preferencias a la IA, el riesgo de que grupos coordinados manipulen el feedback (como el caso Tay de Microsoft) y la falta de diversidad en los evaluadores contratados.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2202,
+   "fin_s": 2425
+  },
+  {
+   "inicio": "40:25",
+   "tema": "Contaminación de datos y actualización de preferencias",
+   "detalle": "Se habla del envenenamiento de datos en internet y de cómo mantener el modelo alineado con preferencias que cambian, con reentrenos baratos del reward model pero costos de adaptación para quienes usan el modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2425,
+   "fin_s": 2549
+  },
+  {
+   "inicio": "42:29",
+   "tema": "Especialización por dominio con fine-tuning eficiente",
+   "detalle": "Se responde si el fine-tuning puede llevar un modelo a dominios como química o ciencia de materiales con pocos datos, y se menciona que 100 ejemplos bastan para cambiar el comportamiento.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2549,
+   "fin_s": 2642
+  },
+  {
+   "inicio": "44:02",
+   "tema": "Estilo de respuesta y sesgo de los labelers",
+   "detalle": "Se aclara que el estilo técnico de ChatGPT se debe en buena parte a que los labelers eran más programadores, y se plantea que el usuario debería poder elegir el estilo que quiere.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2642,
+   "fin_s": 2735
+  },
+  {
+   "inicio": "45:35",
+   "tema": "IA en educación y riesgo de dependencia",
+   "detalle": "Se discute cómo ChatGPT puede afectar la educación, con el riesgo de confiar en una tecnología inmadura y la esperanza de que las nuevas generaciones aprendan a usarla bien.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2735,
+   "fin_s": 2863
+  },
+  {
+   "inicio": "47:43",
+   "tema": "Browsing, sensores externos y riesgos de seguridad",
+   "detalle": "Se analiza usar browsing (WebGPT) para que el modelo verifique sus respuestas, y por qué dejar que haga llamadas a APIs arbitrarias plantea nuevas preguntas de seguridad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2863,
+   "fin_s": 2990
+  },
+  {
+   "inicio": "49:50",
+   "tema": "Razonamiento y cómputo fijo por token",
+   "detalle": "Se pregunta si el cómputo fijo por token limita el razonamiento tipo sistema 1 y sistema 2 y si chain of thought alcanza, y Jan aclara que su foco es jugar en Team Human, no ampliar capacidades.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2990,
+   "fin_s": 3056
+  },
+  {
+   "inicio": "50:56",
+   "tema": "Datos conversacionales, mejoras de RL y fine-tuning API",
+   "detalle": "Se plantea usar datos conversacionales de chatbots para mejorar el algoritmo de RL y se menciona que la API de GPT-3 ofrece supervised fine-tuning pero no RL.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3056,
+   "fin_s": 3155
+  },
+  {
+   "inicio": "52:35",
+   "tema": "Cifras de feedback humano y límites de la evaluación",
+   "detalle": "Se dan órdenes de magnitud del feedback usado en InstructGPT (decenas de miles de comparaciones y demostraciones) y se discute cómo asegurar la calidad del feedback cuando el reward model mismo depende de la confianza en los evaluadores.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3155,
+   "fin_s": 3252
+  },
+  {
+   "inicio": "54:12",
+   "tema": "Automatizar la investigación de alineación con IA",
+   "detalle": "Se propone entrenar modelos que escriban papers de alineación y evaluarlos con asistencia de IA, ya que evaluar investigación es más fácil que producirla, aunque existe el riesgo de propuestas que parecen buenas pero no lo son.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3252,
+   "fin_s": 3380
+  },
+  {
+   "inicio": "56:20",
+   "tema": "Capacidades desde el preentrenamiento y dual use",
+   "detalle": "Se argumenta que la mayoría de las capacidades vienen del preentrenamiento y que RLHF las desbloquea, y que la alineación tiene doble uso porque puede alinear a cualquier conjunto de valores.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3380,
+   "fin_s": 3475
+  },
+  {
+   "inicio": "57:55",
+   "tema": "Engaño del modelo, inner optimizers y distribution shift",
+   "detalle": "Se analiza cómo el engaño puede escapar a la evaluación humana, cómo podrían aparecer inner optimizers como meta-learning tras un distribution shift auto-inducido y por qué conviene asegurar primero una señal de alineación externa confiable.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3475,
+   "fin_s": 3697
+  },
+  {
+   "inicio": "1:01:37",
+   "tema": "Interpretabilidad, decisiones del modelo y cierre",
+   "detalle": "Se explica que la interpretabilidad hoy no es satisfactoria y podría ser útil pero no suficiente ni necesaria, ya que lo que importa son las decisiones del modelo, y se cierra la charla con agradecimientos y comentarios finales.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3697,
+   "fin_s": 3981
+  }
+ ],
+ "modelo": "haiku"
+}

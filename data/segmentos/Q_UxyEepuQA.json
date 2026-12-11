@@ -1,0 +1,186 @@
+{
+ "resumen": "Charla de Stanford CS547 sobre IA centrada en el humano para salud digital, con foco en modelos personalizados que predicen eventos de salud intervenibles a partir de datos de wearables. Se discuten el aprendizaje self-supervised personalizado, los desafíos de HCI (carga del usuario, elección de métricas, umbrales de decisión y sesgos) y el valor del engagement con comunidades y clínicos.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Interacción humano-IA",
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Personalized machine learning (un modelo por persona)",
+  "Self-supervised learning personalizado",
+  "Foundation models para biosignals",
+  "Intervenciones just-in-time",
+  "Active learning",
+  "Precision vs. sensibilidad y especificidad",
+  "Umbral de decisión (decision threshold)",
+  "Alert fatigue en clínicos",
+  "Engagement vs. adherencia",
+  "Sesgo algorítmico y métricas de fairness",
+  "Confounders en estudios clínicos (medicación en Parkinson)",
+  "Co-diseño con comunidades"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a IA para salud digital y eventos intervenibles",
+   "detalle": "Presentación del campo, de los datos de wearables como inputs y de predecir eventos de salud para intervenir a tiempo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 42
+  },
+  {
+   "inicio": "00:42",
+   "tema": "Intervenciones just-in-time en consumo de sustancias",
+   "detalle": "Ejemplo de vaping y craving en adultos jóvenes, donde el momento de la intervención determina su eficacia y adherencia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 42,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Predicción de picos de presión y estrés",
+   "detalle": "Se predicen picos de presión arterial y estrés con datos de Fitbit, enfocándose en eventos accionables más que en valores exactos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 133,
+   "fin_s": 228
+  },
+  {
+   "inicio": "03:48",
+   "tema": "Personalized ML: un modelo por persona",
+   "detalle": "Cada persona tiene su propio modelo entrenado con datos tempranos y evaluado en despliegue posterior, con menos etiquetas que en datos generales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 228,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Self-supervised learning y analogía con GPT",
+   "detalle": "Se explica cómo el preentrenamiento con next-word prediction no requiere etiquetas y permite luego hacer fine-tuning con pocas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 291,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Modelos fundacionales personalizados para biosignals",
+   "detalle": "Se predice la porción faltante de una señal biométrica usando el resto, incluso multimodal, y los resultados muestran mejor desempeño que modelos generales con pocas etiquetas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 446,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Fallas por baja adherencia y etiquetado inconsistente",
+   "detalle": "Caso de enfermeras durante COVID con etiquetas ruidosas e inconsistentes, que muestra que la innovación en AI no resuelve problemas de comportamiento humano.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 601,
+   "fin_s": 663
+  },
+  {
+   "inicio": "11:03",
+   "tema": "Reducir la carga del usuario con active learning",
+   "detalle": "Se usan las probabilidades del modelo para pedir calibración solo cuando hay incertidumbre, y se propone un diagrama causal entre timing, carga, receptividad y adherencia.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 663,
+   "fin_s": 884
+  },
+  {
+   "inicio": "14:44",
+   "tema": "Métricas por defecto de scikit-learn y precision",
+   "detalle": "Se critica usar precision, recall y F1 sin criterio, y se explica que precision depende de la prevalencia de la población.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 884,
+   "fin_s": 1286
+  },
+  {
+   "inicio": "21:26",
+   "tema": "Umbral de decisión y tradeoff sensibilidad-especificidad",
+   "detalle": "Con el mismo modelo, cambiar el umbral de 0.5 a otro valor cambia la sensibilidad y especificidad, con implicancias clínicas distintas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1286,
+   "fin_s": 1472
+  },
+  {
+   "inicio": "24:32",
+   "tema": "Caso sepsis en Epic y Apple Watch",
+   "detalle": "El modelo de sepsis de Epic tuvo baja precision y generó alert fatigue, mientras que Apple priorizó especificidad en su alerta de hipertensión.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1472,
+   "fin_s": 1782
+  },
+  {
+   "inicio": "29:42",
+   "tema": "Parkinson: co-diseño comunitario y sesgos por dispositivo y mano",
+   "detalle": "Se describe el trabajo con la comunidad de Parkinson en Hawaii y los hallazgos de peor desempeño en Windows y en zurdos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1782,
+   "fin_s": 2030
+  },
+  {
+   "inicio": "33:50",
+   "tema": "Métricas de fairness y qué optimizar",
+   "detalle": "Se comparan métricas de sesgo (equalized odds, disparate impact) que pueden entrar en conflicto, y se plantea la pregunta de qué optimizar.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2030,
+   "fin_s": 2154
+  },
+  {
+   "inicio": "35:54",
+   "tema": "Lecciones de clínicos: medicación, asimetría y workflow",
+   "detalle": "Los clínicos señalaron confounders como la medicación levodopa, la asimetría de síntomas y la necesidad de integrarse al flujo de trabajo en el EHR.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2154,
+   "fin_s": 2373
+  },
+  {
+   "inicio": "39:33",
+   "tema": "Q&A: responsabilidad legal y regulación FDA",
+   "detalle": "Se responde sobre implicancias de optimizar sensibilidad o especificidad, la necesidad de aprobación FDA y quién es responsable.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2373,
+   "fin_s": 2528
+  },
+  {
+   "inicio": "42:08",
+   "tema": "Q&A: limitaciones publicadas y estudios iterativos",
+   "detalle": "Se discute cómo reportar limitaciones aprendidas después de publicar y por qué los estudios previos funcionan como prototipos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2528,
+   "fin_s": 2712
+  },
+  {
+   "inicio": "45:12",
+   "tema": "Q&A: intervenciones cognitivas, chatbots y estándares",
+   "detalle": "Se mencionan terapias cognitivo-conductuales, LLMs y chatbots, y se plantea la falta de estándares para especificaciones de modelos en empresas privadas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2712,
+   "fin_s": 2835
+  },
+  {
+   "inicio": "47:15",
+   "tema": "Estudio de uso de sustancias en Hawaii y contexto cultural",
+   "detalle": "Se cuenta cómo los participantes nativos hawaianos pidieron cambiar el horario de los pings por la presencia de la familia (pau hana).",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2835,
+   "fin_s": 2931
+  },
+  {
+   "inicio": "48:51",
+   "tema": "Engagement vs. adherencia: cómo medirlos",
+   "detalle": "Se distingue engagement (uso de la app) de adherencia (seguir la conducta pedida) y cómo se mide cada uno.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2931,
+   "fin_s": 2992
+  },
+  {
+   "inicio": "49:52",
+   "tema": "Cierre y agradecimientos",
+   "detalle": "Cierre de la charla con agradecimientos al laboratorio y a las fuentes de financiamiento, y última ronda de preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 2992,
+   "fin_s": 3008
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

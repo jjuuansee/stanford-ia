@@ -1,0 +1,97 @@
+{
+ "resumen": "La clase presenta los constraint satisfaction problems (CSPs) como un paradigma de modelado basado en variables y factores, que se contrasta con los modelos basados en estados. Usa el coloreo de mapas de Australia como ejemplo y muestra aplicaciones en logística y verificación formal, además de anticipar los algoritmos de búsqueda que se verán en los próximos módulos.",
+ "temas": [
+  "Búsqueda, planificación y lógica",
+  "Fundamentos de ML",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Modelos basados en variables",
+  "Factor graph",
+  "Constraint satisfaction problem (CSP)",
+  "Coloreo de mapas",
+  "Búsqueda sobre estados parciales",
+  "Orden de variables",
+  "Descomposición del problema",
+  "Búsqueda con backtracking",
+  "Arc consistency",
+  "Beam search",
+  "Local search",
+  "Verificación formal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del curso hasta modelos de estados",
+   "detalle": "Se recuerdan los modelos reflex (clasificación y regresión) y los modelos basados en estados, y se anuncia el cambio hacia modelos basados en variables.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Qué es un factor graph",
+   "detalle": "Se introduce el factor graph como un conjunto de variables y factores, donde cada factor expresa la relación entre un subconjunto de variables.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 67,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Ejemplo de coloreo de mapa de Australia",
+   "detalle": "Se plantea el problema de asignar tres colores a las provincias de Australia sin que dos vecinas compartan color, y se muestra una solución válida.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 129,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Resolver el coloreo como problema de búsqueda",
+   "detalle": "Se modela el problema como un árbol de búsqueda sobre asignaciones parciales de colores, marcando las hojas consistentes e inconsistentes.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 192,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Estructura del problema: orden y descomposición",
+   "detalle": "Se explica que el orden de asignación no afecta la corrección y que el problema puede descomponerse en subproblemas independientes, como Tasmania, para acelerar la búsqueda.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 353,
+   "fin_s": 447
+  },
+  {
+   "inicio": "07:27",
+   "tema": "Modelos basados en variables como lenguaje de alto nivel",
+   "detalle": "Se presentan los modelos basados en variables como un paradigma más abstracto que los de estados, donde el algoritmo de inferencia decide el orden de las variables.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 447,
+   "fin_s": 545
+  },
+  {
+   "inicio": "09:05",
+   "tema": "Aplicaciones de CSP en logística y scheduling",
+   "detalle": "Se describen usos en asignación de paquetes y conductores, programación de partidos de la NFL y asignación de cursos y aulas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 545,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Verificación formal de programas y circuitos",
+   "detalle": "Se muestra cómo usar CSPs para demostrar que no existe una entrada que produzca un error, modelando el programa mediante factores.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 642,
+   "fin_s": 738
+  },
+  {
+   "inicio": "12:18",
+   "tema": "Hoja de ruta de los próximos módulos de CSP",
+   "detalle": "Se anuncian los temas siguientes: definición formal, backtracking, heurísticas de orden dinámico, arc consistency, beam search y local search.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 738,
+   "fin_s": 830
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

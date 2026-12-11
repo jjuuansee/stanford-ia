@@ -1,0 +1,138 @@
+{
+ "resumen": "Segunda parte de la clase sobre imitation learning: se repasa behavior cloning y DAgger, y después se deriva Max Entropy Inverse RL, que recupera una función de recompensa a partir de trayectorias de expertos. Hacia el final se pasa al feedback humano con comparaciones pareadas (Bradley-Terry) y se conecta todo con RLHF, el pipeline de ChatGPT y la tarea 3 del curso.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Probabilidad, estadística y matemática",
+  "Interacción humano-IA"
+ ],
+ "conceptos": [
+  "Imitation learning",
+  "Behavior cloning",
+  "DAgger",
+  "Max Entropy IRL",
+  "Principio de máxima entropía",
+  "Feature matching",
+  "Frecuencias de visitación de estados",
+  "Modelo de dinámica conocido",
+  "Bradley-Terry",
+  "Reward model desde preferencias",
+  "RLHF",
+  "Condorcet, Copeland y Borda"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de quiz sobre behavior cloning y DAgger",
+   "detalle": "Se arranca con logística y un quiz de verdadero o falso sobre cuándo DAgger y behavior cloning necesitan experto o modelo de dinámica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Motivación: de imitation learning a RLHF",
+   "detalle": "Se presenta la clase como puente entre imitation learning y RLHF, con el ejemplo de ChatGPT y el paper de DPO que va a presentar un invitado.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 195,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Recap: demostraciones y features de recompensa",
+   "detalle": "Se recuerda que los datos de expertos son secuencias de estados y acciones, y que con recompensa lineal en features alcanzar los mismos features equivale a obtener la misma recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 322,
+   "fin_s": 698
+  },
+  {
+   "inicio": "11:38",
+   "tema": "Ambigüedad de recompensas y máxima entropía",
+   "detalle": "Se explica que varias recompensas son compatibles con los mismos datos, incluida la cero, y que el principio de máxima entropía elige una distribución sobre trayectorias como criterio de desempate, con la motivación de los taxistas de Pittsburgh.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 698,
+   "fin_s": 1163
+  },
+  {
+   "inicio": "19:23",
+   "tema": "Forma exponencial de la distribución máxima entropía",
+   "detalle": "Con multiplicadores de Lagrange se deriva que la distribución de máxima entropía sobre trayectorias es proporcional a la exponencial de la recompensa, la forma de familia exponencial de Jaynes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1163,
+   "fin_s": 1643
+  },
+  {
+   "inicio": "27:23",
+   "tema": "Máxima verosimilitud para aprender la recompensa",
+   "detalle": "Se plantea maximizar la verosimilitud de los datos del experto bajo esa forma exponencial y se obtiene el gradiente como diferencia entre features observados y esperados.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1643,
+   "fin_s": 2244
+  },
+  {
+   "inicio": "37:24",
+   "tema": "Gradiente sobre estados y frecuencias de visitación",
+   "detalle": "Se pasa del gradiente por trayectorias al gradiente por estados, se calculan las frecuencias de visitación con programación dinámica y se resume el algoritmo iterativo de IRL.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2244,
+   "fin_s": 2694
+  },
+  {
+   "inicio": "44:54",
+   "tema": "Quiz sobre el modelo de dinámica y sus límites",
+   "detalle": "Se pregunta qué pasos necesitan el modelo de dinámica, se aclara que solo lo usan la política óptima y las frecuencias, y se señala que es un supuesto fuerte.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2694,
+   "fin_s": 3053
+  },
+  {
+   "inicio": "50:53",
+   "tema": "Cierre de imitation learning y ejemplos de feedback humano",
+   "detalle": "Se resumen los alcances de Max Ent IRL, los trabajos de Chelsea Finn con recompensas generales sin modelo de dinámica, y el ejemplo de Sophie's Kitchen y TAMER como feedback humano activo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3053,
+   "fin_s": 3463
+  },
+  {
+   "inicio": "57:43",
+   "tema": "Comparaciones pareadas y modelo Bradley-Terry",
+   "detalle": "Se explica por qué comparar dos trayectorias o resultados es más fácil para una persona que dar un puntaje, y se define el modelo Bradley-Terry con su propiedad de transitividad.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3463,
+   "fin_s": 3930
+  },
+  {
+   "inicio": "1:05:30",
+   "tema": "Ganadores de elección social: Condorcet, Copeland y Borda",
+   "detalle": "Se definen tres criterios de ganador a partir de comparaciones pareadas y se conectan con qué estamos optimizando al alinear LLMs con preferencias humanas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3930,
+   "fin_s": 4056
+  },
+  {
+   "inicio": "1:07:36",
+   "tema": "Reward model desde preferencias: el caso del backflip",
+   "detalle": "Se describe cómo entrenar un reward model por cross-entropy sobre pares de trayectorias y se muestra el paper de 2017 de deep RL from human preferences, que aprendió un backflip con unas 900 comparaciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4056,
+   "fin_s": 4273
+  },
+  {
+   "inicio": "1:11:13",
+   "tema": "Logística de la tarea 3: RLHF y DPO",
+   "detalle": "Se anuncia que la tarea 3 incluye RLHF y DPO con un dataset de preferencias provisto, y que la clase siguiente tendrá la charla invitada.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4273,
+   "fin_s": 4336
+  },
+  {
+   "inicio": "1:12:16",
+   "tema": "Pipeline de RLHF en ChatGPT y meta-RL multitarea",
+   "detalle": "Se repasa el pipeline de SFT, reward model y PPO que usa ChatGPT, y se explica que el reward model cubre muchas tareas distintas, lo que lo vuelve un problema multitarea.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4336,
+   "fin_s": 4439
+  }
+ ],
+ "modelo": "haiku"
+}

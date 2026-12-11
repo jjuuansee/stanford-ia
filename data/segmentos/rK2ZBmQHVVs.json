@@ -1,0 +1,112 @@
+{
+ "resumen": "El video explica cómo calcular PageRank usando power iteration: se parte de un vector de importancias y se lo actualiza iterativamente hasta que se estabiliza. Después muestra los dos problemas que rompen el método, dead ends y spider traps, y cómo los random teleports con factor beta los resuelven, para llegar a la ecuación final y a un ejemplo numérico.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "PageRank",
+  "Power iteration",
+  "Matriz de transición estocástica por columnas",
+  "Dead ends",
+  "Spider traps",
+  "Random teleports",
+  "Factor beta",
+  "Norma L1 y criterio de convergencia",
+  "Random walk (intuición)",
+  "Matriz G de Google",
+  "Eigenvector principal"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Cómo resolver PageRank con power iteration",
+   "detalle": "Se presenta la idea de partir de importancias iniciales y actualizarlas iterativamente hasta que el vector se estabilice.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 95
+  },
+  {
+   "inicio": "01:35",
+   "tema": "Power iteration: fórmula, criterio de parada y norma L1",
+   "detalle": "Se escribe la regla r = M·r, se define el corte cuando los cambios son menores a epsilon usando la norma L1 y se menciona que alcanzan unas 50 iteraciones.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 95,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Escalabilidad y ejemplo numérico de tres nodos",
+   "detalle": "Se explica por qué el método escala a grafos del tamaño de la web y se muestra la convergencia en un grafo chico hasta importancias de 6/15, 6/15 y 3/15.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 190,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Tres preguntas que plantea el método",
+   "detalle": "Se plantean las dudas sobre si el método converge, a qué converge y si los resultados son razonables.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 284,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Problemas: dead ends y spider traps",
+   "detalle": "Con ejemplos se muestra que los dead ends hacen que la importancia se escape del grafo y que los spider traps absorben toda la importancia.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 315,
+   "fin_s": 473
+  },
+  {
+   "inicio": "07:53",
+   "tema": "Solución: random teleports con probabilidad beta",
+   "detalle": "El random walker sigue un link con probabilidad beta (típicamente entre 0.8 y 0.9) y salta a una página al azar con probabilidad 1 - beta, para no quedar atrapado.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 473,
+   "fin_s": 567
+  },
+  {
+   "inicio": "09:27",
+   "tema": "Teleports para dead ends y por qué resuelven ambos problemas",
+   "detalle": "En un dead end se teleporta con probabilidad 1 para recuperar la estocasticidad de la matriz, y se aclara que el spider trap es un problema de resultado y no matemático.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 567,
+   "fin_s": 723
+  },
+  {
+   "inicio": "12:03",
+   "tema": "Ecuación final de PageRank y su forma matricial",
+   "detalle": "Se presenta la ecuación de Page y Brin con beta y 1/N, se la escribe como G = beta·M + (1 - beta)·1/N y se explica la intuición del random walk sin simularlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 723,
+   "fin_s": 980
+  },
+  {
+   "inicio": "16:20",
+   "tema": "Ejemplo numérico de tres nodos con beta 0.8",
+   "detalle": "Se arma la matriz G de un grafo chico con un spider trap, se itera r hasta obtener 7/33, 5/33 y 21/33, y se muestra que subir beta baja la importancia del nodo trampa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 980,
+   "fin_s": 1076
+  },
+  {
+   "inicio": "17:56",
+   "tema": "Interpretación de PageRank en un grafo más grande",
+   "detalle": "Con un grafo de ejemplo se analiza por qué importan tanto la cantidad como la calidad de los inlinks, y por qué todos los nodos tienen importancia distinta de cero.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1076,
+   "fin_s": 1198
+  },
+  {
+   "inicio": "19:58",
+   "tema": "Resumen: PageRank, power iteration y teleports",
+   "detalle": "Se resume que PageRank se calcula iterando r = G·r y que los teleports uniformes resuelven dead ends y spider traps a la vez.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1198,
+   "fin_s": 1241
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase retoma las GNN y explica por qué el grafo de entrada no tiene por qué coincidir con el computation graph óptimo. Presenta técnicas de graph augmentation: aumentar las features de los nodos (constantes, one-hot o estructurales como conteo de ciclos y grado) y modificar la estructura del grafo (virtual edges, virtual nodes y muestreo de vecinos).",
+ "temas": [
+  "Grafos y GNNs",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "graph augmentation",
+  "computation graph",
+  "message passing",
+  "feature augmentation",
+  "constant node features",
+  "one-hot encoding de nodos",
+  "expresividad vs. inductividad",
+  "conteo de ciclos como feature",
+  "virtual edges (A + A²)",
+  "virtual nodes",
+  "neighborhood sampling",
+  "nodos de alto grado"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y contexto de la clase",
+   "detalle": "El profesor anuncia que seguirá con las decisiones de diseño de las graph neural networks y que al final verá el entrenamiento.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Repaso de GNN, computation graph y operadores",
+   "detalle": "Se recuerda que cada nodo define su propio computation graph a partir de su vecindario, con las funciones de message passing, agregación y combinación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 34,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Plan de la clase: augmentation de grafos",
+   "detalle": "Se presentan los temas del día: augmentation de features y de estructura, y luego objetivos de aprendizaje y entrenamiento.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 163,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Por qué el grafo de entrada no es el computation graph ideal",
+   "detalle": "Se explica que la traducción del grafo de entrada al computation graph no tiene por qué ser uno a uno y que puede modificarse.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 195,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Problemas del grafo y mapa de técnicas",
+   "detalle": "Se listan los problemas de grafos sin features, muy ralos, muy densos o demasiado grandes, y se anticipan las técnicas de feature y structure augmentation.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 261,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "Feature augmentation: constant features para nodos sin atributos",
+   "detalle": "Se propone asignar el mismo valor a todos los nodos, de modo que la agregación cuente vecinos a cada nivel y capture algo de la estructura.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 359,
+   "fin_s": 489
+  },
+  {
+   "inicio": "08:09",
+   "tema": "One-hot IDs: poder expresivo frente a costo e inductividad",
+   "detalle": "Se asigna un vector one-hot único a cada nodo, lo que da alta expresividad pero exige conocer todo el grafo y escala mal en tamaño.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 489,
+   "fin_s": 737
+  },
+  {
+   "inicio": "12:17",
+   "tema": "Features estructurales: contar ciclos para distinguir nodos",
+   "detalle": "Se muestra con un ejemplo que una GNN sin features discriminativas no puede distinguir si un nodo está en un ciclo de largo 3 o de largo 4.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 737,
+   "fin_s": 959
+  },
+  {
+   "inicio": "15:59",
+   "tema": "Conteo de ciclos, grado, clustering y PageRank como features",
+   "detalle": "Se propone agregar al vector de cada nodo el número de ciclos de distintos largos, junto con grado, coeficiente de clustering y centralidades vistas antes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 959,
+   "fin_s": 1089
+  },
+  {
+   "inicio": "18:09",
+   "tema": "Augmentation de estructura: virtual edges con A + A²",
+   "detalle": "Se conectan vecinos a dos saltos sumando la potencia de la matriz de adyacencia, lo que acorta la distancia de message passing y permite menos capas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1089,
+   "fin_s": 1249
+  },
+  {
+   "inicio": "20:49",
+   "tema": "Virtual nodes para grafos muy ralos",
+   "detalle": "Se agrega un nodo virtual conectado a varios nodos para que pares lejanos se comuniquen en pocos pasos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1249,
+   "fin_s": 1350
+  },
+  {
+   "inicio": "22:30",
+   "tema": "Grafos densos y el problema de los nodos de alto grado",
+   "detalle": "Se plantea que agregar mensajes de millones de vecinos, como en redes sociales, se vuelve muy costoso.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1350,
+   "fin_s": 1413
+  },
+  {
+   "inicio": "23:33",
+   "tema": "Neighborhood sampling: muestrear vecinos en el message passing",
+   "detalle": "Se propone elegir un subconjunto de vecinos por capa en lugar de usar todos, con el trade-off entre eficiencia y pérdida de información.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1413,
+   "fin_s": 1510
+  },
+  {
+   "inicio": "25:10",
+   "tema": "Muestreo cambiante por capa y robustez del modelo",
+   "detalle": "Se explica que re-muestrear entre capas o épocas da robustez ante aristas faltantes y que en esperanza el resultado se aproxima al caso con todos los vecinos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1510,
+   "fin_s": 1573
+  },
+  {
+   "inicio": "26:13",
+   "tema": "Escalar GNNs a grafos masivos con sampling",
+   "detalle": "Se muestra que, con nodos de decenas de millones de vecinos, muestrear los más importantes reduce mucho el tamaño del computation graph.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1573,
+   "fin_s": 1637
+  },
+  {
+   "inicio": "27:17",
+   "tema": "Aplicaciones industriales y cierre del tema",
+   "detalle": "Se menciona que estas técnicas son clave en sistemas de recomendación y redes sociales con miles de millones de nodos y aristas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1637,
+   "fin_s": 1670
+  }
+ ],
+ "modelo": "haiku"
+}

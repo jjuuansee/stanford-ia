@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase sobre métodos de aprendizaje por refuerzo para post-entrenar LLMs. Se deriva el policy gradient, se explican los problemas de varianza, credit assignment y deriva de la política, y se comparan PPO y GRPO. Al final se presenta la on-policy distillation con reverse KL como alternativa con señal densa a nivel token.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "policy gradient",
+  "reward model",
+  "RLVR",
+  "importance sampling ratio",
+  "advantage",
+  "value function",
+  "PPO clipping",
+  "KL divergence",
+  "GRPO",
+  "reward hacking",
+  "on-policy distillation",
+  "reverse KL"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y repaso de las etapas de entrenamiento",
+   "detalle": "Se presenta la clase, se aclara el nivel de matemática y se recapitulan pretraining, SFT y preference tuning/reasoning.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 395
+  },
+  {
+   "inicio": "06:35",
+   "tema": "Repaso de RL y su mapeo a LLMs",
+   "detalle": "Agente, estado, acción, policy y reward aplicados a LLMs, con rewards de RLHF (Bradley-Terry) y RLVR para verificables.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 395,
+   "fin_s": 848
+  },
+  {
+   "inicio": "14:08",
+   "tema": "Gradiente del objetivo y policy gradient",
+   "detalle": "Se deriva en pizarra el gradiente de la recompensa esperada con el log-trick y se actualiza por gradient ascent.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 848,
+   "fin_s": 1522
+  },
+  {
+   "inicio": "25:22",
+   "tema": "Importance sampling para reutilizar completions",
+   "detalle": "Se reescribe el objetivo con un ratio entre política actual y fija para evitar regenerar respuestas en cada update.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1522,
+   "fin_s": 1974
+  },
+  {
+   "inicio": "32:54",
+   "tema": "Tres desafíos del enfoque vanilla",
+   "detalle": "Gradientes ruidosos sin baseline, falta de credit assignment por token y riesgo de desviarse de la política o hacer reward hacking.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1974,
+   "fin_s": 2424
+  },
+  {
+   "inicio": "40:24",
+   "tema": "PPO: advantage y value function",
+   "detalle": "Se introduce la value function a nivel token para calcular advantages como baseline y se menciona GAE.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2424,
+   "fin_s": 3064
+  },
+  {
+   "inicio": "51:04",
+   "tema": "PPO: ratio y clipping",
+   "detalle": "El objetivo usa el ratio con la política vieja y el clipping elimina el incentivo a alejarse demasiado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3064,
+   "fin_s": 3446
+  },
+  {
+   "inicio": "57:26",
+   "tema": "KL divergence, política de referencia y beta de DPO",
+   "detalle": "Se define KL, se distingue pi old de pi ref y se conecta el beta con el de la loss de DPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3446,
+   "fin_s": 3933
+  },
+  {
+   "inicio": "1:05:33",
+   "tema": "Recap de PPO y avisos de notación",
+   "detalle": "Se resumen los mecanismos de PPO y su costo de entrenar el value model.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3933,
+   "fin_s": 4062
+  },
+  {
+   "inicio": "1:07:42",
+   "tema": "GRPO: advantages relativos al grupo",
+   "detalle": "Se muestrean varios outputs por prompt y se normaliza el reward con media y desvío del grupo, sin value function.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4062,
+   "fin_s": 4382
+  },
+  {
+   "inicio": "1:13:02",
+   "tema": "Comparación de modelos y fórmulas PPO vs GRPO",
+   "detalle": "Qué modelos se entrenan en cada método y diferencias en el KL y el cálculo del advantage.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4382,
+   "fin_s": 4696
+  },
+  {
+   "inicio": "1:18:16",
+   "tema": "Sesgo de longitud y variantes DAPO y Dr. GRPO",
+   "detalle": "La normalización por longitud hace crecer las respuestas malas, y se discuten fixes como quitar el desvío o usar epsilons asimétricos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4696,
+   "fin_s": 5083
+  },
+  {
+   "inicio": "1:24:43",
+   "tema": "Limitaciones de GRPO y credit assignment",
+   "detalle": "Con recompensa por resultado no hay crédito por token y el process supervision requiere etiquetado costoso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 5083,
+   "fin_s": 5373
+  },
+  {
+   "inicio": "1:29:33",
+   "tema": "On-policy distillation y reverse KL",
+   "detalle": "Se propone que el student genere y el teacher evalúe cada token usando reverse KL, con señal densa y mode seeking.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5373,
+   "fin_s": 5886
+  },
+  {
+   "inicio": "1:38:06",
+   "tema": "Limitaciones, self-distillation y multi-teacher",
+   "detalle": "Se discute la dependencia del teacher, la self-distillation con la respuesta en el prompt y el uso de teachers expertos por dominio.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 5886,
+   "fin_s": 6207
+  }
+ ],
+ "modelo": "sonnet"
+}

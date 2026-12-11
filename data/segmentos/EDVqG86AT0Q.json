@@ -1,0 +1,120 @@
+{
+ "resumen": "El video introduce las arquitecturas neuronales de recuperación de información basadas en BERT: cross-encoders, DPR, ColBERT y SPLADE. Compara su expresividad semántica con su escalabilidad, y muestra cómo ColBERT se optimiza con reranking, búsqueda por centroides y PLAID para bajar la latencia. Cierra con un análisis de los trade-offs entre accuracy, latencia y costo.",
+ "temas": [
+  "RAG y recuperación de información",
+  "Transformers y atención",
+  "NLP y embeddings",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Cross-encoder",
+  "Dual encoder (DPR)",
+  "Negative log likelihood en triples query-positivo-negativos",
+  "ColBERT y late interaction",
+  "MaxSim",
+  "Reranking con BM25 en dos fases",
+  "Búsqueda por centroides",
+  "PLAID: reducción de latencia",
+  "SPLADE y representaciones sparse",
+  "Trade-off accuracy, latencia y costo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la recuperación neuronal con BERT",
+   "detalle": "Se plantea la idea de partir de un BERT preentrenado y hacer fine-tuning para IR, presentando al cross-encoder como el enfoque conceptualmente más simple.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Cross-encoders: query y documento juntos en BERT",
+   "detalle": "Se concatenan query y documento, se usa el estado final del token CLS con una capa densa para puntuar, y se entrena con negative log likelihood; también se explica por qué no escala.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 36,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "DPR: encoders separados y producto punto",
+   "detalle": "Query y documento se codifican por separado con BERT y se compara el CLS con un producto punto, lo que permite precalcular los documentos a costa de perder interacciones token a token.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 160,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Marco general: función de comparación modular",
+   "detalle": "Se muestra que la pérdida y la optimización son las mismas para ambos modelos y sólo cambia la función de comparación, lo que facilita diseñar variantes.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 317,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "ColBERT: late interaction y MaxSim",
+   "detalle": "Se explica ColBERT como un punto intermedio que compara tokens de query y documento sobre sus salidas finales con MaxSim, con un ejemplo de matching semántico entre Transformers cartoon y animated.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 349,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "ColBERT como reranker sobre BM25",
+   "detalle": "Se propone usar BM25 en la primera fase de búsqueda y ColBERT sólo para reordenar los top-K, lo que permite controlar el costo ajustando K.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 601,
+   "fin_s": 728
+  },
+  {
+   "inicio": "12:08",
+   "tema": "Recuperación integrada por tokens sin reranking",
+   "detalle": "Se describe un índice de vectores por token que recupera documentos mediante similitudes rápidas entre tokens de la query, usando ColBERT sólo en la última etapa.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 728,
+   "fin_s": 791
+  },
+  {
+   "inicio": "13:11",
+   "tema": "Ranking por centroides de tokens",
+   "detalle": "Se agrupan los vectores de token en clusters y se usan sus centroides para buscar primero, reduciendo drásticamente el espacio a comparar antes de aplicar ColBERT completo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 791,
+   "fin_s": 886
+  },
+  {
+   "inicio": "14:46",
+   "tema": "PLAID: bajar la latencia de ColBERT",
+   "detalle": "Se muestra que la latencia de ColBERT (287 ms) estaba dominada por lookups y descompresión del índice, y cómo PLAID la redujo a 58 ms.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 886,
+   "fin_s": 1016
+  },
+  {
+   "inicio": "16:56",
+   "tema": "SPLADE: scores sparse sobre el vocabulario",
+   "detalle": "Se explica que SPLADE calcula un score por cada término del vocabulario, produce vectores sparse y los compara con producto punto, con una regularización que balancea los scores.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1016,
+   "fin_s": 1177
+  },
+  {
+   "inicio": "19:37",
+   "tema": "Desarrollos recientes: eficiencia y multilingüismo",
+   "detalle": "Se mencionan líneas de investigación como distillation, nuevos objetivos de entrenamiento y modelos multilingües, siempre balanceando accuracy con eficiencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1177,
+   "fin_s": 1241
+  },
+  {
+   "inicio": "20:41",
+   "tema": "Trade-offs de accuracy, latencia y costo",
+   "detalle": "Se comparan experimentos de BM25, ColBERT y SPLADE en hardware de distinto costo, y se muestra por qué usar GPU no siempre se justifica frente a una pequeña mejora de latencia.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1241,
+   "fin_s": 1375
+  }
+ ],
+ "modelo": "haiku"
+}

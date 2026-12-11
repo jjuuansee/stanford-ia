@@ -1,0 +1,109 @@
+{
+ "resumen": "Gareth James y Daniela Witten presentan la sección sobre multiple hypothesis testing, donde hacer miles de tests a la vez multiplica los falsos positivos y los hallazgos no reproducibles. Daniela repasa los fundamentos del test de hipótesis: H0 y H1, el estadístico t, el p-value y cómo interpretarlo.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "hipótesis nula (H0)",
+  "hipótesis alternativa (H1)",
+  "multiple hypothesis testing",
+  "falsos positivos",
+  "estadístico de test",
+  "t de dos muestras",
+  "p-value",
+  "distribución nula",
+  "reproducibilidad de hallazgos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de los docentes y de la sesión",
+   "detalle": "Gareth James y Daniela Witten, coautores de Introduction to Statistical Learning, presentan la sección sobre multiple hypothesis testing.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 64
+  },
+  {
+   "inicio": "01:04",
+   "tema": "Importancia del multiple testing y los hallazgos espurios",
+   "detalle": "Un mal manejo del hypothesis testing lleva a resultados no reproducibles, y el problema crece con datasets enormes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 64,
+   "fin_s": 157
+  },
+  {
+   "inicio": "02:37",
+   "tema": "Plan de la sesión y qué es multiple testing",
+   "detalle": "Se define multiple hypothesis testing y se adelanta la estructura: repaso del test simple, métodos clásicos y enfoques modernos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 157,
+   "fin_s": 189
+  },
+  {
+   "inicio": "03:09",
+   "tema": "Hipótesis nula y alternativa: notación H0 y H1",
+   "detalle": "Se introduce el test simple con H0 y H1 usando el ejemplo de presión arterial en ratones, con una discusión sobre cómo pronunciar H0.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 189,
+   "fin_s": 251
+  },
+  {
+   "inicio": "04:11",
+   "tema": "Múltiples tests y el riesgo de falsos positivos",
+   "detalle": "Con decenas de miles de biomarcadores aumenta mucho la chance de rechazar H0 por puro azar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 251,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "El test de hipótesis como pregunta de sí o no",
+   "detalle": "Daniela hace un repaso rápido: un test responde una pregunta binaria sobre parámetros como el coeficiente beta j o la diferencia de medias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 316,
+   "fin_s": 378
+  },
+  {
+   "inicio": "06:18",
+   "tema": "H0 como estado por defecto y analogía del juicio penal",
+   "detalle": "H0 es el supuesto inicial que sólo se abandona con evidencia suficiente, como la presunción de inocencia en un juicio penal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 378,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Estadístico de test t de dos muestras",
+   "detalle": "Se construye el t de dos muestras para comparar la presión arterial de ratones tratados y de control, midiendo a cuántos desvíos de cero queda la diferencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 503,
+   "fin_s": 627
+  },
+  {
+   "inicio": "10:27",
+   "tema": "Definición del p-value y su interpretación correcta",
+   "detalle": "El p-value es la probabilidad de observar un estadístico al menos tan extremo como el obtenido si H0 es verdadera, y no es la probabilidad de que H0 sea verdadera.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 627,
+   "fin_s": 753
+  },
+  {
+   "inicio": "12:33",
+   "tema": "Distribución nula normal y cálculo del p-value",
+   "detalle": "Bajo H0 el estadístico sigue aproximadamente una normal(0,1), y con t igual a 2.33 el p-value resulta 0.02.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 753,
+   "fin_s": 815
+  },
+  {
+   "inicio": "13:35",
+   "tema": "Cómo interpretar un p-value de 0.02",
+   "detalle": "Un p-value de 0.02 equivale a un evento de 1 en 50: no garantiza que H0 sea falsa, pero cuanto más chico es el p-value, más sospechosa resulta H0.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 815,
+   "fin_s": 871
+  }
+ ],
+ "modelo": "haiku"
+}

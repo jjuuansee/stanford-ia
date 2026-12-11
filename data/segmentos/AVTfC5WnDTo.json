@@ -1,0 +1,147 @@
+{
+ "resumen": "El video es el lab del capítulo 8 sobre métodos basados en árboles con scikit-learn. Parte de un árbol de regresión con poda por cost complexity y después compara bagging, random forest y boosting sobre el dataset Boston, usando el error cuadrático medio en test.",
+ "temas": [
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "árbol de regresión",
+  "cost complexity pruning",
+  "GridSearchCV",
+  "bagging",
+  "bootstrap",
+  "random forest",
+  "max_features",
+  "importancia de variables",
+  "boosting",
+  "residuos",
+  "staged_predict",
+  "learning rate",
+  "trade-off sesgo-varianza",
+  "random_state"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Objetivos del lab del capítulo 8",
+   "detalle": "Se presenta el plan: árboles individuales como punto de partida y luego random forest y boosting como métodos de ensamble.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 31
+  },
+  {
+   "inicio": "00:31",
+   "tema": "Regresión con árboles en scikit-learn",
+   "detalle": "Se aclara que se usará regresión, con RandomForestRegressor, GradientBoostingRegressor y DecisionTreeRegressor en lugar de los clasificadores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 31,
+   "fin_s": 62
+  },
+  {
+   "inicio": "01:02",
+   "tema": "Uso de fit y predict en estimadores sklearn",
+   "detalle": "Se explica que los árboles usan la misma interfaz fit y predict que en el capítulo 4, y que la validación cruzada funciona igual que en el capítulo 6.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 62,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Dataset Boston y matriz de diseño sin intercepto",
+   "detalle": "Se arma la matriz de diseño del dataset Boston sin columna de intercepto y se convierte a array, porque ese es el formato preferido para el árbol.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 93,
+   "fin_s": 154
+  },
+  {
+   "inicio": "02:34",
+   "tema": "Ajuste y visualización de un árbol de regresión",
+   "detalle": "Se hace el split train/test, se ajusta el árbol y se muestra con plot_tree cómo una observación recorre las ramas hasta una hoja.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 154,
+   "fin_s": 246
+  },
+  {
+   "inicio": "04:06",
+   "tema": "Poda por cost complexity con validación",
+   "detalle": "Se optimiza el parámetro de poda con GridSearchCV en los datos de entrenamiento y se evalúa el mejor árbol en test, con un MSE cercano a 28.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 246,
+   "fin_s": 340
+  },
+  {
+   "inicio": "05:40",
+   "tema": "Bagging y la idea del bootstrap",
+   "detalle": "Se repasa que bagging promedia árboles ajustados sobre muestras bootstrap, y que random forest agrega muestreo aleatorio de features en cada split.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 340,
+   "fin_s": 405
+  },
+  {
+   "inicio": "06:45",
+   "tema": "Random forest en sklearn y random_state",
+   "detalle": "Se ajusta RandomForestRegressor en train, se evalúa en test con MSE de 14 y se explica por qué random_state fija la reproducibilidad.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 405,
+   "fin_s": 498
+  },
+  {
+   "inicio": "08:18",
+   "tema": "Bagging versus random forest con max_features",
+   "detalle": "Se muestra que usar todas las features en cada split equivale a bagging y que bajar max_features convierte el modelo en random forest; los defaults difieren entre regresión y clasificación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 498,
+   "fin_s": 564
+  },
+  {
+   "inicio": "09:24",
+   "tema": "Número de árboles y max_features reducido",
+   "detalle": "Se observa que subir a 500 árboles casi no mejora el error porque los árboles promedian a un límite, y que fijar max_features en 6 empeora el MSE de 14.6 a 20.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 564,
+   "fin_s": 629
+  },
+  {
+   "inicio": "10:29",
+   "tema": "Importancia de variables en random forest",
+   "detalle": "Se usan las medidas de importancia por mejora promedio en MSE y se concluye que lstat y rooms son las variables más relevantes, coherente con el árbol simple.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 629,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Boosting: árboles ajustados a residuos",
+   "detalle": "Se contrasta boosting, que ajusta cada árbol sobre los residuos del modelo previo, con random forest, y se introduce el trade-off sesgo-varianza en la cantidad de árboles.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 666,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "Error de train y test según número de árboles",
+   "detalle": "Se usa staged_predict para graficar el error de entrenamiento y de test en función de los árboles; el error de test llega a 14.5, apenas mejor que random forest.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 762,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Learning rate y otros hiperparámetros de boosting",
+   "detalle": "Se cambia el learning rate para mostrar que el estimador tiene muchos parámetros de ajuste, aunque en este caso no cambia el resultado.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 855,
+   "fin_s": 886
+  },
+  {
+   "inicio": "14:46",
+   "tema": "Cierre: diferencias entre bagging y boosting",
+   "detalle": "Se resume que random forest ajusta árboles idénticos sobre datos aleatorizados y boosting ajusta árboles sobre residuos, y se menciona BART como tema que no se cubre.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 886,
+   "fin_s": 930
+  }
+ ],
+ "modelo": "haiku"
+}

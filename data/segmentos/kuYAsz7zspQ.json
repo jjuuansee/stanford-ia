@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de resource accounting en PyTorch: cómo se almacenan los tensors según su precisión, cómo contar FLOPs y memoria, y cuándo una operación está limitada por memoria o por cómputo. Se presenta einops, la fórmula de 6·N·D para el entrenamiento, el costo de gradientes y optimizer states, y técnicas para reducir memoria como gradient accumulation y activation checkpointing.",
+ "temas": [
+  "Sistemas, GPUs y eficiencia",
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "float32 vs bf16 vs fp8/fp4",
+  "mixed precision training",
+  "einops (einsum, reduce, rearrange)",
+  "FLOPs vs FLOP/s",
+  "MFU (Model FLOPs Utilization)",
+  "arithmetic intensity",
+  "memory bound vs compute bound",
+  "roofline plot",
+  "6 × parámetros × tokens",
+  "memoria del optimizer (AdaGrad/Adam)",
+  "gradient accumulation",
+  "activation checkpointing"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Novedades de Marin y motivación del curso",
+   "detalle": "Se comenta que la corrida de 1e23 FLOPs de Marin coincidió con el scaling law predicho, y se plantea el objetivo de maximizar la eficiencia computacional.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 120
+  },
+  {
+   "inicio": "02:00",
+   "tema": "Cálculos de ejemplo: días de entrenamiento y memoria",
+   "detalle": "Se muestran cuentas de servilleta para estimar cuánto tarda entrenar un modelo de 70B y cuál es el modelo más grande que entra en una H100 con AdamW.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 120,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Mecánica, mindset e intuiciones de la clase",
+   "detalle": "Se explica que el foco es entender cómo funcionan los tensors en PyTorch y adoptar el hábito de pensar en el costo de cada línea de código.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 227,
+   "fin_s": 292
+  },
+  {
+   "inicio": "04:52",
+   "tema": "Tensors y tipos de punto flotante",
+   "detalle": "Se presentan los tensors como bloque de construcción y se comparan float32, float16 y bfloat16 en memoria, dynamic range y resolución.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 292,
+   "fin_s": 681
+  },
+  {
+   "inicio": "11:21",
+   "tema": "Mixed precision, fp8 y fp4",
+   "detalle": "Se explica la práctica de usar bf16 para parámetros y activaciones y fp32 para optimizer states, y se mencionan fp8 y nvfp4 con escalado por bloques.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 681,
+   "fin_s": 1001
+  },
+  {
+   "inicio": "16:41",
+   "tema": "Cuantización y tensors en GPU",
+   "detalle": "Se aclara la diferencia entre entrenar y cuantizar a pocos bits, y se recuerda mover los tensors a GPU.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1001,
+   "fin_s": 1095
+  },
+  {
+   "inicio": "18:15",
+   "tema": "einops: einsum, reduce y rearrange",
+   "detalle": "Se introduce la notación con dimensiones nombradas para multiplicaciones de matrices, reducciones y reordenamiento de dimensiones.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1095,
+   "fin_s": 1639
+  },
+  {
+   "inicio": "27:19",
+   "tema": "Contando FLOPs de operaciones con tensors",
+   "detalle": "Se distingue FLOPs de FLOP/s y se deriva que una multiplicación de matrices cuesta 2·B·D·K FLOPs, es decir 2 por tokens por parámetros.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1639,
+   "fin_s": 2081
+  },
+  {
+   "inicio": "34:41",
+   "tema": "Benchmarking y MFU",
+   "detalle": "Se explica cómo medir tiempos en GPU con sincronización y se define MFU como FLOPs reales sobre FLOPs prometidos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2081,
+   "fin_s": 2428
+  },
+  {
+   "inicio": "40:28",
+   "tema": "Arithmetic intensity: memory bound vs compute bound",
+   "detalle": "Se analiza ReLU, GELU, dot product, matriz-vector y matmul para ver cuáles están limitadas por ancho de banda de memoria y cuáles por cómputo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2428,
+   "fin_s": 3252
+  },
+  {
+   "inicio": "54:12",
+   "tema": "MFU bajo y roofline plots",
+   "detalle": "Se relaciona la baja MFU con los cuellos de botella de memoria y se visualiza la relación entre intensidad aritmética y rendimiento con un roofline plot.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3252,
+   "fin_s": 3446
+  },
+  {
+   "inicio": "57:26",
+   "tema": "Modelo profundo y cómputo de gradientes",
+   "detalle": "Se arma un deep network de ejemplo y se cuentan los FLOPs del backward pass, que cuesta el doble del forward, llegando a 6·B·parámetros.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3446,
+   "fin_s": 4021
+  },
+  {
+   "inicio": "1:07:01",
+   "tema": "Optimizer y uso de memoria",
+   "detalle": "Se implementa AdaGrad y se contabiliza la memoria de parámetros, activaciones, gradientes y optimizer states en fp32.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4021,
+   "fin_s": 4350
+  },
+  {
+   "inicio": "1:12:30",
+   "tema": "Gradient accumulation y activation checkpointing",
+   "detalle": "Se presentan dos técnicas para reducir memoria: acumular gradientes en micro batches y recomputar activaciones, con el punto óptimo en raíz de L checkpoints.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4350,
+   "fin_s": 4568
+  },
+  {
+   "inicio": "1:16:08",
+   "tema": "Resumen y cierre",
+   "detalle": "Se repasan tensors, einops, la fórmula de 6·N·D, arithmetic intensity y las técnicas de reducción de memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4568,
+   "fin_s": 4645
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,128 @@
+{
+ "resumen": "Clase 2 de CME296 sobre score matching como segundo paradigma generativo. Se define el score (gradiente del log de la densidad), se estima con denoising score matching y NCSN, se unifica con DDPM mediante SDEs continuas y, finalmente, se deriva la PF-ODE y solvers eficientes como DPM-Solver.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "score",
+  "Langevin sampling",
+  "denoising score matching",
+  "NCSN",
+  "annealed Langevin dynamics",
+  "SDE",
+  "Wiener process",
+  "reverse SDE",
+  "PF-ODE",
+  "NFE",
+  "DPM-Solver",
+  "variance preserving vs exploding"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap de DDPM de la clase anterior",
+   "detalle": "Se repasa la generación incondicional con DDPM, el ELBO y la loss L2 sobre el ruido predicho.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 295
+  },
+  {
+   "inicio": "04:55",
+   "tema": "El score como dirección hacia mayor densidad",
+   "detalle": "Se motiva usar el gradiente del log de p(x) en lugar del gradiente de p(x), por tractabilidad, dirección y estabilidad numérica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 295,
+   "fin_s": 890
+  },
+  {
+   "inicio": "14:50",
+   "tema": "Langevin sampling y diversidad",
+   "detalle": "Seguir solo el score lleva siempre a los modos, por lo que Langevin agrega un término estocástico para explorar.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 890,
+   "fin_s": 1112
+  },
+  {
+   "inicio": "18:32",
+   "tema": "Cómo estimar el score: métodos de score matching",
+   "detalle": "Se plantea el problema de no conocer el score verdadero y se mencionan implicit y sliced score matching.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1112,
+   "fin_s": 1271
+  },
+  {
+   "inicio": "21:11",
+   "tema": "Denoising score matching y score gaussiano",
+   "detalle": "Se calcula el score de una gaussiana, se define la perturbation kernel y se muestra que la loss condicional es tractable y equivalente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1271,
+   "fin_s": 2436
+  },
+  {
+   "inicio": "40:36",
+   "tema": "Trade-off del nivel de ruido sigma",
+   "detalle": "Con poco ruido el score es inexacto en zonas de baja densidad y con mucho ruido la distribución se aleja de pdata.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2436,
+   "fin_s": 2990
+  },
+  {
+   "inicio": "49:50",
+   "tema": "NCSN y annealed Langevin dynamics",
+   "detalle": "Se aprende el score condicionado al ruido y se samplea de mayor a menor ruido, como una brújula que se va refinando.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2990,
+   "fin_s": 3518
+  },
+  {
+   "inicio": "58:38",
+   "tema": "Relación entre score y predicción de ruido en DDPM",
+   "detalle": "Se deriva que el score es menos el ruido sobre un coeficiente y se comparan variance preserving y variance exploding.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3518,
+   "fin_s": 3867
+  },
+  {
+   "inicio": "1:04:27",
+   "tema": "Proceso de Wiener y forward SDE continua",
+   "detalle": "Se pasa DDPM a tiempo continuo usando el proceso de Wiener y se identifican los términos de drift y difusión.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3867,
+   "fin_s": 4818
+  },
+  {
+   "inicio": "1:20:18",
+   "tema": "Unificación histórica y reverse SDE",
+   "detalle": "Se cuenta cómo DDPM y score matching se unificaron vía SDEs y se presenta la reverse SDE con corrección de drift por el score y el solver Euler-Maruyama.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4818,
+   "fin_s": 5434
+  },
+  {
+   "inicio": "1:30:34",
+   "tema": "Del SDE a la PF-ODE",
+   "detalle": "Con Fokker-Planck y la ecuación de continuidad se obtiene una ODE determinista que preserva el probability flow.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5434,
+   "fin_s": 5942
+  },
+  {
+   "inicio": "1:39:02",
+   "tema": "SDE vs PF-ODE: diversidad, calidad y velocidad",
+   "detalle": "Se comparan ambos enfoques: la ODE es más rápida y de mayor calidad pero con menos diversidad, igual que DDIM vs DDPM.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 5942,
+   "fin_s": 6076
+  },
+  {
+   "inicio": "1:41:16",
+   "tema": "NFE, Euler, Runge-Kutta y DPM-Solver",
+   "detalle": "Se introducen los solvers numéricos y DPM-Solver, que aprovecha la parte lineal de la ODE para lograr buena calidad con pocas NFEs.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 6076,
+   "fin_s": 6528
+  }
+ ],
+ "modelo": "sonnet"
+}

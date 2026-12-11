@@ -1,0 +1,170 @@
+{
+ "resumen": "David Michael Wallace presenta Leela, un agente de propósito general con representación semántica funcional, inspirado en el constructivismo de Piaget. Leela aprende en simulación construyendo schemas a partir de la experimentación, sin conocimiento previo codificado a mano. La charla también repasa las limitaciones de las redes neuronales actuales, el progreso del proyecto y su relación con el sentido común y la interpretabilidad.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Prompting, razonamiento y agentes",
+  "Aprendizaje por refuerzo y control",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Leela (agente semántico)",
+  "Representación semántica funcional",
+  "Composabilidad de estados y planes",
+  "Constructivismo de Piaget",
+  "Schemas y accommodation",
+  "Object permanence",
+  "Estados sintéticos",
+  "Aprendizaje por experimentación",
+  "Blocks world",
+  "Sentido común",
+  "Overfitting frente a generalización",
+  "Debugging y explicabilidad"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del equipo y de la agenda",
+   "detalle": "Wallace presenta al equipo, su origen en el AI Lab del MIT y la agenda de la charla: qué es Leela, por qué se construyó y cómo funciona.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 165
+  },
+  {
+   "inicio": "02:45",
+   "tema": "Representación semántica y composabilidad",
+   "detalle": "Explica que Leela representa el mundo mediante estados y planes composables, donde el significado de un objeto depende del contexto y de lo que se espera que pase al actuar.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 165,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Inspiración en Piaget y desarrollo infantil",
+   "detalle": "Describe cómo el diseño de Leela sigue las etapas del desarrollo infantil de Piaget, partiendo de cero y aprendiendo por exploración, con heurísticas innatas como repetir acciones.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 291,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Agente general frente a sistemas especializados",
+   "detalle": "Compara a Leela con AlphaGo y con agentes de Mario, y muestra que el mismo código sirve para resolver distintos problemas sin software adicional.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 482,
+   "fin_s": 707
+  },
+  {
+   "inicio": "11:47",
+   "tema": "Motivación: fragilidad de los sistemas actuales",
+   "detalle": "Usa ejemplos de autos autónomos, Siri, el caso de Vicarious con Pac-Man y el reconocimiento de imágenes para mostrar que las redes actuales carecen de modelos de sentido común.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 707,
+   "fin_s": 956
+  },
+  {
+   "inicio": "15:56",
+   "tema": "Automatización, sistemas expertos y redes neuronales",
+   "detalle": "Revisa la historia de la automatización, los sistemas expertos, Cyc y el deep learning, y argumenta que todos siguen dependiendo de programas escritos a mano.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 956,
+   "fin_s": 1302
+  },
+  {
+   "inicio": "21:42",
+   "tema": "Objetos emergentes, abstracción y schemas",
+   "detalle": "Argumenta que conceptos como silla o mesa emergen de agrupaciones de schemas y no de definiciones fijas, y que la abstracción evita enumerar todos los casos posibles.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1302,
+   "fin_s": 1521
+  },
+  {
+   "inicio": "25:21",
+   "tema": "Percepción, estado oculto y visión simple",
+   "detalle": "Describe cómo Leela construye estados a partir de píxeles y propiocepción, sin semántica previa, y cómo podría incorporar visión estereoscópica en el futuro.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1521,
+   "fin_s": 2060
+  },
+  {
+   "inicio": "34:20",
+   "tema": "Experimentos en blocks world frente a OpenAI",
+   "detalle": "Compara la exploración de Leela en un mundo de bloques con un solver de OpenAI que debe recorrer todo el tablero, y muestra la ventaja de la composición.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2060,
+   "fin_s": 2122
+  },
+  {
+   "inicio": "35:22",
+   "tema": "Adquisición de lenguaje y negación",
+   "detalle": "Explica que un maestro narra acciones simples para que Leela correlacione palabras con actividad, y discute si necesita estados negativos para representar la negación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2122,
+   "fin_s": 2523
+  },
+  {
+   "inicio": "42:03",
+   "tema": "Estado actual del desarrollo y demos de manipulación",
+   "detalle": "Ubica a Leela en el nivel de un bebé de 14 meses, con object permanence y exploración de agarre, y muestra demos de comandos verbales en un mundo simulado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2523,
+   "fin_s": 3128
+  },
+  {
+   "inicio": "52:08",
+   "tema": "Bootstrapping, constructivismo y repetición de acciones",
+   "detalle": "Aclara que el mecanismo constructivista está programado en Leela, y explica por qué repetir acciones sirve para construir schemas estadísticamente válidos, como en los experimentos de niños.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3128,
+   "fin_s": 3569
+  },
+  {
+   "inicio": "59:29",
+   "tema": "Determinismo, ruido y sentido común",
+   "detalle": "Compara el determinismo de Leela con el ruido del sistema nervioso humano, y defiende que lo importante es producir un comportamiento comprensible, es decir, sentido común.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3569,
+   "fin_s": 3729
+  },
+  {
+   "inicio": "1:02:09",
+   "tema": "Debugging, explicaciones y backtracking",
+   "detalle": "Muestra cómo Leela puede explicar sus planes y reconstruir por qué falló uno, con un ejemplo de bloque que obstruye la trayectoria de la mano.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3729,
+   "fin_s": 4053
+  },
+  {
+   "inicio": "1:07:33",
+   "tema": "Implementación, aprendizaje continuo y supervisión",
+   "detalle": "Describe las implementaciones en Java y C++, las herramientas de visualización, las limitaciones de memoria y cómo se supervisa a un agente que aprende de forma continua.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4053,
+   "fin_s": 4403
+  },
+  {
+   "inicio": "1:13:23",
+   "tema": "Pendientes de investigación y escalabilidad",
+   "detalle": "Enumera los próximos pasos: lenguaje, frame system, predicción temporal, robótica y el manejo del tiempo continuo, además del financiamiento del proyecto.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4403,
+   "fin_s": 4592
+  },
+  {
+   "inicio": "1:16:32",
+   "tema": "Autos autónomos, el caso del puente y heurísticas humanas",
+   "detalle": "Analiza por qué un auto autónomo fallaría ante un puente con un bote y cómo los humanos usan esquemas de alto nivel y bajan la velocidad cuando no los reconocen.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4592,
+   "fin_s": 4818
+  },
+  {
+   "inicio": "1:20:18",
+   "tema": "Robots en la ficción y su papel en el cuidado",
+   "detalle": "Cierra con debate sobre cómo la ciencia ficción moldea la percepción de los robots y con el ejemplo de la madre de Wallace, que prefiere un robot para sentirse menos humillada en tareas de cuidado.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 4818,
+   "fin_s": 4916
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

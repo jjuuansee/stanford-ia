@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase de Stanford CS336 sobre cómo evaluar modelos de lenguaje: qué preguntas hay que hacerse antes de evaluar, y un recorrido por perplexity, benchmarks de conocimiento (MMLU, GPQA, HLE), instruction following (Chatbot Arena, IFEval, AlpacaEval), agentes, razonamiento puro (ARC-AGI) y seguridad. Cierra con realismo de los benchmarks, contaminación train-test, calidad de datos y la diferencia entre evaluar métodos y sistemas.",
+ "temas": [
+  "Datos y evaluación",
+  "LLMs: preentrenamiento y escalado",
+  "Seguridad, interpretabilidad y robustez",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "benchmarks",
+  "perplexity",
+  "MMLU",
+  "GPQA",
+  "Humanity's Last Exam",
+  "Chatbot Arena",
+  "LLM-as-a-judge",
+  "train-test contamination",
+  "agentes (SWEBench, CyBench)",
+  "ARC-AGI",
+  "jailbreaking",
+  "capabilities vs propensity"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "La crisis de evaluación y los números",
+   "detalle": "Se muestran benchmark scores, leaderboards, Pareto frontiers de costo, Open Router y Chatbot Arena, y se plantea que hay una crisis de evaluación por saturación y gaming.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "Por qué evaluamos: no hay una evaluación única",
+   "detalle": "La evaluación depende de la pregunta (comprador, investigador, policymaker, desarrollador) y condiciona cómo se construyen los modelos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 293,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Marco: inputs, llamada al modelo, outputs e interpretación",
+   "detalle": "Se desglosan las decisiones de qué prompts usar, cómo llamar al modelo, qué se evalúa (modelo, sistema o método), cómo medir outputs y cómo interpretar los resultados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 483,
+   "fin_s": 869
+  },
+  {
+   "inicio": "14:29",
+   "tema": "Perplexity como evaluación de language models",
+   "detalle": "Historia de la evaluación por perplexity (Penn Treebank, GPT-2 fuera de distribución), su utilidad para scaling laws, el problema de confiar en probabilidades válidas y el argumento de los perplexity maximalists.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 869,
+   "fin_s": 1804
+  },
+  {
+   "inicio": "30:04",
+   "tema": "Tareas tipo cloze: LAMBADA y HellaSwag",
+   "detalle": "Benchmarks que en el fondo miden likelihood, ya saturados, y el riesgo de solapamiento con datos de entrenamiento como WikiHow.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1804,
+   "fin_s": 1929
+  },
+  {
+   "inicio": "32:09",
+   "tema": "MMLU y su evolución a MMLU-Pro",
+   "detalle": "Se explica MMLU, el few-shot prompting, su inspección en HELM y cómo MMLU-Pro sube la dificultad con 10 opciones y chain of thought.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1929,
+   "fin_s": 2538
+  },
+  {
+   "inicio": "42:18",
+   "tema": "GPQA y Humanity's Last Exam",
+   "detalle": "Benchmarks de preguntas de nivel experto, su proceso de curado, el progreso rápido de los modelos y los sesgos al solicitar preguntas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2538,
+   "fin_s": 3136
+  },
+  {
+   "inicio": "52:16",
+   "tema": "Instruction following: Chatbot Arena, IFEval, AlpacaEval, WildBench",
+   "detalle": "Cómo evaluar respuestas abiertas con preferencias humanas, restricciones verificables y LLM como juez, con sus sesgos y el escándalo de Leaderboard Illusion.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3136,
+   "fin_s": 3607
+  },
+  {
+   "inicio": "1:00:07",
+   "tema": "Benchmarks de agentes",
+   "detalle": "SWEBench, CyBench y MLEBench evalúan agentes con tool use e iteración, con accuracies todavía bajas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3607,
+   "fin_s": 3826
+  },
+  {
+   "inicio": "1:03:46",
+   "tema": "ARC-AGI: razonamiento puro sin conocimiento",
+   "detalle": "Un benchmark que aísla el razonamiento de los hechos memorizados, donde O3 progresa pero con alto costo de cómputo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3826,
+   "fin_s": 3958
+  },
+  {
+   "inicio": "1:05:58",
+   "tema": "Benchmarks de seguridad y jailbreaking",
+   "detalle": "HarmBench, AIR-Bench, ataques de jailbreak que transfieren entre modelos y el problema de que rechazar todo no es útil.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3958,
+   "fin_s": 4244
+  },
+  {
+   "inicio": "1:10:44",
+   "tema": "Pre-deployment testing, capabilities vs propensity",
+   "detalle": "Safety Institutes con acceso previo a modelos, el contexto cultural de la seguridad y la diferencia entre capacidad y propensión, incluyendo uso dual.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4244,
+   "fin_s": 4433
+  },
+  {
+   "inicio": "1:13:53",
+   "tema": "Realismo: benchmarks vs uso real",
+   "detalle": "Distinción entre prompts que preguntan y que examinan, análisis de uso real en Claude y MedHELM con tareas clínicas, con la tensión entre realismo y privacidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4433,
+   "fin_s": 4627
+  },
+  {
+   "inicio": "1:17:07",
+   "tema": "Validez: contaminación, calidad y qué se evalúa",
+   "detalle": "Dificultad de detectar train-test overlap, errores de label en benchmarks y el pasaje de evaluar métodos a evaluar sistemas completos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4627,
+   "fin_s": 4848
+  }
+ ],
+ "modelo": "sonnet"
+}

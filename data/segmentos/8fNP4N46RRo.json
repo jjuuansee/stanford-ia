@@ -1,0 +1,146 @@
+{
+ "resumen": "Clase de Stanford CME295 sobre evaluación de LLMs. Recorre la evaluación humana y su acuerdo entre evaluadores, métricas basadas en reglas (METEOR, BLEU, ROUGE), LLM-as-a-Judge con sus sesgos y buenas prácticas, la evaluación de factualidad y de agentes con tool calling, y finalmente los benchmarks más usados (MMLU, AIME, PIQA, SWE-bench, HarmBench, tau-bench).",
+ "temas": [
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "LLM-as-a-Judge",
+  "inter-rater agreement",
+  "Cohen's kappa",
+  "METEOR / BLEU / ROUGE",
+  "position bias",
+  "verbosity bias",
+  "self-enhancement bias",
+  "structured output",
+  "factualidad por hechos",
+  "fallas en tool calling",
+  "MMLU / SWE-bench / tau-bench",
+  "pass hat k",
+  "data contamination"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de RAG, tool calling y agentes",
+   "detalle": "Se recapitula la clase anterior (retrieval en dos pasos, tool calling, ReAct) y se plantea el foco de hoy: evaluar la calidad de la salida del LLM.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 0,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Qué significa evaluar y límites de humanos",
+   "detalle": "Se define evaluación como calidad de salida y se discute que pedir a humanos que califiquen cada respuesta es costoso y subjetivo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 291,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Acuerdo entre evaluadores y Cohen's kappa",
+   "detalle": "Se muestra que la tasa de acuerdo cruda es engañosa por el azar y se introducen Cohen's kappa, Fleiss's kappa y Krippendorff's alpha.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 511,
+   "fin_s": 1122
+  },
+  {
+   "inicio": "18:42",
+   "tema": "Métricas basadas en reglas: METEOR, BLEU, ROUGE",
+   "detalle": "Se comparan salidas con referencias fijas mediante n-gramas y penalizaciones, con la limitación de no tolerar variaciones de estilo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1122,
+   "fin_s": 1668
+  },
+  {
+   "inicio": "27:48",
+   "tema": "LLM-as-a-Judge: idea y formato de prompt",
+   "detalle": "Se presenta usar un LLM como evaluador que devuelve rationale y score, con el rationale antes del score a modo de chain of thought.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1668,
+   "fin_s": 1948
+  },
+  {
+   "inicio": "32:28",
+   "tema": "Structured output y tipos de judge",
+   "detalle": "Se usa constrained decoding para garantizar un formato parseable y se distinguen los judges de salida única y los pairwise.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1948,
+   "fin_s": 2295
+  },
+  {
+   "inicio": "38:15",
+   "tema": "Sesgos del judge: posición, verbosidad, autopreferencia",
+   "detalle": "Se describen los tres sesgos principales y sus remedios: intercambiar el orden, guías explícitas y usar otro modelo, idealmente más grande.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2295,
+   "fin_s": 2821
+  },
+  {
+   "inicio": "47:01",
+   "tema": "Buenas prácticas con LLM-as-a-Judge",
+   "detalle": "Se recomiendan guías claras, escala binaria, rationale primero, calibrar contra humanos y baja temperatura para reproducibilidad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2821,
+   "fin_s": 3172
+  },
+  {
+   "inicio": "52:52",
+   "tema": "Dimensiones de evaluación y factualidad",
+   "detalle": "Se separan desempeño de tarea y formato, y se explica medir factualidad descomponiendo el texto en hechos verificados con RAG y ponderados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3172,
+   "fin_s": 3615
+  },
+  {
+   "inicio": "1:00:15",
+   "tema": "Evaluación de agentes: fallas en tool prediction",
+   "detalle": "Se analizan fallas al predecir la herramienta: no usarla, errores del tool router, alucinar funciones, confundir herramientas y argumentos incorrectos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3615,
+   "fin_s": 4452
+  },
+  {
+   "inicio": "1:14:12",
+   "tema": "Fallas en la ejecución y síntesis de la respuesta",
+   "detalle": "Se cubren errores del backend de la herramienta, salidas vacías y problemas del modelo al sintetizar resultados, con la recomendación de categorizar errores.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4452,
+   "fin_s": 4991
+  },
+  {
+   "inicio": "1:23:11",
+   "tema": "Benchmarks de conocimiento y razonamiento",
+   "detalle": "Se presentan MMLU para conocimiento, AIME para matemática y PIQA para sentido común físico, todos con respuestas fáciles de verificar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4991,
+   "fin_s": 5532
+  },
+  {
+   "inicio": "1:32:12",
+   "tema": "Benchmarks de código y seguridad",
+   "detalle": "Se explican SWE-bench basado en tests de pull requests y HarmBench para comportamientos dañinos evaluados con un clasificador.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5532,
+   "fin_s": 6058
+  },
+  {
+   "inicio": "1:40:58",
+   "tema": "tau-bench y la métrica pass hat k",
+   "detalle": "Se describe un benchmark de agentes con usuario simulado por un LLM y la métrica pass hat k, que mide consistencia en k intentos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 6058,
+   "fin_s": 6308
+  },
+  {
+   "inicio": "1:45:08",
+   "tema": "Benchmarks en la práctica y contaminación",
+   "detalle": "Se ven los benchmarks en un reporte real, la frontera de Pareto, la contaminación de datos y la ley de Goodhart.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 6308,
+   "fin_s": 6565
+  }
+ ],
+ "modelo": "sonnet"
+}

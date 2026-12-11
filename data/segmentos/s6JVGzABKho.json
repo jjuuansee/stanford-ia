@@ -1,0 +1,152 @@
+{
+ "resumen": "Andrew Ng explica cómo conducir un proyecto de deep learning de forma eficiente, usando como ejemplo un detector de wake word (\"Robert, turn on\") para una lámpara y, luego, un pipeline de deep researcher. Se muestra cómo iterar rápido, conseguir y aumentar datos, depurar problemas de desbalance y overfitting, y decidir en qué componente enfocarse con error analysis.",
+ "temas": [
+  "Datos y evaluación",
+  "Optimización y entrenamiento",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "wake word detection",
+  "iteración rápida",
+  "literatura y expertos",
+  "datos desbalanceados",
+  "synthetic data",
+  "overfitting",
+  "distribución train/dev/test",
+  "ciclo de debugging",
+  "pipeline",
+  "error analysis",
+  "evals"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Intro: estrategia y velocidad de desarrollo",
+   "detalle": "Lo que marca la diferencia de productividad (hasta 10X) es el proceso de desarrollo y las decisiones de qué hacer cuando algo no funciona.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Caso: lámpara activada por voz",
+   "detalle": "Se plantea una startup que vende un circuito para volver controlables por voz lámparas y otros dispositivos sin Wi-Fi ni cloud.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 166,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "Cómo encararías el proyecto como CTO",
+   "detalle": "Los estudiantes proponen ideas (speech-to-text, varios modelos, Siamese network) y Ng subraya que la velocidad pesa más que la arquitectura exacta.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 443,
+   "fin_s": 765
+  },
+  {
+   "inicio": "12:45",
+   "tema": "Literatura, open source y expertos",
+   "detalle": "Conviene hacer una búsqueda amplia hojeando muchos papers, usar código abierto y escribirle a expertos tras hacer el trabajo propio.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 765,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Recolectar datos de wake word",
+   "detalle": "No existe un dataset de \"Robert, turn on\", así que se discuten grabar voluntarios con consentimiento y los riesgos del synthetic data frente a datos reales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1049,
+   "fin_s": 1526
+  },
+  {
+   "inicio": "25:26",
+   "tema": "Armar el training set con ventanas de audio",
+   "detalle": "Se convierten 100 clips en miles de ejemplos binarios con ventanas de 3 segundos, usando solo train y dev set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1526,
+   "fin_s": 1820
+  },
+  {
+   "inicio": "30:20",
+   "tema": "97% de accuracy y datos desbalanceados",
+   "detalle": "El modelo solo predice 0; se arreglan con duplicar o ponderar positivos, ajustar la loss y extender la ventana positiva.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1820,
+   "fin_s": 2274
+  },
+  {
+   "inicio": "37:54",
+   "tema": "Overfitting y distribución train vs dev",
+   "detalle": "Con 95% en train y 50% en dev se discuten regularización, más datos y por qué train y test pueden tener distintas distribuciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2274,
+   "fin_s": 2466
+  },
+  {
+   "inicio": "41:06",
+   "tema": "Synthetic data con ruido de fondo",
+   "detalle": "Se suman waveforms de ruido de fondo con clips limpios de la frase y de otras palabras para evitar un mero detector de actividad de voz.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2466,
+   "fin_s": 2723
+  },
+  {
+   "inicio": "45:23",
+   "tema": "Diversidad de datos y capacidad del modelo",
+   "detalle": "Responde cómo cubrir casos como música de fondo: más datos diversos suelen ayudar si la red tiene capacidad suficiente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2723,
+   "fin_s": 2882
+  },
+  {
+   "inicio": "48:02",
+   "tema": "Desarrollo de ML como debugging iterativo",
+   "detalle": "Se describe el ciclo diario de entrenar de noche, analizar errores a la mañana y corregir a la tarde, y cómo el tiempo de entrenamiento marca el ritmo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2882,
+   "fin_s": 3332
+  },
+  {
+   "inicio": "55:32",
+   "tema": "Por qué la velocidad es ventaja competitiva",
+   "detalle": "Un equipo dos veces más lento queda sistemáticamente detrás en performance frente a los competidores en el mercado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3332,
+   "fin_s": 3461
+  },
+  {
+   "inicio": "57:41",
+   "tema": "Pipelines: el deep researcher",
+   "detalle": "Se presenta un pipeline que genera search terms, consulta un buscador, elige URLs y escribe un reporte con un LLM.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3461,
+   "fin_s": 3748
+  },
+  {
+   "inicio": "1:02:28",
+   "tema": "Elegir en qué componente enfocarse",
+   "detalle": "Hay muchos puntos de falla posibles (términos, buscador, selección de páginas, escritura) y decidir cuál atacar multiplica la productividad.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3748,
+   "fin_s": 3968
+  },
+  {
+   "inicio": "1:06:08",
+   "tema": "Error analysis con planilla",
+   "detalle": "Se revisan manualmente los outputs intermedios de 10 a 100 queries fallidas y se cuantifica en qué etapa están los hot spots.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3968,
+   "fin_s": 4386
+  },
+  {
+   "inicio": "1:13:06",
+   "tema": "Beneficio de evals sistemáticas",
+   "detalle": "Unas horas de error analysis pueden ahorrar semanas o meses de esfuerzo en la dirección equivocada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4386,
+   "fin_s": 4518
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,130 @@
+{
+ "resumen": "El video presenta Distributed Alignment Search (DAS), un método nuevo que extiende la abstracción causal aprendiendo una matriz de rotación para encontrar estructura interpretable en representaciones que no están en la base estándar. Se muestra con un ejemplo de conjunción booleana y resultados sobre tareas jerárquicas, lexical entailment y Alpaca (7B). Cierra con reflexiones sobre la necesidad de explicaciones causales e interpretables para LLMs instruct-trained y la posibilidad de que los modelos induzcan una semántica.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Distributed Alignment Search (DAS)",
+  "Abstracción causal",
+  "Interchange intervention",
+  "Matriz de rotación aprendida",
+  "Base estándar vs. base no estándar",
+  "Búsqueda de alineaciones (alignment search)",
+  "Conjunción booleana (ejemplo de juguete)",
+  "Modelo causal vs. modelo neuronal",
+  "Contrafactuales",
+  "Entailment léxico y negación",
+  "Alpaca (7B)",
+  "Explicabilidad causal vs. humana",
+  "Semántica inducida"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a DAS y su lugar en la serie",
+   "detalle": "Se presenta el quinto y último screencast de la serie y se anuncia DAS como un método nuevo que supera limitaciones de la abstracción causal.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Limitaciones de la abstracción causal clásica",
+   "detalle": "Se señalan dos problemas: la búsqueda de alineaciones es astronómicamente costosa y el supuesto de trabajar en la base estándar puede ocultar estructura causal real.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 36,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Ejemplo de juguete: conjunción booleana",
+   "detalle": "Se introduce un modelo causal y una red neuronal que resuelven la conjunción booleana, como caso sencillo para ilustrar el método.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 131,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Alineación subóptima que parece correcta",
+   "detalle": "Se muestra una alineación intuitiva (V1 con H1 y V2 con H2) que es conductualmente perfecta pero no abstrae el modelo neuronal, porque el orden correcto es el inverso.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 163,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Intervención fallida que prueba la no abstracción",
+   "detalle": "Una interchange intervention produce salidas contrafactuales distintas en el modelo causal y en el neuronal, lo que demuestra que no hay relación de abstracción con esa alineación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 224,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "La rotación revela la alineación correcta",
+   "detalle": "Rotando H1 y H2 con una matriz adecuada, la red queda conductualmente perfecta y satisface la abstracción causal, lo que indica que la base estándar no era la correcta.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 290,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Cómo DAS aprende la matriz de rotación",
+   "detalle": "Se explica el procedimiento: se rotan las representaciones, se hacen intervenciones copiando algunas variables y se deshace la rotación, optimizando la matriz R con el modelo congelado.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 353,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "DAS como mezcla de IIT y abstracción causal",
+   "detalle": "Se aclara que DAS combina técnicas tipo IIT con la abstracción causal clásica, manteniendo el modelo congelado para poder interpretarlo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 446,
+   "fin_s": 477
+  },
+  {
+   "inicio": "07:57",
+   "tema": "Hallazgos: jerarquía, entailment léxico y Alpaca",
+   "detalle": "Se resumen tres resultados: soluciones jerárquicas en una tarea de igualdad, un entailment léxico frágil que preserva identidades de ítems y un algoritmo numérico implementado en Alpaca de 7B.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 477,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Cierre: objetivos del campo y garantías analíticas",
+   "detalle": "Se conecta el análisis de modelos con objetivos como uso aprobado, corrección de sesgos y seguridad, argumentando que las garantías requieren entender causalmente los mecanismos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 540,
+   "fin_s": 605
+  },
+  {
+   "inicio": "10:05",
+   "tema": "Explicaciones causales e interpretables para humanos",
+   "detalle": "Se argumenta que no alcanza con explicaciones mecanicistas de bajo nivel; hacen falta explicaciones que las personas puedan interpretar para dar garantías de seguridad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 605,
+   "fin_s": 638
+  },
+  {
+   "inicio": "10:38",
+   "tema": "Escalar el análisis a LLMs instruct-trained",
+   "detalle": "Se plantea aplicar estos métodos a modelos grandes entrenados por instrucciones, que son los más relevantes hoy, y la necesidad de más innovación para explorar sin restricciones.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 638,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "Semántica inducida y composicionalidad en modelos",
+   "detalle": "Se vincula la unidad anterior sobre COGS y reCOGS con la evidencia de que los modelos inducen una semántica, lo que podría dar garantías de comportamiento sistemático.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 669,
+   "fin_s": 718
+  }
+ ],
+ "modelo": "haiku"
+}

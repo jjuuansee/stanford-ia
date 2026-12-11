@@ -1,0 +1,193 @@
+{
+ "resumen": "Maddie Staniszewski, CEO de ElevenLabs, cuenta el origen de la empresa a partir de un problema de doblaje en Polonia y cómo pasaron de un pipeline en cascada de speech-to-text, LLM y text-to-speech a modelos de audio cada vez más expresivos. También habla de agentes de voz en tiempo real, el dilema entre arquitecturas en cascada y fusionadas, el modelo de negocio, la seguridad frente a la clonación de voces y el impacto en estudios y gobiernos.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Prompting, razonamiento y agentes",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Text-to-speech (TTS)",
+  "Pipeline en cascada (ASR → LLM → TTS)",
+  "Modelos omni / fused",
+  "Latencia en agentes de voz",
+  "Expresividad y emotividad en voz",
+  "Etiquetado de datos de emoción",
+  "Clonación de voz y watermarking",
+  "PLG (product-led growth)",
+  "Cómputo y optimización de presupuesto",
+  "Pricing basado en valor",
+  "Deployment engineering",
+  "Modelos on-device"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del invitado y logística del curso",
+   "detalle": "Andrew Ng presenta a Maddie, cuenta cómo conoció ElevenLabs cuando era un bot de Discord y ubica la charla dentro de la semana dos de la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Origen de la empresa: Discord y cultura de trabajo",
+   "detalle": "Cuentan que la startup arrancó operando sobre Discord, con poca tolerancia a reuniones y emails, y cómo la comunidad de gaming sirve de laboratorio para innovaciones que luego se extienden a otros sectores.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 102,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "Problema de origen: doblaje y voces en Polonia",
+   "detalle": "Maddie explica que en Polonia las películas dobladas usan una sola voz plana para todos los personajes, lo que motivó la idea de un doblaje automático con la voz original y las emociones preservadas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 291,
+   "fin_s": 444
+  },
+  {
+   "inicio": "07:24",
+   "tema": "Investigación inicial: pipeline de doblaje en cascada",
+   "detalle": "Describen el flujo de transcripción, traducción y síntesis de voz, y cómo validaron con estudios y creadores que el verdadero problema era la voz en off y las correcciones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 444,
+   "fin_s": 630
+  },
+  {
+   "inicio": "10:30",
+   "tema": "Decisión de 2022: enfocarse en TTS y búsqueda open source",
+   "detalle": "Eligen mejorar el texto a voz natural y expresivo usando contexto de LLMs y voces abstractas, y revisan open source como Tortoise de James Betker, que era lo mejor de la época pero lento e inestable.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 630,
+   "fin_s": 936
+  },
+  {
+   "inicio": "15:36",
+   "tema": "Recursos de cómputo, costos y decisión sobre patentes",
+   "detalle": "Comentan los primeros créditos de cómputo de programas como Nvidia Inception, el presupuesto ajustado y por qué decidieron no patentar su trabajo pese a los riesgos de patent trolls.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 936,
+   "fin_s": 1059
+  },
+  {
+   "inicio": "17:39",
+   "tema": "Línea de tiempo de 2022 a 2024 y doblaje de discursos",
+   "detalle": "Repasan la evolución de modelos de transcripción, TTS y traducción hasta el doblaje de discursos de Javier Milei, Zelensky y Modi, y las conversaciones con Lex Fridman.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1059,
+   "fin_s": 1275
+  },
+  {
+   "inicio": "21:15",
+   "tema": "Agentes de voz en tiempo real en 2025",
+   "detalle": "Explican cómo la arquitectura en cascada permite agentes que escuchan, generan respuesta con un LLM y hablan con baja latencia, anticipando cuándo termina el turno del usuario.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1275,
+   "fin_s": 1370
+  },
+  {
+   "inicio": "22:50",
+   "tema": "Modelos omni, comprensión semántica del audio y cascada vs fused",
+   "detalle": "Andrew señala que las voces actuales no captan el enojo o la tristeza, y Maddie compara el enfoque en cascada, que sigue siendo preferido por confiabilidad, con el enfoque fusionado, más rápido pero menos controlable.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1370,
+   "fin_s": 1560
+  },
+  {
+   "inicio": "26:00",
+   "tema": "Emotividad, etiquetado de datos y control del estilo",
+   "detalle": "Describen el esfuerzo de etiquetar entonaciones como estrés o alegría para entrenar modelos expresivos y hacerlos controlables según el tipo de experiencia deseada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1560,
+   "fin_s": 1656
+  },
+  {
+   "inicio": "27:36",
+   "tema": "Confiabilidad y latencia en agentes para empresas",
+   "detalle": "Discuten por qué las empresas necesitan flujos confiables con autenticación y herramientas externas, y por qué los modelos fusionados ganan en latencia (unos 300 ms) pero pierden en control.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1656,
+   "fin_s": 1844
+  },
+  {
+   "inicio": "30:44",
+   "tema": "Colaboración entre equipos: Sesame y liderazgo cultural",
+   "detalle": "Andrew destaca cómo Maddie colaboró con Sesame y otros equipos en lugar de verlos solo como competencia, y cómo Sesame liberó su modelo CSM en GitHub.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1844,
+   "fin_s": 2093
+  },
+  {
+   "inicio": "34:53",
+   "tema": "Crecimiento del negocio, equipo y pricing basado en valor",
+   "detalle": "Revisan ingresos de más de 430 millones de dólares en 36 meses, equipos pequeños de menos de diez personas y la idea de cobrar en función del valor entregado y no del costo de cómputo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2093,
+   "fin_s": 2561
+  },
+  {
+   "inicio": "42:41",
+   "tema": "Seguridad: clonación de voces, watermarks y deepfakes",
+   "detalle": "Explican cómo trazan el contenido generado, moderan fraudes, proponen detección de audio sintético y critican usar la voz como método de autenticación bancaria.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2561,
+   "fin_s": 2685
+  },
+  {
+   "inicio": "44:45",
+   "tema": "Cuellos de botella, cómputo óptimo y casos de salud",
+   "detalle": "Mencionan que la falta de talento, cómputo y datos de preferencias limita el avance, y dan el ejemplo de un agente de salud que debe transcribir terminología médica y adaptar la velocidad de habla.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2685,
+   "fin_s": 2778
+  },
+  {
+   "inicio": "46:18",
+   "tema": "Diferencias de entrenamiento entre cascada y fused",
+   "detalle": "Comparan entrenar modelos por separado y ajustarlos en conjunto frente a entrenar un modelo unificado que requiere fusionar tokens de texto y audio, con dependencia de LLMs abiertos que van por detrás.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2778,
+   "fin_s": 2901
+  },
+  {
+   "inicio": "48:21",
+   "tema": "Futuro de ElevenLabs: modelos, plataforma y mercado",
+   "detalle": "Maddie proyecta liderar la investigación en audio a cinco años, con una plataforma de conversación que compita con los grandes proveedores de nube y se integre con otras modalidades.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2901,
+   "fin_s": 3087
+  },
+  {
+   "inicio": "51:27",
+   "tema": "Impacto social: voces para ALS y apoyo al gobierno de Ucrania",
+   "detalle": "Cuentan que ya recuperaron la voz de casi 10.000 personas con ALS o cáncer de garganta y describen el trabajo con el gobierno ucraniano para ofrecer servicios de voz en la app Diia durante la guerra.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3087,
+   "fin_s": 3274
+  },
+  {
+   "inicio": "54:34",
+   "tema": "China, distillation, open source y estudios de Hollywood",
+   "detalle": "Responden sobre ataques de distillation, la competencia de modelos chinos adaptados a dialectos y la dicotomía en licencias de contenido, y explican cómo los estudios adoptan el doblaje con IA mientras definen un modelo económico justo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3274,
+   "fin_s": 3767
+  },
+  {
+   "inicio": "1:02:47",
+   "tema": "Modelos on-device y prioridad a la calidad sobre la nube",
+   "detalle": "Anuncian que ya pueden correr TTS en dispositivos para un idioma, pero explican que la calidad en la nube sigue superando a la versión local en transcripción e interacción.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3767,
+   "fin_s": 3860
+  },
+  {
+   "inicio": "1:04:20",
+   "tema": "Plataforma para empresas: herramientas, evaluación y monitoreo",
+   "detalle": "Describen que las empresas necesitan bases de conocimiento, integración con CRMs y telefonía, llamadas a herramientas y pruebas de dominio para medir si el agente funciona bien.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3860,
+   "fin_s": 3986
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

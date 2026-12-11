@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase repasa modelos inherentemente interpretables desarrollados desde 2015, sin cubrir modelos lineales ni árboles de decisión clásicos. Recorre listas y conjuntos de reglas, risk scores, GAMs, modelos basados en prototipos, capas de prototipos en redes profundas y atención como herramienta de interpretación.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Transformers y atención",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Bayesian rule lists",
+  "Interpretable decision sets",
+  "Risk scores",
+  "GAM y GA2M",
+  "Shape functions",
+  "Splines",
+  "Prototipos con epsilon-ball",
+  "Prototype layer",
+  "Submodularidad",
+  "Metropolis-Hastings",
+  "Attention weights",
+  "Context vector"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Alcance de la clase y mapa de modelos interpretables",
+   "detalle": "Se aclara que no se cubren modelos lineales regularizados ni árboles greedy, y se presentan las familias de modelos interpretables a estudiar.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Bayesian rule lists y caso de predicción de stroke",
+   "detalle": "Se muestra una lista de reglas if-else-if usada con médicos para predecir stroke y se critica que los métodos greedy den soluciones subóptimas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 130,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Proceso generativo de las rule lists",
+   "detalle": "Se describe el modelo generativo bayesiano que muestrea la longitud de la lista, la regla por defecto, los antecedentes y las etiquetas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 287,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Antecedentes preminados y MCMC para aprender la lista",
+   "detalle": "Se explica cómo el minado de itemsets frecuentes reduce el espacio de búsqueda y cómo Metropolis-Hastings estima los parámetros desconocidos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 448,
+   "fin_s": 582
+  },
+  {
+   "inicio": "09:42",
+   "tema": "Interpretable decision sets: if-then sin orden",
+   "detalle": "Se presentan conjuntos de reglas if-then no ordenadas y se discute cómo ese cambio de forma afecta la carga cognitiva de quien las interpreta.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 582,
+   "fin_s": 678
+  },
+  {
+   "inicio": "11:18",
+   "tema": "Criterios y función objetivo de los decision sets",
+   "detalle": "Se describen los criterios de precisión, recall, distinción, parsimonia y cobertura de clases, y se explica que el objetivo resultante es submodular y NP-hard, con aproximaciones eficientes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 678,
+   "fin_s": 993
+  },
+  {
+   "inicio": "16:33",
+   "tema": "Risk scores: checklists de puntaje",
+   "detalle": "Se presentan los risk scores como checklists donde cada condición suma puntos, usados en medicina y justicia penal.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 993,
+   "fin_s": 1154
+  },
+  {
+   "inicio": "19:14",
+   "tema": "Formulación de risk scores como programa entero mixto",
+   "detalle": "Se describe el objetivo con término de ajuste al riesgo y regularización de la cantidad de términos, con restricciones de puntajes enteros resueltas con cutting planes y branch-and-bound.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1154,
+   "fin_s": 1317
+  },
+  {
+   "inicio": "21:57",
+   "tema": "GAMs: funciones de forma por variable",
+   "detalle": "Se comparan regresión lineal, GLM, modelos aditivos y GAM, mostrando las curvas de forma que explican la salida en función de cada feature.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1317,
+   "fin_s": 1545
+  },
+  {
+   "inicio": "25:45",
+   "tema": "GA2M: splines e interacciones entre pares",
+   "detalle": "Se explica que los GAM se ajustan con splines y mínimos cuadrados, y que GA2M agrega interacciones por pares seleccionadas sobre el residuo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1545,
+   "fin_s": 1670
+  },
+  {
+   "inicio": "27:50",
+   "tema": "Debate en clase sobre la interpretabilidad de los GAM",
+   "detalle": "Se hace una encuesta a la audiencia y se discute que entender cada variable por separado es claro, pero el efecto combinado resulta difícil de interpretar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1670,
+   "fin_s": 1792
+  },
+  {
+   "inicio": "29:52",
+   "tema": "Modelos basados en prototipos con epsilon-ball",
+   "detalle": "Se seleccionan instancias representativas cuya vecindad epsilon cubre los datos, funcionando como un clasificador de vecinos más cercanos con pocos prototipos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1792,
+   "fin_s": 2041
+  },
+  {
+   "inicio": "34:01",
+   "tema": "Prototype layer para hacer interpretables redes profundas",
+   "detalle": "Se propone insertar un autoencoder, una capa de prototipos que calcula distancias L2 en el espacio latente y una capa totalmente conectada con softmax.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2041,
+   "fin_s": 2391
+  },
+  {
+   "inicio": "39:51",
+   "tema": "Atención en traducción automática encoder-decoder",
+   "detalle": "Se presenta la arquitectura seq2seq clásica, donde un único context vector resume toda la entrada antes de generar la salida.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2391,
+   "fin_s": 2550
+  },
+  {
+   "inicio": "42:30",
+   "tema": "Atención como importancia de cada token de entrada",
+   "detalle": "Se reemplaza el context vector único por uno por cada token de salida, combinando los estados del encoder con pesos aij que indican cuánto depende cada palabra de salida de cada palabra de entrada.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2550,
+   "fin_s": 2698
+  }
+ ],
+ "modelo": "haiku"
+}

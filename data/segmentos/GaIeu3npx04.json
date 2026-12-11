@@ -1,0 +1,185 @@
+{
+ "resumen": "Segunda clase del curso CME295: repasa tokenización, embeddings y el transformer original, y muestra cómo derivó en variantes encoder-only (BERT) y decoder-only (GPT), con scaling laws y mixture of experts. Cubre las modificaciones modernas a la arquitectura (RoPE, sliding window attention, GQA, pre-norm, RMSNorm), las estrategias de decoding con temperature y guided decoding, y técnicas de prompting como in-context learning, chain of thought y self-consistency.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "BERT y masked language modeling",
+  "decoder-only (GPT)",
+  "scaling laws y compute-optimal",
+  "Mixture of Experts y routing collapse",
+  "RoPE (rotary position embedding)",
+  "sliding window attention",
+  "Grouped Query Attention y KV cache",
+  "pre-norm y RMSNorm",
+  "temperature, top-k y top-p",
+  "guided decoding",
+  "context window y context rot",
+  "chain of thought y self-consistency"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso: tokenización, embeddings y transformer",
+   "detalle": "Se recapitula tokenización por subwords, Word2Vec, RNNs y la llegada de 'Attention is All You Need' con query, key y value.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Variantes del transformer: encoder y decoder",
+   "detalle": "Se plantea qué pasa al usar solo una parte del transformer original para otros dominios además de traducción.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 194,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "BERT: modelo encoder-only",
+   "detalle": "BERT usa solo el encoder con un token CLS para obtener embeddings bidireccionales útiles en tareas downstream.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 293,
+   "fin_s": 452
+  },
+  {
+   "inicio": "07:32",
+   "tema": "Preentrenamiento y fine-tuning de BERT",
+   "detalle": "Se explican las proxy tasks Masked Language Modeling y Next Sentence Prediction, el fine-tuning con pocos labels y los pros y contras.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 452,
+   "fin_s": 833
+  },
+  {
+   "inicio": "13:53",
+   "tema": "GPT: modelos decoder-only",
+   "detalle": "Se presenta GPT como decoder con causal attention que plantea todo como text-to-text y se compara con el encoder-decoder.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 833,
+   "fin_s": 1146
+  },
+  {
+   "inicio": "19:06",
+   "tema": "Scaling laws y modelos compute-optimal",
+   "detalle": "Se muestra cómo mejora el rendimiento con más datos, parámetros y compute, y el balance de unos 20 tokens por parámetro hallado en 2022.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1146,
+   "fin_s": 1619
+  },
+  {
+   "inicio": "26:59",
+   "tema": "Qué es un LLM y su backbone",
+   "detalle": "Se define un Large Language Model y se describe el backbone decoder-only con causal multi-head attention y feed forward.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1619,
+   "fin_s": 1714
+  },
+  {
+   "inicio": "28:34",
+   "tema": "Mixture of Experts (MoE)",
+   "detalle": "Se explican dense y sparse MoE, el router, su ubicación en la feedforward network, el routing collapse y la loss auxiliar de load balancing.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1714,
+   "fin_s": 2410
+  },
+  {
+   "inicio": "40:10",
+   "tema": "MoE en LLMs actuales",
+   "detalle": "Se ven los shared experts, la tendencia a cientos de experts más finos y los órdenes de magnitud de los modelos open source de frontera.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2410,
+   "fin_s": 2736
+  },
+  {
+   "inicio": "45:36",
+   "tema": "Position embeddings y fórmula sinusoidal",
+   "detalle": "Se comparan position embeddings aprendidos y la formulación determinística con senos y cosenos a distintas frecuencias.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2736,
+   "fin_s": 3424
+  },
+  {
+   "inicio": "57:04",
+   "tema": "Posiciones en la atención: bias y ALiBi",
+   "detalle": "Se argumenta por qué conviene inyectar la posición solo en la attention layer, con métodos como T5 bias y ALiBi.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3424,
+   "fin_s": 3707
+  },
+  {
+   "inicio": "1:01:47",
+   "tema": "RoPE: rotary position embedding",
+   "detalle": "RoPE rota query y key según su posición, de modo que el producto punto depende de la distancia relativa entre tokens.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3707,
+   "fin_s": 4164
+  },
+  {
+   "inicio": "1:09:24",
+   "tema": "Sliding window attention y local attention",
+   "detalle": "Se muestra que limitar la atención a una ventana local alcanza tokens lejanos al apilar bloques, análogo al receptive field en CNNs.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 4164,
+   "fin_s": 4421
+  },
+  {
+   "inicio": "1:13:41",
+   "tema": "KV cache y Grouped Query Attention",
+   "detalle": "Se explica por qué guardar keys y values consume memoria y cómo GQA comparte proyecciones entre heads para reducirla.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4421,
+   "fin_s": 4711
+  },
+  {
+   "inicio": "1:18:31",
+   "tema": "Normalización: pre-norm y RMSNorm",
+   "detalle": "Se contrasta post-norm con layer norm contra pre-norm con RMSNorm, que ayuda al flujo del gradiente y simplifica el cómputo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4711,
+   "fin_s": 4873
+  },
+  {
+   "inicio": "1:21:13",
+   "tema": "Next token prediction: greedy y beam search",
+   "detalle": "Se describe cómo se elige el próximo token con la distribución del softmax y las debilidades de greedy y beam search, ambos deterministas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4873,
+   "fin_s": 5198
+  },
+  {
+   "inicio": "1:26:38",
+   "tema": "Sampling, top-k, top-p y temperature",
+   "detalle": "Se introducen el muestreo con top-k y top-p y el efecto de la temperature sobre la distribución, además de la no determinación real en inferencia por batching y floating points.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 5198,
+   "fin_s": 5614
+  },
+  {
+   "inicio": "1:33:34",
+   "tema": "Guided decoding para salidas estructuradas",
+   "detalle": "Se restringe el conjunto de tokens posibles según la sintaxis, por ejemplo JSON, para garantizar formato válido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 5614,
+   "fin_s": 5710
+  },
+  {
+   "inicio": "1:35:10",
+   "tema": "Prompt, context window y context rot",
+   "detalle": "Se definen prompt, context window y output tokens, con órdenes de magnitud y el problema de needle in a haystack al crecer el contexto.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 5710,
+   "fin_s": 5997
+  },
+  {
+   "inicio": "1:39:57",
+   "tema": "In-context learning, chain of thought y self-consistency",
+   "detalle": "Se presentan zero/few-shot, chain of thought y self-consistency por mayoría de votos como formas de mejorar el desempeño sin cambiar pesos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 5997,
+   "fin_s": 6195
+  }
+ ],
+ "modelo": "sonnet"
+}

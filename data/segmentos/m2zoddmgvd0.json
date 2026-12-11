@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase presenta los embeddings hiperbólicos para representar grafos con estructura jerárquica o tipo árbol, que el espacio euclídeo no logra capturar bien porque el número de nodos crece exponencialmente con la profundidad. Explica la geometría hiperbólica (postulado de las paralelas, modelos de Poincaré e hiperboloide, geodésicas, espacio tangente y mapas exponencial y logarítmico) y cómo construir una GNN hiperbólica con agregación en el espacio tangente y curvatura aprendible por capa.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Embeddings hiperbólicos",
+  "Grafos tipo árbol y jerárquicos",
+  "Postulado de las paralelas",
+  "Modelo de Poincaré (bola)",
+  "Modelo hiperboloide (Lorentz)",
+  "Espacio tangente",
+  "Geodésicas",
+  "Curvatura negativa",
+  "Mapas exponencial y logarítmico",
+  "Producto de Minkowski",
+  "Agregación en el espacio tangente",
+  "Hiperbolicidad de Gromov"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Grafos tipo árbol y límites del espacio euclídeo",
+   "detalle": "Se muestra que en árboles binarios el número de nodos crece exponencialmente y las hojas se aglomeran, así que el espacio euclídeo no preserva bien las distancias.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Geometrías adecuadas según la estructura del grafo",
+   "detalle": "Se compara la geometría esférica para ciclos grandes, la euclídea para grillas y la hiperbólica para estructuras jerárquicas tipo árbol.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 130,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Postulado de las paralelas y geometría hiperbólica",
+   "detalle": "Se explica cómo la geometría hiperbólica rompe quinto postulado de Euclides, con infinitas rectas paralelas a una dada por un punto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 229,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Modelo de Poincaré de la bola",
+   "detalle": "Se presenta el espacio hiperbólico como bola abierta euclídea, donde los triángulos tienen igual área y los nodos jerárquicos se ubican al centro y las hojas en el borde.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 351,
+   "fin_s": 515
+  },
+  {
+   "inicio": "08:35",
+   "tema": "Modelo hiperboloide o de Lorentz",
+   "detalle": "Se describe el modelo hiperboloide, numéricamente más estable y con fórmulas más simples, equivalente al de Poincaré mediante una proyección uno a uno.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 515,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Tarea: link prediction y node classification con Poincaré embeddings",
+   "detalle": "Se define la tarea de representación de grafos y se muestra el embedding de Poincaré de Nickel (2018) sobre una base de conocimiento jerárquica.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 640,
+   "fin_s": 769
+  },
+  {
+   "inicio": "12:49",
+   "tema": "Variedades Riemannianas, espacio tangente y geodésicas",
+   "detalle": "Se define la hiperbólica como variedad Riemanniana con producto interno y espacio tangente, y se introducen las geodésicas como caminos más cortos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 769,
+   "fin_s": 894
+  },
+  {
+   "inicio": "14:54",
+   "tema": "Curvatura negativa y radio de la bola",
+   "detalle": "Se relaciona la curvatura -1/K con el radio de la bola: al crecer K el espacio se vuelve euclídeo y con K chico la curvatura es más fuerte.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 894,
+   "fin_s": 1022
+  },
+  {
+   "inicio": "17:02",
+   "tema": "Producto de Minkowski y distancia hiperbólica",
+   "detalle": "Se presentan el producto de Minkowski, que tiene un signo negativo en la componente temporal, y la fórmula de distancia con arcosh.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1022,
+   "fin_s": 1117
+  },
+  {
+   "inicio": "18:37",
+   "tema": "Espacio tangente y geodésicas bajo curvatura",
+   "detalle": "Se muestra el espacio tangente en el polo del hiperboloide y cómo las geodésicas se curvan hacia el centro según la curvatura, aumentando la distancia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1117,
+   "fin_s": 1244
+  },
+  {
+   "inicio": "20:44",
+   "tema": "Mapas exponencial y logarítmico",
+   "detalle": "Se explica cómo ir y volver entre el espacio tangente euclídeo y la variedad hiperbólica, para aplicar operaciones de redes neuronales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1244,
+   "fin_s": 1370
+  },
+  {
+   "inicio": "22:50",
+   "tema": "Desafíos de una GNN hiperbólica y marco de mensajes",
+   "detalle": "Se plantean tres desafíos: mapear features euclídeas, agregar en hiperbólico y aprender la curvatura, y se describe el esquema mensaje-agregación-actualización por capa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1370,
+   "fin_s": 1464
+  },
+  {
+   "inicio": "24:24",
+   "tema": "Agregación en el espacio tangente y operaciones de Möbius",
+   "detalle": "Se agregan los mensajes en el espacio tangente, y las operaciones lineales y de suma se definen con mapas exponencial y logarítmico, usando adición de Möbius.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1464,
+   "fin_s": 1652
+  },
+  {
+   "inicio": "27:32",
+   "tema": "Transporte paralelo, atención y actualización hiperbólica",
+   "detalle": "Se explica el transporte paralelo para sumar vectores sin perder norma, la agregación tipo GAT con pesos de atención y la actualización con cambio de curvatura entre capas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1652,
+   "fin_s": 1746
+  },
+  {
+   "inicio": "29:06",
+   "tema": "Resultados, curvatura y hiperbolicidad de Gromov",
+   "detalle": "Se muestra que la GNN hiperbólica recupera mejor la estructura de árbol y que su rendimiento depende de la hiperbolicidad de Gromov del grafo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1746,
+   "fin_s": 1872
+  },
+  {
+   "inicio": "31:12",
+   "tema": "Resumen y cierre de la clase",
+   "detalle": "Se resumen la geometría hiperbólica, los modelos de Poincaré e hiperboloide, los mapas exponenciales y logarítmicos, y la curvatura aprendible por capa para equilibrar rendimiento y estabilidad.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1872,
+   "fin_s": 1907
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,169 @@
+{
+ "resumen": "Kevin Clark, estudiante de doctorado de Stanford, da la última clase del curso sobre el futuro de NLP y deep learning. Se centra en aprovechar datos no etiquetados para traducción automática, incluida la traducción no supervisada, y en el escalado de modelos como GPT-2. También analiza el impacto social de estos modelos, los nuevos datasets y líneas de investigación como interpretabilidad y few-shot learning.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "pre-entrenamiento con language modeling",
+  "back-translation",
+  "self-training",
+  "cross-lingual embeddings",
+  "traducción no supervisada",
+  "denoising autoencoder",
+  "escalado de modelos y datos",
+  "GPT-2 y zero-shot learning",
+  "multilingual BERT y XLM",
+  "few-shot learning",
+  "probing de representaciones",
+  "sesgo en sistemas de alto impacto"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del tema y agenda de la charla",
+   "detalle": "Kevin Clark presenta la última clase, explica la dificultad de predecir el futuro del campo y anuncia los temas: datos no etiquetados, escalado, impacto social e investigación futura.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "Por qué el deep learning funciona: escalado",
+   "detalle": "Explica que el éxito reciente del deep learning se debe a su capacidad de escalar con datos y tamaño de modelo, no a una mayor sofisticación teórica, y muestra casos como ImageNet, traducción y juegos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 199,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Escasez de datos etiquetados en NLP",
+   "detalle": "Muestra que los datasets de NLP son pequeños y dominados por inglés, mientras que el texto sin etiquetar es fácil de conseguir, lo que motiva usar datos no etiquetados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 387,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Pre-entrenamiento de traducción con language modeling",
+   "detalle": "Describe inicializar encoder y decoder de un sistema de traducción con language models preentrenados en cada idioma, con mejoras de unos dos puntos BLEU.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 483,
+   "fin_s": 734
+  },
+  {
+   "inicio": "12:14",
+   "tema": "Self-training y back-translation",
+   "detalle": "Presenta self-training, que resulta circular, y luego back-translation, que usa un modelo en la dirección inversa para generar pares sintéticos y mejora la traducción con datos monolingües.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 734,
+   "fin_s": 1187
+  },
+  {
+   "inicio": "19:47",
+   "tema": "Traducción no supervisada palabra a palabra",
+   "detalle": "Explica cómo alinear embeddings de dos idiomas mediante una matriz ortogonal entrrenada con entrenamiento adversarial, de modo que un discriminador no distinga el idioma de origen.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1187,
+   "fin_s": 1571
+  },
+  {
+   "inicio": "26:11",
+   "tema": "Traducción no supervisada de oraciones con seq2seq",
+   "detalle": "Describe un seq2seq con encoder y decoder compartidos, entrenado con denoising autoencoder y back-translation, y explica por qué la representación del encoder tiende a ser independiente del idioma.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1571,
+   "fin_s": 2043
+  },
+  {
+   "inicio": "34:03",
+   "tema": "Resultados y límites de la traducción no supervisada",
+   "detalle": "Compara con sistemas supervisados, muestra que con pocos datos rinde igual o mejor, aplica attribute transfer entre tonos de tweets y señala que el rendimiento cae en idiomas poco emparentados como turco.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2043,
+   "fin_s": 2297
+  },
+  {
+   "inicio": "38:17",
+   "tema": "BERT multilingüe y cross-lingual BERT",
+   "detalle": "Muestra el multilingual BERT de Google y la extensión de Facebook que combina masked LM con traducción, lo que mejora la traducción no supervisada en unos 10 puntos BLEU.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2297,
+   "fin_s": 2459
+  },
+  {
+   "inicio": "40:59",
+   "tema": "GPT-2 y el escalado de modelos",
+   "detalle": "Compara tamaños de modelos de ELMo a GPT-2 con 1.500 millones de parámetros, muestra la tendencia exponencial de cómputo y explica el paralelismo de datos y de modelos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2459,
+   "fin_s": 2805
+  },
+  {
+   "inicio": "46:45",
+   "tema": "GPT-2: corpus web, zero-shot y conocimiento del mundo",
+   "detalle": "Describe el corpus filtrado con Reddit, las tareas zero-shot mediante prompts y los resultados en lectura, resumen, traducción y preguntas, incluyendo conocimiento de hechos del mundo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2805,
+   "fin_s": 3311
+  },
+  {
+   "inicio": "55:11",
+   "tema": "Debate sobre liberar el modelo GPT-2",
+   "detalle": "Expone la decisión de OpenAI de no liberar el modelo completo por riesgos de desinformación, los argumentos a favor y en contra, y la reacción de la comunidad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3311,
+   "fin_s": 3502
+  },
+  {
+   "inicio": "58:22",
+   "tema": "Sesgos y riesgos en aplicaciones de alto impacto",
+   "detalle": "Analiza el uso de NLP en justicia, contratación, corrección de exámenes y chatbots, con ejemplos de sesgo como el caso de Amazon y el chatbot de Microsoft, y propone un enfoque interdisciplinario.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3502,
+   "fin_s": 3813
+  },
+  {
+   "inicio": "1:03:33",
+   "tema": "BERT, GLUE y el fin de la ingeniería de arquitecturas",
+   "detalle": "Muestra que BERT mejora mucho más en GLUE y SQuAD que las innovaciones arquitectónicas, lo que sugiere que escalar datos y modelos da más beneficio que diseñar arquitecturas nuevas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3813,
+   "fin_s": 3973
+  },
+  {
+   "inicio": "1:06:13",
+   "tema": "Datasets más difíciles: QuAC y HotPotQA",
+   "detalle": "Presenta nuevos benchmarks que requieren contexto de diálogo o razonamiento multi-salto, y explica por qué construir preguntas sin ver el pasaje produce tareas más realistas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3973,
+   "fin_s": 4194
+  },
+  {
+   "inicio": "1:09:54",
+   "tema": "Multitarea, bajos recursos y few-shot learning",
+   "detalle": "Argumenta que el entrenamiento multitarea mejora a BERT en GLUE y que hay que atender idiomas con pocos datos y modelos livianos, y plantea el desafío de aprender de cinco o diez ejemplos como lo hacen los humanos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4194,
+   "fin_s": 4386
+  },
+  {
+   "inicio": "1:13:06",
+   "tema": "Interpretabilidad y probing de modelos",
+   "detalle": "Distingue explicar predicciones individuales de entender qué aprende el modelo, y muestra con diagnostic classifiers que las capas de BERT codifican distintos niveles lingüísticos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4386,
+   "fin_s": 4610
+  },
+  {
+   "inicio": "1:16:50",
+   "tema": "NLP en industria, biomedicina y conclusiones",
+   "detalle": "Repasa aplicaciones en diálogo, atención al cliente y lectura automática de la literatura biomédica, y cierra destacando el progreso de los últimos cinco años y la importancia del impacto social.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4610,
+   "fin_s": 4755
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

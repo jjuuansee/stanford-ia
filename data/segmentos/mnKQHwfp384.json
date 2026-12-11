@@ -1,0 +1,129 @@
+{
+ "resumen": "La clase presenta el entrenamiento y la evaluación adversarial en NLP, con dos enfoques de creación de datasets: filtrado adversarial automático (SWAG y HellaSWAG) y creación con humanos en el loop (Adversarial NLI y Dynabench). También discute si el adversarial training realmente mejora la robustez de los modelos, con evidencia mixta.",
+ "temas": [
+  "Datos y evaluación",
+  "Seguridad, interpretabilidad y robustez",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "adversarial training",
+  "adversarial testing",
+  "adversarial filtering",
+  "SWAG",
+  "HellaSWAG",
+  "generador y filtro de distractores",
+  "human-in-the-loop",
+  "Adversarial NLI",
+  "Dynabench",
+  "benchmarks que saturan",
+  "robustez ante variantes sintácticas",
+  "inoculation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a adversarial training y testing",
+   "detalle": "Se presenta la parte 3 de la serie sobre métodos de análisis en NLP y el contexto de la evaluación conductual con datasets adversariales.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "SWAG: tarea de continuación de oraciones",
+   "detalle": "Se explica el formato de SWAG, donde el sistema debe elegir la continuación correcta entre distractores dado un contexto, y sus fuentes de datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 35,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Adversarial filtering con generador y filtro",
+   "detalle": "Un LSTM genera distractores y un modelo filtro descarta los ejemplos que resuelve bien, reentrenándolo iterativamente para armar un dataset más difícil.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 68,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Caída de accuracy con el filtrado iterativo",
+   "detalle": "Se muestra cómo la accuracy de los modelos baja hasta cerca de 10% tras muchas iteraciones de filtrado, usando ensembles de filtros.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 163,
+   "fin_s": 226
+  },
+  {
+   "inicio": "03:46",
+   "tema": "BERT resuelve SWAG casi por completo",
+   "detalle": "El paper original de BERT logra más de 86% en SWAG, lo que muestra que el dataset quedó superado mucho antes de lo esperado.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 226,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "HellaSWAG con filtros y generadores más potentes",
+   "detalle": "HellaSWAG repite el filtrado adversarial con modelos basados en transformers más fuertes, y BERT Large baja a cerca de 50%.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 257,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Motivación de Adversarial NLI",
+   "detalle": "ANLI responde a que modelos como los entrenados en SNLI y MultiNLI logran buenos números pero son vulnerables a adversarios simples.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 319,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Ciclo de anotación humano-modelo en ANLI",
+   "detalle": "El anotador escribe hipótesis para una etiqueta NLI objetivo hasta engañar al modelo, y luego otros anotadores validan el ejemplo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 349,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Ejemplos, rationales y resultados de ANLI",
+   "detalle": "Se muestran la complejidad de los ejemplos, las justificaciones escritas por los anotadores y los bajos resultados de modelos fuertes en las rondas de ANLI.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 412,
+   "fin_s": 475
+  },
+  {
+   "inicio": "07:55",
+   "tema": "Benchmarks que co-evolucionan con los modelos",
+   "detalle": "Se plantea la visión de benchmarks en movimiento que se actualizan con los mejores modelos, en lugar de benchmarks estáticos que saturan.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 475,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Dynabench y datasets disponibles",
+   "detalle": "Se presenta Dynabench como plataforma abierta para crear datasets con modelos y humanos en el loop, con cuatro datasets disponibles.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 539,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "¿Mejora el adversarial training a los sistemas?",
+   "detalle": "Se plantea el riesgo de que datasets cada vez más difíciles degraden el rendimiento en el mundo real y se pregunta si el entrenamiento adversarial ayuda.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 570,
+   "fin_s": 633
+  },
+  {
+   "inicio": "10:33",
+   "tema": "Evidencia mixta sobre robustez y cierre",
+   "detalle": "Se comparan resultados de Jia y Liang y otros trabajos, donde el fine-tuning con ejemplos adversariales ayuda en algunos casos, y se cierra con la necesidad de más datasets.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 633,
+   "fin_s": 676
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

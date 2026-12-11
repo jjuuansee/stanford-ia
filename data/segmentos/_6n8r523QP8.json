@@ -1,0 +1,194 @@
+{
+ "resumen": "La clase presenta los métodos de explicación post hoc para modelos complejos que no se pueden modificar, con la idea de que la explicación debe ser fiel al modelo y entendible para el usuario. Repasa explicaciones locales (LIME, SHAP, Anchors, saliency maps, influence functions y contrafácticos) y globales (colecciones de explicaciones locales, TCAV y destilación de modelos). Cierra mostrando cómo los resúmenes de contrafácticos permiten detectar sesgos entre subgrupos.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "IA y sociedad, ética y economía",
+  "Visión por computadora y CNNs"
+ ],
+ "conceptos": [
+  "explicaciones post hoc",
+  "fidelidad de la explicación",
+  "explicaciones locales vs. globales",
+  "LIME",
+  "SHAP y valores de Shapley",
+  "Anchors",
+  "saliency maps",
+  "Integrated Gradients y SmoothGrad",
+  "influence functions",
+  "activation maximization",
+  "contrafácticos (algorithmic recourse)",
+  "TCAV",
+  "destilación de modelos (GAMs, árboles, decision sets)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Explicación post hoc: fidelidad, interpretabilidad y público",
+   "detalle": "Se define la explicación como interfaz entre un clasificador fijo y el usuario final, con las dos propiedades de fidelidad al modelo e interpretabilidad, y se muestran distintas formas de explicar según quién sea el usuario.",
+   "etiqueta": null,
+   "inicio_s": 0,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Explicaciones locales vs. globales",
+   "detalle": "Se diferencian las explicaciones locales, que analizan una predicción individual para detectar sesgos o features espurias, de las globales, que dan una visión general del comportamiento del modelo para aprobar su despliegue.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 230,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Panorama de métodos y conexión con modelos interpretables",
+   "detalle": "Se presenta el mapa de métodos post hoc y se señala que reaparecen constructos como reglas, feature importance y prototipos, pero ahora como aproximaciones de otro modelo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 355,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "LIME: aproximación lineal local",
+   "detalle": "Se explica cómo LIME perturba una instancia, pondera las muestras por distancia, ajusta un modelo lineal local y usa sus coeficientes como importancia de features, con el ejemplo del detector de nieve.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 416,
+   "fin_s": 603
+  },
+  {
+   "inicio": "10:03",
+   "tema": "SHAP y valores de Shapley",
+   "detalle": "Se describe SHAP como el promedio de las contribuciones marginales de cada feature sobre todas las permutaciones posibles, y se discuten los problemas de escalabilidad que obligan a usar aproximaciones.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 603,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "Anchors: explicaciones como reglas locales",
+   "detalle": "Se presenta Anchors como variante basada en reglas de LIME, que busca una regla que cubra correctamente el vecindario local de la instancia.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 762,
+   "fin_s": 855
+  },
+  {
+   "inicio": "14:15",
+   "tema": "Saliency maps: gradientes, SmoothGrad e Integrated Gradients",
+   "detalle": "Se explican los mapas de saliencia basados en gradientes del logit de una clase, sus problemas de ruido y saturación, y las mejoras con SmoothGrad e Integrated Gradients, con ejemplos de imágenes y aplicaciones médicas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 855,
+   "fin_s": 1238
+  },
+  {
+   "inicio": "20:38",
+   "tema": "Ejemplos y prototipos: influence functions y activation maximization",
+   "detalle": "Se muestran explicaciones basadas en ejemplos: influence functions para identificar qué puntos de entrenamiento influyen en la pérdida de un test point (con Hessiano y sus límites de escalabilidad) y activation maximization para hallar ejemplos naturales o sintéticos que activan una neurona.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1238,
+   "fin_s": 1745
+  },
+  {
+   "inicio": "29:05",
+   "tema": "Contrafácticos y algorithmic recourse: idea básica",
+   "detalle": "Se define el contrafáctico como el cambio mínimo de features que revierte una predicción, con el ejemplo de solicitudes de préstamo en banca y la motivación regulatoria de GDPR.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1745,
+   "fin_s": 2002
+  },
+  {
+   "inicio": "33:22",
+   "tema": "Debate: modelos interpretables vs. post hoc",
+   "detalle": "Frente a una pregunta del chat sobre el paper de softmax linear units de Anthropic, se sostiene que ninguno de los dos enfoques reemplaza al otro y que hace falta entender cuándo conviene cada uno.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2002,
+   "fin_s": 2096
+  },
+  {
+   "inicio": "34:56",
+   "tema": "Contrafácticos de distancia mínima (Wachter et al.)",
+   "detalle": "Se formula el objetivo de encontrar el x' más cercano a x con predicción positiva, se explica su resolución con gradientes y Adam con random restarts, y se muestra cómo sugiere cambiar atributos sensibles como la raza.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2096,
+   "fin_s": 2253
+  },
+  {
+   "inicio": "37:33",
+   "tema": "Acciones factibles y costos de cambio (Ustun et al.)",
+   "detalle": "Se restringe la búsqueda a un conjunto de acciones factibles que excluye atributos sensibles y se reemplaza la distancia por costos, aprendidos a partir de preferencias de usuarios.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2253,
+   "fin_s": 2477
+  },
+  {
+   "inicio": "41:17",
+   "tema": "Contrafácticos con clasificadores lineales y no lineales",
+   "detalle": "Se explica que el método original de Ustun asume un clasificador lineal resuelto como programa entero, y que para modelos no lineales o black box se puede usar una aproximación lineal local tipo LIME.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2477,
+   "fin_s": 2572
+  },
+  {
+   "inicio": "42:52",
+   "tema": "Interacciones entre features, modelos causales y VAEs",
+   "detalle": "Se muestra que cambiar una feature sin afectar a otras no siempre es posible, y se proponen soluciones con modelos causales estructurales o con búsqueda en el espacio latente de un VAE para mantener los contrafácticos en el data manifold.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2572,
+   "fin_s": 2791
+  },
+  {
+   "inicio": "46:31",
+   "tema": "Preguntas sobre contrafácticos realistas y cierre de locales",
+   "detalle": "Tras el cierre de los métodos locales, se responde una pregunta sobre cómo garantizar que los puntos decodificados desde el espacio latente sean válidos y correlacionados, y se abre el bloque de preguntas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2791,
+   "fin_s": 2916
+  },
+  {
+   "inicio": "48:36",
+   "tema": "Explicaciones globales: motivación y categorías",
+   "detalle": "Se justifica la necesidad de una vista global para detectar sesgos en subgrupos, porque revisar miles de explicaciones locales es inviable, y se presentan las cuatro familias: colección de locales, representaciones, destilación y resúmenes de contrafácticos.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2916,
+   "fin_s": 3040
+  },
+  {
+   "inicio": "50:40",
+   "tema": "Global como colección de explicaciones locales (submodular y SP-Anchor)",
+   "detalle": "Se explica cómo elegir k explicaciones locales representativas y diversas mediante optimización submodular con greedy, y cómo la variante SP-Anchor aplica lo mismo a reglas de Anchors.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3040,
+   "fin_s": 3258
+  },
+  {
+   "inicio": "54:18",
+   "tema": "Representaciones y conceptos: TCAV",
+   "detalle": "Se describe TCAV, que construye un vector de concepto (como stripes) a partir de activaciones de una capa, lo orienta según el clasificador lineal y mide su influencia en las derivadas de la predicción.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3258,
+   "fin_s": 3662
+  },
+  {
+   "inicio": "1:01:02",
+   "tema": "Destilación: GAMs, árboles y decision sets jerárquicos",
+   "detalle": "Se explica aproximar un modelo complejo con un modelo simple entrenado sobre sus predicciones (GAMs, árboles, reglas) y se presenta un decision set de dos niveles que describe subgrupos y lógica del modelo, con objetivos de fidelidad, compacidad y customización.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3662,
+   "fin_s": 4038
+  },
+  {
+   "inicio": "1:07:18",
+   "tema": "Resúmenes de contrafácticos para detectar sesgos",
+   "detalle": "Se muestra cómo agrupar los contrafácticos por subgrupos para detectar sesgos, por ejemplo cuando a un grupo se le piden más cambios que a otro para obtener el mismo resultado.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4038,
+   "fin_s": 4224
+  },
+  {
+   "inicio": "1:10:24",
+   "tema": "Objetivos de los resúmenes y cierre de la sesión",
+   "detalle": "Se enumeran los objetivos de corrección, cobertura y costo total de los resúmenes, que sirven tanto para que un regulador revise el modelo como para prescribir recursos a individuos, y se cierra con una pausa hasta después del almuerzo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4224,
+   "fin_s": 4358
+  }
+ ],
+ "modelo": "haiku"
+}

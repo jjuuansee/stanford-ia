@@ -1,0 +1,161 @@
+{
+ "resumen": "John Yang recorre la historia de los coding agents: desde la síntesis de programas y los primeros modelos neuronales para código, pasando por los benchmarks (HumanEval, InterCode, SWE-bench) y la evolución de los harnesses (SWE-agent, OpenHands, Agentless), hasta la vuelta a la simplicidad con mini-SWE-agent. Cierra con los evals actuales y futuros (Terminal-bench, PostTrainBench, ProgramBench, cybersecurity, proactividad) como espacio abierto de investigación.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Coding agent (ReAct en terminal)",
+  "Program synthesis",
+  "pass@k",
+  "HumanEval",
+  "InterCode",
+  "SWE-bench",
+  "SWE-agent y harness design",
+  "Outcome vs process rewards",
+  "Workflow vs agent",
+  "mini-SWE-agent",
+  "Terminal-bench",
+  "Test-time compute"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta la clase final sobre coding agents y cómo conecta agentes, datos y evaluación a lo largo de la historia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 240
+  },
+  {
+   "inicio": "04:00",
+   "tema": "Qué es un coding agent",
+   "detalle": "Se define un coding agent como un loop ReAct instanciado en la terminal, con acciones bash y observaciones de stdout.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 240,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Program synthesis: historia pre-neuronal",
+   "detalle": "Se repasan compiladores, síntesis deductiva e inductiva y métodos de búsqueda simbólicos para generar código desde especificaciones.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 450,
+   "fin_s": 810
+  },
+  {
+   "inicio": "13:30",
+   "tema": "Naturalness of software y primeros métodos neuronales",
+   "detalle": "Se muestra el paso a modelos neuronales para código: code2vec, NL2Bash, retrieval con embeddings, fill-in-the-middle y CodeBLEU.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 810,
+   "fin_s": 1260
+  },
+  {
+   "inicio": "21:00",
+   "tema": "Similitud de código vs. corrección",
+   "detalle": "Se argumenta que la similitud textual no mide corrección y se discute código estilo humano vs. resolver el problema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1260,
+   "fin_s": 1515
+  },
+  {
+   "inicio": "25:15",
+   "tema": "HumanEval y la métrica pass@k",
+   "detalle": "Se explica el benchmark basado en ejecución de Codex y la métrica pass@k para medir varianza entre muestras.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1515,
+   "fin_s": 1680
+  },
+  {
+   "inicio": "28:00",
+   "tema": "InterCode: hacer el coding interactivo",
+   "detalle": "Se presenta InterCode, que agrega terminal y loop ReAct a benchmarks estáticos, mostrando mejoras con más turnos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1680,
+   "fin_s": 1860
+  },
+  {
+   "inicio": "31:00",
+   "tema": "Preguntas: outcome vs process rewards",
+   "detalle": "Se discute cómo recompensar interacciones multi-turn, con el predominio de outcome rewards y el ejemplo de Tau-Bench.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1860,
+   "fin_s": 2040
+  },
+  {
+   "inicio": "34:00",
+   "tema": "Resultados de InterCode y test-time compute",
+   "detalle": "Se analizan las ganancias del setting interactivo y las curvas tempranas de test-time compute que inspiraron GRPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2040,
+   "fin_s": 2265
+  },
+  {
+   "inicio": "37:45",
+   "tema": "SWE-bench: problemas realistas y escalables",
+   "detalle": "Se explica por qué se pasó de LeetCode a issues de GitHub sobre repositorios completos y su escalabilidad natural.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2265,
+   "fin_s": 2595
+  },
+  {
+   "inicio": "43:15",
+   "tema": "Importancia de los harnesses y RSI",
+   "detalle": "Se traza la línea que va del diseño de harnesses en 2024 a la mejora recursiva de harness, post-training y pre-training.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2595,
+   "fin_s": 2750
+  },
+  {
+   "inicio": "45:50",
+   "tema": "SWE-agent: interfaces para modelos",
+   "detalle": "Se detalla el baseline RAG de SWE-bench y las intervenciones de SWE-agent: editor de archivos, linter, file viewer y manejo de memoria.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2750,
+   "fin_s": 3390
+  },
+  {
+   "inicio": "56:30",
+   "tema": "Ablaciones y análisis de trayectorias",
+   "detalle": "Se responde sobre cómo reportar resultados y ablaciones, y se muestra el valor de analizar trayectorias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3390,
+   "fin_s": 3615
+  },
+  {
+   "inicio": "1:00:15",
+   "tema": "Agentes vs. workflows: AutoCodeRover, OpenHands, Agentless",
+   "detalle": "Se comparan sistemas basados en workflows con harnesses abiertos, y se suman SWE-search y CodeMonkeys con cómputo en inferencia.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3615,
+   "fin_s": 4065
+  },
+  {
+   "inicio": "1:07:45",
+   "tema": "Vuelta a la simplicidad: mini-SWE-agent",
+   "detalle": "Los modelos absorben el harness vía post-training con múltiples harnesses, lo que habilita harnesses mínimos y tools generadas por el propio modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4065,
+   "fin_s": 4425
+  },
+  {
+   "inicio": "1:13:45",
+   "tema": "Evals actuales: SWE-bench saturado y Terminal-bench",
+   "detalle": "Se muestra la saturación de SWE-bench y la evolución de Terminal-bench hacia crear artefactos digitales con código.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4425,
+   "fin_s": 4695
+  },
+  {
+   "inicio": "1:18:15",
+   "tema": "Evals de frontera y cierre",
+   "detalle": "Se mencionan evals de investigación en IA, código desde cero, ciberseguridad competitiva y proactividad, y se cierra con una nota optimista.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4695,
+   "fin_s": 4951
+  }
+ ],
+ "modelo": "sonnet"
+}

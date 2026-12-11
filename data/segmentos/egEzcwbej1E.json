@@ -1,0 +1,137 @@
+{
+ "resumen": "El video es una guía del Homework 1 del curso CS224U sobre word relatedness: predecir qué tan relacionados están pares de palabras con scores alineados con juicios humanos, medido con correlación de Spearman. Explica el dataset de desarrollo y de test, la evaluación, los baselines (PPMI, LSA, t-test reweighting, BERT pooling, kNN) y cómo funciona el bake-off y la entrega en Gradescope.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "word relatedness",
+  "Spearman correlation",
+  "dataset de desarrollo",
+  "solapamiento de vocabulario",
+  "PPMI",
+  "LSA y dimensionalidad",
+  "t-test reweighting",
+  "BERT pooling y representaciones estáticas",
+  "kNN como función de distancia aprendida",
+  "baseline aleatorio y count",
+  "error analysis",
+  "bake-off y entrega en Gradescope"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción al Homework 1 y la tarea",
+   "detalle": "Se presenta el objetivo del homework: predecir scores de relatedness entre palabras que correlacionen con los humanos, medidos con Spearman.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Dataset de desarrollo y uso libre",
+   "detalle": "Se describe el dev set como DataFrame de pares con scores humanos escalados a 0-1, usable para entrenar y explorar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 35,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Relación entre dev set y test set",
+   "detalle": "Se aclara que no hay pares repetidos entre dev y test, aunque sí solapamiento de palabras individuales, y el vocabulario de test es distinto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 98,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Cobertura de vocabulario y distribución de scores",
+   "detalle": "Se muestra cómo verificar que los VSMs cubran todas las palabras del test y cómo la distribución de scores del test se parece a la del dev.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 130,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Pares repetidos con scores inconsistentes",
+   "detalle": "Se muestra cómo rankear pares por varianza de sus scores para decidir si filtrarlos o conservarlos, y que el test no tiene pares repetidos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 164,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Función de evaluación y baselines simples",
+   "detalle": "Se explica word_relatedness_evaluation, que devuelve predicciones y Spearman, y se comparan un count baseline y un sistema aleatorio.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 195,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Análisis de errores con mejores y peores predicciones",
+   "detalle": "Se presentan funciones para ver los casos con mejores y peores predicciones frente a los scores humanos y así iterar el sistema.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 257,
+   "fin_s": 290
+  },
+  {
+   "inicio": "04:50",
+   "tema": "Pregunta 1: baseline con PPMI positivo",
+   "detalle": "Se pide implementar positive PMI como baseline fuerte, con un test que verifica la implementación.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 290,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Pregunta 2: LSA y elección de dimensionalidad",
+   "detalle": "Se pide implementar una función para probar distintas dimensionalidades de LSA sobre un espacio dado y elegir la mejor.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 353,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Pregunta 3: reweighting con t-test",
+   "detalle": "Se pide implementar la función de reweighting t-test, similar en espíritu a PMI, sin necesidad de la versión más optimizada.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 384,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Pregunta 4: pooled BERT representations",
+   "detalle": "Se propone derivar representaciones estáticas desde BERT siguiendo a Bommasani et al. (2020), con código base y un test.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 446,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Pregunta 5: funciones de distancia aprendidas con kNN",
+   "detalle": "Se plantea entrenar un k-nearest neighbors sobre los datos de desarrollo para predecir scores y reemplazar coseno o Euclidean.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 478,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Sistema original y reporte textual",
+   "detalle": "Se explica que el sistema original vale tres puntos, puede combinar cualquier parte previa, y requiere descripción y mejor score de desarrollo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 510,
+   "fin_s": 573
+  },
+  {
+   "inicio": "09:33",
+   "tema": "Bake-off: submission y entrega en Gradescope",
+   "detalle": "Se muestra cómo usar Create Bake-off Submission con un VSM y una función de distancia, generar el archivo y subirlo a Gradescope para evaluación automática.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 573,
+   "fin_s": 615
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

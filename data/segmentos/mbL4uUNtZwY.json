@@ -1,0 +1,122 @@
+{
+ "resumen": "La clase trata sobre cómo elegir y leer métricas para clasificadores, usando una matriz de confusión de sentimiento ternario como ejemplo. Recorre accuracy, precision, recall, F-score y sus promedios (macro, weighted y micro), y sus limitaciones frente a clases desbalanceadas. Cierra con curvas precision-recall y average precision como alternativa que evita fijar un umbral de decisión.",
+ "temas": [
+  "Datos y evaluación",
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Matriz de confusión",
+  "Decision rule y umbral",
+  "Support y desbalance de clases",
+  "Accuracy",
+  "Precision",
+  "Recall",
+  "F-score y parámetro beta",
+  "Macro average",
+  "Weighted average",
+  "Micro average",
+  "Cross-entropy y KL-divergence",
+  "Precision-recall curve",
+  "Average precision"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y elección de métricas según objetivos",
+   "detalle": "Se plantea que cada métrica codifica valores distintos, por lo que elegirla depende de las hipótesis, los datos y los objetivos del experimento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Matriz de confusión y decision rule",
+   "detalle": "Se presenta una matriz de confusión ternaria con gold labels por fila y predicciones por columna, y se advierte que el umbral o regla de decisión cambia los resultados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 96,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Accuracy y sus limitaciones",
+   "detalle": "Se define accuracy como la suma de la diagonal sobre el total y se muestra que, con clases muy desbalanceadas, queda dominada por la clase más frecuente y no tiene métrica por clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 190,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Cross-entropy, accuracy y sesgo hacia clases grandes",
+   "detalle": "Se explica que optimizar cross-entropy equivale implícitamente a optimizar accuracy, lo que favorece a las clases grandes, y se conecta con la KL-divergence para soft labels.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 286,
+   "fin_s": 379
+  },
+  {
+   "inicio": "06:19",
+   "tema": "Precision: definición, valores y debilidad",
+   "detalle": "Se define precision por clase como aciertos sobre predicciones de esa clase, con el caso indefinido de división por cero, y se señala que se puede maximizar siendo muy cauto al predecir.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 379,
+   "fin_s": 442
+  },
+  {
+   "inicio": "07:22",
+   "tema": "Recall y su dualidad con precision",
+   "detalle": "Se define recall por clase como aciertos sobre casos verdaderos de esa clase, y se advierte que se maximiza prediciendo siempre la clase, por lo que hay que balancearlo con precision.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 442,
+   "fin_s": 507
+  },
+  {
+   "inicio": "08:27",
+   "tema": "F-score, media armónica y parámetro beta",
+   "detalle": "Se introduce F1 como media armónica de precision y recall, con beta para ponderar uno sobre el otro, y se critica que ignora los valores fuera de la fila y la columna de la clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 507,
+   "fin_s": 572
+  },
+  {
+   "inicio": "09:32",
+   "tema": "Promedio macro de F-scores",
+   "detalle": "Se explica el macro average como promedio simple de F por clase, que trata a todas las clases por igual, lo cual es lo más usado en NLP pero puede premiar sistemas que sólo andan bien en clases chicas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 572,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Promedio ponderado (weighted) de F-scores",
+   "detalle": "Se describe el weighted average, que pondera cada F1 por el support de la clase, por lo que se parece a accuracy y las clases grandes dominan el resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 666,
+   "fin_s": 696
+  },
+  {
+   "inicio": "11:36",
+   "tema": "Micro average y recomendación de promedios",
+   "detalle": "Se explica que el micro average equivale a accuracy en la clase positiva, se sugiere ignorarlo, y se recomienda macro o weighted, reservando accuracy para problemas totalmente balanceados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 696,
+   "fin_s": 789
+  },
+  {
+   "inicio": "13:09",
+   "tema": "Curvas precision-recall en lugar de un umbral fijo",
+   "detalle": "Se propone analizar curvas precision-recall que muestran los trade-offs para todos los umbrales posibles, en vez de depender de una única decisión de frontera.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 789,
+   "fin_s": 851
+  },
+  {
+   "inicio": "14:11",
+   "tema": "Average precision como resumen y cierre",
+   "detalle": "Se presenta average precision como resumen de la curva que no fija pesos entre precision y recall, y se la relaciona con el average precision de information retrieval.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 851,
+   "fin_s": 878
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,138 @@
+{
+ "resumen": "La clase arranca con un repaso rápido de backpropagation y después introduce la generalización: cómo se comporta un modelo con datos no vistos, medido por el generalization gap. Explica overfitting y underfitting, la descomposición del error en bias y variance con un ejemplo de regresión polinomial, y cierra con el fenómeno de double descent, que contradice la curva U clásica en deep learning.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Fundamentos de ML",
+  "Optimización y entrenamiento",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Backpropagation (repaso del forward y backward pass)",
+  "Training loss vs. test loss",
+  "Generalization gap",
+  "Overfitting",
+  "Underfitting",
+  "Bias (sesgo, falta de expresividad)",
+  "Variance (sensibilidad a los datos de entrenamiento)",
+  "Trade-off bias-variance",
+  "Double descent (model-wise y data-wise)",
+  "Norma L2 de theta como medida de complejidad",
+  "Regularización explícita e implícita",
+  "Validation set para elegir la complejidad del modelo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de backpropagation con forward y backward pass",
+   "detalle": "Se repasa el flujo hacia adelante de la red y el cálculo de derivadas hacia atrás usando los tres lemas vistos en la clase anterior.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 0,
+   "fin_s": 320
+  },
+  {
+   "inicio": "05:20",
+   "tema": "Panorama de generalización y training vs. test loss",
+   "detalle": "Se presenta el objetivo de la clase, se define el test loss sobre datos nuevos y se explica por qué no sirve elegir theta mirando el conjunto de test.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 320,
+   "fin_s": 933
+  },
+  {
+   "inicio": "15:33",
+   "tema": "Overfitting y underfitting con ejemplo cuadrático",
+   "detalle": "Con un dataset casi cuadrático se muestra cómo un modelo que ajusta perfecto el entrenamiento puede generalizar mal, y cómo el underfitting implica error alto también en train.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 933,
+   "fin_s": 1312
+  },
+  {
+   "inicio": "21:52",
+   "tema": "Bias: definición y ejemplo con modelo lineal",
+   "detalle": "Se introduce la descomposición del test error en bias y variance y se muestra que un modelo lineal tiene bias alto porque su familia no puede representar una cuadrática, aunque haya infinitos datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1312,
+   "fin_s": 2102
+  },
+  {
+   "inicio": "35:02",
+   "tema": "Variance con polinomio de grado 5 y overfitting",
+   "detalle": "Un polinomio de grado 5 ajusta los cuatro puntos con error cero pero cambia mucho al redibujar los datos, lo que muestra alta variance y overfitting al ruido.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2102,
+   "fin_s": 2657
+  },
+  {
+   "inicio": "44:17",
+   "tema": "Mitigación de la variance: más datos y modelos más simples",
+   "detalle": "Se muestra que con más datos del mismo distribution el polinomio de grado 5 se aproxima a la cuadrática verdadera, y se discute si el optimizador siempre encuentra la mejor solución.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2657,
+   "fin_s": 3136
+  },
+  {
+   "inicio": "52:16",
+   "tema": "Cómo se estiman bias y variance en la práctica",
+   "detalle": "Se aclara que bias y variance no se pueden calcular exactamente porque no se conoce el ground truth, así que en la práctica se sospecha de bias cuando hay underfitting en train.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3136,
+   "fin_s": 3265
+  },
+  {
+   "inicio": "54:25",
+   "tema": "Resumen de bias, variance y curva U del error",
+   "detalle": "Se resume que el bias viene de la falta de expresividad del modelo y la variance de la combinación entre pocos datos y modelos complejos, y se arma la curva U del test error.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3265,
+   "fin_s": 3502
+  },
+  {
+   "inicio": "58:22",
+   "tema": "Elegir la complejidad del modelo y preguntas sobre ground truth",
+   "detalle": "Se explica que el punto óptimo depende del ground truth y de la cantidad de datos, con un ejemplo donde una relación casi lineal favorece un modelo simple.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3502,
+   "fin_s": 3730
+  },
+  {
+   "inicio": "1:02:10",
+   "tema": "Selección con validation set y límites del análisis formal",
+   "detalle": "Se aclara que en la práctica la complejidad se elige con un validation set, que la descomposición formal es clara para square loss pero difícil para cross-entropy y que los detalles están en la sección 8.1 de las notas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3730,
+   "fin_s": 3922
+  },
+  {
+   "inicio": "1:05:22",
+   "tema": "Double descent: model-wise y regimen overparametrizado",
+   "detalle": "Se presenta el fenómeno en el que el test error vuelve a bajar cuando el número de parámetros supera al número de datos, contrario a la curva U clásica, con contexto histórico desde los 90 y su redescubrimiento reciente.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3922,
+   "fin_s": 4273
+  },
+  {
+   "inicio": "1:11:13",
+   "tema": "Data-wise double descent",
+   "detalle": "Se muestra que al aumentar la cantidad de datos el test error puede subir alrededor de n igual a d y luego bajar, y se discute en qué casos aparece el pico y cuándo no.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4273,
+   "fin_s": 4537
+  },
+  {
+   "inicio": "1:15:37",
+   "tema": "Explicaciones del pico: norma de theta y regularización",
+   "detalle": "Se atribuye el pico a algoritmos como gradient descent que producen una norma de theta muy grande cuando n es cercano a d, y se muestra que agregar regularización reduce ese pico.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4537,
+   "fin_s": 5211
+  },
+  {
+   "inicio": "1:26:51",
+   "tema": "Por qué no hay ascenso: regularización implícita",
+   "detalle": "Se explica que aun con muchos parámetros el modelo generaliza porque el optimizador tiene un sesgo implícito hacia normas chicas, un tema que se retomará en la próxima clase.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 5211,
+   "fin_s": 5423
+  }
+ ],
+ "modelo": "haiku"
+}

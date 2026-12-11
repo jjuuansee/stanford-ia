@@ -1,0 +1,114 @@
+{
+ "resumen": "Clase sobre cómo usar LQR más allá de la regulación al origen: tracking de trayectorias con dinámicas lineales y no lineales, y trajectory optimization mediante iterative LQR (iLQR). Cierra con differential dynamic programming (DDP), que aproxima directamente la ecuación de Bellman con la Q function.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "LQR",
+  "dynamic programming",
+  "trayectoria nominal",
+  "deviation variables",
+  "trajectory tracking",
+  "feedforward + feedback",
+  "linealización (Jacobianos)",
+  "iLQR",
+  "backward/forward pass",
+  "SCP vs iLQR",
+  "differential dynamic programming",
+  "Q function",
+  "Riccati equation"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Recap y plan del curso",
+   "detalle": "Se repasa dynamic programming y LQR, la tarea del pset 2 y lo que viene: control estocástico, Hamilton--Jacobi--Bellman y MPC.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 197
+  },
+  {
+   "inicio": "03:17",
+   "tema": "LQR frente a PID y jerarquía de control",
+   "detalle": "Se explica por qué LQR es tan usado, que permite definir objetivos explícitos y cómo se complementa con PID, optimizadores de trayectoria y decisión de alto nivel.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 197,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Panorama: tracking, iLQR y DDP",
+   "detalle": "Se presenta el mapa de la clase: LQR para tracking, para calcular trayectorias, iLQR y differential dynamic programming.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 450,
+   "fin_s": 515
+  },
+  {
+   "inicio": "08:35",
+   "tema": "LQR generalizado: términos cruzados, lineales y afines",
+   "detalle": "Se extiende LQR con términos cruzados, lineales y constantes en el costo y dinámica afín, resultando en control con feedback más feedforward, y se habla del tuning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 515,
+   "fin_s": 1155
+  },
+  {
+   "inicio": "19:15",
+   "tema": "Tracking de trayectorias con dinámica lineal",
+   "detalle": "El problema de tracking se reformula como regulación sobre deviation variables, dando un control nominal más feedback lineal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1155,
+   "fin_s": 1741
+  },
+  {
+   "inicio": "29:01",
+   "tema": "Diseño en dos pasos y preguntas",
+   "detalle": "Se discute la estructura open-loop más closed-loop, su robustez y eficiencia en entornos dinámicos, y dudas sobre la ganancia Lk.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1741,
+   "fin_s": 1935
+  },
+  {
+   "inicio": "32:15",
+   "tema": "Tracking con dinámica no lineal",
+   "detalle": "Se linealiza la dinámica con Jacobianos alrededor de la trayectoria nominal para armar un LQR auxiliar variante en el tiempo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1935,
+   "fin_s": 2526
+  },
+  {
+   "inicio": "42:06",
+   "tema": "LQR para optimizar trayectorias",
+   "detalle": "Se usa linealización de la dinámica y expansión cuadrática del costo para deformar una trayectoria nominal hacia otra de menor costo.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2526,
+   "fin_s": 3266
+  },
+  {
+   "inicio": "54:26",
+   "tema": "Algoritmo iLQR: backward y forward pass",
+   "detalle": "Se describe el ciclo iterativo con Riccati en el backward pass y propagación de la dinámica exacta en el forward pass.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3266,
+   "fin_s": 3488
+  },
+  {
+   "inicio": "58:08",
+   "tema": "iLQR versus SCP y consejos prácticos",
+   "detalle": "Se compara con SCP (restricciones, complejidad) y se dan consejos: línea de búsqueda, inicialización, regularización de matrices.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3488,
+   "fin_s": 3803
+  },
+  {
+   "inicio": "1:03:23",
+   "tema": "Differential dynamic programming y Q function",
+   "detalle": "DDP aproxima cuadráticamente la Q function del lado derecho de Bellman, usando derivadas de segundo orden de la dinámica, y se cierra con el resumen de la clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3803,
+   "fin_s": 4445
+  }
+ ],
+ "modelo": "sonnet"
+}

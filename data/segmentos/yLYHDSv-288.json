@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase retoma el cálculo de gradientes para la capa lineal de una red neuronal y luego presenta backpropagation como aplicación de la regla de la cadena sobre computation graphs, con un ejemplo numérico y el modo de implementar forward y backward por nodo. Después cubre word vectors preentrenados, regularización, vectorización, funciones de activación, inicialización de pesos y optimizadores, que son los tips prácticos para entrenar redes.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "backpropagation",
+  "computation graph",
+  "regla de la cadena",
+  "gradiente local y upstream gradient",
+  "Jacobiano y producto externo",
+  "word vectors y fine-tuning",
+  "vectorización de código",
+  "ReLU y funciones de activación",
+  "inicialización Xavier",
+  "regularización L2 y sobreajuste",
+  "optimizadores adaptativos (Adam)",
+  "chequeo numérico de gradientes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Plan de la clase, avisos y deep learning como oficio",
+   "detalle": "Se presenta el plan de la clase, se anuncian los horarios de office hours y se plantea que entrenar redes neuronales requiere muchos tips prácticos que no se aprenden solos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Gradiente de la capa lineal respecto de W",
+   "detalle": "Se termina el ejemplo de la ventana de cinco palabras calculando la derivada de la capa Z = Wx + b respecto de W mediante un análisis elemento a elemento y su forma matricial con producto externo.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 284,
+   "fin_s": 726
+  },
+  {
+   "inicio": "12:06",
+   "tema": "Consejos de cálculo matricial y convención de forma",
+   "detalle": "Se dan pautas para resolver la tarea: llevar la cuenta de las dimensiones, separar el softmax en el caso correcto y los incorrectos, y entregar las derivadas con la forma de la variable original.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 726,
+   "fin_s": 852
+  },
+  {
+   "inicio": "14:12",
+   "tema": "Gradientes sobre word vectors y actualización dispersa",
+   "detalle": "Se explica cómo la ventana de entrada se divide en vectores de palabra para actualizar la matriz de embeddings, lo que produce actualizaciones muy dispersas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 852,
+   "fin_s": 979
+  },
+  {
+   "inicio": "16:19",
+   "tema": "Word vectors preentrenados: fine-tuning y tamaño de datos",
+   "detalle": "Se analiza cuándo conviene actualizar los word vectors con el gradiente de la tarea (fine-tuning) y cuándo dejarlos fijos según el tamaño del dataset, y se aclara que congelar parámetros nunca empeora la log-verosimilitud.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 979,
+   "fin_s": 1493
+  },
+  {
+   "inicio": "24:53",
+   "tema": "Backpropagation como regla de la cadena sobre grafos",
+   "detalle": "Se presenta backpropagation como la regla de la cadena generalizada, definiendo forward propagation, gradiente local y gradiente upstream, y la regla downstream = upstream × local.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1493,
+   "fin_s": 1910
+  },
+  {
+   "inicio": "31:50",
+   "tema": "Ejemplo numérico en grafo y reglas de gradiente por nodo",
+   "detalle": "Se recorre el grafo de (x+y)·max(y+z) en forward y backward, se verifica el resultado con variaciones pequeñas de las entradas y se resumen las reglas de suma, max y producto.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1910,
+   "fin_s": 2491
+  },
+  {
+   "inicio": "41:31",
+   "tema": "Eficiencia del algoritmo: orden topológico y reutilización",
+   "detalle": "Se explica por qué backprop reutiliza las señales de error en vez de repetir la regla de la cadena, con un recorrido por orden topológico inverso que tiene la misma complejidad que el forward.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2491,
+   "fin_s": 2848
+  },
+  {
+   "inicio": "47:28",
+   "tema": "Diferenciación automática y frameworks como PyTorch",
+   "detalle": "Se comparan la diferenciación simbólica, los frameworks como Theano y los actuales TensorFlow y PyTorch, que piden implementar forward y backward locales y automatizan el resto.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2848,
+   "fin_s": 3128
+  },
+  {
+   "inicio": "52:08",
+   "tema": "Implementar nodos y verificar gradientes numéricamente",
+   "detalle": "Se muestra qué guardar en el forward para usarlo en el backward, y se propone el chequeo numérico de gradientes con diferencias centradas, aclarando que es costoso y sirve solo para depurar.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3128,
+   "fin_s": 3645
+  },
+  {
+   "inicio": "1:00:45",
+   "tema": "Regularización y sobreajuste en modelos profundos",
+   "detalle": "Se explica por qué los modelos profundos sobreparametrizados memorizan el entrenamiento y se introduce la regularización L2 como penalización de los pesos alejados de cero.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3645,
+   "fin_s": 3969
+  },
+  {
+   "inicio": "1:06:09",
+   "tema": "Vectorización de operaciones y uso de GPUs",
+   "detalle": "Se muestra que reemplazar bucles por multiplicaciones matriciales acelera mucho el código en CPU y es indispensable para aprovechar GPUs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3969,
+   "fin_s": 4095
+  },
+  {
+   "inicio": "1:08:15",
+   "tema": "Funciones de activación: sigmoid, tanh y ReLU",
+   "detalle": "Se repasan sigmoid y tanh, sus problemas de gradiente, hard tanh, y se explica por qué ReLU es hoy la opción por defecto, junto con variantes como leaky ReLU y PReLU.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4095,
+   "fin_s": 4578
+  },
+  {
+   "inicio": "1:16:18",
+   "tema": "Inicialización de pesos y Xavier",
+   "detalle": "Se explica que los pesos deben inicializarse con valores aleatorios pequeños para romper la simetría, y se presenta la inicialización Xavier, que escala los pesos según la cantidad de entradas y salidas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4578,
+   "fin_s": 4743
+  },
+  {
+   "inicio": "1:19:03",
+   "tema": "Optimizadores adaptativos y learning rate",
+   "detalle": "Se comparan SGD con optimizadores adaptativos como Adagrad, RMSprop y Adam, y se dan pautas para elegir y decaer el learning rate durante el entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4743,
+   "fin_s": 4935
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

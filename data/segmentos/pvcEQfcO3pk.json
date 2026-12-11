@@ -1,0 +1,113 @@
+{
+ "resumen": "El video explica cómo elegir entre modelos de regresión usando el error de test en lugar del error de entrenamiento, que tiende a engañar por overfitting. Muestra con ejemplos simulados cómo cambia el error según la flexibilidad del modelo. Por último, descompone el error de predicción en sesgo, varianza y error irreducible, y presenta el bias-variance trade-off.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Teoría del aprendizaje",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Error cuadrático medio (MSE) de entrenamiento",
+  "Error cuadrático medio de test",
+  "Overfitting",
+  "Conjunto de test held-out",
+  "Flexibilidad del modelo",
+  "Bias-variance trade-off",
+  "Sesgo (bias) de f hat",
+  "Varianza (variance) de f hat",
+  "Error irreducible",
+  "Función de regresión f",
+  "Conjunto de validación"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Necesidad de evaluar y elegir modelos",
+   "detalle": "Se plantea que hace falta una forma de medir la precisión de un modelo para saber cuándo es adecuado y cuándo conviene mejorarlo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 30
+  },
+  {
+   "inicio": "00:30",
+   "tema": "Error de entrenamiento y su sesgo hacia el overfitting",
+   "detalle": "Se define el MSE sobre los datos de entrenamiento y se explica que favorece a modelos sobreajustados que pueden ajustar los datos exactamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 30,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Uso de un conjunto de test separado",
+   "detalle": "Se propone calcular el error sobre datos nuevos e independientes del entrenamiento, que reflejan mejor el desempeño real del modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 94,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Primer ejemplo: tres modelos de complejidad creciente",
+   "detalle": "Sobre una función simulada se comparan un modelo lineal, uno flexible y uno muy flexible, y se ve que el error de test tiene un mínimo en el modelo intermedio.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 127,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Ejemplos con funciones suaves y muy onduladas",
+   "detalle": "Se muestra que con una función verdadera suave el modelo lineal funciona bien, mientras que con una función muy ondulada el lineal falla y el más flexible es el mejor.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 260,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Estimar el error de test con datos held-out",
+   "detalle": "Se explica que una forma práctica de estimar el error de test es reservar un conjunto de datos para evaluar los distintos modelos, tema que se verá más adelante en el curso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 325,
+   "fin_s": 359
+  },
+  {
+   "inicio": "05:59",
+   "tema": "Descomposición del error de predicción esperado",
+   "detalle": "Para un punto de test x0 se separa el error esperado en error irreducible y dos componentes reducibles, la varianza y el sesgo de f hat.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 359,
+   "fin_s": 423
+  },
+  {
+   "inicio": "07:03",
+   "tema": "Definición de varianza y sesgo de f hat",
+   "detalle": "La varianza mide cuánto cambia la predicción al cambiar el conjunto de entrenamiento, y el sesgo mide la diferencia entre el promedio de predicciones y la función verdadera.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 423,
+   "fin_s": 487
+  },
+  {
+   "inicio": "08:07",
+   "tema": "Trade-off: al aumentar la flexibilidad",
+   "detalle": "Se explica que al crecer la flexibilidad la varianza sube y el sesgo baja, por lo que elegir la flexibilidad según el error de test implica un equilibrio entre ambos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 487,
+   "fin_s": 517
+  },
+  {
+   "inicio": "08:37",
+   "tema": "Ilustración del trade-off en los tres ejemplos",
+   "detalle": "Se muestran las curvas de sesgo, varianza y error de test de los tres ejemplos, que forman una curva en U y cuyo punto óptimo depende del problema.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 517,
+   "fin_s": 580
+  },
+  {
+   "inicio": "09:40",
+   "tema": "Cierre: elegir flexibilidad y pasar a clasificación",
+   "detalle": "Se resume que la elección de la flexibilidad es un trade-off que se resuelve con un conjunto de validación, y se anuncia que el siguiente segmento verá el mismo tema en problemas de clasificación.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 580,
+   "fin_s": 605
+  }
+ ],
+ "modelo": "haiku"
+}

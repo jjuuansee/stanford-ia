@@ -1,0 +1,143 @@
+{
+ "resumen": "Masha da la primera parte de la clase: repasa regresión lineal, kernels y gradient descent (batch, estocástico y mini-batch) como base para pasar a modelos no lineales. Después introduce las redes neuronales con ReLU, la notación vectorizada y redes de varias capas, y muestra su conexión con los kernels. Al final adelanta que backpropagation se verá en la próxima clase.",
+ "temas": [
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento",
+  "Regresión y clasificación"
+ ],
+ "conceptos": [
+  "Regresión lineal y MSE",
+  "Kernel methods y feature map",
+  "Gradient descent",
+  "Stochastic gradient descent (SGD)",
+  "Mini-batch gradient descent",
+  "Epoch",
+  "Función de activación ReLU",
+  "Hidden units y capas ocultas",
+  "Vectorización y pesos por capa",
+  "Representation learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y motivación con GPT-3 y DALL-E 2",
+   "detalle": "Presentación de la clase y ejemplos de modelos grandes como GPT-3 y DALL-E 2, junto con aplicaciones potenciales del deep learning.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Repaso de regresión lineal y modelos kernel",
+   "detalle": "Se recuerdan la predicción lineal, la función de costo y el rol del feature map en los modelos kernel, lineales en parámetros pero no en los inputs.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 158,
+   "fin_s": 516
+  },
+  {
+   "inicio": "08:36",
+   "tema": "Función de costo MSE para modelos no lineales",
+   "detalle": "Se define el costo para un modelo no lineal como error cuadrático medio, promediado sobre todo el dataset, y se comenta la convención de la constante 1/n.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 516,
+   "fin_s": 679
+  },
+  {
+   "inicio": "11:19",
+   "tema": "Gradient descent completo y stochastic gradient descent",
+   "detalle": "Se explica por qué la actualización de gradient descent usa todo el dataset, en contraste con SGD, que actualiza con un solo ejemplo por vez.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 679,
+   "fin_s": 909
+  },
+  {
+   "inicio": "15:09",
+   "tema": "Epochs y muestreo con y sin reemplazo",
+   "detalle": "Se define qué es una epoch y se diferencia el muestreo con reemplazo del sin reemplazo en SGD, con preguntas de la clase sobre cada caso.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 909,
+   "fin_s": 1113
+  },
+  {
+   "inicio": "18:33",
+   "tema": "Mini-batch gradient descent y elección del batch size",
+   "detalle": "Se presenta el cálculo de b gradientes en paralelo por GPU, la elección empírica del batch size y su relación con el rendimiento, con preguntas de los alumnos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1113,
+   "fin_s": 1437
+  },
+  {
+   "inicio": "23:57",
+   "tema": "Límites de la regresión lineal en precios de casas",
+   "detalle": "Se motiva el paso a redes con el ejemplo de precios de casas, señalando dos problemas del modelo lineal: la relación no lineal y la posibilidad de precios negativos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1437,
+   "fin_s": 1660
+  },
+  {
+   "inicio": "27:40",
+   "tema": "ReLU como función de activación no lineal",
+   "detalle": "Se define ReLU como max(0, wx+b), se explica que es una activación no lineal que da la expresividad a la red y se responden preguntas sobre las activaciones.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1660,
+   "fin_s": 2004
+  },
+  {
+   "inicio": "33:24",
+   "tema": "Variables intermedias diseñadas con conocimiento previo",
+   "detalle": "Se construye una red de dos capas con variables intermedias como family size, walkability y school quality, usando conocimiento previo para definir la estructura.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2004,
+   "fin_s": 2567
+  },
+  {
+   "inicio": "42:47",
+   "tema": "Red fully-connected y notación vectorial",
+   "detalle": "Cada hidden unit depende de todos los inputs, sin estructura a priori, y se escribe la capa en notación vectorial con dimensiones de la matriz de pesos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2567,
+   "fin_s": 3015
+  },
+  {
+   "inicio": "50:15",
+   "tema": "Dos capas, pre-activaciones y vectorización",
+   "detalle": "Se introducen las pre-activaciones z y se muestra cómo la ReLU se aplica elemento a elemento, reescribiendo la red de dos capas en forma matricial para aprovechar GPUs.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3015,
+   "fin_s": 3376
+  },
+  {
+   "inicio": "56:16",
+   "tema": "Redes de r capas y dimensiones de matrices de pesos",
+   "detalle": "Se generaliza la red a r capas, se nombran las matrices de pesos y bias, y se practican las dimensiones de W1 y W2 con preguntas de los alumnos.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3376,
+   "fin_s": 3626
+  },
+  {
+   "inicio": "60:26",
+   "tema": "Sin activaciones, la red colapsa en un modelo lineal",
+   "detalle": "Se demuestra algebraicamente que sin ReLU la composición de capas es lineal en x, y se comentan otras activaciones como sigmoid y tanh.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3626,
+   "fin_s": 3880
+  },
+  {
+   "inicio": "64:40",
+   "tema": "Conexión entre redes neuronales y kernels",
+   "detalle": "Se muestra que la última capa de la red equivale a un modelo kernel sobre el penúltimo layer, que a diferencia del kernel fijo es aprendido, y se introduce representation learning.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3880,
+   "fin_s": 4176
+  },
+  {
+   "inicio": "69:36",
+   "tema": "Cierre y adelanto de backpropagation",
+   "detalle": "Se resumen los dos temas vistos, supervised learning no lineal y construcción de redes, y se anuncia que la próxima clase cubrirá backpropagation para calcular gradientes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4176,
+   "fin_s": 4216
+  }
+ ],
+ "modelo": "haiku"
+}

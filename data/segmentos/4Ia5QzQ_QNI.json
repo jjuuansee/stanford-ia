@@ -1,0 +1,97 @@
+{
+ "resumen": "La clase presenta neural subgraph matching: en vez de resolver el matching combinatorio, se formula como una predicción binaria sobre si un grafo query es subgrafo de un grafo target. Para eso se descomponen los grafos en vecindarios node-anchored (k-hop), se embeben con una GNN y se usa un order embedding space donde la relación de subgrafo se lee como un orden de coordenadas. También se explican la pérdida max-margin y cómo generar ejemplos positivos y negativos para entrenar.",
+ "temas": [
+  "Grafos y GNNs",
+  "Búsqueda, planificación y lógica",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "subgraph matching",
+  "isomorfismo de subgrafos",
+  "frecuencia de motifs",
+  "predicción binaria con embeddings",
+  "vecindarios node-anchored",
+  "k-hop neighborhood y BFS",
+  "order embedding space",
+  "transitividad y antisimetría de la relación de orden",
+  "order constraint",
+  "max-margin loss",
+  "ejemplos positivos y negativos de entrenamiento",
+  "profundidad de muestreo (trade-off runtime y performance)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de motifs y planteo del problema de subgraph matching",
+   "detalle": "Se recuerdan las definiciones de network motif, subgrafo y frecuencia, y se define el problema de decidir si un query es subgrafo de un target grande.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Enfoque general: predicción con embeddings sobre vecindarios",
+   "detalle": "Se propone reemplazar el matching combinatorio por un problema de predicción: descomponer el target en vecindarios, embeberlos con una GNN y predecir sí o no según los embeddings.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 100,
+   "fin_s": 257
+  },
+  {
+   "inicio": "04:17",
+   "tema": "Vecindarios node-anchored y k-hop",
+   "detalle": "Se explica por qué el matching se define con un nodo ancla que debe mapear a otro ancla, y cómo los vecindarios de k saltos alrededor de cada nodo sirven como unidades de comparación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 257,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Por qué anclar y extracción de vecindarios con BFS",
+   "detalle": "Se justifica el uso de anclas para obtener correspondencias de nodos, y se muestra cómo generar los vecindarios del target y del query con breadth-first search y k entre 3 y 4.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 416,
+   "fin_s": 575
+  },
+  {
+   "inicio": "09:35",
+   "tema": "Order embedding space: idea y propiedades",
+   "detalle": "Se define un espacio de embeddings no negativo con orden parcial tipo lower-left, y se muestra que sus propiedades de transitividad, antisimetría y cierre bajo intersección replican las de la relación de subgrafo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 575,
+   "fin_s": 926
+  },
+  {
+   "inicio": "15:26",
+   "tema": "Order constraint y pérdida max-margin",
+   "detalle": "Se formaliza la restricción de orden que debe cumplir un subgrafo y se define una pérdida max-margin diferenciable que penaliza sus violaciones para entrenar la GNN.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 926,
+   "fin_s": 1179
+  },
+  {
+   "inicio": "19:39",
+   "tema": "Generación de ejemplos positivos y negativos",
+   "detalle": "Se describe cómo muestrear queries como subgrafos mediante BFS probabilístico y cómo corromperlos (quitando nodos o aristas) para obtener negativos, renovando los pares en cada iteración para evitar overfitting.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1179,
+   "fin_s": 1336
+  },
+  {
+   "inicio": "22:16",
+   "tema": "Inferencia con un query nuevo",
+   "detalle": "Se explica el procedimiento en tiempo de consulta: embeber el ancla del query y compararla con cada ancla de los vecindarios del target para ver si queda en la posición lower-left.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1336,
+   "fin_s": 1398
+  },
+  {
+   "inicio": "23:18",
+   "tema": "Resumen: subgraph matching como problema de orden",
+   "detalle": "Se resume que, al forzar a la GNN a respetar la relación de subgrafo en el espacio de orden, la decisión de subgrafo se reduce a comparar coordenadas, lo que la hace rápida y eficaz en la práctica.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1398,
+   "fin_s": 1494
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,97 @@
+{
+ "resumen": "El video explica la regresión logística multivariada, que extiende el modelo a varias variables con un intercepto y un coeficiente por cada una. Muestra con datos reales cómo las correlaciones entre predictores pueden cambiar el signo y la significancia de los coeficientes, usando el ejemplo de balance, student y default y el dataset de enfermedad cardíaca de Sudáfrica.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "regresión logística multivariada",
+  "modelo lineal generalizado (GLM)",
+  "coeficientes e intercepto",
+  "error estándar, estadístico z y valor p",
+  "confounding",
+  "correlación entre predictores",
+  "signo de coeficientes en modelos múltiples",
+  "estudio caso-control",
+  "matriz de dispersión (scatter plot matrix)",
+  "factores de riesgo",
+  "variables surrogate",
+  "family = binomial en R"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Regresión logística multivariada y ajuste en R",
+   "detalle": "Se generaliza la transformación logística a varias variables con un coeficiente por cada una y se ajusta con GLM en R usando balance, income y student.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 94
+  },
+  {
+   "inicio": "01:34",
+   "tema": "Por qué el coeficiente de student cambia de signo",
+   "detalle": "Se observa que student tenía coeficiente positivo solo, pero negativo en el modelo multivariado, y se plantea que puede deberse a las correlaciones entre variables.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 94,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Confounding entre balance y student en default",
+   "detalle": "El gráfico de balance y default muestra que los estudiantes tienen más balance pero, a igual balance, incumplen menos, así que el efecto marginal está confundido.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 128,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Dataset de enfermedad cardíaca en Sudáfrica",
+   "detalle": "Se presenta un estudio retrospectivo caso-control con 160 casos de infarto y 302 controles, hombres blancos de 15 a 64 años en la región de Western Cape, con siete factores de riesgo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 222,
+   "fin_s": 317
+  },
+  {
+   "inicio": "05:17",
+   "tema": "Lectura de la matriz de dispersión de factores",
+   "detalle": "Se usa la matriz de dispersión coloreada por estado de enfermedad para mostrar relaciones entre pares de factores como tabaco y presión sistólica.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 317,
+   "fin_s": 383
+  },
+  {
+   "inicio": "06:23",
+   "tema": "Objetivo: entender factores de riesgo, no predecir",
+   "detalle": "Se aclara que la meta es interpretar el rol de cada factor de riesgo y no solo predecir la probabilidad, y se suma una digresión sobre el estudio de intervención en dietas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 383,
+   "fin_s": 446
+  },
+  {
+   "inicio": "07:26",
+   "tema": "Ajuste del GLM binomial al dataset cardíaco",
+   "detalle": "Se muestra el código en R con glm, chd como respuesta, la notación de fórmula con punto y family binomial para ajustar el modelo heartfit.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 446,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Resultados significativos del modelo cardíaco",
+   "detalle": "Se interpretan las salidas de summary: tabaco, LDL, historia familiar y edad son significativos, mientras que obesidad y alcohol no lo son.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 508,
+   "fin_s": 541
+  },
+  {
+   "inicio": "09:01",
+   "tema": "Correlaciones que vuelven no significativas algunas variables",
+   "detalle": "Se explica que obesidad y alcohol pierden significancia por su correlación con edad, tabaco y LDL, actuando como variables surrogate entre sí.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 541,
+   "fin_s": 594
+  }
+ ],
+ "modelo": "haiku"
+}

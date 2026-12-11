@@ -1,0 +1,161 @@
+{
+ "resumen": "Charla de Hadas Kress-Gazit en el seminario de seguridad de IA de Stanford (CS521) sobre cómo formalizar la seguridad (safety) y la vitalidad (liveness) del comportamiento de robots mediante especificaciones. Recorre lógicas temporales como LTL y STL, la síntesis de controladores a partir de ellas, y ejemplos con robots modulares, Baxter y un escenario de evacuación con interacción humano-robot.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Búsqueda, planificación y lógica",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Safety y liveness",
+  "Especificaciones formales",
+  "Lógica temporal lineal (LTL)",
+  "Lógica temporal de señal (STL)",
+  "Síntesis reactiva (GR(1))",
+  "Verificación vs. síntesis",
+  "Monitoreo en tiempo de ejecución",
+  "Abstracción de percepción y proposiciones",
+  "Supuestos sobre el entorno",
+  "Control barrier functions",
+  "Ambigüedad del lenguaje natural vs. lógica",
+  "Seguridad percibida vs. seguridad real"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y formato interactivo de la charla",
+   "detalle": "La oradora agradece la invitación, comenta el contexto post-pandemia y propone una charla interactiva con preguntas en cualquier momento.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Videos de fallas de robots reales",
+   "detalle": "Se muestran fallas en el DARPA Robotics Challenge, el DARPA Urban Challenge con el choque entre MIT y Cornell y un robot en un centro comercial.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 134,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Qué significa safety en robótica",
+   "detalle": "Se discute que safety no alcanza por sí sola, porque un robot quieto es seguro, y que hace falta también liveness, es decir, que el robot cumpla un objetivo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 380,
+   "fin_s": 593
+  },
+  {
+   "inicio": "09:53",
+   "tema": "Qué es una especificación y sus propiedades",
+   "detalle": "Se propone usar especificaciones abstractas pero computables que capturen propiedades como safety y liveness sin escribir la implementación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 593,
+   "fin_s": 747
+  },
+  {
+   "inicio": "12:27",
+   "tema": "Verificación, síntesis y explicaciones",
+   "detalle": "Se define verificación como probar que un sistema cumple una propiedad y síntesis como generar un sistema correcto por construcción, además de usar especificaciones para explicar fallas.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 747,
+   "fin_s": 964
+  },
+  {
+   "inicio": "16:04",
+   "tema": "Lógica temporal lineal (LTL) explicada",
+   "detalle": "Se repasa la lógica proposicional, se agregan operadores temporales como eventually y always y se explica la diferencia entre tiempo explícito y pasos discretos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 964,
+   "fin_s": 1277
+  },
+  {
+   "inicio": "21:17",
+   "tema": "Robots modulares s'mores y anclaje de propiedades",
+   "detalle": "Se presentan módulos robóticos reconfigurables que usan una biblioteca de configuraciones y gaits, con proposiciones ancladas a percepción y a controladores de bajo nivel.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1277,
+   "fin_s": 1554
+  },
+  {
+   "inicio": "25:54",
+   "tema": "Ruido de sensores y lógicas probabilísticas",
+   "detalle": "Se discute cómo tratar detecciones con incertidumbre, mencionando MDPs y verificación probabilística con modelos de ruido de sensores.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1554,
+   "fin_s": 1771
+  },
+  {
+   "inicio": "29:31",
+   "tema": "Síntesis GR(1) y detección previa de fallas",
+   "detalle": "Se explica que el fragmento GR(1) es más escalable y que permite detectar de antemano combinaciones de eventos para las que no existe una configuración en la biblioteca.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1771,
+   "fin_s": 1923
+  },
+  {
+   "inicio": "32:03",
+   "tema": "Límites: nada funciona siempre, todo es respecto a algo",
+   "detalle": "Se aclara que las garantías dependen de la abstracción elegida, y que fallas como la caída del wifi o batería agotada no aparecen si no están en el lenguaje de la especificación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1923,
+   "fin_s": 2079
+  },
+  {
+   "inicio": "34:39",
+   "tema": "Demo de Baxter con lenguaje natural y LTL",
+   "detalle": "Se muestra un robot Baxter que traduce instrucciones en inglés a LTL y ejecuta una secuencia que es correcta según la especificación pero no coincide con lo que la gente espera.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2079,
+   "fin_s": 2332
+  },
+  {
+   "inicio": "38:52",
+   "tema": "Ambigüedad del lenguaje y seguridad percibida",
+   "detalle": "El público debate si el comportamiento es un problema de seguridad o de lenguaje, y la oradora distingue entre algo correcto según la especificación y algo que efectivamente se quiere.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2332,
+   "fin_s": 2707
+  },
+  {
+   "inicio": "45:07",
+   "tema": "Especificaciones incompletas y supuestos sobre el entorno",
+   "detalle": "Se muestra cómo detectar supuestos implícitos, como que el bloque azul siga al alcance, y cómo preguntarle al usuario para completar la especificación.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2707,
+   "fin_s": 2798
+  },
+  {
+   "inicio": "46:38",
+   "tema": "STL y eventos sobre señales continuas",
+   "detalle": "Se introduce STL, donde los predicados son funciones sobre señales continuas con operadores acotados en tiempo, y una extensión basada en eventos usando control barrier functions.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2798,
+   "fin_s": 2983
+  },
+  {
+   "inicio": "49:43",
+   "tema": "Monitoreo en tiempo de ejecución con robots en pasillo",
+   "detalle": "Se muestra un demo con robots Anki Vector donde el robot advierte antes de violar la especificación temporal cuando aparecen agentes no controlados.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2983,
+   "fin_s": 3231
+  },
+  {
+   "inicio": "53:51",
+   "tema": "Estudio de usuario de evacuación con robot guía",
+   "detalle": "Se comparan un comportamiento pasivo y uno activo para guiar personas a la salida, cambiando solo dos fórmulas STL, lo que muestra la flexibilidad de las especificaciones.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3231,
+   "fin_s": 3384
+  },
+  {
+   "inicio": "56:24",
+   "tema": "Especificaciones formales para interacción humano-robot",
+   "detalle": "La oradora cierra planteando qué forma deberían tener las especificaciones para HRI, con preguntas abiertas sobre proposiciones, probabilidades y recompensas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3384,
+   "fin_s": 3474
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

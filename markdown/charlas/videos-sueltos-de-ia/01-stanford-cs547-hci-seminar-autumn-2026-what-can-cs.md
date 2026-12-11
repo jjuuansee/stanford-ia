@@ -1,0 +1,39 @@
+# Stanford CS547 HCI Seminar | Autumn 2026 | What can CSCW Teach us About How to Work with Agents?
+
+**Videos sueltos de IA** · Clase 1 de 98 · 56 min · [Ver en YouTube](https://www.youtube.com/watch?v=e1VYwgm9-_s)
+
+## Resumen
+
+La charla propone usar teorías clásicas de CSCW (boundary objects, mutual awareness, brecha sociotécnica) para pensar cómo trabajar con agentes de IA que corren por horas, se integran en los espacios de trabajo y tienen un rol social. Presenta tres sistemas del laboratorio (Coco, un sistema de awareness y Compass/Paper Ping) y propone la alineación continua como marco para los agentes sociales.
+
+**Temas:** [Interacción humano-IA](../../temas/interaccion-humano-ia.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [LLMs: fine-tuning, RLHF y alineación](../../temas/llms-fine-tuning-rlhf-y-alineacion.md)
+
+**Conceptos:** CSCW, boundary objects, boundary negotiating artifacts, mutual awareness, social translucence, computational awareness, brecha sociotécnica, alineación continua, interdependencia secuencial vs recíproca, agent notebooks, Compass, Social RAG, case law como modelo de alineación, sociotechnical institutional design
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=e1VYwgm9-_s) | **Marco de CSCW y debate sobre agentes** | Se presenta la historia de CSCW, su mezcla de ciencias sociales y computación, y se discute si la IA de usuario único cuenta como colaborativa. |
+| [03:18](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=198s) | **Tres tendencias de los agentes y relevancia de CSCW** | Se plantean tres tendencias (agentes de larga duración, embebidos en espacios de trabajo y con rol social) y por qué CSCW sigue siendo útil aunque los modelos mejoren. |
+| [06:26](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=386s) | **Boundary objects y coordinación informal** | Se explica la teoría de boundary objects y boundary negotiating artifacts, y cómo se forman a medida que el trabajo se vuelve rutinario. |
+| [09:34](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=574s) | **Coco: agent notebooks para trabajo de larga duración** | Se presenta Coco, un boundary object dentro de un editor de documentos que permite co-planificar, co-ejecutar e intercalar planificación y ejecución con el agente. |
+| [13:42](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=822s) | **Agentes como boundary objects: límites y futuro** | Se discute cuándo aplica la teoría (siempre que haya un humano) y la idea de que los propios agentes pueden funcionar como boundary objects entre comunidades. |
+| [15:48](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=948s) | **Supuestos ocultos y qué cuenta como boundary object** | En preguntas se analiza cómo los boundary objects exponen supuestos implícitos y se aclara que la noción funciona como herramienta cognitiva más que como categoría cerrada. |
+| [19:55](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=1195s) | **División de tareas y dependencia entre tareas** | Se debate cómo definir la división de trabajo entre humano y agente y por qué el boundary aún está en negociación, con Coco permitiendo fijar qué hace cada uno. |
+| [21:56](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=1316s) | **Mutual awareness: coordinación, common ground y accountability** | Se presenta la literatura de mutual awareness y sus tres razones para diseñarla: coordinar, establecer common ground y asignar responsabilidad. |
+| [25:01](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=1501s) | **Social translucence y desgaste digital** | Se explican la metáfora de la puerta de vidrio esmerilado (transparencia parcial) y la idea de wear como señal periférica de uso en artefactos digitales. |
+| [27:05](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=1625s) | **Prototipo de awareness computacional con resultados** | Se muestra un sistema de revisión de literatura con visualizaciones de atención y ediciones de agentes y personas, junto con los resultados del estudio y el deseo de atribución perfecta. |
+| [29:41](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=1781s) | **Awareness periférica y cambio de contexto** | Se argumenta que el seguimiento en tiempo real del agente no sirve por la diferencia de velocidad, y que hace falta awareness periférica para reducir interrupciones, con un comentario sobre Slack. |
+| [31:55](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=1915s) | **Delegación escalable e interdependencia entre tareas** | Se discute cómo delegar a varios agentes según capacidad y se contrasta la interdependencia secuencial (que no requiere awareness) con la recíproca (que sí la requiere). |
+| [35:34](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2134s) | **Brecha sociotécnica y diseño con aproximaciones** | Se presenta la noción de Ackerman de brecha sociotécnica y tres estrategias para diseñar con ella: aproximaciones de primer orden, canales de respaldo y formalización incremental. |
+| [37:08](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2228s) | **Alineación continua: el bucle** | Se describe el ciclo de alineación continua: línea base, integración en el entorno social, detección de brechas, corrección y nueva brecha con el tiempo. |
+| [38:12](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2292s) | **Compass: alineación de feeds de redes sociales** | Se presenta Compass, que sobre YouTube detecta comportamientos, recoge preferencias reflexivas en lenguaje natural y ajusta el algoritmo con mínimas interrupciones, según un estudio de campo. |
+| [41:53](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2513s) | **Paper Ping y Social RAG en grupos** | Se describe Social RAG, que recupera normas sociales del historial de chat de un grupo para que un agente recomendador de papers intervenga de forma adecuada. |
+| [44:27](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2667s) | **Adopción, timing y problemas en canales silenciosos** | Se reportan la adopción por más de 500 investigadores durante un despliegue de tres meses y el problema de que el agente desplaza la conversación humana en canales sin normas claras. |
+| [44:58](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2698s) | **La brecha sociotécnica como blanco móvil** | Se sostiene que la brecha nunca se cierra del todo, por lo que la alineación de agentes sociales y de LLMs masivos debe ser un proceso continuo. |
+| [45:29](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2729s) | **Inspiración en instituciones y case law** | Se propone aprender de la CSCW, la sociología de instituciones y gobiernos, y en particular del sistema de case law de EE. UU. como modelo de alineación con precedentes. |
+| [48:33](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=2913s) | **Principios para evaluar sistemas sociotécnicos** | Se enumeran principios como justicia procedimental, legitimidad, subsidiariedad y múltiples perspectivas, y el concepto de diseño sociotécnico institucional. |
+| [51:11](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=3071s) | **Cómo usar la investigación social en el diseño** | En preguntas se distingue entre transferir patrones generales (como el de case law) y usar la investigación social para guiar la evaluación y el foco del diseño. |
+| [53:47](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=3227s) | **Memoria, interfaces y contexto del usuario** | Se plantea que el agente necesita memoria de casos, una interfaz para preguntar y contexto de lo que el usuario hace, y se mencionan trabajos sobre modalidades de entrada como BCI. |
+| [55:20](https://www.youtube.com/watch?v=e1VYwgm9-_s&t=3320s) | **Participación, preferencias y evaluación del usuario** | Se habla de deliberación colectiva y de captar preferencias sin quitar tiempo al usuario, y luego de evaluar qué quiere delegar el usuario y en qué es bueno el agente frente a él. |

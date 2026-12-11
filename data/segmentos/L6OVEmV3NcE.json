@@ -1,0 +1,137 @@
+{
+ "resumen": "La clase repasa algunas afirmaciones de verdadero/falso sobre convergencia en Q-learning y DQN, y después introduce los métodos de policy search, que optimizan directamente una política parametrizada. Se deriva el policy gradient con el likelihood ratio y el score function, y se presentan REINFORCE, el uso de baselines y la relación con PPO.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "policy search",
+  "política estocástica",
+  "aliasing / partial observability",
+  "CMA-ES (optimización sin gradientes)",
+  "likelihood ratio",
+  "score function",
+  "policy gradient theorem",
+  "REINFORCE",
+  "baseline",
+  "varianza del estimador",
+  "estructura temporal (reward-to-go)",
+  "actor-critic"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de verdadero/falso sobre Q-learning y DQN",
+   "detalle": "Se revisan tres afirmaciones sobre convergencia de Q-learning tabular, TD en batch equivalente a certainty equivalence, y por qué DQN no garantiza converger al Q óptimo (realizability).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Policy search: motivación y aplicaciones",
+   "detalle": "Se introduce la idea de buscar directamente una política sin representar la función de valor, con ejemplos como visuomotor policies, REINFORCE en NLP y PPO usado en ChatGPT.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 230,
+   "fin_s": 501
+  },
+  {
+   "inicio": "08:21",
+   "tema": "Políticas parametrizadas y vistas de RL",
+   "detalle": "Se define una política parametrizada por theta, se comparan los enfoques value-based, policy-based y actor-critic, y se aclara que no se usa aprendizaje basado en modelo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 501,
+   "fin_s": 658
+  },
+  {
+   "inicio": "10:58",
+   "tema": "Políticas estocásticas: rock-paper-scissors y aliasing",
+   "detalle": "Se muestra con rock-paper-scissors que el óptimo puede ser estocástico, y con un robot en un grid con estados indistinguibles que la aleatoriedad ayuda ante la observabilidad parcial.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 658,
+   "fin_s": 1036
+  },
+  {
+   "inicio": "17:16",
+   "tema": "Optimización sin gradientes: CMA-ES y exoskeletons",
+   "detalle": "Se plantea el problema como optimización de la función de valor sobre los parámetros, y se ven métodos sin gradiente como CMA-ES con el ejemplo de exoskeletons personalizados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1036,
+   "fin_s": 1443
+  },
+  {
+   "inicio": "24:03",
+   "tema": "Policy gradient y robots cuadrúpedos",
+   "detalle": "Se explica que el objetivo en MDPs episódicos solo garantiza óptimos locales, y se describe el ejemplo histórico de robots cuadrúpedos que aprendieron a caminar más rápido con diferencias finitas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1443,
+   "fin_s": 1729
+  },
+  {
+   "inicio": "28:49",
+   "tema": "Ventajas de policy-based y políticas diferenciables",
+   "detalle": "Se resumen las ventajas (convergencia a óptimos locales, espacios continuos, políticas estocásticas) y las limitaciones (ineficiencia y alta varianza), y se presentan políticas softmax y Gaussianas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1729,
+   "fin_s": 1891
+  },
+  {
+   "inicio": "31:31",
+   "tema": "Gradiente de la política mediante likelihood ratio",
+   "detalle": "Se escribe el valor como esperanza sobre trayectorias y se aplica el truco de log-derivada para obtener un gradiente que se puede estimar con muestras.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1891,
+   "fin_s": 2431
+  },
+  {
+   "inicio": "40:31",
+   "tema": "Descomposición de trayectorias y score function",
+   "detalle": "Se descompone la probabilidad de la trayectoria en términos de la política y la dinámica, y se muestra que la dinámica desaparece del gradiente, por lo que no hace falta conocer el modelo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2431,
+   "fin_s": 2887
+  },
+  {
+   "inicio": "48:07",
+   "tema": "Score functions de softmax y Gaussianas",
+   "detalle": "Se calcula en forma cerrada el score function para una política softmax con features lineales y para una Gaussiana, y se menciona que con redes neuronales se usa autodiff.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2887,
+   "fin_s": 3194
+  },
+  {
+   "inicio": "53:14",
+   "tema": "Pregunta de comprobación y policy gradient theorem",
+   "detalle": "Se resuelve la pregunta sobre qué requiere el likelihood ratio (ninguna de las opciones: la recompensa no necesita ser diferenciable ni el proceso Markov) y se presenta el policy gradient theorem con Q-functions.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3194,
+   "fin_s": 3519
+  },
+  {
+   "inicio": "58:39",
+   "tema": "Varianza del estimador y estructura temporal",
+   "detalle": "Se explica que el estimador es insesgado pero ruidoso, y que usar la estructura temporal (las decisiones futuras no afectan recompensas pasadas) reduce la varianza sin introducir sesgo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3519,
+   "fin_s": 3799
+  },
+  {
+   "inicio": "1:03:19",
+   "tema": "Algoritmo REINFORCE",
+   "detalle": "Se presenta REINFORCE como Monte Carlo policy gradient, que actualiza los parámetros al final de cada episodio con el score function multiplicado por el retorno desde cada paso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3799,
+   "fin_s": 3893
+  },
+  {
+   "inicio": "1:04:53",
+   "tema": "Baselines para reducir varianza y cierre hacia PPO",
+   "detalle": "Se introduce el baseline dependiente solo del estado, que reduce la varianza sin sesgar el gradiente (se prueba la próxima clase), y se anuncia PPO para el Homework 2.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3893,
+   "fin_s": 4108
+  }
+ ],
+ "modelo": "haiku"
+}

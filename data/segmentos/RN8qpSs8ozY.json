@@ -1,0 +1,152 @@
+{
+ "resumen": "Esta clase de CS234 (Stanford, invierno 2019) introduce el aprendizaje por refuerzo rápido, centrado en la eficiencia muestral, que importa cuando los datos provienen de personas. Se estudia el problema de multi-armed bandits, la definición formal de regret y varios algoritmos de exploración, incluido optimismo ante la incertidumbre con UCB, y se demuestra que UCB logra regret sublineal.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Eficiencia muestral vs. eficiencia computacional",
+  "Multi-armed bandits",
+  "Regret y gap",
+  "Estrategia greedy y e-greedy",
+  "Regret lineal vs. sublineal",
+  "Optimismo ante la incertidumbre",
+  "Upper Confidence Bound (UCB)",
+  "Desigualdad de Hoeffding",
+  "Cotas problem-dependent y problem-independent",
+  "Bayesian regret y Thompson sampling (próxima clase)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción al fast RL y ubicación en el curso",
+   "detalle": "Se ubica la clase tras policy search, con la tarea de policy gradient en curso y los proyectos finales, y se presenta el tema de aprendizaje rápido por refuerzo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Aplicaciones donde las personas generan los datos",
+   "detalle": "Se plantean casos como educación, salud y marketing modelados como RL, donde el agente interactúa con personas y los datos son costosos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 66,
+   "fin_s": 133
+  },
+  {
+   "inicio": "02:13",
+   "tema": "Eficiencia computacional vs. eficiencia muestral",
+   "detalle": "Se compara la costo por actualización de dynamic programming con TD learning, y se explica cuándo importa cada eficiencia: robótica y simuladores frente a pacientes o estudiantes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 133,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Cuántas muestras necesita DQN para jugar Pong",
+   "detalle": "Se estima que DQN requiere de 2 a 10 millones de pasos para aprender Pong, lo que motiva la necesidad de algoritmos nuevos con mejor eficiencia muestral.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 328,
+   "fin_s": 392
+  },
+  {
+   "inicio": "06:32",
+   "tema": "Criterios para evaluar la calidad de un algoritmo",
+   "detalle": "Se discuten convergencia, convergencia al óptimo y velocidad de llegada, y la necesidad de medir errores o rendimiento relativo en tiempos finitos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 392,
+   "fin_s": 556
+  },
+  {
+   "inicio": "09:16",
+   "tema": "Plan de la clase: bandits, regret, optimismo y Thompson sampling",
+   "detalle": "Se presenta la agenda de la clase y de la siguiente: bandits, definición de regret, optimismo ante la incertidumbre, Bayesian regret y probability matching.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 556,
+   "fin_s": 651
+  },
+  {
+   "inicio": "10:51",
+   "tema": "Multi-armed bandits: brazos y distribuciones de recompensa",
+   "detalle": "Se define el bandit como un MDP de un solo estado con m brazos, cada uno con una distribución de recompensas desconocida, y se define Q(a) y V*.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 651,
+   "fin_s": 873
+  },
+  {
+   "inicio": "14:33",
+   "tema": "Regret y gap formalizados",
+   "detalle": "Se define el regret como la pérdida de oportunidad acumulada respecto al brazo óptimo, se expresa como suma de gaps ponderados por la cantidad de pulls, y se aclara que no es observable por el agente.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 873,
+   "fin_s": 1032
+  },
+  {
+   "inicio": "17:12",
+   "tema": "Greedy y e-greedy y el riesgo de quedarse con el brazo equivocado",
+   "detalle": "Se explica que greedy promedia recompensas y puede bloquearse en un brazo subóptimo por mala suerte, y que e-greedy explora con probabilidad epsilon para tener más robustez.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1032,
+   "fin_s": 1287
+  },
+  {
+   "inicio": "21:27",
+   "tema": "Ejemplo del dedo roto modelado como bandit",
+   "detalle": "Se modela el tratamiento de un dedo roto con tres opciones (cirugía, buddy taping y no hacer nada), cada paciente como una pull independiente, y se discuten costos, riesgo y contexto del paciente.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1287,
+   "fin_s": 1582
+  },
+  {
+   "inicio": "26:22",
+   "tema": "Simulación de greedy y e-greedy con regret acumulado",
+   "detalle": "Se calcula paso a paso el regret con recompensas Bernoulli de 0.95, 0.9 y 0.1, mostrando que greedy nunca vuelve a elegir el tercer brazo y que e-greedy sí lo hace con probabilidad fija.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1582,
+   "fin_s": 2061
+  },
+  {
+   "inicio": "34:21",
+   "tema": "Regret sublineal y cotas dependientes e independientes del problema",
+   "detalle": "Se muestra que la exploración fija da regret lineal, se define regret sublineal como objetivo, y se distinguen cotas problem-dependent (en función de los gaps) y problem-independent, incluyendo la cota inferior logarítmica.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2061,
+   "fin_s": 2347
+  },
+  {
+   "inicio": "39:07",
+   "tema": "Optimismo ante la incertidumbre y algoritmo UCB",
+   "detalle": "Se justifica elegir acciones con alto valor potencial, porque o se obtiene buena recompensa o se aprende algo útil, y se describe el algoritmo UCB que elige el brazo con mayor cota superior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2347,
+   "fin_s": 2700
+  },
+  {
+   "inicio": "45:00",
+   "tema": "Desigualdad de Hoeffding para construir intervalos de confianza",
+   "detalle": "Se usa la desigualdad de Hoeffding para acotar la diferencia entre la media empírica y la media real, y se despeja el término de bonus que depende de n y de t.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2700,
+   "fin_s": 2987
+  },
+  {
+   "inicio": "49:47",
+   "tema": "Prueba: probabilidad de fallo de los intervalos de confianza",
+   "detalle": "Se plantea que, si todos los intervalos valen en todos los pasos, la cota superior del brazo elegido supera Q* y se acota la probabilidad de fallo con union bound sobre tiempos y brazos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2987,
+   "fin_s": 3911
+  },
+  {
+   "inicio": "1:05:11",
+   "tema": "Cota de regret de UCB y resultado sublineal",
+   "detalle": "Se descompone el regret sumando y restando la cota superior, se acota con Hoeffding, se usa la desigualdad de la suma de 1/sqrt(n) y se concluye que el regret crece como sqrt(T log T), es decir, sublineal.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3911,
+   "fin_s": 4719
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

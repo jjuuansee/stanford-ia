@@ -1,0 +1,161 @@
+{
+ "resumen": "Sesión práctica en RStudio sobre regresión lineal en R. Se usa el dataset Boston para ajustar modelos simples y múltiples con lm(), leer sus resúmenes, hacer predicciones con intervalos de confianza y revisar residuos. También se cubren interacciones, términos cuadráticos y polinomios, variables cualitativas con Carseats y cómo escribir funciones propias.",
+ "temas": [
+  "Regresión y clasificación",
+  "Datos y evaluación",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "regresión lineal simple",
+  "lm() y fórmulas con ~",
+  "summary() de un modelo",
+  "intervalos de confianza",
+  "predict()",
+  "regresión múltiple y dot (.)",
+  "gráficos de residuos",
+  "update() de modelos",
+  "interacciones (lstat*age)",
+  "términos cuadráticos con I() y poly()",
+  "variables dummy y contrasts()",
+  "funciones propias con dot-dot-dot (...)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Carga de librerías y exploración del dataset Boston",
+   "detalle": "Se cargan las librerías y se revisan las variables del dataset Boston con names() y la ayuda (506 filas, 14 columnas, con medv y lstat como variables principales).",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 126
+  },
+  {
+   "inicio": "02:06",
+   "tema": "Regresión lineal simple medv ~ lstat",
+   "detalle": "Se grafica medv contra lstat, se ajusta el modelo con lm(), se leen print() y summary() y se agrega la recta al gráfico con abline().",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 126,
+   "fin_s": 312
+  },
+  {
+   "inicio": "05:12",
+   "tema": "Componentes del modelo, confint() y predict()",
+   "detalle": "Se revisan los componentes del objeto lm, se calculan intervalos de confianza de los coeficientes y se predicen valores nuevos de lstat con intervalos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 312,
+   "fin_s": 408
+  },
+  {
+   "inicio": "06:48",
+   "tema": "Regresión múltiple: lstat + age y todas las variables",
+   "detalle": "Se ajusta un modelo con dos predictores, luego uno con todas las variables usando la notación ., y se observa que age deja de ser significativa por la correlación con otros predictores.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 408,
+   "fin_s": 535
+  },
+  {
+   "inicio": "08:55",
+   "tema": "Diagnóstico con gráficos de residuos",
+   "detalle": "Se usan los cuatro gráficos de plot() de un modelo lm, con foco en los residuos contra los valores ajustados para detectar no linealidades.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 535,
+   "fin_s": 598
+  },
+  {
+   "inicio": "09:58",
+   "tema": "Actualizar modelos con update() y quitar predictores",
+   "detalle": "Con update() y la fórmula . - age se reajusta el modelo sin age y sin otra variable no significativa, y todos los términos quedan significativos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 598,
+   "fin_s": 658
+  },
+  {
+   "inicio": "10:58",
+   "tema": "Interacciones entre predictores con el operador *",
+   "detalle": "Se ajusta lstat*age, que incluye los efectos principales y la interacción (notada con :), y se interpreta que la interacción resulta algo significativa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 658,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Término cuadrático con I() y ejecución de varios comandos",
+   "detalle": "Se agrega lstat^2 protegido con I() para que R lo trate como potencia aritmética, y se muestra cómo ejecutar varios comandos en una línea separados por punto y coma.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 691,
+   "fin_s": 754
+  },
+  {
+   "inicio": "12:34",
+   "tema": "Graficar el ajuste cuadrático con points()",
+   "detalle": "Se usa attach() para acceder a las variables de Boston y points() para dibujar los valores ajustados del modelo cuadrático en rojo, porque abline() solo sirve para rectas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 754,
+   "fin_s": 880
+  },
+  {
+   "inicio": "14:40",
+   "tema": "Polinomios con poly() y riesgo de sobreajuste",
+   "detalle": "Se ajusta un polinomio de grado 4 con poly() y se grafica en azul; la curva empieza a sobreajustar los datos, sobre todo en la cola derecha.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 880,
+   "fin_s": 919
+  },
+  {
+   "inicio": "15:19",
+   "tema": "Caracteres de graficado: pch y cex",
+   "detalle": "Se muestra la tabla de símbolos de pch del 1 al 20 y se usa cex = 2 para agrandar los puntos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 919,
+   "fin_s": 950
+  },
+  {
+   "inicio": "15:50",
+   "tema": "Variables cualitativas: fix() y summary() de Carseats",
+   "detalle": "Se usa fix() para ver el dataset Carseats, que trata sobre sillas para niños, y summary() para mostrar medidas resumen en variables numéricas y tablas de frecuencias en las categóricas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 950,
+   "fin_s": 1052
+  },
+  {
+   "inicio": "17:32",
+   "tema": "Modelo de ventas de Carseats con interacciones",
+   "detalle": "Se ajusta sales ~ . con interacciones entre income:advertising y age:price, y se ve que solo la primera es significativa.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1052,
+   "fin_s": 1086
+  },
+  {
+   "inicio": "18:06",
+   "tema": "Codificación dummy de ShelveLoc con contrasts()",
+   "detalle": "Con contrasts() se muestra cómo R codifica el factor ShelveLoc de tres niveles en dos variables dummy, con bad como categoría de referencia (0 y 0).",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1086,
+   "fin_s": 1151
+  },
+  {
+   "inicio": "19:11",
+   "tema": "Escribir una función propia: regplot()",
+   "detalle": "Se define regplot con function(x, y) para ajustar una regresión, graficar los puntos y agregar la recta en rojo, y se prueba con price y sales.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1151,
+   "fin_s": 1214
+  },
+  {
+   "inicio": "20:14",
+   "tema": "Pasar argumentos extra con dot-dot-dot (...)",
+   "detalle": "Se agrega ... a la función para reenviar argumentos extra a plot(), y así poder poner etiquetas en los ejes y cambiar el color de los puntos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1214,
+   "fin_s": 1277
+  },
+  {
+   "inicio": "21:17",
+   "tema": "Cierre: practicar y explorar la ayuda de R",
+   "detalle": "El docente resume la introducción a los modelos lineales en R y recomienda seguir practicando con las funciones y los archivos de ayuda.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1277,
+   "fin_s": 1331
+  }
+ ],
+ "modelo": "haiku"
+}

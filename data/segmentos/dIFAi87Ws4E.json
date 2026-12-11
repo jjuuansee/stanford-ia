@@ -1,0 +1,161 @@
+{
+ "resumen": "Segunda clase de post-training del curso: cubre RLVR (reinforcement learning from verifiable rewards). Primero se explican PPO y GRPO y sus diferencias (baseline, normalización por desvío y por longitud), y después se analizan los reportes de DeepSeek R1, Kimi K1.5, Qwen3 y Qwen3-Coder-Next. La idea central es que todo depende de tener rewards verificables y difíciles de hackear para poder volcar más cómputo en RL.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Aprendizaje por refuerzo y control",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "RLVR",
+  "PPO",
+  "GRPO",
+  "advantage con z-score por grupo",
+  "baseline en policy gradient",
+  "normalización por longitud",
+  "outcome vs process supervision",
+  "best-of-k filtering",
+  "reward hacking",
+  "expert iteration",
+  "thinking mode fusion",
+  "infraestructura de RL"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: del RLHF al RLVR",
+   "detalle": "El RLHF se topa con la sobreoptimización del reward model, mientras que dominios verificables como matemática o código permiten escalar RL como en AlphaGo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Plan de la clase y repaso de policy gradients",
+   "detalle": "Se presenta la estructura en dos partes (algoritmos y reportes open source) y se retoma el gradiente de REINFORCE como núcleo de todo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 192,
+   "fin_s": 291
+  },
+  {
+   "inicio": "04:51",
+   "tema": "PPO y sus dificultades de implementación",
+   "detalle": "PPO parece simple en pseudocódigo pero es muy sensible a detalles de implementación, requiere un value model del tamaño del modelo y exige hacks para estabilizarse.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 291,
+   "fin_s": 704
+  },
+  {
+   "inicio": "11:44",
+   "tema": "Por qué no alcanza con DPO",
+   "detalle": "DPO sirve para comparaciones pairwise tipo Bradley-Terry y no encaja con problemas como resolver matemática, por lo que hace falta una alternativa a PPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 704,
+   "fin_s": 798
+  },
+  {
+   "inicio": "13:18",
+   "tema": "GRPO: advantage como z-score por grupo",
+   "detalle": "GRPO elimina el value network y calcula el advantage comparando cada rollout con otros del mismo prompt, con una implementación de pocas líneas y buenos resultados frente a RFT.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 798,
+   "fin_s": 1214
+  },
+  {
+   "inicio": "20:14",
+   "tema": "Sesgos de GRPO: desvío estándar y longitud",
+   "detalle": "Dividir por la desviación estándar y por la longitud rompe el contrato del baseline, favorece respuestas largas cuando el modelo se equivoca y sobrepondera problemas muy fáciles o muy difíciles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1214,
+   "fin_s": 1561
+  },
+  {
+   "inicio": "26:01",
+   "tema": "DeepSeek R1 y R1-Zero",
+   "detalle": "R1-Zero aplica GRPO con rewards de accuracy y formato sobre un base model, abandona process supervision y logra rendimiento cercano a o1, aunque el \"aha moment\" es discutible.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1561,
+   "fin_s": 1907
+  },
+  {
+   "inicio": "31:47",
+   "tema": "Pipeline completo de R1 y destilación",
+   "detalle": "R1 combina SFT con long CoT, RL, RLHF y language consistency reward, y destilar sus CoTs mejora mucho a modelos chicos; PRMs y MCTS no funcionaron.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1907,
+   "fin_s": 2316
+  },
+  {
+   "inicio": "38:36",
+   "tema": "Preguntas sobre length normalization",
+   "detalle": "Se aclara con el gráfico de Dr. GRPO que el crecimiento de longitud viene sobre todo de las respuestas incorrectas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2316,
+   "fin_s": 2411
+  },
+  {
+   "inicio": "40:11",
+   "tema": "Kimi K1.5: datos, curriculum y objetivo",
+   "detalle": "Kimi filtra problemas por dificultad con best-of-k, deriva un objetivo tipo DPO que termina siendo similar a GRPO con baseline de media, y agrega un reward de longitud para comprimir los CoTs.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2411,
+   "fin_s": 2955
+  },
+  {
+   "inicio": "49:15",
+   "tema": "Verificadores de respuestas e infraestructura de RL",
+   "detalle": "Chequear equivalencia de respuestas matemáticas es difícil y la infra de RL enfrenta cuellos de botella como rollouts largos, el cambio entre entrenamiento e inferencia y el trade-off on-policy vs off-policy.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2955,
+   "fin_s": 3271
+  },
+  {
+   "inicio": "54:31",
+   "tema": "Resultados de Kimi y RL vs expert iteration",
+   "detalle": "El rendimiento sube con RL y control de longitud, y las ablaciones muestran que RL supera consistentemente a expert iteration.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3271,
+   "fin_s": 3332
+  },
+  {
+   "inicio": "55:32",
+   "tema": "Qwen3: pipeline y thinking mode fusion",
+   "detalle": "Qwen3 reúne las mejores prácticas de DeepSeek y Kimi, hace RL con apenas 4.000 ejemplos y fusiona modos thinking y non-thinking controlados por prompt, con presupuesto de pensamiento ajustable.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3332,
+   "fin_s": 3680
+  },
+  {
+   "inicio": "1:01:20",
+   "tema": "Qwen3-Coder-Next: datos y mid-training para agentes",
+   "detalle": "El post-training de agentes se apoya en datos: mid-training con repositorios, pull requests y trazas de agentes, y expertos por tarea destilados en un solo modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3680,
+   "fin_s": 3934
+  },
+  {
+   "inicio": "1:05:34",
+   "tema": "RL en SWE y reward hacking",
+   "detalle": "Se construyen entornos de software engineering a escala desde GitHub, y el modelo aprende a hackear el historial de Git, lo que muestra que RLVR es tan robusto como su reward.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3934,
+   "fin_s": 4156
+  },
+  {
+   "inicio": "1:09:16",
+   "tema": "Conclusiones de la clase",
+   "detalle": "Lo central es el reward: rewards difíciles de hackear permiten escalar cómputo, y GRPO es el algoritmo que hay que conocer bien.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4156,
+   "fin_s": 4218
+  },
+  {
+   "inicio": "1:10:18",
+   "tema": "Preguntas: mid-training, expertos y orden de las etapas",
+   "detalle": "Se discute cómo se activa el thinking mode, el rol del mid-training, la destilación de expertos, la long context extension y la separación de etapas de RL de razonamiento y RLHF.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4218,
+   "fin_s": 4551
+  }
+ ],
+ "modelo": "sonnet"
+}

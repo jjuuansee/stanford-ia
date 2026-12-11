@@ -1,0 +1,130 @@
+{
+ "resumen": "La clase presenta desigualdades de concentración, que muestran que sumas y funciones de variables aleatorias independientes se concentran alrededor de su esperanza. Se desarrollan las variables sub-Gaussianas, la desigualdad de Hoeffding y la desigualdad de McDiarmid con su prueba, y se mencionan extensiones a variables no acotadas. Todo esto prepara la herramienta que se usará en la próxima clase, Rademacher complexity.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "Desigualdades de concentración",
+  "Desigualdad de Chebyshev",
+  "Desigualdad de Markov",
+  "Variables sub-Gaussianas",
+  "Variance proxy",
+  "Función generadora de momentos (MGF)",
+  "Cota de Chernoff y optimización de lambda",
+  "Desigualdad de Hoeffding",
+  "Desigualdad de McDiarmid",
+  "Condición de diferencias acotadas (bounded differences)",
+  "Sensibilidades d+ y d- (van Handel)",
+  "Desigualdad de Poincaré",
+  "Funciones Lipschitz",
+  "Variables sub-exponenciales"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de clases previas y plan de la sesión",
+   "detalle": "Se recuerda el excess risk y la cota de uniform convergence, se anticipa que la próxima clase usará Rademacher complexity y hay un rato de logística con la pantalla compartida en Zoom.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 139
+  },
+  {
+   "inicio": "02:19",
+   "tema": "Objetivos: concentración de sumas y de funciones",
+   "detalle": "Se fijan las dos familias de desigualdades a estudiar, colas de sumas de variables independientes y funciones con sensibilidad acotada, y se explica por qué son útiles en la teoría del aprendizaje estadístico.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 139,
+   "fin_s": 491
+  },
+  {
+   "inicio": "08:11",
+   "tema": "Chebyshev y comparación con la cola Gaussiana",
+   "detalle": "Se presenta Chebyshev como cota sin estructura, se compara con el caso Gaussiano (log(1/δ) frente a 1/δ) y se muestra la diferencia entre decaimiento polinomial y exponencial.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 491,
+   "fin_s": 1071
+  },
+  {
+   "inicio": "17:51",
+   "tema": "Definición de variables sub-Gaussianas",
+   "detalle": "Se define la sub-Gaussianidad mediante la función generadora de momentos, se da la versión equivalente con colas exponenciales en t cuadrado y se introduce el variance proxy.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1071,
+   "fin_s": 1421
+  },
+  {
+   "inicio": "23:41",
+   "tema": "Equivalencia de definiciones y técnica de Chernoff",
+   "detalle": "Se muestra que las dos definiciones son equivalentes salvo constantes, usando Markov sobre potencias y exponenciales, y se optimiza lambda para obtener la cota de cola exponencial.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1421,
+   "fin_s": 1998
+  },
+  {
+   "inicio": "33:18",
+   "tema": "Cola inferior y resumen de la idea sub-Gaussiana",
+   "detalle": "Se obtiene la cota para la cola inferior por simetría, se resumen las dos lecturas de sub-Gaussiana y se enuncia que la suma de sub-Gaussianas independientes también es sub-Gaussiana.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1998,
+   "fin_s": 2189
+  },
+  {
+   "inicio": "36:29",
+   "tema": "Ejemplos: Rademacher, variables acotadas y Gaussianas",
+   "detalle": "Se verifica que las variables Rademacher, las acotadas en un intervalo [a, b] y las Gaussianas son sub-Gaussianas, con su variance proxy correspondiente, y se menciona un ejercicio de la tarea.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2189,
+   "fin_s": 2633
+  },
+  {
+   "inicio": "43:53",
+   "tema": "Sub-exponenciales y prueba de la suma sub-Gaussiana",
+   "detalle": "Se presentan las variables sub-exponenciales como alternativa cuando la cola no es sub-Gaussiana, y luego se prueba la suma de sub-Gaussianas independientes factorizando la MGF por independencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2633,
+   "fin_s": 2936
+  },
+  {
+   "inicio": "48:56",
+   "tema": "Funciones de variables independientes: McDiarmid",
+   "detalle": "Se enuncia la desigualdad de McDiarmid bajo la condición de diferencias acotadas, se verifica que una suma la cumple y se responde por qué no alcanza con pedir Lipschitz.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2936,
+   "fin_s": 3598
+  },
+  {
+   "inicio": "59:58",
+   "tema": "Versión general de van Handel con sensibilidades",
+   "detalle": "Se relaja la condición de diferencias acotadas usando sensibilidades puntuales d+ y d-, y se compara el efecto de intercambiar el sup con la suma en la varianza proxy.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3598,
+   "fin_s": 4002
+  },
+  {
+   "inicio": "1:06:42",
+   "tema": "Variables no acotadas: Poincaré y funciones Lipschitz",
+   "detalle": "Para variables Gaussianas se presenta la desigualdad de Poincaré sobre la varianza y, con funciones L-Lipschitz, una cota de cola sub-Gaussiana; luego hay preguntas sobre momentos superiores.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4002,
+   "fin_s": 4428
+  },
+  {
+   "inicio": "1:13:48",
+   "tema": "Prueba de McDiarmid por descomposición telescópica",
+   "detalle": "Se definen las esperanzas condicionales z_i, se muestra que sus diferencias son centradas y acotadas por c_i y se combina todo con la MGF; la prueba se esboza por falta de tiempo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4428,
+   "fin_s": 5375
+  },
+  {
+   "inicio": "1:29:35",
+   "tema": "Preguntas finales sobre la prueba y cierre",
+   "detalle": "Se aclara el paso de esperanza condicional por la ley de la esperanza total, se responden las últimas preguntas y se cierra la clase hasta el lunes siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5375,
+   "fin_s": 5477
+  }
+ ],
+ "modelo": "haiku"
+}

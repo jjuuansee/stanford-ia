@@ -1,0 +1,208 @@
+{
+ "resumen": "La clase introduce el problema de meta-reinforcement learning, donde cada tarea es un MDP y el objetivo es aprender a resolver rápido una tarea nueva con poca experiencia. Se presentan los enfoques black-box (redes recurrentes o con attention que procesan la experiencia) y optimization-based (MAML con policy gradients, Q-learning o model-based RL), con ejemplos de navegación en laberintos, control continuo y robots reales.",
+ "temas": [
+  "Meta-learning, multitarea y transfer",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "Meta-RL",
+  "Few-shot reinforcement learning",
+  "Black-box meta-RL",
+  "Optimization-based meta-RL (MAML)",
+  "Variante episódica vs. online",
+  "Estado oculto persistente entre episodios",
+  "Replay buffer y off-policy",
+  "Regret como objetivo de exploración",
+  "PEARL (feed-forward con soft actor-critic)",
+  "Policy gradients en el inner loop",
+  "Q-learning y limitación del Bellman backup",
+  "Model-based RL con adaptación online"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y objetivos de la clase",
+   "detalle": "Se presentan los objetivos de la clase, el rol de la tarea 4 y que la exploración se verá en la clase siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Repaso de RL model-free y model-based",
+   "detalle": "Se recuerda el marco de RL que itera entre generar muestras, estimar el retorno y mejorar la policy, con sus variantes model-free y model-based.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 100,
+   "fin_s": 194
+  },
+  {
+   "inicio": "03:14",
+   "tema": "Formulación de meta-RL como meta-learning",
+   "detalle": "Se define que cada tarea es un MDP y que el objetivo es aprender una policy para un MDP nuevo a partir de experiencia previa, viéndolo como un mapeo de experiencia y estado a acción.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 194,
+   "fin_s": 385
+  },
+  {
+   "inicio": "06:25",
+   "tema": "Recolección de datos y exploración en meta-RL",
+   "detalle": "Se explica que en RL se controla la recolección de datos, lo que lleva al problema de aprender a explorar para cada tarea.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 385,
+   "fin_s": 451
+  },
+  {
+   "inicio": "07:31",
+   "tema": "Ejemplo de laberintos y variantes de datos",
+   "detalle": "Se muestra el caso de laberintos para few-shot RL y se distingue entre la variante episódica (k trayectorias) y la variante online (k pasos de tiempo).",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 451,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "Black-box meta-RL con política recurrente",
+   "detalle": "Se describe una red recurrente que recibe como entrada el historial de estados, acciones y recompensas de la tarea y predice la siguiente acción.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 667,
+   "fin_s": 767
+  },
+  {
+   "inicio": "12:47",
+   "tema": "Qué lo diferencia del RL recurrente común",
+   "detalle": "Se explica que la recompensa y la tarea se entrenan sobre múltiples MDPs y que el estado oculto se mantiene entre episodios de la misma tarea, resolviendo las dudas sobre D_train.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 767,
+   "fin_s": 1049
+  },
+  {
+   "inicio": "17:29",
+   "tema": "Algoritmo de meta-RL y optimización de regret",
+   "detalle": "Se describe el ciclo de muestrear tarea, ejecutar N episodios, guardar en replay buffer y maximizar el retorno, optimizando el aprendizaje completo y no solo el retorno final, con una discusión sobre exploración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1049,
+   "fin_s": 1336
+  },
+  {
+   "inicio": "22:16",
+   "tema": "Arquitecturas: RNN, attention y feed-forward",
+   "detalle": "Se comparan RNN con LSTM o GRU optimizadas con TRPO o A3C, la arquitectura con attention y convoluciones 1D, y la arquitectura feed-forward de PEARL que es más paralelizable.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1336,
+   "fin_s": 1620
+  },
+  {
+   "inicio": "27:00",
+   "tema": "Navegación en laberintos con SNAIL y recompensas",
+   "detalle": "Se muestran resultados de navegación en laberintos, donde el agente explora en el primer episodio y en el segundo va directo a la meta, y se comenta el efecto de las recompensas dispersas y las heurísticas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1620,
+   "fin_s": 1931
+  },
+  {
+   "inicio": "32:11",
+   "tema": "Robots simulados y eficiencia off-policy vs on-policy",
+   "detalle": "Se presentan tareas de control continuo con robots simulados y se muestra que PEARL, off-policy, es mucho más eficiente en datos de meta-entrenamiento que los métodos on-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1931,
+   "fin_s": 2187
+  },
+  {
+   "inicio": "36:27",
+   "tema": "Relación con multitarea y goal-conditioned RL",
+   "detalle": "Se compara meta-RL con goal-conditioned RL y con policies multitarea, viendo a meta-RL como una generalización estricta del caso de alcanzar metas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2187,
+   "fin_s": 2348
+  },
+  {
+   "inicio": "39:08",
+   "tema": "Preguntas sobre escalado y horizonte largo",
+   "detalle": "Se responde qué pasa con trayectorias largas y cómo las arquitecturas con attention ayudan a manejar dependencias de largo plazo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2348,
+   "fin_s": 2485
+  },
+  {
+   "inicio": "41:25",
+   "tema": "Optimization-based meta-RL y elección del inner loop",
+   "detalle": "Se introduce MAML en RL, donde el inner loop ajusta la policy con experiencia de la tarea, y se pregunta qué optimizador conviene usar: policy gradients, Q-learning o model-based.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2485,
+   "fin_s": 2651
+  },
+  {
+   "inicio": "44:11",
+   "tema": "Trade-offs de policy gradients, Q-learning y model-based",
+   "detalle": "Se analizan las ventajas y limitaciones de cada método en el inner loop: el ruido de policy gradients con recompensas dispersas, la lentitud de Q-learning por propagar información un paso por gradiente y la eficiencia de model-based.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2651,
+   "fin_s": 3073
+  },
+  {
+   "inicio": "51:13",
+   "tema": "Ejemplo de MAML con policy gradients",
+   "detalle": "Se muestra el ejemplo original de MAML con dos tareas, correr hacia la izquierda o hacia la derecha, y cómo un paso de gradiente adapta la policy.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3073,
+   "fin_s": 3197
+  },
+  {
+   "inicio": "53:17",
+   "tema": "MAML con model-based RL en dinámicas cambiantes",
+   "detalle": "Se explica la adaptación online del modelo de dinámica a los últimos k pasos, con tareas definidas como ventanas temporales en un entorno cuyas dinámicas cambian.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3197,
+   "fin_s": 3458
+  },
+  {
+   "inicio": "57:38",
+   "tema": "Experimentos en robot real y replanificación",
+   "detalle": "Se muestran experimentos con un robot hexápodo real y con una pata dañada, donde el modelo adaptado replanifica en cada paso y supera a un modelo único, con respuestas sobre la recompensa y el entrenamiento en test.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3458,
+   "fin_s": 3743
+  },
+  {
+   "inicio": "1:02:23",
+   "tema": "Resumen de black-box y optimization-based",
+   "detalle": "Se resumen las ventajas, desafíos y eficiencia muestral de ambos enfoques de meta-RL, señalando que la eficiencia depende sobre todo del optimizador RL externo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3743,
+   "fin_s": 3908
+  },
+  {
+   "inicio": "1:05:08",
+   "tema": "Inner loop, costo computacional y gradientes",
+   "detalle": "Se discute cómo afecta el número de pasos del inner loop al ruido y al costo computacional, y por qué policy gradients tolera horizontes largos mejor que Q-learning.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3908,
+   "fin_s": 4042
+  },
+  {
+   "inicio": "1:07:22",
+   "tema": "Meta-RL vs RL, inductive bias y zero-shot",
+   "detalle": "Se aclara la diferencia entre meta-RL y RL estándar, qué es el inductive bias de la optimización y qué significa zero-shot frente a k-shot.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4042,
+   "fin_s": 4237
+  },
+  {
+   "inicio": "1:10:37",
+   "tema": "Importance sampling y contexto en PEARL",
+   "detalle": "Se responde sobre el uso de importance sampling en meta-RL, la razón de no actualizar la policy en meta-test y la idea de separar encoders para dinámica y recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4237,
+   "fin_s": 4427
+  },
+  {
+   "inicio": "1:13:47",
+   "tema": "Cotas de generalización y preguntas finales",
+   "detalle": "Se discuten preguntas sobre cotas de generalización al estilo del paper de memorización y se confirma que en black-box la policy recolecta sus propios datos, cerrando la clase.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4427,
+   "fin_s": 4649
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,196 @@
+{
+ "resumen": "Es el último repaso del curso CS229 de Stanford (verano 2019), en el que el docente recorre los temas del examen final. Cubre desde regresión lineal y logística hasta modelos generativos, kernels, redes neuronales, bias-variance, aprendizaje por refuerzo y aprendizaje no supervisado. Cierra con una reflexión sobre el uso responsable de machine learning.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Aprendizaje por refuerzo y control",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "Regresión lineal y regresión logística",
+  "Método de Newton",
+  "Perceptrón",
+  "Familia exponencial y GLM",
+  "Máxima verosimilitud vs. máxima entropía",
+  "GDA y Naive Bayes",
+  "Kernels y teorema de Mercer",
+  "Support vector machines (SVM)",
+  "Gaussian processes",
+  "Backpropagation",
+  "Bias-variance y regularización",
+  "Value iteration y policy iteration",
+  "EM, GMM y PCA",
+  "Variational autoencoder (VAE)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de regresión lineal, logística y Newton",
+   "detalle": "Se recuerdan las interpretaciones de la regresión lineal, la regresión logística como clasificador probabilístico y el método de Newton para encontrar puntos estacionarios.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Perceptrón y su regla de actualización",
+   "detalle": "Se explica el perceptrón como algoritmo en streaming, su regla de actualización ante errores y la garantía de converger a un hiperplano separador si existe.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 129,
+   "fin_s": 483
+  },
+  {
+   "inicio": "08:03",
+   "tema": "Familia exponencial y modelos lineales generalizados",
+   "detalle": "Se definen la familia exponencial, el sufficient statistic, el natural parameter y el log partition function, y cómo un GLM conecta x con y mediante Theta transpose x.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 483,
+   "fin_s": 1063
+  },
+  {
+   "inicio": "17:43",
+   "tema": "Máxima verosimilitud y máxima entropía",
+   "detalle": "Se muestra la dualidad entre MLE en la familia exponencial y maximizar la entropía sujeta a restricciones sobre los estadísticos suficientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1063,
+   "fin_s": 1197
+  },
+  {
+   "inicio": "19:57",
+   "tema": "Modelos generativos vs. discriminativos y GDA",
+   "detalle": "Se contrastan modelar p(y|x) con modelar p(x|y)p(y) y se analiza GDA, cuya posterior toma forma logística con covarianza compartida y cuándo conviene cada enfoque.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1197,
+   "fin_s": 1892
+  },
+  {
+   "inicio": "31:32",
+   "tema": "Naive Bayes y Laplace smoothing",
+   "detalle": "Se explican el supuesto de independencia condicional, los modelos de evento Bernoulli y multinomial para texto, y el suavizado de Laplace para palabras raras.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1892,
+   "fin_s": 2439
+  },
+  {
+   "inicio": "40:39",
+   "tema": "Kernels, feature maps y teorema de Mercer",
+   "detalle": "Se define un kernel como producto interno en un espacio de features posiblemente infinito y se presenta la condición de matriz de kernel simétrica y semidefinida positiva.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2439,
+   "fin_s": 2921
+  },
+  {
+   "inicio": "48:41",
+   "tema": "Kernel trick, SVM y vectores de soporte",
+   "detalle": "Se explica cómo reescribir algoritmos con productos internos para usar kernels y por qué SVM maximiza el margen geométrico, dando soluciones dispersas con support vectors.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2921,
+   "fin_s": 3370
+  },
+  {
+   "inicio": "56:10",
+   "tema": "Gaussian processes para regresión",
+   "detalle": "Se presentan los procesos gaussianos como extensión de la gaussiana a dimensión infinita, con predicción por marginalización y condicionamiento usando una matriz de covarianza kernel.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3370,
+   "fin_s": 3653
+  },
+  {
+   "inicio": "1:00:53",
+   "tema": "Redes neuronales fully connected y backpropagation",
+   "detalle": "Se describen las capas con no linealidades, la función de pérdida escalar y cómo backpropagation aplica la regla de la cadena con Jacobianos para obtener los gradientes.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3653,
+   "fin_s": 4067
+  },
+  {
+   "inicio": "1:07:47",
+   "tema": "Bias-variance y descomposición del error",
+   "detalle": "Se distingue machine learning de la optimización, se descompone el error de test en irreducible error, bias y variance, y se usa el error de train y la brecha con validación para decidir acciones.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4067,
+   "fin_s": 4546
+  },
+  {
+   "inicio": "1:15:46",
+   "tema": "Regularización como MAP con priors",
+   "detalle": "Se justifica la penalización de normas de los parámetros y su interpretación bayesiana: norma 2 equivale a prior gaussiano y norma 1 a prior de Laplace.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4546,
+   "fin_s": 4675
+  },
+  {
+   "inicio": "1:17:55",
+   "tema": "Procesos de decisión de Markov: valor y política",
+   "detalle": "Se formaliza el RL con un MDP (estados, acciones, transiciones, descuento y recompensa) y se definen política, función de valor y policy evaluation.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4675,
+   "fin_s": 5026
+  },
+  {
+   "inicio": "1:23:46",
+   "tema": "Policy iteration, value iteration y fitted VI",
+   "detalle": "Se comparan los algoritmos que alternan evaluación y mejora de política, el operador de Bellman como contracción hacia V* y la versión aproximada con un modelo parametrizado.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 5026,
+   "fin_s": 5697
+  },
+  {
+   "inicio": "1:34:57",
+   "tema": "Clustering y subespacios: k-means, PCA, GMM",
+   "detalle": "Se presentan el aprendizaje no supervisado como clustering o búsqueda de subespacios, con k-means y PCA como versiones no probabilísticas y GMM y factor analysis como sus equivalentes probabilísticos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 5697,
+   "fin_s": 5893
+  },
+  {
+   "inicio": "1:38:13",
+   "tema": "Algoritmo EM: pasos E y M",
+   "detalle": "Se explica EM como procedimiento iterativo que calcula la posterior de las variables latentes en el paso E y maximiza el ELBO en el paso M, con garantía de convergencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 5893,
+   "fin_s": 6086
+  },
+  {
+   "inicio": "1:41:26",
+   "tema": "ICA y extensión de EM a semi-supervisado",
+   "detalle": "Se repasa ICA para separación de fuentes con supuesto no gaussiano y cómo EM se extiende al aprendizaje semi-supervisado.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 6086,
+   "fin_s": 6184
+  },
+  {
+   "inicio": "1:43:04",
+   "tema": "Variational autoencoder y amortized inference",
+   "detalle": "Se presenta el VAE, con un encoder que predice la posterior aproximada y un decoder, y la idea de amortized inference frente a un Q por cada ejemplo de EM.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 6184,
+   "fin_s": 6282
+  },
+  {
+   "inicio": "1:44:42",
+   "tema": "Métricas de evaluación, mencionadas brevemente",
+   "detalle": "Se mencionan las métricas de evaluación vistas en la última clase, remitiendo a las diapositivas por falta de tiempo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 6282,
+   "fin_s": 6314
+  },
+  {
+   "inicio": "1:45:14",
+   "tema": "Reflexión ética: correlación, sesgos y responsabilidad",
+   "detalle": "Se advierte que machine learning encuentra correlaciones sin causalidad y que los sesgos del dataset pasan a las predicciones, especialmente cuando las predicciones disparan acciones.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 6314,
+   "fin_s": 6440
+  },
+  {
+   "inicio": "1:47:20",
+   "tema": "Aplicaciones, investigación y cierre del curso",
+   "detalle": "Se destaca el alcance de ML en distintos campos y la oportunidad de investigar, y se cierra con consejos para el final y agradecimientos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 6440,
+   "fin_s": 6531
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

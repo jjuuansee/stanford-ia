@@ -1,0 +1,137 @@
+{
+ "resumen": "Karpathy presenta una introducción a los transformers: cómo surgieron desde la atención en traducción automática (2014) y el paper Attention Is All You Need (2017), y qué los hace tan útiles. Explica el mecanismo de self-attention como message passing sobre un grafo, recorre una implementación minimal de GPT (nanoGPT) y analiza por qué la arquitectura se volvió general para visión, audio, RL y otros dominios.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "self-attention",
+  "query, key y value",
+  "multi-head attention",
+  "cross-attention vs self-attention",
+  "cuello de botella del encoder",
+  "causal masking",
+  "positional encoding",
+  "nanoGPT y language modeling",
+  "encoder vs decoder (BERT, GPT, T5)",
+  "in-context learning y meta-learning",
+  "Vision Transformer (ViT)",
+  "expresividad, optimizabilidad y eficiencia"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del curso y de los instructores",
+   "detalle": "Se presenta CS25 y sus objetivos, se hacen las presentaciones de los instructores y se describe qué se espera que aprendan los estudiantes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Línea de tiempo de la atención y sus expectativas",
+   "detalle": "Se repasa la evolución desde RNNs y LSTMs hasta la explosión de los transformers en NLP, visión y biología, y se mencionan los problemas abiertos como memoria externa y secuencias largas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 192,
+   "fin_s": 632
+  },
+  {
+   "inicio": "10:32",
+   "tema": "De feature engineering a arquitecturas convergentes",
+   "detalle": "Karpathy contrasta el pipeline de visión clásico con SVMs y descriptores manuales con la llegada de las redes neuronales escaladas, que terminaron convergiendo en una misma arquitectura.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 632,
+   "fin_s": 911
+  },
+  {
+   "inicio": "15:11",
+   "tema": "Modelos de lenguaje neuronales y seq2seq",
+   "detalle": "Se repasa el modelo de lenguaje de 2003 con MLP y el seq2seq de 2014 con encoder-decoder LSTM, junto con el problema del cuello de botella del encoder.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 911,
+   "fin_s": 1102
+  },
+  {
+   "inicio": "18:22",
+   "tema": "Origen de la atención en traducción automática",
+   "detalle": "Se explica el paper de Bahdanau et al. (2014) que introdujo la soft attention para mirar al encoder durante la decodificación, con la anécdota del intercambio de email con Dzmitry y el origen del nombre 'attention'.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1102,
+   "fin_s": 1225
+  },
+  {
+   "inicio": "20:25",
+   "tema": "Attention Is All You Need: qué se conservó",
+   "detalle": "Se describe cómo el paper de 2017 eliminó las RNNs y dejó solo atención, junto con residual connections, layer norms, multi-head attention y el factor 4x del MLP, que casi no cambiaron desde entonces.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1225,
+   "fin_s": 1351
+  },
+  {
+   "inicio": "22:31",
+   "tema": "Atención como message passing sobre grafos",
+   "detalle": "Se interpreta la atención como comunicación de datos dependientes en un grafo dirigido, con queries, keys y values, y se explica la diferencia entre self-attention y cross-attention junto con preguntas de la audiencia sobre multi-head.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1351,
+   "fin_s": 1858
+  },
+  {
+   "inicio": "30:58",
+   "tema": "nanoGPT: tokenización y batches de datos",
+   "detalle": "Se presenta nanoGPT, una implementación de 300 líneas que reproduce GPT-2, y se muestra cómo convertir texto en enteros y armar batches de bloques de contexto con inputs y targets desplazados.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1858,
+   "fin_s": 2231
+  },
+  {
+   "inicio": "37:11",
+   "tema": "Bloques del transformer y causal self-attention",
+   "detalle": "Se recorre la clase GPT en PyTorch: embeddings de tokens y posiciones, bloques de atención causal con máscara triangular y MLP, y el LM head con cross entropy.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2231,
+   "fin_s": 2736
+  },
+  {
+   "inicio": "45:36",
+   "tema": "Encoder, decoder y preguntas sobre autoregresión",
+   "detalle": "Se comparan modelos solo decoder (GPT), solo encoder (BERT) y encoder-decoder (T5), y se discuten alternativas como diffusion para texto y las graph neural networks, además de la inicialización con raíz de dimensión.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2736,
+   "fin_s": 3148
+  },
+  {
+   "inicio": "52:28",
+   "tema": "Transformers aplicados a visión, audio, RL y AlphaFold",
+   "detalle": "Se muestra cómo ViT trocea imágenes en patches, Whisper usa espectrogramas, Decision Transformer trata RL como lenguaje y AlphaFold usa transformers, destacando su flexibilidad para combinar modalidades.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3148,
+   "fin_s": 3333
+  },
+  {
+   "inicio": "55:33",
+   "tema": "Por qué funcionan: in-context learning y meta-learning",
+   "detalle": "Se analiza el paper de GPT-3 y la idea de que el transformer aprende dentro de sus activaciones a partir del prompt, lo que se parece a un gradient descent interno, y se presentan tres propiedades: expresividad, optimizabilidad y eficiencia.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3333,
+   "fin_s": 3843
+  },
+  {
+   "inicio": "1:04:03",
+   "tema": "Multimodalidad, positional encodings y sesgos inductivos",
+   "detalle": "Se responde cómo combinar modalidades como radar o vehículo con tokens especiales y cómo los positional encodings aprendidos y los sesgos inductivos dependen de la cantidad de datos disponibles.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3843,
+   "fin_s": 4133
+  },
+  {
+   "inicio": "1:08:53",
+   "tema": "Memoria tipo scratch pad y cierre de la clase",
+   "detalle": "Se propone un scratch pad externo para ampliar la memoria más allá del contexto fijo, se comparan RNNs y transformers en cómputo, y se cierra con preguntas sobre nanoGPT y ChatGPT.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4133,
+   "fin_s": 4301
+  }
+ ],
+ "modelo": "haiku"
+}

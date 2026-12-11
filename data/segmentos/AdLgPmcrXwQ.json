@@ -1,0 +1,153 @@
+{
+ "resumen": "Nathan Lambert (Allen Institute for AI) repasa cómo se llegó desde el lenguaje autoregresivo hasta el fine-tuning y la alineación de modelos abiertos después de ChatGPT, entre 2023 y 2024. Recorre datasets como Alpaca, Vicuna, OpenAssistant y UltraFeedback, técnicas como QLoRA, RLHF, PPO y DPO, y los problemas de evaluación. Cierra con una ronda de preguntas del público.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "Loss autoregresiva (next-token prediction)",
+  "RLHF y reward model",
+  "DPO (Direct Preference Optimization)",
+  "PPO vs REINFORCE",
+  "Instruction fine-tuning vs SFT",
+  "Self-instruct y datos sintéticos",
+  "LoRA y QLoRA",
+  "Datos de preferencias (UltraFeedback, OpenAssistant)",
+  "Evaluación: ChatBotArena, AlpacaEval, MT-Bench",
+  "LLM-as-a-judge y contaminación de evaluaciones",
+  "Model merging",
+  "Refusals y modelos sin censura"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Historia de los LLMs: de Shannon a ChatGPT",
+   "detalle": "Repasa la loss autoregresiva, el paper de Transformers, la llegada de GPT-2 y GPT-3, y el debate sobre el release de modelos hasta ChatGPT.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "RLHF: necesario pero no suficiente",
+   "detalle": "Argumenta que ChatGPT no existe sin RLHF y cita el paper de Constitutional AI y el de Llama 2 para mostrar lo efectivo que resultó.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 319,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Ecosistema abierto post-ChatGPT y definiciones",
+   "detalle": "Ubica el mapa de modelos abiertos tras ChatGPT, aclara términos como instruction fine-tuning, SFT y preference fine-tuning, y describe la carrera por replicarlo en open source.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 478,
+   "fin_s": 788
+  },
+  {
+   "inicio": "13:08",
+   "tema": "Alpaca y self-instruct: datos generados por IA",
+   "detalle": "Explica cómo Alpaca usó self-instruct con un modelo de OpenAI para generar más de 50.000 tareas y entrenar a partir de Llama.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 788,
+   "fin_s": 1006
+  },
+  {
+   "inicio": "16:46",
+   "tema": "Vicuna, ShareGPT, Koala, Dolly y OpenAssistant",
+   "detalle": "Revisa los datasets que dieron diversidad a los modelos abiertos, las restricciones de licencia de Llama y el valor de los datos humanos de OpenAssistant.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1006,
+   "fin_s": 1447
+  },
+  {
+   "inicio": "24:07",
+   "tema": "Stable Vicuna, QLoRA y fine-tuning con poca memoria",
+   "detalle": "Describe el intento temprano de PPO en Stable Vicuna y cómo LoRA y QLoRA permitieron fine-tunear modelos grandes en GPUs de consumo.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1447,
+   "fin_s": 1638
+  },
+  {
+   "inicio": "27:18",
+   "tema": "Llama 2, refusals y modelos sin censura",
+   "detalle": "Analiza la polémica por las negativas de Llama 2, el auge de los modelos sin censura y otros modelos de la transición como WizardLM y XwinLM.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1638,
+   "fin_s": 1916
+  },
+  {
+   "inicio": "31:56",
+   "tema": "Evaluación abierta: ChatBotArena, AlpacaEval, MT-Bench",
+   "detalle": "Compara las herramientas de evaluación que surgieron en 2023, sus limitaciones de sesgo de longitud y saturación, y responde preguntas sobre clasificadores de moderación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1916,
+   "fin_s": 2456
+  },
+  {
+   "inicio": "40:56",
+   "tema": "RLHF, reward model y DPO",
+   "detalle": "Explica el objetivo de RLHF con penalización KL, el reward model tipo Bradley-Terry y cómo DPO optimiza directamente sobre las log-probs del modelo.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2456,
+   "fin_s": 2739
+  },
+  {
+   "inicio": "45:39",
+   "tema": "Debate PPO vs DPO: Zephyr, Tulu y Starling",
+   "detalle": "Cuenta cómo Zephyr disparó el debate con DPO, qué aprendizajes dejó Tulu 70B y qué mostraron SteerLM y Starling sobre PPO.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2739,
+   "fin_s": 2992
+  },
+  {
+   "inicio": "49:52",
+   "tema": "PPO vs REINFORCE y ecosistema 2024",
+   "detalle": "Responde preguntas sobre PPO vs REINFORCE y menciona nuevos jugadores y arquitecturas como Cohere, DBRX, Aya y los state-space models.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2992,
+   "fin_s": 3250
+  },
+  {
+   "inicio": "54:10",
+   "tema": "Llama 3, escalado del ecosistema y mercado",
+   "detalle": "Sostiene que Llama 3 importa más por escalar el ecosistema que por su alignment, y discute la falta de datos de preferencias abiertos de Meta.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3250,
+   "fin_s": 3409
+  },
+  {
+   "inicio": "56:49",
+   "tema": "Direcciones actuales: datos, DPO y modelos chicos",
+   "detalle": "Plantea open vs closed, los datos como cuello de botella, las variantes de DPO, los modelos pequeños, la personalización y el model merging como técnica accesible.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3409,
+   "fin_s": 3657
+  },
+  {
+   "inicio": "1:00:57",
+   "tema": "Q&A: futuro del alignment y modelos personalizados",
+   "detalle": "Responde preguntas del público sobre el futuro del alignment, la personalización de modelos, la carrera académica frente a la industria y el valor de los modelos locales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3657,
+   "fin_s": 3938
+  },
+  {
+   "inicio": "1:05:38",
+   "tema": "Q&A: contaminación, overtraining y datos sintéticos",
+   "detalle": "Discute cómo evitar la contaminación al usar GPT-4 como juez, si el overtraining complica el fine-tuning de Llama 3 y el potencial de datos sintéticos como Cosmopedia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3938,
+   "fin_s": 4356
+  },
+  {
+   "inicio": "1:12:36",
+   "tema": "Q&A final: loss functions, seguridad y cierre",
+   "detalle": "Comenta por qué RL da más flexibilidad que MLE, la defensa contra ataques multi-turn, quantization tipo BitNet, self-play y cierra la charla.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4356,
+   "fin_s": 4581
+  }
+ ],
+ "modelo": "haiku"
+}

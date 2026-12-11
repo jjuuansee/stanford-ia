@@ -1,0 +1,161 @@
+{
+ "resumen": "La clase muestra cómo extender score matching y los modelos de difusión a datos discretos como texto, ADN o moléculas, aprendiendo ratios de probabilidad (concrete score) con una pérdida llamada score entropy. Con un proceso de difusión discreto, el modelo logra competir con los autoregresivos en calidad de generación y en perplejidad.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "NLP y embeddings",
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "difusión discreta",
+  "concrete score",
+  "score entropy",
+  "denoising score entropy",
+  "matriz de tasas Q",
+  "modelos autoregresivos",
+  "perplejidad",
+  "cota de log-verosimilitud",
+  "tau-leaping",
+  "infilling",
+  "espacios discretos vs continuos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Marco general del modelado generativo",
+   "detalle": "Presentación del lector invitado y planteo de ajustar p_theta a los datos para generar muestras nuevas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Espacios continuos frente a espacios discretos",
+   "detalle": "Por qué los modelos continuos se apoyan en interpolar entre imágenes, mientras que los datos discretos forman un lattice sin puntos intermedios válidos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 100,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Relevancia de los datos discretos: texto, ADN y VQGAN",
+   "detalle": "Motivación con LLMs, moléculas y proteínas, y la vuelta a representaciones discretas también en imágenes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 225,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Por qué flows, GANs y embeddings continuos fallan",
+   "detalle": "Los cambios de variable y el backpropagation no funcionan con valores discretos, y discretizar embeddings continuos da un mal sesgo inductivo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 411,
+   "fin_s": 761
+  },
+  {
+   "inicio": "12:41",
+   "tema": "Modelo autoregresivo: ventajas y limitaciones",
+   "detalle": "Descomposición token a token, su escalabilidad y sesgo de izquierda a derecha, junto con críticas como el drift y la lentitud del muestreo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 761,
+   "fin_s": 1041
+  },
+  {
+   "inicio": "17:21",
+   "tema": "Hoja de ruta: extender score matching a discreto",
+   "detalle": "Por qué no se puede modelar p_theta(x) directamente por la normalización y las tres preguntas que guían el resto de la charla.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1041,
+   "fin_s": 1174
+  },
+  {
+   "inicio": "19:34",
+   "tema": "Gradiente discreto y concrete score",
+   "detalle": "La diferencia finita como generalización del gradiente y el modelado de ratios entre secuencias que difieren en una sola posición.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1174,
+   "fin_s": 1367
+  },
+  {
+   "inicio": "22:47",
+   "tema": "Score entropy y denoising score entropy",
+   "detalle": "Pérdida que recupera la razón verdadera p_y/p_x y su versión denoising, que evita necesitar la distribución de datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1367,
+   "fin_s": 1776
+  },
+  {
+   "inicio": "29:36",
+   "tema": "Difusión discreta con matriz de tasas Q",
+   "detalle": "Procesos de Markov de tiempo continuo, condiciones de la matriz Q y ejemplos con transiciones uniform y mask.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1776,
+   "fin_s": 2215
+  },
+  {
+   "inicio": "36:55",
+   "tema": "Proceso inverso y muestreo con ratios aprendidos",
+   "detalle": "Construcción de la matriz reversa con el concrete score aprendido y el truco de desenmascarar varios tokens en un mismo paso.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2215,
+   "fin_s": 2502
+  },
+  {
+   "inicio": "41:42",
+   "tema": "Muestras de texto y comparación con GPT-2",
+   "detalle": "Ejemplos generados, SEDD frente a GPT-2 en calidad y velocidad según la cantidad de pasos, y generación controlable con infilling.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2502,
+   "fin_s": 2819
+  },
+  {
+   "inicio": "46:59",
+   "tema": "Perplejidad y cota de verosimilitud",
+   "detalle": "Definición de perplejidad y la cota de log-verosimilitud derivada del denoising score entropy, análoga al ELBO de un VAE.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2819,
+   "fin_s": 2977
+  },
+  {
+   "inicio": "49:37",
+   "tema": "Resultados de perplejidad en benchmarks",
+   "detalle": "Comparación con GPT-2 en WikiText, PTB y OpenWebText, donde el modelo discreto queda cerca del baseline o lo supera.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2977,
+   "fin_s": 3102
+  },
+  {
+   "inicio": "51:42",
+   "tema": "Resumen de conclusiones y divergencias KL",
+   "detalle": "Síntesis de que la difusión discreta desafía al autoregresivo, con comentarios sobre cobertura de modos frente a leakage.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3102,
+   "fin_s": 3263
+  },
+  {
+   "inicio": "54:23",
+   "tema": "Difusión continua sobre tokens y tau-leaping",
+   "detalle": "Por qué embeber tokens en un espacio continuo empeora la verosimilitud y cómo tau-leaping permite saltos aproximadamente independientes con pasos chicos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3263,
+   "fin_s": 3422
+  },
+  {
+   "inicio": "57:02",
+   "tema": "Arquitectura no causal y métricas de calidad",
+   "detalle": "Transformer sin máscara causal al estilo BERT, comparación entre transiciones uniform y mask, y métricas como generative perplexity y Fréchet distance.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3422,
+   "fin_s": 3549
+  },
+  {
+   "inicio": "59:09",
+   "tema": "Costo de la exponencial matricial y cierre",
+   "detalle": "Calcular exp(Qt) con vocabularios de unos 50.000 tokens es muy costoso y no encaja bien con CUDA; cierre de la clase.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3549,
+   "fin_s": 3603
+  }
+ ],
+ "modelo": "haiku"
+}

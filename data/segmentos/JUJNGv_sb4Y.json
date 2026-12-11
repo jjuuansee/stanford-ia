@@ -1,0 +1,162 @@
+{
+ "resumen": "Andrew Ng explica el ciclo completo de un proyecto de machine learning, desde elegir el problema y conseguir datos hasta entrenar, desplegar y mantener el modelo, usando como ejemplo un detector de wake word para dispositivos de voz. Se detiene en criterios para elegir proyectos, la estrategia de recolección de datos, el despliegue en edge o cloud y el problema del cambio de datos con el tiempo.",
+ "temas": [
+  "Fundamentos de ML",
+  "Datos y evaluación",
+  "Sistemas, GPUs y eficiencia",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "ciclo completo de un proyecto de ML",
+  "wake word / trigger word detection",
+  "iteración del entrenamiento de modelos",
+  "split train / dev / test",
+  "criterios para elegir un proyecto",
+  "recolección de datos rápida y prototipo",
+  "registro de experimentos",
+  "deployment en edge vs. cloud",
+  "voice activity detection (VAD)",
+  "data shift tras el despliegue",
+  "baseline simple con pocos parámetros",
+  "QA estadístico para sistemas de ML"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística y encuadre de la clase",
+   "detalle": "Se pide ingresar el SUNetID, se anuncia que las propuestas de proyecto vencen el domingo y se introduce la idea de ver el proyecto como un producto completo.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Ciclo completo de un proyecto de ML más allá del modelo",
+   "detalle": "Se compara construir un modelo con construir un producto de software exitoso y se plantea que hay que pensar en todas las etapas, no solo en la arquitectura de la red.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 70,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Pasos del proyecto con el ejemplo del wake word",
+   "detalle": "Se enumeran los pasos típicos (elegir problema, datos etiquetados, diseñar y entrenar, testear, desplegar y mantener) usando un dispositivo de voz activado por palabra clave como ejemplo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 196,
+   "fin_s": 516
+  },
+  {
+   "inicio": "08:36",
+   "tema": "Proceso iterativo y división train/dev/test",
+   "detalle": "Se explica que entrenar modelos es un ciclo de prueba y error donde casi nunca funciona a la primera, y se adelanta la separación de datos en train, dev y test.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 516,
+   "fin_s": 551
+  },
+  {
+   "inicio": "09:11",
+   "tema": "Elegir proyecto: dispositivo de lámpara con voz",
+   "detalle": "Se propone como idea un micrófono embebido en lámparas de escritorio para controlarlas por voz sin configurar Wi-Fi, y se analiza su viabilidad de negocio y de diseño.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 551,
+   "fin_s": 896
+  },
+  {
+   "inicio": "14:56",
+   "tema": "Criterios para elegir un proyecto de deep learning",
+   "detalle": "Se comparan las ideas de los alumnos con criterios como interés personal, disponibilidad de datos, conocimiento de dominio, utilidad e factibilidad.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 896,
+   "fin_s": 1567
+  },
+  {
+   "inicio": "26:07",
+   "tema": "Cuántos días invertir en recolectar datos",
+   "detalle": "Se plantea la pregunta de cuántos días dedicar a juntar datos y cómo hacerlo, y los grupos estiman el tiempo usando una escala tipo Fibonacci.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1567,
+   "fin_s": 1967
+  },
+  {
+   "inicio": "32:47",
+   "tema": "Recolección de datos rápida y prototipo iterativo",
+   "detalle": "Se argumenta que conviene recolectar datos en pocos días para entrenar un primer modelo y descubrir qué es difícil (acentos, ruido, reverberación), y recién después usar crowdsourcing.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1967,
+   "fin_s": 2589
+  },
+  {
+   "inicio": "43:09",
+   "tema": "Literatura y registro de experimentos",
+   "detalle": "Se recomienda revisar la literatura, aunque todavía no hay un estándar para la detección de wake words, y llevar notas o planillas con los experimentos realizados.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2589,
+   "fin_s": 2752
+  },
+  {
+   "inicio": "45:52",
+   "tema": "Deployment en edge: cómputo, latencia y privacidad",
+   "detalle": "Se explica que los modelos grandes no caben en dispositivos de bajo consumo, por lo que se usa un detector de voz simple (VAD) que activa la red grande solo cuando detecta habla.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2752,
+   "fin_s": 3118
+  },
+  {
+   "inicio": "51:58",
+   "tema": "Discusión: regla simple vs. red pequeña para VAD",
+   "detalle": "La clase vota entre detectar volumen con un umbral o entrenar una red chica, y se discuten pros y contras de cada opción, como costo, simplicidad y ruido de fondo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3118,
+   "fin_s": 3555
+  },
+  {
+   "inicio": "59:15",
+   "tema": "Data shift: el mundo cambia tras el despliegue",
+   "detalle": "Se explica que los datos de producción difieren de los de entrenamiento (acentos, micrófonos más baratos, ruido) y que por eso el modelo necesita mantenimiento y reentrenamiento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3555,
+   "fin_s": 3742
+  },
+  {
+   "inicio": "1:02:22",
+   "tema": "Ejemplos de cambio de datos en producción",
+   "detalle": "Se dan casos de búsqueda web con palabras nuevas, semáforos distintos entre California y Texas, y la inspección visual de piezas en fábricas que cambian de modelo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3742,
+   "fin_s": 3900
+  },
+  {
+   "inicio": "1:05:00",
+   "tema": "Votación VAD y el principio de pocos parámetros",
+   "detalle": "Se vuelve a votar entre regla y red para el caso de acentos británicos, y se argumenta que los modelos con menos parámetros tienden a generalizar mejor ante cambios de datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3900,
+   "fin_s": 4253
+  },
+  {
+   "inicio": "1:10:53",
+   "tema": "Mantenimiento: cloud vs. edge y feedback de datos",
+   "detalle": "Se discute qué despliegue facilita el mantenimiento y se concluye que cloud permite enviar actualizaciones y detectar problemas, siempre respetando la privacidad de los usuarios.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4253,
+   "fin_s": 4626
+  },
+  {
+   "inicio": "1:17:06",
+   "tema": "QA estadístico para sistemas de machine learning",
+   "detalle": "Se explica que el software de ML se testea con métricas estadísticas (por ejemplo, funciona el 95 % de las veces) y que las empresas están adaptando sus procesos de QA a eso.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4626,
+   "fin_s": 4690
+  },
+  {
+   "inicio": "1:18:10",
+   "tema": "Cierre y próximas clases del curso",
+   "detalle": "Se resume el arco completo de un proyecto de ML y se anuncia que más adelante del trimestre se va a profundizar en estrategia de ML y toma de decisiones.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4690,
+   "fin_s": 4697
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,161 @@
+{
+ "resumen": "Clase de Stanford CS231N que cierra el bloque de fundamentos de deep learning y arranca la parte de visión por computadora. Explica por qué se pasó de feature representations hechas a mano a redes entrenadas end-to-end, y desarrolla las capas convolucionales y de pooling: filtros, padding, stride, receptive fields, cálculo de tamaños y parámetros, y translation equivariance.",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Redes neuronales y backpropagation",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Convolution layer",
+  "Filtros / kernels",
+  "Padding y stride",
+  "Receptive field",
+  "Max pooling",
+  "Feature representations",
+  "End-to-end learning",
+  "Backpropagation",
+  "Activation maps",
+  "Translation equivariance",
+  "Transformers vs CNNs",
+  "Cantidad de parámetros y FLOPs"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del instructor",
+   "detalle": "Justin se presenta: su doctorado en Stanford, la creación de CS231N, su paso por Facebook AI Research, Michigan y World Labs.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Recap: clasificadores lineales, loss y optimización",
+   "detalle": "Se repasa el pipeline de deep learning: clasificación lineal, softmax y SVM loss, y optimizadores como SGD, RMSProp y Adam (premiado en ICLR 2025).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 69,
+   "fin_s": 322
+  },
+  {
+   "inicio": "05:22",
+   "tema": "Recap: redes neuronales y backpropagation",
+   "detalle": "Se muestran las limitaciones de los linear classifiers, el paso a redes con dos capas y no linealidad, los computational graphs y el backpropagation local.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 322,
+   "fin_s": 667
+  },
+  {
+   "inicio": "11:07",
+   "tema": "La receta general y el giro hacia visión",
+   "detalle": "Se resume la receta universal del deep learning y se presenta el segundo bloque del curso, con la convolution y el pooling como nuevos nodos del grafo.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 667,
+   "fin_s": 823
+  },
+  {
+   "inicio": "13:43",
+   "tema": "Feature representations hechas a mano",
+   "detalle": "Se explican color histograms y histogram of oriented gradients, usados antes de las redes neuronales como entrada a un clasificador.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 823,
+   "fin_s": 1137
+  },
+  {
+   "inicio": "18:57",
+   "tema": "Features diseñadas vs aprendizaje end-to-end",
+   "detalle": "Se compara el esquema de feature extractor más clasificador con las redes end-to-end, donde gradient descent y los datos aprenden todo el sistema.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1137,
+   "fin_s": 1325
+  },
+  {
+   "inicio": "22:05",
+   "tema": "Estructura espacial y arquitectura de ConvNets",
+   "detalle": "Se explica que aplanar la imagen destruye la estructura 2D y se presenta la estructura típica de una ConvNet: capas de convolución y pooling más capas fully connected.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1325,
+   "fin_s": 1449
+  },
+  {
+   "inicio": "24:09",
+   "tema": "Historia: de LeNet y AlexNet a los Transformers",
+   "detalle": "Se recorre la historia desde LeNet (1998) y AlexNet (2012), las tareas dominadas por CNNs y su reemplazo parcial por transformers desde 2020.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1449,
+   "fin_s": 1823
+  },
+  {
+   "inicio": "30:23",
+   "tema": "De fully connected a convolution layer",
+   "detalle": "Se reinterpreta la capa fully connected como template matching y se introducen filtros pequeños que se deslizan por la imagen y generan activation maps.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1823,
+   "fin_s": 2198
+  },
+  {
+   "inicio": "36:38",
+   "tema": "Preguntas: filtros, bias e hiperparámetros",
+   "detalle": "Se aclara cómo se aprenden los filtros por gradient descent, qué es un parámetro frente a un hiperparámetro y cómo se usa el bias.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2198,
+   "fin_s": 2479
+  },
+  {
+   "inicio": "41:19",
+   "tema": "Convolución en batch y stacking con no linealidades",
+   "detalle": "Se formula la capa de convolución con tensores 4D y se explica que apilar convoluciones sin activación equivale a una sola capa lineal.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2479,
+   "fin_s": 2726
+  },
+  {
+   "inicio": "45:26",
+   "tema": "Qué aprenden los filtros",
+   "detalle": "Se visualizan los filtros de la primera capa de AlexNet (colores y bordes) y los patrones más complejos de capas profundas, con la inicialización aleatoria que rompe la simetría.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2726,
+   "fin_s": 2973
+  },
+  {
+   "inicio": "49:33",
+   "tema": "Tamaño espacial: padding y stride",
+   "detalle": "Se deducen las fórmulas del tamaño de salida, cómo el padding mantiene el tamaño y cómo el stride reduce la resolución.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2973,
+   "fin_s": 3130
+  },
+  {
+   "inicio": "52:10",
+   "tema": "Receptive fields",
+   "detalle": "Se explica cómo el receptive field crece linealmente con capas apiladas y exponencialmente al usar strided convolutions.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3130,
+   "fin_s": 3346
+  },
+  {
+   "inicio": "55:46",
+   "tema": "Ejemplo: parámetros y FLOPs de una conv",
+   "detalle": "Se calculan tamaño de salida, parámetros (760) y operaciones multiply-add (~768.000) para una convolución concreta, y se mencionan variantes 1D y 3D.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3346,
+   "fin_s": 3564
+  },
+  {
+   "inicio": "59:24",
+   "tema": "Pooling layers",
+   "detalle": "Se presenta el pooling como downsampling barato, con max pooling y average pooling, y se responden dudas sobre padding, tamaños de imagen y no linealidad.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3564,
+   "fin_s": 3877
+  },
+  {
+   "inicio": "1:04:37",
+   "tema": "Translation equivariance y cierre",
+   "detalle": "Se muestra que convolution y pooling conmutan con la traslación, lo que incorpora el prior de que el contenido no depende de su posición absoluta, y se adelanta la próxima clase.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3877,
+   "fin_s": 4084
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,225 @@
+{
+ "resumen": "Primera parte de la lectura 6 del curso CS330 de Stanford sobre multi-task y meta-learning, dedicada a introducir el aprendizaje por refuerzo (RL) como problema de decisiones secuenciales. Cubre MDPs, policy gradients, Q-learning y cómo extender ambos al caso multitarea y goal-conditioned, con hindsight experience replay como técnica central.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Decisiones secuenciales vs. predicción aislada",
+  "Markov decision process (MDP)",
+  "Propiedad de Markov",
+  "Imitation learning y compounding errors",
+  "Policy gradient y likelihood ratio trick",
+  "REINFORCE",
+  "Baselines para reducir varianza",
+  "Q-function y ecuación de Bellman",
+  "Fitted Q-iteration y off-policy learning",
+  "Multi-task RL con task identifier",
+  "Goal-conditioned RL",
+  "Hindsight experience replay (HER)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística y agenda de la clase",
+   "detalle": "Se presenta el plan de las próximas semanas sobre RL multitarea y se recuerdan las fechas de homework 2, homework 3 y la propuesta de proyecto.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Por qué importan las decisiones secuenciales",
+   "detalle": "Se explica en qué casos un sistema necesita decisiones secuenciales, con ejemplos como robótica, conducción autónoma y diálogo, y se contrastan con el supervised learning en datos iid.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 69,
+   "fin_s": 384
+  },
+  {
+   "inicio": "06:24",
+   "tema": "Terminología: políticas, observaciones y estados",
+   "detalle": "Se definen la política parametrizada por theta, la acción, el estado y la observación, y la diferencia entre el caso totalmente observable y el parcialmente observable.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 384,
+   "fin_s": 510
+  },
+  {
+   "inicio": "08:30",
+   "tema": "Imitation learning y sus limitaciones",
+   "detalle": "Se presenta imitar expertos como aprendizaje supervisado y se discuten sus fallas en horizontes largos por errores acumulados y falta de razonamiento sobre resultados.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 510,
+   "fin_s": 609
+  },
+  {
+   "inicio": "10:09",
+   "tema": "Recompensa, MDP y propiedad de Markov",
+   "detalle": "Se define la función de recompensa, se arma el MDP con la dinámica y se explica que la dinámica depende solo del estado y la acción actuales.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 609,
+   "fin_s": 771
+  },
+  {
+   "inicio": "12:51",
+   "tema": "Objetivo de RL y definición de tarea como MDP",
+   "detalle": "Se plantea maximizar la recompensa esperada bajo la política, en horizonte finito e infinito, y se compara una tarea de RL con una de supervised learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 771,
+   "fin_s": 957
+  },
+  {
+   "inicio": "15:57",
+   "tema": "Ejemplos de distribuciones de tareas",
+   "detalle": "Se muestran ejemplos de tareas en recomendación personalizada, animación de personajes, vestir personas y robots distintos, variando recompensa, dinámica o espacios de estados y acciones.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 957,
+   "fin_s": 1147
+  },
+  {
+   "inicio": "19:07",
+   "tema": "Multitask RL con task identifier y goal-conditioned RL",
+   "detalle": "Se muestra cómo reducir el caso multitarea a un MDP único que incluye el identificador de tarea, con goal-conditioned RL como caso particular basado en distancia al objetivo.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1147,
+   "fin_s": 1402
+  },
+  {
+   "inicio": "23:22",
+   "tema": "Anatomía de los algoritmos de RL",
+   "detalle": "Se describe el flujo general de generar muestras, estimar el retorno y mejorar la política, y se ubican policy gradients, Q-learning y métodos model-based dentro de ese esquema.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1402,
+   "fin_s": 1565
+  },
+  {
+   "inicio": "26:05",
+   "tema": "Derivación del policy gradient",
+   "detalle": "Se deriva el gradiente del retorno esperado usando el likelihood ratio trick y se llega a una forma evaluable que solo depende de log-probabilidades de la política y de la recompensa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1565,
+   "fin_s": 1928
+  },
+  {
+   "inicio": "32:08",
+   "tema": "Algoritmo REINFORCE y comparación con imitation learning",
+   "detalle": "Se resume el algoritmo REINFORCE y se compara el gradiente con el de maximum likelihood, mostrando que la diferencia es el término de recompensa que refuerza acciones buenas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1928,
+   "fin_s": 2117
+  },
+  {
+   "inicio": "35:17",
+   "tema": "Intuición de trial and error y MAML con policy gradients",
+   "detalle": "Se explica intuitivamente el aumento de probabilidad de acciones buenas y se muestra un experimento de MAML con policy gradients donde un único paso de gradiente adapta la política a correr hacia adelante o hacia atrás.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2117,
+   "fin_s": 2214
+  },
+  {
+   "inicio": "36:54",
+   "tema": "Meta-RL black-box con memoria en laberintos",
+   "detalle": "Se presenta una política recurrente entrenada con policy gradient que, tras una trayectoria de exploración, resuelve laberintos nuevos, con preguntas sobre el número de trayectorias y la reinicialización del entorno.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2214,
+   "fin_s": 2600
+  },
+  {
+   "inicio": "43:20",
+   "tema": "Limitaciones de MAML con policy gradients y exploración",
+   "detalle": "Se discute por qué MAML es poco expresivo en RL cuando la recompensa es cero y cómo se pueden combinar curiosidad y estrategias de exploración con los algoritmos existentes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2600,
+   "fin_s": 2725
+  },
+  {
+   "inicio": "45:25",
+   "tema": "Baselines, varianza y on-policy vs. off-policy",
+   "detalle": "Se explica que policy gradients tienen alta varianza y que los baselines la reducen, y que el método requiere datos on-policy, lo que vuelve poco eficiente el uso de la muestra, aunque el importance weighting ayuda parcialmente.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2725,
+   "fin_s": 2915
+  },
+  {
+   "inicio": "48:35",
+   "tema": "Value-based RL: funciones V y Q",
+   "detalle": "Se definen las funciones de valor V y Q, su relación con la política, y cómo la Q-function permite mejorar la política tomando el argmax sobre las acciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2915,
+   "fin_s": 3068
+  },
+  {
+   "inicio": "51:08",
+   "tema": "Bellman, fitted Q-iteration y off-policy",
+   "detalle": "Se presenta la ecuación de Bellman para la política óptima y el algoritmo fitted Q-iteration, y se explica que al ser off-policy permite usar replay buffers, aunque no es un algoritmo basado en gradientes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3068,
+   "fin_s": 3361
+  },
+  {
+   "inicio": "56:01",
+   "tema": "Multitask Q-learning y compartición de datos",
+   "detalle": "Se propone condicionar la Q-function o la política al identificador de tarea y se discute qué cambia respecto del aprendizaje supervisado, como el control del agente sobre la distribución de datos.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3361,
+   "fin_s": 3487
+  },
+  {
+   "inicio": "58:07",
+   "tema": "Hindsight experience replay: intuición y formulación",
+   "detalle": "Con el ejemplo de un partido de hockey se explica cómo reetiquetar una trayectoria con otra tarea o con el estado realmente alcanzado como goal, y cómo se implementa en un replay buffer.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3487,
+   "fin_s": 3709
+  },
+  {
+   "inicio": "1:01:49",
+   "tema": "Relabeling multitarea y limitaciones",
+   "detalle": "Se generaliza el relabeling a múltiples tareas, se discute cómo elegir las tareas y se señalan requisitos como reward evaluable y dinámica consistente entre tareas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 3709,
+   "fin_s": 4090
+  },
+  {
+   "inicio": "1:08:10",
+   "tema": "Resultados empíricos de HER con DDPG",
+   "detalle": "Se muestran experimentos de manipulación robótica simulada donde el relabeling mejora mucho el desempeño de DDPG, principalmente por resolver el problema de exploración.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4090,
+   "fin_s": 4155
+  },
+  {
+   "inicio": "1:09:15",
+   "tema": "Recompensas con imágenes y datos aleatorios",
+   "detalle": "Se explica que con observaciones en imagen no hay buenas funciones de distancia y se propone una recompensa binaria, que es esparsa pero permite usar interacciones aleatorias como datos óptimos para el goal relabeled.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4155,
+   "fin_s": 4311
+  },
+  {
+   "inicio": "1:11:51",
+   "tema": "Imitación goal-conditioned con datos de juego humano",
+   "detalle": "Se presenta un trabajo que entrena una política condicionada por imagen objetivo con datos de juego humano en realidad virtual, logrando alcanzar distintos goals como presionar botones o deslizar una puerta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4311,
+   "fin_s": 4373
+  },
+  {
+   "inicio": "1:12:53",
+   "tema": "Representaciones de goal con planificación distribucional",
+   "detalle": "Se propone aprender una representación latente de goals entrenando un planificador dentro de una red para reproducir acciones observadas, y se muestra que esa métrica más suave mejora el RL en tareas visuales de robótica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4373,
+   "fin_s": 4534
+  },
+  {
+   "inicio": "1:15:34",
+   "tema": "Resumen y temas abiertos para próximas clases",
+   "detalle": "Se resume lo visto sobre multitarea en policy gradients y Q-learning, y se anticipan preguntas sobre tareas auxiliares, jerarquías, exploración aprendida y lo que aprende el meta-RL, junto con recursos de RL y recordatorios.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4534,
+   "fin_s": 4642
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

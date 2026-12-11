@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase de CS229 que introduce los modelos generativos con Gaussian Discriminant Analysis (GDA). Se repasa la Gaussiana en 1D y multidimensional, se derivan los estimadores de maximum likelihood en forma cerrada y se muestra que el decision boundary es lineal cuando la covarianza es compartida. Después se compara con logistic regression, se conecta con la IA generativa moderna y se cierra con Naive Bayes para un spam filter.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Regresión y clasificación",
+  "Fundamentos de ML",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "modelos generativos vs discriminativos",
+  "regla de Bayes",
+  "Gaussiana multivariada",
+  "matriz de covarianza",
+  "maximum likelihood",
+  "GDA",
+  "decision boundary lineal",
+  "QDA",
+  "logistic regression",
+  "Naive Bayes",
+  "Laplace smoothing",
+  "class prior"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase",
+   "detalle": "Se presenta GDA como primer modelo generativo, su relación con GPT y la agenda: Gaussianas, GDA, MLE, decision boundary, logistic regression y Naive Bayes.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 224
+  },
+  {
+   "inicio": "03:44",
+   "tema": "Generativo vs discriminativo: cats y elephants",
+   "detalle": "Se contrasta modelar P(y|x) con aprender la distribución de cada clase y su prior, y clasificar con la regla de Bayes usando el ejemplo de gatos y elefantes.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 224,
+   "fin_s": 584
+  },
+  {
+   "inicio": "09:44",
+   "tema": "Gaussiana 1D y multidimensional",
+   "detalle": "Se repasan media, varianza, la covarianza simétrica y positive definite, y las formas de los contornos (identidad, diagonal, rotada) con sus level sets.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 584,
+   "fin_s": 1294
+  },
+  {
+   "inicio": "21:34",
+   "tema": "Inversa de la covarianza e independencia",
+   "detalle": "Digresión sobre cómo los ceros en la inversa de la covarianza indican independencia condicional, base de los graphical models.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1294,
+   "fin_s": 1435
+  },
+  {
+   "inicio": "23:55",
+   "tema": "El modelo GDA y sus supuestos",
+   "detalle": "Se define el modelo con prior Bernoulli, dos medias distintas y covarianza compartida, y se discuten las críticas a esos supuestos y la diferencia de prior entre clases.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1435,
+   "fin_s": 1921
+  },
+  {
+   "inicio": "32:01",
+   "tema": "Parámetros a aprender y rol de la covarianza",
+   "detalle": "Se enumeran los parámetros (phi, mu0, mu1, sigma), se compara con logistic regression y se explica por qué se necesita la covarianza para tener una verosimilitud.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1921,
+   "fin_s": 2077
+  },
+  {
+   "inicio": "34:37",
+   "tema": "Maximum likelihood de GDA en forma cerrada",
+   "detalle": "Se escribe la log-likelihood conjunta y se obtienen estimadores cerrados: fracción de clases, promedios por clase y covarianza pooled, sin gradient descent.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2077,
+   "fin_s": 2517
+  },
+  {
+   "inicio": "41:57",
+   "tema": "Derivación de la media por MLE",
+   "detalle": "Se deriva la log-likelihood respecto de mu y se muestra por qué sigma invertible garantiza que la media sea el promedio.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2517,
+   "fin_s": 2706
+  },
+  {
+   "inicio": "45:06",
+   "tema": "Decision boundary lineal de GDA",
+   "detalle": "Al compartir sigma se cancelan los términos cuadráticos y la frontera de decisión resulta un hiperplano con offset dado por los log odds.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2706,
+   "fin_s": 3339
+  },
+  {
+   "inicio": "55:39",
+   "tema": "QDA: covarianzas distintas y fronteras cuadráticas",
+   "detalle": "Si cada clase tiene su propia covarianza, la frontera es cuadrática, y se comenta el comportamiento lejos de los datos.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3339,
+   "fin_s": 3491
+  },
+  {
+   "inicio": "58:11",
+   "tema": "GDA y logistic regression",
+   "detalle": "El posterior de GDA tiene forma sigmoidea, así que muchos supuestos generativos (exponential family) llevan a logistic regression, que asume menos pero no es equivalente a GDA.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3491,
+   "fin_s": 3864
+  },
+  {
+   "inicio": "1:04:24",
+   "tema": "Por qué importan los generative models hoy",
+   "detalle": "Se discuten el trade-off de supuestos y robustez, y el rol de los modelos generativos en diffusion, LLMs, GANs y el pre-training seguido de fine-tuning.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3864,
+   "fin_s": 4357
+  },
+  {
+   "inicio": "1:12:37",
+   "tema": "Naive Bayes para spam filter",
+   "detalle": "Con features binarias de palabras, el supuesto de independencia condicional reduce los parámetros de 2^d a 2d+1 y permite estimadores por conteo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4357,
+   "fin_s": 4799
+  },
+  {
+   "inicio": "1:19:59",
+   "tema": "Laplace smoothing y resumen",
+   "detalle": "Se usa Laplace smoothing para evitar probabilidades cero y se resume la clase, con un adelanto de train/test sets y regularization.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4799,
+   "fin_s": 4898
+  }
+ ],
+ "modelo": "sonnet"
+}

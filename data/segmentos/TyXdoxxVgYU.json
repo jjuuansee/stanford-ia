@@ -1,0 +1,169 @@
+{
+ "resumen": "Rob Riachi, investigador de DeepMind, cuenta cómo pasó de software engineer sin formación en ML a trabajar en modelos de imagen como Nano Banana. Repasa el proceso de un frontier model, desde elegir un eval y preparar datos hasta el post-training, el deployment y el feedback de usuarios, y da consejos para un proyecto final de una sola persona.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "LLMs: preentrenamiento y escalado",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Native image generation",
+  "Pre-training vs post-training",
+  "Supervised fine-tuning",
+  "Evals y hill climbing",
+  "Atribución de fallas a datos",
+  "Feedback loop con usuarios",
+  "CUDA y optimización de GPU",
+  "Distillation",
+  "Isoflop y escalado tipo Chinchilla",
+  "Reinforcement learning en post-training",
+  "Inferencia en tiempo real para multimodal",
+  "Modelos any-to-any"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del invitado y contexto del curso",
+   "detalle": "Se presenta a Rob Riachi, su trabajo en DeepMind y el objetivo de la clase sobre cómo se construyen los modelos de frontera.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Trayectoria de software engineer a investigador de ML",
+   "detalle": "Rob cuenta cómo aprendió CUDA por su cuenta, construyó un ray tracer y un modelo de super resolución, y luego contribuyó a proyectos open source como nanoGPT y Whisper.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 104,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "Trabajo en DeepMind y el salto de text-to-image a edición",
+   "detalle": "Explica su rol aplicado en la familia Imagen, el trabajo con distillation y post-training, y la idea de usar LLMs para generalizar en edición de imágenes.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 323,
+   "fin_s": 571
+  },
+  {
+   "inicio": "09:31",
+   "tema": "Lanzamiento de Gemini native image y comparación con OpenAI",
+   "detalle": "Cuenta el primer modelo de imagen nativo en Gemini, los trade-offs de calidad frente a capacidades, y cómo Nano Banana y Nano Banana Pro mejoraron la calidad absoluta.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 571,
+   "fin_s": 694
+  },
+  {
+   "inicio": "11:34",
+   "tema": "Pre-training en Gemini y cómo se entrena un frontier model",
+   "detalle": "Relata su trabajo en pre-training multimodal y en Gemini 2.5 y 3, y cómo esos cambios fueron saltos grandes para el equipo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 694,
+   "fin_s": 756
+  },
+  {
+   "inicio": "12:36",
+   "tema": "Proyecto final como laboratorio de una persona",
+   "detalle": "Se plantea cómo arrancar un proyecto final: partir de una capacidad valiosa, elegir un eval de nicho y tomar el enfoque de hacer lo que hoy no existe, en vez de seguir un user journey clásico.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 756,
+   "fin_s": 1035
+  },
+  {
+   "inicio": "17:15",
+   "tema": "Datos para pre-training y post-training",
+   "detalle": "Distingue datos de alto volumen para pre-training de datos de alta calidad para post-training, y recomienda revisar a mano lo que entra al modelo en cada etapa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1035,
+   "fin_s": 1223
+  },
+  {
+   "inicio": "20:23",
+   "tema": "Probar el modelo y atribuir fallas a datos",
+   "detalle": "Explica que el estado del arte hoy se mide por la percepción de usuarios, y propone diagnosticar fallas revisando evals, checkpoints intermedios y la cobertura de los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1223,
+   "fin_s": 1437
+  },
+  {
+   "inicio": "23:57",
+   "tema": "Comunidad del curso y Discord como sandbox para testear",
+   "detalle": "El curso invita a usar el Discord de alumni y la comunidad de Stanford para probar modelos y conseguir usuarios tempranos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1437,
+   "fin_s": 1529
+  },
+  {
+   "inicio": "25:29",
+   "tema": "Deployment y feedback loop con usuarios reales",
+   "detalle": "Describe el deployment como un loop tipo RL donde los usuarios son el entorno, y propone armar un eval de fallas reales para medir qué le importa a la gente.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1529,
+   "fin_s": 1717
+  },
+  {
+   "inicio": "28:37",
+   "tema": "Competir con labs grandes apostando al usuario",
+   "detalle": "Argumenta que una persona puede ganar en el vínculo cercano con usuarios y power users, y que la mejor preparación es volverse AI native y aprender construyendo.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1717,
+   "fin_s": 1935
+  },
+  {
+   "inicio": "32:15",
+   "tema": "Pixel space vs representaciones abstractas",
+   "detalle": "Se discute si conviene modelar el mundo en píxeles o en representaciones de alto nivel, y cómo depende del cómputo disponible y de la tarea.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1935,
+   "fin_s": 2120
+  },
+  {
+   "inicio": "35:20",
+   "tema": "Expertos de otras disciplinas y consecuencias de segundo orden",
+   "detalle": "Se habla del rol de filósofos y especialistas de otros campos, y de cómo el equipo consulta a expertos en seguridad e impacto económico durante el entrenamiento.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2120,
+   "fin_s": 2432
+  },
+  {
+   "inicio": "40:32",
+   "tema": "Reinforcement learning en el pipeline de frontier",
+   "detalle": "Explica por qué RL es hoy uno de los componentes más importantes del post-training, junto con sus riesgos como el reward hacking y la calidad de los entornos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2432,
+   "fin_s": 2525
+  },
+  {
+   "inicio": "42:05",
+   "tema": "Generación multimodal en tiempo real",
+   "detalle": "Describe por qué generar video o mundos en tiempo real es mucho más difícil que servir texto, por el volumen de tokens y la latencia que el usuario percibe.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2525,
+   "fin_s": 2711
+  },
+  {
+   "inicio": "45:11",
+   "tema": "Modelos any-to-any aplicados a ciencia y visión a futuro",
+   "detalle": "Conecta la arquitectura omni con aplicaciones en biología, química y AlphaFold, y responde qué haría con tiempo libre pensando en energía y abundancia.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2711,
+   "fin_s": 2833
+  },
+  {
+   "inicio": "47:13",
+   "tema": "Arquitecturas que escalan: isoflop y Chinchilla",
+   "detalle": "Explica que conviene elegir arquitecturas que escalen bien según el presupuesto de cómputo y la restricción (flops o serving), más que las que solo funcionan en escala chica.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2833,
+   "fin_s": 3051
+  },
+  {
+   "inicio": "50:51",
+   "tema": "El rol del investigador en la era de super inteligencia",
+   "detalle": "Rob opina que el investigador va a dirigir y guiar modelos muy capaces, y que lo importante es tener pasión y saber qué problema vale la pena resolver.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3051,
+   "fin_s": 3175
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

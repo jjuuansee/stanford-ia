@@ -1,0 +1,98 @@
+{
+ "resumen": "La clase presenta el 'momento actual' de los LLMs, con foco en que el comportamiento de los modelos depende cada vez más del instruct fine-tuning y no solo del preentrenamiento no supervisado. Recorre el método self-instruct y su aplicación en Alpaca, y cierra con las implicancias para el in-context learning y la posibilidad de modelos más chicos y eficientes.",
+ "temas": [
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación",
+  "Prompting, razonamiento y agentes",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Self-supervision",
+  "Instruct fine-tuning",
+  "Self-instruct",
+  "Alpaca",
+  "LLaMA",
+  "C4 (Colossal Clean Crawled Corpus)",
+  "Auditoría de datasets",
+  "Task pool",
+  "In-context learning",
+  "Generación de datos sintéticos",
+  "Escalado de parámetros",
+  "Democratización de modelos grandes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de la serie y del momento actual",
+   "detalle": "Se introduce la tercera parte de la serie sobre in-context learning y se aclara que el campo va a cambiar rápido, pero que las lecciones van a seguir siendo útiles.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Datos de preentrenamiento y auditoría de C4",
+   "detalle": "Se explica que los datos de self-supervision son clave para entender a los modelos, y se presenta el corpus C4 del proyecto T5 junto con su auditoría de Dodge et al. (2021).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 37,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Era del instruct fine-tuning y supervisión humana",
+   "detalle": "Se explica que se pasó del preentrenamiento no supervisado puro al instruct fine-tuning, donde los labs pagan a personas para escribir ejemplos de comportamiento deseado.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 100,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Uso de modelos propios y el dataset SHP",
+   "detalle": "Se infiere que los labs usan sus propios modelos para generar y evaluar ejemplos, y se recomienda el Stanford Human Preferences Dataset para experimentar con instruct data.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 163,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Idea general de self-instruct",
+   "detalle": "Se presenta self-instruct como un método de bootstrap donde un modelo genera instrucciones y ejemplos a partir de 175 tareas escritas por humanos, con filtrado de calidad y diversidad.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 198,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Prompts de self-instruct paso a paso",
+   "detalle": "Se recorren los dos prompts clave: la generación de instrucciones con 8 demostraciones y la identificación de tareas de clasificación, que decide qué prompt de generación de salida usar.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 261,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Alpaca: LLaMA con datos de self-instruct",
+   "detalle": "Se explica cómo Alpaca usó LLaMA de 7B, las 175 tareas semilla y text-davinci-003 para generar 52.000 ejemplos y lograr un modelo chico muy capaz.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 355,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Implicancias para el diseño de prompts",
+   "detalle": "Se plantea que conviene alinear los prompts con los datos de instruct fine-tuning que vieron los modelos, algo difícil de saber en los modelos más grandes donde esos datos no son visibles.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 416,
+   "fin_s": 448
+  },
+  {
+   "inicio": "07:28",
+   "tema": "Modelos más chicos y acceso democrático",
+   "detalle": "Se contrasta la tendencia a modelos cada vez más grandes (PaLM de 540B) con la expectativa de que el instruct fine-tuning permita modelos más chicos y performantes, lo que facilitaría el acceso a los LLMs.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 448,
+   "fin_s": 510
+  }
+ ],
+ "modelo": "haiku"
+}

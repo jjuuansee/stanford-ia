@@ -1,0 +1,103 @@
+{
+ "resumen": "Dorsa Sadigh introduce los search problems como modelos de estado que requieren pensar en las consecuencias futuras de cada acción, a partir del problema del granjero. Luego formaliza el problema del tranvía y repasa los algoritmos backtracking search, DFS, BFS y DFS iterative deepening, que son de tiempo exponencial. Cierra con dynamic programming, la noción de state y uniform cost search, que se parece a Dijkstra.",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "search problem",
+  "state (resumen mínimo del pasado)",
+  "start state, actions, successor, cost, isEnd",
+  "backtracking search",
+  "DFS y BFS",
+  "DFS iterative deepening",
+  "complejidad O(b^d) y O(d)",
+  "dynamic programming y memoización",
+  "future cost",
+  "grafos acíclicos",
+  "uniform cost search",
+  "explored y frontier"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Anuncios y el problema del granjero",
+   "detalle": "Se dan anuncios del curso (homework 3 y notas del homework 1) y se plantea el problema del granjero con cabbage, goat y wolf como motivación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 186
+  },
+  {
+   "inicio": "03:06",
+   "tema": "Qué es un search problem y en qué se diferencia de reflex",
+   "detalle": "Se dan ejemplos de search problems (ruteo, motion planning, Rubik, traducción automática) y se explica que la salida es una secuencia de acciones que afecta el futuro.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 186,
+   "fin_s": 628
+  },
+  {
+   "inicio": "10:28",
+   "tema": "Árbol de búsqueda del granjero y formalización",
+   "detalle": "Se presenta el plan de la clase, se construye el árbol de búsqueda del granjero con sus acciones y costos, y se formaliza el problema con start state, actions, cost, successor e isEnd.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 628,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "Modelado del problema del tranvía en código",
+   "detalle": "Se define el problema de caminar (+1) o tomar el tranvía (×2) entre bloques 1 y N, y se implementan IsEnd, successor y cost.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1042,
+   "fin_s": 1395
+  },
+  {
+   "inicio": "23:15",
+   "tema": "Backtracking search: implementación y complejidad",
+   "detalle": "Se implementa backtracking recorriendo todo el árbol, se analiza su tiempo O(b^d) y espacio O(d), y se prueba con el problema del tranvía.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1395,
+   "fin_s": 2162
+  },
+  {
+   "inicio": "36:02",
+   "tema": "DFS y BFS: cuándo mejoran y su costo",
+   "detalle": "DFS corta al primer hallazgo si los costos son 0 y BFS procesa nivel por nivel si el costo es constante, y se comparan tiempo y espacio de ambos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2162,
+   "fin_s": 2603
+  },
+  {
+   "inicio": "43:23",
+   "tema": "Preguntas sobre BFS y DFS iterative deepening",
+   "detalle": "Se responden dudas sobre la complejidad de BFS y se explica DFS iterative deepening, que combina el espacio de DFS con el orden por niveles de BFS.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2603,
+   "fin_s": 3071
+  },
+  {
+   "inicio": "51:11",
+   "tema": "Dynamic programming: future cost e implementación con cache",
+   "detalle": "Se deriva la recurrencia future cost(s) = min de cost + future cost(s') sobre las acciones, y se implementa con memoización, con tiempo polinomial en la cantidad de estados.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3071,
+   "fin_s": 3644
+  },
+  {
+   "inicio": "60:44",
+   "tema": "Grafos acíclicos y la elección del state",
+   "detalle": "Se explica que DP necesita un orden de cómputo y por eso requiere grafos acíclicos, y que state debe ser un resumen mínimo suficiente del pasado, con ejemplos de restricciones sobre ciudades impares.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3644,
+   "fin_s": 4343
+  },
+  {
+   "inicio": "72:23",
+   "tema": "Uniform cost search: explored, frontier y ejemplo",
+   "detalle": "Se introduce uniform cost search, similar a Dijkstra, que expande estados por costo pasado creciente usando los conjuntos explored y frontier, y se recorre un ejemplo de A a D.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 4343,
+   "fin_s": 4825
+  }
+ ],
+ "modelo": "haiku"
+}

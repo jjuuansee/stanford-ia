@@ -1,0 +1,127 @@
+{
+ "resumen": "La clase introduce las redes bayesianas como una forma de representar la distribución conjunta de variables aleatorias mediante un grafo dirigido acíclico y distribuciones condicionales locales. A partir de repasos de probabilidad marginal y condicional, se resuelven ejemplos de alarma con terremoto y robo y de diagnóstico médico. El fenómeno central es el explaining away, que se define formalmente junto con la inferencia probabilística.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "Distribución conjunta",
+  "Distribución marginal",
+  "Distribución condicional",
+  "Red bayesiana",
+  "Distribución condicional local",
+  "Grafo dirigido acíclico",
+  "Explaining away",
+  "Estructura en V",
+  "Inferencia probabilística",
+  "Variables de consulta, evidencia y marginalizadas",
+  "Independencia condicional"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de distribución conjunta y marginal",
+   "detalle": "Se define la distribución conjunta de S y R como una tabla de probabilidades y se calcula la marginal sumando filas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Distribución condicional por selección y normalización",
+   "detalle": "Se condiciona en R=1 descartando filas incompatibles y normalizando, y se relaciona la constante de normalización con la marginal.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 198,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Consultas combinadas con evidencia y marginalización",
+   "detalle": "Se extiende el ejemplo a sunshine, rain, traffic y autumn, y se separan variables de consulta, de condicionamiento y marginalizadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 260,
+   "fin_s": 362
+  },
+  {
+   "inicio": "06:02",
+   "tema": "Planteo del problema de la alarma",
+   "detalle": "Se presenta el puzzle de terremoto, robo y alarma, y se pregunta si saber del terremoto cambia la probabilidad de robo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 362,
+   "fin_s": 488
+  },
+  {
+   "inicio": "08:08",
+   "tema": "Construcción de la red bayesiana en cuatro pasos",
+   "detalle": "Se definen variables B, E y A, las flechas dirigidas de causalidad cualitativa y las distribuciones condicionales locales para cada variable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 488,
+   "fin_s": 682
+  },
+  {
+   "inicio": "11:22",
+   "tema": "Distribución conjunta como producto de CPDs locales",
+   "detalle": "Se explica que la conjunta es el producto de las distribuciones locales, con la notación p minúscula frente a P mayúscula.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 682,
+   "fin_s": 747
+  },
+  {
+   "inicio": "12:27",
+   "tema": "Cálculo de consultas en la red de la alarma",
+   "detalle": "Se calculan la marginal de B y la probabilidad de robo dado que sonó la alarma, obteniendo 1/(2-epsilon), y luego condicionando también en terremoto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 747,
+   "fin_s": 934
+  },
+  {
+   "inicio": "15:34",
+   "tema": "Demo interactiva del ejemplo de la alarma",
+   "detalle": "Se usa una herramienta de factor graphs para verificar los valores 0,05, 0,51 y nuevamente 0,05, y se aclara que decrease no implica causalidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 934,
+   "fin_s": 1090
+  },
+  {
+   "inicio": "18:10",
+   "tema": "Explaining away y la estructura en V",
+   "detalle": "Se define explaining away como la reducción de la probabilidad de una causa al condicionar en el efecto y en la otra causa, incluso siendo independientes.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1090,
+   "fin_s": 1186
+  },
+  {
+   "inicio": "19:46",
+   "tema": "Modelado del diagnóstico médico: cold y allergies",
+   "detalle": "Se definen las variables C, A, H e I y las flechas a partir de conocimiento previo sobre tos, resfrío, alergias y picazón de ojos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1186,
+   "fin_s": 1311
+  },
+  {
+   "inicio": "21:51",
+   "tema": "Consultas en diagnóstico y explaining away disfrazado",
+   "detalle": "Se calcula la probabilidad de cold con tos y con picazón de ojos, y se explica cómo la picazón refuerza alergias y reduce la necesidad del resfrío.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1311,
+   "fin_s": 1467
+  },
+  {
+   "inicio": "24:27",
+   "tema": "Definición formal de red bayesiana e inferencia",
+   "detalle": "Se formalizan la red como DAG con CPDs locales, la conjunta como producto y la inferencia probabilística P(Q | E=e), que es computacionalmente intratable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1467,
+   "fin_s": 1658
+  },
+  {
+   "inicio": "27:38",
+   "tema": "Resumen del módulo y cierre",
+   "detalle": "Se repasan los componentes de la red bayesiana, la inferencia y los patrones de razonamiento como explaining away, basados en leyes de probabilidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1658,
+   "fin_s": 1720
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

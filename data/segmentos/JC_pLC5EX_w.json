@@ -1,0 +1,148 @@
+{
+ "resumen": "Clase de Stanford CS329Z sobre design patterns para workflows y agentes de IA. Se repasa la diferencia entre workflows y agentes, los cinco patrones de workflow de Anthropic (con ejemplos como STORM y Archon), los patrones de razonamiento y acción (ReAct, Reflexion, CodeAct, planning-then-executing), las estrategias de context management y, como caso de estudio, el harness minimalista Pi.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "Sistemas, GPUs y eficiencia",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Workflows vs agentes",
+  "Prompt chaining",
+  "Routing",
+  "Parallelization",
+  "Orchestrator-workers",
+  "Evaluator-optimizer",
+  "STORM",
+  "ReAct",
+  "Reflexion",
+  "CodeAct",
+  "ReWOO / LLM Compiler",
+  "Context engineering",
+  "Observation masking",
+  "Progressive disclosure",
+  "Pi harness"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: design patterns y objetivos",
+   "detalle": "Se presentan los design patterns como guía half-baked que hay que adaptar, y se plantean los objetivos y el temario de la clase.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Repaso: workflows versus agentes",
+   "detalle": "Se recuerda que en un workflow el control flow está en el código y en un agente lo decide el LLM, con el trade-off entre predictibilidad y agency.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 198,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Taxonomía de workflows de Anthropic",
+   "detalle": "Se explican prompt chaining, routing, parallelization (sectioning y voting), orchestrator-workers y evaluator-optimizer.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 414,
+   "fin_s": 890
+  },
+  {
+   "inicio": "14:50",
+   "tema": "Composición de patrones: el sistema STORM",
+   "detalle": "Se analiza cómo STORM genera artículos tipo Wikipedia combinando perspectivas, conversaciones, outline y paralelización, con preguntas y resultados.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 890,
+   "fin_s": 1492
+  },
+  {
+   "inicio": "24:52",
+   "tema": "Archon: búsqueda de arquitecturas de inferencia",
+   "detalle": "Se muestra cómo Archon busca automáticamente workflows combinando generators, fusers, critics, rankers y verifiers bajo un presupuesto de tokens.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1492,
+   "fin_s": 1997
+  },
+  {
+   "inicio": "33:17",
+   "tema": "Recap de workflows y paso a agentes",
+   "detalle": "Se resumen los cinco patrones y se introduce el diseño de cómo el LLM razona e interactúa con el entorno.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1997,
+   "fin_s": 2029
+  },
+  {
+   "inicio": "33:49",
+   "tema": "ReAct: razonar antes de actuar",
+   "detalle": "Se explica ReAct como chain of thought para agentes, el efecto del fine-tuning y la importancia de incluir thoughts antes de las acciones.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2029,
+   "fin_s": 2250
+  },
+  {
+   "inicio": "37:30",
+   "tema": "Reflexion y límites de la autocorrección",
+   "detalle": "Se presenta Reflexion con memoria episódica y reflexiones, y se contrasta con el paper que muestra que los LLMs no se autocorrigen bien, más CRITIC con tools.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2250,
+   "fin_s": 2722
+  },
+  {
+   "inicio": "45:22",
+   "tema": "CodeAct: código como forma de acción",
+   "detalle": "Se compara llamar tools con JSON o texto contra escribir código que las invoque, con mayor éxito y menos turnos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2722,
+   "fin_s": 2970
+  },
+  {
+   "inicio": "49:30",
+   "tema": "Planning then executing: ReWOO y LLM Compiler",
+   "detalle": "Se muestran planes generados por adelantado como grafos de tools ejecutables, con menos tokens y menor latencia, y su recap.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2970,
+   "fin_s": 3314
+  },
+  {
+   "inicio": "55:14",
+   "tema": "Context engineering y principios",
+   "detalle": "Se contrasta prompt engineering con context engineering y se plantean los principios de mantener el contexto enfocado y preservar continuidad y KV cache.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3314,
+   "fin_s": 3533
+  },
+  {
+   "inicio": "58:53",
+   "tema": "Persistent event log y memory offloading",
+   "detalle": "Se explica el event stream de OpenHands para reconstruir el contexto en cada llamada y el offloading a memoria al estilo MemGPT.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3533,
+   "fin_s": 3787
+  },
+  {
+   "inicio": "1:03:07",
+   "tema": "Compaction y observation masking",
+   "detalle": "Se comparan resumir el contexto con compaction contra truncar observaciones, que rinde parecido y es más simple y barato.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3787,
+   "fin_s": 4041
+  },
+  {
+   "inicio": "1:07:21",
+   "tema": "Context isolation: sub-agents y skills",
+   "detalle": "Se explican los sub-agents con contextos aislados, el progressive disclosure con skill files, la diferencia con tools y la taxonomía de LangChain.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4041,
+   "fin_s": 4324
+  },
+  {
+   "inicio": "1:12:04",
+   "tema": "Caso de estudio: el harness Pi",
+   "detalle": "Se analizan las decisiones de diseño de Pi: tools mínimas, loop ReAct, árbol de contexto, compaction, sin safeguards, y cierre con preguntas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4324,
+   "fin_s": 4611
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,96 @@
+{
+ "resumen": "La clase introduce la primera unidad del curso sobre representaciones distribuidas de palabras (vectores o embeddings) a partir de matrices de co-ocurrencia. Presenta un experimento mental de clasificación de sentimiento para mostrar que los patrones de co-ocurrencia contienen información sobre significado. Luego repasa las hipótesis distribucionales, las muchas decisiones de diseño que implica construir estos espacios y cómo GloVe y word2vec simplifican parte de ese proceso.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Embeddings de palabras",
+  "Matriz de co-ocurrencia palabra por palabra",
+  "Hipótesis distribucional",
+  "Espacios vectoriales de palabras",
+  "Reponderación de la matriz (PPMI, etc.)",
+  "Reducción de dimensionalidad",
+  "Medidas de similitud (coseno, Euclidiana, Jaccard)",
+  "GloVe",
+  "word2vec",
+  "Embeddings contextuales",
+  "Clasificación de sentimiento con lexicón",
+  "Baselines basados en conteos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y alcance de la primera unidad",
+   "detalle": "Se presenta la unidad sobre representaciones vectoriales de palabras y se anticipa el alcance de la clase y las hipótesis que guiarán el trimestre.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Matriz de co-ocurrencia palabra por palabra",
+   "detalle": "Se muestra la matriz de co-ocurrencias como punto de partida y se explica que en esos patrones puede haber información latente sobre significado.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 34,
+   "fin_s": 65
+  },
+  {
+   "inicio": "01:05",
+   "tema": "Experimento mental con lexicón de sentimiento",
+   "detalle": "Se compara un escenario sin información útil con otro donde las co-ocurrencias con excellent y terrible permiten clasificar palabras nuevas con una regla simple.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 65,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Objetivos de alto nivel de la unidad",
+   "detalle": "Se plantea que los vectores deben codificar significados de unidades lingüísticas, concepto base para los modelos de deep learning posteriores.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 158,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Hipótesis distribucionales: Firth, Harris y Wittgenstein",
+   "detalle": "Se citan a Firth, Harris y Wittgenstein para justificar que el uso y la distribución de las palabras revelan su significado, y se incluye la formulación de Turney y Pantel sobre vectores similares.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 223,
+   "fin_s": 315
+  },
+  {
+   "inicio": "05:15",
+   "tema": "Decisiones de diseño de la matriz y del contexto",
+   "detalle": "Se analizan las elecciones de diseño como el tipo de matriz (palabra por documento, por ventana, adjetivo por sustantivo), la tokenización y la definición de co-ocurrencia.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 315,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Reponderación, reducción y medidas de similitud",
+   "detalle": "Se explica que hay que reponderar la matriz, aplicar reducción de dimensionalidad y elegir una métrica de comparación como coseno o Euclidiana, porque cada decisión cambia qué se considera similar.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 377,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "GloVe, word2vec y embeddings contextuales",
+   "detalle": "Se describe cómo GloVe y word2vec empaquetan el diseño, la reponderación y la reducción, y cómo los modelos contextuales unifican aún más esas decisiones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 439,
+   "fin_s": 503
+  },
+  {
+   "inicio": "08:23",
+   "tema": "Baselines simples y la necesidad de experimentar",
+   "detalle": "Se señala que los baselines construidos con conteos son competitivos con modelos avanzados y que la combinación adecuada debe descubrirse empíricamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 503,
+   "fin_s": 515
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

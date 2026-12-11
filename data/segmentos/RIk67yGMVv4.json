@@ -1,0 +1,102 @@
+{
+ "resumen": "La clase introduce las reglas de inferencia en lógica proposicional como manipulaciones puramente sintácticas sobre una base de conocimiento, y explica la relación entre derivación y entailment mediante las propiedades de soundness y completeness. Usa modus ponens como ejemplo: muestra que es sound pero no complete, y anticipa dos caminos para corregirlo (Horn clauses y resolution).",
+ "temas": [
+  "Búsqueda, planificación y lógica"
+ ],
+ "conceptos": [
+  "Base de conocimiento (KB)",
+  "Entailment (KB ⊨ f)",
+  "Modelos de una fórmula",
+  "Reglas de inferencia",
+  "Modus ponens",
+  "Derivación (KB ⊢ f)",
+  "Soundness",
+  "Completeness",
+  "Algoritmo de inferencia",
+  "Horn clauses",
+  "Resolution"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "De la sintaxis a la semántica: fórmulas, modelos y KB",
+   "detalle": "Se presenta el diagrama de fórmulas en la tierra de la sintaxis y sus conjuntos de modelos en la tierra de la semántica, y la idea de que una KB restringe los modelos posibles.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 5,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Idea de inferir nuevas fórmulas desde una KB",
+   "detalle": "Con el ejemplo de 'está lloviendo' y 'si llueve, está mojado', se define qué es una regla de inferencia y el objetivo de obtener una g cuyos modelos incluyan los de la KB.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 229,
+   "fin_s": 293
+  },
+  {
+   "inicio": "04:53",
+   "tema": "Modus ponens como regla sintáctica",
+   "detalle": "Se define modus ponens (de p y p implica q se concluye q) y se explica que las reglas operan sobre la sintaxis sin considerar el significado.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 293,
+   "fin_s": 418
+  },
+  {
+   "inicio": "06:58",
+   "tema": "Algoritmo de inferencia y noción de derivación",
+   "detalle": "Se describe el bucle del algoritmo de inferencia que agrega fórmulas hasta converger y se define que una KB deriva f si f termina agregada a la KB.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 418,
+   "fin_s": 542
+  },
+  {
+   "inicio": "09:02",
+   "tema": "Ejemplo de derivación en cadena con modus ponens",
+   "detalle": "Usando una demo del sistema, se muestra cómo a partir de lluvia, lluvia implica mojado y mojado implica resbaloso se derivan mojado y resbaloso, pero no 'lluvia implica resbaloso'.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 542,
+   "fin_s": 729
+  },
+  {
+   "inicio": "12:09",
+   "tema": "Relación entre entailment y derivación",
+   "detalle": "Se plantea la pregunta de si derivación y entailment son lo mismo o dependen de la regla usada, y se contrastan la visión semántica (verdad) con la sintáctica (manipulación de símbolos).",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 729,
+   "fin_s": 820
+  },
+  {
+   "inicio": "13:40",
+   "tema": "Soundness y completeness con la metáfora del vaso",
+   "detalle": "El vaso contiene las fórmulas verdaderas: soundness significa que todo lo derivado está dentro del vaso y completeness que todo lo que está dentro se deriva, así que ambas juntas dan 'toda la verdad y nada más'.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 820,
+   "fin_s": 1043
+  },
+  {
+   "inicio": "17:23",
+   "tema": "Chequeo de soundness con modelos",
+   "detalle": "Se verifica que modus ponens es sound comparando la intersección de modelos de rain y rain implies wet con los modelos de wet, y se muestra que una regla inventada (de wet y rain implies wet inferir rain) no es sound.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1043,
+   "fin_s": 1199
+  },
+  {
+   "inicio": "19:59",
+   "tema": "Modus ponens es sound pero no complete",
+   "detalle": "Con el ejemplo de 'lluvia o nieve implica mojado', se muestra que wet está entailed pero modus ponens no puede derivarla porque no maneja disyunciones, lo que evidencia su incompletitud.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1199,
+   "fin_s": 1386
+  },
+  {
+   "inicio": "23:06",
+   "tema": "Dos caminos para lograr completeness",
+   "detalle": "Se proponen restringir la lógica proposicional a Horn clauses, donde modus ponens es sound y complete, o usar una regla más poderosa como resolution, que también es sound y complete; se anuncian los próximos módulos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1386,
+   "fin_s": 1460
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

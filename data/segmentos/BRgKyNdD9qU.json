@@ -1,0 +1,154 @@
+{
+ "resumen": "La clase repasa el aprendizaje como problema de minimización de la training loss y cómo el diseño de features determina qué predictores son posibles, incluso con modelos lineales. Después introduce las redes neuronales como forma de aprender features automáticamente, explica backpropagation con grafos de computación y cierra con nearest neighbors como modelo no paramétrico.",
+ "temas": [
+  "Fundamentos de ML",
+  "Redes neuronales y backpropagation",
+  "Regresión y clasificación",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "training loss",
+  "residual y margin",
+  "stochastic gradient descent",
+  "feature templates",
+  "hypothesis class",
+  "expresividad de un modelo lineal",
+  "sigmoide y gradiente cero",
+  "red neuronal con capa oculta",
+  "grafo de computación",
+  "regla de la cadena",
+  "backpropagation",
+  "nearest neighbors"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Anuncios sobre tareas y sección del jueves",
+   "detalle": "Se avisa el vencimiento de la tarea 1, se presenta la tarea 2 de sentiment y se anuncia una sección sobre backpropagation, nearest neighbors y scikit-learn.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Repaso: aprendizaje como optimización de la pérdida",
+   "detalle": "Se recuerda que aprender es elegir un predictor minimizando la training loss, que es el promedio de las pérdidas individuales sobre el conjunto de entrenamiento.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 96,
+   "fin_s": 193
+  },
+  {
+   "inicio": "03:13",
+   "tema": "Pérdidas para regresión y clasificación binaria",
+   "detalle": "Se explican el residual en regresión (pérdida cuadrática o absoluta) y el margin en clasificación (pérdida hinge o logística), junto con la discusión de cuándo usar cada una.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 193,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Ejemplo de regresión lineal con tres puntos",
+   "detalle": "Se visualiza la training loss de un caso de tres ejemplos en dos dimensiones y cómo cada punto impone una preferencia sobre los pesos w1 y w2.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 411,
+   "fin_s": 862
+  },
+  {
+   "inicio": "14:22",
+   "tema": "Gradient descent frente a stochastic gradient descent",
+   "detalle": "Se compara el descenso por gradiente completo con SGD, que da un paso por ejemplo y escala mejor a datasets grandes o datos en línea.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 862,
+   "fin_s": 986
+  },
+  {
+   "inicio": "16:26",
+   "tema": "¿Clasificadores lineales pueden dar fronteras circulares?",
+   "detalle": "Se plantea la pregunta de si un clasificador lineal puede separar regiones circulares usando features no lineales, y se anticipa que la respuesta depende de qué se entiende por lineal.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 986,
+   "fin_s": 1081
+  },
+  {
+   "inicio": "18:01",
+   "tema": "Feature templates y representación sparse",
+   "detalle": "Se define el feature template como un grupo de features calculadas de la misma forma y se muestra cómo representar vectores dispersos con diccionarios en lugar de arreglos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 1081,
+   "fin_s": 1500
+  },
+  {
+   "inicio": "25:00",
+   "tema": "Hypothesis class y expresividad de los features",
+   "detalle": "Se define la hypothesis class como el conjunto de predictores alcanzables con un feature map y se compara la expresividad de features lineales frente a cuadráticos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1500,
+   "fin_s": 2111
+  },
+  {
+   "inicio": "35:11",
+   "tema": "Linealidad en w frente a no linealidad en x",
+   "detalle": "Se aclara que el score es lineal en los pesos, lo que hace convexa la pérdida, aunque el predictor sea no lineal en la entrada, y se muestra cómo elevar la dimensión vuelve lineal un problema circular.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 2111,
+   "fin_s": 2374
+  },
+  {
+   "inicio": "39:34",
+   "tema": "Ejercicio de diseño de features para respuestas en chat",
+   "detalle": "Se diseñan features para predecir si un mensaje responde a otro, discutiendo el tiempo transcurrido, su discretización, palabras compartidas y el riesgo de sparsity.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2374,
+   "fin_s": 3041
+  },
+  {
+   "inicio": "50:41",
+   "tema": "Motivación de redes: descomponer el problema en subproblemas",
+   "detalle": "Se usa el ejemplo de dos autos que pueden colisionar para mostrar cómo un problema complejo se separa en subproblemas lineales combinados por una no linealidad.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3041,
+   "fin_s": 3457
+  },
+  {
+   "inicio": "57:37",
+   "tema": "Sigmoide, capa oculta y elección de activaciones",
+   "detalle": "Se explica que la función escalón tiene gradiente cero y se reemplaza por la sigmoide, se describe la red con capa oculta aprendiendo sus features y se discuten la simetría de inicialización y la preferencia actual por ReLU.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3457,
+   "fin_s": 3907
+  },
+  {
+   "inicio": "1:05:07",
+   "tema": "Entrenamiento de redes y grafos de computación",
+   "detalle": "Se plantea la pérdida de la red como función de V y w y se introduce el grafo de computación como forma de visualizar y calcular gradientes, base de frameworks como PyTorch y TensorFlow.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 3907,
+   "fin_s": 4416
+  },
+  {
+   "inicio": "1:13:36",
+   "tema": "Regla de la cadena y backpropagation con forward y backward",
+   "detalle": "Se calcula el gradiente de la hinge loss sobre un grafo multiplicando derivadas parciales por las aristas y se presenta el algoritmo de backpropagation con pasadas forward y backward.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 4416,
+   "fin_s": 4702
+  },
+  {
+   "inicio": "1:18:22",
+   "tema": "Convexidad frente a optimización no convexa",
+   "detalle": "Se explica que la pérdida lineal es convexa y SGD llega al mínimo global, mientras que en redes neuronales la pérdida no es convexa y puede haber óptimos locales.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4702,
+   "fin_s": 4763
+  },
+  {
+   "inicio": "1:19:23",
+   "tema": "Nearest neighbors y compromisos entre modelos",
+   "detalle": "Se describe nearest neighbors como modelo no paramétrico que guarda los ejemplos y predice con el vecino más cercano, y se cierra comparando velocidad, facilidad de aprendizaje y poder expresivo de los tres enfoques.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4763,
+   "fin_s": 4943
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

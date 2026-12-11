@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase presenta los sistemas de recomendación como un problema de link prediction sobre un grafo bipartito usuario-ítem, con su pipeline de dos etapas y la métrica Recall@K. Después compara funciones de pérdida (binary loss vs. BPR) y recorre modelos basados en GNN: NGCF, LightGCN y PinSAGE de Pinterest.",
+ "temas": [
+  "Grafos y GNNs",
+  "Optimización y entrenamiento",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Grafo bipartito usuario-ítem",
+  "Link prediction",
+  "Candidate generation y ranking",
+  "Recall@K",
+  "Binary cross-entropy loss",
+  "BPR loss (ranking personalizado)",
+  "Negative sampling",
+  "Collaborative filtering",
+  "NGCF",
+  "LightGCN (propagación lineal y promedio de capas)",
+  "PinSAGE",
+  "Hard negatives y distance-based sampling"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Motivación: catálogos infinitos y personalización",
+   "detalle": "Se explica por qué en el mundo online hace falta recomendar pocos ítems personalizados a partir de inventarios casi ilimitados.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 103
+  },
+  {
+   "inicio": "01:43",
+   "tema": "Recomendación como link prediction en grafo bipartito",
+   "detalle": "Se modela usuarios e ítems como un grafo bipartito con interacciones como aristas y se define la tarea como predecir nuevas aristas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 103,
+   "fin_s": 258
+  },
+  {
+   "inicio": "04:18",
+   "tema": "Arquitectura en dos etapas: candidate generation y ranking",
+   "detalle": "Se describe cómo un sistema real usa búsqueda por embeddings (k-NN/HNSW) para generar candidatos y luego un ranking que los puntúa.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 258,
+   "fin_s": 486
+  },
+  {
+   "inicio": "08:06",
+   "tema": "Recall@K y evaluación temporal",
+   "detalle": "Se define Recall@K como la fracción de ítems positivos futuros que aparecen en el top K y cómo se simula el futuro con datos históricos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 486,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Embeddings, función de score y objetivo de entrenamiento",
+   "detalle": "Se presenta la notación del problema, los tres tipos de parámetros de un modelo basado en embeddings y por qué Recall@K no es diferenciable.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 642,
+   "fin_s": 866
+  },
+  {
+   "inicio": "14:26",
+   "tema": "Binary loss y sus problemas de personalización",
+   "detalle": "Se introduce la binary cross-entropy con negativos muestreados y se muestra por qué compara scores entre usuarios distintos, algo que no alinea con Recall@K.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 866,
+   "fin_s": 1345
+  },
+  {
+   "inicio": "22:25",
+   "tema": "BPR loss: ranking personalizado por usuario",
+   "detalle": "Se explica la Bayesian Personalized Ranking loss, que compara positivos y negativos dentro de cada usuario y se entrena con mini-batches.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1345,
+   "fin_s": 1667
+  },
+  {
+   "inicio": "27:47",
+   "tema": "Preguntas sobre muestreo de negativos y personalización",
+   "detalle": "Se responde por qué conviene muchos más negativos que positivos, por qué BPR supera a binary loss y cómo tratar cuentas compartidas por varias personas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1667,
+   "fin_s": 2013
+  },
+  {
+   "inicio": "33:33",
+   "tema": "Collaborative filtering y similitud entre usuarios",
+   "detalle": "Se explica la intuición de collaborative filtering: usuarios que comparten ítems tienen embeddings similares y se recomiendan los ítems que el otro ya consumió.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2013,
+   "fin_s": 2235
+  },
+  {
+   "inicio": "37:15",
+   "tema": "NGCF: GNN sobre embeddings shallow",
+   "detalle": "Se presenta Neural Graph Collaborative Filtering, que parte de embeddings shallow y los propaga con una GNN para capturar estructura de orden superior.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2235,
+   "fin_s": 2587
+  },
+  {
+   "inicio": "43:07",
+   "tema": "LightGCN: motivación y matriz de adyacencia",
+   "detalle": "Se argumenta que los parámetros de la GNN sobran frente a los embeddings shallow y se plantea la formulación matricial con la matriz de adyacencia bipartita.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2587,
+   "fin_s": 2946
+  },
+  {
+   "inicio": "49:06",
+   "tema": "LightGCN: colapso lineal, difusión y promedio de capas",
+   "detalle": "Se quita la no linealidad, se colapsan las matrices de pesos en una sola, se usa la difusión con la matriz normalizada y se promedian las capas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2946,
+   "fin_s": 3558
+  },
+  {
+   "inicio": "59:18",
+   "tema": "Por qué funciona el suavizado y comparación con GCN",
+   "detalle": "Se explica que la difusión suaviza y estabiliza embeddings de usuarios e ítems similares, se compara con GCN y Correct & Smooth y se responde sobre el promedio de capas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3558,
+   "fin_s": 3948
+  },
+  {
+   "inicio": "1:05:48",
+   "tema": "PinSAGE: GCN sobre el grafo pin-board a escala",
+   "detalle": "Se presenta PinSAGE, que genera embeddings de pins en un grafo pin-board de miles de millones de nodos, con mini-batches y negativos compartidos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3948,
+   "fin_s": 4457
+  },
+  {
+   "inicio": "1:14:17",
+   "tema": "Hard negatives y distance-based sampling",
+   "detalle": "Se muestra por qué los negativos aleatorios son fáciles, cómo el curriculum de hard negatives mejora el modelo y por qué conviene muestrear a lo largo de todo el espectro de distancias.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4457,
+   "fin_s": 4648
+  },
+  {
+   "inicio": "1:17:28",
+   "tema": "Cierre y adelanto de escalado de GNNs",
+   "detalle": "Se resume el aporte de PinSAGE en embeddings ricos en atributos y estructura, y se anuncia que el escalado de GNNs se verá en las próximas clases.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4648,
+   "fin_s": 4727
+  }
+ ],
+ "modelo": "haiku"
+}

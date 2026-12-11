@@ -1,0 +1,37 @@
+# Andrew Ng: Opportunities in AI - 2023
+
+**AI Luminaries** · Clase 3 de 11 · 36 min · [Ver en YouTube](https://www.youtube.com/watch?v=5p248yoa3oE)
+
+## Resumen
+
+Andrew Ng presenta en Stanford las oportunidades de la IA, a la que describe como una tecnología de propósito general. Explica el valor actual del supervised learning frente a la IA generativa, cómo el prompting reduce drásticamente los tiempos de desarrollo y por qué la adopción fuera del mundo tech todavía es baja. Cierra con su modelo de creación de startups en AI Fund, riesgos como el impacto laboral y su postura sobre AGI y riesgo existencial.
+
+**Temas:** [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Prompting, razonamiento y agentes](../../temas/prompting-razonamiento-y-agentes.md) · [LLMs: preentrenamiento y escalado](../../temas/llms-preentrenamiento-y-escalado.md) · [Fundamentos de ML](../../temas/fundamentos-de-ml.md)
+
+**Conceptos:** IA como tecnología de propósito general, Supervised learning (mapeo entrada-salida), Generative AI y predicción de la siguiente palabra, Escalado de datos y cómputo, Tokens y RLHF, Prompting como herramienta de desarrollo, Cola larga de proyectos de 5 millones de dólares, Low-code, no-code y data-centric AI, Stack de IA: hardware, infraestructura, developer tools y aplicaciones, Validación de ideas concretas en AI Fund, Desplazamiento laboral por automatización, AGI y riesgo existencial
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=5p248yoa3oE) | **Presentación del orador y la IA como propósito general** | Se presenta a Andrew Ng y se plantea que la IA es útil para muchas aplicaciones distintas, como la electricidad. |
+| [01:32](https://www.youtube.com/watch?v=5p248yoa3oE&t=92s) | **IA como caja de herramientas: supervised learning y generative AI** | Se describe la IA como un conjunto de herramientas, destacando supervised learning y generative AI como las más importantes. |
+| [02:04](https://www.youtube.com/watch?v=5p248yoa3oE&t=124s) | **Aplicaciones de supervised learning en distintas industrias** | Se muestran ejemplos de clasificación y predicción como detección de spam, publicidad online, autos autónomos, optimización de rutas de barcos e inspección visual en fábricas. |
+| [03:38](https://www.youtube.com/watch?v=5p248yoa3oE&t=218s) | **Flujo de trabajo de un proyecto de supervised learning** | Se explica el proceso con un ejemplo de clasificación de reseñas de restaurantes: recolectar datos etiquetados, entrenar el modelo y desplegarlo en la nube. |
+| [04:38](https://www.youtube.com/watch?v=5p248yoa3oE&t=278s) | **Escalado: modelos grandes con más datos y cómputo** | Se explica que los modelos grandes siguen mejorando con más datos, mientras que los pequeños se estancan, y cómo esa idea guió al equipo de Google Brain. |
+| [05:39](https://www.youtube.com/watch?v=5p248yoa3oE&t=339s) | **Generative AI: predicción de la siguiente palabra** | Se explica que los LLMs se entrenan con supervised learning para predecir el siguiente token, y que técnicas como RLHF los ajustan para ser más útiles. |
+| [07:46](https://www.youtube.com/watch?v=5p248yoa3oE&t=466s) | **LLMs como herramienta de desarrollo, no solo de consumo** | Se argumenta que los LLMs no son solo chatbots para usuarios finales, sino también una herramienta que permite a los desarrolladores construir aplicaciones mucho más rápido. |
+| [08:18](https://www.youtube.com/watch?v=5p248yoa3oE&t=498s) | **Comparación de tiempos: supervised learning frente a prompting** | Se comparan los 6 a 12 meses que toma un sistema comercial clásico con el armado de un prompt en minutos u horas y su despliegue en días. |
+| [09:54](https://www.youtube.com/watch?v=5p248yoa3oE&t=594s) | **Demo en vivo: clasificador de sentimiento con prompting** | Ng escribe en vivo un clasificador de sentimiento con la API de OpenAI y un prompt, y muestra que en unas pocas líneas de código ya funciona. |
+| [11:28](https://www.youtube.com/watch?v=5p248yoa3oE&t=688s) | **Valor económico actual y proyección a tres años** | Se muestra que supervised learning genera hoy la mayor parte del valor financiero de la IA y que generative AI crecerá mucho más en los próximos tres años. |
+| [14:02](https://www.youtube.com/watch?v=5p248yoa3oE&t=842s) | **Modas pasajeras y defensibilidad: Lensa y el iPhone** | Se usan los casos de Lensa y de las apps de linterna en el iPhone para distinguir entre modas con crecimiento rápido y negocios sostenibles. |
+| [15:37](https://www.youtube.com/watch?v=5p248yoa3oE&t=937s) | **Cola larga de aplicaciones y herramientas low-code** | Se explica que hay miles de proyectos pequeños en otras industrias y que herramientas low-code y data-centric AI permiten a cada empresa personalizar su propio sistema. |
+| [20:20](https://www.youtube.com/watch?v=5p248yoa3oE&t=1220s) | **Stack de IA y dónde están las oportunidades** | Se describen las capas del stack —hardware, infraestructura, developer tools y aplicaciones— y se explica por qué la capa de aplicaciones ofrece más oportunidades con menos competencia. |
+| [23:36](https://www.youtube.com/watch?v=5p248yoa3oE&t=1416s) | **Amorai: aplicación de IA para coaching romántico** | Se presenta el caso de Amorai, construido junto a la ex CEO de Tinder, como ejemplo de combinar experiencia de IA con experiencia de dominio. |
+| [25:14](https://www.youtube.com/watch?v=5p248yoa3oE&t=1514s) | **Cómo AI Fund crea startups: el caso Bearing AI** | Se detalla el proceso de validación de un mes, la incorporación temprana de un CEO, los sprints de prototipado y el resultado de la empresa, que ahorra combustible a barcos. |
+| [29:25](https://www.youtube.com/watch?v=5p248yoa3oE&t=1765s) | **Ideas concretas frente al design thinking** | Ng sostiene que las ideas concretas se validan más rápido que las exploraciones abstractas y que muchos expertos del dominio ya tienen ideas listas para construir. |
+| [31:31](https://www.youtube.com/watch?v=5p248yoa3oE&t=1891s) | **Ética: proyectos descartados y sesgos de la IA** | Se cuenta que AI Fund descartó proyectos rentables por razones éticas y se reconoce que la IA aún tiene problemas de sesgo, equidad y precisión, aunque está mejorando. |
+| [32:33](https://www.youtube.com/watch?v=5p248yoa3oE&t=1953s) | **Disrupción laboral y automatización de empleos mejor pagos** | Se analiza qué empleos están expuestos a la automatización y se plantea la obligación social de cuidar a quienes pierdan su sustento. |
+| [33:39](https://www.youtube.com/watch?v=5p248yoa3oE&t=2019s) | **AGI: hype, plazos y diferencias con la inteligencia humana** | Ng considera que la AGI está a décadas de distancia porque el camino digital a la inteligencia es distinto del biológico, y que los LLMs son más inteligentes que humanos en algunas dimensiones y mucho menos en otras. |
+| [34:45](https://www.youtube.com/watch?v=5p248yoa3oE&t=2085s) | **Riesgo de extinción: escepticismo y desarrollo gradual** | Ng rechaza el riesgo existencial de la IA, argumenta que el desarrollo será gradual y que la IA puede ayudar a enfrentar riesgos reales como pandemias o el cambio climático. |
+| [36:18](https://www.youtube.com/watch?v=5p248yoa3oE&t=2178s) | **Cierre y conclusiones sobre oportunidades de la IA** | Ng resume que la IA como tecnología de propósito general abre muchas oportunidades y que el trabajo pendiente es construir casos de uso concretos. |

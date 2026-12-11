@@ -1,0 +1,154 @@
+{
+ "resumen": "Charla sobre world models de video: generadores autoregresivos de video, condicionados por acciones, que funcionan como motores de simulación aprendidos de datos, a diferencia de los simuladores tradicionales. Se explican los fundamentos de los diffusion models, los problemas de contexto largo, multijugador, control y drift, y su uso en robótica con video action models, cerrando con desafíos abiertos y preguntas.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "IA aplicada (salud, ciencia, robótica)",
+  "Transformers y atención",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "world model",
+  "Genie 3",
+  "diffusion / flow matching",
+  "latent space (VAE)",
+  "diffusion transformer",
+  "KV cache",
+  "exposure bias / drift",
+  "FramePack",
+  "BAgger",
+  "inverse dynamics",
+  "world action model",
+  "sim-to-real gap"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Qué es un world model y quiénes lo usan",
+   "detalle": "Se presenta Genie 3 como video generator condicionado por acciones y se repasan los usos en automotriz (data augmentation de eventos raros) y el auge de startups y empresas del área.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 198
+  },
+  {
+   "inicio": "03:18",
+   "tema": "Simuladores tradicionales vs. world models",
+   "detalle": "Se comparan ventajas y desventajas (estado explícito, interpretabilidad, sim-to-real gap vs. fotorrealismo y dinámicas aprendidas) y las aplicaciones: entrenamiento, evaluación, juegos y generación de datos.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 198,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Fundamentos de diffusion y flow matching",
+   "detalle": "Se explica cómo se aprende el flujo de ruido gaussiano a datos, el proceso forward, la predicción de velocity con loss L2 y el trabajo en latent space con VAE.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 411,
+   "fin_s": 750
+  },
+  {
+   "inicio": "12:30",
+   "tema": "Condicionamiento y world models de video",
+   "detalle": "Diffusion transformer condicionado por texto, frames de contexto vía KV cache, acciones y señales de control; definición de world action model y de video world model.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 750,
+   "fin_s": 1044
+  },
+  {
+   "inicio": "17:24",
+   "tema": "Open loop, closed loop y problemas abiertos",
+   "detalle": "Se distinguen los escenarios open loop, closed loop e híbrido anclado, y se listan los desafíos: contexto largo, control y drift.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1044,
+   "fin_s": 1139
+  },
+  {
+   "inicio": "18:59",
+   "tema": "El problema del contexto largo",
+   "detalle": "Con el ejemplo de Oasis se muestra la falta de consistencia por contexto corto y el costo cuadrático de self-attention con miles de tokens de video.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1139,
+   "fin_s": 1394
+  },
+  {
+   "inicio": "23:14",
+   "tema": "Memoria humana y FramePack",
+   "detalle": "Inspirándose en los sistemas de memoria humanos, se presenta FramePack, que submuestrea el pasado en espacio y tiempo para extender el contexto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1394,
+   "fin_s": 1549
+  },
+  {
+   "inicio": "25:49",
+   "tema": "Memoria espacial con nube de puntos",
+   "detalle": "Se construye un mapa 3D global a partir de depth maps fusionados y se renderiza como condicionamiento para mantener consistencia al revisitar lugares.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1549,
+   "fin_s": 1644
+  },
+  {
+   "inicio": "27:24",
+   "tema": "Motor de juego multijugador con diffusion",
+   "detalle": "Usando Doom y un mapa compartido como condicionamiento, se logra un juego multijugador sin drift, alojado públicamente con miles de jugadores.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1644,
+   "fin_s": 1835
+  },
+  {
+   "inicio": "30:35",
+   "tema": "Controlabilidad: cámara, manos y tiempo",
+   "detalle": "Se muestran control de camera pose, hand control para VR y Bullet Time con control independiente del tiempo global y la cámara.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1835,
+   "fin_s": 2004
+  },
+  {
+   "inicio": "33:24",
+   "tema": "Drift, exposure bias y BAgger",
+   "detalle": "Se explica el error acumulado en el rollout autoregresivo y la solución BAgger, que post-entrena con versiones degradadas del propio modelo reproducidas en reversa.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2004,
+   "fin_s": 2187
+  },
+  {
+   "inicio": "36:27",
+   "tema": "Agradecimiento a Marlowe y recursos de GPU",
+   "detalle": "Se destaca la importancia del cluster compartido Marlowe para la investigación académica.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2187,
+   "fin_s": 2219
+  },
+  {
+   "inicio": "36:59",
+   "tema": "Video action models para robótica",
+   "detalle": "Se plantea entrenar la política como generación de video más inverse dynamics para aprovechar videos web sin etiquetas de acción, con demos industriales y de logística.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2219,
+   "fin_s": 2657
+  },
+  {
+   "inicio": "44:17",
+   "tema": "Desafíos abiertos del área",
+   "detalle": "Contexto largo, planning y razonamiento con VLM, eficiencia y distillation, representation learning, agentic world models y world action models.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2657,
+   "fin_s": 2847
+  },
+  {
+   "inicio": "47:27",
+   "tema": "Preguntas: tiempo, verificación y modelos base",
+   "detalle": "Se discute cómo se representa el tiempo, cómo detectar errores con verificadores, la dificultad del pre-training y la madurez de los modelos base.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2847,
+   "fin_s": 3096
+  },
+  {
+   "inicio": "51:36",
+   "tema": "Preguntas: nube de puntos y hallucination",
+   "detalle": "Se responde cómo se condiciona el mapa, su crecimiento, y por qué mantenerse anclado a observaciones físicas mitiga la hallucination en robótica.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3096,
+   "fin_s": 3271
+  }
+ ],
+ "modelo": "sonnet"
+}

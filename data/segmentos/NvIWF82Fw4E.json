@@ -1,0 +1,130 @@
+{
+ "resumen": "Isabel, estudiante de PhD del grupo de NLP de Stanford, presenta un cambio de paradigma: con los large language models la lingüística ya no es un paso intermedio obligatorio, pero sigue sirviendo para entender qué aprenden estos modelos. Recorre estructura sintáctica, significado y construcciones, y termina con la diversidad de lenguas y el NLP multilingüe.",
+ "temas": [
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado",
+  "Teoría del aprendizaje",
+  "Seguridad, interpretabilidad y robustez"
+ ],
+ "conceptos": [
+  "Gramática generativa y gramaticalidad",
+  "Composicionalidad",
+  "Análisis sintáctico (parsing)",
+  "Benchmark COGS",
+  "Generalización composicional",
+  "Jabberwocky y tokenización por subpalabras",
+  "Embeddings contextuales y clustering por sentido",
+  "Construcciones idiomáticas",
+  "Animacidad y definitud (differential object marking)",
+  "Tipología lingüística (SVO, evidenciales, verb-framing)",
+  "Modelos BERT multilingües",
+  "Sesgo de datos en corpus multilingües"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y logística del proyecto final",
+   "detalle": "Isabel se presenta, anuncia los temas de la clase y recuerda que los hitos del proyecto vencen la semana siguiente.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Cambio de paradigma: rol de la lingüística en NLP",
+   "detalle": "Se plantea que los LLMs eliminaron el paso intermedio de análisis lingüístico y la pregunta de si ese conocimiento sigue siendo relevante.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 71,
+   "fin_s": 204
+  },
+  {
+   "inicio": "03:24",
+   "tema": "Primer repaso: qué es el lenguaje humano",
+   "detalle": "Se explica la productividad infinita del lenguaje, la lengua de señas nicaragüense como caso de emergencia espontánea y la existencia de reglas abstractas que se aprenden de bebés.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 204,
+   "fin_s": 329
+  },
+  {
+   "inicio": "05:29",
+   "tema": "Estructura sintáctica, constituyentes y gramaticalidad",
+   "detalle": "Se muestran árboles sintácticos, pruebas de constituyentes como sustitución y formación de preguntas, y la diferencia entre gramática prescriptiva y descriptiva.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 329,
+   "fin_s": 1012
+  },
+  {
+   "inicio": "16:52",
+   "tema": "Gramaticalidad, significado y composicionalidad",
+   "detalle": "Se contrasta lo gramatical sin significado (Colorless green ideas) con lo significativo pero agramatical, y se propone el lenguaje como sistema composicional de reglas y léxico.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1012,
+   "fin_s": 1109
+  },
+  {
+   "inicio": "18:29",
+   "tema": "Parsing tradicional frente a modelos de lenguaje",
+   "detalle": "Se compara el pipeline clásico de sintaxis, semántica y discurso con la capacidad de los LLMs de resolver el ejemplo de análisis de sentimiento sin esa estructura explícita.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1109,
+   "fin_s": 1358
+  },
+  {
+   "inicio": "22:38",
+   "tema": "Generalización de palabras nuevas y benchmark COGS",
+   "detalle": "Se usan palabras inventadas (Jabberwocky) y el benchmark COGS para medir si los modelos generalizan estructuras sintácticas a nuevos roles, con resultados de alrededor del 80%.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1358,
+   "fin_s": 2058
+  },
+  {
+   "inicio": "34:18",
+   "tema": "Relación entre sintaxis y rol semántico en modelos",
+   "detalle": "Se muestra con un clasificador lineal sobre embeddings que los modelos distinguen sujeto de objeto por capas, controlando la posición.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2058,
+   "fin_s": 2371
+  },
+  {
+   "inicio": "39:31",
+   "tema": "Significado, animacidad y restricciones semánticas",
+   "detalle": "Se explica cómo la animacidad, la definitud y las preferencias de los verbos influyen en la sintaxis, y que los modelos reflejan estos gradientes.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2371,
+   "fin_s": 2753
+  },
+  {
+   "inicio": "45:53",
+   "tema": "Idiomatismos y construcciones no composicionales",
+   "detalle": "Se presentan expresiones fijas como 'let alone' y 'a beautiful five days in Austin', y se compara la aceptabilidad de GPT-3 con la de humanos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2753,
+   "fin_s": 3323
+  },
+  {
+   "inicio": "55:23",
+   "tema": "Sentido de las palabras según el contexto",
+   "detalle": "Se muestra con el verbo 'break' cómo sus sentidos se separan en clusters a lo largo de las capas de RoBERTa, y se discute el balance entre abstracción y especificidad.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3323,
+   "fin_s": 3736
+  },
+  {
+   "inicio": "01:02:16",
+   "tema": "Diversidad lingüística y NLP multilingüe",
+   "detalle": "Se revisan evidenciales, orden de palabras, morfología, tipología de movimiento y cómo los modelos multilingües comparten estructura entre lenguas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3736,
+   "fin_s": 4716
+  },
+  {
+   "inicio": "01:18:36",
+   "tema": "Ética, lenguas de bajo recurso y cierre",
+   "detalle": "Se discuten los problemas de calidad de datos y de sobrecompartir parámetros en lenguas de bajo recurso, y se cierra con la utilidad de la lingüística para analizar modelos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4716,
+   "fin_s": 4772
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,178 @@
+{
+ "resumen": "Clase invitada de Ranjay Krishna sobre multimodal foundation models. Recorre CLIP y CoCa para clasificación open-vocabulary, los modelos de visión y lenguaje (LLaVA, Flamingo, Molmo), Segment Anything como modelo de segmentación general y el chaining de modelos con programas (VisProg).",
+ "temas": [
+  "Visión por computadora y CNNs",
+  "Transformers y atención",
+  "Prompting, razonamiento y agentes",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "foundation models",
+  "CLIP",
+  "contrastive learning",
+  "zero-shot classification",
+  "hard negatives y compositionality",
+  "CoCa",
+  "LLaVA",
+  "Flamingo (gated cross-attention)",
+  "Molmo y pointing",
+  "Segment Anything (SAM)",
+  "chaining / VisProg",
+  "in-context learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación y qué son los foundation models",
+   "detalle": "Se presenta al invitado y se contrasta entrenar modelos por tarea con pre-entrenar un foundation model que se adapta con pocos datos.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Características de foundation models y roadmap",
+   "detalle": "Se describen sus rasgos (generalidad, muchos parámetros, mucha data, objetivo self-supervised) y se recorre qué se verá en la clase.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 223,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "De SimCLR a CLIP: contrastive image-text",
+   "detalle": "Se extiende el objetivo contrastivo de SimCLR para embeber imágenes y texto en el mismo espacio con una pérdida simétrica.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 256,
+   "fin_s": 505
+  },
+  {
+   "inicio": "08:25",
+   "tema": "Adaptar CLIP y clasificación zero-shot",
+   "detalle": "Se explica el uso del text encoder con prompts como 'a photo of a...' para hacer clasificación por nearest neighbor sin reentrenar.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 505,
+   "fin_s": 882
+  },
+  {
+   "inicio": "14:42",
+   "tema": "Generalización de CLIP y el rol de la escala",
+   "detalle": "CLIP generaliza a datasets como ObjectNet y sketches gracias a la supervisión rica del texto y a los 400M de pares imagen-texto.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 882,
+   "fin_s": 1099
+  },
+  {
+   "inicio": "18:19",
+   "tema": "CoCa y ventajas de CLIP",
+   "detalle": "CoCa suma un decoder de captioning al objetivo contrastivo y mejora los resultados; se listan las ventajas de CLIP como retrieval e inferencia rápida.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1099,
+   "fin_s": 1260
+  },
+  {
+   "inicio": "21:00",
+   "tema": "Limitaciones de CLIP: composicionalidad y batch size",
+   "detalle": "CLIP falla en relaciones compositivas, depende de batches enormes y hard negatives, y carece de grounding y datos suficientes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1260,
+   "fin_s": 1543
+  },
+  {
+   "inicio": "25:43",
+   "tema": "Modelos multimodales de lenguaje y LLaVA",
+   "detalle": "Se introduce el next token prediction con tokens de imagen del CLIP encoder pasados por una capa lineal a un LLM.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1543,
+   "fin_s": 1893
+  },
+  {
+   "inicio": "31:33",
+   "tema": "Flamingo y gated cross-attention",
+   "detalle": "Flamingo inyecta features visuales en cada capa del LLM con cross-attention y perceiver sampler, entrenado con datos intercalados imagen-texto.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1893,
+   "fin_s": 2237
+  },
+  {
+   "inicio": "37:17",
+   "tema": "Capacidades de Flamingo: diálogo y in-context",
+   "detalle": "Se muestran conversaciones multi-turno, múltiples imágenes y few-shot in-context learning para clasificación, OCR y matemática.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2237,
+   "fin_s": 2461
+  },
+  {
+   "inicio": "41:01",
+   "tema": "Modelos propietarios vs. open source",
+   "detalle": "Los benchmarks de QA visual muestran la gran brecha entre modelos cerrados (GPT, Gemini, Claude) y los abiertos, muchos de ellos destilados.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2461,
+   "fin_s": 2613
+  },
+  {
+   "inicio": "43:33",
+   "tema": "Molmo: modelo multimodal totalmente abierto",
+   "detalle": "Molmo se presenta como alternativa abierta (pesos, datos, código) que rivaliza con GPT-4o en evaluación humana con Elo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2613,
+   "fin_s": 2831
+  },
+  {
+   "inicio": "47:11",
+   "tema": "Datos densos y grounding por pointing en Molmo",
+   "detalle": "El truco de Molmo es apuntar a los píxeles y usar 700K pares curados con descripciones habladas, no texto incidental de internet.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2831,
+   "fin_s": 3054
+  },
+  {
+   "inicio": "50:54",
+   "tema": "Aplicaciones de Molmo: pointing, SAM 2 y robótica",
+   "detalle": "Se muestran ejemplos de pointing en UI y conteo, chaining con SAM 2 y guía de un robot para mover una botella.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3054,
+   "fin_s": 3243
+  },
+  {
+   "inicio": "54:03",
+   "tema": "Segment Anything: arquitectura con prompts",
+   "detalle": "SAM combina image encoder, prompt encoder (puntos, cajas, texto) y decoder liviano que devuelve tres máscaras para resolver la ambigüedad.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3243,
+   "fin_s": 3494
+  },
+  {
+   "inicio": "58:14",
+   "tema": "Data engine de SAM",
+   "detalle": "Se construyó un dataset enorme de máscaras con un proceso iterativo human-in-the-loop y model-in-the-loop.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3494,
+   "fin_s": 3620
+  },
+  {
+   "inicio": "1:00:20",
+   "tema": "Chaining: combinar modelos entre sí",
+   "detalle": "Descripciones generadas por GPT mejoran la clasificación con CLIP en categorías raras al combinar fortalezas de distintos modelos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3620,
+   "fin_s": 3778
+  },
+  {
+   "inicio": "1:02:58",
+   "tema": "VisProg: programas que encadenan modelos de visión",
+   "detalle": "Un LLM genera programas en Python que llaman a detectores y otros modelos, con costos de cómputo y ejemplos dinámicos in-context.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3778,
+   "fin_s": 3999
+  },
+  {
+   "inicio": "1:06:39",
+   "tema": "Resumen, alucinaciones y creación de herramientas",
+   "detalle": "Cierre con recapitulación y preguntas sobre cómo el pointing reduce alucinaciones, los verificadores y modelos que construyen sus propias herramientas.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 3999,
+   "fin_s": 4194
+  }
+ ],
+ "modelo": "sonnet"
+}

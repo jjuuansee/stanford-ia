@@ -1,0 +1,209 @@
+{
+ "resumen": "La clase repasa los resultados del bake-off 3 de análisis de sentimiento y sus enfoques ganadores, con BERT como protagonista. Después presenta la tarea 4 (entailment a nivel de palabras) y el tema de Natural Language Inference (NLI), con los datasets SNLI y MultiNLI, baselines con features y el framework de experimentos del curso.",
+ "temas": [
+  "NLP y embeddings",
+  "Datos y evaluación",
+  "Transformers y atención"
+ ],
+ "conceptos": [
+  "Macro F1",
+  "Fine-tuning de BERT",
+  "Natural Language Inference (NLI)",
+  "Entailment a nivel de palabras",
+  "Particiones edge_disjoint vs word_disjoint",
+  "GloVe embeddings",
+  "Hypothesis-only baseline",
+  "SNLI",
+  "MultiNLI",
+  "Natural logic",
+  "Feature functions (word overlap, cross-product, WordNet)",
+  "Dropout"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de resultados del bake-off de sentimiento",
+   "detalle": "Se revisan la métrica Macro F1, la distribución de puntajes del bake-off y qué tokens distinguen a los mejores sistemas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 130
+  },
+  {
+   "inicio": "02:10",
+   "tema": "Equipos ganadores y enfoques basados en BERT",
+   "detalle": "Se presentan los equipos 13, 51 y 9, sus preprocesamientos, el fine-tuning de BERT y el uso de una formulación seq2seq.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 130,
+   "fin_s": 351
+  },
+  {
+   "inicio": "05:51",
+   "tema": "Comparación con el bake-off del año pasado y feature engineering",
+   "detalle": "Se contrastan los sistemas ganadores del año anterior, basados en features manuales y logistic regression, con el predominio actual de representaciones preentrenadas.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 351,
+   "fin_s": 414
+  },
+  {
+   "inicio": "06:54",
+   "tema": "Preguntas sobre los sistemas top y la implementación de BERT",
+   "detalle": "Se discute si los dos primeros equipos usaron sistemas muy parecidos y cómo se ajustaron las capas finales del modelo BERT.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 414,
+   "fin_s": 511
+  },
+  {
+   "inicio": "08:31",
+   "tema": "Logística: créditos de AWS, bake-off 3 y tutorial",
+   "detalle": "Se anuncian los códigos de AWS para el equipo ganador, la publicación del bake-off 3 y el tutorial de PyTorch y numpy.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 511,
+   "fin_s": 608
+  },
+  {
+   "inicio": "10:08",
+   "tema": "Tarea 4 y bake-off 4: entailment a nivel de palabras",
+   "detalle": "Se presenta la tarea como una versión reducida de NLI, con pares de palabras, embeddings y decisiones de representación y modelo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 608,
+   "fin_s": 800
+  },
+  {
+   "inicio": "13:20",
+   "tema": "Particiones edge_disjoint y word_disjoint",
+   "detalle": "Se explica por qué word_disjoint es más difícil y por qué los embeddings aleatorios fallan en esa condición pero GloVe funciona.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 800,
+   "fin_s": 959
+  },
+  {
+   "inicio": "15:59",
+   "tema": "Baseline con GloVe y concatenación; consignas de la tarea",
+   "detalle": "Se muestra el baseline con GloVe, concatenación y TorchShallowNeuralClassifier, y se listan las extensiones pedidas: hypothesis-only, otras combinaciones y dropout.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 959,
+   "fin_s": 1053
+  },
+  {
+   "inicio": "17:33",
+   "tema": "Hypothesis-only baseline y regularización con dropout",
+   "detalle": "Se explica por qué el baseline con solo la hipótesis es fuerte, se propone explorar otras combinaciones de vectores y se introduce dropout como regularización.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1053,
+   "fin_s": 1278
+  },
+  {
+   "inicio": "21:18",
+   "tema": "Panorama de NLI y su historia (RTE, SNLI)",
+   "detalle": "Se motiva NLI como problema central de NLU, se cuenta cómo pasó de RTE a NLI y cómo Sam Bowman creó SNLI.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1278,
+   "fin_s": 1471
+  },
+  {
+   "inicio": "24:31",
+   "tema": "Plan de la clase y lecturas recomendadas",
+   "detalle": "Se describe el recorrido de la semana (features, modelos secuenciales, atención, error analysis) y las lecturas centrales como Bowman 2015 y Rocktäschel.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1471,
+   "fin_s": 1631
+  },
+  {
+   "inicio": "27:11",
+   "tema": "Ejemplos de NLI y ambigüedad de las etiquetas",
+   "detalle": "Se analizan ejemplos como turtle/linguist y Mitsubishi, y la tensión entre lógica estricta y razonamiento de sentido común.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1631,
+   "fin_s": 2169
+  },
+  {
+   "inicio": "36:09",
+   "tema": "NLI como tarea genérica según Dagan",
+   "detalle": "Se presenta la idea de que NLI sirve para reducir paráfrasis, resumen, recuperación y QA a un único problema de inferencia.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2169,
+   "fin_s": 2368
+  },
+  {
+   "inicio": "39:28",
+   "tema": "Paisaje de enfoques: lógica, natural logic y deep learning",
+   "detalle": "Se compara la fidelidad y la escalabilidad de la lógica, la natural logic, los grafos semánticos y los modelos de deep learning desde 2015.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2368,
+   "fin_s": 2527
+  },
+  {
+   "inicio": "42:07",
+   "tema": "Datasets de NLI y sus familias",
+   "detalle": "Se repasan FraCaS, SemEval, SNLI, MedNLI, XNLI, MultiNLI, SciTail y GLUE como ecosistema de datasets en formato similar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2527,
+   "fin_s": 2684
+  },
+  {
+   "inicio": "44:44",
+   "tema": "Por qué funciona el baseline de solo hipótesis",
+   "detalle": "Se argumenta que conceptos específicos tienden a ser premisas y conceptos generales hipótesis, por lo que el artefacto refleja una propiedad semántica real.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2684,
+   "fin_s": 2903
+  },
+  {
+   "inicio": "48:23",
+   "tema": "SNLI: construcción, tamaño y criterios de etiquetado",
+   "detalle": "Se describe SNLI con captions de Flickr30K, hipótesis escritas por crowdworkers y ejemplos de contradicción y neutralidad según el mismo evento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2903,
+   "fin_s": 3248
+  },
+  {
+   "inicio": "54:08",
+   "tema": "MultiNLI, captions, anotaciones y lectura de datasets",
+   "detalle": "Se presentan los géneros de MultiNLI con evaluación fuera de dominio, las limitaciones de las captions, las anotaciones lingüísticas y el código para leer los datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3248,
+   "fin_s": 3571
+  },
+  {
+   "inicio": "59:31",
+   "tema": "Baselines de features: word overlap y cross-product",
+   "detalle": "Se definen dos feature functions clásicas, con overlap de palabras y producto cruzado, y se comparan sus tamaños de espacio de features.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3571,
+   "fin_s": 3703
+  },
+  {
+   "inicio": "61:43",
+   "tema": "Features desde WordNet y otras ideas de ingeniería",
+   "detalle": "Se muestran features de hiperónimos e hipónimos con WordNet y otras ideas como diferencias de palabras, negación, cuantificadores y entidades nombradas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3703,
+   "fin_s": 3893
+  },
+  {
+   "inicio": "64:53",
+   "tema": "Framework de experimentos y muestreo de datos",
+   "detalle": "Se explica el uso del framework con readers, sample_percentage para desarrollar sobre subconjuntos y la estructura del experimento.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3893,
+   "fin_s": 4021
+  },
+  {
+   "inicio": "67:01",
+   "tema": "Selección de hiperparámetros en subconjuntos y con pocas iteraciones",
+   "detalle": "Se comparan dos estrategias para ajustar la regularización: usar un subconjunto de datos o pocas iteraciones, con sus supuestos y costos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4021,
+   "fin_s": 4304
+  },
+  {
+   "inicio": "71:44",
+   "tema": "Baseline de solo hipótesis y cierre de la clase",
+   "detalle": "Se corre el baseline hypothesis-only con un DummyClassifier de referencia, se discute cómo definirlo para distintos modelos y se anuncia la próxima clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4304,
+   "fin_s": 4503
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

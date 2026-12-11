@@ -1,0 +1,154 @@
+{
+ "resumen": "Clase introductoria de CS336 (Stanford, 2026) sobre cómo construir modelos de lenguaje desde cero. Se presentan el equipo docente, la filosofía y la logística del curso, un panorama de las cinco unidades (basics, sistemas, scaling laws, datos y alineación) y el eficiencia como hilo conductor. La segunda mitad introduce la tokenización, desde enfoques por carácter, byte y palabra hasta el algoritmo Byte-Pair Encoding (BPE).",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "Logística del curso",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Byte-Pair Encoding (BPE)",
+  "tokenización",
+  "compression ratio",
+  "scaling laws",
+  "Chinchilla (20 tokens por parámetro)",
+  "roofline analysis",
+  "operator fusion",
+  "mixture of experts",
+  "prefill y decode",
+  "speculative decoding",
+  "eficiencia",
+  "bitter lesson"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del equipo docente",
+   "detalle": "Percy, Tatsu, Marcel, Herman y Stephen se presentan y cuentan qué cambió en la tercera edición del curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 159
+  },
+  {
+   "inicio": "02:39",
+   "tema": "Filosofía del curso y motivación",
+   "detalle": "Se explica por qué construir desde cero: las abstracciones son leaky y la investigación fundamental requiere entender todo el stack.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 159,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Modelos frontera y qué sí transfiere",
+   "detalle": "Los modelos frontera son carísimos y opacos; se distingue entre mecánica, mindset e intuiciones, y qué transfiere de escala chica a grande.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 283,
+   "fin_s": 565
+  },
+  {
+   "inicio": "09:25",
+   "tema": "La bitter lesson y la eficiencia",
+   "detalle": "La interpretación correcta es que importan los algoritmos que escalan: la eficiencia como pregunta central de qué mejor modelo se puede hacer con un presupuesto.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 565,
+   "fin_s": 691
+  },
+  {
+   "inicio": "11:31",
+   "tema": "Historia de los modelos de lenguaje",
+   "detalle": "Desde Shannon y los N-gram hasta redes neuronales, transformers, GPT-3, Chinchilla y el ecosistema de modelos abiertos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 691,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "Del fine-tuning a los agentes",
+   "detalle": "Evolución de lo que se le pide a un LM y por qué los fundamentos (GPUs, optimización, transformer) siguen vigentes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1042,
+   "fin_s": 1168
+  },
+  {
+   "inicio": "19:28",
+   "tema": "Logística, assignments y política de IA",
+   "detalle": "Cinco assignments con unit tests y leaderboards, política de uso de AI con AGENTS.md, compute provisto por Modal y para quién es el curso.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 1168,
+   "fin_s": 1637
+  },
+  {
+   "inicio": "27:17",
+   "tema": "Basics: tokenización, arquitectura y entrenamiento",
+   "detalle": "Panorama de la primera unidad: tokenizer, variantes de transformer (MoE, atención lineal), optimizers como Muon, inicialización y estabilidad.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1637,
+   "fin_s": 2148
+  },
+  {
+   "inicio": "35:48",
+   "tema": "Sistemas: recursos, kernels y paralelismo",
+   "detalle": "Resource accounting, roofline analysis, fusion y tiling en GPU, y colectivas para sharding en múltiples GPUs.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2148,
+   "fin_s": 2499
+  },
+  {
+   "inicio": "41:39",
+   "tema": "Inferencia: prefill, decode y aceleración",
+   "detalle": "Fases de inferencia, cuello de botella de memoria en decode, speculative decoding, quantization, distillation y batching.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2499,
+   "fin_s": 2724
+  },
+  {
+   "inicio": "45:24",
+   "tema": "Scaling laws y recetas de escalado",
+   "detalle": "Escalar con un scaling recipe, hyperparameter transfer, predictibilidad vs optimalidad y la regla de Chinchilla de ~20 tokens por parámetro.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2724,
+   "fin_s": 3201
+  },
+  {
+   "inicio": "53:21",
+   "tema": "Datos: evaluación, curación y procesamiento",
+   "detalle": "Evaluación interna vs externa, fuentes de datos, cuestiones legales, filtrado, deduplicación, datos sintéticos y mid-training.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3201,
+   "fin_s": 3625
+  },
+  {
+   "inicio": "1:00:25",
+   "tema": "Alineación y RL a escala",
+   "detalle": "Supervisión débil con PPO, GRPO o DPO, y los desafíos de sistemas del RL con rollouts e inferencia.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3625,
+   "fin_s": 3786
+  },
+  {
+   "inicio": "1:03:06",
+   "tema": "Resumen: todo es eficiencia",
+   "detalle": "Se repasan sistemas, tokenización, arquitectura, datos y scaling laws como decisiones de eficiencia bajo recursos fijos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3786,
+   "fin_s": 3915
+  },
+  {
+   "inicio": "1:05:15",
+   "tema": "Tokenización: enfoques por carácter, byte y palabra",
+   "detalle": "Qué es un tokenizer, compression ratio y por qué los enfoques por carácter, byte y palabra son subóptimos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3915,
+   "fin_s": 4300
+  },
+  {
+   "inicio": "1:11:40",
+   "tema": "Algoritmo Byte-Pair Encoding",
+   "detalle": "Implementación paso a paso de BPE con merges de pares frecuentes, encode/decode y cierre sobre las propiedades que debe tener cualquier reemplazo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4300,
+   "fin_s": 4762
+  }
+ ],
+ "modelo": "sonnet"
+}

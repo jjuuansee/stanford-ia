@@ -1,0 +1,209 @@
+{
+ "resumen": "La clase introduce la evaluación de políticas sin modelo (model-free policy evaluation) en procesos de decisión de Markov. Repasa dynamic programming cuando se conoce el modelo y luego compara Monte Carlo y temporal difference learning en cuanto a sesgo, varianza, consistencia y uso de bootstrapping. Cierra con un ejemplo en modo batch que muestra cómo TD y Monte Carlo pueden converger a estimaciones distintas.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Teoría del aprendizaje",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Policy evaluation",
+  "Dynamic programming con modelo conocido",
+  "Bootstrapping",
+  "Monte Carlo policy evaluation",
+  "First-visit y every-visit Monte Carlo",
+  "Sesgo, varianza y consistencia de estimadores",
+  "Temporal difference learning (TD(0))",
+  "TD error",
+  "Supuesto de Markov",
+  "Setting batch / offline",
+  "Certainty equivalence",
+  "Mars Rover (ejemplo didáctico)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Repaso de MDPs y el problema de policy evaluation",
+   "detalle": "Se recuerdan los procesos de Markov, las recompensas y dinámicas, y la necesidad de evaluar una política para mejorarla.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4,
+   "fin_s": 98
+  },
+  {
+   "inicio": "01:38",
+   "tema": "Retorno, función de valor y función Q",
+   "detalle": "Se repasan la definición del retorno descontado, la función de valor de estado y la función Q con su uso en policy improvement.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 98,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Dynamic programming para evaluar políticas",
+   "detalle": "Se explica cómo iterar la función de valor cuando se conocen el modelo de transición y de recompensas, y el criterio de convergencia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 223,
+   "fin_s": 506
+  },
+  {
+   "inicio": "08:26",
+   "tema": "Bootstrapping y árbol de futuros posibles",
+   "detalle": "Se interpreta DP como una expectativa sobre un árbol de trayectorias que se aproxima usando el valor de la iteración anterior.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 506,
+   "fin_s": 762
+  },
+  {
+   "inicio": "12:42",
+   "tema": "Idea general de Monte Carlo policy evaluation",
+   "detalle": "Se define el valor como el promedio de retornos de trayectorias muestreadas, sin modelo y sin bootstrapping, válido solo en tareas episódicas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 762,
+   "fin_s": 920
+  },
+  {
+   "inicio": "15:20",
+   "tema": "Algoritmo first-visit Monte Carlo",
+   "detalle": "Se presenta el pseudocódigo que usa solo la primera visita a cada estado en un episodio y promedia los retornos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 920,
+   "fin_s": 1108
+  },
+  {
+   "inicio": "18:28",
+   "tema": "Sesgo, varianza y error cuadrático medio",
+   "detalle": "Se definen sesgo, varianza, MSE y consistencia para estimadores estadísticos, y se aplican al estimador de Monte Carlo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1108,
+   "fin_s": 1263
+  },
+  {
+   "inicio": "21:03",
+   "tema": "Every-visit Monte Carlo y su sesgo",
+   "detalle": "Se compara usar todas las visitas a un estado con usar solo la primera, mostrando que la versión every-visit es sesgada pero suele tener menor varianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1263,
+   "fin_s": 1582
+  },
+  {
+   "inicio": "26:22",
+   "tema": "Actualización incremental y no estacionariedad",
+   "detalle": "Se muestra la forma incremental con tasa alpha, que equivale a every-visit con 1/N, y por qué alpha constante sirve en dominios no estacionarios.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1582,
+   "fin_s": 1673
+  },
+  {
+   "inicio": "27:53",
+   "tema": "Ejercicio con Mars Rover y Monte Carlo",
+   "detalle": "Se calculan a mano los valores de first-visit y every-visit Monte Carlo para una trayectoria del Mars Rover, con gamma igual a uno.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1673,
+   "fin_s": 2050
+  },
+  {
+   "inicio": "34:10",
+   "tema": "Limitaciones de Monte Carlo: varianza y episodios",
+   "detalle": "Se discute la alta varianza, la necesidad de procesos que terminen y el rol del factor gamma en procesos con ciclos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2050,
+   "fin_s": 2270
+  },
+  {
+   "inicio": "37:50",
+   "tema": "Temporal difference learning como híbrido",
+   "detalle": "Se introduce TD como combinación de muestreo de Monte Carlo y bootstrapping de dynamic programming, sin modelo explícito.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2270,
+   "fin_s": 2425
+  },
+  {
+   "inicio": "40:25",
+   "tema": "Regla de actualización TD y TD error",
+   "detalle": "Se escribe la actualización TD(0) con un solo paso muestreado y se define el TD error como diferencia entre el target y la estimación actual.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2425,
+   "fin_s": 2656
+  },
+  {
+   "inicio": "44:16",
+   "tema": "Convergencia, tasa de aprendizaje y sesgo de TD",
+   "detalle": "Se analiza la necesidad de decaer alpha para converger y por qué el bootstrapping introduce sesgo, aunque reduce la varianza.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2656,
+   "fin_s": 2820
+  },
+  {
+   "inicio": "47:00",
+   "tema": "Ejemplo Mars Rover con TD(0)",
+   "detalle": "Se recorre paso a paso la actualización TD sobre la misma trayectoria y se compara con Monte Carlo, notando que solo cambia el estado final.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2820,
+   "fin_s": 3139
+  },
+  {
+   "inicio": "52:19",
+   "tema": "Relación con Q-learning y uso de replay buffers",
+   "detalle": "Se conecta TD con Q-learning como su análogo para control y se discute el orden de las tuplas y el uso de replay buffers.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3139,
+   "fin_s": 3328
+  },
+  {
+   "inicio": "55:28",
+   "tema": "TD como puente entre DP y Monte Carlo",
+   "detalle": "Se resume que TD bootstrapea como DP y muestrea como Monte Carlo, y que la elección depende de datos, cómputo y memoria.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3328,
+   "fin_s": 3422
+  },
+  {
+   "inicio": "57:02",
+   "tema": "Comparación de propiedades entre los tres métodos",
+   "detalle": "Se completa una tabla con uso sin modelo, dominios continuos, supuesto de Markov, convergencia y sesgo para DP, Monte Carlo y TD.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3422,
+   "fin_s": 3668
+  },
+  {
+   "inicio": "1:01:08",
+   "tema": "Consistencia frente a insesgadez y estimadores no convergentes",
+   "detalle": "Se distingue entre estimador insesgado para datos finitos y consistente para datos infinitos, y se menciona que en función de aproximación algunos métodos ni convergen.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3668,
+   "fin_s": 3859
+  },
+  {
+   "inicio": "1:04:19",
+   "tema": "Por qué TD es sesgado y trade-offs generales",
+   "detalle": "Se explica que el sesgo de TD viene de bootstrapear con un valor incorrecto, y se resumen los trade-offs de sesgo, varianza, eficiencia de datos y cómputo.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3859,
+   "fin_s": 3922
+  },
+  {
+   "inicio": "1:05:22",
+   "tema": "Evaluación batch y ejemplo de Sutton y Barto",
+   "detalle": "Se plantea el escenario offline con ocho episodios reutilizables, donde se calcula el valor de B bajo Monte Carlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3922,
+   "fin_s": 4176
+  },
+  {
+   "inicio": "1:09:36",
+   "tema": "Monte Carlo, TD y máxima verosimilitud en batch",
+   "detalle": "Se muestra que Monte Carlo da V(A)=0 mientras TD da 3/4 porque aprovecha la estructura de Markov, y que TD equivale a DP con el modelo de máxima verosimilitud.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4176,
+   "fin_s": 4368
+  },
+  {
+   "inicio": "1:12:48",
+   "tema": "Cierre y anuncio del tema de control",
+   "detalle": "Se cierra la clase mencionando que la próxima sesión tratará control, es decir, cómo aprender la política óptima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4368,
+   "fin_s": 4389
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

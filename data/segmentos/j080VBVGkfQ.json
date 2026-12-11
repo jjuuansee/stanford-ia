@@ -1,0 +1,153 @@
+{
+ "resumen": "La clase de Stanford CS234 presenta el control model-free en aprendizaje por refuerzo: cómo un agente aprende buenas decisiones a partir de la experiencia directa, sin construir un modelo de dinámica ni de recompensas. Se revisa policy iteration con modelo conocido y se extiende a Monte Carlo on-policy, con políticas ε-greedy para explorar. Luego se estudian SARSA y Q-learning, sus condiciones de convergencia (GLIE) y el sesgo de maximización con double Q-learning.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Probabilidad, estadística y matemática",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "Control model-free",
+  "Monte Carlo on-policy control",
+  "Política ε-greedy",
+  "Balance exploración-explotación",
+  "Mejora monotónica de la política",
+  "Optimistic initialization",
+  "GLIE (greedy in the limit of infinite exploration)",
+  "SARSA",
+  "Q-learning",
+  "Off-policy learning",
+  "Sesgo de maximización",
+  "Double Q-learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Logística: sesiones opcionales y crédito extra",
+   "detalle": "Se explican las sesiones opcionales de profundización, cómo anotar la asistencia con un código y el crédito extra asociado.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5,
+   "fin_s": 163
+  },
+  {
+   "inicio": "02:43",
+   "tema": "Motivación: decidir sin modelo del mundo",
+   "detalle": "Se plantea cómo un agente toma buenas decisiones sin conocer la dinámica ni la recompensa, con ejemplos como Backgammon y otras aplicaciones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 163,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "On-policy vs. off-policy learning",
+   "detalle": "Se distingue aprender y evaluar la política que se usa de aprender sobre políticas alternativas combinando experiencia previa.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 413,
+   "fin_s": 476
+  },
+  {
+   "inicio": "07:56",
+   "tema": "Repaso de policy iteration con modelo conocido",
+   "detalle": "Se recuerda el algoritmo de policy iteration con dinámica y recompensa conocidas, su evaluación de política y la mejora monotónica.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 476,
+   "fin_s": 601
+  },
+  {
+   "inicio": "10:01",
+   "tema": "Estimar Q en lugar de modelar el entorno",
+   "detalle": "Se propone estimar la función Q directamente, y se describe Monte Carlo para evaluar Q de una política on-policy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 601,
+   "fin_s": 830
+  },
+  {
+   "inicio": "13:50",
+   "tema": "Falta de exploración y política ε-greedy",
+   "detalle": "Se muestra que una política greedy no explora y se introduce ε-greedy como forma simple de balancear exploración y explotación, junto con optimistic initialization y el supuesto de Markov.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 830,
+   "fin_s": 1217
+  },
+  {
+   "inicio": "20:17",
+   "tema": "Ejemplo de Monte Carlo Q con el Mars Rover",
+   "detalle": "Se trabaja un ejemplo numérico del Mars Rover con dos acciones, calculando los valores Q a partir de una trayectoria muestreada con ε-greedy.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1217,
+   "fin_s": 1681
+  },
+  {
+   "inicio": "28:01",
+   "tema": "Demostración de mejora monotónica con ε-greedy",
+   "detalle": "Se prueba algebraicamente que extraer una nueva política ε-greedy respecto de Q de la política anterior no empeora el valor.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1681,
+   "fin_s": 2251
+  },
+  {
+   "inicio": "37:31",
+   "tema": "Intuición y límites de Q aproximada",
+   "detalle": "Se explica intuitivamente por qué la exploración permite mejorar la política y por qué la garantía monotónica se pierde si Q solo se estima aproximadamente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2251,
+   "fin_s": 2665
+  },
+  {
+   "inicio": "44:25",
+   "tema": "Condición GLIE para converger al óptimo",
+   "detalle": "Se define GLIE como visitar infinitas veces todos los pares estado-acción mientras la política converge a la greedy, con ejemplo de decaimiento de ε.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2665,
+   "fin_s": 2789
+  },
+  {
+   "inicio": "46:29",
+   "tema": "Monte Carlo Control online y ejemplo greedy",
+   "detalle": "Se combina evaluación y mejora en Monte Carlo Control online con ε decreciente, y se calcula la nueva política greedy en el ejemplo del Mars Rover.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2789,
+   "fin_s": 3163
+  },
+  {
+   "inicio": "52:43",
+   "tema": "Métodos TD y el algoritmo SARSA",
+   "detalle": "Se extienden las actualizaciones TD al control con SARSA, que usa la siguiente acción efectivamente tomada, y se comparan sus ventajas frente a Q-learning.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3163,
+   "fin_s": 3644
+  },
+  {
+   "inicio": "1:00:44",
+   "tema": "Condiciones de convergencia de SARSA",
+   "detalle": "Se explican las condiciones sobre los learning rates y la necesidad de GLIE, junto con los casos donde no es posible satisfacerla.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3644,
+   "fin_s": 3932
+  },
+  {
+   "inicio": "1:05:32",
+   "tema": "Q-learning: actualización con el máximo",
+   "detalle": "Se presenta Q-learning, que actualiza usando el máximo sobre acciones siguientes, y se discute cuándo es más o menos conveniente que SARSA.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3932,
+   "fin_s": 4251
+  },
+  {
+   "inicio": "1:10:51",
+   "tema": "Sesgo de maximización y double Q-learning",
+   "detalle": "Se muestra con un ejemplo de un solo estado que tomar el máximo de estimaciones ruidosas introduce sesgo, y se propone double Q-learning para mitigarlo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4251,
+   "fin_s": 4647
+  },
+  {
+   "inicio": "1:17:27",
+   "tema": "Cierre y objetivos de la clase",
+   "detalle": "Se resumen los puntos clave: entender Monte Carlo on-policy control, SARSA y Q-learning, su velocidad de propagación y las condiciones de convergencia.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 4647,
+   "fin_s": 4666
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

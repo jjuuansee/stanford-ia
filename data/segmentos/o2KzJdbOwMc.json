@@ -1,0 +1,170 @@
+{
+ "resumen": "La clase presenta factor analysis como un modelo generativo con variable latente para casos con muchas más dimensiones que datos, y muestra cómo las Gaussianas con covarianza de rango deficiente se vuelven estimables al imponer estructura. Después introduce PCA como alternativa no probabilística, que busca subespacios de baja dimensión que capturan la mayor varianza de los datos.",
+ "temas": [
+  "Fundamentos de ML",
+  "Probabilidad, estadística y matemática",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "Factor analysis",
+  "Caso n << d (más dimensiones que datos)",
+  "Variable latente de baja dimensión",
+  "Covarianza isotrópica (σ²I)",
+  "Covarianza diagonal",
+  "MLE de la Gaussiana",
+  "Marginalización y condicionamiento de Gaussianas",
+  "EM aplicado a factor analysis",
+  "PCA",
+  "Centrado y escalado de datos",
+  "Proyección ortogonal y residual",
+  "Maximización de la varianza proyectada"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y mapa del curso",
+   "detalle": "Se ubica factor analysis y PCA dentro del recorrido de EM y se adelantan los temas siguientes como ICA y weak supervision.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 100
+  },
+  {
+   "inicio": "01:40",
+   "tema": "Caso n << d y la idea de variable latente",
+   "detalle": "Se explica por qué hay más dimensiones que datos, con el ejemplo de sensores en el campus, y por qué esto vuelve insostenible el ajuste directo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 100,
+   "fin_s": 412
+  },
+  {
+   "inicio": "06:52",
+   "tema": "Por qué la covarianza completa es problemática",
+   "detalle": "Al ajustar una Gaussiana, la covarianza muestral queda de rango menor que d, así que la inversa y el determinante no están bien definidos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 412,
+   "fin_s": 739
+  },
+  {
+   "inicio": "12:19",
+   "tema": "Recordatorio de MLE para Gaussianas",
+   "detalle": "Se repasa la maximización de la verosimilitud Gaussiana, la equivalencia con minimizar la log-verosimilitud y el estimador de la media cuando la covarianza es invertible.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 739,
+   "fin_s": 1030
+  },
+  {
+   "inicio": "17:10",
+   "tema": "Covarianza isotrópica σ²I y su MLE",
+   "detalle": "Se restringe la covarianza a un único parámetro escalar y se deriva el estimador de σ² como promedio de las varianzas en todas las dimensiones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1030,
+   "fin_s": 1517
+  },
+  {
+   "inicio": "25:17",
+   "tema": "Covarianza diagonal y transición al modelo factor",
+   "detalle": "Se estima una varianza por dimensión, que se reduce a d problemas unidimensionales, y se explica cómo reducir parámetros permite estimar con menos datos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1517,
+   "fin_s": 1934
+  },
+  {
+   "inicio": "32:14",
+   "tema": "Modelo factor: definición generativa",
+   "detalle": "Se define x = μ + Λz + ε, con z latente de dimensión s chica, Λ como mapa lineal aprendido y ε como ruido gaussiano en dimensión d.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1934,
+   "fin_s": 2215
+  },
+  {
+   "inicio": "36:55",
+   "tema": "Ejemplo de muestreo con d=2",
+   "detalle": "Se muestra paso a paso cómo se generan los datos: muestreo de z en 1D, proyección con Λ, desplazamiento por μ y agregado de ruido, con la analogía de sensores de temperatura.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2215,
+   "fin_s": 2660
+  },
+  {
+   "inicio": "44:20",
+   "tema": "Supuestos: linealidad, dimensión latente chica y λ compartida",
+   "detalle": "Se discuten las limitaciones del mapa lineal, cómo interpretar s como dimensión latente y por qué Λ y μ son comunes a todos los datos mientras cada z y ε son propios de cada muestra.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 2660,
+   "fin_s": 2946
+  },
+  {
+   "inicio": "49:06",
+   "tema": "Marginalización y condicionamiento de Gaussianas",
+   "detalle": "Se presentan las dos propiedades de las Gaussianas en forma de bloques, que son cerradas bajo marginalización y condicionamiento, y que permiten resolver el modelo factor en forma cerrada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2946,
+   "fin_s": 3354
+  },
+  {
+   "inicio": "55:54",
+   "tema": "Covarianza marginal del modelo factor",
+   "detalle": "Se calculan los bloques de la covarianza conjunta de (z, x) usando E[zzᵀ]=I, la independencia entre z y ε, y la forma ΛΛᵀ+Φ para la covarianza de x.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3354,
+   "fin_s": 3579
+  },
+  {
+   "inicio": "59:39",
+   "tema": "E-step de factor analysis",
+   "detalle": "El posterior de z dado x se obtiene por condicionamiento Gaussiano, y el M-step se reduce a estimar parámetros de una Gaussiana con z estimada.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3579,
+   "fin_s": 3806
+  },
+  {
+   "inicio": "1:03:26",
+   "tema": "Contexto histórico y transición a PCA",
+   "detalle": "Se contrastan las escuelas bayesiana y frecuentista de ML y se presenta PCA como la versión no probabilística que se compara con factor analysis.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3806,
+   "fin_s": 3929
+  },
+  {
+   "inicio": "1:05:29",
+   "tema": "Ejemplo de autos: dirección principal de variación",
+   "detalle": "Con datos de rendimiento de autos en ciudad y ruta se introduce la idea de una dirección principal y la reducción de dimensionalidad como objetivo.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3929,
+   "fin_s": 4469
+  },
+  {
+   "inicio": "1:14:29",
+   "tema": "Preprocesamiento: centrado y escalado",
+   "detalle": "Se centran los datos restando la media y se escala cada variable por su varianza muestral para que las unidades no afecten el resultado.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4469,
+   "fin_s": 4535
+  },
+  {
+   "inicio": "1:15:35",
+   "tema": "PCA como problema de optimización",
+   "detalle": "Se define el subespacio generado por direcciones ortonormales, se calcula la proyección de un punto como αᵢ = uᵢ·x y se expresa el error como residual.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4535,
+   "fin_s": 4808
+  },
+  {
+   "inicio": "1:20:08",
+   "tema": "Residual y preguntas sobre la proyección",
+   "detalle": "Se explica que minimizar el residual de la proyección es equivalente a maximizar la parte proyectada, y se responden preguntas sobre normalización y la forma de la proyección.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 4808,
+   "fin_s": 5090
+  },
+  {
+   "inicio": "1:24:50",
+   "tema": "Maximizar varianza y cierre de la clase",
+   "detalle": "Se plantea encontrar la dirección que maximiza la varianza proyectada, se anticipa que la solución es un problema de autovalores, y se cierra con los temas de la próxima clase, ICA y weak supervision.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5090,
+   "fin_s": 5354
+  }
+ ],
+ "modelo": "haiku"
+}

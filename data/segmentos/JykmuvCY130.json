@@ -1,0 +1,87 @@
+{
+ "resumen": "La clase presenta la librería matplotlib de Python y su modelo orientado a objetos, con figure y axis como base para hacer gráficos. Se muestran ejemplos de scatter plots, anotaciones, grillas de subplots, guardado de figuras, contour plots y heat maps con imshow, todos usados en los labs del curso.",
+ "temas": [
+  "Datos y evaluación",
+  "Logística del curso"
+ ],
+ "conceptos": [
+  "matplotlib",
+  "figure y axis",
+  "subplots",
+  "scatter plot",
+  "line plot",
+  "anotaciones de ejes",
+  "savefig",
+  "contour plot",
+  "outer product",
+  "imshow (heat map)",
+  "RNG reproducible"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a matplotlib y el modelo figure/axis",
+   "detalle": "Se presenta matplotlib como la librería principal de gráficos y se explica que subplots devuelve un objeto figure y un objeto axis, donde se hacen las llamadas a plot.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Scatter plot frente a line plot",
+   "detalle": "Se muestra que plot une los puntos con líneas y que agregar el marcador \"o\" produce un scatter plot, mencionando también el método scatter.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 63,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Anotaciones y modificación del axis",
+   "detalle": "Se explica que el axis es un objeto de Python que se puede cambiar por etapas (set_xlabel, etc.) y que los cambios se ven al volver a mostrar la figura.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 129,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Tamaño de figura y grillas de subplots",
+   "detalle": "Se cambia el tamaño de la figura de 8x8 a 12x3 y se arma una grilla con los argumentos rows y columns para llenar varios paneles antes de mostrarlos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 161,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Guardar figuras y valor de los gráficos",
+   "detalle": "Se presenta savefig para guardar gráficos para tareas o papers y se destaca la importancia de graficar fácilmente en estadística aplicada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 223,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Convenciones de los labs y RNG reproducible",
+   "detalle": "Se explica que los labs usan un estilo consistente de figuras con subplots y que el generador de números aleatorios por defecto se usa para obtener resultados reproducibles.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 255,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Contour plots con producto externo",
+   "detalle": "Se crean contour plots a partir de grillas de x e y y de una función evaluada sobre ellas, usando np.multiply.outer y ajustando la cantidad de contornos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 287,
+   "fin_s": 350
+  },
+  {
+   "inicio": "05:50",
+   "tema": "Heat map con imshow",
+   "detalle": "Se cierra mostrando que imshow genera un heat map a partir de un array de datos, como alternativa al contour plot.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 350,
+   "fin_s": 367
+  }
+ ],
+ "modelo": "haiku"
+}

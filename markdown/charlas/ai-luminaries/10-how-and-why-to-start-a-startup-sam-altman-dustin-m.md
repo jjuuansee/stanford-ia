@@ -1,0 +1,39 @@
+# How and Why to Start A Startup - Sam Altman & Dustin Moskovitz - Stanford CS183F: Startup School
+
+**AI Luminaries** · Clase 10 de 11 · 44 min · [Ver en YouTube](https://www.youtube.com/watch?v=ZoqgAy3h4OM)
+
+## Resumen
+
+Dustin Moskovitz, cofundador de Facebook y CEO de Asana, explica cuándo conviene fundar una startup y cuándo es mejor unirse a una empresa establecida, con datos sobre las bajas probabilidades de éxito, el impacto y el estilo de vida del fundador. Sam Altman complementa la charla con consejos sobre cultura de Silicon Valley, elección de cofundadores, búsqueda de product-market fit, primeros usuarios y ejecución sostenida.
+
+**Temas:** [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md) · [Logística del curso](../../temas/logistica-del-curso.md)
+
+**Conceptos:** Embudo de rondas de financiamiento, Unicornio (valuación de mil millones), Dilución y equity del fundador, Preferencia de liquidez de inversores, Impacto dentro de una empresa establecida, Pasión como motivación central, Product-market fit, Retención y frecuencia de uso, Ciclo de iteración rápida, Cofundador: valores, aptitud y habilidades, Estructura lean vs. hiperescalado, Ola tecnológica como oportunidad
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=ZoqgAy3h4OM) | **Presentación del curso y del orador** | Sam Altman presenta el curso sobre los primeros 100 días de una startup y a Dustin Moskovitz como orador invitado. |
+| [00:43](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=43s) | **Por qué pensar antes de fundar una startup** | Dustin plantea que conviene entender la motivación propia antes de decidir fundar, porque a veces la conclusión es unirse a una empresa existente. |
+| [02:16](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=136s) | **Embudo de financiamiento y dificultad creciente** | Se muestra que muy pocas startups llegan a ser unicornios o a tener seis rondas, y que el camino se vuelve más caro y competitivo. |
+| [03:49](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=229s) | **Fundar vs. unirse a empresa en etapa tardía** | Se comparan dos caminos financieros: fundar con alto riesgo y una salida de 100 millones frente a sumarse a una empresa en crecimiento con un paquete de opciones y salario alto. |
+| [07:01](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=421s) | **Impacto: unirse a una empresa establecida** | Se argumenta que trabajar en una empresa ya consolidada da acceso a una base enorme de usuarios e infraestructura, con ejemplos como Google Maps, Gchat y el botón Like. |
+| [08:33](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=513s) | **Mitos sobre el estilo de vida del fundador** | Se contrasta la imagen glamorosa de la película de Facebook con la realidad de estrés, presión del equipo, falta de control del tiempo y trabajo intenso. |
+| [10:41](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=641s) | **Pasión y el motivo correcto para fundar** | Dustin concluye que la mejor razón es sentir que no se puede no hacerlo, y comenta que a veces una idea conviene desarrollarla como feature dentro de una empresa existente, con ejemplos de su propia experiencia en Facebook. |
+| [13:47](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=827s) | **Preguntas: fundar dentro de una empresa existente** | Se responde cómo decidir entre crear un producto propio o construirlo dentro de una empresa existente, considerando si es un producto separado, su monetización y las barreras de competencia. |
+| [15:21](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=921s) | **Cómo cambió fundar entre 2004 y hoy** | Dustin explica que hoy hay más competencia, equipos más caros y mercados ya ocupados, aunque algunos costos como los de data centers bajaron. |
+| [15:52](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=952s) | **Riesgo: founder vs. primeros empleados** | Se describe el espectro de riesgo entre fundar y ser el empleado número 1000, con más información y menor riesgo a medida que se llega más tarde. |
+| [17:24](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1044s) | **Armar el equipo inicial y pasión vs. obsesión** | Dustin cuenta que el equipo inicial de Facebook se formó por redes de contactos de Harvard y reclutamiento temprano, y distingue entre interés y una obsesión patológica necesaria para sostener el proyecto años. |
+| [18:56](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1136s) | **Elegir cofundador y cierre de la charla** | Dustin recomienda elegir a alguien con quien se tenga historia compartida, comparando la relación con un matrimonio, y Sam cierra agradeciendo la charla. |
+| [20:30](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1230s) | **Qué hace especial a Silicon Valley** | Sam Altman sostiene que la clave es la creencia constante en el futuro y la cultura de apoyar ideas ambiciosas en lugar de descartarlas, a diferencia del fenómeno del tall poppy. |
+| [22:37](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1357s) | **Ideas originales y la próxima gran ola tecnológica** | Se explica que las startups exitosas nacen de ideas propias, no de copias, y que suelen aprovechar grandes olas como internet o smartphones, con machine learning como posible siguiente ola. |
+| [25:16](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1516s) | **Cofundadores: valores, aptitud y determinación** | Sam afirma que es más difícil fundar una empresa ambiciosa pero atrae gente apasionada, que un cofundador malo es peor que no tener ninguno y que la determinación es el valor más importante a buscar. |
+| [28:58](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1738s) | **Producto: pocos usuarios que lo aman** | Se propone empezar con un grupo pequeño de usuarios que aman el producto, medido por retención y frecuencia de uso, antes que buscar crecimiento absoluto. |
+| [31:05](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1865s) | **Hablar con usuarios de verdad** | Sam aclara que hablar con usuarios implica entrevistas profundas, observar su uso, preguntar por qué no recomendaron el producto o no pagaron, y no solo pedir una opinión general. |
+| [32:39](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=1959s) | **Estrategias para conseguir los primeros 100 usuarios** | Se repasan estrategias ordenadas de mejor a peor: contactar conocidos, enviar emails dirigidos, lograr prensa continua como Airbnb y, por último, pagar anuncios. |
+| [34:41](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=2081s) | **Ciclo de iteración y compromiso a largo plazo** | Se describe el ciclo de hablar con clientes, detectar dolores, construir, medir y repetir, y se resalta que las startups requieren una visión de diez años. |
+| [35:43](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=2143s) | **Mantenerse chico y luego escalar con buen equipo** | Sam sostiene que una empresa debe ser un bote rápido mientras experimenta y solo volverse grande cuando tiene product-market fit, contratando gente excelente en vez de mediocre. |
+| [37:50](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=2270s) | **Ejecución relentless, perseverancia y salud** | Se enfatiza la ejecución perfecta de los detalles, la importancia de no rendirse, dedicar mucho tiempo al reclutamiento y cuidar la salud y las relaciones personales. |
+| [39:55](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=2395s) | **Misión clara y comunicación del proyecto** | Sam explica que las startups más exitosas definen una misión clara en los primeros años y que el fundador debe comunicarla con claridad para atraer personas y usuarios. |
+| [40:58](https://www.youtube.com/watch?v=ZoqgAy3h4OM&t=2458s) | **Preguntas: valores, ideas, fundraising y escalado** | Se responde si priorizar pasión o habilidades al contratar, cómo mejorar en generar buenas ideas, cuándo levantar fondos y cómo reconocer el momento de escalar la empresa. |

@@ -1,0 +1,88 @@
+{
+ "resumen": "La clase presenta retrofitting, un método que combina embeddings de palabras obtenidos de forma distribucional con grafos de conocimiento como WordNet. El modelo ajusta los vectores con dos fuerzas opuestas: mantenerse fiel a los vectores originales y parecerse a los vecinos en el grafo. Se muestran ejemplos con el código del curso, sus limitaciones y extensiones como functional retrofitting.",
+ "temas": [
+  "NLP y embeddings",
+  "Grafos y GNNs"
+ ],
+ "conceptos": [
+  "retrofitting",
+  "representaciones distribucionales",
+  "grafos de conocimiento",
+  "WordNet",
+  "embeddings de palabras",
+  "GloVe",
+  "fidelidad al espacio original",
+  "hiperparámetros alpha y beta",
+  "solución degenerada",
+  "sinonimia vs. antonimia",
+  "functional retrofitting",
+  "graph embedding"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Bienvenida y motivación del retrofitting",
+   "detalle": "Se presenta la parte 6 de la serie sobre representaciones distribuidas y se plantea la tensión entre embeddings distribucionales y grafos de conocimiento.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Combinar grafos de conocimiento con embeddings",
+   "detalle": "Se explica que la pregunta es si se pueden combinar lo mejor de ambos mundos y se introduce el paper de Faruqui et al. 2015 como respuesta.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 34,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Modelo de retrofitting: dos fuerzas opuestas",
+   "detalle": "Se describe la función objetivo con un término de fidelidad a los vectores originales y otro que empuja cada vector hacia sus vecinos en el grafo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 67,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Efecto de alpha y beta en el ajuste",
+   "detalle": "Se analiza qué pasa al variar alpha y beta, y cómo los nodos conectados se acercan en el espacio resultante.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 129,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Ejemplos ilustrativos con el código del curso",
+   "detalle": "Se muestran casos simples con grafos pequeños, como un nodo conectado a dos vecinos y un triángulo completo, y cómo se encogen o equilibran los vectores.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 161,
+   "fin_s": 223
+  },
+  {
+   "inicio": "03:43",
+   "tema": "Solución degenerada y limitación de las aristas",
+   "detalle": "Se muestra que con alpha en 0 todos los vectores colapsan a un punto y se critica que el modelo asuma que toda arista implica similitud, lo que no sirve para antonimia.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 223,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Extensiones: functional retrofitting y graph embedding",
+   "detalle": "Se presenta functional retrofitting, que aprende distintos modos de retrofitting según la semántica de cada arista, y se conecta con la literatura de graph embedding.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 255,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Cierre: código y notebook para aplicar a WordNet",
+   "detalle": "Se mencionan snippets de código y el notebook bsm_03_retrofitting, recomendado para aplicar el método a WordNet en la primera tarea y el bake off.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 286,
+   "fin_s": 324
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

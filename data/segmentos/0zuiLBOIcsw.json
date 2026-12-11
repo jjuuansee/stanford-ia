@@ -1,0 +1,111 @@
+{
+ "resumen": "El video presenta el algoritmo de Louvain, un método greedy y escalable para detectar comunidades maximizando la modularity de un grafo. Explica sus dos fases iterativas, cómo calcular de forma eficiente el cambio de modularity al mover un nodo, y cómo se construye una jerarquía de comunidades, con un ejemplo de la red de llamadas telefónicas en Bélgica.",
+ "temas": [
+  "Grafos y GNNs",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Louvain algorithm",
+  "modularity",
+  "community detection",
+  "fase 1: movimientos locales",
+  "fase 2: agregación en super-nodos",
+  "ΔQ (delta modularity)",
+  "Σin y Σtot",
+  "jerarquía de comunidades (dendrograma)",
+  "optimización greedy",
+  "super-grafo ponderado",
+  "complejidad O(n log n)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Origen de Louvain y sus ventajas",
+   "detalle": "Se presenta el algoritmo, su escalabilidad O(n log n), su uso masivo y su soporte para grafos ponderados y jerárquicos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 68
+  },
+  {
+   "inicio": "01:08",
+   "tema": "Visión general en dos fases",
+   "detalle": "Se describe cómo cada pasada alterna una fase de optimización local de la modularity con una fase de agregación de comunidades.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 68,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Fase 1: movimientos locales de nodos",
+   "detalle": "Cada nodo empieza en su propia comunidad y se evalúa moverlo a la comunidad de sus vecinos según la ganancia de modularity.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 134,
+   "fin_s": 233
+  },
+  {
+   "inicio": "03:53",
+   "tema": "Cálculo de ΔQ en dos términos",
+   "detalle": "Se explica que el cambio de modularity al mover un nodo se separa en quitarlo de su comunidad actual y agregarlo a la nueva.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 233,
+   "fin_s": 327
+  },
+  {
+   "inicio": "05:27",
+   "tema": "Derivación de la modularity con Σin y Σtot",
+   "detalle": "Se define la modularity de una comunidad usando las estadísticas suficientes Σin (enlaces internos) y Σtot (suma de grados).",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 327,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Fórmula final de ΔQ con ki",
+   "detalle": "Se reescribe el cambio de modularity en función de Σin, Σtot, el grado ki del nodo y sus enlaces hacia la comunidad destino.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 450,
+   "fin_s": 578
+  },
+  {
+   "inicio": "09:38",
+   "tema": "Cierre de la fase 1 y criterio de parada",
+   "detalle": "Se muestra que la fase 1 itera sobre todos los nodos hasta alcanzar un máximo local de modularity, y que el orden de procesamiento casi no importa.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 578,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Fase 2: contracción en super-nodos",
+   "detalle": "Cada comunidad encontrada en la fase 1 se contrae en un super-nodo para construir la red del siguiente nivel.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 640,
+   "fin_s": 704
+  },
+  {
+   "inicio": "11:44",
+   "tema": "Construcción del super-grafo ponderado",
+   "detalle": "Se definen las aristas entre super-nodos como la suma de pesos entre comunidades, y los self-loops con las aristas internas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 704,
+   "fin_s": 797
+  },
+  {
+   "inicio": "13:17",
+   "tema": "Jerarquía de comunidades: ejemplo de Bélgica",
+   "detalle": "Se muestra cómo las comunidades se subdividen en niveles y cómo una red telefónica belga se separa en comunidades francófonas y neerlandófonas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 797,
+   "fin_s": 860
+  },
+  {
+   "inicio": "14:20",
+   "tema": "Resumen y conclusiones del algoritmo",
+   "detalle": "Se resume la modularity como medida de calidad de la partición y el enfoque greedy de Louvain con su estructura jerárquica.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 860,
+   "fin_s": 920
+  }
+ ],
+ "modelo": "haiku"
+}

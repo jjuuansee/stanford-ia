@@ -1,0 +1,163 @@
+{
+ "resumen": "Clase de CS230 sobre cómo mejorar aplicaciones con LLMs más allá del modelo base. Recorre prompt engineering (templates, few-shot, chaining, LLM judges), fine-tuning, RAG, workflows agénticos con memoria, tools y MCP, evals sobre un caso de soporte al cliente y sistemas multi-agente. Cierra con tendencias en IA como arquitecturas nuevas, multimodalidad y la velocidad del campo.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "prompt templates",
+  "few-shot prompting",
+  "chain of thought",
+  "prompt chaining",
+  "LLM as judge",
+  "RAG",
+  "HyDE",
+  "vector database",
+  "agentic workflows",
+  "MCP",
+  "memoria de trabajo y archival",
+  "evals y LLM traces",
+  "sistemas multi-agente"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y agenda de la clase",
+   "detalle": "Se presenta el objetivo de la clase, ir más allá del modelo base con técnicas de prompting, RAG, agentes y evals, y la agenda.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Limitaciones de los LLMs base",
+   "detalle": "Se discuten falta de conocimiento de dominio, información desactualizada, dificultad de control, bajo rendimiento en tareas específicas y límites de contexto como el needle in a haystack.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 222,
+   "fin_s": 856
+  },
+  {
+   "inicio": "14:16",
+   "tema": "Debate sobre RAG y dos ejes de mejora",
+   "detalle": "Se introduce RAG frente a contextos largos y se plantea mejorar el modelo base o la ingeniería alrededor de él.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 856,
+   "fin_s": 1109
+  },
+  {
+   "inicio": "18:29",
+   "tema": "Estudio BCG: centauros, cyborgs y frontera irregular",
+   "detalle": "Un estudio con consultores muestra dónde la IA ayuda y dónde no, y el valor de saber promptear.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1109,
+   "fin_s": 1300
+  },
+  {
+   "inicio": "21:40",
+   "tema": "Principios de diseño de prompts",
+   "detalle": "Se mejora un prompt con contexto, roles, reflexión, chain of thought y prompt templates personalizables.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1300,
+   "fin_s": 1677
+  },
+  {
+   "inicio": "27:57",
+   "tema": "Zero-shot vs few-shot prompting",
+   "detalle": "Se alinea el modelo con ejemplos en el prompt para clasificar el tono de reseñas, y se habla del largo de contexto útil.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1677,
+   "fin_s": 1933
+  },
+  {
+   "inicio": "32:13",
+   "tema": "Prompt chaining y debugging por pasos",
+   "detalle": "Dividir un prompt complejo en una cadena permite depurar y optimizar cada paso, con el costo de mayor latencia.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1933,
+   "fin_s": 2280
+  },
+  {
+   "inicio": "38:00",
+   "tema": "Testing de prompts y LLM judges",
+   "detalle": "Se explican comparaciones manuales y automáticas con herramientas como Promptfoo, y jueces LLM por pares, con rúbrica o por puntaje.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2280,
+   "fin_s": 2471
+  },
+  {
+   "inicio": "41:11",
+   "tema": "Fine-tuning y por qué evitarlo",
+   "detalle": "Se exponen sus costos, el riesgo de overfitting y el ejemplo del modelo ajustado con Slack que se comporta como una persona.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2471,
+   "fin_s": 2687
+  },
+  {
+   "inicio": "44:47",
+   "tema": "RAG: arquitectura básica",
+   "detalle": "Se explica cómo embeddings, vector database, retrieval y un prompt template fundamentan las respuestas en documentos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2687,
+   "fin_s": 3026
+  },
+  {
+   "inicio": "50:26",
+   "tema": "Mejoras de RAG: chunking y HyDE",
+   "detalle": "Se presentan técnicas para documentos largos y para acercar la consulta del usuario a los documentos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3026,
+   "fin_s": 3216
+  },
+  {
+   "inicio": "53:36",
+   "tema": "Workflows agénticos y cambio de paradigma",
+   "detalle": "Se define agentic AI según Andrew Ng y se contrasta el software determinístico con el difuso, con ejemplos de Workera y McKinsey.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3216,
+   "fin_s": 4015
+  },
+  {
+   "inicio": "1:06:55",
+   "tema": "Componentes de un agente: memoria, tools y MCP",
+   "detalle": "Se describen prompts, memoria de trabajo y archival, tools, niveles de autonomía y el Model Context Protocol frente a APIs directas.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4015,
+   "fin_s": 4651
+  },
+  {
+   "inicio": "1:17:31",
+   "tema": "Ejemplo del agente de viajes y cómo evaluarlo",
+   "detalle": "Se recorre un workflow paso a paso y se discuten métricas objetivas y subjetivas, y jueces LLM para tono.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4651,
+   "fin_s": 5138
+  },
+  {
+   "inicio": "1:25:38",
+   "tema": "Caso de estudio: agente de soporte al cliente",
+   "detalle": "Se descompone la tarea, se diseña el workflow y se plantean evals end to end, por componente, cuantitativas y cualitativas con traces.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5138,
+   "fin_s": 5665
+  },
+  {
+   "inicio": "1:34:25",
+   "tema": "Sistemas multi-agente y casa inteligente",
+   "detalle": "Se discuten paralelismo, reutilización y patrones jerárquicos o planos con un ejercicio de agentes para el hogar.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 5665,
+   "fin_s": 6188
+  },
+  {
+   "inicio": "1:43:08",
+   "tema": "Tendencias en IA y cierre",
+   "detalle": "Se tratan el posible plateau de los LLMs, la búsqueda de arquitecturas, la multimodalidad, la combinación de métodos y la rapidez del campo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 6188,
+   "fin_s": 6594
+  }
+ ],
+ "modelo": "sonnet"
+}

@@ -1,0 +1,129 @@
+{
+ "resumen": "Clase de Stanford CS336 que repasa las decisiones de arquitectura y hiperparámetros de los LLMs modernos desde un enfoque empírico, comparando lo que hicieron ~19 modelos recientes. Cubre pre-norm, RMSNorm, activaciones gated (SwiGLU), RoPE, proporciones de hiperparámetros, regularización, trucos de estabilidad (z-loss, QK norm) y variantes de attention como MQA/GQA y sliding window.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Transformers y atención",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "pre-norm vs post-norm",
+  "RMSNorm",
+  "SwiGLU / gated linear units",
+  "RoPE",
+  "d_ff = 4x o 8/3 d_model",
+  "aspect ratio",
+  "weight decay y learning rate schedule",
+  "z-loss",
+  "QK norm",
+  "KV cache",
+  "MQA y GQA",
+  "sliding window attention"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y recap del transformer",
+   "detalle": "Se presenta la lección, el transformer original frente a la variante moderna que se implementa en el assignment, y el enfoque de aprender de los ~19 modelos recientes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Pre-norm vs post-norm y double norm",
+   "detalle": "Se explica por qué casi todos usan LayerNorm fuera del residual stream por estabilidad y gradientes, y la nueva variante con norm antes y después de los bloques.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 255,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "RMSNorm y eliminación de bias",
+   "detalle": "RMSNorm reemplaza a LayerNorm por reducir memory movement aunque los flops sean pocos, y los modelos modernos omiten los términos de bias.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 669,
+   "fin_s": 1169
+  },
+  {
+   "inicio": "19:29",
+   "tema": "Activaciones y unidades gated (GLU)",
+   "detalle": "Repaso de ReLU, GeLU, Swish y las variantes GeGLU/SwiGLU, con evidencia empírica de que los GLU rinden consistentemente mejor.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1169,
+   "fin_s": 1730
+  },
+  {
+   "inicio": "28:50",
+   "tema": "Capas serie vs paralelas",
+   "detalle": "Se compara el bloque serial con el de attention y MLP en paralelo (GPT-J, PaLM) y se revisa la tabla de consenso entre modelos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1730,
+   "fin_s": 1947
+  },
+  {
+   "inicio": "32:27",
+   "tema": "Position embeddings y RoPE",
+   "detalle": "De sinusoidales y absolutos a RoPE, que rota queries y keys por bloques de 2 dimensiones para codificar solo posiciones relativas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1947,
+   "fin_s": 2456
+  },
+  {
+   "inicio": "40:56",
+   "tema": "Hiperparámetros: d_ff, heads y aspect ratio",
+   "detalle": "Reglas de thumb como d_ff = 4x (o 8/3x con GLU), dimensión por head constante y unos 128 hidden dims por layer, respaldadas por Kaplan et al.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2456,
+   "fin_s": 3273
+  },
+  {
+   "inicio": "54:33",
+   "tema": "Tamaño de vocabulario",
+   "detalle": "Los vocabularios crecieron de 30-50k a 100-250k tokens por el uso multilingüe y en producción.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3273,
+   "fin_s": 3400
+  },
+  {
+   "inicio": "56:40",
+   "tema": "Dropout y weight decay",
+   "detalle": "Se explica que el weight decay en pretraining no regulariza sino que mejora el training loss por su interacción con el learning rate schedule.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3400,
+   "fin_s": 3685
+  },
+  {
+   "inicio": "1:01:25",
+   "tema": "Preguntas sobre hiperparámetros",
+   "detalle": "Se discute por qué cayó el dropout, el rol de vocabularios grandes en idiomas minoritarios y los modelos multimodales.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3685,
+   "fin_s": 3906
+  },
+  {
+   "inicio": "1:05:06",
+   "tema": "Trucos de estabilidad: z-loss y QK norm",
+   "detalle": "Se estabilizan los dos softmax del transformer con z-loss en la salida y QK norm (o soft-capping) en attention.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3906,
+   "fin_s": 4544
+  },
+  {
+   "inicio": "1:15:44",
+   "tema": "MQA/GQA y KV cache",
+   "detalle": "Se analiza la arithmetic intensity en inferencia con KV cache y cómo multi-query y grouped-query attention reducen el costo de memoria.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 4544,
+   "fin_s": 5049
+  },
+  {
+   "inicio": "1:24:09",
+   "tema": "Sparse y sliding window attention",
+   "detalle": "Patrones de attention estructurados y la combinación moderna de un bloque full attention sin RoPE cada cuatro con bloques sliding window con RoPE.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 5049,
+   "fin_s": 5223
+  }
+ ],
+ "modelo": "sonnet"
+}

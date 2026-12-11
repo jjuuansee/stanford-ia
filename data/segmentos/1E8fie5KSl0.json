@@ -1,0 +1,168 @@
+{
+ "resumen": "La clase introduce label propagation, un método sin parámetros entrenables que propaga etiquetas por la red según el supuesto de homofilia, para clasificación semi-supervisada de nodos. Después presenta Correct and Smooth, que combina un predictor base (MLP o GNN) con propagación de errores y suavizado, y cierra con masked label prediction, un enfoque simple inspirado en BERT.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "label propagation",
+  "clasificación transductiva de nodos",
+  "aprendizaje semi-supervisado",
+  "homofilia",
+  "influencia en redes",
+  "matriz de adyacencia normalizada",
+  "propagación de errores",
+  "Correct and Smooth",
+  "masked label prediction",
+  "convergencia por epsilon",
+  "limitaciones de GNN con etiquetas",
+  "Open Graph Benchmark (OGB)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y temario de la clase",
+   "detalle": "Se presenta el tema de hoy, un enfoque alternativo a las GNN para clasificar nodos, y el temario con label propagation, Correct and Smooth y masked label prediction.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Clasificación transductiva semi-supervisada de nodos",
+   "detalle": "Se plantea el problema de asignar etiquetas a los nodos no etiquetados de una red conociendo solo unos pocos, y se explica por qué se llama transductivo y semi-supervisado.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 67,
+   "fin_s": 229
+  },
+  {
+   "inicio": "03:49",
+   "tema": "Homofilia e influencia como base del supuesto",
+   "detalle": "Se justifica que nodos conectados tienden a compartir etiquetas por homofilia (similitud previa) e influencia (las conexiones hacen converger características), con ejemplos de redes sociales y académicas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 229,
+   "fin_s": 611
+  },
+  {
+   "inicio": "10:11",
+   "tema": "Formalización del problema y notación",
+   "detalle": "Se define el grafo con matriz de adyacencia A, el vector de etiquetas Y en clasificación binaria y la distribución de probabilidad P(Yv) que hay que estimar para los nodos sin etiqueta.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 611,
+   "fin_s": 775
+  },
+  {
+   "inicio": "12:55",
+   "tema": "Label propagation: idea y regla de actualización",
+   "detalle": "Se explica que la probabilidad de un nodo es el promedio ponderado de la de sus vecinos, con inicialización en 0, 1 o 0.5 y actualización en paralelo o por nodos hasta converger, sin parámetros entrenables.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 775,
+   "fin_s": 1004
+  },
+  {
+   "inicio": "16:44",
+   "tema": "Ejemplo corrido y criterio de convergencia",
+   "detalle": "Se recorre a mano una iteración de label propagation sobre una red pequeña, se discute la diferencia entre actualizar en paralelo o con valores actuales, y se fija el criterio de parar con epsilon = 0.01.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1004,
+   "fin_s": 1389
+  },
+  {
+   "inicio": "23:09",
+   "tema": "Aplicaciones y limitaciones de label propagation",
+   "detalle": "Se muestran usos en clasificación de documentos, redes sociales y detección de fraude, y se señalan sus límites: no siempre converge, puede tardar cientos o miles de iteraciones y no usa atributos de los nodos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1389,
+   "fin_s": 1613
+  },
+  {
+   "inicio": "26:53",
+   "tema": "Motivación: límites de LP y GNN",
+   "detalle": "Se compara label propagation, que aprovecha las etiquetas pero ignora features, con GNN, que usa features pero predice de forma independiente, y se muestra con una línea de nodos un caso en que la GNN no puede distinguir dos nodos con etiquetas distintas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1613,
+   "fin_s": 2316
+  },
+  {
+   "inicio": "38:36",
+   "tema": "Correct and Smooth: visión general de los tres pasos",
+   "detalle": "Se presenta C&S como combinación en tres pasos: entrenar un predictor base (MLP o GNN), corregir sus errores propagándolos por el grafo y luego suavizar las predicciones con las etiquetas conocidas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2316,
+   "fin_s": 2536
+  },
+  {
+   "inicio": "42:16",
+   "tema": "Paso Correct: propagar errores con matriz normalizada",
+   "detalle": "Se calcula el error del predictor base en los nodos etiquetados y se difunde por el grafo asumiendo que los errores también son homofílicos, usando la matriz de difusión normalizada con autovalor máximo 1.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 2536,
+   "fin_s": 2854
+  },
+  {
+   "inicio": "47:34",
+   "tema": "Matriz de difusión normalizada y sus propiedades",
+   "detalle": "Se define la matriz D^(-1/2) A D^(-1/2) con self-loops, se demuestra que D^(1/2)·1 es autovector con autovalor 1 y se interpreta el peso de cada arista como función de los grados de sus nodos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2854,
+   "fin_s": 3179
+  },
+  {
+   "inicio": "52:59",
+   "tema": "Ejemplo de propagación de errores y su combinación",
+   "detalle": "Se muestra la propagación de errores durante tres iteraciones sobre el ejemplo y cómo se suma el error difundido, escalado por un hiperparámetro s, a la predicción soft del modelo base.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3179,
+   "fin_s": 3302
+  },
+  {
+   "inicio": "55:02",
+   "tema": "Preguntas sobre transductivo, inductivo y el hiperparámetro",
+   "detalle": "Se responde si el método sirve para inferencia en grafos nuevos (no, porque necesita ground truth), se sugiere usar propagación de predicciones y se explica que el hiperparámetro mide cuánta homofilia se asume.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3302,
+   "fin_s": 3589
+  },
+  {
+   "inicio": "59:49",
+   "tema": "Paso Smooth: suavizado con etiquetas fijas",
+   "detalle": "Se fijan las etiquetas reales en los nodos de entrenamiento, se propagan las predicciones con A·D como en label propagation, se combinan con un peso y se elige la clase de mayor score aunque las sumas no den 1.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3589,
+   "fin_s": 3789
+  },
+  {
+   "inicio": "1:03:09",
+   "tema": "Resultados de C&S en OGB Products",
+   "detalle": "Se muestra que C&S corrige errores del predictor base y que, en OGB Products, un MLP pasa de 63% a 80% con smoothing y a 84% con el pipeline completo, casi al nivel del estado del arte.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 3789,
+   "fin_s": 4015
+  },
+  {
+   "inicio": "1:06:55",
+   "tema": "Masked label prediction: inspiración en BERT",
+   "detalle": "Se toma la idea de masked word prediction de BERT: algunas etiquetas se enmascaran a cero, se concatenan como features y el modelo predice las ocultas, lo que sirve tanto en entrenamiento como en validación y test.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4015,
+   "fin_s": 4334
+  },
+  {
+   "inicio": "1:12:14",
+   "tema": "Preguntas sobre masked labels: propagación y transductividad",
+   "detalle": "Se aclara que la propagación de etiquetas en este método es implícita y depende de que el modelo haga message passing (un MLP no propaga), y que el enfoque funciona también en el setting inductivo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4334,
+   "fin_s": 4534
+  },
+  {
+   "inicio": "1:15:34",
+   "tema": "Cierre: comparación de los tres paradigmas",
+   "detalle": "Se resumen los tres paradigmas de ML en grafos, embeddings con random walks, GNN y label propagation, con sus supuestos, y se destaca que combinarlos, como en C&S, es una opción práctica.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 4534,
+   "fin_s": 4719
+  }
+ ],
+ "modelo": "haiku"
+}

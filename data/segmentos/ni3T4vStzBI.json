@@ -1,0 +1,90 @@
+{
+ "resumen": "La clase cierra la serie sobre representaciones contextuales en XCS224U. Repasa arquitecturas que no llegaron a verse (Transformer-XL, XLNet y DeBERTa) y cómo XLNet resuelve la limitación de independencia del MLM de BERT. Después discute la importancia de los datos de preentrenamiento y cierra con tendencias: autoregresivos vs. bidireccionales, seq2seq y el auge de modelos más chicos y eficientes.",
+ "temas": [
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "NLP y embeddings",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Transformer-XL",
+  "caché de estados y recurrencia",
+  "XLNet",
+  "modelado de lenguaje autoregresivo",
+  "permutaciones de orden de secuencia",
+  "DeBERTa",
+  "desacople de palabra y posición",
+  "BERT y independencia de tokens enmascarados",
+  "datos de preentrenamiento",
+  "modelos autoregresivos vs. bidireccionales",
+  "seq2seq",
+  "modelos pequeños y eficientes"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y plan de la clase final",
+   "detalle": "El profesor anuncia que resumirá la serie, mencionará arquitecturas que no alcanzó a ver y mirará hacia el futuro.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Transformer-XL y contextos largos",
+   "detalle": "Se explica cómo Transformer-XL cachea segmentos previos y los conecta recurrentemente para manejar secuencias largas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 35,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "XLNet: contexto bidireccional con pérdida autoregresiva",
+   "detalle": "XLNet muestrea distintos órdenes de la secuencia para combinar contexto bidireccional con un objetivo de modelado autoregresivo.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 67,
+   "fin_s": 97
+  },
+  {
+   "inicio": "01:37",
+   "tema": "DeBERTa y el desacople de palabra y posición",
+   "detalle": "DeBERTa separa la representación de contenido de la posicional y usa mecanismos de atención distintos para cada parte, para que la posición no domine a la palabra.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 97,
+   "fin_s": 127
+  },
+  {
+   "inicio": "02:07",
+   "tema": "Limitaciones de BERT y el aporte de XLNet",
+   "detalle": "Se repasan las cuatro limitaciones de BERT, se asocian con RoBERTa, ELECTRA y XLNet, y se explica el supuesto de independencia entre tokens predichos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 127,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Datos de preentrenamiento y su auditoría",
+   "detalle": "Se listan corpus de preentrenamiento como The Pile, Wikipedia o Reddit y se propone auditarlos para entender sus sesgos y limitaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 221,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Tendencias: autoregresivos, seq2seq y modelos pequeños",
+   "detalle": "Se plantea el auge de los modelos autoregresivos, la vigencia de BERT para representar oraciones y la tendencia hacia modelos más chicos y eficientes.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 255,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Invitación a participar en la innovación",
+   "detalle": "El profesor cierra alentando a los alumnos a contribuir a desarrollar modelos pequeños que sean eficientes y útiles.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 380,
+   "fin_s": 398
+  }
+ ],
+ "modelo": "haiku"
+}

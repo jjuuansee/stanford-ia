@@ -1,0 +1,209 @@
+{
+ "resumen": "La charla de Tao Wang (IBM Research y Stanford) analiza por qué fallan muchos sistemas de IA en el mundo real, como el caso de salud de IBM, y propone diseñar la IA como colaboradora y no como competidora del humano. Presenta tres casos de estudio: apoyo emocional en una comunidad online para embarazadas, lectura de cuentos con niños y AutoML inspirado en el trabajo colaborativo de científicos de datos.",
+ "temas": [
+  "Interacción humano-IA",
+  "IA y sociedad, ética y economía",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "Human-AI collaboration",
+  "Diseño centrado en el usuario (UCD)",
+  "Brecha entre ML y HCI",
+  "Human-in-the-loop",
+  "AI-in-the-loop",
+  "Sistema de apoyo emocional con moderación humana",
+  "Experimento de campo con grupo control",
+  "Explicaciones con attention",
+  "Story Buddy y generación de preguntas",
+  "AutoML",
+  "Over-reliance y segunda opinión",
+  "Sesgos sociales en cuentos infantiles"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y su trayectoria",
+   "detalle": "Tao Wang presenta su perfil entre IBM Research, Stanford y Northeastern y sus líneas de investigación en HCI e IA.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 0,
+   "fin_s": 72
+  },
+  {
+   "inicio": "01:12",
+   "tema": "Por qué fallan los sistemas de IA en la práctica",
+   "detalle": "Se revisan fracasos como el caso de salud de IBM, los ciclos de auge y caída de la IA y casos como Clippy y Tay.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 72,
+   "fin_s": 323
+  },
+  {
+   "inicio": "05:23",
+   "tema": "IA como competidor vs. colaborador del médico",
+   "detalle": "Se argumenta que los médicos rechazan la IA cuando la perciben como reemplazo, y se define la human-AI collaboration como objetivo de diseño.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 323,
+   "fin_s": 445
+  },
+  {
+   "inicio": "07:25",
+   "tema": "Brecha entre investigadores de ML y de HCI",
+   "detalle": "Se describe la desconexión entre quienes mejoran modelos y quienes estudian usuarios, y el método de user-centered design para cerrar ese circuito.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 445,
+   "fin_s": 576
+  },
+  {
+   "inicio": "09:36",
+   "tema": "Tres líneas de trabajo: salud, educación y data science",
+   "detalle": "Se presentan los tres casos de estudio y los enfoques de investigación que ilustra cada uno, incluido el closing the loop.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 576,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Diseño centrado en usuarios en comunidad online de embarazadas",
+   "detalle": "Se analizan publicaciones y respuestas de la comunidad con codificación cualitativa para identificar necesidades de apoyo emocional y tiempos de respuesta.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 637,
+   "fin_s": 822
+  },
+  {
+   "inicio": "13:42",
+   "tema": "Arquitectura human-in-the-loop del chatbot de apoyo",
+   "detalle": "Se describen los cinco módulos del sistema, incluido el clasificador de tipo de apoyo y el generador de respuestas neuronal entrenado con dos años de datos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 822,
+   "fin_s": 976
+  },
+  {
+   "inicio": "16:16",
+   "tema": "Experimento de campo de siete días en la comunidad",
+   "detalle": "Se comparan 3400 publicaciones asignadas al grupo control y al grupo experimental, con moderación humana de las respuestas de la IA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 976,
+   "fin_s": 1040
+  },
+  {
+   "inicio": "17:20",
+   "tema": "Resultados emocionales y caída de valencia positiva",
+   "detalle": "Se muestra que la IA reduce la negatividad emocional, y que las respuestas humanas bajan la valencia positiva, con una hipótesis temporal sin probar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1040,
+   "fin_s": 1135
+  },
+  {
+   "inicio": "18:55",
+   "tema": "Preguntas sobre identidad del bot y sostenibilidad",
+   "detalle": "Se discute por qué no se reveló que era IA, la necesidad de supervisión continua y el riesgo de simular interacción social a costo cero.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1135,
+   "fin_s": 1453
+  },
+  {
+   "inicio": "24:13",
+   "tema": "Impacto del bot en la actividad de toda la comunidad",
+   "detalle": "Se muestra que tras una respuesta oportuna de la IA, los intervalos entre respuestas humanas se acortan y la comunidad se vuelve más activa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1453,
+   "fin_s": 1736
+  },
+  {
+   "inicio": "28:56",
+   "tema": "Story Buddy: asistente para lectura de cuentos",
+   "detalle": "Se presenta el sistema que ayuda a padres y niños con la lectura, y el experimento 2x2 con 120 niños de 3 a 6 años.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1736,
+   "fin_s": 1893
+  },
+  {
+   "inicio": "31:33",
+   "tema": "Resultados de comprensión lectora y desafíos técnicos",
+   "detalle": "Se reporta que la conversación interactiva mejora la comprensión, y se enumeran los desafíos de curaduría de contenido y escalado técnico.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1893,
+   "fin_s": 2014
+  },
+  {
+   "inicio": "33:34",
+   "tema": "Dataset de preguntas educativas y modelo de generación",
+   "detalle": "Se explica la creación de un dataset con expertos en educación y la adaptación de un modelo sequence-to-sequence basado en Transformers.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 2014,
+   "fin_s": 2233
+  },
+  {
+   "inicio": "37:13",
+   "tema": "Diseño de interfaz que deja decidir al adulto",
+   "detalle": "Se muestran explicaciones con attention sobre las oraciones usadas y un flujo donde padres y docentes editan o descartan las preguntas generadas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2233,
+   "fin_s": 2361
+  },
+  {
+   "inicio": "39:21",
+   "tema": "AutoML inspirado en el flujo de científicos de datos",
+   "detalle": "Se mapea el ciclo de vida de data science con stakeholders y se presenta IBM AutoML, que selecciona algoritmos, hiperparámetros y pipelines.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2361,
+   "fin_s": 2580
+  },
+  {
+   "inicio": "43:00",
+   "tema": "Democratización de la IA y trabajo futuro",
+   "detalle": "Se plantean como líneas futuras la IA para equipos, la interacción multimodal y la accesibilidad para usuarios sin programación.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2580,
+   "fin_s": 2674
+  },
+  {
+   "inicio": "44:34",
+   "tema": "Detección de sesgos sociales en cuentos infantiles",
+   "detalle": "Se describe la anotación de cuentos de Gutenberg para detectar estereotipos de género y la idea de una herramienta NLP de apoyo a autores.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2674,
+   "fin_s": 2800
+  },
+  {
+   "inicio": "46:40",
+   "tema": "Anotación de datos con humanos y AI-in-the-loop",
+   "detalle": "Se presenta una herramienta de anotación con active learning y weak supervision, y el cambio de human-in-the-loop a AI-in-the-loop en flujos de trabajo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2800,
+   "fin_s": 2954
+  },
+  {
+   "inicio": "49:14",
+   "tema": "Over-reliance, segunda opinión y cierre de la charla",
+   "detalle": "Se discuten los problemas de sobreconfianza y subconfianza en la IA, y se cierra proponiendo que la IA se integre a un flujo humano de múltiples etapas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2954,
+   "fin_s": 3081
+  },
+  {
+   "inicio": "51:21",
+   "tema": "Preguntas sobre interfaces más allá del chat",
+   "detalle": "Se consulta por interfaces novedosas, y el orador menciona la multimodalidad como próximo paso para el cuento con imágenes y video.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3081,
+   "fin_s": 3204
+  },
+  {
+   "inicio": "53:24",
+   "tema": "Preguntas sobre la identidad revelada y la persona usada",
+   "detalle": "Se aclara que el bot operó con una persona de usuario sin revelar su naturaleza, y se propone un experimento futuro que compare condiciones de revelación.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3204,
+   "fin_s": 3329
+  },
+  {
+   "inicio": "55:29",
+   "tema": "Qué debe saber un diseñador para trabajar con IA",
+   "detalle": "Se sostiene que el UCD sigue vigente, pero que los diseñadores necesitan fundamentos de IA para colaborar con ingenieros y evitar sobre o subestimar capacidades.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3329,
+   "fin_s": 3516
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

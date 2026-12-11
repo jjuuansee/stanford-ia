@@ -1,0 +1,122 @@
+{
+ "resumen": "Clase de cierre de CS329A: repasa el curso (test-time y train-time scaling, evolución, tool-use, retrieval, planning) y presenta áreas de investigación futuras. Se ven tres papers sobre diversidad de reasoning chains, verificación y propuesta autónoma de tareas, luego un estudio sobre eficiencia de inferencia local (intelligence per watt) y direcciones abiertas como continual learning.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Sistemas, GPUs y eficiencia",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "Self-improvement loop",
+  "Test-time scaling",
+  "Multi-agent fine-tuning",
+  "Diversidad de reasoning chains",
+  "Meta-verification",
+  "DeepSeekMath-V2",
+  "Absolute Zero (proposer/solver)",
+  "Curriculum learning",
+  "Synthetic data flywheel",
+  "Intelligence per watt",
+  "Inferencia local vs cloud",
+  "Continual learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso del curso y qué es un agente",
+   "detalle": "Se recorren los temas del trimestre (test-time/train-time scaling, open-endedness, tool-use, retrieval, planning) y se recuerda cómo un agente generaliza a un LLM con workflows, verifiers y búsqueda.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 0,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Motivación de las áreas de investigación futuras",
+   "detalle": "Se plantean los tres cuellos de botella (diversidad, verificación, selección de datos) y el eje de eficiencia de la inteligencia.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 262,
+   "fin_s": 417
+  },
+  {
+   "inicio": "06:57",
+   "tema": "Multi-agent fine-tuning y diversidad de razonamiento",
+   "detalle": "Agentes generadores y críticos entrenados con debate y votación por mayoría evitan que el fine-tuning con datos sintéticos se estanque por falta de diversidad.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 417,
+   "fin_s": 858
+  },
+  {
+   "inicio": "14:18",
+   "tema": "Verificación y DeepSeekMath-V2",
+   "detalle": "Un verifier y un meta-verifier entrenados sin soluciones de referencia permiten un loop generador-verificador para demostraciones matemáticas, rompiendo el cuello de botella de verificación.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 858,
+   "fin_s": 1372
+  },
+  {
+   "inicio": "22:52",
+   "tema": "Absolute Zero: el modelo propone sus tareas",
+   "detalle": "Un mismo modelo propone y resuelve tareas de código (deducción, abducción, inducción) con recompensa por dificultad moderada, logrando curriculum learning sin datos humanos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1372,
+   "fin_s": 1901
+  },
+  {
+   "inicio": "31:41",
+   "tema": "Síntesis: synthetic data, generalización y dominios no verificables",
+   "detalle": "Se conecta con SWiRL, se resumen diversidad, verificación y selección de datos, y se discuten dominios difíciles de verificar y reward models que predicen simulaciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1901,
+   "fin_s": 2389
+  },
+  {
+   "inicio": "39:49",
+   "tema": "Costo de la inteligencia: eficiencia y demanda de compute",
+   "detalle": "Se introduce el trabajo sobre la explosión de demanda de compute en cloud y la energía necesaria para servirla.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2389,
+   "fin_s": 2586
+  },
+  {
+   "inicio": "43:06",
+   "tema": "Tipos de consultas y aceleradores locales",
+   "detalle": "La mayoría de las consultas a chatbots son simples y resolubles por modelos chicos, mientras la memoria de los aceleradores locales crece rápido.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2586,
+   "fin_s": 2748
+  },
+  {
+   "inicio": "45:48",
+   "tema": "Intelligence per watt: metodología y resultados",
+   "detalle": "Se define la métrica y se muestra que los modelos locales resuelven ~88.7% de las consultas, con mejora de 5.3x en dos años por modelos y hardware.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2748,
+   "fin_s": 3109
+  },
+  {
+   "inicio": "51:49",
+   "tema": "Direcciones abiertas: continual learning e infraestructura",
+   "detalle": "Se plantean preguntas sobre principios del test-time scaling, continual learning, infra para test-time scaling, serving híbrido local/cloud y optimización por energía.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3109,
+   "fin_s": 3532
+  },
+  {
+   "inicio": "58:52",
+   "tema": "Preguntas: memoria vs pesos y entornos",
+   "detalle": "Se discute si el continual learning pasa por memoria o actualización de pesos, in-context learning, cartridges y cómo se crean entornos para agentes.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3532,
+   "fin_s": 3941
+  },
+  {
+   "inicio": "1:05:41",
+   "tema": "Cierre del curso",
+   "detalle": "Las docentes agradecen a la clase y desean éxito en los proyectos y pósters.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3941,
+   "fin_s": 4062
+  }
+ ],
+ "modelo": "sonnet"
+}

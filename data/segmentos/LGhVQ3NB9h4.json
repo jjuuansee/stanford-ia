@@ -1,0 +1,217 @@
+{
+ "resumen": "La clase repasa el aprendizaje por refuerzo sin modelo y el relabeling retrospectivo (HER), y luego introduce el model-based RL para multitarea, cuando solo cambia la función de recompensa. Después analiza cómo planificar con un modelo aprendido (gradientes, muestreo, MPC) y cómo tratarlo con observaciones de alta dimensión como imágenes, mediante espacios latentes, predicción de video o predicción de cantidades de interés.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Meta-learning, multitarea y transfer",
+  "Modelos generativos (difusión, VAE, GAN, flujos)"
+ ],
+ "conceptos": [
+  "model-based RL",
+  "hindsight experience replay (HER)",
+  "goal-conditioned RL",
+  "planning con backpropagation",
+  "optimización sin gradientes (random shooting, cross entropy method)",
+  "model-predictive control (MPC)",
+  "compounding errors",
+  "espacio latente (embedding)",
+  "spatial softmax",
+  "colapso de la representación",
+  "predicción de video condicionada por acciones",
+  "trade-offs model-based vs model-free"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:05",
+   "tema": "Objetivos y repaso de RL model-free",
+   "detalle": "Se presentan los objetivos de la clase y se repasan policy gradients y Q-learning como métodos sin modelo del entorno.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 5,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "Multi-task RL y goal-conditioned RL",
+   "detalle": "Se define la tarea como un MDP, se integra el identificador de tarea al estado y se describe el caso de condicionar por meta.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 199,
+   "fin_s": 325
+  },
+  {
+   "inicio": "05:25",
+   "tema": "Hindsight relabeling (HER) y preguntas",
+   "detalle": "Se explica cómo reetiquetar experiencias con metas alcanzadas y se responden dudas sobre estados malos, selección del buffer y costo de entrenamiento.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 325,
+   "fin_s": 883
+  },
+  {
+   "inicio": "14:43",
+   "tema": "Resultados experimentales de HER",
+   "detalle": "Se muestran resultados en manipulación robótica simulada, donde el relabeling mejora la exploración frente a count-based y a la versión base.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 883,
+   "fin_s": 916
+  },
+  {
+   "inicio": "15:16",
+   "tema": "Model-based RL: idea y modelo de dinámica",
+   "detalle": "Se introduce aprender un modelo de la dinámica del entorno por aprendizaje supervisado, lo que mejora la eficiencia de datos y permite reutilizarlo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 916,
+   "fin_s": 1042
+  },
+  {
+   "inicio": "17:22",
+   "tema": "Dinámica compartida en problemas multitarea",
+   "detalle": "Se argumenta que, si solo cambia la recompensa entre tareas, estimar el modelo es un problema de una sola tarea, con ejemplos de robótica, diálogo y conducción.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 1042,
+   "fin_s": 1233
+  },
+  {
+   "inicio": "20:33",
+   "tema": "Optimizar acciones con backpropagation",
+   "detalle": "Se describe planificar optimizando una secuencia de acciones por gradiente a través del modelo aprendido, y se aclara que no hace falta interactuar con el entorno en ese paso.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1233,
+   "fin_s": 1489
+  },
+  {
+   "inicio": "24:49",
+   "tema": "Optimización sin gradientes con muestreo",
+   "detalle": "Se presentan random shooting, cross entropy method y métodos evolutivos para elegir secuencias de acciones, con sus ventajas en acciones discretas o de horizonte corto.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1489,
+   "fin_s": 1646
+  },
+  {
+   "inicio": "27:26",
+   "tema": "Fallas del planning y reentrenamiento con datos nuevos",
+   "detalle": "Se discute cómo la optimización explota los errores del modelo y los errores compuestos, y cómo reentrenar con datos recolectados en esas regiones.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1646,
+   "fin_s": 1865
+  },
+  {
+   "inicio": "31:05",
+   "tema": "Model-predictive control (MPC)",
+   "detalle": "Se explica replanificar en cada paso ejecutando solo la primera acción, lo que corrige errores a costa de más cómputo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1865,
+   "fin_s": 2022
+  },
+  {
+   "inicio": "33:42",
+   "tema": "Model-based multitarea según la forma de la recompensa",
+   "detalle": "Se distingue cuando la recompensa es conocida (planificar con ella) de cuando hay que aprenderla con clasificadores o meta-learning, con ejemplos de escritura y manipulación.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 2022,
+   "fin_s": 2586
+  },
+  {
+   "inicio": "43:06",
+   "tema": "Observaciones de imagen: desafíos y tres enfoques",
+   "detalle": "Se plantea que con imágenes no hay estado accesible ni fórmula de recompensa, y se presentan tres vías: modelo en espacio latente, modelo sobre observaciones y modelo de cantidades alternativas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2586,
+   "fin_s": 2713
+  },
+  {
+   "inicio": "45:13",
+   "tema": "Modelos en espacio latente y recompensa por distancia",
+   "detalle": "Se define aprender un embedding de las observaciones y usar como recompensa la distancia negativa entre el embedding actual y el de la meta.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2713,
+   "fin_s": 2903
+  },
+  {
+   "inicio": "48:23",
+   "tema": "Embedding entrenado con autoencoder y spatial softmax",
+   "detalle": "Se describe entrenar embedding y modelo juntos con reconstrucción de imágenes, y cómo el spatial softmax produce puntos 2D que siguen objetos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2903,
+   "fin_s": 3390
+  },
+  {
+   "inicio": "56:30",
+   "tema": "Colapso del embedding y limitaciones de la reconstrucción",
+   "detalle": "Se explica por qué minimizar solo el error del modelo lleva a una representación trivial, y cómo la reconstrucción puede ignorar objetos pequeños relevantes.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3390,
+   "fin_s": 3681
+  },
+  {
+   "inicio": "1:01:21",
+   "tema": "Modelado directo sobre observaciones con predicción de video",
+   "detalle": "Se entrena un modelo de predicción de video condicionado a acciones y se planifica en el espacio de observaciones sin representación explícita del estado.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3681,
+   "fin_s": 3906
+  },
+  {
+   "inicio": "1:05:06",
+   "tema": "Visual MPC y especificación de objetivos",
+   "detalle": "Se muestra cómo planificar con el modelo de video usando metas como movimientos de píxeles o imágenes objetivo, y cómo sirve para muchas tareas con un solo modelo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3906,
+   "fin_s": 4101
+  },
+  {
+   "inicio": "1:08:21",
+   "tema": "Predicción de cantidades de interés tipo Q-learning",
+   "detalle": "Se propone predecir resultados específicos como agarrar o colisionar, lo que se conecta con Q-learning, con la limitación de tener que definirlos y observarlos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4101,
+   "fin_s": 4232
+  },
+  {
+   "inicio": "1:10:32",
+   "tema": "Trade-offs entre model-based y model-free",
+   "detalle": "Se comparan ventajas como reutilización y eficiencia de datos con desventajas como el desajuste del objetivo y la dificultad de aprender el modelo, frente a los métodos model-free.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4232,
+   "fin_s": 4391
+  },
+  {
+   "inicio": "1:13:11",
+   "tema": "Cierre y anticipo de meta-RL",
+   "detalle": "Se resumen los temas de la clase y se anuncia que las próximas clases tratarán meta-reinforcement learning para adaptarse rápido a tareas nuevas.",
+   "etiqueta": "Meta-learning, multitarea y transfer",
+   "inicio_s": 4391,
+   "fin_s": 4423
+  },
+  {
+   "inicio": "1:13:43",
+   "tema": "Preguntas sobre spatial softmax y coordenadas",
+   "detalle": "Se explica con detalle la operación de spatial softmax, la esperanza sobre cada feature map y por qué es diferenciable para backpropagation.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 4423,
+   "fin_s": 4618
+  },
+  {
+   "inicio": "1:16:58",
+   "tema": "Preguntas sobre funciones objetivo en observaciones",
+   "detalle": "Se discuten clasificadores de éxito, modelos de video con latentes tipo VAE y pérdidas alternativas como GAN o likelihood.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4618,
+   "fin_s": 4906
+  },
+  {
+   "inicio": "1:21:46",
+   "tema": "Por qué HER funciona: compartir datos y curriculum",
+   "detalle": "Se explica que los éxitos accidentales de una tarea sirven para otras y que las tareas más fáciles funcionan como curriculum.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4906,
+   "fin_s": 5002
+  },
+  {
+   "inicio": "1:23:22",
+   "tema": "Distribución de metas y exploración con máxima entropía",
+   "detalle": "Se responde sobre elegir metas con alta entropía para explorar mejor, y se menciona Skew-Fit como referencia.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 5002,
+   "fin_s": 5079
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

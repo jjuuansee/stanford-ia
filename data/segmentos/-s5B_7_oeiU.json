@@ -1,0 +1,97 @@
+{
+ "resumen": "Christopher Potts presenta la segunda parte de una serie sobre comprensión del lenguaje con grounding, enfocada en los speakers como modelos que generan lenguaje a partir de un estado del mundo. Usa como caso base la tarea de referencia de color (corpus de XKCD), describe un encoder-decoder simple con teacher forcing y propone variantes y otras tareas de generación con grounding, como image captioning y visual question answering.",
+ "temas": [
+  "NLP y embeddings",
+  "Redes neuronales y backpropagation",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "grounded language understanding",
+  "natural language generation",
+  "speakers",
+  "referencia de color",
+  "encoder-decoder",
+  "embeddings de tokens",
+  "softmax y predicción del siguiente token",
+  "teacher forcing",
+  "weight tying",
+  "señal de error y actualización de pesos",
+  "image captioning",
+  "visual question answering"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:04",
+   "tema": "Introducción a los speakers y el grounding",
+   "detalle": "Potts ubica la unidad como una tarea de generación de lenguaje donde el speaker pasa del mundo no lingüístico al lenguaje.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4,
+   "fin_s": 37
+  },
+  {
+   "inicio": "00:37",
+   "tema": "Tarea de referencia de color con corpus XKCD",
+   "detalle": "Se describe el corpus de Monroe et al. y la tarea de producir descripciones de parches de color, desde palabras simples hasta descripciones complejas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 37,
+   "fin_s": 71
+  },
+  {
+   "inicio": "01:11",
+   "tema": "Arquitectura baseline encoder-decoder",
+   "detalle": "El encoder transforma una representación del color en un estado oculto y el decoder genera la secuencia token por token.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 71,
+   "fin_s": 102
+  },
+  {
+   "inicio": "01:42",
+   "tema": "Predicción del decoder y señal de error",
+   "detalle": "Se explica cómo se combina el embedding del token de inicio con el estado oculto, cómo softmax predice el siguiente token y cómo la comparación con el token real produce el error.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 102,
+   "fin_s": 164
+  },
+  {
+   "inicio": "02:44",
+   "tema": "Teacher forcing durante el entrenamiento",
+   "detalle": "Se muestra que en entrenamiento el decoder recibe el token correcto del dato aunque haya predicho mal, y se recorren los timesteps siguientes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 164,
+   "fin_s": 227
+  },
+  {
+   "inicio": "03:47",
+   "tema": "Decodificación en inferencia sin ground truth",
+   "detalle": "Sin la secuencia de referencia, el decoder usa sus propias predicciones como entrada del siguiente paso hasta generar el token de stop.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 227,
+   "fin_s": 259
+  },
+  {
+   "inicio": "04:19",
+   "tema": "Variantes: capas, weight tying y teacher forcing",
+   "detalle": "Se mencionan encoders y decoders más profundos, el tying de embeddings con el clasificador y la posibilidad de abandonar el teacher forcing en parte del entrenamiento.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 259,
+   "fin_s": 353
+  },
+  {
+   "inicio": "05:53",
+   "tema": "Recordatorio del color en cada timestep",
+   "detalle": "Se explica la modificación de Monroe et al. 2016 que agrega en cada paso la representación del color para evitar que el modelo olvide qué describe en secuencias largas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 353,
+   "fin_s": 416
+  },
+  {
+   "inicio": "06:56",
+   "tema": "Generalización a otras tareas de grounding",
+   "detalle": "Se presentan image captioning, scene description, visual question answering e instruction giving como casos del mismo esquema de generación condicionada.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 416,
+   "fin_s": 465
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

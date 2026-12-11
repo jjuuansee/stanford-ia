@@ -1,0 +1,121 @@
+{
+ "resumen": "Clase de Stanford AA203 sobre dynamic programming estocástico en Markov decision processes (MDPs) con perturbaciones aleatorias. Se extiende la ecuación de Bellman al caso estocástico, se resuelven un ejemplo de inventory control y LQR estocástico, y se introduce el setting de horizonte infinito con discount factor, value function y Q function como puente hacia reinforcement learning.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Markov decision process",
+  "disturbance estocástico",
+  "principio de optimalidad",
+  "ecuación de Bellman estocástica",
+  "risk-neutral",
+  "inventory control",
+  "LQR estocástico",
+  "horizonte infinito",
+  "discount factor",
+  "value function",
+  "Q function",
+  "transition kernel"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Formulación del MDP con disturbances",
+   "detalle": "Se agrega al modelo discreto un disturbance wk aleatorio que depende solo del estado y control actuales, y el costo pasa a ser una esperanza.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 450
+  },
+  {
+   "inicio": "07:30",
+   "tema": "Preguntas sobre la propiedad Markov",
+   "detalle": "Se aclara cómo el estado media la dependencia con la historia de disturbances y por qué se toma la expectativa del costo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 450,
+   "fin_s": 780
+  },
+  {
+   "inicio": "13:00",
+   "tema": "Supuestos clave y formulación risk-neutral",
+   "detalle": "Se resumen los supuestos del modelo (Markoviano, closed-loop, costo aditivo, risk-neutral), alternativas risk-sensitive y minimax, y diferencias de notación entre comunidades.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 780,
+   "fin_s": 1035
+  },
+  {
+   "inicio": "17:15",
+   "tema": "Principio de optimalidad y DP estocástico",
+   "detalle": "Se enuncia el principio de optimalidad y el algoritmo de dynamic programming hacia atrás con la expectativa sobre un solo wk por etapa.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1035,
+   "fin_s": 1412
+  },
+  {
+   "inicio": "23:32",
+   "tema": "Ejemplo: control de inventario",
+   "detalle": "Se plantea el problema de un warehouse con estado de stock, compras como control, demanda aleatoria y costo cuadrático.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1412,
+   "fin_s": 1740
+  },
+  {
+   "inicio": "29:00",
+   "tema": "Discusión del modelo de inventario",
+   "detalle": "Se responden dudas sobre la incertidumbre de la demanda, la restricción de capacidad y el orden de eventos.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1740,
+   "fin_s": 1980
+  },
+  {
+   "inicio": "33:00",
+   "tema": "Recursión de Bellman a mano",
+   "detalle": "Se resuelve la recursión desde J3 hacia atrás, calculando J2 para x2=0 y la política óptima de compra.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 1980,
+   "fin_s": 2590
+  },
+  {
+   "inicio": "43:10",
+   "tema": "Resultados y costo computacional",
+   "detalle": "Se comentan los valores óptimos y la política resultante, y cómo DP escala con el número de estados y requiere discretizar espacios continuos.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2590,
+   "fin_s": 2760
+  },
+  {
+   "inicio": "46:00",
+   "tema": "LQR estocástico con ruido gaussiano",
+   "detalle": "Se muestra que con ruido gaussiano de media cero la política lineal es la misma que en LQR determinista y solo se suma una constante al costo (término de traza).",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2760,
+   "fin_s": 3270
+  },
+  {
+   "inicio": "54:30",
+   "tema": "MDPs de horizonte infinito y discount factor",
+   "detalle": "Se introducen el setting estacionario, las rewards, el discount factor gamma y las políticas estacionarias.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3270,
+   "fin_s": 3696
+  },
+  {
+   "inicio": "1:01:36",
+   "tema": "Bellman de horizonte infinito y value function",
+   "detalle": "Se presenta la ecuación de punto fijo para V star, la ecuación para una política dada y la notación del transition kernel T.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3696,
+   "fin_s": 4197
+  },
+  {
+   "inicio": "1:09:57",
+   "tema": "Q function y adelanto de la próxima clase",
+   "detalle": "Se define la Q function y su ecuación de Bellman, y se explica por qué facilita obtener acciones óptimas cuando el transition kernel es desconocido, adelantando value iteration y policy iteration.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4197,
+   "fin_s": 4621
+  }
+ ],
+ "modelo": "sonnet"
+}

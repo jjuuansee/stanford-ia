@@ -1,0 +1,137 @@
+{
+ "resumen": "Colin Megill, de Polis, presenta esta plataforma open source de deliberación a gran escala, en la que los participantes votan statements y se agrupan con PCA y K-means para encontrar consensos. Cuenta casos de uso en gobiernos, el paper con Anthropic sobre LLMs, el vínculo con Community Notes de Twitter y proyectos de OpenAI y DeepMind. En el cierre, discute robustez frente a adversarios, vote prediction y si los clusters realmente son emergentes.",
+ "temas": [
+  "IA y sociedad, ética y economía",
+  "Probabilidad, estadística y matemática",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "Polis",
+  "sparse matrix de votos",
+  "PCA y K-means",
+  "consenso entre grupos",
+  "robustez adversarial",
+  "synthetic voters",
+  "vote prediction con LLMs",
+  "summarization con grounding",
+  "Community Notes",
+  "matrix factorization",
+  "Habermas machine",
+  "verificación de identidad anónima"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de Colin y del proyecto Polis",
+   "detalle": "Colin cuenta su background, el paso de startup a nonprofit en 2019 y los gobiernos que usan la plataforma.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Qué es Polis y cómo funciona",
+   "detalle": "Se explica el sistema de statements votados (agree/disagree/pass), la matriz sparse y el uso de PCA y K-means para agrupar personas y hallar consenso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 162,
+   "fin_s": 540
+  },
+  {
+   "inicio": "09:00",
+   "tema": "Robustez y ataques adversariales al voto",
+   "detalle": "Se discute el caso Uber en Taiwán, la dificultad de detectar bots y votantes sintéticos con LLMs y el rol de la verificación de identidad.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 540,
+   "fin_s": 1047
+  },
+  {
+   "inicio": "17:27",
+   "tema": "Ejemplo adversarial: expertos sintéticos",
+   "detalle": "Un caso hipotético de UK muestra cómo un actor con intereses económicos podría inyectar clusters falsos y expertos sintéticos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1047,
+   "fin_s": 1266
+  },
+  {
+   "inicio": "21:06",
+   "tema": "Cómo emergen los statements: caso San Juan",
+   "detalle": "Con el ejemplo del land bank en San Juan Islands se muestra cómo se ven los statements, el consenso entre grupos y los temas controversiales.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1266,
+   "fin_s": 1547
+  },
+  {
+   "inicio": "25:47",
+   "tema": "Paper con Anthropic: LLMs en Polis",
+   "detalle": "Se presentan tareas de moderación, summarization con grounding y vote prediction, junto con los riesgos de reemplazar personas por LLMs.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1547,
+   "fin_s": 1836
+  },
+  {
+   "inicio": "30:36",
+   "tema": "Topic modeling con LLM y despliegues reales",
+   "detalle": "Claude hace topic modeling en contexto sobre las salidas estadísticas, y se mencionan despliegues de UNDP en Timor-Leste y de Sitra en Finlandia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1836,
+   "fin_s": 2157
+  },
+  {
+   "inicio": "35:57",
+   "tema": "DeepMind, Habermas machine y declaraciones colectivas",
+   "detalle": "Se comenta el paper de DeepMind sobre LLMs que redactan statements de consenso y cómo llevar eso a Polis con ratings.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2157,
+   "fin_s": 2538
+  },
+  {
+   "inicio": "42:18",
+   "tema": "Grants de OpenAI y constitución de Anthropic",
+   "detalle": "Se cuentan los proyectos de alineación con valores humanos del programa de OpenAI y el experimento de Anthropic con una constitución votada.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2538,
+   "fin_s": 2766
+  },
+  {
+   "inicio": "46:06",
+   "tema": "Community Notes de Twitter y consenso",
+   "detalle": "Se explica cómo Community Notes usa matrix factorization para mostrar notas aprobadas por gente que vota distinto, y que en el fondo es un sistema de respuesta colectiva.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2766,
+   "fin_s": 3211
+  },
+  {
+   "inicio": "53:31",
+   "tema": "Conexión con ciencia política y oportunidades",
+   "detalle": "Colin plantea unir sistemas open source de mapeo de opiniones con unidades de policy innovation, y se abre el espacio de preguntas.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3211,
+   "fin_s": 3404
+  },
+  {
+   "inicio": "56:44",
+   "tema": "Problemas abiertos: clustering y vote prediction",
+   "detalle": "Se discuten alternativas de clustering (UMAP, jerárquico, basado en grafos) y mejorar la vote prediction con matrix factorization y LLMs.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3404,
+   "fin_s": 3754
+  },
+  {
+   "inicio": "1:02:34",
+   "tema": "¿Es realmente emergente? Debate sobre clusters",
+   "detalle": "Un estudiante cuestiona si el algoritmo fijo impone estructura y propone que los participantes definan los clusters a partir de meta-preguntas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3754,
+   "fin_s": 4259
+  },
+  {
+   "inicio": "1:10:59",
+   "tema": "Escala, datos abiertos y cierre",
+   "detalle": "Colin invita a abrir un issue en GitHub, habla de la escala de las conversaciones y del posible rol futuro de los LLMs, antes de cerrar la clase.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4259,
+   "fin_s": 4408
+  }
+ ],
+ "modelo": "sonnet"
+}

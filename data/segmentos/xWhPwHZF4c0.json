@@ -1,0 +1,113 @@
+{
+ "resumen": "Un video de la serie STATS-PY sobre Bayesian Additive Regression Trees (BART), un método de ensamble basado en árboles de decisión que, a diferencia de bagging, random forest y boosting, modifica árboles existentes mediante perturbaciones aleatorias en lugar de ajustar árboles nuevos. Se explica su base bayesiana (prior, posterior y MCMC), su comparación con boosting en el dataset Heart y por qué suele funcionar bien sin mucho tuning.",
+ "temas": [
+  "Regresión y clasificación",
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "BART (Bayesian Additive Regression Trees)",
+  "Ensamble de árboles de decisión",
+  "Bagging y random forest",
+  "Boosting sobre residuos",
+  "Perturbaciones de árboles",
+  "Residuo parcial",
+  "Burn-in",
+  "Prior y posterior bayesianos",
+  "MCMC",
+  "Intervalos de incertidumbre por percentiles",
+  "Overfitting y tasa de aprendizaje lenta",
+  "Dataset Heart"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a BART y su relación con otros ensambles",
+   "detalle": "Se presenta BART como método de ensamble con árboles y se lo compara con bagging, random forest y boosting.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 61
+  },
+  {
+   "inicio": "01:01",
+   "tema": "BART frente a boosting y random forest",
+   "detalle": "Se explica que BART combina el muestreo aleatorio de random forest con el ajuste sobre residuos de boosting, con una novedad en la generación de árboles.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 61,
+   "fin_s": 124
+  },
+  {
+   "inicio": "02:04",
+   "tema": "Estructura general: K árboles y B iteraciones",
+   "detalle": "Se describe la idea de K árboles que arrancan desde el nodo raíz y se perturban en B pasos, con la predicción final como promedio.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 124,
+   "fin_s": 250
+  },
+  {
+   "inicio": "04:10",
+   "tema": "Notación y predicción inicial del algoritmo",
+   "detalle": "Se formaliza la notación de las predicciones por árbol e iteración y la predicción inicial como promedio de Y.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 250,
+   "fin_s": 283
+  },
+  {
+   "inicio": "04:43",
+   "tema": "Residuos parciales y perturbación de árboles existentes",
+   "detalle": "Se explica que en cada iteración se calcula el residuo parcial y se perturba el árbol previo en lugar de ajustar uno nuevo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 283,
+   "fin_s": 314
+  },
+  {
+   "inicio": "05:14",
+   "tema": "Tipos de perturbación: podar, agregar o cambiar predicciones",
+   "detalle": "Se detallan las tres perturbaciones posibles: agregar o podar ramas, o cambiar los valores predichos en los nodos terminales.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 314,
+   "fin_s": 409
+  },
+  {
+   "inicio": "06:49",
+   "tema": "Promedio de predicciones y burn-in",
+   "detalle": "Se explica que la predicción final promedia todos los árboles y pasos descartando las primeras L iteraciones de burn-in.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 409,
+   "fin_s": 471
+  },
+  {
+   "inicio": "07:51",
+   "tema": "Comparación de BART con boosting y su menor overfitting",
+   "detalle": "Se discute que BART ajusta más lento que boosting, lo que reduce el overfitting, y se ven ventajas como obtener cuantiles.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 471,
+   "fin_s": 532
+  },
+  {
+   "inicio": "08:52",
+   "tema": "Ejemplo con datos Heart: BART vs. boosting",
+   "detalle": "Se comparan los errores de entrenamiento y test de BART y boosting en el dataset Heart, mostrando que BART no sobreajusta tanto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 532,
+   "fin_s": 595
+  },
+  {
+   "inicio": "09:55",
+   "tema": "Fundamento bayesiano y MCMC en BART",
+   "detalle": "Se muestra que las perturbaciones corresponden a un prior sobre los parámetros y que el algoritmo es un MCMC que muestrea la posterior.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 595,
+   "fin_s": 687
+  },
+  {
+   "inicio": "11:27",
+   "tema": "Valores recomendados de B, K y burn-in",
+   "detalle": "Se sugieren valores típicos como 200 árboles, 1000 iteraciones y burn-in de 100, y se destaca que funciona bien sin tuning.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 687,
+   "fin_s": 694
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,113 @@
+{
+ "resumen": "Charla de la clase de CS229M (Stanford, otoño 2021) sobre por qué las cotas de generalización clásicas (basadas en Rademacher y en la norma de los pesos) son demasiado pesimistas para redes profundas. Se propone una cota data-dependent y un nuevo margen, el all-layer margin, definido por la robustez de perturbaciones en todas las capas, junto con la demostración de un lema de descomposición del covering number que da cotas polinomiales en profundidad.",
+ "temas": [
+  "Teoría del aprendizaje",
+  "Redes neuronales y backpropagation",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "Generalization bounds",
+  "Rademacher complexity",
+  "Covering number",
+  "Lipschitz continuity",
+  "Data-dependent bounds",
+  "Generalized margin",
+  "All-layer margin",
+  "Ramp loss",
+  "Surrogate loss",
+  "Descomposición por capas del covering number",
+  "Normalized margin",
+  "Sharpness-aware minimization (SAM)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de cotas de generalización previas",
+   "detalle": "Se recuerda la cota basada en Rademacher complexity y su dependencia exponencial en profundidad por la Lipschitz constant del peor caso.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 0,
+   "fin_s": 111
+  },
+  {
+   "inicio": "01:51",
+   "tema": "Motivación de cotas data-dependent",
+   "detalle": "Se listan las limitaciones de las cotas actuales y se plantea el objetivo de cotas que dependan de los datos de entrenamiento y puedan usarse como regularizador.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 111,
+   "fin_s": 308
+  },
+  {
+   "inicio": "05:08",
+   "tema": "Tipos de cotas y problema de uniform convergence",
+   "detalle": "Se comparan las cotas de tipo I y tipo II y por qué la reducción entre ellas falla cuando la complejidad depende de los datos.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 308,
+   "fin_s": 808
+  },
+  {
+   "inicio": "13:28",
+   "tema": "Loss aumentada y margen generalizado",
+   "detalle": "Se introduce la idea de cambiar la loss con un indicador de baja complejidad y se define el generalized margin con la cota de generalización asociada.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 808,
+   "fin_s": 1777
+  },
+  {
+   "inicio": "29:37",
+   "tema": "Prueba de la cota con generalized margin",
+   "detalle": "Se reutiliza la teoría de margen con ramp loss, se controla Rademacher complexity vía covering number y se aplica una unión sobre gamma.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1777,
+   "fin_s": 2232
+  },
+  {
+   "inicio": "37:12",
+   "tema": "Motivación del all-layer margin",
+   "detalle": "Se reinterpreta el margen normalizado como la mínima perturbación que cruza el borde de decisión y se extiende a perturbaciones en todas las capas.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2232,
+   "fin_s": 2681
+  },
+  {
+   "inicio": "44:41",
+   "tema": "Teorema con all-layer margin e intuición",
+   "detalle": "Se enuncia la cota que depende del all-layer margin mínimo y de la norma 1 de los pesos, y se interpreta cuándo el margen es grande.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2681,
+   "fin_s": 3142
+  },
+  {
+   "inicio": "52:22",
+   "tema": "Lema de descomposición del covering number",
+   "detalle": "Se reduce la cota a cubrir cada capa por separado, usando la corolario de covering number por capas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3142,
+   "fin_s": 3597
+  },
+  {
+   "inicio": "59:57",
+   "tema": "Prueba de la Lipschitz-ness del all-layer margin",
+   "detalle": "Se demuestra que el margen es 1-Lipschitz en f con una construcción factible de perturbaciones y la desigualdad de Minkowski.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3597,
+   "fin_s": 4715
+  },
+  {
+   "inicio": "1:18:35",
+   "tema": "Comparación con cotas previas y extensiones",
+   "detalle": "Se compara la cota con Bartlett et al. 2017, se discute su relación con SGD y SAM, y se menciona la versión con margen promedio.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 4715,
+   "fin_s": 5314
+  },
+  {
+   "inicio": "1:28:34",
+   "tema": "Cierre y preguntas finales",
+   "detalle": "Se resume la versión con margen promedio all-layer y se responden las últimas preguntas antes de terminar la clase.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 5314,
+   "fin_s": 5365
+  }
+ ],
+ "modelo": "haiku"
+}

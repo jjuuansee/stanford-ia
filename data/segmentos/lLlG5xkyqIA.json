@@ -1,0 +1,96 @@
+{
+ "resumen": "El video presenta los métodos de shrinkage, en particular ridge regression, como alternativa a least squares. Explica cómo la penalización L2 encoge los coeficientes hacia cero, cómo elegir lambda con validación cruzada y por qué es necesario estandarizar los predictores. Cierra mostrando que ridge reduce la varianza sin llevar coeficientes exactamente a cero, lo que motiva el lasso.",
+ "temas": [
+  "Regresión y clasificación",
+  "Teoría del aprendizaje",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Ridge regression",
+  "Shrinkage penalty (penalización L2)",
+  "Least squares y RSS",
+  "Tuning parameter lambda",
+  "Validación cruzada para elegir lambda",
+  "Norma L2 de los coeficientes",
+  "Estandarización de predictores",
+  "Trade-off sesgo-varianza",
+  "Error cuadrático medio (MSE)",
+  "Ridge vs. selección de variables",
+  "Lasso (motivación)"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de selección de modelos y límites de least squares",
+   "detalle": "Se recuerdan forward/backward stepwise y all subsets, todos ajustados por least squares, y se introduce la idea de shrinkage con ridge y lasso para datasets muy grandes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 63
+  },
+  {
+   "inicio": "01:03",
+   "tema": "Relevancia e historia de los métodos de shrinkage",
+   "detalle": "Se comenta que ridge fue propuesto en los 70 pero se popularizó recién con la computación rápida, y que estos métodos siguen siendo un área de investigación activa.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 63,
+   "fin_s": 95
+  },
+  {
+   "inicio": "01:35",
+   "tema": "Definición de ridge regression: RSS más penalización",
+   "detalle": "Se compara la función objetivo de least squares (RSS) con la de ridge, que suma un término lambda por la suma de los coeficientes al cuadrado, y se explica el balance entre ajuste y tamaño de los coeficientes.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 95,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Rol de lambda y por qué encoger hacia cero",
+   "detalle": "Con lambda igual a cero se obtiene least squares, y al crecer lambda los coeficientes se acercan a cero; se justifica que cero es el valor natural porque equivale a sacar el predictor del modelo.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 158,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Trayectorias de coeficientes en el dataset Credit",
+   "detalle": "Se grafican los coeficientes estandarizados contra lambda en el dataset Credit y se explica cómo leer una sección vertical del gráfico para un lambda dado, por ejemplo lambda igual a 100.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 222,
+   "fin_s": 377
+  },
+  {
+   "inicio": "06:17",
+   "tema": "Gráfico alternativo con la norma L2 normalizada",
+   "detalle": "Se presenta la misma información con el eje x como la razón entre la norma L2 de ridge y la de least squares, y se aclara por qué ese eje termina en 1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 377,
+   "fin_s": 501
+  },
+  {
+   "inicio": "08:21",
+   "tema": "Importancia de estandarizar los predictores",
+   "detalle": "Se explica que least squares es invariante a la escala, pero ridge no, porque los coeficientes compiten en una misma penalización, y se describe cómo estandarizar dividiendo por el desvío estándar.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 501,
+   "fin_s": 631
+  },
+  {
+   "inicio": "10:31",
+   "tema": "Ejemplo simulado: sesgo, varianza y error de test",
+   "detalle": "En una simulación con 50 observaciones y 45 predictores se muestra que ridge reduce la varianza sin aumentar mucho el sesgo, bajando el MSE de test respecto de least squares en una zona intermedia de lambda.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 631,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Limitación de ridge y motivación para el lasso",
+   "detalle": "Se señala que los coeficientes de ridge quedan cerca de cero pero casi nunca son exactamente cero, por lo que no hace selección de variables, y se anticipa que el lasso sí lo logra.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 725,
+   "fin_s": 758
+  }
+ ],
+ "modelo": "haiku"
+}

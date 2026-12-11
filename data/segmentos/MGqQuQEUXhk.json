@@ -1,0 +1,145 @@
+{
+ "resumen": "Andrew Ng recorre el ciclo completo de un proyecto de deep learning usando como ejemplo un sistema de reconocimiento facial para abrir puertas: especificar el problema, conseguir datos, diseñar y entrenar el modelo, hacer error analysis, deployar y monitorear. Insiste en que el desarrollo es empírico e iterativo y en priorizar la velocidad de iteración. También trata data drift, concept drift y el diseño de dashboards y alarmas para mantener el sistema.",
+ "temas": [
+  "Datos y evaluación",
+  "Fundamentos de ML",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "desarrollo iterativo y empírico",
+  "face recognition",
+  "Siamese network",
+  "velocidad de iteración",
+  "data-centric AI",
+  "error analysis",
+  "calidad vs. cantidad de datos",
+  "visual activity detection (VAD)",
+  "edge vs. cloud",
+  "human-level performance",
+  "data drift y concept drift",
+  "dashboards y alarmas de monitoreo"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué los proyectos de IA son distintos",
+   "detalle": "A diferencia del software tradicional, en IA el código y los datos importan, y como no se sabe qué hay en los datos el desarrollo es iterativo y empírico, también con LLMs.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 0,
+   "fin_s": 256
+  },
+  {
+   "inicio": "04:16",
+   "tema": "Más allá del modelo: el ciclo completo",
+   "detalle": "Muchos cursos se enfocan solo en entrenar modelos, pero un sistema real requiere especificar el problema, obtener datos, diseñar, entrenar, iterar, deployar y mantener.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 256,
+   "fin_s": 318
+  },
+  {
+   "inicio": "05:18",
+   "tema": "Caso de estudio: face recognition con Siamese network",
+   "detalle": "Se presenta el ejemplo de desbloquear una puerta o validar una key card con una red Siamese que compara dos fotos y decide si son la misma persona.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 318,
+   "fin_s": 666
+  },
+  {
+   "inicio": "11:06",
+   "tema": "Pregunta: cómo conseguir datos sin descargar de internet",
+   "detalle": "Los estudiantes proponen ideas (videos de streaming, cámara con opt-in, amigos, emails de Stanford) para recolectar fotos de caras rápidamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 666,
+   "fin_s": 968
+  },
+  {
+   "inicio": "16:08",
+   "tema": "La velocidad de iteración guía la recolección",
+   "detalle": "Ng recomienda conseguir un dataset en uno o dos días, entrenar y descubrir qué falla, en lugar de invertir meses en datos cuyo valor se desconoce.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 968,
+   "fin_s": 1348
+  },
+  {
+   "inicio": "22:28",
+   "tema": "Empirismo, prompts y desarrollo responsable",
+   "detalle": "Se aplica la misma lógica experimental a LLMs y a la seguridad: construir y probar en un sandbox antes de exponer el sistema al mundo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1348,
+   "fin_s": 1569
+  },
+  {
+   "inicio": "26:09",
+   "tema": "Error analysis y data-centric AI",
+   "detalle": "Se explica cómo usar el análisis de errores para decidir qué datos agregar, y por qué juntar más datos de todo tipo es ineficiente frente a datos de calidad dirigidos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1569,
+   "fin_s": 1883
+  },
+  {
+   "inicio": "31:23",
+   "tema": "Calidad de datos y distribución de entrenamiento",
+   "detalle": "Se discute que la calidad importa y que las redes grandes toleran datos algo fuera de distribución, a diferencia de lo que se creía hace 10-15 años.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1883,
+   "fin_s": 2171
+  },
+  {
+   "inicio": "36:11",
+   "tema": "Deployment y arquitectura de inferencia",
+   "detalle": "El modelo se hostea en la nube o servidor local, pero streamear video 24/7 es costoso, por lo que se agrega un filtro previo de detección de actividad.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2171,
+   "fin_s": 2392
+  },
+  {
+   "inicio": "39:52",
+   "tema": "VAD: umbral de píxeles vs. red chica",
+   "detalle": "Se compara un método simple de cambio de píxeles contra una red neuronal liviana, con opiniones y pros y contras de cada una desde la clase.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2392,
+   "fin_s": 2885
+  },
+  {
+   "inicio": "48:05",
+   "tema": "Empezar rápido y aprender del sistema real",
+   "detalle": "Ng recomienda implementar primero lo más veloz, que enseña cosas como seleccionar frames nítidos antes de reconocer, y luego pasar a la red neuronal.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2885,
+   "fin_s": 3176
+  },
+  {
+   "inicio": "52:56",
+   "tema": "Human-level performance como referencia",
+   "detalle": "Responde que el desempeño humano sirve como objetivo para diagnosticar bias y variance, y que en face recognition la IA ya supera a la mayoría de las personas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3176,
+   "fin_s": 3268
+  },
+  {
+   "inicio": "54:28",
+   "tema": "Monitoreo: data drift y concept drift",
+   "detalle": "Tras deployar, el mundo cambia (bufandas en invierno, semáforos en Texas), así que el trabajo es que el sistema funcione, no solo que rinda en el test set.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3268,
+   "fin_s": 3584
+  },
+  {
+   "inicio": "59:44",
+   "tema": "Modelos simples frente a drift",
+   "detalle": "Un método con un solo parámetro es más robusto al cambio de distribución que una red con muchos parámetros que puede sobreajustar.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 3584,
+   "fin_s": 3681
+  },
+  {
+   "inicio": "1:01:21",
+   "tema": "Dashboards, métricas y alarmas",
+   "detalle": "Se aconseja hacer brainstorming de fallas, armar muchos dashboards (reautenticación, latencia, tasa de aceptación), podar los aburridos y fijar alarmas con límites.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3681,
+   "fin_s": 4025
+  }
+ ],
+ "modelo": "sonnet"
+}

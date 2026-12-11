@@ -1,0 +1,201 @@
+{
+ "resumen": "Primera clase de la unidad 3 sobre loss landscapes, donde se presentan tres modelos mentales para razonar sobre la geometría de la pérdida: basins (weight averaging y mode connectivity), River Valley (oscilación, learning rate schedules y Polyak averaging) y puntos críticos (saddle points y mínimos locales). Se apoya en el Hessian y en resultados empíricos y teóricos para explicar por qué el entrenamiento funciona en la práctica.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática",
+  "Teoría del aprendizaje"
+ ],
+ "conceptos": [
+  "loss landscape",
+  "basins y mode connectivity",
+  "model soups",
+  "weight averaging vs ensembling",
+  "permutation symmetry",
+  "Hessian y eigenvalues",
+  "Gauss-Newton",
+  "River Valley",
+  "WSD learning rate schedule",
+  "Polyak averaging / EMA",
+  "saddle points",
+  "Wigner semicircle law"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Intro a la unidad y límites del modelo 1D",
+   "detalle": "Se presenta la unidad 3 y se explica por qué el cartoon unidimensional de gradient descent no responde preguntas sobre convexidad, mínimos locales ni sharpness.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 129
+  },
+  {
+   "inicio": "02:09",
+   "tema": "Complejidad real del loss landscape",
+   "detalle": "El landscape real depende del modelo (por ejemplo residual connections) y no tiene propiedades garantizadas, por lo que se necesitan mental models para razonar sobre él.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 129,
+   "fin_s": 255
+  },
+  {
+   "inicio": "04:15",
+   "tema": "Adelanto de los tres modelos mentales",
+   "detalle": "Se describen brevemente basins, River Valley y puntos críticos como los tres modelos que se cubrirán en la clase.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 255,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Basins: averaging falla en pre-training",
+   "detalle": "Al promediar los pesos de dos modelos entrenados con distinta seed en el setting de pre-training, la loss en el punto medio es pésima, lo que indica que no comparten basin.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 439,
+   "fin_s": 536
+  },
+  {
+   "inicio": "08:56",
+   "tema": "Model soups y fine-tuning",
+   "detalle": "En fine-tuning de CLIP sobre ImageNet, uniform y greedy soups superan a los modelos individuales y se comparan con ensembling en distribución y fuera de distribución.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 536,
+   "fin_s": 819
+  },
+  {
+   "inicio": "13:39",
+   "tema": "Preguntas sobre soups y ensembling",
+   "detalle": "Se discute cuándo funciona el weight averaging, el rol de k y por qué el ensembling casi siempre mejora sin implicar un basin compartido.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 819,
+   "fin_s": 943
+  },
+  {
+   "inicio": "15:43",
+   "tema": "Geometría del basin y distancia entre modelos",
+   "detalle": "Los fine-tunes terminan en un basin con forma de tubo y la ganancia de promediar crece cuando los modelos están más separados, por ejemplo al variar hyperparameters.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 943,
+   "fin_s": 1097
+  },
+  {
+   "inicio": "18:17",
+   "tema": "Aritmética en weight space de fine-tuning",
+   "detalle": "El espacio de pesos del fine-tuning es muy lineal: se pueden negar, sumar y componer task vectors, por ejemplo para revertir comportamiento inseguro.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1097,
+   "fin_s": 1191
+  },
+  {
+   "inicio": "19:51",
+   "tema": "Permutation symmetry y shared training",
+   "detalle": "Se evalúa si la falla del averaging en pre-training se debe a simetrías de permutación (Git Re-Basin) y se muestra que compartir el inicio del entrenamiento permite promediar después.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1191,
+   "fin_s": 1574
+  },
+  {
+   "inicio": "26:14",
+   "tema": "Tutorial del Hessian y Newton",
+   "detalle": "Se explican eigenvalues del Hessian como curvatura, los casos definite/indefinite, preconditioning y el método de Newton con el noisy quadratic model.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1574,
+   "fin_s": 1853
+  },
+  {
+   "inicio": "30:53",
+   "tema": "Gauss-Newton y espectros empíricos",
+   "detalle": "Se contrasta el Hessian con Gauss-Newton, se muestran sus espectros en transformers y el potencial de segundo orden en cantidad de pasos frente a su costo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1853,
+   "fin_s": 2295
+  },
+  {
+   "inicio": "38:15",
+   "tema": "River Valley, Polyak y steady state risk",
+   "detalle": "Se conecta el Hessian con el River Valley y se presentan dos formas de eliminar el steady state risk: decaer el learning rate o promediar pesos (Polyak averaging).",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2295,
+   "fin_s": 2418
+  },
+  {
+   "inicio": "40:18",
+   "tema": "Evidencia empírica: oscilación y WSD",
+   "detalle": "Los gradientes sucesivos quedan casi opuestos y el WSD esconde progreso hasta el cooldown; también se discuten cyclic schedules y rewarming.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2418,
+   "fin_s": 2730
+  },
+  {
+   "inicio": "45:30",
+   "tema": "Polyak averaging, EMA y robust fine-tuning",
+   "detalle": "Se compara el EMA con el weight averaging hacia la inicialización, mostrando que los modelos de basin y River Valley son complementarios y no equivalentes.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2730,
+   "fin_s": 2885
+  },
+  {
+   "inicio": "48:05",
+   "tema": "Caso práctico: horizontes de tokens",
+   "detalle": "Se discuten formas de estimar performance a distintos token horizons con una sola corrida: cooldowns cortos (MiniCPM), schedules sin horizonte y averaging.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2885,
+   "fin_s": 3105
+  },
+  {
+   "inicio": "51:45",
+   "tema": "Preguntas sobre hidden progress",
+   "detalle": "Se aclara qué es el progreso oculto durante el high learning rate y cómo extender intuiciones 2D a dimensiones altas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3105,
+   "fin_s": 3263
+  },
+  {
+   "inicio": "54:23",
+   "tema": "Puntos críticos: saddles y mínimos locales",
+   "detalle": "Se plantea el miedo histórico a saddle points y mínimos locales y los argumentos folklóricos de por qué hoy casi no preocupan.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3263,
+   "fin_s": 3418
+  },
+  {
+   "inicio": "56:58",
+   "tema": "Bray y Dean, random matrix theory",
+   "detalle": "Con el semicircle law de Wigner se relaciona el error con la fracción de eigenvalues negativos y se muestra que en alta dimensión predominan los saddles sobre los mínimos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3418,
+   "fin_s": 3820
+  },
+  {
+   "inicio": "1:03:40",
+   "tema": "Evidencia empírica y ausencia de mínimos locales",
+   "detalle": "Se verifica la relación entre error e índice en modelos reales y se citan problemas no convexos sin mínimos locales espurios, como matrix completion.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3820,
+   "fin_s": 3917
+  },
+  {
+   "inicio": "1:05:17",
+   "tema": "Escapar saddles y convergencia de gradient descent",
+   "detalle": "Gradient descent casi seguro converge a mínimos locales y no queda atrapado en saddles, aunque pueda ralentizarse al pasar de saddle en saddle.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3917,
+   "fin_s": 4104
+  },
+  {
+   "inicio": "1:08:24",
+   "tema": "Preguntas sobre dónde se estanca el training",
+   "detalle": "Se discute dónde se estanca el entrenamiento si no hay problemas con saddles, y el rol del ruido de SGD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4104,
+   "fin_s": 4228
+  },
+  {
+   "inicio": "1:10:28",
+   "tema": "Resumen y adelanto de sharpness",
+   "detalle": "Se resumen los tres modelos mentales, se aclara el mapeo con entrenamiento real y se retoma la comparación EMA vs weight averaging con la inicialización.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4228,
+   "fin_s": 4485
+  }
+ ],
+ "modelo": "sonnet"
+}

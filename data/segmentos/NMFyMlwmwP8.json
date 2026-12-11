@@ -1,0 +1,162 @@
+{
+ "resumen": "El seminario de Stanford (ENGR319, invierno 2026) presenta el trabajo del grupo de la Universidad de Virginia sobre seguridad de vehículos autónomos y física de la IA: cómo medir la seguridad, cómo generar escenarios de choque con simulación adversarial y cómo el autonomous racing (F1TENTH, Cavalier Autonomous Racing en Indianapolis) sirve como banco de prueba para la conducción de alto desempeño. El orador argumenta que la conducción es un problema de sistema abierto y que el racing permite avanzar en planificación, predicción y robustez de forma verificable.",
+ "temas": [
+  "IA aplicada (salud, ciencia, robótica)",
+  "Seguridad, interpretabilidad y robustez",
+  "Aprendizaje por refuerzo y control",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Sistemas abiertos vs. cerrados",
+  "Medición de seguridad en AV",
+  "Operational design domain",
+  "Scenario description languages",
+  "Similitud de escenarios por trayectorias",
+  "Falsificación automática con RL adversarial",
+  "Curvas de Bézier probabilísticas",
+  "Filtrado Bayesiano diferencial",
+  "Planificación multiagente en racing",
+  "Estimación de estado y SLAM con LiDAR",
+  "Fusión de sensores y redundancia sin GPS",
+  "Simulación F1 y transferencia sim-to-real"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Por qué conducir es más difícil que jugar ajedrez",
+   "detalle": "Se contrasta el ajedrez (sistema cerrado) con la conducción (sistema abierto) y se plantea el problema de cobertura en un espacio casi infinito de situaciones.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 0,
+   "fin_s": 220
+  },
+  {
+   "inicio": "03:40",
+   "tema": "Limitaciones actuales de los autos autónomos",
+   "detalle": "Se revisan fallas reales de robotaxis, la dependencia de teleoperadores y por qué el video generado por IA oculta alucinaciones en el fondo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 220,
+   "fin_s": 619
+  },
+  {
+   "inicio": "10:19",
+   "tema": "Definir y medir la seguridad de un vehículo autónomo",
+   "detalle": "Se explica que no hay un criterio consensuado de seguridad y se propone responder primero preguntas comparativas del tipo 'A es más segura que B'.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 619,
+   "fin_s": 745
+  },
+  {
+   "inicio": "12:25",
+   "tema": "Búsqueda de escenarios similares con embeddings",
+   "detalle": "Se comparan escenarios mediante lenguajes de descripción de escenas, sensores y trayectorias, y el uso de LLMs para razonar sobre interacciones.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 745,
+   "fin_s": 1054
+  },
+  {
+   "inicio": "17:34",
+   "tema": "Generación de escenarios de choque con RL adversarial",
+   "detalle": "El método CRASH deja fijo al vehículo ego y entrena a los NPC con aprendizaje por refuerzo para forzar choques, mejorando luego el planificador.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1054,
+   "fin_s": 1364
+  },
+  {
+   "inicio": "22:44",
+   "tema": "Historia del motorsport como motor de confianza",
+   "detalle": "Se traza un paralelo entre la desconfianza hacia los primeros autos y la actual hacia los vehículos sin conductor, y se justifica usar racing para demostrar seguridad.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 1364,
+   "fin_s": 1552
+  },
+  {
+   "inicio": "25:52",
+   "tema": "Por qué el racing es más difícil: señalización y predicción",
+   "detalle": "Sin señales ni marcas de carril la incertidumbre de planificación crece, y en alta velocidad el problema se vuelve más exigente.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1552,
+   "fin_s": 1677
+  },
+  {
+   "inicio": "27:57",
+   "tema": "F1TENTH: auto autónomo a escala 1:10",
+   "detalle": "Se presenta el prototipo a escala con Jetson y sensores, la difusión open source del proyecto y las carreras en conferencias de robótica.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1677,
+   "fin_s": 1770
+  },
+  {
+   "inicio": "29:30",
+   "tema": "Simulador basado en videojuego de F1",
+   "detalle": "Se convierte un juego comercial en simulador vía UDP y ROS2 para entrenar algoritmos con datos de pilotos semiprofesionales.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1770,
+   "fin_s": 1926
+  },
+  {
+   "inicio": "32:06",
+   "tema": "Bézier probabilísticas y filtrado Bayesiano diferencial",
+   "detalle": "Se reemplazan los waypoints por pocas curvas de Bézier con distribuciones gaussianas, muestreando y puntuando trayectorias candidatas.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1926,
+   "fin_s": 2206
+  },
+  {
+   "inicio": "36:46",
+   "tema": "De F1TENTH a Cavalier: auto full-scale",
+   "detalle": "Se describe el auto de tamaño real construido por estudiantes durante la pandemia, con LiDAR, radares y cámaras, y el desafío de escribir todo el stack.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2206,
+   "fin_s": 2606
+  },
+  {
+   "inicio": "43:26",
+   "tema": "Pruebas incrementales y carreras head-to-head en Indianapolis",
+   "detalle": "Se muestran pruebas de frenado, overtaking contra un oponente fantasma y adelantamientos reales a más de 140 mph, incluido un caso notable de 2024.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2606,
+   "fin_s": 2792
+  },
+  {
+   "inicio": "46:32",
+   "tema": "Fallas reales, lecciones de ingeniería y precisión del piloto AI",
+   "detalle": "Se relatan choques, pérdida de GPS y colisión con un pájaro, y cómo la ingeniería de seguridad y la repetibilidad del piloto autónomo sostienen el sistema.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2792,
+   "fin_s": 2853
+  },
+  {
+   "inicio": "47:33",
+   "tema": "Adaptación a un nuevo chasis con física y datos",
+   "detalle": "Se explica cómo combinar física de neumáticos con modelos aprendidos para reproducir en tres semanas lo que antes llevó tres años.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 2853,
+   "fin_s": 2947
+  },
+  {
+   "inicio": "49:07",
+   "tema": "Carrera bajo la lluvia y récord de velocidad autónoma",
+   "detalle": "El equipo decide salir a pista mojada tras un accidente previo y logra vueltas de 170 mph y un récord de 184 mph.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 2947,
+   "fin_s": 3229
+  },
+  {
+   "inicio": "53:49",
+   "tema": "Equipo de estudiantes y próximos desafíos",
+   "detalle": "Se destaca el trabajo de más de 50 estudiantes, las pruebas en el Space Shuttle runway, el mapeo SLAM en Laguna Seca y el paso a carreras con cuatro autos.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 3229,
+   "fin_s": 3537
+  },
+  {
+   "inicio": "58:57",
+   "tema": "Preguntas y respuestas sobre racing, datos y GPS",
+   "detalle": "Se responde sobre control por deslizamiento de neumáticos, planificación multiagente, uso de datos de eSports, percepción con LiDAR y redundancia sin GPS.",
+   "etiqueta": null,
+   "inicio_s": 3537,
+   "fin_s": 4437
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

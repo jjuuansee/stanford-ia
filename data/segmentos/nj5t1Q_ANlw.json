@@ -1,0 +1,212 @@
+{
+ "resumen": "La charla de Emma Brunskill (Stanford) plantea cómo aplicar aprendizaje por refuerzo cuando hay personas en el bucle, como estudiantes o pacientes, donde los modelos son difíciles y los errores tienen alto costo. Se analizan la evaluación de políticas con datos históricos, el sesgo de los estimadores y la posibilidad de ampliar el sistema con nuevas acciones y features aportadas por expertos o multitudes.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Interacción humano-IA",
+  "Datos y evaluación",
+  "IA y sociedad, ética y economía"
+ ],
+ "conceptos": [
+  "aprendizaje por refuerzo",
+  "policy",
+  "función de recompensa",
+  "humano en el bucle",
+  "evaluación off-policy",
+  "importance sampling",
+  "inferencia contrafactual",
+  "batch policy selection",
+  "mala especificación del modelo",
+  "sesgo y varianza de estimadores",
+  "ampliación del espacio de acciones",
+  "aprendizaje por demostración",
+  "no estacionariedad",
+  "tutor de histogramas"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "La IA como amplificador, no como reemplazo",
+   "detalle": "Se abre con la escena de Matrix sobre educación instantánea y se contrapone la visión de la IA como amplificador de capacidades humanas frente a la de reemplazo.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 0,
+   "fin_s": 138
+  },
+  {
+   "inicio": "02:18",
+   "tema": "Aprendizaje por refuerzo con humano en el bucle",
+   "detalle": "Se presenta el esquema agente-acción-observación-recompensa aplicado a educación, y la definición de policy y de función objetivo.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 138,
+   "fin_s": 262
+  },
+  {
+   "inicio": "04:22",
+   "tema": "Aplicaciones en salud, marketing, Atari, Go y robótica",
+   "detalle": "Se repasan ejemplos de dosificación de medicamentos, marketing y los avances en videojuegos, Go y robótica con aprendizaje por refuerzo.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 262,
+   "fin_s": 387
+  },
+  {
+   "inicio": "06:27",
+   "tema": "Por qué las personas no son como videojuegos o robots",
+   "detalle": "Se contrasta probar a bajo costo en simulaciones con el alto riesgo de equivocarse con personas, cuyos modelos son poco confiables.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 387,
+   "fin_s": 482
+  },
+  {
+   "inicio": "08:02",
+   "tema": "Razonamiento contrafactual con datos de aulas",
+   "detalle": "Mediante el ejemplo de dos grupos de clase con órdenes de actividades distintos, se muestra que no podemos observar el resultado de la alternativa no tomada.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 482,
+   "fin_s": 637
+  },
+  {
+   "inicio": "10:37",
+   "tema": "Generalización y selección de políticas con datos históricos",
+   "detalle": "Se discuten ejemplos de mantenimiento y salud, el problema combinatorio de las decisiones y el enfoque de batch policy selection, con referencia a Judea Pearl.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 637,
+   "fin_s": 796
+  },
+  {
+   "inicio": "13:16",
+   "tema": "Caso Refraction: juego educativo de fracciones",
+   "detalle": "Se introduce el juego Refraction, con cerca de 500.000 estudiantes, y el objetivo de ordenar niveles para maximizar el compromiso.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 796,
+   "fin_s": 891
+  },
+  {
+   "inicio": "14:51",
+   "tema": "Modelar al jugador y usarlo como simulador",
+   "detalle": "Se propone construir un modelo predictivo del estudiante con unos 11.000 datos y optimizar la política dentro de ese simulador.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 891,
+   "fin_s": 983
+  },
+  {
+   "inicio": "16:23",
+   "tema": "Modelos más precisos que producen peores políticas",
+   "detalle": "Un gráfico muestra que mejorar la log-likelihood del modelo empeora el desempeño de la política óptima resultante.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 983,
+   "fin_s": 1109
+  },
+  {
+   "inicio": "18:29",
+   "tema": "Desajuste entre precisión predictiva y decisiones",
+   "detalle": "Con el ejemplo de un robot que hace té se explica que un modelo predictivo modela variables irrelevantes para la decisión.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1109,
+   "fin_s": 1234
+  },
+  {
+   "inicio": "20:34",
+   "tema": "Evaluación directa de políticas con importance sampling",
+   "detalle": "Se propone estimar directamente el desempeño de una política sin modelar al jugador, lo que logró 30% más de engagement.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1234,
+   "fin_s": 1391
+  },
+  {
+   "inicio": "23:11",
+   "tema": "Varianza y sesgo de selección en estimadores",
+   "detalle": "Se explica que el importance sampling puede tener alta varianza que crece con las decisiones, y que estimadores insesgados pueden favorecer sistemáticamente la peor opción.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1391,
+   "fin_s": 1486
+  },
+  {
+   "inicio": "24:46",
+   "tema": "Tutor de histogramas y recompensa mal definida",
+   "detalle": "El sistema dejó de enseñar seis de ocho habilidades porque la métrica de post-test dividida por la raíz del número de problemas lo llevó a omitirlas.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 1486,
+   "fin_s": 1705
+  },
+  {
+   "inicio": "28:25",
+   "tema": "Autodiagnóstico y necesidad de inventar acciones",
+   "detalle": "El sistema detecta que su rendimiento se estanca en 70%, y se argumenta que hace falta inventar nuevas acciones, como lo hacen las personas.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1705,
+   "fin_s": 1827
+  },
+  {
+   "inicio": "30:27",
+   "tema": "Ampliar acciones con expertos o multitudes de forma dirigida",
+   "detalle": "Se propone pedir nuevas acciones solo donde hay evidencia de bajo desempeño, con simulaciones que muestran que esto supera a agregar acciones al azar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 1827,
+   "fin_s": 2075
+  },
+  {
+   "inicio": "34:35",
+   "tema": "Pistas en problemas de palabras y features por utilidad",
+   "detalle": "Se aplica la ampliación de acciones a pistas de problemas matemáticos y se presenta una forma de agregar features del estudiante según su utilidad, con ejemplo de grid world.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2075,
+   "fin_s": 2264
+  },
+  {
+   "inicio": "37:44",
+   "tema": "Crowd work y ejemplos resueltos para entrenar trabajadores",
+   "detalle": "Se muestra cómo usar soluciones generadas por trabajadores de crowd como ejemplos resueltos para entrenar a otros, con un ciclo de creación, validación y entrenamiento.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2264,
+   "fin_s": 2388
+  },
+  {
+   "inicio": "39:48",
+   "tema": "Enseñar no es hacer: entrenar a los entrenadores",
+   "detalle": "Se discute que aprender por demostración no alcanza, y que los estudiantes de educación que daban pistas no mejoraron el sistema porque no tenían entrenamiento ni feedback oportuno.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 2388,
+   "fin_s": 2575
+  },
+  {
+   "inicio": "42:55",
+   "tema": "Preguntas sobre aprendizaje de funciones de recompensa",
+   "detalle": "Se discute aprender la recompensa a partir de preferencias o inverse reinforcement learning, y cómo un buen coach expande los objetivos de la persona.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2575,
+   "fin_s": 2728
+  },
+  {
+   "inicio": "45:28",
+   "tema": "Equidad, objetivos sociales y recompensas de largo plazo",
+   "detalle": "Se debate entre maximizar el promedio o garantizar un mínimo para cada estudiante, y cómo medir resultados de largo plazo como carrera o college.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 2728,
+   "fin_s": 2949
+  },
+  {
+   "inicio": "49:09",
+   "tema": "Estudiantes adversarios, sesgos y no estacionariedad",
+   "detalle": "Se plantea que los humanos pueden ser cooperativos o adversarios, que los modelos pueden heredar sesgos correlacionados, y que las preferencias cambian con el tiempo.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2949,
+   "fin_s": 3134
+  },
+  {
+   "inicio": "52:14",
+   "tema": "Futuro de la educación y tutores de por vida",
+   "detalle": "Se sostiene que las universidades seguirán por lo social, y se imagina un coach personalizado para el aprendizaje continuo, con ejemplos como Question Reader.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3134,
+   "fin_s": 3258
+  },
+  {
+   "inicio": "54:18",
+   "tema": "Diseñar para el fallo y optimizar el éxito estudiantil",
+   "detalle": "Se responde sobre cuándo el sistema debe pedir ayuda y se propone optimizar metacognición e intervenciones de mindset en vez de solo qué actividad dar.",
+   "etiqueta": "Interacción humano-IA",
+   "inicio_s": 3258,
+   "fin_s": 3358
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

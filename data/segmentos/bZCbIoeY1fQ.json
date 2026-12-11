@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de CS312 sobre cómo escalar optimizadores a ancho infinito. Primero se deriva µP con una parametrización abc para lograr stability y non-triviality (feature learning) al aumentar el width, y después se motiva Muon como optimizador espectral que usa Newton-Schulz en lugar de SVD, junto con una discusión de por qué funciona.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "LLMs: preentrenamiento y escalado",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "µP (maximal update parametrization)",
+  "abc parameterization",
+  "stability y non-triviality",
+  "Neural Tangent Kernel (NTK)",
+  "feature learning",
+  "Kaiming initialization",
+  "variables de alineación (alpha, omega, u)",
+  "transferencia de learning rate",
+  "operator norm / trust region",
+  "Muon",
+  "Newton-Schulz",
+  "Kimi K2"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: estabilidad al escalar modelos",
+   "detalle": "Se plantea que el optimizador debe comportarse bien en el límite de modelos infinitamente anchos y se anticipa el plan de la clase.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 104
+  },
+  {
+   "inicio": "01:44",
+   "tema": "Plan: modelo simplificado y width µP",
+   "detalle": "En vez de ajustar scaling laws empíricas, se estudia un MLP apilado simplificado donde solo crece el width y el resto queda en O(1).",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 104,
+   "fin_s": 360
+  },
+  {
+   "inicio": "06:00",
+   "tema": "Stability, non-triviality y el límite NTK",
+   "detalle": "Se definen las dos propiedades buscadas y se muestra que el NTK es estable pero trivial porque no hace feature learning.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 360,
+   "fin_s": 669
+  },
+  {
+   "inicio": "11:09",
+   "tema": "Parametrización abc y preguntas de motivación",
+   "detalle": "Se introducen los exponentes a, b, c para escala de salida, inicialización y learning rate por capa, y se discute por qué importa la transferencia de hiperparámetros.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 669,
+   "fin_s": 992
+  },
+  {
+   "inicio": "16:32",
+   "tema": "Estabilidad de activaciones en la inicialización",
+   "detalle": "Por inducción se obtienen las restricciones sobre a y b y se muestra que la inicialización de Kaiming las cumple.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 992,
+   "fin_s": 1397
+  },
+  {
+   "inicio": "23:17",
+   "tema": "Gradientes y modelo simplificado de SGD y Adam",
+   "detalle": "Se repite el análisis de escalas para los gradientes y se modela Adam como sign SGD para razonar sobre el tamaño de las actualizaciones.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1397,
+   "fin_s": 1647
+  },
+  {
+   "inicio": "27:27",
+   "tema": "Activaciones durante el entrenamiento y alineación",
+   "detalle": "Se descompone el cambio de activaciones en cuatro términos y se introducen los exponentes de alineación alpha, omega y u.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1647,
+   "fin_s": 2148
+  },
+  {
+   "inicio": "35:48",
+   "tema": "Interpretación de la alineación y supuestos",
+   "detalle": "Se aclara que alineación 1/2 equivale a matrices independientes y 1 a correlación total, y se advierte sobre la falta de cancelaciones catastróficas.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 2148,
+   "fin_s": 2335
+  },
+  {
+   "inicio": "38:55",
+   "tema": "Non-triviality y tabla de restricciones",
+   "detalle": "Se exige que algún término del cambio de logits sea Θ(1) y se obtiene la tabla de parametrizaciones válidas con full alignment o no alignment.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2335,
+   "fin_s": 2593
+  },
+  {
+   "inicio": "43:13",
+   "tema": "Resultados empíricos de µP",
+   "detalle": "Se muestran experimentos donde el learning rate óptimo se mantiene estable con el width y los learning rates por capa mejoran el desempeño.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2593,
+   "fin_s": 2841
+  },
+  {
+   "inicio": "47:21",
+   "tema": "Preguntas sobre trade-offs y cancelaciones",
+   "detalle": "Se discute si µP siempre es mejor y por qué las cancelaciones de términos principales son un problema para la non-triviality.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2841,
+   "fin_s": 2966
+  },
+  {
+   "inicio": "49:26",
+   "tema": "De µP a Muon: descenso con operator norm",
+   "detalle": "Se reescribe gradient descent como operador proximal y se propone un trust region con operator norm, lo que da el Muon idealizado vía SVD.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2966,
+   "fin_s": 3278
+  },
+  {
+   "inicio": "54:38",
+   "tema": "Muon en la práctica y Newton-Schulz",
+   "detalle": "Se reemplaza la SVD por una iteración de punto fijo con puras matmuls, eficiente en GPUs, junto con momentum y AdamW para los parámetros escalares.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3278,
+   "fin_s": 3563
+  },
+  {
+   "inicio": "59:23",
+   "tema": "Muon a escala: nanoGPT speedrun y Kimi K2",
+   "detalle": "Se muestran las ganancias en wall clock y los ajustes de weight decay y escala de updates para igualar a AdamW en Kimi K2.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3563,
+   "fin_s": 3718
+  },
+  {
+   "inicio": "1:01:58",
+   "tema": "Por qué funciona Muon: el quintic y los singular values",
+   "detalle": "Se discuten las explicaciones empíricas, el quintic que no converge a 1 y los trabajos que muestran que lo clave es amplificar los singular values pequeños.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3718,
+   "fin_s": 4032
+  },
+  {
+   "inicio": "1:07:12",
+   "tema": "Cierre y takeaways de la unidad",
+   "detalle": "Se resume el paso de µP a un optimizador espectral y se dejan lecciones sobre fenómenos centrales, abstracciones y sus límites.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4032,
+   "fin_s": 4133
+  }
+ ],
+ "modelo": "sonnet"
+}

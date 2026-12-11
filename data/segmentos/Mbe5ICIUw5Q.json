@@ -1,0 +1,138 @@
+{
+ "resumen": "Clase de CS221 sobre clasificación lineal, continuación de regresión lineal. Se explica por qué la 0-1 loss no se puede optimizar con gradient descent y se pasa a la logistic loss (maximum likelihood), luego se extiende a multiclase con softmax y cross-entropy. Cierra con la representación de texto como tensores: tokenización, one-hot y bag of words.",
+ "temas": [
+  "Regresión y clasificación",
+  "Optimización y entrenamiento",
+  "Fundamentos de ML",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "clasificación binaria",
+  "decision boundary",
+  "logit",
+  "margin",
+  "0-1 loss",
+  "logistic function",
+  "logistic loss",
+  "maximum likelihood",
+  "softmax",
+  "cross-entropy",
+  "tokenización",
+  "bag of words"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la clasificación lineal",
+   "detalle": "Se repasa la regresión lineal y se define la tarea de clasificación con ejemplos como imágenes y sentiment, y la salida binaria con -1/+1.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 0,
+   "fin_s": 166
+  },
+  {
+   "inicio": "02:46",
+   "tema": "Predictores y decision boundary",
+   "detalle": "Se muestra un predictor lineal a mano con su logit, y cómo la decision boundary separa las clases positivas y negativas en el espacio de entrada.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 166,
+   "fin_s": 358
+  },
+  {
+   "inicio": "05:58",
+   "tema": "Datos de entrenamiento y las tres preguntas",
+   "detalle": "Se plantea el problema de aprendizaje y las tres preguntas: hypothesis class, función de pérdida y algoritmo de optimización.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 358,
+   "fin_s": 514
+  },
+  {
+   "inicio": "08:34",
+   "tema": "Hypothesis class: clasificadores lineales",
+   "detalle": "Se parametriza el clasificador con weight vector y bias, y se discute por qué los clasificadores lineales son expresivos en alta dimensión.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 514,
+   "fin_s": 765
+  },
+  {
+   "inicio": "12:45",
+   "tema": "Squared loss y 0-1 loss",
+   "detalle": "Se explica por qué la squared loss no encaja bien en clasificación y se define la 0-1 loss como error de clasificación.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 765,
+   "fin_s": 1206
+  },
+  {
+   "inicio": "20:06",
+   "tema": "Margin y training loss como error rate",
+   "detalle": "Se reescribe la 0-1 loss en términos del margin y se resume la relación entre logit, margin y training loss.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 1206,
+   "fin_s": 1557
+  },
+  {
+   "inicio": "25:57",
+   "tema": "Por qué falla gradient descent con 0-1 loss",
+   "detalle": "El gradiente de la 0-1 loss es cero casi en todos lados, así que hay que pasar a clasificadores probabilísticos.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1557,
+   "fin_s": 1914
+  },
+  {
+   "inicio": "31:54",
+   "tema": "La función logística",
+   "detalle": "Se presenta la función logística que mapea logits a probabilidades, con sus propiedades, interpretación como log-odds y su derivada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1914,
+   "fin_s": 2296
+  },
+  {
+   "inicio": "38:16",
+   "tema": "Maximum likelihood y logistic loss",
+   "detalle": "Se interpreta la salida como distribución sobre clases y se deriva la logistic loss como menos log de la probabilidad del target.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2296,
+   "fin_s": 2779
+  },
+  {
+   "inicio": "46:19",
+   "tema": "Gradiente y entrenamiento con logistic loss",
+   "detalle": "Se calcula el gradiente de la logistic loss, se corre gradient descent y se observa la learning curve y el decision boundary final.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2779,
+   "fin_s": 3205
+  },
+  {
+   "inicio": "53:25",
+   "tema": "Clasificación multiclase y softmax",
+   "detalle": "Se extiende a K clases con un weight vector por clase y se usa softmax para convertir los logits en una distribución.",
+   "etiqueta": "Regresión y clasificación",
+   "inicio_s": 3205,
+   "fin_s": 3591
+  },
+  {
+   "inicio": "59:51",
+   "tema": "Cross-entropy y cross-entropy loss",
+   "detalle": "Se define cross-entropy entre distribución target y predicha, y se ve que con one-hot equivale a la logistic loss generalizada.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3591,
+   "fin_s": 3950
+  },
+  {
+   "inicio": "1:05:50",
+   "tema": "Tokenización y one-hot para texto",
+   "detalle": "Se convierten strings en tensores mediante vocabulario, tokenización (incluido BPE) y representación one-hot.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 3950,
+   "fin_s": 4177
+  },
+  {
+   "inicio": "1:09:37",
+   "tema": "Bag of words y resumen",
+   "detalle": "Se promedian los vectores one-hot en un bag of words, con sus pros y contras, y se resume la clase.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 4177,
+   "fin_s": 4368
+  }
+ ],
+ "modelo": "sonnet"
+}

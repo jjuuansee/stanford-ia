@@ -1,0 +1,156 @@
+{
+ "resumen": "Clase 3 de CME295 sobre cómo se entrena un LLM de punta a punta: preentrenamiento con next-token prediction, midtraining y entrenamiento de contexto largo, SFT (con LoRA), alineación con preferencias (reward modeling, RLHF, DPO), entrenamiento de modelos de razonamiento con recompensas verificables y on-policy distillation. Cierra con un caso práctico donde se recorren las etapas de entrenamiento de GLM-5.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación",
+  "Prompting, razonamiento y agentes"
+ ],
+ "conceptos": [
+  "pretraining",
+  "next-token prediction",
+  "cross-entropy loss",
+  "teacher forcing",
+  "midtraining",
+  "long context (RoPE/YaRN)",
+  "SFT",
+  "LoRA",
+  "reward model (Bradley-Terry)",
+  "RLHF",
+  "DPO",
+  "reward hacking",
+  "GRPO y recompensas verificables",
+  "on-policy distillation",
+  "model collapse"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de la clase 2",
+   "detalle": "Se recapitulan scaling laws, Chinchilla, mixture of experts y las mejoras al transformer como RoPE, sliding window y GQA.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 202
+  },
+  {
+   "inicio": "03:22",
+   "tema": "Motivación del preentrenamiento y transfer learning",
+   "detalle": "Se pasa de entrenar un modelo por caso de uso a un único preentrenamiento que aprende sobre lenguaje y luego se especializa.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 202,
+   "fin_s": 328
+  },
+  {
+   "inicio": "05:28",
+   "tema": "Next-token prediction y teacher forcing",
+   "detalle": "El modelo decoder-only se entrena prediciendo el siguiente token de forma paralela gracias al masked self-attention.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 328,
+   "fin_s": 612
+  },
+  {
+   "inicio": "10:12",
+   "tema": "Cross-entropy loss y bits per byte",
+   "detalle": "Se deriva la loss de cross-entropy desde máxima verosimilitud y se explica la métrica bits per byte independiente del tokenizer.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 612,
+   "fin_s": 1040
+  },
+  {
+   "inicio": "17:20",
+   "tema": "Datos de preentrenamiento y mezcla",
+   "detalle": "Se discuten fuentes de datos, repetición de tokens, calidad (DataComp-LM), mezclas de dominios y escala de trillones de tokens.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1040,
+   "fin_s": 1332
+  },
+  {
+   "inicio": "22:12",
+   "tema": "Midtraining y entrenamiento de contexto largo",
+   "detalle": "Se explica el uso de datos de mayor calidad y la extensión del contexto ajustando las frecuencias de RoPE (YaRN) y sus desafíos.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1332,
+   "fin_s": 1745
+  },
+  {
+   "inicio": "29:05",
+   "tema": "Knowledge cutoff y límites del modelo preentrenado",
+   "detalle": "Se señala que el conocimiento queda fijo en el tiempo y que el modelo solo autocompleta en vez de responder preguntas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1745,
+   "fin_s": 1904
+  },
+  {
+   "inicio": "31:44",
+   "tema": "Supervised Fine-Tuning (SFT)",
+   "detalle": "Se entrena con pares instrucción/respuesta calculando la loss solo sobre la respuesta para lograr comportamiento de asistente.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1904,
+   "fin_s": 2318
+  },
+  {
+   "inicio": "38:38",
+   "tema": "Desafíos del SFT y LoRA",
+   "detalle": "Se tratan calidad y distribución de datos y LoRA como actualización de bajo rango eficiente en cómputo y almacenamiento.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2318,
+   "fin_s": 2800
+  },
+  {
+   "inicio": "46:40",
+   "tema": "Preferencias humanas y reward modeling",
+   "detalle": "Se motiva la alineación con datos de preferencia pareados y se entrena un reward model con la formulación Bradley-Terry.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 2800,
+   "fin_s": 3700
+  },
+  {
+   "inicio": "1:01:40",
+   "tema": "RLHF y DPO",
+   "detalle": "Se explica la etapa de RL con reward model congelado y penalización respecto al modelo de referencia, y DPO como alternativa supervisada.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3700,
+   "fin_s": 4344
+  },
+  {
+   "inicio": "1:12:24",
+   "tema": "Modelos de razonamiento y recompensas verificables",
+   "detalle": "Se explica cómo se entrena un modelo para producir reasoning chains usando RL con recompensas verificables y GRPO.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4344,
+   "fin_s": 4999
+  },
+  {
+   "inicio": "1:23:19",
+   "tema": "On-policy distillation",
+   "detalle": "Se combinan la señal densa a nivel de token con generaciones del propio modelo usando un teacher que evalúa cada token.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 4999,
+   "fin_s": 5288
+  },
+  {
+   "inicio": "1:28:08",
+   "tema": "Caso GLM-5: preentrenamiento y model collapse",
+   "detalle": "Se recorre la curación de datos del preentrenamiento de GLM-5, el empaquetado de documentos y el riesgo de model collapse.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 5288,
+   "fin_s": 5756
+  },
+  {
+   "inicio": "1:35:56",
+   "tema": "Caso GLM-5: midtraining y SFT",
+   "detalle": "Se describen el midtraining para contexto largo, el best-fit packing y el SFT con reasoning y think tokens.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 5756,
+   "fin_s": 6011
+  },
+  {
+   "inicio": "1:40:11",
+   "tema": "Caso GLM-5: RL y cierre",
+   "detalle": "Se presentan reasoning, agentic y general RL, la cross-stage distillation y reflexiones finales sobre destilación y harnesses.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 6011,
+   "fin_s": 6272
+  }
+ ],
+ "modelo": "sonnet"
+}

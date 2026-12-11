@@ -1,0 +1,145 @@
+{
+ "resumen": "La clase presenta las GAN (redes generativas adversarias) como una alternativa a maximum likelihood para entrenar modelos generativos. Explica por qué una buena likelihood no garantiza buenas muestras, cómo un discriminador aprendido funciona como estadístico de prueba, y que este objetivo equivale a minimizar la divergencia Jensen-Shannon. También cubre los problemas prácticos de entrenamiento: inestabilidad y mode collapse.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática",
+  "Optimización y entrenamiento"
+ ],
+ "conceptos": [
+  "GAN",
+  "Generador y discriminador",
+  "Maximum likelihood",
+  "KL divergence",
+  "Jensen-Shannon divergence",
+  "Two-sample test",
+  "Test statistic",
+  "Discriminador óptimo (density ratio)",
+  "Objetivo minimax",
+  "Mode collapse",
+  "Inestabilidad de entrenamiento",
+  "Calidad de muestras vs likelihood"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de modelos generativos y maximum likelihood",
+   "detalle": "Se recuerda el enfoque general de modelos generativos y por qué maximum likelihood es un objetivo de entrenamiento natural y eficiente.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 196
+  },
+  {
+   "inicio": "03:16",
+   "tema": "Límites de maximum likelihood para la calidad de muestras",
+   "detalle": "Se argumenta que la similitud medida por KL no siempre se correlaciona con la calidad perceptual de las muestras generadas.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 196,
+   "fin_s": 484
+  },
+  {
+   "inicio": "08:04",
+   "tema": "Contraejemplos: likelihood alta con muestras malas",
+   "detalle": "Se muestra con una mezcla que un modelo puede tener likelihood alta generando casi solo ruido, y se discute el caso de overfitting como ejemplo inverso.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 484,
+   "fin_s": 1198
+  },
+  {
+   "inicio": "19:58",
+   "tema": "La idea de GAN: comparar distribuciones sin likelihood",
+   "detalle": "Se plantea cambiar la medida de similitud entre distribuciones para ganar flexibilidad en la arquitectura del modelo.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1198,
+   "fin_s": 1292
+  },
+  {
+   "inicio": "21:32",
+   "tema": "Tests de dos muestras y estadísticos de prueba",
+   "detalle": "Se define el problema de decidir si dos conjuntos de muestras provienen de la misma distribución y por qué un estadístico fijo hecho a mano resulta insuficiente en altas dimensiones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1292,
+   "fin_s": 2044
+  },
+  {
+   "inicio": "34:04",
+   "tema": "Aprender el estadístico con un clasificador",
+   "detalle": "Se propone entrenar un clasificador binario (discriminador) para distinguir datos reales de muestras falsas y usar su pérdida como estadístico de comparación.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 2044,
+   "fin_s": 2295
+  },
+  {
+   "inicio": "38:15",
+   "tema": "Entrenamiento del discriminador y lectura de su pérdida",
+   "detalle": "Se explica por qué una pérdida alta indica distribuciones similares y por qué el discriminador puede tener cualquier arquitectura, dado que solo necesita clasificar.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 2295,
+   "fin_s": 2864
+  },
+  {
+   "inicio": "47:44",
+   "tema": "Discriminador óptimo como cociente de densidades",
+   "detalle": "Usando la regla de Bayes se muestra que el discriminador óptimo es P_data / (P_data + P_θ), y que vale 1/2 cuando ambas distribuciones coinciden.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2864,
+   "fin_s": 3146
+  },
+  {
+   "inicio": "52:26",
+   "tema": "El generador y el juego minimax",
+   "detalle": "Se describe el generador como un sampler determinístico a partir de ruido z, sin necesidad de que sea invertible, y se plantea el juego entre generador y discriminador.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3146,
+   "fin_s": 3366
+  },
+  {
+   "inicio": "56:06",
+   "tema": "Objetivo minimax y divergencia Jensen-Shannon",
+   "detalle": "Al reemplazar el discriminador óptimo, el objetivo del generador resulta ser la divergencia Jensen-Shannon, simétrica y con óptimo global en la igualdad de distribuciones.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3366,
+   "fin_s": 3687
+  },
+  {
+   "inicio": "1:01:27",
+   "tema": "Pros, contras y algoritmo de entrenamiento alternado",
+   "detalle": "Se resumen las ventajas (solo hace falta muestrear, generación en un paso) y la dificultad de optimizar un minimax, y se describe el ciclo de actualizaciones alternadas de discriminador y generador.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3687,
+   "fin_s": 4004
+  },
+  {
+   "inicio": "1:06:44",
+   "tema": "Visualización 1D de la dinámica del entrenamiento",
+   "detalle": "Con un ejemplo unidimensional se muestra cómo el discriminador y el generador se acercan a la distribución de datos hasta confundir al discriminador.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4004,
+   "fin_s": 4227
+  },
+  {
+   "inicio": "1:10:27",
+   "tema": "Inestabilidad y mode collapse en GANs",
+   "detalle": "Se explica que el entrenamiento oscila sin criterio claro de parada y que el generador puede colapsar en pocos modos, a diferencia de la KL que cubre todo el soporte.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4227,
+   "fin_s": 4523
+  },
+  {
+   "inicio": "1:15:23",
+   "tema": "GANs frente a modelos de difusión",
+   "detalle": "Se explica por qué los modelos de difusión son hoy más populares (pérdida clara, sin inestabilidad) y que los discriminadores siguen siendo útiles combinados con otros modelos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4523,
+   "fin_s": 4651
+  },
+  {
+   "inicio": "1:17:31",
+   "tema": "Preguntas finales y anécdota del cuadro de Christie's",
+   "detalle": "Se responden preguntas sobre inicialización con VAE pre-entrenado y se comenta la subasta de un retrato generado por GAN en Christie's.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4651,
+   "fin_s": 4720
+  }
+ ],
+ "modelo": "haiku"
+}

@@ -1,0 +1,145 @@
+{
+ "resumen": "Cierre del tema de reachability con Hamilton-Jacobi-Isaacs: cómo codificar la pertenencia a un conjunto como función de costo terminal, la diferencia entre sets y tubes, y un ejemplo de evitación de colisiones entre dos aviones. Después arranca Model Predictive Control (MPC): la idea de receding horizon, su formulación con restricciones, las perillas de diseño (costo terminal, conjunto terminal, horizonte) y las nociones de invariant sets para garantizar persistent feasibility.",
+ "temas": [
+  "Aprendizaje por refuerzo y control",
+  "Búsqueda, planificación y lógica",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Hamilton-Jacobi-Isaacs",
+  "backward reachable set",
+  "avoidance set vs reach set",
+  "level set method",
+  "backward reachable tube",
+  "differential game",
+  "curse of dimensionality",
+  "Model Predictive Control",
+  "receding horizon",
+  "terminal cost y terminal constraint",
+  "persistent feasibility",
+  "control invariant set"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de reachability y avoidance/reach sets",
+   "detalle": "Se retoman las definiciones de avoidance set y reach set como conjuntos alcanzables hacia atrás y su uso como restricciones en trajectory optimization.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 0,
+   "fin_s": 160
+  },
+  {
+   "inicio": "02:40",
+   "tema": "Codificar pertenencia al set como costo terminal",
+   "detalle": "Se muestra cómo, sin running cost, una función h cuyo 0-level set es el target set convierte el problema booleano en un juego diferencial con HJI.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 160,
+   "fin_s": 712
+  },
+  {
+   "inicio": "11:52",
+   "tema": "Formulación minimax para avoidance y reach",
+   "detalle": "Para avoidance se maximiza h y para reach se minimiza, intercambiando max-min en la ecuación de HJI.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 712,
+   "fin_s": 838
+  },
+  {
+   "inicio": "13:58",
+   "tema": "De sets a tubes y política óptima",
+   "detalle": "Se introduce el backward reachable tube con el mínimo de h sobre el horizonte y se aclara que junto al set también se obtiene la política de control óptima.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 838,
+   "fin_s": 1348
+  },
+  {
+   "inicio": "22:28",
+   "tema": "Ejemplo: colisión entre dos aviones tipo unicycle",
+   "detalle": "Se plantea el problema de evitar colisiones entre dos aviones con dinámica unicycle y se interpreta la forma del set 3D en coordenadas relativas.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1348,
+   "fin_s": 1917
+  },
+  {
+   "inicio": "31:57",
+   "tema": "Evolución del set y simulaciones del juego",
+   "detalle": "Se ve cómo el set converge a un estado estacionario con el horizonte y se simulan trayectorias que arrancan dentro o fuera del set, con el caso límite que motiva usar tubes.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 1917,
+   "fin_s": 2298
+  },
+  {
+   "inicio": "38:18",
+   "tema": "Solvers y escalabilidad de HJ reachability",
+   "detalle": "Se comenta el paquete de HJ reachability del laboratorio, el límite de 5-6 dimensiones por la curse of dimensionality y las aproximaciones con redes neuronales y sampling.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2298,
+   "fin_s": 2422
+  },
+  {
+   "inicio": "40:22",
+   "tema": "Introducción a MPC: motivación e historia",
+   "detalle": "MPC combina la velocidad del control open-loop con la potencia del closed-loop; nació en ingeniería química por la necesidad de manejar restricciones y se formalizó teóricamente desde los '90.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2422,
+   "fin_s": 2640
+  },
+  {
+   "inicio": "44:00",
+   "tema": "Idea de receding horizon",
+   "detalle": "En cada paso se resuelve un problema open-loop de horizonte finito, se aplica solo el primer control y se replanifica desde el nuevo estado medido.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2640,
+   "fin_s": 2959
+  },
+  {
+   "inicio": "49:19",
+   "tema": "Formulación de MPC con restricciones lineales",
+   "detalle": "Se plantea el problema para un sistema lineal con restricciones poliédricas, costo terminal y de etapa, y restricción terminal, junto con la notación de predicciones dado t.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 2959,
+   "fin_s": 3151
+  },
+  {
+   "inicio": "52:31",
+   "tema": "Perillas de diseño: persistent feasibility y estabilidad",
+   "detalle": "El costo terminal, el conjunto terminal y el horizonte son las perillas que se afinan para asegurar feasibility persistente y convergencia al origen.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3151,
+   "fin_s": 3280
+  },
+  {
+   "inicio": "54:40",
+   "tema": "Política en lazo cerrado y costos usuales",
+   "detalle": "Se define la política implícita de MPC como el primer control de la solución, la versión time-invariant y los costos cuadráticos o de norma 1 e infinito.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3280,
+   "fin_s": 3612
+  },
+  {
+   "inicio": "1:00:12",
+   "tema": "Algoritmo online MPC y por qué es difícil analizarlo",
+   "detalle": "Se resume el lazo online y se explica que analizar el sistema cerrado es difícil, por lo que se derivan condiciones sobre costo y conjunto terminal.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3612,
+   "fin_s": 3835
+  },
+  {
+   "inicio": "1:03:55",
+   "tema": "Conjuntos invariantes y controllable sets",
+   "detalle": "Se definen el feasible set inicial, el one-step controllable set, el control invariant set y el máximo control invariant set.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 3835,
+   "fin_s": 4265
+  },
+  {
+   "inicio": "1:11:05",
+   "tema": "Lema de persistent feasibility",
+   "detalle": "Si el conjunto de factibilidad truncado X1 es control invariant, la ley MPC es persistentemente factible; la prueba y su uso para derivar reglas de tuning quedan para la próxima clase.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 4265,
+   "fin_s": 4416
+  }
+ ],
+ "modelo": "sonnet"
+}

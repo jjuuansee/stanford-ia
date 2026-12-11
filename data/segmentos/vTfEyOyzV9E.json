@@ -1,0 +1,145 @@
+{
+ "resumen": "Clase de CS336 sobre cómo se escalan modelos de lenguaje en la práctica, más allá de Chinchilla. Se comparan las estrategias de MiniCPM (muP y learning rate WSD) y DeepSeek (ajustar scaling laws de learning rate y batch size), se revisan scaling laws recientes de modelos open-source (MoE, arquitecturas), y se cubren optimizadores como Muon y la derivación de muP.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "muP",
+  "learning rate WSD (warmup-stable-decay)",
+  "batch size crítico",
+  "scaling law de hiperparámetros",
+  "IsoFLOPs / Chinchilla",
+  "sparsity en MoE",
+  "Muon",
+  "Newton-Schulz",
+  "Chinchilla ratio",
+  "feature learning",
+  "fan-in / fan-out",
+  "weight decay"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción: escalado más allá de Chinchilla",
+   "detalle": "Se plantea el plan de la clase: scaling laws en modelos open-source reales, y hiperparámetros sensibles a la escala como inicialización, learning rate y batch size.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "MiniCPM: muP para estabilizar el learning rate",
+   "detalle": "Se presenta MiniCPM y su uso de muP con escalados de embeddings, residuales, inicialización y learning rates por tensor, logrando un learning rate óptimo estable entre tamaños.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 192,
+   "fin_s": 480
+  },
+  {
+   "inicio": "08:00",
+   "tema": "Batch size óptimo como ley de potencias",
+   "detalle": "El batch size óptimo sigue una ley de potencias respecto del loss objetivo, al estilo del critical batch size de Kaplan.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 480,
+   "fin_s": 603
+  },
+  {
+   "inicio": "10:03",
+   "tema": "Learning rate WSD y réplica de Chinchilla",
+   "detalle": "El schedule warmup-stable-decay evita reentrenar desde cero en cada budget de datos y permite replicar análisis tipo Chinchilla de forma barata.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 603,
+   "fin_s": 960
+  },
+  {
+   "inicio": "16:00",
+   "tema": "DeepSeek: ajustar scaling laws de hiperparámetros",
+   "detalle": "DeepSeek hace grid searches de learning rate y batch size a distintas escalas y ajusta leyes de potencia, además de replicar Chinchilla con IsoFLOPs y predecir bien sus modelos finales.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 960,
+   "fin_s": 1350
+  },
+  {
+   "inicio": "22:30",
+   "tema": "Scaling en Qwen, Kimi, Hunyuan y MiniMax",
+   "detalle": "Se repasan los scaling laws de modelos recientes: sparsity en MoE, relación loss–accuracy en LLaMA 3 y comparación de arquitecturas lineales, softmax e híbridas.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1350,
+   "fin_s": 1766
+  },
+  {
+   "inicio": "29:26",
+   "tema": "Pregunta: scaling y post-training",
+   "detalle": "Se discute que todavía no hay una forma sólida de integrar el post-training en los scaling laws de pre-entrenamiento.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1766,
+   "fin_s": 1831
+  },
+  {
+   "inicio": "30:31",
+   "tema": "StepFun: scaling de learning rate y batch size",
+   "detalle": "Un estudio con grids de alta resolución muestra que el batch size óptimo depende principalmente de la cantidad de datos, y que el learning rate baja con el tamaño del modelo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1831,
+   "fin_s": 2375
+  },
+  {
+   "inicio": "39:35",
+   "tema": "Debate: usar scaling laws ajenos o rehacerlos",
+   "detalle": "Se discute cuándo conviene adoptar leyes publicadas y cuándo repetir los experimentos, remarcando que el scaling tiene mucho de intuición.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2375,
+   "fin_s": 2503
+  },
+  {
+   "inicio": "41:43",
+   "tema": "Optimizadores a escala: Muon vs Adam",
+   "detalle": "Se analiza cómo las ganancias de Muon en pequeña escala se achican con el compute, la importancia del Chinchilla ratio, y los fallos de scaling inesperados.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2503,
+   "fin_s": 2980
+  },
+  {
+   "inicio": "49:40",
+   "tema": "Cómo funciona Muon y Kimi K2",
+   "detalle": "Muon ortogonaliza la actualización de parámetros matriciales con Newton-Schulz, y Kimi K2 demostró que se puede entrenar un modelo grande con él.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2980,
+   "fin_s": 3292
+  },
+  {
+   "inicio": "54:52",
+   "tema": "Preguntas sobre Muon e interacción de hiperparámetros",
+   "detalle": "Se aclara que Newton-Schulz evita el costo del SVD, y se habla de tunear learning rate primero por ser lo más sensible.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 3292,
+   "fin_s": 3447
+  },
+  {
+   "inicio": "57:27",
+   "tema": "muP: objetivo y evidencia empírica",
+   "detalle": "Se plantea el objetivo de un learning rate óptimo invariante al ancho, y se muestran resultados de Cerebras-GPT con scaling laws más estables.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 3447,
+   "fin_s": 3636
+  },
+  {
+   "inicio": "1:00:36",
+   "tema": "Derivación de muP: activaciones y feature learning",
+   "detalle": "Se deriva la inicialización a partir de dos invariantes, activaciones de tamaño constante y cambio O(1) tras un paso, y se obtienen reglas con fan-in y fan-out.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3636,
+   "fin_s": 4358
+  },
+  {
+   "inicio": "1:12:38",
+   "tema": "muP en la práctica y cierre",
+   "detalle": "Se revisan stress tests de muP (qué lo rompe, como el weight decay desacoplado) y se concluye que el scaling en la práctica es más arte que ciencia.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4358,
+   "fin_s": 4624
+  }
+ ],
+ "modelo": "sonnet"
+}

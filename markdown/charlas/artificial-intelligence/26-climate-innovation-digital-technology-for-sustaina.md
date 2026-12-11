@@ -1,0 +1,40 @@
+# Climate Innovation: Digital Technology for Sustainable Agriculture and Infrastructure Development
+
+**Artificial Intelligence** · Clase 26 de 58 · 53 min · [Ver en YouTube](https://www.youtube.com/watch?v=_B8aNrsy09Y)
+
+## Resumen
+
+Webinar de Stanford con dos charlas sobre IA y clima: Rishi Jain muestra cómo combina modelos físicos y machine learning para optimizar la energía de edificios y el impacto urbano, y David Farum describe la plataforma de Climate AI para la adaptación climática del sector agroalimentario. El cierre incluye preguntas y respuestas sobre datos, confiabilidad y toma de decisiones, y una presentación de programas ejecutivos.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [IA y sociedad, ética y economía](../../temas/ia-y-sociedad-etica-y-economia.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** Modelos físicos combinados con machine learning, Simulación energética de edificios, Ocupación y confort en oficinas híbridas, Retrofit a escala urbana, Efecto isla de calor, Pronósticos meteorológicos y estacionales, Modelos de impacto para decisiones, Riesgo hídrico para agricultura, LLMs y agentes para consultar datos, RAG para comunicación científica, Alucinaciones en modelos generativos, Datos in situ y brechas de datos
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=_B8aNrsy09Y) | **Bienvenida, formato del webinar y presentación de Rishi Jain** | Jennifer Gardner explica el formato de la sesión, la encuesta inicial y presenta al primer orador, Rishi Jain, de Stanford. |
+| [02:55](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=175s) | **Bienestar humano como meta de la sostenibilidad** | Rishi propone maximizar el impacto positivo de la energía y los materiales sobre el bienestar humano y presenta su enfoque de análisis de datos en tres escalas. |
+| [04:31](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=271s) | **Ocupación de oficinas y climatización eficiente** | Se muestra cómo detectar la ocupación con inferencia que preserva la privacidad para ajustar iluminación y climatización, con un ahorro de 5% de energía. |
+| [07:05](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=425s) | **Energía, colaboración social y diseño de espacios** | Se argumenta que el valor de las personas supera el de la energía y se analiza cómo diseñar espacios que faciliten la interacción en oficinas híbridas. |
+| [08:06](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=486s) | **GenAI para operaciones de edificios** | Se propone hacer fine-tuning de un modelo tipo chat con física de edificios para asistir a los operadores, sin reemplazarlos. |
+| [09:08](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=548s) | **Impacto urbano y retrofits a escala de ciudad** | Se explica por qué los edificios deben modelarse en su contexto urbano, considerando sombras, transferencia de calor e isla de calor, y se presentan modelos para diseñadores, policymakers y planificadores. |
+| [11:13](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=673s) | **Retrofits, vivienda asequible y uso del suelo** | Se muestran resultados del caso de Sacramento, donde el contexto urbano reduce a la mitad los edificios a reformar, y se vincula esto con vivienda asequible y sostenibilidad. |
+| [12:14](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=734s) | **Presentación de David Farum y Climate AI** | Jennifer presenta a David Farum, VP de IA de Climate AI, y él introduce la empresa y su enfoque en adaptación climática. |
+| [13:17](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=797s) | **Climate AI: pronósticos para el sector agroalimentario** | Se describe la empresa, que brinda pronósticos meteorológicos y climáticos a clientes agrícolas y de alimentos, enfocada en adaptación más que en mitigación. |
+| [15:20](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=920s) | **Productos Monitor y Adapt según horizonte temporal** | Se explican los usos de pronósticos de corto y mediano plazo para abastecimiento, producción y ventas, y de proyecciones climáticas de largo plazo para I+D. |
+| [17:56](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1076s) | **Riesgo hídrico, finanzas y reportes de sostenibilidad** | Se mencionan modelos de riesgo de agua superficial y subterránea para bancos y productores, y reportes regulatorios como TCFD y CSRD. |
+| [18:28](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1108s) | **LLMs y agentes: interpretabilidad y comunicación** | David explica cómo los modelos de lenguaje y los flujos agénticos permiten automatizar cálculos de decisión, crear dashboards flexibles y explicar resultados probabilísticos. |
+| [22:37](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1357s) | **Acciones sugeridas automatizadas y uso de IA en software** | Se describe el envío estandarizado de acciones ante eventos climáticos y cómo los copilotos de IA aceleran el desarrollo de dashboards, sin que la IA haga la ciencia. |
+| [23:42](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1422s) | **Inferencia rápida y pronóstico de ciclones** | Se explica que los modelos de IA para clima tienen costo alto de entrenamiento pero inferencia rápida, lo que permite estimar mejor la incertidumbre de ciclones tropicales. |
+| [24:46](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1486s) | **Riesgos de seguridad y fuga de datos propietarios** | Se plantean preocupaciones de clientes sobre la confidencialidad entre plataformas y la fuga de información propietaria al usar LLMs, además de la resistencia al cambio. |
+| [27:23](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1643s) | **RAG para consultar datos climáticos y caso World Bank** | Se presenta un estudio del World Bank sobre pérdidas económicas por cortes de energía y cómo RAG permite consultar la base de datos en lenguaje natural. |
+| [28:59](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1739s) | **Caso Hitachi: riesgo en cadenas de suministro globales** | Hitachi usa los pronósticos estacionales de ciclones de todas las cuencas vía API para anticipar disrupciones en sus cadenas de suministro. |
+| [29:29](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1769s) | **Preguntas: agua, fiabilidad y clima fuera de la historia** | Se responde sobre predicción de escasez de agua y sobre cómo garantizar la fiabilidad de las proyecciones usando física y corrección con machine learning. |
+| [33:10](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=1990s) | **Brechas de datos in situ y satelitales** | Rishi y David señalan la escasez de datos en regiones con pocos pluviómetros y cómo los modelos físicos y la adquisición priorizada ayudan a cerrar brechas. |
+| [36:44](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=2204s) | **Futuro de física + IA, sensores baratos y climatización** | Se habla de sensores de bajo costo corregidos con machine learning, del impacto de las bombas de calor en la carga de refrigeración y de herramientas accesibles de simulación. |
+| [40:20](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=2420s) | **Integración de la plataforma: dashboards frente a maquinaria agrícola** | David aclara que sus productos se usan sobre todo en dashboards y alertas, y que las empresas grandes los integran vía API con sus propios modelos. |
+| [41:23](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=2483s) | **El rol de la IA como herramienta en decisiones** | Ambos coinciden en que la IA aumenta la toma de decisiones humana, por la falta de confiabilidad, la responsabilidad y el riesgo de reforzar consensos existentes. |
+| [45:31](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=2731s) | **Consejos para decisores y directivos** | Se recomienda tomar en serio la IA, entender sus capacidades y límites, y explorar más escenarios sin delegar la decisión final. |
+| [48:36](https://www.youtube.com/watch?v=_B8aNrsy09Y&t=2916s) | **Programas ejecutivos de Stanford y cierre** | Jennifer presenta los programas de sustentabilidad, liderazgo y tecnologías emergentes de Stanford, incluidos los masterclass de IA y clima, y cierra el webinar. |

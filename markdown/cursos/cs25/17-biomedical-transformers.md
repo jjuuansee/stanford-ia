@@ -1,0 +1,33 @@
+# Biomedical Transformers
+
+**CS25 — Transformers United** · Clase 17 de 50 · 1 h 08 min · [Ver en YouTube](https://www.youtube.com/watch?v=nz7_wg5iOlA)
+
+## Resumen
+
+Vivek Natarajan, investigador de Health AI en Google, explica por qué los transformers y los modelos de lenguaje encajan con los datos biomédicos, que son secuencias. Repasa el trabajo con Med-PaLM en preguntas médicas y la evaluación humana de sus respuestas, y después recorre aplicaciones en proteínas y genómica como Performer, ProtNLM, DeepConsensus y Enformer.
+
+**Temas:** [IA aplicada (salud, ciencia, robótica)](../../temas/ia-aplicada-salud-ciencia-robotica.md) · [Transformers y atención](../../temas/transformers-y-atencion.md) · [LLMs: fine-tuning, RLHF y alineación](../../temas/llms-fine-tuning-rlhf-y-alineacion.md) · [Datos y evaluación](../../temas/datos-y-evaluacion.md)
+
+**Conceptos:** Transformers en datos biomédicos, MultiMedQA, Flan-PaLM y prompting (few-shot, chain of thought), Self-consistency para medir incertidumbre, Instruction prompt tuning, Med-PaLM, Evaluación humana de respuestas largas, Performer: atención lineal con random features, ProtNLM y anotación de proteínas con T5, DeepConsensus y pérdida basada en alineamiento, Enformer y relative position encoding, Privacidad y federated learning en datos clínicos
+
+## Separador por tema
+
+| Inicio | Tema | De qué se habla |
+|---|---|---|
+| [00:00](https://www.youtube.com/watch?v=nz7_wg5iOlA) | **Presentación del speaker y agenda de la charla** | Vivek Natarajan se presenta, cuenta su recorrido desde la informática hasta la medicina con AI y anticipa el plan de la charla. |
+| [02:11](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=131s) | **Por qué los transformers sirven para datos biomédicos** | Se muestran ejemplos de secuencias biomédicas como notas clínicas, historias clínicas, proteínas y el genoma humano, y se argumenta que los transformers modelan bien datos multimodales, interacciones de largo alcance y datasets grandes. |
+| [06:27](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=387s) | **Motivación y el benchmark MultiMedQA** | Se justifica usar preguntas y respuestas médicas como tarea y se describe MultiMedQA, que unifica siete datasets de exámenes profesionales, investigación y consultas de consumidores. |
+| [13:13](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=793s) | **Marco de evaluación humana para respuestas largas** | Se explica cómo clínicos evalúan las respuestas en 12 ejes como factualidad, razonamiento, daño y sesgo, y cómo usuarios legos evalúan utilidad y accionabilidad. |
+| [14:16](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=856s) | **Flan-PaLM, prompting y resultados en preguntas de opción múltiple** | Se presenta la familia PaLM y Flan-PaLM de 540B parámetros, y se muestra que few-shot, chain of thought y self-consistency mejoran la precisión en MedQA y otros datasets de MCQ. |
+| [17:52](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=1072s) | **Medir incertidumbre con self-consistency** | Se usa el consenso entre varias decodificaciones para que el modelo se abstenga cuando no sabe, y se discuten los umbrales y las limitaciones de ese método. |
+| [22:34](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=1354s) | **Instruction prompt tuning para alinear el modelo** | Se explica que los errores de Flan-PaLM en respuestas largas llevaron a usar instruction prompt tuning, que congela el LLM y aprende pocos vectores de prompt con datos de clínicos, y así se construye Med-PaLM. |
+| [26:13](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=1573s) | **Comparación de Med-PaLM con Flan-PaLM y clínicos** | Se muestran los resultados de evaluación de clínicos en consenso científico, razonamiento, daño y sesgo, donde Med-PaLM mejora mucho y se acerca a los expertos. |
+| [31:03](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=1863s) | **Utilidad para usuarios legos y papel de los LMs clínicos** | Se reportan los resultados de utilidad percibida por usuarios legos, se propone traducir el lenguaje médico a un formato entendible y se comparan los modelos clínicos pequeños con los LLM generales. |
+| [35:12](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=2112s) | **Datos clínicos, privacidad y federated learning** | En la sesión de preguntas se discute por qué los datasets médicos son chicos, cómo se protege la información personal y si el entrenamiento federado en hospitales es viable. |
+| [42:47](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=2567s) | **Próximos pasos: retrieval, incertidumbre y alucinaciones** | Se plantean como líneas futuras citar fuentes con retrieval, comunicar la incertidumbre mejor y reducir las alucinaciones, y se menciona el interés en la interacción entre modelos pequeños de dominio y LLM generales. |
+| [48:00](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=2880s) | **Performer: atención lineal para secuencias de proteínas** | Se explica cómo Performer aproxima el softmax attention con random features para escalar linealmente con la longitud de la secuencia, y se muestra que mantiene la precisión en masked language modeling de proteínas. |
+| [50:39](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=3039s) | **ProtNLM: anotación de proteínas en lenguaje natural** | Se describe un T5 entrenado para generar descripciones en texto de proteínas a partir de su secuencia de aminoácidos, con datos de UniProt, lo que permitió anotar 49 millones de proteínas antes sin descripción. |
+| [53:17](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=3197s) | **DeepConsensus: corrección de lecturas de secuenciación** | Se presenta un transformer que corrige errores de las lecturas de PacBio usando los subreads y una pérdida basada en alineamiento, y se menciona su uso en un récord de secuenciación genómica rápida. |
+| [58:31](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=3511s) | **Enformer: predicción de expresión génica a larga distancia** | Se explica cómo Enformer combina CNN con bloques de transformer y relative position encoding para capturar interacciones de hasta 100 kb entre enhancers y promotores, y se muestra que supera a la CNN base. |
+| [1:04:14](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=3854s) | **Conclusiones sobre transformers en biomedicina** | Se resumen las oportunidades de innovar en datos y evaluación en clínica y en arquitectura en proteínas y genómica, y se destaca que el modelado de interacciones de largo alcance sirve más allá de la biología. |
+| [1:05:15](https://www.youtube.com/watch?v=nz7_wg5iOlA&t=3915s) | **Futuro de la IA biomédica y cierre** | Se propone unir la ciencia y la medicina en modelos fundacionales biomédicos y se cierra con una discusión sobre qué campo de la IA ganará un Nobel. |

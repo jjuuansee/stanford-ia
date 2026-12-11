@@ -1,0 +1,129 @@
+{
+ "resumen": "Dan Boneh presenta una charla introductoria sobre la seguridad y privacidad de los modelos de machine learning, recorriendo el pipeline de entrenamiento e inferencia y sus vulnerabilidades. Cubre ataques de data poisoning, adversarial examples (con casos como ad blocking, malware y NLP), mecanismos de protección como hardware enclaves y el entrenamiento con differential privacy, y cierra con una sesión de preguntas sobre malware, robustez y computación cuántica.",
+ "temas": [
+  "Seguridad, interpretabilidad y robustez",
+  "Datos y evaluación",
+  "Sistemas, GPUs y eficiencia"
+ ],
+ "conceptos": [
+  "Adversarial examples",
+  "Data poisoning",
+  "FGSM (Fast Gradient Sign Method)",
+  "Transferability",
+  "Hardware enclaves",
+  "Slalom (GPU con verificación)",
+  "Differential privacy",
+  "Epsilon (presupuesto de privacidad)",
+  "Gradient descent con ruido",
+  "Transfer learning",
+  "Perceptual ad blocking",
+  "Criptografía post-cuántica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del orador y del webinar",
+   "detalle": "El moderador presenta a Dan Boneh, su trayectoria en criptografía aplicada y sus materiales educativos, y explica el formato de preguntas.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 70
+  },
+  {
+   "inicio": "01:10",
+   "tema": "Introducción y pipeline del machine learning supervisado",
+   "detalle": "Se describe el flujo de recolección de datos, entrenamiento e inferencia con el ejemplo de autos autónomos que reconocen señales de tránsito.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 70,
+   "fin_s": 316
+  },
+  {
+   "inicio": "05:16",
+   "tema": "Data poisoning durante el entrenamiento",
+   "detalle": "Se muestra cómo modificar una sola imagen del conjunto de entrenamiento con ruido diseñado puede hacer que el modelo clasifique perros como peces.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 316,
+   "fin_s": 473
+  },
+  {
+   "inicio": "07:53",
+   "tema": "Adversarial examples en inferencia",
+   "detalle": "Se explica cómo una perturbación casi invisible hace que una imagen de gato sea clasificada como guacamole, usando la dirección del gradiente (FGSM) y el concepto de zonas de decisión.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 473,
+   "fin_s": 751
+  },
+  {
+   "inicio": "12:31",
+   "tema": "Ejemplos reales: anteojos, señales de tránsito y audio",
+   "detalle": "Se muestran ataques físicos como anteojos impresos que engañan reconocimiento facial, stickers en señales de stop y ruido de audio que activa asistentes de voz.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 751,
+   "fin_s": 936
+  },
+  {
+   "inicio": "15:36",
+   "tema": "Por qué importan los adversarial examples y defensas",
+   "detalle": "Se discute la importancia de entender fallas bajo ataque, la carrera entre defensas y ataques, y las limitaciones de defender solo contra un tipo de perturbación.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 936,
+   "fin_s": 1182
+  },
+  {
+   "inicio": "19:42",
+   "tema": "Robustez humana, transferibilidad y ad blocking",
+   "detalle": "Se comparan con ilusiones ópticas humanas, se explica la transferibilidad entre modelos y se presenta cómo se evade un bloqueador de anuncios basado en visión por computadora.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1182,
+   "fin_s": 1744
+  },
+  {
+   "inicio": "29:04",
+   "tema": "Protección de datos de inferencia en la nube con enclaves",
+   "detalle": "Se presenta el escenario de un usuario que no confía en la nube y el uso de hardware enclaves (como Intel SGX) para proteger datos y modelos.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1744,
+   "fin_s": 1990
+  },
+  {
+   "inicio": "33:10",
+   "tema": "Slalom: usar GPUs con enclaves y verificación",
+   "detalle": "Se describe un protocolo multi-ronda entre CPU con enclave y GPU sin enclave que cifra las operaciones y verifica resultados, con mejoras de rendimiento frente a la CPU.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 1990,
+   "fin_s": 2177
+  },
+  {
+   "inicio": "36:17",
+   "tema": "Privacidad de los datos de entrenamiento y differential privacy",
+   "detalle": "Se plantea el riesgo de extraer datos de entrenamiento desde el modelo y se introduce differential privacy mediante ruido en el gradient descent y el parámetro epsilon.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2177,
+   "fin_s": 2707
+  },
+  {
+   "inicio": "45:07",
+   "tema": "Trade-off entre privacidad y precisión; transfer learning privado",
+   "detalle": "Se muestra la caída de precisión del entrenamiento privado, la ventaja de features preentrenadas con datos públicos y el cierre con referencias bibliográficas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2707,
+   "fin_s": 2862
+  },
+  {
+   "inicio": "47:42",
+   "tema": "Preguntas: malware, NLP y medición de robustez",
+   "detalle": "Se responde sobre detección de malware con ML, ataques adversarios en procesamiento de lenguaje natural, por qué no se detecta el poisoning y si existen métricas de robustez.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 2862,
+   "fin_s": 3238
+  },
+  {
+   "inicio": "53:58",
+   "tema": "Computación cuántica y criptografía post-cuántica",
+   "detalle": "Se explica el impacto de la computación cuántica sobre la criptografía de clave pública y la transición a esquemas post-cuánticos como los que estandariza NIST.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 3238,
+   "fin_s": 3496
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

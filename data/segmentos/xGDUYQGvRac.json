@@ -1,0 +1,143 @@
+{
+ "resumen": "La clase presenta GraphRNN, un modelo generativo que produce grafos realistas sin asumir sesgos inductivos fuertes. Lo logra descomponiendo la generación en una secuencia de agregado de nodos y aristas, modelada con RNNs anidadas. Después explica cómo se entrena con teacher forcing y cómo se muestrea al generar.",
+ "temas": [
+  "Grafos y GNNs",
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Redes neuronales y backpropagation"
+ ],
+ "conceptos": [
+  "GraphRNN",
+  "Generación autorregresiva de grafos",
+  "Orden de nodos (node ordering)",
+  "Matriz de adyacencia como secuencia de columnas",
+  "RNN a dos niveles (nodo y arista)",
+  "Tokens SOS y EOS",
+  "Muestreo Bernoulli",
+  "Teacher forcing",
+  "Binary cross entropy",
+  "Backpropagation through time"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación de GraphRNN como modelo generativo",
+   "detalle": "Se introduce GraphRNN como un modelo capaz de generar grafos realistas y diversos sin asumir sesgos inductivos fuertes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 35
+  },
+  {
+   "inicio": "00:35",
+   "tema": "Factorizar la distribución en acciones secuenciales",
+   "detalle": "Se explica que la distribución compleja sobre grafos se descompone en probabilidades de transición, condicionadas a las acciones ya tomadas.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 35,
+   "fin_s": 131
+  },
+  {
+   "inicio": "02:11",
+   "tema": "Grafo como secuencia dado un orden de nodos",
+   "detalle": "Un grafo con un orden de nodos dado se mapea de forma única a una secuencia de adiciones de nodos y aristas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 131,
+   "fin_s": 225
+  },
+  {
+   "inicio": "03:45",
+   "tema": "Secuencia de dos niveles: nodos y aristas",
+   "detalle": "La generación tiene un nivel de secuencia de nodos y, dentro de cada uno, una secuencia de decisiones binarias sobre aristas.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 225,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Matriz de adyacencia como secuencia de columnas",
+   "detalle": "Agregar un nodo equivale a generar una columna de la matriz de adyacencia, donde cada entrada indica si hay arista con un nodo previo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 319,
+   "fin_s": 380
+  },
+  {
+   "inicio": "06:20",
+   "tema": "Repaso de RNN: estado oculto y ecuaciones",
+   "detalle": "Se repasa cómo una RNN actualiza su estado oculto con la entrada actual y genera una salida, con parámetros W, U y V entrenables.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 380,
+   "fin_s": 569
+  },
+  {
+   "inicio": "09:29",
+   "tema": "Arquitectura anidada: RNN de nodos y de aristas",
+   "detalle": "La RNN de nivel nodo inicializa a la RNN de nivel arista, que predice las conexiones del nuevo nodo y devuelve su estado para el siguiente paso.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 569,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Tokens SOS y EOS para controlar la generación",
+   "detalle": "Se usa un token de inicio de secuencia como entrada inicial y un token de fin para detener la generación cuando corresponde.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 725,
+   "fin_s": 790
+  },
+  {
+   "inicio": "13:10",
+   "tema": "Hacer el modelo estocástico con muestreo Bernoulli",
+   "detalle": "Cada paso devuelve una probabilidad de arista, se muestrea con una moneda sesgada y el resultado vuelve como entrada al siguiente paso en la generación.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 790,
+   "fin_s": 986
+  },
+  {
+   "inicio": "16:26",
+   "tema": "Teacher forcing durante el entrenamiento",
+   "detalle": "En entrenamiento se fuerzan como entradas los valores reales del grafo observado, en lugar de los valores muestreados por el modelo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 986,
+   "fin_s": 1079
+  },
+  {
+   "inicio": "17:59",
+   "tema": "Pérdida de entropía cruzada binaria",
+   "detalle": "Se define la binary cross entropy como la función de pérdida que penaliza las probabilidades de arista alejadas de la verdad observada.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1079,
+   "fin_s": 1209
+  },
+  {
+   "inicio": "20:09",
+   "tema": "Combinar las dos RNN y criterio de parada",
+   "detalle": "Se resume el ciclo completo: la RNN de nodos agrega un nodo, la de aristas decide sus conexiones, y un nodo aislado con EOS indica el fin.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1209,
+   "fin_s": 1273
+  },
+  {
+   "inicio": "21:13",
+   "tema": "Ejemplo paso a paso del entrenamiento",
+   "detalle": "Se recorre con un ejemplo concreto cómo se agregan nodos, se predicen aristas y se aplica teacher forcing en cada decisión.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1273,
+   "fin_s": 1428
+  },
+  {
+   "inicio": "23:48",
+   "tema": "Backpropagation through time y generación en test",
+   "detalle": "Se explica que el gradiente se propaga a lo largo de toda la secuencia y que, al generar, el modelo usa sus propias muestras como entrada.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 1428,
+   "fin_s": 1460
+  },
+  {
+   "inicio": "24:20",
+   "tema": "Cierre: tractabilidad y evaluación del modelo",
+   "detalle": "Se resume que la generación de grafos se trató como secuencia de dos niveles y se anticipa que la próxima pregunta es cómo hacer el modelo tratable y evaluarlo.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 1460,
+   "fin_s": 1492
+  }
+ ],
+ "modelo": "haiku"
+}

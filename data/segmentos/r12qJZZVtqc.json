@@ -1,0 +1,80 @@
+{
+ "resumen": "La clase repasa los node embeddings basados en random walks y muestra que, si se define la similitud como conexión directa por aristas, el problema equivale a factorizar la matriz de adyacencia; DeepWalk también puede verse como una factorización matricial de una matriz transformada. Cierra con las limitaciones de estos embeddings (nodos nuevos, similitud estructural y falta de features) y con el resumen de PageRank, que motiva las GNNs de la semana siguiente.",
+ "temas": [
+  "Grafos y GNNs",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "node embeddings",
+  "encoder-decoder",
+  "matriz de adyacencia",
+  "factorización matricial",
+  "producto punto",
+  "norma de Frobenius",
+  "DeepWalk",
+  "node2vec",
+  "random walks",
+  "similitud estructural",
+  "PageRank",
+  "personalized PageRank"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de embeddings en el marco encoder-decoder",
+   "detalle": "Se recuerda la matriz de embeddings Z, donde cada columna es el embedding de un nodo, y el objetivo de maximizar el producto punto entre nodos similares.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 34
+  },
+  {
+   "inicio": "00:34",
+   "tema": "Factorización de la matriz de adyacencia",
+   "detalle": "Si la similitud se define por aristas, se busca que Z^T Z aproxime A usando la norma de Frobenius como medida de error, lo que equivale a factorizar la adyacencia.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 34,
+   "fin_s": 284
+  },
+  {
+   "inicio": "04:44",
+   "tema": "Random walks como factorización matricial",
+   "detalle": "Se muestra que la similitud basada en random walks (DeepWalk, y de forma análoga node2vec) también equivale a factorizar una matriz de adyacencia transformada que depende de la longitud de los walks y de los negative samples.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 284,
+   "fin_s": 473
+  },
+  {
+   "inicio": "07:53",
+   "tema": "Limitaciones: nodos nuevos y similitud estructural",
+   "detalle": "Los embeddings no sirven para nodos que no estaban en el entrenamiento, obligando a recalcular todo, y no capturan similitud estructural entre nodos alejados con vecindarios parecidos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 473,
+   "fin_s": 628
+  },
+  {
+   "inicio": "10:28",
+   "tema": "Limitación: no integran features de nodos y aristas",
+   "detalle": "Los embeddings se calculan por separado de los atributos de nodos, aristas o grafos, cuando en redes reales esas features son información importante.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 628,
+   "fin_s": 658
+  },
+  {
+   "inicio": "10:58",
+   "tema": "Motivación: deep representation learning y GNNs",
+   "detalle": "Se anuncia que la solución a estas limitaciones son el deep representation learning y las graph neural networks, que combinan features con información estructural.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 658,
+   "fin_s": 689
+  },
+  {
+   "inicio": "11:29",
+   "tema": "Resumen: PageRank y embeddings como álgebra lineal",
+   "detalle": "Se repasan PageRank (flujo, random walk, eigenvector), random walk with restarts y personalized PageRank, y se concluye que representar grafos como matrices es la idea central de todos estos algoritmos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 689,
+   "fin_s": 768
+  }
+ ],
+ "modelo": "haiku"
+}

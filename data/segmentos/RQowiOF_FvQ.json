@@ -1,0 +1,153 @@
+{
+ "resumen": "Clase de Stanford CS231N sobre attention y Transformers. Parte del cuello de botella del context vector en RNNs para traducción, deriva el operador de attention (queries, keys, values, self-attention, multi-head) y termina armando el bloque Transformer, con su uso en lenguaje e imágenes.",
+ "temas": [
+  "Transformers y atención",
+  "Redes neuronales y backpropagation",
+  "NLP y embeddings"
+ ],
+ "conceptos": [
+  "context vector",
+  "cuello de botella en RNN",
+  "alignment scores",
+  "softmax",
+  "scaled dot product",
+  "queries, keys y values",
+  "cross-attention",
+  "self-attention",
+  "permutation equivariance",
+  "masked self-attention",
+  "multi-head attention",
+  "transformer block"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de RNNs y agenda de la clase",
+   "detalle": "Se recuerdan los problemas de secuencias de la clase anterior y se anuncia que hoy se ven attention y el Transformer, la arquitectura dominante actual.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 0,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Historia: attention nace de las RNNs",
+   "detalle": "Se explica que self-attention ya existía hace años y se desarrolló a partir de las RNNs, por lo que se arranca con traducción secuencia a secuencia.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 128,
+   "fin_s": 190
+  },
+  {
+   "inicio": "03:10",
+   "tema": "Encoder-decoder con RNN y context vector",
+   "detalle": "Se arma la traducción inglés-italiano con un encoder RNN que resume la entrada en un context vector y un decoder RNN que genera la salida.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 190,
+   "fin_s": 443
+  },
+  {
+   "inicio": "07:23",
+   "tema": "El cuello de botella del vector fijo",
+   "detalle": "Se plantea que comprimir secuencias largas en un único vector de tamaño fijo no escala y se propone dejar que el decoder mire la entrada en cada paso.",
+   "etiqueta": "Redes neuronales y backpropagation",
+   "inicio_s": 443,
+   "fin_s": 566
+  },
+  {
+   "inicio": "09:26",
+   "tema": "Attention en RNNs: scores, softmax y combinación",
+   "detalle": "Se calculan alignment scores entre el estado del decoder y cada estado del encoder, se pasan por softmax y se arma un context vector nuevo en cada paso.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 566,
+   "fin_s": 910
+  },
+  {
+   "inicio": "15:10",
+   "tema": "Preguntas sobre inicialización y funcionamiento",
+   "detalle": "Se aclara cómo se inicializa el estado del decoder, qué entradas recibe la unidad recurrente y que nada de esto se supervisa directamente.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 910,
+   "fin_s": 1259
+  },
+  {
+   "inicio": "20:59",
+   "tema": "Visualización de attention weights en traducción",
+   "detalle": "Se muestran matrices de attention inglés-francés donde aparecen alineaciones diagonales y reordenamientos aprendidos sin supervisión, y se cita el paper de 2015.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 1259,
+   "fin_s": 1579
+  },
+  {
+   "inicio": "26:19",
+   "tema": "Generalizar attention como operador: queries y datos",
+   "detalle": "Se separa attention de la RNN y se lo define como un operador que, dado un query vector, resume un conjunto de data vectors.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1579,
+   "fin_s": 1924
+  },
+  {
+   "inicio": "32:04",
+   "tema": "Scaled dot product y múltiples queries",
+   "detalle": "Se reemplaza la función de similitud por un producto punto escalado por la raíz de la dimensión y se procesan varios queries a la vez con multiplicaciones de matrices.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1924,
+   "fin_s": 2297
+  },
+  {
+   "inicio": "38:17",
+   "tema": "Keys y values con matrices aprendibles",
+   "detalle": "Se proyecta cada data vector en una key y un value con matrices aprendibles, con la analogía del buscador, y se obtiene el operador de cross-attention.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2297,
+   "fin_s": 2731
+  },
+  {
+   "inicio": "45:31",
+   "tema": "Self-attention: query, key y value desde la misma entrada",
+   "detalle": "Se define self-attention proyectando un único conjunto de vectores a queries, keys y values, y se compara con cross-attention y con el trick de fusionar las matrices.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2731,
+   "fin_s": 3041
+  },
+  {
+   "inicio": "50:41",
+   "tema": "Permutation equivariance y positional embeddings",
+   "detalle": "Se muestra que self-attention trabaja sobre conjuntos y no distingue el orden, por lo que se agregan positional embeddings cuando el orden importa.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3041,
+   "fin_s": 3228
+  },
+  {
+   "inicio": "53:48",
+   "tema": "Masked y multi-headed self-attention",
+   "detalle": "Se ve cómo enmascarar con menos infinito para modelado de lenguaje causal y cómo correr varias heads en paralelo, todo reducido a cuatro multiplicaciones de matrices.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3228,
+   "fin_s": 3506
+  },
+  {
+   "inicio": "58:26",
+   "tema": "RNN vs convolución vs self-attention",
+   "detalle": "Se comparan las tres primitivas en paralelización, campo receptivo y costo cuadrático de attention, y se discute por qué la paralelización permite escalar.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3506,
+   "fin_s": 3756
+  },
+  {
+   "inicio": "1:02:36",
+   "tema": "El bloque Transformer",
+   "detalle": "Se arma el bloque con self-attention, conexiones residuales, layer normalization y un MLP por vector, y se apilan bloques desde 12 hasta cientos.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 3756,
+   "fin_s": 3883
+  },
+  {
+   "inicio": "1:04:43",
+   "tema": "Transformers para imágenes y cierre",
+   "detalle": "Se aplica el Transformer a imágenes dividiéndolas en patches, se resume la clase y se adelanta que la próxima trata detección y segmentación.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 3883,
+   "fin_s": 3991
+  }
+ ],
+ "modelo": "sonnet"
+}

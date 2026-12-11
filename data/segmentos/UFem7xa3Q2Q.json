@@ -1,0 +1,210 @@
+{
+ "resumen": "Charla invitada de CS224N sobre escalado de modelos de lenguaje. Explica por qué el modelado de lenguaje es central para la IA, muestra órdenes de magnitud de datos y cómputo, y presenta las leyes de escalado empíricas (parámetros, datos y cómputo) junto con su comportamiento en transformers, otros dominios y tareas como el in-context learning de GPT-3. Cierra con lecciones prácticas para la investigación y preguntas abiertas sobre por qué estas leyes existen.",
+ "temas": [
+  "LLMs: preentrenamiento y escalado",
+  "Teoría del aprendizaje",
+  "Transformers y atención",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "modelado de lenguaje (predicción del siguiente token)",
+  "leyes de escalado (scaling laws)",
+  "ley de potencia en loss vs. parámetros, datos y cómputo",
+  "transformers decoder-only",
+  "cálculo de FLOPs en entrenamiento (6·N·D)",
+  "petaflop-días y hardware A100",
+  "atención densa y costo cuadrático en contexto",
+  "in-context learning",
+  "early stopping y convex hull de curvas de aprendizaje",
+  "asignación óptima de cómputo entre modelo y datos",
+  "memorización y contaminación de datos",
+  "datos sintéticos y aprendizaje por refuerzo como fuente de datos"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y motivación para modelar lenguaje",
+   "detalle": "El ponente presenta la charla y explica por qué el lenguaje es un buen objetivo para la IA: es una compresión eficiente del mundo y hay enormes cantidades de datos disponibles.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 0,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Ingredientes del ML y órdenes de magnitud",
+   "detalle": "Se listan los componentes necesarios (modelo, datos, cómputo, loss y optimizador) y se comparan los volúmenes de texto que lee una persona con los de GPT-3, Common Crawl, la Library of Congress y Wikipedia.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 260,
+   "fin_s": 423
+  },
+  {
+   "inicio": "07:03",
+   "tema": "Parámetros de transformers decoder-only",
+   "detalle": "Se estima el número de parámetros a partir de la cantidad de capas y de la dimensión del modelo, usando GPT-3 como ejemplo.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 423,
+   "fin_s": 519
+  },
+  {
+   "inicio": "08:39",
+   "tema": "Cómputo de entrenamiento y hardware",
+   "detalle": "Se calcula la cantidad de operaciones de punto flotante por entrenamiento, se discute el costo de la atención en contextos largos y se compara con la capacidad de las GPUs A100 medida en petaflop-días.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 519,
+   "fin_s": 769
+  },
+  {
+   "inicio": "12:49",
+   "tema": "Escalado como eliminación de cuellos de botella",
+   "detalle": "Se presenta la idea de que mejorar el rendimiento consiste en quitar limitaciones (datos, tamaño o cómputo) y se relaciona con avances como resnets, layer norm y LSTM.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 769,
+   "fin_s": 963
+  },
+  {
+   "inicio": "16:03",
+   "tema": "Curvas de escalado: parámetros, datos y cómputo",
+   "detalle": "Se muestran tres gráficos de leyes de potencia para loss vs. parámetros, cantidad de datos y cómputo, y la frontera óptima que los combina.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 963,
+   "fin_s": 1227
+  },
+  {
+   "inicio": "20:27",
+   "tema": "Cómo asignar cómputo entre modelo y entrenamiento",
+   "detalle": "Se explica que, para un presupuesto fijo, conviene destinar la mayor parte del cómputo a agrandar el modelo y no tanto a entrenar más tiempo, y se relaciona con el tamaño de batch.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1227,
+   "fin_s": 1447
+  },
+  {
+   "inicio": "24:07",
+   "tema": "Transformers frente a LSTMs en escalado y contexto",
+   "detalle": "Se compara la eficiencia de transformers y LSTMs, y se muestra que las LSTMs se estancan en la predicción con contextos largos, mientras que los transformers aprovechan mejor la información lejana.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1447,
+   "fin_s": 1577
+  },
+  {
+   "inicio": "26:17",
+   "tema": "Sensibilidad a hiperparámetros del transformer",
+   "detalle": "Se muestra que muchos hiperparámetros tienen una región amplia de buen rendimiento y que los cambios cualitativos son menores de lo que se podría esperar.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1577,
+   "fin_s": 1644
+  },
+  {
+   "inicio": "27:24",
+   "tema": "Pérdida por posición: texto frente a imágenes",
+   "detalle": "Se explica qué significa medir la pérdida según la posición del token en el contexto y se compara con modelos que leen píxeles fila por fila, donde el centro de la imagen es más difícil.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 1644,
+   "fin_s": 1937
+  },
+  {
+   "inicio": "32:17",
+   "tema": "Muestras generadas por GPT-3 e iGPT",
+   "detalle": "Se comparan muestras de un transformer entrenado con texto y de otro entrenado con píxeles, lo que sugiere que el enfoque es general y no específico del lenguaje.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1937,
+   "fin_s": 1999
+  },
+  {
+   "inicio": "33:19",
+   "tema": "Universalidad de las leyes de escalado",
+   "detalle": "Se muestra que las mismas leyes de potencia aparecen en video, imágenes, matemática y datos multimodales, y se interpreta la constante como entropía y el resto como una divergencia KL.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 1999,
+   "fin_s": 2315
+  },
+  {
+   "inicio": "38:35",
+   "tema": "Clasificación de imágenes con preentrenamiento generativo",
+   "detalle": "Se muestra que un modelo preentrenado para generar píxeles transfiere mejor a ImageNet que uno entrenado desde cero, y que la tasa de error sigue una tendencia con el tamaño.",
+   "etiqueta": "Visión por computadora y CNNs",
+   "inicio_s": 2315,
+   "fin_s": 2412
+  },
+  {
+   "inicio": "40:12",
+   "tema": "Escalado de LLMs en tareas posteriores",
+   "detalle": "Se extiende la curva de pérdida hasta GPT-3 y se discute si la desviación observada se debe a una mala optimización o a un límite irreducible de la entropía del lenguaje.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2412,
+   "fin_s": 2506
+  },
+  {
+   "inicio": "41:46",
+   "tema": "In-context learning y resultados en tareas reales",
+   "detalle": "Se muestra que los modelos grandes aprenden patrones a partir de ejemplos en el prompt (anagramas, aritmética, analogías, trivia) y que el rendimiento mejora con el número de ejemplos y con el tamaño del modelo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2506,
+   "fin_s": 2755
+  },
+  {
+   "inicio": "45:55",
+   "tema": "Detección de texto generado, memorización y robustez",
+   "detalle": "Se evalúa si personas distinguen artículos de GPT-3 de textos humanos, se discute la memorización de datos de entrenamiento y se mencionan evaluaciones adversariales como TruthfulQA.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2755,
+   "fin_s": 2976
+  },
+  {
+   "inicio": "49:36",
+   "tema": "Lecciones prácticas para la investigación en ML",
+   "detalle": "Se propone barrer el tamaño de los datos y del modelo en escala geométrica para evaluar ideas, y se sugiere que si una mejora no escala de forma predecible puede haber un error en la implementación.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 2976,
+   "fin_s": 3356
+  },
+  {
+   "inicio": "55:56",
+   "tema": "Implicaciones y preguntas abiertas de las leyes",
+   "detalle": "El ponente sostiene que no hay barreras conceptuales claras para modelos más potentes y plantea preguntas sin resolver, como la causa de las leyes de potencia y el valor específico de sus exponentes.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3356,
+   "fin_s": 3546
+  },
+  {
+   "inicio": "59:06",
+   "tema": "Comparación con la eficiencia de aprendizaje humano",
+   "detalle": "Se discute por qué los humanos aprenden con muchos menos datos que los modelos, y se especula sobre el rol del aprendizaje activo y de los inputs multimodales.",
+   "etiqueta": "Teoría del aprendizaje",
+   "inicio_s": 3546,
+   "fin_s": 3770
+  },
+  {
+   "inicio": "1:02:50",
+   "tema": "Límites de datos de calidad y datos sintéticos",
+   "detalle": "Se analiza si alcanzarán los datos de texto de calidad para seguir escalando, qué papel tienen el filtrado y los datos sintéticos, y cómo el RL puede generar sus propios datos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 3770,
+   "fin_s": 3927
+  },
+  {
+   "inicio": "1:05:27",
+   "tema": "Hardware frente a mejoras de arquitectura",
+   "detalle": "Se opina que conectar GPUs para distribuir modelos grandes funciona bien y que las mejoras de arquitectura seguirán apareciendo, por lo que el progreso real podría superar la extrapolación de las curvas.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3927,
+   "fin_s": 4116
+  },
+  {
+   "inicio": "1:08:36",
+   "tema": "Trayectoria del ponente y motivación personal",
+   "detalle": "El ponente cuenta cómo pasó de la física teórica al ML, influido por colegas preocupados por el avance de la IA y su alineación con valores humanos.",
+   "etiqueta": "IA y sociedad, ética y economía",
+   "inicio_s": 4116,
+   "fin_s": 4341
+  },
+  {
+   "inicio": "1:12:21",
+   "tema": "Objetivo de entrenamiento como factor clave",
+   "detalle": "Se argumenta que cambiar la función objetivo, por ejemplo con RL en lugar de predecir la siguiente palabra, podría alterar las leyes de escalado más que una mejora de arquitectura.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 4341,
+   "fin_s": 4490
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

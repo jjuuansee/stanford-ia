@@ -1,0 +1,96 @@
+{
+ "resumen": "El video, parte 2 de una serie sobre representaciones distribucionales de palabras en Stanford CS224U, explica distintos diseños de matrices de co-ocurrencia, como palabra por palabra, palabra por documento o palabra por contexto del discurso. Luego analiza cómo la definición de co-ocurrencia (tamaño de la ventana y esquema de escalado) cambia la información semántica o sintáctica que capturan los vectores. Cierra presentando las matrices de ejemplo que el curso provee en los notebooks.",
+ "temas": [
+  "NLP y embeddings",
+  "Fundamentos de ML"
+ ],
+ "conceptos": [
+  "matriz palabra por palabra",
+  "matriz palabra por documento",
+  "co-ocurrencia",
+  "ventana de co-ocurrencia",
+  "escalado flat vs 1 sobre n",
+  "sparsity vs densidad",
+  "dimensionalidad fija",
+  "representaciones vectoriales",
+  "feature functions",
+  "contexto del discurso (Switchboard)",
+  "información semántica vs sintáctica",
+  "corpus Yelp y Gigaword"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Matriz palabra por palabra y sus propiedades",
+   "detalle": "Se presenta la matriz de co-ocurrencias palabra por palabra, que es densa y mantiene dimensionalidad fija al agregar más datos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 96
+  },
+  {
+   "inicio": "01:36",
+   "tema": "Matriz palabra por documento",
+   "detalle": "Se describe el diseño palabra por documento, muy usado en information retrieval, que es disperso y crece en columnas con cada documento nuevo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 96,
+   "fin_s": 128
+  },
+  {
+   "inicio": "02:08",
+   "tema": "Matriz palabra por contexto del discurso",
+   "detalle": "Se muestra una matriz construida a partir del corpus Switchboard Dialog Act, donde las columnas son etiquetas de actos de diálogo y se observan patrones como 'absolutely' frente a 'actually'.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 128,
+   "fin_s": 192
+  },
+  {
+   "inicio": "03:12",
+   "tema": "Otros diseños de matriz posibles",
+   "detalle": "Se proponen variantes como adjetivo por sustantivo modificado, palabra por consulta de búsqueda, palabra por persona y matrices de más de dos dimensiones.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 192,
+   "fin_s": 286
+  },
+  {
+   "inicio": "04:46",
+   "tema": "Vectores en ML, feature functions y ciencias",
+   "detalle": "Se argumenta que representar objetos como vectores es común en ML y en ciencias experimentales, y se compara con las feature functions de NLP clásico.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 286,
+   "fin_s": 415
+  },
+  {
+   "inicio": "06:55",
+   "tema": "Qué cuenta como co-ocurrencia: ventana y escalado",
+   "detalle": "Se explica que hay que definir el tamaño de la ventana alrededor de la palabra foco y si el peso de cada co-ocurrencia es plano o decrece con la distancia (1 sobre n).",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 415,
+   "fin_s": 508
+  },
+  {
+   "inicio": "08:28",
+   "tema": "Efectos de ventana y escalado en la representación",
+   "detalle": "Ventanas grandes y planas capturan información semántica o temática, mientras que ventanas pequeñas y escaladas capturan más información sintáctica o colocacional.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 508,
+   "fin_s": 539
+  },
+  {
+   "inicio": "08:59",
+   "tema": "Fronteras de texto en la ventana",
+   "detalle": "Se discute si las fronteras de oración, párrafo o documento actúan como límites duros o si la ventana puede cruzarlas, con consecuencias para tareas posteriores.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 539,
+   "fin_s": 570
+  },
+  {
+   "inicio": "09:30",
+   "tema": "Matrices de ejemplo del curso: Yelp y Gigaword",
+   "detalle": "Se presentan cuatro matrices palabra por palabra provistas en los notebooks, dos de reseñas de Yelp y dos de noticias de Gigaword, con ventana 5 con escalado 1 sobre n y ventana 20 plana.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 570,
+   "fin_s": 640
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

@@ -1,0 +1,192 @@
+{
+ "resumen": "La clase continúa con las Bayesian networks y se enfoca en cómo hacer inferencia probabilística eficiente en Hidden Markov Models, usando forward-backward, particle filtering y Gibbs sampling. Se muestran ejemplos de tracking de objetos y de denoising de imágenes, y se comparan los algoritmos con variable elimination, beam search e ICM.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Búsqueda, planificación y lógica",
+  "IA aplicada (salud, ciencia, robótica)"
+ ],
+ "conceptos": [
+  "Bayesian networks",
+  "Distribución conjunta como producto de factores",
+  "Inferencia probabilística: filtering y smoothing",
+  "Hidden Markov Model (HMM)",
+  "Lattice y caminos como asignaciones",
+  "Forward-backward (programación dinámica)",
+  "Beam search",
+  "Particle filtering (propose, weight, resample)",
+  "Markov networks",
+  "Gibbs sampling",
+  "Image denoising con factor graphs"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Repaso de Bayesian networks y distribución conjunta",
+   "detalle": "Se recuerdan los nodos, las aristas dirigidas y las distribuciones locales, y cómo multiplicarlas para obtener la distribución conjunta, junto con la definición de inferencia probabilística.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 230
+  },
+  {
+   "inicio": "03:50",
+   "tema": "Bases de conocimiento frente a clasificadores entrada-salida",
+   "detalle": "Se argumenta que las Bayesian networks permiten responder consultas arbitrarias sobre un modelo de conocimiento, a diferencia de los clasificadores que solo resuelven una tarea fija.",
+   "etiqueta": "Fundamentos de ML",
+   "inicio_s": 230,
+   "fin_s": 260
+  },
+  {
+   "inicio": "04:20",
+   "tema": "Plan de la clase y modelo HMM de tracking",
+   "detalle": "Se presenta el plan de la clase y se define el HMM con variables ocultas y observadas, distribuciones inicial, de transición y de emisión, y la factorización conjunta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 260,
+   "fin_s": 517
+  },
+  {
+   "inicio": "08:37",
+   "tema": "Consultas de filtering y smoothing",
+   "detalle": "Se distinguen filtering (estado actual dada la evidencia pasada) y smoothing (estado en un tiempo dada toda la evidencia), con el ejemplo de tracking en tiempo real y reconstrucción de trayectorias.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 517,
+   "fin_s": 611
+  },
+  {
+   "inicio": "10:11",
+   "tema": "Por qué resolver smoothing alcanza para filtering",
+   "detalle": "Se explica que filtering se obtiene de smoothing eliminando (marginalizando) las variables no observadas posteriores al tiempo de consulta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 611,
+   "fin_s": 706
+  },
+  {
+   "inicio": "11:46",
+   "tema": "Representación lattice de las asignaciones",
+   "detalle": "Se introduce el lattice con una columna por variable y una fila por valor, de modo que cada camino de start a end es una asignación completa y el tamaño crece linealmente con N.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 706,
+   "fin_s": 923
+  },
+  {
+   "inicio": "15:23",
+   "tema": "Pesos de los factores sobre las aristas del lattice",
+   "detalle": "Se asignan los factores de emisión y transición a las aristas, de modo que el peso de un camino es el producto de los pesos de sus aristas, igual a la probabilidad de esa asignación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 923,
+   "fin_s": 1129
+  },
+  {
+   "inicio": "18:49",
+   "tema": "Consulta de smoothing como suma sobre caminos",
+   "detalle": "Se expresa la probabilidad condicional de un nodo como la suma de pesos de los caminos que pasan por él dividida por la suma de todos los caminos, y se busca evitar enumerarlos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1129,
+   "fin_s": 1288
+  },
+  {
+   "inicio": "21:28",
+   "tema": "Mensajes forward y backward por programación dinámica",
+   "detalle": "Se definen los mensajes forward (suma de pesos de caminos parciales que llegan a un nodo) y backward (suma de caminos que salen de él), calculados recursivamente con programación dinámica.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1288,
+   "fin_s": 1610
+  },
+  {
+   "inicio": "26:50",
+   "tema": "Producto forward-backward y ejemplo numérico",
+   "detalle": "Se muestra con números de ejemplo que el producto F·B en cada nodo da la suma de caminos que lo atraviesan, y que esto equivale a una factorización de la suma.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1610,
+   "fin_s": 1870
+  },
+  {
+   "inicio": "31:10",
+   "tema": "Formalización, complejidad y límites de forward-backward",
+   "detalle": "Se presenta la versión matemática del algoritmo, con costo O(N·K²) para todas las consultas a la vez, y se menciona que se generaliza a árboles con belief propagation pero no a grafos con ciclos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1870,
+   "fin_s": 2127
+  },
+  {
+   "inicio": "35:27",
+   "tema": "Motivación de particle filtering en espacios grandes",
+   "detalle": "Se argumenta que con dominios grandes, como una grilla de 100 por 100, el costo cuadrático de forward-backward es excesivo y conviene concentrar el cómputo en las regiones de alta probabilidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2127,
+   "fin_s": 2356
+  },
+  {
+   "inicio": "39:16",
+   "tema": "Beam search como punto de partida",
+   "detalle": "Se repasa beam search, que extiende las k asignaciones parciales y poda las mejores, y se señalan sus limitaciones de costo y de falta de diversidad.",
+   "etiqueta": "Búsqueda, planificación y lógica",
+   "inicio_s": 2356,
+   "fin_s": 2580
+  },
+  {
+   "inicio": "43:00",
+   "tema": "Propose y weight en particle filtering",
+   "detalle": "Se propone el siguiente estado muestreando de la distribución de transición y luego se pondera cada partícula con la probabilidad de la observación, reflejando la evidencia nueva.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2580,
+   "fin_s": 2893
+  },
+  {
+   "inicio": "48:13",
+   "tema": "Remuestreo de partículas y algoritmo formal",
+   "detalle": "Se normalizan los pesos y se muestrea nuevamente K partículas, lo que descarta las de bajo peso y repite las de alto peso, y se compara con la poda determinística de beam search.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2893,
+   "fin_s": 3212
+  },
+  {
+   "inicio": "53:32",
+   "tema": "Demo de partículas y colapso de historias",
+   "detalle": "Se muestra una demo con 100 partículas que se redistribuyen en cada paso, y se aclara que si solo interesa el último estado, las partículas con el mismo valor pueden agruparse con conteos.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3212,
+   "fin_s": 3366
+  },
+  {
+   "inicio": "56:06",
+   "tema": "Markov networks y demo interactiva de tracking",
+   "detalle": "Se introducen las Markov networks como factor graphs normalizados sin dirección y se muestra una demo de tracking con ruido de caja y 10.000 partículas que sigue la posición real.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3366,
+   "fin_s": 3587
+  },
+  {
+   "inicio": "59:47",
+   "tema": "Gibbs sampling como inferencia probabilística",
+   "detalle": "Se reinterpreta Gibbs sampling como muestreo iterativo de cada variable condicionada a las demás, con la garantía de converger a la distribución verdadera aunque puede tardar exponencialmente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3587,
+   "fin_s": 3813
+  },
+  {
+   "inicio": "1:03:33",
+   "tema": "Modelado de image denoising con factor graphs",
+   "detalle": "Se modela la limpieza de una imagen binaria como una grilla de píxeles con restricciones de observación y potenciales que favorecen vecinos iguales, y se muestra un paso de Gibbs sobre un píxel.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 3813,
+   "fin_s": 4043
+  },
+  {
+   "inicio": "1:07:23",
+   "tema": "Demo de Gibbs sampling para completar texto en imagen",
+   "detalle": "Se ejecuta Gibbs sobre una imagen con píxeles no observados, se promedian las muestras para obtener marginales y se comentan parámetros como la coherencia y la comparación con ICM.",
+   "etiqueta": "IA aplicada (salud, ciencia, robótica)",
+   "inicio_s": 4043,
+   "fin_s": 4173
+  },
+  {
+   "inicio": "1:09:33",
+   "tema": "Resumen de algoritmos e introducción al aprendizaje",
+   "detalle": "Se resumen forward-backward, particle filtering y Gibbs con sus equivalencias (variable elimination, beam search, ICM) y se anuncia que la próxima clase tratará el aprendizaje de parámetros.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4173,
+   "fin_s": 4309
+  }
+ ],
+ "modelo": "claude-haiku-5-5"
+}

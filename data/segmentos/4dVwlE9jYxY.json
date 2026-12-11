@@ -1,0 +1,152 @@
+{
+ "resumen": "La clase presenta cómo predecir links nuevos en un grafo usando features de pares de nodos, con dos formulaciones posibles: links faltantes al azar o predicción a lo largo del tiempo. Recorre tres familias de features (distancia, overlap local y overlap global) y explica el índice Katz, que cuenta caminos de todas las longitudes usando potencias de la matriz de adyacencia.",
+ "temas": [
+  "Grafos y GNNs",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "link prediction",
+  "features de pares de nodos",
+  "links faltantes al azar vs. predicción temporal",
+  "distancia más corta",
+  "common neighbors",
+  "Jaccard coefficient",
+  "Adamic-Adar index",
+  "overlap local vs. global",
+  "Katz index",
+  "matriz de adyacencia y potencias de A",
+  "factor de descuento β",
+  "forma cerrada con serie geométrica"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Planteo del link prediction y por qué no concatenar features",
+   "detalle": "Se define la tarea de predecir links nuevos rankeando los pares de nodos no conectados, y se explica por qué concatenar las features de los dos nodos pierde información sobre su relación.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 0,
+   "fin_s": 67
+  },
+  {
+   "inicio": "01:07",
+   "tema": "Dos formulaciones: links al azar y predicción temporal",
+   "detalle": "Se comparan la formulación de links faltantes al azar, útil en redes estáticas, con la de predecir links futuros a partir de un grafo que evoluciona en el tiempo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 67,
+   "fin_s": 162
+  },
+  {
+   "inicio": "02:42",
+   "tema": "Evaluación temporal y el caso de redes biológicas",
+   "detalle": "Se explica cómo evaluar comparando el ranking de links predichos con los que realmente aparecen después, y se discuten los sesgos de los experimentos en redes de proteínas.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 162,
+   "fin_s": 222
+  },
+  {
+   "inicio": "03:42",
+   "tema": "Score por par de nodos y ranking de candidatos",
+   "detalle": "Para cada par x, y se calcula un score, por ejemplo la cantidad de vecinos comunes, se ordenan los pares de mayor a menor score y se predicen los top k como links futuros.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 222,
+   "fin_s": 287
+  },
+  {
+   "inicio": "04:47",
+   "tema": "Las tres familias de features para pares",
+   "detalle": "Se presenta el plan de la clase: features basadas en distancia, overlap de vecinos local y overlap de vecinos global.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 287,
+   "fin_s": 319
+  },
+  {
+   "inicio": "05:19",
+   "tema": "Distancia más corta y sus limitaciones",
+   "detalle": "Se usa la longitud del camino más corto entre dos nodos como feature, y se muestra que no capta la fuerza de la conexión ni la cantidad de caminos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 319,
+   "fin_s": 349
+  },
+  {
+   "inicio": "05:49",
+   "tema": "Overlap local: vecinos comunes y Jaccard",
+   "detalle": "Se define el overlap local como la cantidad de vecinos compartidos, y se normaliza con el coeficiente de Jaccard dividiendo la intersección por la unión.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 349,
+   "fin_s": 413
+  },
+  {
+   "inicio": "06:53",
+   "tema": "Adamic-Adar: ponderar vecinos por grado",
+   "detalle": "Se suma sobre los vecinos comunes el inverso del logaritmo de su grado, de modo que los vecinos muy conectados aportan menos al score.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 413,
+   "fin_s": 479
+  },
+  {
+   "inicio": "07:59",
+   "tema": "Límite del overlap local a más de dos saltos",
+   "detalle": "Se muestra que las métricas locales dan cero cuando los nodos no tienen vecinos en común, aunque puedan conectarse en el futuro, y eso motiva las métricas globales.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 479,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Motivación del índice Katz",
+   "detalle": "Se introduce el índice Katz como métrica global que cuenta todos los caminos entre dos nodos, de todas las longitudes.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 513,
+   "fin_s": 547
+  },
+  {
+   "inicio": "09:07",
+   "tema": "Potencias de la matriz de adyacencia cuentan caminos",
+   "detalle": "Se explica que A elevada a la k da en la posición uv la cantidad de caminos de longitud k entre u y v, empezando por la matriz de adyacencia misma para k igual a 1.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 547,
+   "fin_s": 642
+  },
+  {
+   "inicio": "10:42",
+   "tema": "Caminos de longitud 2 como producto de matrices",
+   "detalle": "Se descompone un camino de longitud 2 en un paso al vecino y otro desde el vecino, lo que equivale a la suma sobre i de A_ui por A_iv, es decir, la entrada de A al cuadrado.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 642,
+   "fin_s": 767
+  },
+  {
+   "inicio": "12:47",
+   "tema": "Demostración visual y generalización a longitud k",
+   "detalle": "Con un dibujo se verifica que A al cuadrado cuenta los caminos de longitud 2, y por inducción se extiende a potencias mayores.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 767,
+   "fin_s": 831
+  },
+  {
+   "inicio": "13:51",
+   "tema": "Índice Katz como suma ponderada por β^l",
+   "detalle": "El índice Katz suma para l de 1 a infinito los caminos de longitud l multiplicados por β^l, un factor de descuento que da menos peso a los caminos largos.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 831,
+   "fin_s": 896
+  },
+  {
+   "inicio": "14:56",
+   "tema": "Forma cerrada del Katz con serie geométrica matricial",
+   "detalle": "La suma infinita se resuelve como una serie geométrica de matrices, con la fórmula S igual a (I menos β A) a la menos uno, menos I, cuyas entradas dan los scores Katz.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 896,
+   "fin_s": 958
+  },
+  {
+   "inicio": "15:58",
+   "tema": "Resumen de features para link prediction",
+   "detalle": "Se repasan las tres familias: la distancia no captura overlap, las métricas locales dan cero a más de dos saltos, y el Katz usa la estructura global con descuento exponencial.",
+   "etiqueta": "Grafos y GNNs",
+   "inicio_s": 958,
+   "fin_s": 1007
+  }
+ ],
+ "modelo": "haiku"
+}

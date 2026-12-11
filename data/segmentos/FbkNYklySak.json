@@ -1,0 +1,137 @@
+{
+ "resumen": "Clase de Stanford AA203 sobre teoría de optimización clásica como base para el control óptimo. Se derivan las condiciones necesarias y suficientes de optimalidad sin restricciones, se presentan los métodos de gradiente y la elección de dirección y step size, y se introducen los problemas con restricciones de igualdad y el teorema de los multiplicadores de Lagrange con intuición geométrica.",
+ "temas": [
+  "Optimización y entrenamiento",
+  "Probabilidad, estadística y matemática",
+  "Aprendizaje por refuerzo y control"
+ ],
+ "conceptos": [
+  "necessary optimality conditions",
+  "gradiente igual a cero",
+  "Hessian positive semi-definite",
+  "funciones convexas",
+  "gradient methods",
+  "descent direction",
+  "step size",
+  "diminishing stepsize",
+  "Lagrange multipliers",
+  "Lagrangian",
+  "feasible variations",
+  "equality constraints"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción y objetivos de la clase",
+   "detalle": "Se presenta el plan: condiciones necesarias de optimalidad, métodos computacionales y problemas con restricciones, recordando que la optimización clásica alimenta el control óptimo.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Condición necesaria de primer orden",
+   "detalle": "Con una aproximación de Taylor de primer orden se prueba que en un mínimo local el gradiente debe ser cero, aunque no es condición suficiente.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 66,
+   "fin_s": 688
+  },
+  {
+   "inicio": "11:28",
+   "tema": "Segundo orden y teorema NOC",
+   "detalle": "Con la aproximación de segundo orden se exige Hessian positive semi-definite, se enuncia el teorema NOC y se aclara por qué requiere un conjunto abierto.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 688,
+   "fin_s": 1005
+  },
+  {
+   "inicio": "16:45",
+   "tema": "Condición suficiente y funciones convexas",
+   "detalle": "Un Hessian positive definite da optimalidad local suficiente, y en funciones convexas el gradiente cero garantiza un mínimo global.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1005,
+   "fin_s": 1497
+  },
+  {
+   "inicio": "24:57",
+   "tema": "Usos de las condiciones y motivación de métodos",
+   "detalle": "Se resumen los usos de las condiciones necesarias y se motiva pasar a métodos computacionales y a problemas con restricciones como la dinámica.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1497,
+   "fin_s": 1632
+  },
+  {
+   "inicio": "27:12",
+   "tema": "Métodos iterativos y descenso por gradiente",
+   "detalle": "Se muestra con Taylor que moverse en la dirección del gradiente negativo reduce la función, y por qué el step size no puede ser arbitrariamente grande.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 1632,
+   "fin_s": 2091
+  },
+  {
+   "inicio": "34:51",
+   "tema": "Clase general de gradient methods",
+   "detalle": "Se generaliza a cualquier dirección con producto escalar negativo con el gradiente, con interpretación geométrica mediante level sets.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2091,
+   "fin_s": 2414
+  },
+  {
+   "inicio": "40:14",
+   "tema": "Elección de la dirección de descenso",
+   "detalle": "Se discute multiplicar el gradiente por una matriz positive definite (identidad o inversa del Hessian) y el trade-off entre costo por iteración y velocidad.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2414,
+   "fin_s": 2761
+  },
+  {
+   "inicio": "46:01",
+   "tema": "Elección del step size",
+   "detalle": "Se comparan la regla de minimización, el paso constante y el diminishing stepsize, con su intuición sobre cuándo conviene cada uno.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2761,
+   "fin_s": 2954
+  },
+  {
+   "inicio": "49:14",
+   "tema": "Convergencia, terminación y métodos sin derivadas",
+   "detalle": "Se mencionan temas no cubiertos: garantías de convergencia, criterios de parada, convergence rate y métodos derivative free como Nelder-Mead.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 2954,
+   "fin_s": 3116
+  },
+  {
+   "inicio": "51:56",
+   "tema": "Optimización con restricciones: enfoques",
+   "detalle": "Se introducen los problemas con restricciones y los dos enfoques de prueba: penalización y desplazamientos admisibles.",
+   "etiqueta": "Aprendizaje por refuerzo y control",
+   "inicio_s": 3116,
+   "fin_s": 3240
+  },
+  {
+   "inicio": "54:00",
+   "tema": "Teorema de multiplicadores de Lagrange y ejemplo",
+   "detalle": "Se enuncia el teorema y se resuelve paso a paso un ejemplo con restricción circular, hallando el mínimo en (-1,-1).",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3240,
+   "fin_s": 4029
+  },
+  {
+   "inicio": "1:07:09",
+   "tema": "Interpretaciones geométricas de los multiplicadores",
+   "detalle": "El gradiente del costo es colineal con el de la restricción (tangencia de level sets) y ortogonal al subespacio de variaciones factibles.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4029,
+   "fin_s": 4469
+  },
+  {
+   "inicio": "1:14:29",
+   "tema": "Resultado general, Lagrangian y cierre",
+   "detalle": "Se formaliza la condición necesaria con restricciones regulares, se presenta el Lagrangian como problema sin restricciones y se anticipan las condiciones para desigualdades.",
+   "etiqueta": "Optimización y entrenamiento",
+   "inicio_s": 4469,
+   "fin_s": 4742
+  }
+ ],
+ "modelo": "sonnet"
+}

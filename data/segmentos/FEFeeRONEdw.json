@@ -1,0 +1,194 @@
+{
+ "resumen": "El profesor Chris Potts presenta la introducción a la unidad de representaciones contextuales de palabras. Repasa la evolución desde vectores dispersos y estáticos hasta modelos como ELMo, BERT y GPT, y muestra con ejemplos lingüísticos por qué el significado de una palabra depende de su contexto. También cubre ideas clave como la atención, la tokenización por subpalabras, el positional encoding y el fine-tuning.",
+ "temas": [
+  "NLP y embeddings",
+  "Transformers y atención",
+  "LLMs: preentrenamiento y escalado",
+  "LLMs: fine-tuning, RLHF y alineación"
+ ],
+ "conceptos": [
+  "representaciones contextuales",
+  "representaciones dispersas y features hechas a mano",
+  "distributional hypothesis",
+  "PMI y TF-IDF",
+  "reducción de dimensionalidad (PCA, SVD)",
+  "polisemia según contexto",
+  "sesgo inductivo de la arquitectura",
+  "dot-product attention",
+  "tokenización por subpalabras (WordPiece)",
+  "positional encoding",
+  "pretraining a gran escala",
+  "fine-tuning y in-context learning"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a la unidad de representaciones contextuales",
+   "detalle": "Chris Potts da la bienvenida y explica que el curso pasa directo a representaciones contextuales, sin dedicar semanas a vectores estáticos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 0,
+   "fin_s": 36
+  },
+  {
+   "inicio": "00:36",
+   "tema": "Representaciones léxicas clásicas basadas en features",
+   "detalle": "Se describen los vectores dispersos armados con funciones de features hechas a mano, como sentimiento, categoría gramatical o sufijos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 36,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Métodos basados en conteo y distributional hypothesis",
+   "detalle": "Se presentan PMI y TF-IDF como métodos que parten de matrices de conteo y obtienen representaciones a partir de información distribucional.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 69,
+   "fin_s": 134
+  },
+  {
+   "inicio": "02:14",
+   "tema": "Reducción de dimensionalidad clásica",
+   "detalle": "Se explica cómo PCA, SVD y LDA comprimen las matrices de conteo para obtener representaciones densas e informativas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 134,
+   "fin_s": 199
+  },
+  {
+   "inicio": "03:19",
+   "tema": "Embeddings aprendidos y recursos del curso",
+   "detalle": "Se mencionan autoencoders, word2vec y GloVe como representaciones densas aprendidas, y se indica dónde encontrar notebooks de apoyo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 199,
+   "fin_s": 261
+  },
+  {
+   "inicio": "04:21",
+   "tema": "Polisemia de 'break' según el contexto",
+   "detalle": "Con ejemplos como 'the vase broke', 'dawn broke' o 'Sandy broke the record', se muestra cómo el sentido de 'break' cambia según sujeto, objeto y partículas.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 261,
+   "fin_s": 355
+  },
+  {
+   "inicio": "05:55",
+   "tema": "Sentido de 'flat' y 'throw' según el complemento",
+   "detalle": "Se muestra que adjetivos y verbos cambian de sentido según el sustantivo que modifican o el objeto directo, con relaciones metafóricas entre esos sentidos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 355,
+   "fin_s": 420
+  },
+  {
+   "inicio": "07:00",
+   "tema": "Ambigüedad y elipsis resueltas por el contexto",
+   "detalle": "Los ejemplos de 'crane' y de 'I didn't see any' muestran que la interpretación depende del contexto ambiental, discursivo y del conocimiento del mundo.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 420,
+   "fin_s": 481
+  },
+  {
+   "inicio": "08:01",
+   "tema": "Límites de los vectores estáticos por palabra",
+   "detalle": "Se argumenta que asignar un único vector a cada palabra no puede capturar la malleabilidad del significado que muestra el lenguaje real.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 481,
+   "fin_s": 513
+  },
+  {
+   "inicio": "08:33",
+   "tema": "Historia del preentrenamiento contextual: de Dai & Le a BERT",
+   "detalle": "Se repasa la línea temporal desde Dai & Le 2015 y CoVe hasta ELMo, GPT y BERT, con el preentrenamiento de language models como eje.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 513,
+   "fin_s": 640
+  },
+  {
+   "inicio": "10:40",
+   "tema": "Sesgos inductivos: suma, RNN y estructura de árboles",
+   "detalle": "Se comparan modelos que suman embeddings, RNN y redes recursivas sobre árboles, según cuánto sesgo estructural imponen a priori.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 640,
+   "fin_s": 828
+  },
+  {
+   "inicio": "13:48",
+   "tema": "Arquitecturas abiertas y el rol de la atención",
+   "detalle": "Se plantea que el enfoque 'anything goes' con suficientes datos es la idea central detrás del transformer, y que la atención es clave para conectar posiciones.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 828,
+   "fin_s": 859
+  },
+  {
+   "inicio": "14:19",
+   "tema": "Atención dot-product sobre estados de una RNN",
+   "detalle": "Se explica con un ejemplo cómo calcular scores por producto punto, normalizarlos con softmax y armar un vector de contexto para el clasificador.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 859,
+   "fin_s": 1015
+  },
+  {
+   "inicio": "16:55",
+   "tema": "Modelado de subpalabras en ELMo con CNN de caracteres",
+   "detalle": "Se describe cómo ELMo construye representaciones de palabra a partir de caracteres, filtros convolucionales y max-pooling.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 1015,
+   "fin_s": 1077
+  },
+  {
+   "inicio": "17:57",
+   "tema": "Problema del vocabulario fijo y los tokens UNK",
+   "detalle": "Aunque el vocabulario sea grande, en texto real la mayoría de las palabras quedan fuera, lo que limita el enfoque de palabra completa.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 1077,
+   "fin_s": 1108
+  },
+  {
+   "inicio": "18:28",
+   "tema": "WordPiece con el tokenizer de BERT",
+   "detalle": "Se muestra con código cómo BERT parte palabras como 'encode' o 'snuffleupagus' en subpalabras, con un vocabulario de menos de 30.000 entradas.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1108,
+   "fin_s": 1202
+  },
+  {
+   "inicio": "20:02",
+   "tema": "Positional encoding para capturar el orden",
+   "detalle": "Como el transformer no registra el orden de las palabras, se suma a cada embedding un vector de posición, con sus limitaciones que se verán después.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 1202,
+   "fin_s": 1267
+  },
+  {
+   "inicio": "21:07",
+   "tema": "Pretraining masivo como idea rectora",
+   "detalle": "Se conecta el distributional hypothesis con el aprendizaje desde corpus no etiquetados, que escala con word2vec, GloVe, ELMo y GPT.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 1267,
+   "fin_s": 1331
+  },
+  {
+   "inicio": "22:11",
+   "tema": "GPT-3 y el aprendizaje in-context",
+   "detalle": "Se destaca que GPT-3 inauguró un cambio de fase al aprender tareas a partir de prompts, sin actualizar sus parámetros.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1331,
+   "fin_s": 1361
+  },
+  {
+   "inicio": "22:41",
+   "tema": "Fine-tuning: de representaciones estáticas a contextuales",
+   "detalle": "Se compara el preentrenamiento de 2016-2018 con RNN y vectores estáticos frente al fine-tuning de modelos contextuales como BERT para clasificación.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1361,
+   "fin_s": 1424
+  },
+  {
+   "inicio": "23:44",
+   "tema": "Futuro del fine-tuning: APIs frente a código propio",
+   "detalle": "Potts anticipa que buena parte del fine-tuning pasará por APIs sobre modelos grandes no accesibles, aunque todavía vale la pena escribir código propio.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 1424,
+   "fin_s": 1443
+  }
+ ],
+ "modelo": "haiku"
+}

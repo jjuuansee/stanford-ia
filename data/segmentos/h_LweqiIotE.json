@@ -1,0 +1,103 @@
+{
+ "resumen": "El video presenta el bootstrap como un método para estimar la incertidumbre de un estimador, como su error estándar, cuando no se puede muestrear la población. Se ilustra con un ejemplo de inversión en dos activos, comparando la distribución muestral obtenida por simulación con la que se obtiene remuestreando los datos con reemplazo. Al final se muestra que ambos resultados son muy parecidos.",
+ "temas": [
+  "Probabilidad, estadística y matemática",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "bootstrap",
+  "error estándar",
+  "distribución muestral",
+  "muestreo con reemplazo",
+  "muestra bootstrap",
+  "estimador alpha",
+  "varianza y covarianza",
+  "asignación óptima de inversión",
+  "simulación de Monte Carlo",
+  "población vs. muestra",
+  "intervalos de confianza"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Presentación del bootstrap y origen del nombre",
+   "detalle": "Se introduce el bootstrap como método para estimar incertidumbre y error estándar, y se explica su origen en la fábula del barón de Münchhausen.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 0,
+   "fin_s": 95
+  },
+  {
+   "inicio": "01:35",
+   "tema": "Ejemplo de inversión en dos activos",
+   "detalle": "Se plantea el problema de elegir la fracción alpha a invertir en el activo x para minimizar la varianza de la inversión total.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 95,
+   "fin_s": 158
+  },
+  {
+   "inicio": "02:38",
+   "tema": "Fórmula poblacional y su estimación con datos",
+   "detalle": "Se explica que la fórmula óptima depende de cantidades poblacionales desconocidas, que se pueden estimar con varianzas y covarianzas muestrales.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 158,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Simulación de la distribución de alpha hat",
+   "detalle": "Se simulan poblaciones con datos de x e y, se repite el cálculo 1000 veces y se arma el histograma de los valores estimados de alpha.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 254,
+   "fin_s": 348
+  },
+  {
+   "inicio": "05:48",
+   "tema": "Definición de error estándar y distribución muestral",
+   "detalle": "Se define el error estándar como la desviación estándar de la distribución muestral del estimador, y se estima en unos 0.083 en la simulación.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 348,
+   "fin_s": 411
+  },
+  {
+   "inicio": "06:51",
+   "tema": "Limitación: no se tiene acceso a la población",
+   "detalle": "Se señala que en la práctica solo hay una muestra y no se pueden generar nuevos datos, por lo que la simulación no es aplicable directamente.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 411,
+   "fin_s": 478
+  },
+  {
+   "inicio": "07:58",
+   "tema": "Muestreo con reemplazo y muestras bootstrap",
+   "detalle": "Se propone usar los propios datos como población y se explica el muestreo con reemplazo con un ejemplo de tres observaciones tipo bolas en una bolsa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 478,
+   "fin_s": 576
+  },
+  {
+   "inicio": "09:36",
+   "tema": "Cálculo del error estándar con bootstrap",
+   "detalle": "Se aplica el estimador a cada muestra bootstrap, se repite 1000 veces y se usa la desviación estándar de esos valores como estimación del error estándar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 576,
+   "fin_s": 609
+  },
+  {
+   "inicio": "10:09",
+   "tema": "Comparación entre bootstrap y muestreo poblacional",
+   "detalle": "Se comparan los histogramas y boxplots de ambos métodos, que dan resultados parecidos, con un error estándar bootstrap de 0.087 frente a 0.083.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 609,
+   "fin_s": 676
+  },
+  {
+   "inicio": "11:16",
+   "tema": "Cierre y anticipo de la próxima sección",
+   "detalle": "Se cierra con la idea de que el bootstrap usa los datos como población, y se anticipa que la próxima sección tratará el método de forma más general.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 676,
+   "fin_s": 690
+  }
+ ],
+ "modelo": "haiku"
+}

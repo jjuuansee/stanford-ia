@@ -1,0 +1,121 @@
+{
+ "resumen": "Introducción práctica a R y RStudio: el profesor muestra cómo crear y subsetear vectores y matrices, ls y rm, generar datos aleatorios con runif y rnorm, y hacer gráficos base con par(mfrow). Cierra con la lectura de un CSV, el uso de data frames, $ y attach(), y un boxplot de cilindros contra millas por galón.",
+ "temas": [
+  "Datos y evaluación",
+  "Logística del curso",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "R y RStudio",
+  "Vectores",
+  "Operaciones vectorizadas",
+  "Subsetting con índices negativos",
+  "Matrices y drop = FALSE",
+  "Generación de datos aleatorios (runif, rnorm)",
+  "Gráficos base y par(mfrow)",
+  "read.csv",
+  "Data frames y summary()",
+  "Acceso con $ y attach()",
+  "Search path",
+  "Boxplot"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "R y RStudio como entorno de análisis",
+   "detalle": "Se presenta R como herramienta central del curso, gratuita y muy capaz, y RStudio como entorno para correrlo y armar presentaciones.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 93
+  },
+  {
+   "inicio": "01:33",
+   "tema": "Creación de vectores y ayuda con ?",
+   "detalle": "Se crean vectores con c() y seq(), se consulta la ayuda con ? y se muestran las operaciones elemento a elemento entre vectores.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 93,
+   "fin_s": 221
+  },
+  {
+   "inicio": "03:41",
+   "tema": "Subsetting de vectores",
+   "detalle": "Se accede a elementos con corchetes, se usan rangos y se eliminan elementos con índices negativos.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 221,
+   "fin_s": 285
+  },
+  {
+   "inicio": "04:45",
+   "tema": "Matrices: creación y subsetting",
+   "detalle": "Se crea una matriz con matrix(), se subsetea por filas y columnas, y se usa drop = FALSE para conservar la forma matricial.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 285,
+   "fin_s": 408
+  },
+  {
+   "inicio": "06:48",
+   "tema": "Revisar y limpiar el espacio de trabajo",
+   "detalle": "Se usan ls() para listar los objetos de la sesión, dim() para las dimensiones y rm() para borrar variables.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 408,
+   "fin_s": 439
+  },
+  {
+   "inicio": "07:19",
+   "tema": "Generación de datos aleatorios",
+   "detalle": "Se generan datos para simulaciones con runif() (uniformes) y rnorm() (normales estándar), y se grafican.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 439,
+   "fin_s": 472
+  },
+  {
+   "inicio": "07:52",
+   "tema": "Gráficos base en R",
+   "detalle": "Se comenta el diseño de los gráficos de R, se personalizan con símbolos y etiquetas de ejes, y se arman paneles con par(mfrow).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 472,
+   "fin_s": 599
+  },
+  {
+   "inicio": "09:59",
+   "tema": "Lectura de datos desde CSV",
+   "detalle": "Se importan datos exportados desde Excel con read.csv(), y se verifican columnas, dimensiones (397 por 9) y clase del objeto.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 599,
+   "fin_s": 661
+  },
+  {
+   "inicio": "11:01",
+   "tema": "Data frames y summary()",
+   "detalle": "Se explica que un data frame mezcla tipos de variables como factores y continuas, y summary() resume cada columna.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 661,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Acceso a columnas con $",
+   "detalle": "Se accede a columnas de la lista Auto con el operador $ y se grafica cylinders contra mpg.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 725,
+   "fin_s": 755
+  },
+  {
+   "inicio": "12:35",
+   "tema": "attach() y el search path",
+   "detalle": "attach() pone las columnas del data frame al alcance por nombre, y search() muestra los entornos cargados, incluidos los paquetes.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 755,
+   "fin_s": 820
+  },
+  {
+   "inicio": "13:40",
+   "tema": "Boxplot de cilindros contra mpg",
+   "detalle": "Con las variables ya accesibles por nombre se hace un boxplot de mpg por cada nivel de cylinders, como resumen unidimensional por grupo.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 820,
+   "fin_s": 853
+  }
+ ],
+ "modelo": "haiku"
+}

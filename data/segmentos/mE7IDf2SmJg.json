@@ -1,0 +1,185 @@
+{
+ "resumen": "Douwe Kiela, CEO de Contextual AI y profesor adjunto en Stanford, repasa la evolución de Retrieval-Augmented Generation (RAG) desde la recuperación dispersa (TF-IDF, BM25) hasta los sistemas donde retriever y generador se optimizan juntos. Explica por qué RAG ayuda con alucinaciones, actualización y atribución, y cierra con preguntas abiertas sobre escalado, evaluación, multimodalidad y la idea de RAG 2.0 como sistema completo.",
+ "temas": [
+  "RAG y recuperación de información",
+  "NLP y embeddings",
+  "LLMs: preentrenamiento y escalado"
+ ],
+ "conceptos": [
+  "Retrieval-Augmented Generation (RAG)",
+  "Open-book vs. closed-book",
+  "TF-IDF y BM25",
+  "Dense retrieval y embeddings",
+  "FAISS y Maximum Inner Product Search",
+  "Hybrid search",
+  "REPLUG y pérdida KL",
+  "Fusion-in-Decoder (FiD)",
+  "kNN-LM",
+  "RETRO y chunk cross-attention",
+  "REALM y Atlas",
+  "Alucinaciones y lost in the middle"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Logística del curso y presentación del speaker",
+   "detalle": "Se presenta a Douwe Kiela, su trayectoria y el motivo por el que elige hablar de retrieval augmentation.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 66
+  },
+  {
+   "inicio": "01:06",
+   "tema": "Historia de los language models y ChatGPT",
+   "detalle": "Se repasa que los language models existen desde 1991 y que ChatGPT resolvió sobre todo la interfaz, con instruction tuning y RLHF.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 66,
+   "fin_s": 254
+  },
+  {
+   "inicio": "04:14",
+   "tema": "Problemas de los LLMs: alucinaciones y desactualización",
+   "detalle": "Se enumeran las limitaciones que impiden productivizar LLMs en empresas: alucinaciones, falta de atribución, información desactualizada y cumplimiento como GDPR.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 254,
+   "fin_s": 346
+  },
+  {
+   "inicio": "05:46",
+   "tema": "Qué es RAG: open-book y arquitectura básica",
+   "detalle": "Se presenta RAG como memoria externa no paramétrica (open-book) y se describen las preguntas de diseño sobre entrenamiento y test time.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 346,
+   "fin_s": 725
+  },
+  {
+   "inicio": "12:05",
+   "tema": "Recuperación dispersa: TF-IDF, BM25 y DrQA",
+   "detalle": "Se explica la recuperación basada en conteo de palabras, la lógica de TF-IDF y BM25, y su uso en DrQA como primer sistema open-domain.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 725,
+   "fin_s": 912
+  },
+  {
+   "inicio": "15:12",
+   "tema": "Recuperación densa, FAISS y búsqueda híbrida",
+   "detalle": "Se describe el paso a embeddings densos (DPR, ColBERT, SPLADE, DRAGON), el uso de FAISS para MIPS y por qué la búsqueda híbrida es lo común hoy, con preguntas sobre hallucination y homónimos.",
+   "etiqueta": "NLP y embeddings",
+   "inicio_s": 912,
+   "fin_s": 1505
+  },
+  {
+   "inicio": "25:05",
+   "tema": "REPLUG y reranker sobre un retriever congelado",
+   "detalle": "Se muestra cómo ajustar el retriever usando la perplejidad del generador (REPLUG) o entrenar un reranker sin tocar el language model.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1505,
+   "fin_s": 1760
+  },
+  {
+   "inicio": "29:20",
+   "tema": "Entrenar retriever y generador juntos",
+   "detalle": "Se presentan RAG (2020), FiD para muchos pasajes y kNN-LM como interpolación de probabilidades con memoria recuperada.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 1760,
+   "fin_s": 2073
+  },
+  {
+   "inicio": "34:33",
+   "tema": "RETRO y preentrenamiento con retrieval",
+   "detalle": "Se describe RETRO, que con un índice de trillones de tokens supera a un modelo 25 veces más grande, y por qué su reproducción abierta sigue siendo difícil.",
+   "etiqueta": "LLMs: preentrenamiento y escalado",
+   "inicio_s": 2073,
+   "fin_s": 2263
+  },
+  {
+   "inicio": "37:43",
+   "tema": "REALM y Atlas: actualizar el document encoder",
+   "detalle": "Se explica por qué actualizar el document encoder obliga a reindexar todo y se comparan estrategias de entrenamiento en Atlas, concluyendo que el query-side fine-tuning alcanza en muchos casos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 2263,
+   "fin_s": 2773
+  },
+  {
+   "inicio": "46:13",
+   "tema": "Arquitectura del generador y atención para RAG",
+   "detalle": "Se discute si una arquitectura como Mistral 7B, con sliding window attention, podría diseñarse específicamente para RAG, comparando con RETRO y con las CNNs.",
+   "etiqueta": "Transformers y atención",
+   "inicio_s": 2773,
+   "fin_s": 3022
+  },
+  {
+   "inicio": "50:22",
+   "tema": "Cuándo recuperar, FLARE y contexto largo",
+   "detalle": "Se analiza la frecuencia de recuperación (por token, por chunk o una sola vez), FLARE como recuperación activa y por qué RAG compite con los contextos largos.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3022,
+   "fin_s": 3405
+  },
+  {
+   "inicio": "56:45",
+   "tema": "SILO y el fenómeno lost in the middle",
+   "detalle": "Se presenta SILO para separar datos de entrenamiento seguros del índice de inferencia y se muestra que los modelos ignoran el contenido recuperado del medio del contexto.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3405,
+   "fin_s": 3561
+  },
+  {
+   "inicio": "59:21",
+   "tema": "Agentes, tool use y RL para retrieval",
+   "detalle": "Se plantea que la recuperación es solo una herramienta más, se menciona RL para aprender a recuperar y Self-RAG, y se habla de instruction tuning del sistema completo.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3561,
+   "fin_s": 3814
+  },
+  {
+   "inicio": "63:34",
+   "tema": "RAG avanzado con retriever congelado",
+   "detalle": "Se repasan técnicas de frameworks como child-parent retrieval, reciprocal rank fusion, LLM reranking y HyDE.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 3814,
+   "fin_s": 3881
+  },
+  {
+   "inicio": "64:41",
+   "tema": "Escalado, memoria desacoplada y vector databases",
+   "detalle": "Se discute un modelo chico que delega todo el conocimiento a un índice grande, y si las vector databases son necesarias o terminan siendo bases de datos tradicionales.",
+   "etiqueta": "Sistemas, GPUs y eficiencia",
+   "inicio_s": 3881,
+   "fin_s": 4009
+  },
+  {
+   "inicio": "66:49",
+   "tema": "Datos sintéticos, evaluación y multimodalidad",
+   "detalle": "Se plantean como problemas abiertos generar datos sintéticos para entrenar RAG, medir la calidad del retrieval y extender RAG a imágenes (LENS, Flamingo).",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4009,
+   "fin_s": 4136
+  },
+  {
+   "inicio": "68:56",
+   "tema": "Cierre: RAG 2.0 y optimización end-to-end",
+   "detalle": "Se propone pasar de RAG 1.0 congelado a RAG 2.0 con optimización de todo el sistema, incluido el chunker, y el trade-off entre costo y calidad.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 4136,
+   "fin_s": 4231
+  },
+  {
+   "inicio": "70:31",
+   "tema": "Preguntas: reranking, CNNs, dominio y hardware",
+   "detalle": "La audiencia pregunta por la analogía entre sliding window y CNNs, el rol del reranker, el fine-tuning por dominio y el hardware para recuperación densa a gran escala.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 4231,
+   "fin_s": 4487
+  },
+  {
+   "inicio": "74:47",
+   "tema": "Alucinaciones: definición, control y cierre",
+   "detalle": "Se define alucinación como divergencia respecto de un ground truth, se argumenta que RAG reduce pero no elimina el problema y se cierra con temperatura y la conveniencia de controlarlo según el caso de uso.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4487,
+   "fin_s": 4767
+  }
+ ],
+ "modelo": "haiku"
+}

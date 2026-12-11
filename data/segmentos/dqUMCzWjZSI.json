@@ -1,0 +1,128 @@
+{
+ "resumen": "Clase introductoria sobre diffusion models, modelos generativos para imágenes (y videos, robótica) que generan datos denoising paso a paso a partir de ruido. Se define el forward process que agrega ruido gaussiano, se parametriza el reverse process con una gaussiana cuya media es una red neuronal, y se deriva la función de pérdida a partir del ELBO usando la chain rule del KL.",
+ "temas": [
+  "Modelos generativos (difusión, VAE, GAN, flujos)",
+  "Probabilidad, estadística y matemática"
+ ],
+ "conceptos": [
+  "diffusion model",
+  "forward process (noising)",
+  "reverse process (denoising)",
+  "cadena de Markov",
+  "alpha bar",
+  "ruido gaussiano",
+  "Brownian motion",
+  "ELBO",
+  "chain rule del KL",
+  "KL entre gaussianas",
+  "mu theta",
+  "variational autoencoder"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Introducción a los diffusion models",
+   "detalle": "Se presentan como modelos generativos dominantes para imágenes, video, acciones en robótica y también lenguaje, frente a GANs y VAEs.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 0,
+   "fin_s": 161
+  },
+  {
+   "inicio": "02:41",
+   "tema": "Objetivo y idea general de generación",
+   "detalle": "Se plantea aprender p theta para generar desde p data, partiendo de ruido xT y denoising paso a paso hasta x0 con una cadena de Markov.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 161,
+   "fin_s": 352
+  },
+  {
+   "inicio": "05:52",
+   "tema": "Forward process: agregar ruido gaussiano",
+   "detalle": "Se define el proceso de noising x_t = sqrt(1-beta_t) x_{t-1} + sqrt(beta_t) epsilon_t con beta pequeño.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 352,
+   "fin_s": 646
+  },
+  {
+   "inicio": "10:46",
+   "tema": "Covarianza y preservación de escala",
+   "detalle": "Se muestra que los coeficientes elegidos mantienen la covarianza si los datos están normalizados, interpolando hacia la identidad.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 646,
+   "fin_s": 843
+  },
+  {
+   "inicio": "14:03",
+   "tema": "Fórmula cerrada con alpha bar",
+   "detalle": "Al desenrollar el proceso se obtiene x_t = sqrt(alpha_bar_t) x0 + sqrt(1-alpha_bar_t) epsilon, que converge a una gaussiana estándar.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 843,
+   "fin_s": 1124
+  },
+  {
+   "inicio": "18:44",
+   "tema": "Correcciones de notación y dudas",
+   "detalle": "Se corrige la falta de raíces cuadradas, se aclara que los epsilon hat no son independientes y se deriva la constante kappa.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 1124,
+   "fin_s": 1673
+  },
+  {
+   "inicio": "27:53",
+   "tema": "Forward fijo y parametrización del reverse",
+   "detalle": "El forward no se aprende (a diferencia de los VAE); el reverse se parametriza como una gaussiana con media mu theta(xt, t) y varianza sigma_t^2.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1673,
+   "fin_s": 1930
+  },
+  {
+   "inicio": "32:10",
+   "tema": "Por qué muchos pasos pequeños",
+   "detalle": "Se discute por qué no ir en un solo paso: denoising gradual es más fácil de aprender, con T de miles de pasos.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 1930,
+   "fin_s": 2153
+  },
+  {
+   "inicio": "35:53",
+   "tema": "Por qué el reverse es gaussiano",
+   "detalle": "Se justifica con intuición de Brownian motion y la ley de grandes números, y se menciona el resultado de Anderson 1985 para el proceso continuo.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 2153,
+   "fin_s": 3073
+  },
+  {
+   "inicio": "51:13",
+   "tema": "Aclaración de notación en ML",
+   "detalle": "Se discute la ambigüedad entre variable aleatoria y valor, y entre densidad y distribución al escribir p theta.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 3073,
+   "fin_s": 3289
+  },
+  {
+   "inicio": "54:49",
+   "tema": "Entrenamiento: ELBO para difusión",
+   "detalle": "Se aplica el ELBO tomando x1..xT como variables latentes y q(x1:T|x0) como posterior, con la pérdida de reconstrucción menos el KL.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 3289,
+   "fin_s": 4051
+  },
+  {
+   "inicio": "1:07:31",
+   "tema": "Chain rule del KL",
+   "detalle": "Se descompone el KL entre trayectorias en una suma de KLs de un paso, condicionados a x0, donde el reverse verdadero es computable.",
+   "etiqueta": "Probabilidad, estadística y matemática",
+   "inicio_s": 4051,
+   "fin_s": 4453
+  },
+  {
+   "inicio": "1:14:13",
+   "tema": "Posterior condicionado y pérdida final",
+   "detalle": "q(x_{t-1}|x_t,x0) es gaussiana con media mu tilde, y el KL entre gaussianas de igual varianza se reduce a un error cuadrático entre mu theta y mu tilde.",
+   "etiqueta": "Modelos generativos (difusión, VAE, GAN, flujos)",
+   "inicio_s": 4453,
+   "fin_s": 4951
+  }
+ ],
+ "modelo": "sonnet"
+}

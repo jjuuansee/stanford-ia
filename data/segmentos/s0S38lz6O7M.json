@@ -1,0 +1,169 @@
+{
+ "resumen": "Clase sobre cómo los agentes usan herramientas (tool use). Cierra el tema de RAG con sus fallas (lost in the middle, citas alucinadas), explica por qué los LLMs necesitan tools y cómo se les enseña (Toolformer, ToolkenGPT, ToolLLM, Gorilla), y presenta las tres generaciones de interfaces estándar (REST, function calling, MCP) junto con benchmarks de evaluación.",
+ "temas": [
+  "Prompting, razonamiento y agentes",
+  "RAG y recuperación de información",
+  "Datos y evaluación"
+ ],
+ "conceptos": [
+  "Tool use",
+  "Lost in the middle",
+  "Needle in a Haystack",
+  "Citation hallucination",
+  "Toolformer",
+  "ToolkenGPT",
+  "ToolLLM / ToolBench",
+  "Gorilla y AST matching",
+  "Function calling",
+  "Model Context Protocol (MCP)",
+  "Berkeley Function-Calling Leaderboard",
+  "Tau-bench y pass^k"
+ ],
+ "secciones": [
+  {
+   "inicio": "00:00",
+   "tema": "Agenda de la clase",
+   "detalle": "Se presenta el plan: cierre de RAG, por qué y cómo usar tools, interfaces estándar (REST, function calling, MCP) y datasets de evaluación.",
+   "etiqueta": "Logística del curso",
+   "inicio_s": 0,
+   "fin_s": 69
+  },
+  {
+   "inicio": "01:09",
+   "tema": "Fallas de RAG: permisos, distracción, conflicto",
+   "detalle": "Se repasan los problemas de RAG en retrieval, lectura y loop, como permission leak, distracción, evidencia conflictiva, errores compuestos y prompt injection.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 69,
+   "fin_s": 195
+  },
+  {
+   "inicio": "03:15",
+   "tema": "Lost in the middle y position bias",
+   "detalle": "Se muestra que los modelos usan mejor los documentos al inicio o al final del contexto y que más documentos recuperados no implican mejor resultado.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 195,
+   "fin_s": 456
+  },
+  {
+   "inicio": "07:36",
+   "tema": "Citas alucinadas en sistemas con RAG",
+   "detalle": "Las citas generadas por LLMs también pueden ser falsas, con precisión y recall bajos en buscadores y casos reales en papers de conferencias.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 456,
+   "fin_s": 675
+  },
+  {
+   "inicio": "11:15",
+   "tema": "Needle in a Haystack y preguntas sobre RAG",
+   "detalle": "Los tests con Claude 2.1 y GPT-4 muestran que el contexto largo no se usa de forma confiable, y se discuten las causas y alternativas.",
+   "etiqueta": "RAG y recuperación de información",
+   "inicio_s": 675,
+   "fin_s": 1053
+  },
+  {
+   "inicio": "17:33",
+   "tema": "Por qué los LLMs necesitan tools",
+   "detalle": "Los modelos fallan en multiplicación larga, razonamiento de muchos pasos y datos posteriores al entrenamiento, lo que motiva delegar a calculadoras, código, búsqueda y APIs.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1053,
+   "fin_s": 1407
+  },
+  {
+   "inicio": "23:27",
+   "tema": "Qué es una tool: interfaz de función",
+   "detalle": "Una tool es una interfaz de función externa al LLM, que genera el nombre y los argumentos de la llamada, con ejemplos de calculadora y clima.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1407,
+   "fin_s": 1722
+  },
+  {
+   "inicio": "28:42",
+   "tema": "Preguntas sobre type checking y tools generadas",
+   "detalle": "Se discute que las llamadas son strings que pueden alucinarse y que el modelo puede crear tools nuevas sobre la marcha.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1722,
+   "fin_s": 1849
+  },
+  {
+   "inicio": "30:49",
+   "tema": "Toolformer: aprender a usar tools",
+   "detalle": "Se explica cómo Toolformer elige dónde insertar llamadas a API, las ejecuta y las filtra comparando la pérdida con y sin la respuesta.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 1849,
+   "fin_s": 2589
+  },
+  {
+   "inicio": "43:09",
+   "tema": "Resultados de Toolformer y preguntas",
+   "detalle": "Toolformer, mucho más chico que GPT-3, rinde mejor en varias tareas, y se aclara cómo evolucionó el tool use hacia decisiones por turno.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2589,
+   "fin_s": 2716
+  },
+  {
+   "inicio": "45:16",
+   "tema": "ToolkenGPT y el problema multi-hop",
+   "detalle": "Cada tool se trata como un token con embedding propio, pero el rendimiento cae mucho cuando hay que encadenar varias tools.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 2716,
+   "fin_s": 3029
+  },
+  {
+   "inicio": "50:29",
+   "tema": "ToolLLM: escalar a 16.000 APIs",
+   "detalle": "Se genera el dataset ToolBench con ChatGPT de forma sintética y se hace SFT de Llama para obtener ToolLlama, con una discusión sobre distillation.",
+   "etiqueta": "LLMs: fine-tuning, RLHF y alineación",
+   "inicio_s": 3029,
+   "fin_s": 3380
+  },
+  {
+   "inicio": "56:20",
+   "tema": "Gorilla: alucinación en llamadas a API",
+   "detalle": "Gorilla usa retrieval aware training y evalúa con árboles de sintaxis (AST) para cuantificar alucinaciones y precisión en llamadas a APIs.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3380,
+   "fin_s": 3723
+  },
+  {
+   "inicio": "1:02:03",
+   "tema": "De entrenar al modelo a una interfaz estándar",
+   "detalle": "En lugar de reentrenar por cada API nueva, se propone describir las tools en un formato universal que cualquier modelo pueda usar en runtime.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3723,
+   "fin_s": 3880
+  },
+  {
+   "inicio": "1:04:40",
+   "tema": "REST API y function calling",
+   "detalle": "Se comparan tres generaciones de interfaz; REST es para humanos y function calling usa JSON schema para que el modelo emita nombre y argumentos.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 3880,
+   "fin_s": 4163
+  },
+  {
+   "inicio": "1:09:23",
+   "tema": "MCP: protocolo para el ecosistema",
+   "detalle": "Model Context Protocol conecta cualquier aplicación de IA con cualquier tool mediante host, server y client, con tools/list y tools/call.",
+   "etiqueta": "Prompting, razonamiento y agentes",
+   "inicio_s": 4163,
+   "fin_s": 4382
+  },
+  {
+   "inicio": "1:13:02",
+   "tema": "Ejemplo de MCP y control de acceso",
+   "detalle": "Con un ejemplo de LMS y FastMCP se muestra cómo el server expone tools y controla quién accede a qué, sin exponer tokens al agente.",
+   "etiqueta": "Seguridad, interpretabilidad y robustez",
+   "inicio_s": 4382,
+   "fin_s": 4508
+  },
+  {
+   "inicio": "1:15:08",
+   "tema": "Benchmarks de tool use y pass^k",
+   "detalle": "Se presentan el Berkeley Function-Calling Leaderboard, ToolBench y Tau-bench, y la métrica pass^k que mide consistencia en interacciones multi-turno.",
+   "etiqueta": "Datos y evaluación",
+   "inicio_s": 4508,
+   "fin_s": 4756
+  }
+ ],
+ "modelo": "sonnet"
+}
